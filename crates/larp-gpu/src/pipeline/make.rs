@@ -37,6 +37,25 @@ use std::time::{Duration, Instant};
 use super::Shader;
 use super::host::{GraphicsState, HostPipeline};
 
+enum Probe<T> {
+    Publish(Option<T>),
+    Defer,
+}
+
+fn resolve_probe<T>(
+    made: Option<T>,
+    passed: bool,
+    speculative: bool,
+    release_if_unasked: impl FnOnce() -> bool,
+    retry: impl FnOnce() -> Option<T>,
+) -> Probe<T> {
+    if passed || (speculative && made.is_none()) {
+        if release_if_unasked() { Probe::Defer } else { Probe::Publish(retry()) }
+    } else {
+        Probe::Publish(made)
+    }
+}
+
 /// What a host pipeline is made from, and the host pipeline once made.
 pub(crate) struct Pending {
     shaders: Vec<Arc<Shader>>,
@@ -136,10 +155,18 @@ impl Pending {
         // and released again, 102,687 in 43 to 47 s of the menu's hold
         // (two runs: 17 GB of blobs read). A draw asking for it
         // since makes it now; one asking later finds it released.
-        let warming = !self.computes() && self.asked.load(Ordering::Relaxed) == u64::MAX;
-        let (mut made, passed) = super::blobs::unless_on_disk(warming, host);
-        if passed {
-            let released = {
+        let retain = self.graphics.is_some() && super::slow::retain(&self.key);
+        let unasked = self.asked.load(Ordering::Relaxed) == u64::MAX;
+        let warming = !retain && !self.computes() && unasked;
+        let (made, passed) = super::blobs::unless_on_disk(warming, host);
+        // A failed speculative creation must leave the first real draw
+        // its normal attempt. If it already asked, retry now so a waiter
+        // never depends on starting a second job.
+        let Probe::Publish(made) = resolve_probe(
+            made,
+            passed,
+            retain && unasked,
+            || {
                 let _queue = QUEUE.lock().unwrap_or_else(|e| e.into_inner());
                 let asked = self.asked.load(Ordering::Relaxed) != u64::MAX;
                 if !asked {
@@ -147,17 +174,16 @@ impl Pending {
                     self.queue_state.store(NOT_QUEUED, Ordering::Relaxed);
                 }
                 !asked
-            };
-            if released {
-                let (lock, done) = &DONE;
-                let _held = lock.lock().unwrap_or_else(|e| e.into_inner());
-                done.notify_all();
-                return;
-            }
-            made = host();
-        }
+            },
+            host,
+        ) else {
+            let (lock, done) = &DONE;
+            let _held = lock.lock().unwrap_or_else(|e| e.into_inner());
+            done.notify_all();
+            return;
+        };
         let compute = made.is_some() && self.computes();
-        let keep = made.is_none() || compute || {
+        let keep = made.is_none() || compute || retain || {
             let _queue = QUEUE.lock().unwrap_or_else(|e| e.into_inner());
             let asked = self.asked.load(Ordering::Relaxed) != u64::MAX;
             if !asked {
@@ -233,6 +259,26 @@ impl Pending {
             .map(|s| format!("{} {} {}", s.stage, s.hash, entry_name(&s.container).unwrap_or("?")))
             .collect();
         named.join(", ")
+    }
+}
+
+#[cfg(test)]
+mod residency_tests {
+    use super::{Probe, resolve_probe};
+
+    #[test]
+    fn residency_preserves_success_and_retries_only_for_demand() {
+        let kept = resolve_probe(Some(42), false, true, || panic!("successful probe reset"), || panic!("PSO remade"));
+        assert!(matches!(kept, Probe::Publish(Some(42))));
+
+        let deferred = resolve_probe::<u32>(None, false, true, || true, || panic!("no draw asked"));
+        assert!(matches!(deferred, Probe::Defer));
+
+        let retry = resolve_probe(None, false, true, || false, || Some(43));
+        assert!(matches!(retry, Probe::Publish(Some(43))));
+
+        let demanded = resolve_probe::<u32>(None, false, false, || panic!("real demand reset"), || panic!("extra retry"));
+        assert!(matches!(demanded, Probe::Publish(None)));
     }
 }
 
@@ -331,7 +377,13 @@ pub(crate) fn waiting() -> u64 {
 /// Non-blocking peek: returns the host pipeline only if already compiled,
 /// without queuing, waiting, or advancing drop/quad tracking.
 pub(crate) fn peek(p: &Arc<Pending>) -> Option<&HostPipeline> {
-    p.made.get().and_then(Option::as_ref)
+    let made = p.made.get().and_then(Option::as_ref)?;
+    // Early draw decisions (including masked-out draws) must still see
+    // an unrequested speculative PSO as absent.
+    if p.asked.load(Ordering::Relaxed) == u64::MAX && p.graphics.is_some() && super::slow::retain(&p.key) {
+        return None;
+    }
+    Some(made)
 }
 
 /// The host pipeline if it is made (or is made within the frame's budget);
@@ -540,6 +592,9 @@ fn wait_for(p: &Arc<Pending>, frame: u64) {
         }
     }
     let waited = started.elapsed();
+    if p.graphics.is_some() && p.made.get().is_some_and(Option::is_some) {
+        super::slow::note(&p.key, waited);
+    }
     if waited >= Duration::from_millis(50) {
         let kind = if p.computes() {
             "compute"
