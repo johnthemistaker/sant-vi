@@ -424,7 +424,15 @@ fn copy_spans(places: impl ExactSizeIterator<Item = (usize, u64, u64)>) -> Vec<C
     starts.extend(places.enumerate().filter_map(|(index, (buffer, at, len))| {
         (len != 0).then_some((buffer, at, index, at + len))
     }));
-    starts.sort_unstable();
+    if let Some(first) = starts.first()
+        && starts.iter().all(|s| s.0 == first.0)
+    {
+        // Heapfeed sends target one fed buffer. In that case sorting by
+        // offset and unique upload index is the same total order.
+        starts.sort_unstable_by_key(|s| (s.1, s.2));
+    } else {
+        starts.sort_unstable();
+    }
     let mut spans: Vec<CopySpan> = Vec::with_capacity(starts.len());
     let mut active = std::collections::BinaryHeap::new();
     for buffer in starts.chunk_by(|a, b| a.0 == b.0) {
