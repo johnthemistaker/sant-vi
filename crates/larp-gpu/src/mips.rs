@@ -235,6 +235,8 @@ use windows::Win32::Graphics::Direct3D12::*;
 use crate::descriptor::View;
 use crate::texevents::{Hosted, Shape};
 
+mod churn;
+
 /// The bit every handle has set and no address has.
 pub const HANDLE: u64 = 1 << 62;
 
@@ -1691,6 +1693,8 @@ struct Store {
     looked: Option<u64>,
     /// The kept-side ceiling at that look (zero without a budget).
     limit: u64,
+    budget_reported: bool,
+    churn: Option<churn::History>,
 }
 
 impl Store {
@@ -1700,6 +1704,9 @@ impl Store {
     fn find(&mut self, name: Name, key: &[u32; 14], texinfo: usize) -> Option<(Arc<Hosted>, Option<Arc<Hashes>>)> {
         let Some(s) = self.by_name.get_mut(&name) else {
             add(NOT_FOUND, 1);
+            if let Some(history) = &mut self.churn {
+                history.requested(&(name, *key), std::time::Instant::now());
+            }
             return None;
         };
         if s.key != *key {
@@ -1739,6 +1746,9 @@ impl Store {
             self.kept.remove(&s.since);
             self.kept_bytes = self.kept_bytes.saturating_sub(s.bytes);
             add(SUPERSEDED, 1);
+        }
+        if let Some(history) = &mut self.churn {
+            history.filled(&(name, key));
         }
         self.by_name.insert(name, Stored { hosted: hosted.clone(), key, users: 1, since: 0, bytes: 0, hashes });
         true
@@ -1785,10 +1795,12 @@ impl Store {
         self.going.retain(|&(started, at, _)| finished < started || frame < at + GOING_FRAMES);
         let Some(f) = crate::cardmem::figures() else {
             premise(KEPT_NO_BUDGET, || "the system reports no budget for the card's memory: nothing is kept".into());
+            self.budget_reported = false;
             self.limit = 0;
             self.trim_to_limit(frame);
             return;
         };
+        self.budget_reported = true;
         self.limit = kept_limit(f.target(), kept_cap());
         self.trim_to_limit(frame);
         let going: u64 = self.going.iter().map(|g| g.2).sum();
@@ -1799,14 +1811,15 @@ impl Store {
         let Some([heaps, taken]) = crate::texheap::bytes() else { return };
         let mut free = heaps.saturating_sub(taken) + going;
         while free < asked {
-            let Some(bytes) = self.drop_oldest(frame) else { break };
+            let Some(bytes) = self.drop_oldest(frame, churn::Reason::Pressure) else { break };
             free += bytes;
         }
     }
 
     fn trim_to_limit(&mut self, frame: u64) {
+        let reason = if self.budget_reported { churn::Reason::Ceiling } else { churn::Reason::NoBudget };
         while self.limit == 0 || self.kept_bytes > self.limit {
-            if self.drop_oldest(frame).is_none() {
+            if self.drop_oldest(frame, reason).is_none() {
                 break;
             }
         }
@@ -1814,7 +1827,7 @@ impl Store {
 
     /// The least recently kept texture leaves the store (counted): its
     /// bytes, none with nothing kept.
-    fn drop_oldest(&mut self, frame: u64) -> Option<u64> {
+    fn drop_oldest(&mut self, frame: u64, reason: churn::Reason) -> Option<u64> {
         let (_, name) = self.kept.pop_first()?;
         let s = self.by_name.remove(&name)?;
         self.kept_bytes = self.kept_bytes.saturating_sub(s.bytes);
@@ -1823,6 +1836,14 @@ impl Store {
         add(DROPPED_BYTES, s.bytes);
         crate::cardmem::add(crate::cardmem::KEPT_DROPPED, 1);
         crate::cardmem::add(crate::cardmem::KEPT_DROPPED_BYTES, s.bytes);
+        if churn::enabled() {
+            self.churn.get_or_insert_with(churn::History::default).evicted(
+                (name, s.key),
+                s.bytes,
+                reason,
+                std::time::Instant::now(),
+            );
+        }
         Some(s.bytes)
     }
 }
@@ -1847,6 +1868,14 @@ fn kept_cap() -> Option<u64> {
 /// handles' lock.
 pub(crate) fn kept_bytes() -> u64 {
     with_mips(|m| m.store.kept_bytes)
+}
+
+/// With `LARP_MIP_CHURN=1`, report at the `LARP_MEM_LOG=1` cadence.
+pub(crate) fn log_churn() {
+    if churn::enabled() {
+        let snapshot = with_mips(|m| m.store.churn.get_or_insert_with(churn::History::default).snapshot());
+        snapshot.log();
+    }
 }
 
 /// The store's look at the card's memory once a submission

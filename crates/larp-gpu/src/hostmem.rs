@@ -479,6 +479,7 @@ fn line(groups: Option<[[u64; 4]; 2]>, passed: bool, as_info: bool) {
     );
     if as_info {
         tracing::info!("{msg}");
+        crate::mips::log_churn();
     } else {
         tracing::debug!("{msg}");
     }
