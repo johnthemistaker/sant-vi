@@ -36,7 +36,7 @@
 //! (`crate::texevents`).
 
 use std::ffi::c_void;
-use std::sync::OnceLock;
+use std::sync::{Mutex, OnceLock};
 
 use windows::Win32::Graphics::Direct3D12::{D3D12_RESOURCE_DESC, D3D12_RESOURCE_STATES, ID3D12Resource};
 use windows::Win32::Graphics::Dxgi::{CreateDXGIFactory2, DXGI_CREATE_FACTORY_FLAGS, IDXGIAdapter, IDXGIFactory4};
@@ -58,6 +58,7 @@ unsafe extern "C" {
     fn larp_d3d12ma_bytes(heaps: *mut c_void, all: *mut u64, taken: *mut u64);
     fn larp_d3d12ma_blocks(heaps: *mut c_void, count: *mut u64, bytes: *mut u64);
     fn larp_d3d12ma_pool_stats(heaps: *mut c_void, stats: *mut [PoolStats; POOL_NAMES.len()]);
+    fn larp_d3d12ma_trim_empty_blocks(heaps: *mut c_void) -> u64;
 }
 
 // The order of Heaps::pools in the allocator shim.
@@ -76,6 +77,59 @@ struct PoolStats {
 /// Top-tier block sizes. Keep the branch's compact mode below a 10 GiB local budget.
 const BLOCK: u64 = 64 << 20;
 const BLOCK_COMPACT: u64 = 32 << 20;
+
+const TRIM_ENTER: u64 = 544 << 20;
+const TRIM_EXIT: u64 = 768 << 20;
+const TRIM_INTERVAL_MS: u64 = 8000;
+
+#[derive(Default)]
+struct Pressure {
+    low_before: bool,
+    active: bool,
+    next_trim: u64,
+}
+
+impl Pressure {
+    fn sample(&mut self, now: u64, headroom: Option<u64>) -> bool {
+        if headroom.is_none_or(|room| room >= TRIM_EXIT) {
+            self.low_before = false;
+            self.active = false;
+            return false;
+        }
+        let low = headroom.is_some_and(|room| room <= TRIM_ENTER);
+        self.active |= low && self.low_before;
+        self.low_before = low;
+        if !low || !self.active || now < self.next_trim {
+            return false;
+        }
+        self.next_trim = now.saturating_add(TRIM_INTERVAL_MS);
+        true
+    }
+}
+
+/// Called by the once-per-second host sweep. The owning texture keeps
+/// its allocation through private data, so even an allocation held only
+/// by an upload or in-flight list makes the block ineligible in D3D12MA.
+pub(crate) fn trim_spares(now: u64) {
+    static ON: OnceLock<bool> = OnceLock::new();
+    if !*ON.get_or_init(|| std::env::var_os("LARP_TEXHEAP_TRIM_EMPTY").is_some_and(|v| v == "1")) {
+        return;
+    }
+    let Some(a) = ALLOCATOR.get().and_then(Option::as_ref) else { return };
+    let headroom = crate::cardmem::figures().map(|f| f.system.saturating_sub(f.used));
+    static PRESSURE: Mutex<Pressure> = Mutex::new(Pressure {
+        low_before: false, active: false, next_trim: 0,
+    });
+    if !PRESSURE.lock().unwrap_or_else(|e| e.into_inner()).sample(now, headroom) {
+        return;
+    }
+    // SAFETY: the allocator lives for the run. Each pool tests emptiness
+    // and unlinks the block under the allocator's own lock.
+    let bytes = unsafe { larp_d3d12ma_trim_empty_blocks(a.raw) };
+    if bytes != 0 {
+        tracing::info!(bytes, headroom = headroom.unwrap_or_default(), "texture heaps: released empty blocks");
+    }
+}
 
 fn select_block_size(override_mb: Option<&str>, tight_budget: bool) -> u64 {
     if let Some(raw) = override_mb
@@ -248,7 +302,24 @@ pub(crate) fn log_pool_stats() {
 
 #[cfg(test)]
 mod tests {
-    use super::{BLOCK, BLOCK_COMPACT, select_block_size};
+    use super::{BLOCK, BLOCK_COMPACT, Pressure, TRIM_ENTER, TRIM_EXIT, select_block_size};
+
+    #[test]
+    fn trim_pressure_requires_sustained_pressure_and_limits_retry_churn() {
+        let mut pressure = Pressure::default();
+        assert!(!pressure.sample(0, Some(TRIM_ENTER)));
+        assert!(!pressure.sample(1000, Some(TRIM_ENTER + 1)));
+        assert!(!pressure.sample(2000, Some(TRIM_ENTER)));
+        assert!(pressure.sample(3000, Some(TRIM_ENTER)));
+        assert!(!pressure.sample(10000, Some(TRIM_ENTER)));
+        assert!(!pressure.sample(11000, Some(TRIM_EXIT - 1)));
+        assert!(pressure.sample(12000, Some(TRIM_ENTER)));
+        assert!(!pressure.sample(20000, Some(TRIM_EXIT)));
+        assert!(!pressure.sample(21000, Some(TRIM_ENTER)));
+        assert!(pressure.sample(22000, Some(TRIM_ENTER)));
+        assert!(!pressure.sample(30000, None));
+        assert!(!pressure.sample(31000, Some(TRIM_ENTER)));
+    }
 
     #[test]
     fn heap_block_override_is_bounded() {
