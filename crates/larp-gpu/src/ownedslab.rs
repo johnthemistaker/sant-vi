@@ -56,6 +56,11 @@ static COUNTS: Counts = Counts {
     kept: AtomicU64::new(0),
 };
 
+/// Committed heap capacity and live slices, sampled without a slab lock.
+pub(crate) fn memory_bytes() -> (u64, u64) {
+    (COUNTS.kept.load(Relaxed), COUNTS.live.load(Relaxed))
+}
+
 /// A heap's share of `Counts::kept`, given back when the last copy in it
 /// and the heap's turn as the one placed in are over.
 struct Book {

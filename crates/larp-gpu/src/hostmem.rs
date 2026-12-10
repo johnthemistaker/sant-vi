@@ -480,6 +480,21 @@ fn line(groups: Option<[[u64; 4]; 2]>, passed: bool, as_info: bool) {
     if as_info {
         tracing::info!("{msg}");
         crate::mips::log_churn();
+        let (copies_reserved, copies_live) = crate::ownedslab::memory_bytes();
+        let (positions_virtual, positions_backed) = crate::sparse::memory_bytes(crate::sparse::Class::Positions);
+        let (structures_virtual, structures_backed) = crate::sparse::memory_bytes(crate::sparse::Class::Structures);
+        let (geometry_virtual, geometry_backed) = crate::sparse::memory_bytes(crate::sparse::Class::Geometry);
+        tracing::info!(
+            owned_slab_reserved_bytes = copies_reserved,
+            owned_slab_live_bytes = copies_live,
+            rt_positions_virtual_bytes = positions_virtual,
+            rt_positions_backed_bytes = positions_backed,
+            rt_structures_virtual_bytes = structures_virtual,
+            rt_structures_backed_bytes = structures_backed,
+            geometry_virtual_bytes = geometry_virtual,
+            geometry_backed_bytes = geometry_backed,
+            "backing of owned slabs and sparse pools"
+        );
     } else {
         tracing::debug!("{msg}");
     }

@@ -189,7 +189,7 @@ fn auto_category_target(asked: u64, process_budget: u64, physical: u64) -> u64 {
 /// it sees (`xmem_set_stream_budgets`). When a category is over budget,
 /// the title lowers the level caps of the lowest-priority owners in it.
 ///
-/// Keep the native total pool: it also admits loads that category fitting
+/// By default keep the native total pool: it also admits loads that category fitting
 /// cannot discard, including the resources needed to finish opening a map
 /// or phone. Lowering that pool to the card's streaming target can leave
 /// those loads retrying forever even after category caps have been lowered.
@@ -235,6 +235,40 @@ fn lower_categories() {
     );
 }
 
+/// An opt-in total admission cap calculated at initialization from the
+/// process's local DXGI budget. The arena and category budgets are independent
+/// of this additional cap. Holding the result for the run avoids moving the
+/// ceiling under streaming workers every time Windows changes the budget.
+fn total_budget(native: u64, local_budget: u64, percent: u64) -> Option<u64> {
+    if !(50..=90).contains(&percent) || local_budget == 0 {
+        return None;
+    }
+    let bytes = (u128::from(local_budget) * u128::from(percent) / 100) as u64 & !0xFFFF;
+    (bytes != 0 && bytes < native).then_some(bytes)
+}
+
+fn limit_total() {
+    let Some(percent) = std::env::var("LARP_STREAM_TOTAL_DXGI_PCT").ok().and_then(|s| s.trim().parse::<u64>().ok()) else {
+        return;
+    };
+    let t = title();
+    let local = crate::cardmem::figures().map_or(0, |f| f.system);
+    // SAFETY: open runs on the paused title init thread before the first
+    // streaming hand-out, under the same contract as lower_categories.
+    let native = unsafe { (t.budget as *const u64).read_volatile() };
+    let Some(limit) = total_budget(native, local, percent) else {
+        tracing::warn!(percent, local_bytes = local, native_bytes = native, "streamed memory: total admission cap did not apply");
+        return;
+    };
+    // SAFETY: the native pool budget is a live u64; no worker can observe
+    // a change to the limit while open is still in progress.
+    unsafe { (t.budget as *mut u64).write_volatile(limit) };
+    tracing::info!(
+        percent, local_bytes = local, native_bytes = native, limit_bytes = limit,
+        "streamed memory: total admission cap from DXGI"
+    );
+}
+
 /// Lowers category targets without restricting the admission of required loads.
 /// Returns each category's old and new budget, or None for no reduction.
 ///
@@ -271,6 +305,7 @@ pub fn open(base: usize, len: usize) {
     ARENA[1].store(pages as usize * PAGE, Relaxed);
     *state() = Some(State::new(base, pages));
     lower_categories();
+    limit_total();
     tracing::debug!(
         base = format_args!("{base:#x}"),
         len = format_args!("{:#x}", pages as usize * PAGE),
@@ -1410,13 +1445,25 @@ pub(crate) fn line(frames: f64) {
     if ARENA[1].load(Relaxed) == 0 {
         return;
     }
-    let c: [f64; COUNTS] = std::array::from_fn(|i| FRAME[i].swap(0, Relaxed) as f64 / frames);
+    let counts: [u64; COUNTS] = std::array::from_fn(|i| FRAME[i].swap(0, Relaxed));
+    let c = counts.map(|n| n as f64 / frames);
     let (counted, resting) = state().as_ref().map_or((0, 0), |s| (s.counted, s.resting.len()));
     let t = title();
     // SAFETY: the title's counters, eight bytes each in its image; read
     // without its lock, for the log.
     let (used, budget) =
         unsafe { ((t.used as *const u64).read_volatile(), (t.budget as *const u64).read_volatile()) };
+    static MEM_LOG: OnceLock<bool> = OnceLock::new();
+    if *MEM_LOG.get_or_init(|| std::env::var_os("LARP_MEM_LOG").is_some_and(|v| v == "1")) {
+        tracing::info!(
+            used_bytes = used,
+            budget_bytes = budget,
+            refused_budget = counts[REFUSED_BUDGET],
+            maps_undone = counts[REFUSED_MAPS],
+            refused_room = counts[REFUSED_ROOM],
+            "streamed memory: total pool since last frame summary"
+        );
+    }
     let mb = |b: u64| b as f64 / (1 << 20) as f64;
     let (textures, texture_bytes, texture_pages) =
         crate::texevents::placed_in(ARENA[0].load(Relaxed) as u64, ARENA[1].load(Relaxed) as u64);
@@ -1535,6 +1582,17 @@ mod tests {
             // reduced category targets. Its required loads must still fit.
             assert!(t.allows(3799 * MIB));
         });
+    }
+
+    #[test]
+    fn dxgi_cap_aligns_down_and_only_reduces_valid_native_budgets() {
+        const MIB: u64 = 1 << 20;
+        assert_eq!(total_budget(6236 * MIB, 7012 * MIB, 60), Some(4207 * MIB + 3 * 65536));
+        assert_eq!(total_budget(3977 * MIB, 7012 * MIB, 60), None);
+        assert_eq!(total_budget(6236 * MIB, 0, 60), None);
+        assert_eq!(total_budget(6236 * MIB, 7012 * MIB, 49), None);
+        assert_eq!(total_budget(6236 * MIB, 7012 * MIB, 91), None);
+        assert_eq!(total_budget(u64::MAX, u64::MAX, 90), Some((((u64::MAX as u128) * 9 / 10) as u64) & !0xFFFF));
     }
 
     #[test]

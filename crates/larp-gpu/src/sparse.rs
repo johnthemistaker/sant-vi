@@ -603,6 +603,12 @@ fn update(queue: &ID3D12CommandQueue, ops: &mut [Op]) {
     }
 }
 
+/// Virtual buffer capacity and bytes of backing currently held by its chunks.
+pub(crate) fn memory_bytes(class: Class) -> (u64, u64) {
+    let i = class as usize;
+    (RESERVED[i].load(Ordering::Relaxed), HELD[i].load(Ordering::Relaxed))
+}
+
 /// A class's counts for the ray-tracing report.
 #[cfg(feature = "diagnostics")]
 pub(crate) struct Counts {
