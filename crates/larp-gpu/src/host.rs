@@ -420,13 +420,27 @@ struct CopySpan {
 /// immutable staging memory and destinations are separate, non-aliasing
 /// buffers. The resulting copies write disjoint ranges in destination order.
 fn copy_spans(places: impl ExactSizeIterator<Item = (usize, u64, u64)>) -> Vec<CopySpan> {
-    let mut starts = Vec::with_capacity(places.len());
+    type Start = (usize, u64, usize, u64);
+    type Active = std::collections::BinaryHeap<(usize, u64)>;
+    thread_local! {
+        static SPARE: std::cell::RefCell<(Vec<Start>, Active)> = const {
+            std::cell::RefCell::new((Vec::new(), Active::new()))
+        };
+    }
+    let count = places.len();
+    let reuse = (128..=2048).contains(&count);
+    let (mut starts, mut active) = if reuse {
+        let (mut starts, active) = SPARE.take();
+        starts.reserve_exact(count);
+        (starts, active)
+    } else {
+        (Vec::with_capacity(count), Active::new())
+    };
     starts.extend(places.enumerate().filter_map(|(index, (buffer, at, len))| {
         (len != 0).then_some((buffer, at, index, at + len))
     }));
     starts.sort_unstable();
     let mut spans: Vec<CopySpan> = Vec::with_capacity(starts.len());
-    let mut active = std::collections::BinaryHeap::new();
     for buffer in starts.chunk_by(|a, b| a.0 == b.0) {
         let mut rest = buffer;
         while let Some(&(_, from, copy, to)) = rest.first() {
@@ -448,6 +462,11 @@ fn copy_spans(places: impl ExactSizeIterator<Item = (usize, u64, u64)>) -> Vec<C
             }
             rest = &rest[count..];
         }
+    }
+    if reuse {
+        starts.clear();
+        debug_assert!(active.is_empty());
+        SPARE.set((starts, active));
     }
     spans
 }
