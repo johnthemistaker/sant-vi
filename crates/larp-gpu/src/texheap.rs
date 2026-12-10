@@ -57,6 +57,20 @@ unsafe extern "C" {
     ) -> HRESULT;
     fn larp_d3d12ma_bytes(heaps: *mut c_void, all: *mut u64, taken: *mut u64);
     fn larp_d3d12ma_blocks(heaps: *mut c_void, count: *mut u64, bytes: *mut u64);
+    fn larp_d3d12ma_pool_stats(heaps: *mut c_void, stats: *mut [PoolStats; POOL_NAMES.len()]);
+}
+
+// The order of Heaps::pools in the allocator shim.
+const POOL_NAMES: [&str; 5] = ["medium", "rt_ds", "small_4k", "large", "extra_large"];
+
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
+struct PoolStats {
+    blocks: u64,
+    allocations: u64,
+    reserved_bytes: u64,
+    allocated_bytes: u64,
+    largest_free_range_bytes: u64,
 }
 
 /// Top-tier block sizes. Keep the branch's compact mode below a 10 GiB local budget.
@@ -206,6 +220,30 @@ pub(crate) fn blocks() -> Option<[u64; 3]> {
         larp_d3d12ma_bytes(allocator.raw, &mut all, &mut taken);
     }
     Some([count, pooled, all])
+}
+
+/// Detailed pool snapshots traverse the allocator's blocks. Only do it
+/// with the memory log enabled and at the cadence of that log.
+pub(crate) fn log_pool_stats() {
+    static ON: OnceLock<bool> = OnceLock::new();
+    if !*ON.get_or_init(|| std::env::var("LARP_TEXHEAP_DETAIL").as_deref() == Ok("1")) {
+        return;
+    }
+    let Some(allocator) = ALLOCATOR.get().and_then(Option::as_ref) else { return };
+    let mut stats = [PoolStats::default(); POOL_NAMES.len()];
+    // SAFETY: the allocator is live for the run; the shim fills all five entries.
+    unsafe { larp_d3d12ma_pool_stats(allocator.raw, &mut stats) };
+    for (pool, s) in POOL_NAMES.into_iter().zip(stats) {
+        tracing::info!(
+            pool,
+            blocks = s.blocks,
+            allocations = s.allocations,
+            reserved_bytes = s.reserved_bytes,
+            allocated_bytes = s.allocated_bytes,
+            largest_free_range_bytes = s.largest_free_range_bytes,
+            "texture heap pool"
+        );
+    }
 }
 
 #[cfg(test)]

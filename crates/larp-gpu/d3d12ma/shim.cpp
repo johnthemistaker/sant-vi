@@ -213,3 +213,21 @@ extern "C" void larp_d3d12ma_blocks(Heaps* heaps, UINT64* count, UINT64* bytes) 
         *bytes += s.BlockBytes;
     }
 }
+
+struct PoolStats {
+    UINT64 blocks;
+    UINT64 allocations;
+    UINT64 reserved_bytes;
+    UINT64 allocated_bytes;
+    UINT64 largest_free_range_bytes;
+};
+
+// One diagnostic snapshot per pool. The largest range is measured before alignment.
+extern "C" void larp_d3d12ma_pool_stats(Heaps* heaps, PoolStats (*stats)[5]) {
+    for (int i = 0; i < 5; ++i) {
+        D3D12MA::DetailedStatistics s = {};
+        heaps->pools[i]->CalculateStatistics(&s);
+        (*stats)[i] = {s.Stats.BlockCount, s.Stats.AllocationCount, s.Stats.BlockBytes,
+                       s.Stats.AllocationBytes, s.UnusedRangeSizeMax};
+    }
+}
