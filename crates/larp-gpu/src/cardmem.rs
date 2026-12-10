@@ -40,7 +40,7 @@
 //! What was given up is counted in every build and said with the account's
 //! line ([`line`]).
 
-use std::sync::Mutex;
+use std::sync::{LazyLock, Mutex};
 use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
 use std::time::{Duration, Instant};
 
@@ -250,21 +250,51 @@ pub(crate) fn may_place(bytes: u64) -> bool {
     let mut look = LOOK.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
     refresh_look(&mut look);
     let Some(f) = look.figures else { return true };
-    if bytes > placement_room_since(f, look.placed) {
+    if bytes > placement_room_since(f, look.placed, *SHADOW_HEADROOM) {
         return false;
     }
     look.placed += bytes;
     true
 }
 
-fn placement_room_since(f: Figures, placed: u64) -> u64 {
-    (f.budget / 10 * 8).saturating_sub(f.used.saturating_add(placed))
+/// Additional room to leave for the world and frame generation when deciding
+/// where to put title-memory mirrors. Both initial placement and promotion
+/// of read-only mirrors use this line.
+static SHADOW_HEADROOM: LazyLock<u64> = LazyLock::new(|| {
+    let bytes = std::env::var("LARP_SHADOW_HEADROOM_MB")
+        .ok()
+        .and_then(|s| s.trim().parse::<u64>().ok())
+        .and_then(|mb| mb.checked_mul(1 << 20))
+        .unwrap_or(0);
+    if bytes != 0 {
+        tracing::info!(mib = bytes >> 20, "card memory: additional title-mirror placement headroom");
+    }
+    bytes
+});
+
+fn placement_room_since(f: Figures, placed: u64, headroom: u64) -> u64 {
+    (f.budget / 10 * 8).saturating_sub(f.used.saturating_add(placed).saturating_add(headroom))
 }
 
 fn placement_room() -> u64 {
     let mut look = LOOK.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
     refresh_look(&mut look);
-    look.figures.map_or(0, |f| placement_room_since(f, look.placed))
+    look.figures.map_or(0, |f| placement_room_since(f, look.placed, *SHADOW_HEADROOM))
+}
+
+#[cfg(test)]
+mod placement_tests {
+    use super::{Figures, placement_room_since};
+
+    #[test]
+    fn extra_headroom_limits_initial_placement_and_promotion() {
+        let mib = 1 << 20;
+        let f = Figures { budget: 7000 * mib, system: 7000 * mib, used: 4500 * mib };
+        assert_eq!(placement_room_since(f, 100 * mib, 0), 1000 * mib);
+        assert_eq!(placement_room_since(f, 100 * mib, 768 * mib), 232 * mib);
+        assert_eq!(placement_room_since(f, 100 * mib, 1024 * mib), 0);
+        assert_eq!(placement_room_since(f, u64::MAX, u64::MAX), 0);
+    }
 }
 
 /// Whether the host copies of the title's alias pool share memory as the
