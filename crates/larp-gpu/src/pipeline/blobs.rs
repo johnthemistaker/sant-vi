@@ -156,6 +156,9 @@ pub(crate) fn save_created() {
         Some(Err(e)) => tracing::warn!(error = %e, "pipeline creations: the list for the next start is not saved"),
         _ => {}
     }
+    if let Err(error) = super::slow::save() {
+        tracing::warn!(%error, "pipeline: slow graphics list not saved");
+    }
 }
 
 /// The option of vkd3d-proton's `VKD3D_CONFIG` that has it keep compiled
@@ -900,7 +903,7 @@ pub(crate) fn save_soon() {
         return;
     }
     let written = COUNTS.written.load(Relaxed);
-    if !super::created::waiting() && WRITTEN.load(Relaxed) == written {
+    if !super::created::waiting() && !super::slow::dirty() && WRITTEN.load(Relaxed) == written {
         return;
     }
     LAST.store(now, Relaxed);
