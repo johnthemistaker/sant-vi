@@ -5944,11 +5944,10 @@ impl State {
             built.entries.clear();
             built.bytes.clear();
             let count = tablefill::entries(described, &mut built.entries)?;
-            const SHAPE: u32 = tablefill::INDEX | 3 << tablefill::CLASS_SHIFT;
             let from_before = from_before
                 && count == built.count
                 && built.entries.len() == built.before.len()
-                && built.entries.iter().zip(&built.before).all(|(e, old)| (e ^ old) & SHAPE == 0);
+                && tablefill::shape(&built.entries, &built.before);
             if !from_before {
                 built.words.clear();
                 built.words.resize(count.max(1) as usize, host.title_null());

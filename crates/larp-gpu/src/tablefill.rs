@@ -169,6 +169,21 @@ pub(crate) fn entries(described: Described, out: &mut Vec<u32>) -> Option<u32> {
     Some(count)
 }
 
+/// Compares the decoded table shape, ignoring ownership bits from the old fill.
+#[inline]
+pub(crate) fn shape(entries: &[u32], before: &[u32]) -> bool {
+    const SHAPE: u32 = INDEX | 3 << CLASS_SHIFT;
+    debug_assert_eq!(entries.len(), before.len());
+    let (left, left_tail) = entries.as_chunks::<8>();
+    let (right, right_tail) = before.as_chunks::<8>();
+    // Check blocks without a branch per word, while retaining an early
+    // exit at the first different block and for the small scalar tail.
+    left.iter().zip(right).all(|(a, b)| {
+        let differences = a.iter().zip(b).fold(0, |acc, (a, b)| acc | (a ^ b));
+        differences & SHAPE == 0
+    }) && left_tail.iter().zip(right_tail).all(|(a, b)| (a ^ b) & SHAPE == 0)
+}
+
 /// The malformed layout path compacts the valid entries in the same order.
 #[cold]
 fn append_valid_entries(layout: u64, count: u32, runs: [usize; 3], out: &mut Vec<u32>) {
