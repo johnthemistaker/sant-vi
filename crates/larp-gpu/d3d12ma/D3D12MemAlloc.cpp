@@ -5817,6 +5817,8 @@ public:
     HRESULT CreateMinBlocks();
     bool IsEmpty();
 
+    UINT64 TrimEmptyBlock();
+
     HRESULT Allocate(
         UINT64 size,
         UINT64 alignment,
@@ -8692,6 +8694,37 @@ HRESULT BlockVector::Allocate(
     return hr;
 }
 
+UINT64 BlockVector::TrimEmptyBlock()
+{
+    NormalBlock* removed = NULL;
+    UINT64 bytes = 0;
+    {
+        MutexLockWrite lock(m_Mutex, m_hAllocator->UseMutex());
+        if (m_Blocks.size() <= m_MinBlockCount)
+            return 0;
+        for (size_t i = m_Blocks.size(); i > 0; --i)
+        {
+            NormalBlock* block = m_Blocks[i - 1];
+            if (block->m_pMetadata->IsEmpty())
+            {
+                removed = block;
+                bytes = block->m_pMetadata->GetSize();
+                m_Blocks.remove(i - 1);
+                break;
+            }
+        }
+        if (removed != NULL)
+        {
+            m_HasEmptyBlock = false;
+            for (size_t i = 0; i < m_Blocks.size(); ++i)
+                m_HasEmptyBlock |= m_Blocks[i]->m_pMetadata->IsEmpty();
+        }
+    }
+    if (removed != NULL)
+        D3D12MA_DELETE(m_hAllocator->GetAllocs(), removed);
+    return bytes;
+}
+
 void BlockVector::Free(Allocation* hAllocation)
 {
     NormalBlock* pBlockToDelete = NULL;
@@ -10155,6 +10188,12 @@ void Pool::GetStatistics(Statistics* pStats)
     D3D12MA_ASSERT(pStats);
     D3D12MA_DEBUG_GLOBAL_MUTEX_LOCK
     m_Pimpl->GetStatistics(*pStats);
+}
+
+UINT64 Pool::TrimEmptyBlock()
+{
+    D3D12MA_DEBUG_GLOBAL_MUTEX_LOCK
+    return m_Pimpl->GetBlockVector()->TrimEmptyBlock();
 }
 
 void Pool::CalculateStatistics(DetailedStatistics* pStats)

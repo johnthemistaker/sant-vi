@@ -231,3 +231,10 @@ extern "C" void larp_d3d12ma_pool_stats(Heaps* heaps, PoolStats (*stats)[5]) {
                        s.Stats.AllocationBytes, s.UnusedRangeSizeMax};
     }
 }
+
+extern "C" UINT64 larp_d3d12ma_trim_empty_blocks(Heaps* heaps) {
+    UINT64 bytes = 0;
+    for (D3D12MA::Pool* pool : heaps->pools)
+        bytes += pool->TrimEmptyBlock();
+    return bytes;
+}
