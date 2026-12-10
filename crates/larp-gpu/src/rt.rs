@@ -2860,6 +2860,25 @@ fn fast_trace_flags(top: bool, flags: u32) -> u32 {
     }
 }
 
+/// An in-place update retains the full build's compactability and size
+/// record. The D3D12 update still omits ALLOW_COMPACTION and its query.
+fn compactable_after_build(compactable: bool, updating: bool, previous: bool) -> bool {
+    compactable || (updating && previous)
+}
+
+#[cfg(test)]
+mod compaction_tests {
+    use super::compactable_after_build;
+
+    #[test]
+    fn in_place_update_retains_the_previous_builds_compactability() {
+        assert!(compactable_after_build(true, false, false));
+        assert!(compactable_after_build(false, true, true));
+        assert!(!compactable_after_build(false, true, false));
+        assert!(!compactable_after_build(false, false, true));
+    }
+}
+
 /// D3D12 inputs of a structure: `count` instances at `instances` for a top level, `geometries`
 /// for a bottom level. The prebuild and the build make theirs here.
 fn host_inputs(
@@ -3580,8 +3599,12 @@ fn record_jobs(ready: &Ready, l: &HostList, mut jobs: Vec<Job>, rehydrate: bool)
             if updating && m.get(&job.dest).is_some_and(Structure::resized) {
                 C[C_UPDATE_RESIZED].fetch_add(1, Ordering::Relaxed);
             }
-            let (compacted, updated) =
-                if updating { (m.get(&job.dest).and_then(|s| s.compacted.clone()), slot) } else { (slot, None) };
+            let (compacted, updated, previous_compactable) = if updating {
+                let previous = m.get(&job.dest);
+                (previous.and_then(|s| s.compacted.clone()), slot, previous.is_some_and(|s| s.compactable))
+            } else {
+                (slot, None, false)
+            };
             put(
                 m,
                 job.dest,
@@ -3596,7 +3619,7 @@ fn record_jobs(ready: &Ready, l: &HostList, mut jobs: Vec<Job>, rehydrate: bool)
                     holds,
                     range,
                     ranges,
-                    compactable,
+                    compactable: compactable_after_build(compactable, updating, previous_compactable),
                     compacted,
                     updated,
                 },
