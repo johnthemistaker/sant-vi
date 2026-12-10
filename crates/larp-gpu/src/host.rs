@@ -13540,6 +13540,20 @@ impl Meter {
     fn intervals_line(&mut self) {
         let mut times = std::mem::take(&mut self.intervals);
         if times.len() >= 2 {
+            static RAW: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+            if *RAW.get_or_init(|| std::env::var_os("LARP_TITLE_PRESENT_RAW").is_some_and(|v| v == "1"))
+                && let Some(end) = self.presented
+            {
+                let began = std::time::Instant::now();
+                let wall = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap_or_default();
+                let end_unix_us = wall.saturating_sub(began.saturating_duration_since(end)).as_micros() as u64;
+                tracing::info!(end_unix_us, samples_us = ?times, "title present intervals raw");
+                tracing::info!(
+                    end_unix_us,
+                    export_us = began.elapsed().as_micros() as u64,
+                    "title present intervals export cost"
+                );
+            }
             let mut steps: Vec<u32> = times.windows(2).map(|w| w[0].abs_diff(w[1])).collect();
             times.sort_unstable();
             steps.sort_unstable();
