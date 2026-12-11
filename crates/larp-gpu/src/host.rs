@@ -2750,6 +2750,7 @@ unsafe impl Send for Chunk {}
 /// bytes), the one in use and the bytes used in it.
 #[derive(Default)]
 struct Scratch {
+    table_writes: table_page::Writes,
     chunks: Vec<(Chunk, u64)>,
     current: usize,
     used: u64,
@@ -11123,6 +11124,12 @@ impl HostList {
     }
 
     fn prepare_close(&self) {
+        if self.has_dirty(DIRTY_SCRATCH) && table_page::staged() {
+            // SAFETY: all table recording has finished, the list still owns the
+            // chunks, and even a deferred native close passes here before parking.
+            let mut s=self.scratch.lock().unwrap_or_else(|e| e.into_inner());
+            unsafe{ s.table_writes.flush(); }
+        }
         crate::query::close(self);
         self.card_budget_out();
         // The fills held for the close (`crate::fillclose`), on the thread
@@ -11292,6 +11299,7 @@ impl HostList {
         }
         if dirty & DIRTY_SCRATCH != 0 {
             let mut scratch = self.scratch.lock().unwrap_or_else(|e| e.into_inner());
+            scratch.table_writes.reset();
             (scratch.current, scratch.used) = (0, 0);
             // Every submission of the list has run: nothing reads its
             // scratch memory any more, and the next list to ask takes it.
@@ -12261,7 +12269,12 @@ impl HostList {
         let granted = table_page::grant(len, s.chunks[s.current].1 - at, paged);
         s.used = at + granted;
         let place = place.then(|| (lent(&s.chunks[s.current].0.buffer), at));
-        Some((place, gpu + at, (data + at as usize) as *mut u8, granted))
+        let mut address = data + at as usize;
+        if paged && len<=128 && table_page::staged() {
+            // SAFETY: the entire grant came from this chunk, solely for these tables.
+            address=unsafe{ s.table_writes.reserve(address,granted) };
+        }
+        Some((place, gpu + at, address as *mut u8, granted))
     }
 
     /// The bytes of scratch chunks the list holds now (after a reset:
