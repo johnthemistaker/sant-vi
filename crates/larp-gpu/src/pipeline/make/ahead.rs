@@ -177,6 +177,7 @@ fn load() -> Option<Plan> {
 pub(super) struct Slot {
     rank: usize,
     queued: AtomicBool,
+    started: AtomicBool,
     value: Mutex<Option<Box<HostPipeline>>>,
 }
 pub(super) fn attach(p: &mut Pending) {
@@ -190,6 +191,7 @@ pub(super) fn attach(p: &mut Pending) {
         p.ahead = Some(Box::new(Slot {
             rank,
             queued: AtomicBool::new(false),
+            started: AtomicBool::new(false),
             value: Mutex::new(None),
         }));
     }
@@ -225,6 +227,12 @@ pub(in crate::pipeline) fn stop() {
     }
 }
 
+// A predicted key still in the queue is a miss too. If the caller got to
+// it first, prioritize the foreground burst until there is idle time again.
+fn missed(slot: Option<&Slot>) -> bool {
+    slot.is_none_or(|s| !s.started.load(Ordering::Acquire))
+}
+
 // Called once per first ask. The stored order is the order of demand,
 // including disk hits. Speculation never trains itself.
 pub(super) fn note(p: &Pending) -> Option<Unexpected> {
@@ -234,7 +242,7 @@ pub(super) fn note(p: &Pending) -> Option<Unexpected> {
             h.push(p.key.clone());
             plan.dirty.store(true, Ordering::Release);
         }
-        if p.ahead.is_none() && !plan.ranks.is_empty() && open() {
+        if !plan.ranks.is_empty() && open() && missed(p.ahead.as_deref()) {
             plan.pace.enter();
             return Some(Unexpected(plan));
         }
@@ -353,6 +361,7 @@ pub(super) fn run(p: &Arc<Pending>) {
     if p.asked.load(Ordering::Relaxed) != u64::MAX || !open() {
         return;
     }
+    slot.started.store(true, Ordering::Release);
     plan.tried.fetch_add(1, Ordering::Relaxed);
     let start = Instant::now();
     let (made, passed) = probe(|| {
@@ -436,6 +445,20 @@ pub(in crate::pipeline) fn save() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn prediction_that_did_not_start_does_not_count_as_coverage() {
+        let slot = Slot {
+            rank: 5,
+            queued: AtomicBool::new(true),
+            started: AtomicBool::new(false),
+            value: Mutex::new(None),
+        };
+        assert!(missed(None));
+        assert!(missed(Some(&slot)));
+        slot.started.store(true, Ordering::Release);
+        assert!(!missed(Some(&slot)));
+    }
 
     #[test]
     fn unexpected_requests_stop_starts_until_the_last_one_finishes() {
