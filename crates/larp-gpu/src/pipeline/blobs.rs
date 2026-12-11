@@ -154,6 +154,7 @@ fn vkd3d_host() -> Option<&'static str> {
 pub(crate) fn save_created() {
     static CREATED_SAVE_LOCK: Mutex<()> = Mutex::new(());
     let _guard = CREATED_SAVE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    super::make::ahead::save();
     match super::created::save() {
         Some(Ok((new, listed))) if new > 0 => {
             tracing::debug!(new, listed, "pipeline creations: listed for the next start")
@@ -610,7 +611,7 @@ pub(crate) fn pipeline(
     kind: &str,
     create: impl Fn(Option<&[u8]>) -> windows::core::Result<ID3D12PipelineState>,
 ) -> windows::core::Result<ID3D12PipelineState> {
-    if kind != "compute" && pass_over_if_on_disk(name) {
+    if (kind != "compute" || super::make::ahead::probing()) && pass_over_if_on_disk(name) {
         return Err(windows::core::Error::from(windows::Win32::Foundation::E_ABORT));
     }
     let kind = KINDS.iter().position(|&k| k == kind).unwrap_or(KINDS.len() - 1);
@@ -798,7 +799,7 @@ pub(crate) fn waits_for_room() {
 
 /// How long this thread's blobs wait for room ([`waits_for_room`]).
 fn room_patience() -> Duration {
-    if WAITS_FOR_ROOM.get() { ROOM_PATIENCE } else { Duration::ZERO }
+    if WAITS_FOR_ROOM.get() && !super::make::ahead::probing() { ROOM_PATIENCE } else { Duration::ZERO }
 }
 
 /// What the writers' queue may hold: an eighth of the commit headroom
@@ -1061,7 +1062,7 @@ pub(crate) fn save_soon() {
         return;
     }
     let written = COUNTS.written.load(Relaxed);
-    if !super::created::waiting() && WRITTEN.load(Relaxed) == written {
+    if !super::make::ahead::dirty() && !super::created::waiting() && WRITTEN.load(Relaxed) == written {
         return;
     }
     LAST.store(now, Relaxed);

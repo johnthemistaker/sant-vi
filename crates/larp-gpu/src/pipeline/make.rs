@@ -34,6 +34,8 @@ use std::sync::atomic::{AtomicBool, AtomicU8, AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Arc, Condvar, Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
+pub(super) mod ahead;
+
 use super::Shader;
 use super::host::{GraphicsState, HostPipeline};
 
@@ -43,6 +45,7 @@ pub(crate) struct Pending {
     pub(crate) graphics: Option<Box<GraphicsState>>,
     queue_state: AtomicU8,
     made: OnceLock<Option<HostPipeline>>,
+    ahead: Option<Box<ahead::Slot>>,
     /// What identifies it across runs (shader containers and state).
     key: String,
     /// The frame a draw or dispatch first asked for it in ([`first_ask`]).
@@ -74,6 +77,7 @@ impl Pending {
             graphics,
             queue_state: AtomicU8::new(NOT_QUEUED),
             made: OnceLock::new(),
+            ahead: None,
             key,
             asked: AtomicU64::new(u64::MAX),
             warmed: AtomicBool::new(false),
@@ -92,6 +96,7 @@ impl Pending {
             graphics: None,
             queue_state: AtomicU8::new(NOT_QUEUED),
             made: OnceLock::new(),
+            ahead: None,
             key: quad_key(&base.key),
             asked: AtomicU64::new(u64::MAX),
             warmed: AtomicBool::new(false),
@@ -117,7 +122,9 @@ impl Pending {
         if self.made.get().is_some() {
             return;
         }
-        let host = || match &self.base {
+        // A private success becomes visible at precisely the ordinary
+        // demand publication point, with the original lifetime.
+        let host = || ahead::take(self).or_else(|| match &self.base {
             None => HostPipeline::new(&self.shaders, self.graphics.as_deref(), false),
             Some(base) => {
                 let made = HostPipeline::new(&self.shaders, base.graphics.as_deref(), true);
@@ -128,7 +135,7 @@ impl Pending {
                 }
                 made
             }
-        };
+        });
         // A graphics pipeline nothing has asked for is made only for its
         // blob (released below), so not at all when its blob is there
         // already (`super::blobs::unless_on_disk`): at a start after the
@@ -384,10 +391,12 @@ pub(crate) fn ready(p: &Arc<Pending>) -> Option<&HostPipeline> {
     let frame = crate::frame::current();
     if p.asked.load(Ordering::Relaxed) == u64::MAX
         && p.asked.compare_exchange(u64::MAX, frame, Ordering::Relaxed, Ordering::Relaxed).is_ok()
-        && let Some(base) = &p.base
     {
-        // The next start makes the variant with its pipeline ([`listed`]).
-        super::created::note_quad(&base.key);
+        if let Some(base) = &p.base {
+            super::created::note_quad(&base.key);
+        } else {
+            ahead::note(p);
+        }
     }
     start(p, REQUESTED);
     if p.shaders.iter().any(|shader| shader.cull) {
@@ -945,14 +954,18 @@ fn lazy_pipelines() -> bool {
 
 /// At the title's creation of a pipeline: the one with its key, queued for
 /// the workers. The first creation starts the listed ones ([`listed`]).
-pub(crate) fn created(p: Pending) -> Arc<Pending> {
-    if !lazy_pipelines() {
+pub(crate) fn created(mut p: Pending) -> Arc<Pending> {
+    if lazy_pipelines() {
+        ahead::attach(&mut p);
+    } else {
         static LISTED: std::sync::Once = std::sync::Once::new();
         LISTED.call_once(listed);
     }
     CREATED[usize::from(p.computes())].fetch_add(1, Ordering::Relaxed);
     let p = shared(p);
-    if !lazy_pipelines() {
+    if lazy_pipelines() {
+        ahead::offer(&p);
+    } else {
         queue(&p);
     }
     p
@@ -1230,6 +1243,9 @@ const MAKING: u8 = 3;
 const GRAPHICS_SCAN: usize = 256;
 
 struct Queue {
+    // A separate lane. Never counted by WAITING or waited on by the load barrier.
+    ahead: std::collections::BTreeMap<usize, Arc<Pending>>,
+    ahead_active: usize,
     /// Compute pipelines, made ahead of the graphics variants: the slowest
     /// to make start with every worker free, not as the last few.
     compute_queued: VecDeque<Arc<Pending>>,
@@ -1246,6 +1262,8 @@ struct Queue {
 impl Queue {
     const fn new() -> Self {
         Self {
+            ahead: std::collections::BTreeMap::new(),
+            ahead_active: 0,
             compute_queued: VecDeque::new(),
             queued: VecDeque::new(),
             requested: VecDeque::new(),
@@ -1388,7 +1406,12 @@ fn in_world_requested_cap() -> usize {
     })
 }
 
-fn next(worker: usize) -> Arc<Pending> {
+enum Job {
+    Normal(Arc<Pending>),
+    Ahead(Arc<Pending>),
+}
+
+fn next(worker: usize) -> Job {
     let mut queue = QUEUE.lock().unwrap_or_else(|e| e.into_inner());
     let cap = in_world_worker_cap();
     let req_cap = in_world_requested_cap();
@@ -1404,7 +1427,23 @@ fn next(worker: usize) -> Arc<Pending> {
             None
         };
         if let Some(p) = popped {
-            return p;
+            return Job::Normal(p);
+        }
+        if worker < cap.min(ahead::LANES) && !queue.ahead.is_empty() {
+            if ahead::open() {
+                if !ahead::device_available() {
+                    // No device initialization from a speculative thread.
+                    queue = AVAILABLE.wait_timeout(queue, Duration::from_millis(50))
+                        .unwrap_or_else(|e| e.into_inner()).0;
+                    continue;
+                }
+                if let Some((_, p)) = queue.ahead.pop_first() {
+                    queue.ahead_active += 1;
+                    return Job::Ahead(p);
+                }
+            } else {
+                queue.ahead.clear();
+            }
         }
         queue = AVAILABLE.wait(queue).unwrap_or_else(|e| e.into_inner());
     }
@@ -1812,7 +1851,14 @@ fn workers() -> bool {
                     sync_worker_priority(bulk_building(), &mut current_bulk);
                     loop {
                         let asked = Instant::now();
-                        let p = next(i);
+                        let p = match next(i) {
+                            Job::Normal(p) => p,
+                            Job::Ahead(p) => {
+                                sync_worker_priority(false, &mut current_bulk);
+                                ahead::run(&p);
+                                continue;
+                            }
+                        };
                         let bulk = bulk_building();
                         sync_worker_priority(bulk, &mut current_bulk);
                         if !bulk {

@@ -113,6 +113,7 @@ fn inputs() {
         }
     });
 }
+static ADAPTER: OnceLock<IDXGIAdapter3> = OnceLock::new();
 static BYTECODE: OnceLock<Vec<Vec<u8>>> = OnceLock::new();
 static DRIVER: AtomicU64 = AtomicU64::new(0);
 static FRONT: AtomicU64 = AtomicU64::new(0);
@@ -246,6 +247,19 @@ fn fixture(salt: u32, rounds: usize) -> Fixture {
         }
     }
 }
+pub(super) fn memory_for_probe() -> Option<crate::cardmem::Figures> {
+    if param("SANT_PRESSURE", 0) > 0 {
+        return None;
+    }
+    // Test device only. The title host and its driver profile are never initialized.
+    let [used, _, budget] = memory(ADAPTER.get()?);
+    Some(crate::cardmem::Figures {
+        used,
+        budget,
+        system: budget,
+    })
+}
+
 pub(super) fn standalone() -> bool {
     FIX.get().is_some()
 }
@@ -359,6 +373,7 @@ fn pending(i: usize) -> Pending {
             cull: false,
             container: bytecode,
             builder_spilled: OnceLock::new(),
+            translation_gate: std::sync::Mutex::new(()),
             translated: OnceLock::new(),
             unreplaced: OnceLock::new(),
             quad: OnceLock::new(),
@@ -469,6 +484,7 @@ fn replay() {
         let d = &f.device;
         let factory: IDXGIFactory4 = CreateDXGIFactory2(DXGI_CREATE_FACTORY_FLAGS(0)).unwrap();
         let adapter: IDXGIAdapter3 = factory.EnumAdapterByLuid(d.GetAdapterLuid()).unwrap();
+        ADAPTER.set(adapter.clone()).unwrap();
         let desc = adapter.GetDesc1().unwrap();
         println!(
             "adapter={}",

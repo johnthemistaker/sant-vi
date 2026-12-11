@@ -65,6 +65,7 @@ pub(crate) struct Shader {
     container: Vec<u8>,
     /// Cached [`Shader::is_builder_spilled`] result (#1700).
     builder_spilled: OnceLock<bool>,
+    translation_gate: Mutex<()>,
     translated: OnceLock<Option<Translated>>,
     /// Pure translation without `shader_replace`, made only if D3D12 refuses a
     /// pipeline that used a shader replacement.
@@ -115,6 +116,7 @@ fn shader(stage: &'static str, bytes: &[u8]) -> Arc<Shader> {
                 cull: crate::cullfirst::on() && crate::cullfirst::of_container(stage, bytes),
                 container: bytes.to_vec(),
                 builder_spilled: OnceLock::new(),
+                translation_gate: std::sync::Mutex::new(()),
                 translated: OnceLock::new(),
                 unreplaced: OnceLock::new(),
                 quad: OnceLock::new(),
@@ -182,6 +184,10 @@ impl Shader {
     #[cold]
     #[inline(never)]
     fn translated_slow(&self) -> Option<&Translated> {
+        // A failed probe leaves the cell empty. Serialize its initialization
+        // with other pipelines using this stage so a cold shader never gets
+        // two concurrent cache writers. A hit still only reads the OnceLock.
+        let _gate = self.translation_gate.lock().unwrap_or_else(|e| e.into_inner());
         timed(
             &self.translated,
             || {
@@ -431,6 +437,17 @@ fn timed(cell: &OnceLock<Option<Translated>>, init: impl FnOnce() -> Option<Tran
         return t.as_ref();
     }
     let began = std::time::Instant::now();
+    // Speculation must never cache a negative translation. Normal requests
+    // keep negative caching. Only plain stages are probed (no quad or
+    // replacement fallback), serialized by the shader's translation_gate.
+    if make::ahead::probing() {
+        let result = init();
+        if result.is_some() {
+            let _ = cell.set(result);
+        }
+        TRANSLATION_NS[0].fetch_add(began.elapsed().as_nanos() as u64, std::sync::atomic::Ordering::Relaxed);
+        return cell.get().and_then(Option::as_ref);
+    }
     let mut made_here = false;
     let t = cell.get_or_init(|| {
         made_here = true;
@@ -490,6 +507,7 @@ pub(crate) fn quad_mask_stage(first: &Shader) -> Option<Arc<Shader>> {
         cull: false,
         container: Vec::new(),
         builder_spilled: OnceLock::new(),
+        translation_gate: std::sync::Mutex::new(()),
         translated,
         unreplaced: OnceLock::new(),
         quad: OnceLock::new(),
@@ -1090,10 +1108,16 @@ pub(crate) fn prepare_host() {
     blobs::prepare_host();
 }
 
+/// Stop admitting guesses when the title is rendering its world.
+pub(crate) fn end_pipeline_lookahead() {
+    make::ahead::stop();
+}
+
 /// At the end of a run: the pipelines' blobs still queued are written
 /// (`blobs::end`), and the title's creations the lists on disk lack
 /// (`created::save`).
 pub fn save_pipeline_cache() {
+    make::ahead::shutdown();
     blobs::end();
     blobs::save_created();
 }

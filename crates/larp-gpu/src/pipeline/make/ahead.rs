@@ -1,0 +1,455 @@
+//! Predict expensive first uses without putting speculative jobs in the
+//! title's completion count. A hint is only a vote for a *live creation*.
+//! It contains neither a host description nor a blob name. All driver/cache
+//! identity decisions are still made by HostPipeline::new and blobs::pipeline.
+use super::{
+    Arc, AtomicBool, AtomicU64, Duration, HostPipeline, Instant, Mutex, OnceLock, Ordering, Pending,
+};
+use std::{
+    collections::HashMap,
+    io::{self, Read, Write},
+    path::Path,
+};
+
+const FILE: &str = "first-use-v1.txt";
+const MAX_HINTS: usize = 4096;
+const MAX_BYTES: u64 = 128 + 33 * MAX_HINTS as u64;
+const KEEP: usize = 64;
+const WINDOW: Duration = Duration::from_secs(90);
+pub(super) const LANES: usize = 2;
+
+struct Plan {
+    start: Instant,
+    ranks: HashMap<String, usize>,
+    previous: Vec<String>,
+    history: Mutex<Vec<String>>,
+    dirty: AtomicBool,
+    closed: AtomicBool,
+    shelf: Mutex<Vec<Arc<Pending>>>,
+    tried: AtomicU64,
+    skipped: AtomicU64,
+    built: AtomicU64,
+    failed: AtomicU64,
+    taken: AtomicU64,
+    elapsed_us: AtomicU64,
+}
+static PLAN: OnceLock<Option<Plan>> = OnceLock::new();
+
+fn plan() -> Option<&'static Plan> {
+    PLAN.get().and_then(Option::as_ref)
+}
+
+fn read(path: &Path) -> Option<Vec<String>> {
+    let mut data = String::new();
+    std::fs::File::open(path)
+        .ok()?
+        .take(MAX_BYTES + 1)
+        .read_to_string(&mut data)
+        .ok()?;
+    if data.len() as u64 > MAX_BYTES {
+        return None;
+    }
+    let (header, body) = data.split_once('\n')?;
+    if !body.ends_with('\n')
+        || header.strip_prefix("VIAHEAD1 ")? != blake3::hash(body.as_bytes()).to_hex().as_str()
+    {
+        return None;
+    }
+    let mut keys = Vec::new();
+    for k in body.lines() {
+        if keys.len() == MAX_HINTS || k.len() != 32 || !k.bytes().all(|c| c.is_ascii_hexdigit()) {
+            return None;
+        }
+        keys.push(k.to_owned());
+    }
+    Some(keys)
+}
+
+fn write(path: &Path, keys: &[String]) -> io::Result<()> {
+    let body = keys.join("\n") + "\n";
+    let tmp = path.with_extension(format!("{}.tmp", std::process::id()));
+    let mut file = std::fs::File::create(&tmp)?;
+    writeln!(file, "VIAHEAD1 {}", blake3::hash(body.as_bytes()).to_hex())?;
+    file.write_all(body.as_bytes())?;
+    file.sync_data()?;
+    drop(file);
+    std::fs::rename(tmp, path)
+}
+
+fn merge(recent: &[String], previous: &[String]) -> (Vec<String>, HashMap<String, usize>) {
+    let mut rank = HashMap::new();
+    let mut ordered = Vec::new();
+    for k in recent.iter().chain(previous) {
+        if !rank.contains_key(k) {
+            rank.insert(k.clone(), ordered.len());
+            ordered.push(k.clone());
+            if ordered.len() == MAX_HINTS {
+                break;
+            }
+        }
+    }
+    (ordered, rank)
+}
+
+fn load() -> Option<Plan> {
+    if !super::wait_all_graphics() || std::env::var_os("LARP_PSO_AHEAD").is_some_and(|v| v == "0") {
+        return None;
+    }
+    let dir = super::super::blobs::dir()?;
+    let start = Instant::now();
+    let learned = read(&dir.join(FILE)).unwrap_or_default();
+    let seed = std::env::var_os("LARP_PSO_SEED")
+        .and_then(|file| {
+            let keys = read(Path::new(&file));
+            if keys.is_none() {
+                tracing::warn!("pipeline ahead: ignored invalid or unavailable seed");
+            }
+            keys
+        })
+        .unwrap_or_default();
+    let (previous, ranks) = merge(&learned, &seed);
+    tracing::info!(
+        learned = learned.len(),
+        seed = seed.len(),
+        distinct = ranks.len(),
+        lanes = LANES,
+        keep = KEEP,
+        load_us = start.elapsed().as_micros() as u64,
+        "pipeline ahead: live lazy creations only"
+    );
+    Some(Plan {
+        start,
+        ranks,
+        previous,
+        history: Mutex::new(Vec::new()),
+        dirty: AtomicBool::new(false),
+        closed: AtomicBool::new(false),
+        shelf: Mutex::new(Vec::new()),
+        tried: AtomicU64::new(0),
+        skipped: AtomicU64::new(0),
+        built: AtomicU64::new(0),
+        failed: AtomicU64::new(0),
+        taken: AtomicU64::new(0),
+        elapsed_us: AtomicU64::new(0),
+    })
+}
+
+/// Only matched creations pay for a per-key gate. No raw pointers, command
+/// lists or GPU resources other than an unsubmitted PSO and its root.
+pub(super) struct Slot {
+    rank: usize,
+    queued: AtomicBool,
+    value: Mutex<Option<Box<HostPipeline>>>,
+}
+pub(super) fn attach(p: &mut Pending) {
+    let Some(plan) = PLAN.get_or_init(load).as_ref() else {
+        return;
+    };
+    if plan.closed.load(Ordering::Relaxed) {
+        return;
+    }
+    if let Some(&rank) = plan.ranks.get(p.key()) {
+        p.ahead = Some(Box::new(Slot {
+            rank,
+            queued: AtomicBool::new(false),
+            value: Mutex::new(None),
+        }));
+    }
+}
+pub(super) fn offer(p: &Arc<Pending>) {
+    let Some(slot) = &p.ahead else { return };
+    if slot.queued.swap(true, Ordering::Relaxed)
+        || p.shaders.is_empty()
+        || super::super::skipped_shader(&p.shaders).is_some()
+        || !super::workers()
+    {
+        return;
+    }
+    let mut q = super::QUEUE.lock().unwrap_or_else(|e| e.into_inner());
+    if !open() {
+        return;
+    }
+    q.ahead.insert(slot.rank, p.clone());
+    // notify_one can repeatedly wake a worker above the in-world cap.
+    if q.ahead.len() <= LANES {
+        super::AVAILABLE.notify_all();
+    }
+}
+
+pub(super) fn open() -> bool {
+    plan().is_some_and(|p| !p.closed.load(Ordering::Acquire) && p.start.elapsed() < WINDOW)
+}
+pub(in crate::pipeline) fn stop() {
+    if let Some(p) = plan()
+        && !p.closed.swap(true, Ordering::AcqRel)
+    {
+        p.dirty.store(true, Ordering::Release);
+    }
+}
+
+// Called once per first ask. The stored order is the order of demand,
+// including disk hits. Speculation never trains itself.
+pub(super) fn note(p: &Pending) {
+    if p.base.is_some() {
+        return;
+    }
+    if let Some(plan) = plan() {
+        let mut h = plan.history.lock().unwrap_or_else(|e| e.into_inner());
+        if h.len() < MAX_HINTS {
+            h.push(p.key.clone());
+            plan.dirty.store(true, Ordering::Release);
+        }
+    }
+}
+pub(in crate::pipeline) fn dirty() -> bool {
+    plan().is_some_and(|p| p.dirty.load(Ordering::Acquire))
+}
+
+thread_local! {
+    static PROBE: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+pub(in crate::pipeline) fn probing() -> bool {
+    PROBE.get()
+}
+fn probe<T>(work: impl FnOnce() -> T) -> T {
+    struct Guard;
+    impl Drop for Guard {
+        fn drop(&mut self) {
+            PROBE.set(false)
+        }
+    }
+    PROBE.set(true);
+    let _guard = Guard;
+    work()
+}
+
+pub(super) fn device_available() -> bool {
+    #[cfg(test)]
+    if super::super::replay::standalone() {
+        return true;
+    }
+    crate::host::device_ready() && super::HEARTBEAT.load(Ordering::Relaxed) != 0
+}
+
+static DRAINED: std::sync::Condvar = std::sync::Condvar::new();
+struct Active;
+impl Drop for Active {
+    fn drop(&mut self) {
+        let mut q = super::QUEUE.lock().unwrap_or_else(|e| e.into_inner());
+        q.ahead_active -= 1;
+        if q.ahead_active == 0 {
+            DRAINED.notify_all();
+        }
+    }
+}
+
+/// A console close has a deadline. Never extend the gameplay load barrier.
+/// Only final shutdown gives running probes a bounded chance to enqueue
+/// their blobs before the ordinary writer flush.
+pub(in crate::pipeline) fn shutdown() {
+    if plan().is_none() {
+        return;
+    }
+    stop();
+    let mut q = super::QUEUE.lock().unwrap_or_else(|e| e.into_inner());
+    q.ahead.clear();
+    let (q, _) = DRAINED
+        .wait_timeout_while(q, Duration::from_secs(2), |q| q.ahead_active > 0)
+        .unwrap_or_else(|e| e.into_inner());
+    let active = q.ahead_active;
+    drop(q);
+    if active > 0 {
+        tracing::warn!(
+            active,
+            "pipeline ahead: shutdown timed out, late blobs may be lost"
+        );
+    }
+}
+
+fn admitted(commit: Option<u64>, memory: Option<crate::cardmem::Figures>) -> bool {
+    commit.is_some_and(|n| n >= super::COMMIT_LOW_BYTES)
+        && memory.is_some_and(|m| m.used < m.target())
+}
+
+fn room() -> bool {
+    let commit = super::avail_commit_bytes();
+    #[cfg(test)]
+    if super::super::replay::standalone() {
+        return admitted(commit, super::super::replay::memory_for_probe());
+    }
+    admitted(commit, crate::cardmem::figures())
+}
+
+/// Neither the queue nor the shelf is locked across a driver call. A real
+/// request can only join its own running compile, never an unrelated job.
+/// It sets asked before acquiring this gate. If it got here first the
+/// probe is cancelled, even if demand is still inside the compiler.
+pub(super) fn run(p: &Arc<Pending>) {
+    let _active = Active;
+    let Some(plan) = plan() else { return };
+    let Some(slot) = &p.ahead else { return };
+    if !open() {
+        return;
+    }
+    if !room() {
+        stop();
+        return;
+    }
+    let mut value = slot.value.lock().unwrap_or_else(|e| e.into_inner());
+    if p.asked.load(Ordering::Relaxed) != u64::MAX || !open() {
+        return;
+    }
+    plan.tried.fetch_add(1, Ordering::Relaxed);
+    let start = Instant::now();
+    let (made, passed) = probe(|| {
+        super::super::blobs::unless_on_disk(true, || {
+            HostPipeline::new(&p.shaders, p.graphics.as_deref(), false)
+        })
+    });
+    plan.elapsed_us
+        .fetch_add(start.elapsed().as_micros() as u64, Ordering::Relaxed);
+    if passed {
+        plan.skipped.fetch_add(1, Ordering::Relaxed);
+    } else if let Some(made) = made {
+        plan.built.fetch_add(1, Ordering::Relaxed);
+        let mut shelf = plan.shelf.lock().unwrap_or_else(|e| e.into_inner());
+        if open() && shelf.len() < KEEP {
+            shelf.push(p.clone());
+            *value = Some(Box::new(made));
+        } else if p.asked.load(Ordering::Relaxed) != u64::MAX {
+            // An active demand will take this value immediately.
+            *value = Some(Box::new(made));
+        }
+    } else {
+        // Do not set Pending::made, warmed or queue_state on a failure.
+        plan.failed.fetch_add(1, Ordering::Relaxed);
+    }
+}
+
+pub(super) fn take(p: &Pending) -> Option<HostPipeline> {
+    let slot = p.ahead.as_ref()?;
+    let h = slot
+        .value
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .take()?;
+    if let Some(plan) = plan() {
+        plan.taken.fetch_add(1, Ordering::Relaxed);
+    }
+    Some(*h)
+}
+
+/// Runs on the existing serialized writer or shutdown path. Never acquire
+/// a slot lock under the shelf lock. Only unsubmitted PSOs may be dropped.
+pub(in crate::pipeline) fn save() {
+    let Some(p) = plan() else { return };
+    if !p.dirty.swap(false, Ordering::AcqRel) {
+        return;
+    }
+    let mut expired = 0;
+    if !open() {
+        let retained = std::mem::take(&mut *p.shelf.lock().unwrap_or_else(|e| e.into_inner()));
+        for item in retained {
+            if let Some(s) = &item.ahead {
+                let value = s.value.lock().unwrap_or_else(|e| e.into_inner()).take();
+                expired += usize::from(value.is_some());
+            }
+        }
+    }
+    let history = p.history.lock().unwrap_or_else(|e| e.into_inner()).clone();
+    if !history.is_empty()
+        && let Some(dir) = super::super::blobs::dir()
+    {
+        let (keys, _) = merge(&history, &p.previous);
+        if let Err(error) = write(&dir.join(FILE), &keys) {
+            p.dirty.store(true, Ordering::Release);
+            tracing::warn!(%error,"pipeline ahead: history not saved");
+        }
+    }
+    tracing::info!(
+        asks = history.len(),
+        tried = p.tried.load(Ordering::Relaxed),
+        on_disk = p.skipped.load(Ordering::Relaxed),
+        built = p.built.load(Ordering::Relaxed),
+        failed = p.failed.load(Ordering::Relaxed),
+        taken = p.taken.load(Ordering::Relaxed),
+        expired,
+        worker_us = p.elapsed_us.load(Ordering::Relaxed),
+        "pipeline ahead: checkpoint"
+    );
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn bounded_recent_first_without_duplicates() {
+        let keys: Vec<_> = (0..MAX_HINTS + 2).map(|n| format!("{n:032x}")).collect();
+        let (out, ranks) = merge(&[keys[2].clone(), keys[0].clone(), keys[2].clone()], &keys);
+        assert_eq!(out.len(), MAX_HINTS);
+        assert_eq!(ranks.len(), MAX_HINTS);
+        assert_eq!(ranks[&keys[2]], 0);
+        assert_eq!(ranks[&keys[0]], 1);
+        assert_eq!(ranks[&keys[1]], 2);
+        assert!(!ranks.contains_key(&keys[MAX_HINTS]));
+    }
+
+    #[test]
+    fn rejects_other_versions_torn_files_and_path_like_keys() {
+        let path = std::env::temp_dir().join(format!("psos-{}-history.txt", std::process::id()));
+        let keys = vec!["10".repeat(16), "a0".repeat(16)];
+        write(&path, &keys).unwrap();
+        assert_eq!(read(&path).unwrap(), keys);
+        write(&path, &keys[..1]).unwrap();
+        assert_eq!(read(&path).unwrap(), keys[..1]);
+        let good = std::fs::read(&path).unwrap();
+        for i in [0, 10, good.len() - 6, good.len() - 1] {
+            let mut corrupt = good.clone();
+            corrupt[i] ^= 1;
+            std::fs::write(&path, &corrupt).unwrap();
+            assert!(read(&path).is_none());
+        }
+        std::fs::write(&path, &good[..good.len() - 2]).unwrap();
+        assert!(read(&path).is_none());
+        write(&path, &["/".repeat(32)]).unwrap();
+        assert!(read(&path).is_none());
+        write(&path, &vec!["10".repeat(16); MAX_HINTS + 2]).unwrap();
+        assert!(read(&path).is_none());
+        std::fs::remove_file(path).unwrap();
+    }
+
+    #[test]
+    fn failed_speculative_translation_is_retryable_and_demand_failure_is_final() {
+        let cell = OnceLock::new();
+        assert!(probe(|| super::super::super::timed(&cell, || None)).is_none());
+        assert!(cell.get().is_none());
+        assert!(!probing());
+        assert!(super::super::super::timed(&cell, || None).is_none());
+        assert!(matches!(cell.get(), Some(None)));
+        assert!(super::super::super::timed(&cell, || panic!("cached failure")).is_none());
+    }
+
+    #[test]
+    fn admission_needs_real_card_and_system_room() {
+        let mut m = crate::cardmem::Figures {
+            budget: 7 << 30,
+            system: 7 << 30,
+            used: 0,
+        };
+        let commit = super::super::COMMIT_LOW_BYTES;
+        assert!(!admitted(None, Some(m)));
+        assert!(!admitted(Some(commit), None));
+        assert!(!admitted(Some(commit - 1), Some(m)));
+        m.used = m.target();
+        assert!(!admitted(Some(commit), Some(m)));
+        m.used -= 1;
+        assert!(admitted(Some(commit), Some(m)));
+    }
+
+    #[test]
+    fn probe_does_not_leak_into_later_demand_after_panic() {
+        assert!(std::panic::catch_unwind(|| probe(|| panic!("injected"))).is_err());
+        assert!(!probing());
+    }
+}
