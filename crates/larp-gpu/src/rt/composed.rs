@@ -37,12 +37,33 @@ struct Tables {
 impl Tables {
     fn new(dev: &Device) -> Self {
         let bytes = WORDS as u64 * 4;
-        let data = resource(
-            &dev.d,
-            ROOM,
-            D3D12_HEAP_TYPE_UPLOAD,
-            D3D12_RESOURCE_STATE_GENERIC_READ,
-        );
+        let mut options = D3D12_FEATURE_DATA_D3D12_OPTIONS16::default();
+        let supported = unsafe {
+            dev.d.CheckFeatureSupport(
+                D3D12_FEATURE_D3D12_OPTIONS16,
+                (&raw mut options).cast(),
+                size_of_val(&options) as u32,
+            )
+        }
+        .is_ok()
+            && options.GPUUploadHeapSupported.as_bool();
+        let rebar = supported && std::env::var_os("SANT_FORCE_UPLOAD").is_none();
+        println!("TABLEHOST rebar={rebar} supported={supported}");
+        let data = if rebar {
+            resource(
+                &dev.d,
+                ROOM,
+                D3D12_HEAP_TYPE_GPU_UPLOAD,
+                D3D12_RESOURCE_STATE_COMMON,
+            )
+        } else {
+            resource(
+                &dev.d,
+                ROOM,
+                D3D12_HEAP_TYPE_UPLOAD,
+                D3D12_RESOURCE_STATE_GENERIC_READ,
+            )
+        };
         let ranges = resource(
             &dev.d,
             bytes * 2,
@@ -101,13 +122,25 @@ impl Tables {
             expected,
         }
     }
-    fn record(&self, dev: &Device, paged: bool, epoch: u64) -> (usize, u64) {
+    fn record(&self, dev: &Device, mode: u64, epoch: u64, busy: bool) -> (usize, u64) {
         // Stand-in for HostList::scratch_at's critical section with the real
         // page algorithm. Real mapped bytes, no title descriptor dereferences.
         let cursor = Mutex::new(0u64);
+        let paged = mode != 0;
+        let staged = mode == 2;
+        let noise = AtomicU64::new(0);
+        let mut mirror = crate::host::table_page::Writes::default();
+        // Keep CPU metadata on WB memory, never interleave it with WC stores.
+        let mut ranges = Vec::<[u32; 2]>::with_capacity(WORDS);
         let mut page = Page::default();
         let mut locked = 0;
         for (i, (n, w)) in self.words.iter().enumerate() {
+            if staged && i % 176 == 0 {
+                unsafe { mirror.flush() };
+            }
+            if busy && i % 2 == 0 {
+                std::hint::black_box(&noise).fetch_add(1, Ordering::Relaxed);
+            }
             let id = epoch * 1024 + (i / 176) as u64 + 1;
             let hit = if paged {
                 page.take(id, 1, *n as usize)
@@ -122,7 +155,10 @@ impl Tables {
                 *current += size;
                 assert!(*current <= ROOM);
                 locked += 1;
-                let addr = self.data_ptr + at as usize;
+                let mut addr = self.data_ptr + at as usize;
+                if staged {
+                    addr = unsafe { mirror.reserve(addr, size) };
+                }
                 if paged {
                     page.remember(id, 1, 1, at, addr, *n as usize, size);
                 }
@@ -130,10 +166,14 @@ impl Tables {
             });
             unsafe {
                 std::ptr::copy_nonoverlapping(w.as_ptr(), ptr, *n as usize);
-                (self.ranges_ptr as *mut [u32; 2])
-                    .add(i)
-                    .write([offset as u32, *n]);
             }
+            ranges.push([offset as u32, *n]);
+        }
+        if staged {
+            unsafe { mirror.flush() };
+        }
+        unsafe {
+            std::ptr::copy_nonoverlapping(ranges.as_ptr(), self.ranges_ptr as *mut [u32; 2], WORDS);
         }
         dev.bind(&self.p);
         unsafe {
@@ -230,19 +270,21 @@ fn d3d_composed() {
     );
     let mut oracle = None;
     println!("COMBMODE {:?}", std::env::var("LARP_CARD_HEAPS"));
-    for k in 0..=16 {
+    let busy = std::env::var_os("SANT_INTERLEAVE").is_some();
+    println!("WORK busy={busy}");
+    for k in 0..=18 {
         // Rotate arms and reverse each repeat. Each begins after the prior fence.
-        for i in 0..4 {
-            let arm = (k / 2 + if k % 2 == 0 { i } else { 3 - i }) % 4;
+        for i in 0..6 {
+            let arm = (k / 2 + if k % 2 == 0 { i } else { 5 - i }) % 6;
             let indexed = arm & 1 != 0;
-            let paged = arm & 2 != 0;
+            let mode = arm / 2;
             let tic = Instant::now();
             let (len, _, used) = copy_plan(&descs, indexed);
             assert_eq!(indexed, used);
             let pool = placed(&dev.d, len.next_multiple_of(16));
             let result = placed(&dev.d, bytes);
             let created = tic.elapsed().as_secs_f64() * 1e6;
-            let (locked, used) = t.record(&dev, paged, k * 4 + i);
+            let (locked, used) = t.record(&dev, mode, k * 6 + i, busy);
             let table_us = tic.elapsed().as_secs_f64() * 1e6 - created;
             dev.stamp(0);
             dev.bind(&writers[indexed as usize]);
