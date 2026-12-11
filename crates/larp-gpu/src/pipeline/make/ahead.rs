@@ -176,7 +176,7 @@ pub(super) fn offer(p: &Arc<Pending>) {
     }
 }
 
-pub(super) fn open() -> bool {
+pub(in crate::pipeline) fn open() -> bool {
     plan().is_some_and(|p| !p.closed.load(Ordering::Acquire) && p.start.elapsed() < WINDOW)
 }
 pub(in crate::pipeline) fn stop() {

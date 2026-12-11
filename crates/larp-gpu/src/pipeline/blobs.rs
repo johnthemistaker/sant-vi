@@ -43,6 +43,8 @@
 //! - The list of the title's creations (`created`) is appended to by the
 //!   writer (at most every 20 s, from the sweep), and at the end.
 
+mod stage;
+
 use std::cell::RefCell;
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::path::{Path, PathBuf};
@@ -155,6 +157,9 @@ pub(crate) fn save_created() {
     static CREATED_SAVE_LOCK: Mutex<()> = Mutex::new(());
     let _guard = CREATED_SAVE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     super::make::ahead::save();
+    if !super::make::ahead::open() {
+        stage::expire();
+    }
     match super::created::save() {
         Some(Ok((new, listed))) if new > 0 => {
             tracing::debug!(new, listed, "pipeline creations: listed for the next start")
@@ -427,6 +432,7 @@ fn disk_index(dir: &Path) -> &'static DiskIndex {
 }
 
 fn invalidate_indexed(name: &str) {
+    let _ = stage::remove(name);
     if let (Some(dir), Some(key)) = (entries(), parse_hex(name)) {
         disk_index(dir).remove(&key);
     }
@@ -461,6 +467,9 @@ pub(crate) fn passed_over() -> bool {
 /// Checks the cache during warming, before building the host description.
 pub(crate) fn pass_over_if_on_disk(name: &str) -> bool {
     if WARMING.get().0 && on_disk(name) {
+        if super::make::ahead::probing() {
+            stage::prefetch(name);
+        }
         WARMING.set((true, true));
         PASSED_OVER.fetch_add(1, Relaxed);
         return true;
@@ -495,6 +504,9 @@ enum Found {
 fn read(name: &str) -> Found {
     if let Some(blob) = QUEUED.lock().unwrap_or_else(|e| e.into_inner()).as_ref().and_then(|q| q.get(name)) {
         return Found::Blob(blob.clone());
+    }
+    if let Some(blob) = stage::take(name) {
+        return Found::Blob(blob);
     }
     let Some(dir) = entries() else { return Found::Absent };
     let _zone = larp_tracy::zone!("pipeline blob: read");
@@ -876,6 +888,7 @@ fn ensure_parent_dir(parent: &Path) -> std::io::Result<()> {
 /// room in this thread's patience ([`room_patience`]: a worker's
 /// [`ROOM_PATIENCE`], none for a title thread) is not kept.
 fn queue(name: &str, blob: Arc<[u8]>, replace: bool) {
+    let _ = stage::remove(name);
     let len = blob.len() as u64;
     let cap = queue_cap(crate::host::available_commit_headroom());
     let patience = room_patience();
