@@ -361,7 +361,9 @@ fn case(dev: &mut Device, label: &str, geos: u32, n: u32, v: u32, check: bool, r
         }
     }
     let total = geos * n;
-    let requests = if check {
+    let requests = if label == "all" {
+        total
+    } else if check {
         total + 2 * n
     } else {
         (total / 64).max(1)
@@ -383,6 +385,12 @@ fn case(dev: &mut Device, label: &str, geos: u32, n: u32, v: u32, check: bool, r
     let writers =
         [TRIANGLES, INDEXED].map(|s| pass(&dev.d, "positions test", s, &TRIANGLES_ROOT).unwrap());
     let readers = [false, true].map(|dual| reader(&dev.d, dual));
+    let poison = resource(
+        &dev.d,
+        bytes,
+        D3D12_HEAP_TYPE_DEFAULT,
+        D3D12_RESOURCE_STATE_COPY_SOURCE,
+    );
     let mut oracle = None;
     let mut pools = Vec::new();
     for indexed in [false, true] {
@@ -405,6 +413,20 @@ fn case(dev: &mut Device, label: &str, geos: u32, n: u32, v: u32, check: bool, r
             let (pool, len) = &pools[indexed as usize];
             let gpu = unsafe { pool.GetGPUVirtualAddress() };
             let offset = if k % 2 == 0 { 256 } else { 512 };
+            // Never let a missing reader dispatch inherit the previous arm's result.
+            unsafe {
+                dev.list.ResourceBarrier(&[transition(
+                    &result,
+                    D3D12_RESOURCE_STATE_UNORDERED_ACCESS,
+                    D3D12_RESOURCE_STATE_COPY_DEST,
+                )]);
+                dev.list.CopyResource(&result, &poison);
+                dev.list.ResourceBarrier(&[transition(
+                    &result,
+                    D3D12_RESOURCE_STATE_COPY_DEST,
+                    D3D12_RESOURCE_STATE_UNORDERED_ACCESS,
+                )]);
+            }
             let tick = Instant::now();
             dev.stamp(0);
             let plan = copy_plan(&descs, indexed);
@@ -474,7 +496,14 @@ fn d3d_positions() {
     case(&mut dev, "formats", 48, 131, 81, true, 2);
     case(&mut dev, "limit", 2, 65535, 65536, true, 2);
     case(&mut dev, "small", 1024, 128, 80, false, 24);
+    for n in [256, 512, 1024, 2048] {
+        case(&mut dev, &format!("geo{n}"), 512, n, n * 5 / 8, false, 16);
+    }
     case(&mut dev, "dense", 128, 8192, 4750, false, 24);
+    case(&mut dev, "all", 64, 4096, 2500, false, 12);
     case(&mut dev, "large", 32, 32768, 17000, false, 24);
     println!("MEM {:?}", dev.mem());
 }
+
+#[path = "composed.rs"]
+mod composed;

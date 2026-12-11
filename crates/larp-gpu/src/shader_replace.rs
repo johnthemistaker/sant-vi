@@ -245,7 +245,7 @@ fn folder() -> Result<PathBuf, String> {
 /// an installed folder; skipping them by name keeps the translation in use.
 /// Take a name out of this list when a fixed replacement comes back.
 const RETIRED: &[&str] = &[
-    // Issue #16: vertex explosions on palms, plants and ground cover (v0.4.6â€“v0.4.8).
+    // Issue #16: vertex explosions on palms, plants and ground cover (v0.4.6–v0.4.8).
     "adc5c689b0552cc2.mesh",
     "89a622617919c92a.mesh",
     "a6a6702e5c2a8ba9.mesh",
@@ -947,4 +947,21 @@ mod tests {
             assert!(ReplacementHash::parse(invalid).is_none());
         }
     }
+}
+
+#[cfg(test)]
+#[test]
+#[ignore="checks package files without opening the host"]
+fn indexed_package() {
+    let path=std::path::PathBuf::from(std::env::var_os("SANT_READER_DIR").unwrap());
+    let mut files=read(&path).unwrap();
+    assert!(compatible_readers(&files));
+    let key=(ReplacementHash(0x6d7fe7745ab9c6d8),"compute");
+    let mut saved=files.remove(&key).unwrap();
+    assert!(!compatible_readers(&files));
+    saved.bytes[5]^=1;
+    files.insert(key,saved);
+    assert!(!compatible_readers(&files));
+    let stock=std::path::PathBuf::from(std::env::var_os("SANT_STOCK_READERS").unwrap());
+    assert!(!compatible_readers(&read(&stock).unwrap()));
 }
