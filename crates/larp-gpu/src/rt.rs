@@ -184,6 +184,7 @@ struct Copies {
     gpu: u64,
     /// Our pass that writes a bottom level's copy ([`TRIANGLES`]).
     triangles: Pass,
+    indexed: Option<Pass>,
     /// Our pass that copies a range of the pool to another ([`COPY`]).
     copy: Pass,
     /// [`INSTANCES`], which also writes the instance array.
@@ -332,7 +333,22 @@ fn make_copies(device: &ID3D12Device, size: u64) -> Option<Copies> {
     // SAFETY: a live buffer.
     let gpu = unsafe { pool.GetGPUVirtualAddress() };
     *ranges() = Some(Pool::new(size, sparse));
-    Some(Copies { _pool: pool, gpu, triangles, copy, instances })
+    // Only enable the tagged layout when every possible reader is known. Reader
+    // files are immutable in shader_replace::FOLDER for the life of the process.
+    let indexed = if std::env::var("LARP_RT_INDEXED").as_deref() == Ok("1") {
+        let pass = crate::shader_replace::indexed_readers()
+            .then(|| pass(device, "indexed positions", INDEXED, &TRIANGLES_ROOT))
+            .flatten();
+        if pass.is_some() {
+            tracing::info!("Sant-VI RT: indexed FP32 positions enabled, compatible readers");
+        } else {
+            tracing::warn!("Sant-VI RT: indexed readers or pass unavailable, using expanded positions");
+        }
+        pass
+    } else {
+        None
+    };
+    Some(Copies { _pool: pool, gpu, triangles, indexed, copy, instances })
 }
 
 /// The first dwords of the counts buffer: the sites' counters, the instance misses, then the
@@ -363,7 +379,10 @@ const COUNTS_DWORDS: u32 = POSITION_COUNTS_AT + POSITION_COUNTS;
 /// bytes in a reserved pool ([`Span`]): they are mapped while it lives. A pass writes a copy or
 /// an array before anything reads it, so a chunk mapped anew holds nothing that is read.
 ///
-/// A copy: dword 0 the geometries G, dwords 1 to G the first triangle of each geometry, dword
+/// Indexed copies set bit 31 of G. Each geometry has (relative offset, triangle count),
+/// three u16 indices and a u16 distance to the vertices per triangle, then float3 vertices.
+/// No address in a copy depends on its pool offset. See shaders/replace/rt_positions.hlsli.
+/// An expanded copy: dword 0 the geometries G, dwords 1 to G the first triangle of each geometry, dword
 /// G + 1 the triangles; from byte 4 (G + 2) 36 bytes a triangle, its three vertices' float3 in
 /// the order of its indices, after the geometry's Transform3x4 (the bottom level's space). An
 /// array: one dword an instance, in the top level's instance order: the pool offset of the
@@ -530,10 +549,28 @@ fn triangles_of(d: &D3D12_RAYTRACING_GEOMETRY_DESC) -> u32 {
     }
 }
 
-/// The bytes of a copy of `geometries`, with their triangles.
-fn copy_len(geometries: &[D3D12_RAYTRACING_GEOMETRY_DESC]) -> (u64, u64) {
-    let triangles: u64 = geometries.iter().map(|g| u64::from(triangles_of(g))).sum();
-    (4 * (geometries.len() as u64 + 2) + 36 * triangles, triangles)
+/// The bytes of an expanded copy of `geometries`, with their triangles.
+fn copy_plan(geometries: &[D3D12_RAYTRACING_GEOMETRY_DESC], allow_indexed: bool) -> (u64, u64, bool) {
+    let count = geometries.len() as u64;
+    let mut triangles = 0u64;
+    let mut compact = 4 + 8 * count;
+    let mut eligible = allow_indexed && count < (1 << 31);
+    for g in geometries {
+        let n = triangles_of(g);
+        triangles += u64::from(n);
+        if eligible && n > 0 {
+            // SAFETY: only triangle descriptions reach record_jobs.
+            let t = unsafe { g.Anonymous.Triangles };
+            eligible = n <= 65535 && t.VertexCount <= 65536 && t.IndexBuffer != 0
+                && matches!(t.IndexFormat, DXGI_FORMAT_R16_UINT | DXGI_FORMAT_R32_UINT);
+            compact += 8 * u64::from(n) + 12 * u64::from(t.VertexCount);
+        }
+    }
+    let expanded = 4 * (count + 2) + 36 * triangles;
+    // Account for 16-byte rounding and require 25% headroom to pay for the extra read.
+    let indexed = eligible && triangles != 0 && compact <= u64::from(u32::MAX)
+        && compact.next_multiple_of(16) * 4 <= expanded.next_multiple_of(16) * 3;
+    (if indexed { compact } else { expanded }, triangles, indexed)
 }
 
 /// Positions' counts ([`POS`]): copies written (and of them in their own range again), their
@@ -3474,7 +3511,7 @@ fn record_jobs(ready: &Ready, l: &HostList, mut jobs: Vec<Job>, rehydrate: bool)
     let mut build_memory = Vec::new();
     let mut scratch_len = 0u64;
     // The bottom levels' copies to write (job, range).
-    let mut writes: Vec<(usize, Arc<Range>)> = Vec::new();
+    let mut writes: Vec<(usize, Arc<Range>, bool)> = Vec::new();
     // A qword of the call's post-build buffer for each structure built with ALLOW_COMPACTION
     // (one taken by a structure skipped below stays unused).
     let post = {
@@ -3608,7 +3645,7 @@ fn record_jobs(ready: &Ready, l: &HostList, mut jobs: Vec<Job>, rehydrate: bool)
             let range = if job.top {
                 job.array.clone()
             } else {
-                let (len, triangles) = copy_len(&job.geometries);
+                let (len, triangles, indexed) = copy_plan(&job.geometries, ready.copies.indexed.is_some());
                 let own = m
                     .get(&job.dest)
                     .filter(|s| s.gpu == gpu)
@@ -3623,7 +3660,7 @@ fn record_jobs(ready: &Ready, l: &HostList, mut jobs: Vec<Job>, rehydrate: bool)
                     allocate(len, triangles, false)
                 };
                 if let Some(r) = &range {
-                    writes.push((k, r.clone()));
+                    writes.push((k, r.clone(), indexed));
                 }
                 range
             };
@@ -4103,76 +4140,106 @@ fn instance_array(job: &Job) -> Option<Arc<Range>> {
 /// Records [`TRIANGLES`] for each bottom level of `writes` (its job in `jobs`, its range):
 /// one dispatch a geometry, from the geometry descriptions as the build takes them (the
 /// decoded indices and positions in place of the console's formats).
-fn write_copies(copies: &Copies, l: &HostList, jobs: &[Job], writes: &[(usize, Arc<Range>)]) {
+fn write_copies(copies: &Copies, l: &HostList, jobs: &[Job], writes: &[(usize, Arc<Range>, bool)]) {
     l.used_pipeline_static("[layer: position copies]");
     crate::cardzones::own(l, "layer: position copies for the builds");
-    copies.triangles.bind(l);
-    let align = |a: u64| (a & !15, (a & 15) as u32);
+    let mut bound = None;
     let mut previous_views = None;
-    for (k, range) in writes {
-        let job = &jobs[*k];
-        let geometries = job.geometries.len() as u32;
-        let mut first = 0u32;
-        for (g, d) in job.geometries.iter().enumerate() {
-            let triangles = triangles_of(d);
-            // SAFETY: triangle descriptions (`geometry` makes only those).
-            let t = unsafe { d.Anonymous.Triangles };
-            let index_size = match t.IndexFormat {
-                DXGI_FORMAT_R16_UINT => 2,
-                DXGI_FORMAT_R32_UINT => 4,
-                _ => 0,
-            };
-            // (a view nothing reads, where a geometry has no such buffer: the vertices', or the
-            // pool's)
-            let any = if t.VertexBuffer.StartAddress != 0 { t.VertexBuffer.StartAddress } else { copies.gpu };
-            let (vb, vbias) = align(any);
-            let (ib, ibias) = align(if index_size != 0 && t.IndexBuffer != 0 { t.IndexBuffer } else { any });
-            let (tf, tbias) = align(if t.Transform3x4 != 0 { t.Transform3x4 } else { any });
-            let groups = triangles.div_ceil(64).clamp(1, MOST_GROUPS);
-            let constants = [
-                triangles,
-                first,
-                g as u32,
-                geometries,
-                t.VertexFormat.0 as u32,
-                t.VertexBuffer.StrideInBytes as u32,
-                t.VertexCount,
-                vbias,
-                index_size,
-                ibias,
-                u32::from(t.Transform3x4 != 0),
-                tbias,
-                groups * 64,
-                0,
-                0,
-                0,
-            ];
-            let output = copies.gpu + range.at;
-            let [bind_vb, bind_ib, bind_tf, bind_out] = changed_position_views(&mut previous_views, [vb, ib, tf, output]);
-            // SAFETY: an open list; the inputs live while the list holds them (their copies, the
-            // call's decode buffer), the pool as long as the process.
-            unsafe {
-                l.list.SetComputeRoot32BitConstants(0, constants.len() as u32, constants.as_ptr().cast(), 0);
-                if bind_vb {
-                    l.list.SetComputeRootShaderResourceView(1, vb);
-                }
-                if bind_ib {
-                    l.list.SetComputeRootShaderResourceView(2, ib);
-                }
-                if bind_tf {
-                    l.list.SetComputeRootShaderResourceView(3, tf);
-                }
-                if bind_out {
-                    l.list.SetComputeRootUnorderedAccessView(4, output);
-                }
-                l.list.Dispatch(groups, 1, 1);
-            }
-            first += triangles;
+    for (k, range, indexed) in writes {
+        if bound != Some(*indexed) {
+            let pass = if *indexed { copies.indexed.as_ref().expect("indexed pass selected") } else { &copies.triangles };
+            pass.bind(l);
+            bound = Some(*indexed);
+            previous_views = None;
         }
+        let first = record_positions(&l.list, copies.gpu, range.at, range.len, &jobs[*k].geometries, *indexed, &mut previous_views);
         l.hold(Box::new(range.clone()));
         POS[X_WRITTEN].fetch_add(1, Ordering::Relaxed);
         POS[X_TRIANGLES].fetch_add(u64::from(first), Ordering::Relaxed);
     }
+}
+
+/// Shared with the standalone D3D12 equivalence test. The caller has bound
+/// the selected pass. All addresses stay alive through queue completion.
+fn record_positions(
+    list: &ID3D12GraphicsCommandList,
+    pool: u64,
+    offset: u64,
+    len: u64,
+    descs: &[D3D12_RAYTRACING_GEOMETRY_DESC],
+    indexed: bool,
+    previous_views: &mut Option<[u64; 4]>,
+) -> u32 {
+    let align = |a: u64| (a & !15, (a & 15) as u32);
+    let geometries = descs.len() as u32;
+    let mut first = 0u32;
+    let mut payload = 4 + 8 * geometries;
+    for (g, d) in descs.iter().enumerate() {
+        let triangles = triangles_of(d);
+        // SAFETY: triangle descriptions (`geometry` makes only those).
+        let t = unsafe { d.Anonymous.Triangles };
+        let index_size = match t.IndexFormat {
+            DXGI_FORMAT_R16_UINT => 2,
+            DXGI_FORMAT_R32_UINT => 4,
+            _ => 0,
+        };
+        // (a view nothing reads, where a geometry has no such buffer: the vertices', or the
+        // pool's)
+        let any = if t.VertexBuffer.StartAddress != 0 { t.VertexBuffer.StartAddress } else { pool };
+        let (vb, vbias) = align(any);
+        let (ib, ibias) = align(if index_size != 0 && t.IndexBuffer != 0 { t.IndexBuffer } else { any });
+        let (tf, tbias) = align(if t.Transform3x4 != 0 { t.Transform3x4 } else { any });
+        let groups = position_groups(triangles, t.VertexCount, indexed);
+        let constants = [
+            triangles,
+            if indexed { payload } else { first },
+            g as u32,
+            geometries,
+            t.VertexFormat.0 as u32,
+            t.VertexBuffer.StrideInBytes as u32,
+            t.VertexCount,
+            vbias,
+            index_size,
+            ibias,
+            u32::from(t.Transform3x4 != 0),
+            tbias,
+            groups * 64,
+            0,
+            0,
+            0,
+        ];
+        let output = pool + offset;
+        let [bind_vb, bind_ib, bind_tf, bind_out] = changed_position_views(previous_views, [vb, ib, tf, output]);
+        // SAFETY: an open list; the inputs live while the list holds them (their copies, the
+        // call's decode buffer), the pool as long as the process.
+        unsafe {
+            list.SetComputeRoot32BitConstants(0, constants.len() as u32, constants.as_ptr().cast(), 0);
+            if bind_vb {
+                list.SetComputeRootShaderResourceView(1, vb);
+            }
+            if bind_ib {
+                list.SetComputeRootShaderResourceView(2, ib);
+            }
+            if bind_tf {
+                list.SetComputeRootShaderResourceView(3, tf);
+            }
+            if bind_out {
+                list.SetComputeRootUnorderedAccessView(4, output);
+            }
+            list.Dispatch(groups, 1, 1);
+        }
+        if indexed && triangles != 0 {
+            payload += 8 * triangles + 12 * t.VertexCount;
+            debug_assert!(u64::from(payload) <= len);
+        }
+        first += triangles;
+    }
+    first
+}
+
+fn position_groups(triangles: u32, vertices: u32, indexed: bool) -> u32 {
+    let work = if indexed && triangles != 0 { triangles.max(vertices) } else { triangles };
+    work.div_ceil(64).clamp(1, MOST_GROUPS)
 }
 
 fn changed_position_views(previous: &mut Option<[u64; 4]>, current: [u64; 4]) -> [bool; 4] {
@@ -4492,55 +4559,7 @@ void main(uint3 id : SV_DispatchThreadID) {
 /// fourth component not read. An index past the vertices reads the last vertex (a root view
 /// has no bounds). Thread 0 writes the geometry's dword of the header (and the first
 /// geometry's the count, the last's the total); the threads step by `threads`.
-const TRIANGLES: &str = r"
-cbuffer C : register(b0) {
-    uint triangles; uint first; uint geometry; uint geometries;
-    uint format; uint stride; uint vertices; uint vbias;
-    uint index_size; uint ibias; uint transform; uint tbias;
-    uint threads; uint unused0; uint unused1; uint unused2;
-};
-ByteAddressBuffer vb : register(t0);
-ByteAddressBuffer ib : register(t1);
-ByteAddressBuffer tf : register(t2);
-RWByteAddressBuffer outb : register(u0);
-uint byte_at(uint a) { return (vb.Load(a & ~3u) >> ((a & 3u) * 8u)) & 0xFFu; }
-uint half_at(uint a) { return (vb.Load(a & ~3u) >> ((a & 2u) * 8u)) & 0xFFFFu; }
-float unorm16(uint h) { return float(h) / 65535.0; }
-float snorm16(uint h) { return max(float(asint(h << 16u) >> 16) / 32767.0, -1.0); }
-float unorm8(uint b) { return float(b) / 255.0; }
-float snorm8(uint b) { return max(float(asint(b << 24u) >> 24) / 127.0, -1.0); }
-float3 vertex(uint v) {
-    uint a = vbias + stride * min(v, vertices - 1u);
-    if (format == 6u) return asfloat(vb.Load3(a));
-    if (format == 10u) return f16tof32(uint3(half_at(a), half_at(a + 2u), half_at(a + 4u)));
-    if (format == 34u) return float3(f16tof32(uint2(half_at(a), half_at(a + 2u))), 0.0);
-    if (format == 13u) return float3(snorm16(half_at(a)), snorm16(half_at(a + 2u)), snorm16(half_at(a + 4u)));
-    if (format == 37u) return float3(snorm16(half_at(a)), snorm16(half_at(a + 2u)), 0.0);
-    if (format == 11u) return float3(unorm16(half_at(a)), unorm16(half_at(a + 2u)), unorm16(half_at(a + 4u)));
-    if (format == 35u) return float3(unorm16(half_at(a)), unorm16(half_at(a + 2u)), 0.0);
-    if (format == 24u) {
-        uint w = vb.Load(a);
-        return float3(float(w & 0x3FFu), float((w >> 10) & 0x3FFu), float((w >> 20) & 0x3FFu)) / 1023.0;
-    }
-    if (format == 28u) return float3(unorm8(byte_at(a)), unorm8(byte_at(a + 1u)), unorm8(byte_at(a + 2u)));
-    if (format == 31u) return float3(snorm8(byte_at(a)), snorm8(byte_at(a + 1u)), snorm8(byte_at(a + 2u)));
-    if (format == 49u) return float3(unorm8(byte_at(a)), unorm8(byte_at(a + 1u)), 0.0);
-    if (format == 51u) return float3(snorm8(byte_at(a)), snorm8(byte_at(a + 1u)), 0.0);
-    return float3(0.0, 0.0, 0.0);
-}
-uint index_of(uint k) {
-    if (index_size == 0u) return k;
-    if (index_size == 2u) {
-        uint a = ibias + 2u * k;
-        return (ib.Load(a & ~3u) >> ((a & 2u) * 8u)) & 0xFFFFu;
-    }
-    return ib.Load(ibias + 4u * k);
-}
-float3 placed(float3 p, float4 r0, float4 r1, float4 r2) {
-    if (transform == 0u) return p;
-    return float3(dot(r0.xyz, p) + r0.w, dot(r1.xyz, p) + r1.w, dot(r2.xyz, p) + r2.w);
-}
-[numthreads(64, 1, 1)]
+const TRIANGLES: &str = concat!(include_str!("rt/vertex.hlsli"), r"[numthreads(64, 1, 1)]
 void main(uint3 id : SV_DispatchThreadID) {
     if (id.x == 0u) {
         if (geometry == 0u) outb.Store(0u, geometries);
@@ -4566,7 +4585,32 @@ void main(uint3 id : SV_DispatchThreadID) {
         outb.Store3(at + 24u, asuint(p2));
     }
 }
-";
+");
+
+const INDEXED: &str = concat!(include_str!("rt/vertex.hlsli"), r"
+[numthreads(64, 1, 1)]
+void main(uint3 id : SV_DispatchThreadID) {
+    uint i = id.x;
+    if (i == 0u) {
+        if (geometry == 0u) outb.Store(0u, geometries | 0x80000000u);
+        outb.Store2(4u + 8u * geometry, uint2(first, triangles));
+    }
+    if (triangles == 0u) return;
+    if (i < triangles) {
+        uint3 idx = min(uint3(index_of(3u*i), index_of(3u*i+1u), index_of(3u*i+2u)), vertices - 1u);
+        outb.Store2(first + i * 8u, uint2(idx.x | (idx.y << 16u), idx.z | ((triangles - i) << 16u)));
+    }
+    if (i < vertices) {
+        float4 r0 = 0, r1 = 0, r2 = 0;
+        if (transform != 0u) {
+            r0 = asfloat(tf.Load4(tbias));
+            r1 = asfloat(tf.Load4(tbias + 16u));
+            r2 = asfloat(tf.Load4(tbias + 32u));
+        }
+        outb.Store3(first + triangles * 8u + i * 12u, asuint(placed(vertex(i), r0, r1, r2)));
+    }
+}
+");
 
 /// A range of the pool copied to another: `quads` 16-byte units from byte `source` to byte
 /// `dest` of u0, the threads stepping by `threads`.
