@@ -548,4 +548,15 @@ pub(crate) fn counts() -> [u64; 5] {
 }
 
 #[cfg(test)]
-mod replay;
+pub(crate) mod replay;
+
+/// Backing, free bytes and largest contiguous hole, including the single spare.
+pub(crate) fn card_pieces() -> (u64,u64,u64) {
+    let mut result=(0,0,0);
+    for h in pools()[Kind::Card as usize].heaps.iter().flatten(){
+        result.0+=h.capacity;
+        result.1+=h.free_bytes;
+        result.2=result.2.max(h.free.values().copied().max().unwrap_or(0));
+    }
+    result
+}

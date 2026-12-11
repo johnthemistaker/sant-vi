@@ -549,7 +549,32 @@ fn triangles_of(d: &D3D12_RAYTRACING_GEOMETRY_DESC) -> u32 {
     }
 }
 
-/// The bytes of an expanded copy of `geometries`, with their triangles.
+/// The bytes, triangle count and representation. Tiny geometries were
+/// slower in the standalone test, even when their storage was smaller.
+fn production_plan(geometries: &[D3D12_RAYTRACING_GEOMETRY_DESC], allow_indexed: bool) -> (u64,u64,bool) {
+    let (len,tri,indexed)=copy_plan(geometries,allow_indexed);
+    if indexed && tri < 512 * geometries.len() as u64 {
+        return (4 * (geometries.len() as u64 + 2) + 36 * tri,tri,false);
+    }
+    (len,tri,indexed)
+}
+
+static LAYOUT: [AtomicU64; 5] = [const { AtomicU64::new(0) }; 5];
+
+/// Once per timing block. Bytes written over the interval and bytes still
+/// reserved are separate quantities. Keep logging out of the allocator locks.
+pub(crate) fn layout_line() {
+    if !crate::cardzones::times() { return; }
+    let Some(c) = made() else {return};
+    let [copies,indexed,triangles,expanded,payload] = LAYOUT.each_ref().map(|v|v.swap(0,Ordering::Relaxed));
+    let (pool_live,pool_peak) = ranges().as_ref().map_or((0,0), |p| (p.used,p.most));
+    let (held,refused) = crate::sparse::position_memory();
+    let (heap_bytes,heap_free,largest_free) = crate::heaps::card_pieces();
+    tracing::info!(enabled=c.copies.indexed.is_some(), copies, indexed, triangles, expanded, payload,
+        pool_live,pool_peak,held,refused,heap_bytes,heap_free,largest_free,"Sant-VI RT positions and DEFAULT heap bytes");
+}
+
+
 fn copy_plan(geometries: &[D3D12_RAYTRACING_GEOMETRY_DESC], allow_indexed: bool) -> (u64, u64, bool) {
     let count = geometries.len() as u64;
     let mut triangles = 0u64;
@@ -3511,7 +3536,7 @@ fn record_jobs(ready: &Ready, l: &HostList, mut jobs: Vec<Job>, rehydrate: bool)
     let mut build_memory = Vec::new();
     let mut scratch_len = 0u64;
     // The bottom levels' copies to write (job, range).
-    let mut writes: Vec<(usize, Arc<Range>, bool)> = Vec::new();
+    let mut writes: Vec<(usize, Arc<Range>, bool, u64)> = Vec::new();
     // A qword of the call's post-build buffer for each structure built with ALLOW_COMPACTION
     // (one taken by a structure skipped below stays unused).
     let post = {
@@ -3645,7 +3670,7 @@ fn record_jobs(ready: &Ready, l: &HostList, mut jobs: Vec<Job>, rehydrate: bool)
             let range = if job.top {
                 job.array.clone()
             } else {
-                let (len, triangles, indexed) = copy_plan(&job.geometries, ready.copies.indexed.is_some());
+                let (len, triangles, indexed) = production_plan(&job.geometries, ready.copies.indexed.is_some());
                 let own = m
                     .get(&job.dest)
                     .filter(|s| s.gpu == gpu)
@@ -3660,7 +3685,7 @@ fn record_jobs(ready: &Ready, l: &HostList, mut jobs: Vec<Job>, rehydrate: bool)
                     allocate(len, triangles, false)
                 };
                 if let Some(r) = &range {
-                    writes.push((k, r.clone(), indexed));
+                    writes.push((k, r.clone(), indexed, len));
                 }
                 range
             };
@@ -4140,12 +4165,12 @@ fn instance_array(job: &Job) -> Option<Arc<Range>> {
 /// Records [`TRIANGLES`] for each bottom level of `writes` (its job in `jobs`, its range):
 /// one dispatch a geometry, from the geometry descriptions as the build takes them (the
 /// decoded indices and positions in place of the console's formats).
-fn write_copies(copies: &Copies, l: &HostList, jobs: &[Job], writes: &[(usize, Arc<Range>, bool)]) {
+fn write_copies(copies: &Copies, l: &HostList, jobs: &[Job], writes: &[(usize, Arc<Range>, bool, u64)]) {
     l.used_pipeline_static("[layer: position copies]");
     crate::cardzones::own(l, "layer: position copies for the builds");
     let mut bound = None;
     let mut previous_views = None;
-    for (k, range, indexed) in writes {
+    for (k, range, indexed, payload) in writes {
         if bound != Some(*indexed) {
             let pass = if *indexed { copies.indexed.as_ref().expect("indexed pass selected") } else { &copies.triangles };
             pass.bind(l);
@@ -4154,6 +4179,13 @@ fn write_copies(copies: &Copies, l: &HostList, jobs: &[Job], writes: &[(usize, A
         }
         let first = record_positions(&l.list, copies.gpu, range.at, range.len, &jobs[*k].geometries, *indexed, &mut previous_views);
         l.hold(Box::new(range.clone()));
+        if crate::cardzones::times() {
+            let g=jobs[*k].geometries.len() as u64;
+            let expanded=4 * (g+2) + 36 * u64::from(first);
+            for (counter,value) in LAYOUT.iter().zip([1,u64::from(*indexed),u64::from(first),expanded,*payload]) {
+                counter.fetch_add(value,Ordering::Relaxed);
+            }
+        }
         POS[X_WRITTEN].fetch_add(1, Ordering::Relaxed);
         POS[X_TRIANGLES].fetch_add(u64::from(first), Ordering::Relaxed);
     }

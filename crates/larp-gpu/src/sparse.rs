@@ -677,3 +677,9 @@ mod tests {
         );
     }
 }
+
+/// Tile bytes held (including the idle grace interval) and cumulative allocation failures.
+pub(crate) fn position_memory() -> (u64, u64) {
+    let i=Class::Positions as usize;
+    (HELD[i].load(Ordering::Relaxed), REFUSED[i].load(Ordering::Relaxed))
+}

@@ -42,7 +42,7 @@ pub(crate) struct Writes {
     used: usize,
 }
 struct Write {
-    data: Box<[u32; 256]>,
+    data: Vec<u32>,
     destination: usize,
     bytes: usize,
 }
@@ -57,7 +57,7 @@ impl Writes {
         }
         if self.used == self.slots.len() {
             self.slots.push(Write {
-                data: Box::new([0; 256]),
+                data: vec![0; 256],
                 destination,
                 bytes: 0,
             });
