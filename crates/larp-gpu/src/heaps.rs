@@ -87,7 +87,35 @@ impl Kind {
     }
 }
 
+// One common spare and one COMMON/DEFAULT allocator. Tiles advance from
+// zero (preserving consecutive heap offsets for UpdateTileMappings).
+// Short-lived buffers come from the other end. Either class can still
+// consume the whole heap, even when the other class is absent.
+#[derive(Clone,Copy)]
+struct Layout {
+    bytes: u64,
+    ends: bool,
+}
+
+const ORIGINAL: Layout = Layout { bytes: HEAP, ends: false };
+
+fn layout(kind: Kind) -> Layout {
+    if kind != Kind::Card { return ORIGINAL; }
+    static SELECTED: std::sync::OnceLock<Layout> = std::sync::OnceLock::new();
+    *SELECTED.get_or_init(|| {
+        let layout = match std::env::var("LARP_CARD_HEAPS").as_deref() {
+            Ok("mixed64") => Layout { bytes: 64 << 20, ends: false },
+            Ok("ends128") => Layout { bytes: HEAP, ends: true },
+            Ok("ends64") => Layout { bytes: 64 << 20, ends: true },
+            _ => return ORIGINAL,
+        };
+        tracing::info!(bytes=layout.bytes, ends=layout.ends, "Sant-VI DEFAULT buffer heaps");
+        layout
+    })
+}
+
 struct Heap {
+    capacity: u64,
     heap: ID3D12Heap,
     /// Free pieces: offset to length, none touching another.
     free: BTreeMap<u64, u64>,
@@ -99,7 +127,7 @@ struct Heap {
 
 impl Heap {
     fn empty(&self) -> bool {
-        self.free_bytes == HEAP
+        self.free_bytes == self.capacity
     }
 }
 
@@ -134,7 +162,7 @@ fn pools() -> std::sync::MutexGuard<'static, [Pool; 4]> {
 /// has room.
 ///
 /// `POOLS` protects the table only: the heap is made with no lock held, so
-/// that a creation (a driver call of 128 MiB) never holds up the buffers the
+/// that a creation (a driver call of up to 128 MiB) never holds up the buffers the
 /// host gives back ([`put_back`]) or another take that finds room. The made
 /// heap is then installed under the lock, in a free number looked for again
 /// (one may have been released meanwhile), with its first piece cut from it.
@@ -142,7 +170,11 @@ fn pools() -> std::sync::MutexGuard<'static, [Pool; 4]> {
 /// releases it before. Two takes short of room at once make a heap each; one
 /// that empties goes by the rule for empty heaps, as any other.
 #[track_caller]
-fn take(device: &ID3D12Device, kind: Kind, len: u64) -> Option<(ID3D12Heap, usize, u64)> {
+fn take(device: &ID3D12Device, kind: Kind, len: u64, tile: bool) -> Option<(ID3D12Heap, usize, u64)> {
+    let policy = layout(kind);
+    let high = policy.ends && !tile;
+    let bytes = policy.bytes;
+    debug_assert!(len > 0 && len <= bytes && len.is_multiple_of(STEP));
     {
         let mut pools = pools();
         let pool = &mut pools[kind as usize];
@@ -152,7 +184,12 @@ fn take(device: &ID3D12Device, kind: Kind, len: u64) -> Option<(ID3D12Heap, usiz
             .enumerate()
             .filter_map(|(i, h)| {
                 let h = h.as_ref()?;
-                let (&at, &n) = h.free.iter().find(|&(_, &n)| n >= len)?;
+                if h.free_bytes < len { return None; }
+                let (&at, &n) = if high {
+                    h.free.iter().rev().find(|&(_, &n)| n >= len)?
+                } else {
+                    h.free.iter().find(|&(_, &n)| n >= len)?
+                };
                 Some((h.free_bytes, i, at, n))
             })
             .min_by_key(|&(free, ..)| free);
@@ -161,8 +198,9 @@ fn take(device: &ID3D12Device, kind: Kind, len: u64) -> Option<(ID3D12Heap, usiz
         {
             h.free.remove(&at);
             if n > len {
-                h.free.insert(at + len, n - len);
+                h.free.insert(if high { at } else { at + len }, n - len);
             }
+            let at = if high { at + (n - len) } else { at };
             h.free_bytes -= len;
             h.empty_since = None;
             return Some((h.heap.clone(), i, at));
@@ -172,7 +210,7 @@ fn take(device: &ID3D12Device, kind: Kind, len: u64) -> Option<(ID3D12Heap, usiz
         }
     }
     let desc = D3D12_HEAP_DESC {
-        SizeInBytes: HEAP,
+        SizeInBytes: bytes,
         Properties: match kind {
             Kind::Card => D3D12_HEAP_PROPERTIES { Type: D3D12_HEAP_TYPE_DEFAULT, ..Default::default() },
             Kind::Upload => D3D12_HEAP_PROPERTIES { Type: D3D12_HEAP_TYPE_UPLOAD, ..Default::default() },
@@ -199,14 +237,15 @@ fn take(device: &ID3D12Device, kind: Kind, len: u64) -> Option<(ID3D12Heap, usiz
         }
         return None;
     };
-    crate::made::at("heap of placed buffers", HEAP);
-    crate::hostmem::heap_of_pieces(kind.place(), HEAP);
+    crate::made::at("heap of placed buffers", bytes);
+    crate::hostmem::heap_of_pieces(kind.place(), bytes);
     crate::host::name(&heap, || "a heap of placed buffers".into());
     let mut free = BTreeMap::new();
-    if HEAP > len {
-        free.insert(len, HEAP - len);
+    let at = if high { bytes - len } else { 0 };
+    if bytes > len {
+        free.insert(if high { 0 } else { len }, bytes - len);
     }
-    let made = Heap { heap: heap.clone(), free, free_bytes: HEAP - len, empty_since: None };
+    let made = Heap { capacity: bytes, heap: heap.clone(), free, free_bytes: bytes - len, empty_since: None };
     let mut pools = pools();
     let pool = &mut pools[kind as usize];
     let number = match pool.heaps.iter().position(Option::is_none) {
@@ -219,7 +258,7 @@ fn take(device: &ID3D12Device, kind: Kind, len: u64) -> Option<(ID3D12Heap, usiz
             pool.heaps.len() - 1
         }
     };
-    Some((heap, number, 0))
+    Some((heap, number, at))
 }
 
 /// Gives a placed buffer's piece back ([`put_back`]), counted.
@@ -267,7 +306,7 @@ fn put_back(kind: Kind, heap: usize, mut at: u64, mut len: u64) {
 
 fn release(kind: Kind, released: Option<Heap>) {
     if let Some(h) = released {
-        crate::hostmem::heap_of_pieces_gone(kind.place(), HEAP);
+        crate::hostmem::heap_of_pieces_gone(kind.place(), h.capacity);
         COUNT[3].fetch_add(1, Ordering::Relaxed);
         drop(h);
     }
@@ -387,7 +426,7 @@ pub(crate) fn buffer(
     if len > MOST {
         return None;
     }
-    let (heap, number, at) = take(device, kind, len)?;
+    let (heap, number, at) = take(device, kind, len, false)?;
     let desc = D3D12_RESOURCE_DESC {
         Dimension: D3D12_RESOURCE_DIMENSION_BUFFER,
         Width: size.max(1),
@@ -490,7 +529,7 @@ pub(crate) fn tiles(device: &ID3D12Device, kind: Kind, pool: crate::hostmem::Poo
     if len == 0 || !len.is_multiple_of(STEP) || len > MOST {
         return None;
     }
-    let (heap, number, at) = take(device, kind, len)?;
+    let (heap, number, at) = take(device, kind, len, true)?;
     crate::hostmem::piece(pool, kind.place(), len);
     Some(Tiles { heap, number, at, len, kind, pool })
 }
