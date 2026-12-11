@@ -68,8 +68,54 @@ fn catalog() {
     );
     assert!(keys.len() > 50000);
     fs::write(root.join("catalog.tsv"), out).unwrap();
+    // Portable demand votes only. Earlier snapshot is a prefix of the later
+    // one, so they cannot be treated as independent validation folds.
+    for prefix in ["capture", "later"] {
+        let read = |kind| fs::read_to_string(root.join(format!("{prefix}-{kind}.txt"))).unwrap();
+        let cs = read("dispatched");
+        let gs = read("drawn");
+        let mut a = cs.lines();
+        let mut b = gs.lines();
+        let mut ids = Vec::new();
+        for _ in 0..cs.lines().count().max(gs.lines().count()) {
+            for k in [a.next(), b.next()].into_iter().flatten() {
+                if keys.contains(k) {
+                    ids.push(k.to_owned());
+                }
+            }
+        }
+        assert!(ids.len() <= 4096);
+        println!("{} intersection={}", prefix, ids.len());
+        fs::write(root.join(format!("{prefix}-seed.txt")), seed(&ids)).unwrap();
+    }
 }
 
+#[test]
+#[ignore = "offline CPU only, compiles synthetic SM5 inputs, never creates a device"]
+fn inputs() {
+    let n = param("SANT_N", 48) + param("SANT_WASTE", 6);
+    let salt = param("SANT_SALT", 12345) as u32;
+    let rounds = param("SANT_ROUNDS", 96);
+    let dest = dir();
+    fs::create_dir_all(&dest).unwrap();
+    // Bounded; no PSO requests or cache priming.
+    std::thread::scope(|scope| {
+        for worker in 0..4 {
+            let root = &dest;
+            scope.spawn(move || {
+                for i in (worker..n).step_by(4) {
+                    let compute = i % 2 == 0;
+                    let src = source(i as u32, compute, salt, rounds);
+                    let b = code(&src, if compute { "compute" } else { "graphics" });
+                    fs::write(root.join(format!("{i}.bin")), b).unwrap();
+                }
+            });
+        }
+    });
+}
+static BYTECODE: OnceLock<Vec<Vec<u8>>> = OnceLock::new();
+static DRIVER: AtomicU64 = AtomicU64::new(0);
+static FRONT: AtomicU64 = AtomicU64::new(0);
 struct Fixture {
     device: ID3D12Device,
     root: ID3D12RootSignature,
@@ -221,7 +267,22 @@ pub(super) fn build(s: &Shader) -> Option<HostPipeline> {
                 windows::Win32::Foundation::E_FAIL,
             ));
         }
-        let b = code(&src, kind);
+        let prep = Instant::now();
+        let compiled;
+        let b = if let Some(inputs) = BYTECODE.get() {
+            &inputs[i as usize]
+        } else {
+            compiled = code(&src, kind);
+            &compiled
+        };
+        FRONT.fetch_add(prep.elapsed().as_micros() as u64, Relaxed);
+        struct Measure(Instant);
+        impl Drop for Measure {
+            fn drop(&mut self) {
+                DRIVER.fetch_add(self.0.elapsed().as_micros() as u64, Relaxed);
+            }
+        }
+        let _measure = Measure(Instant::now());
         let blob = cached.map_or_else(D3D12_CACHED_PIPELINE_STATE::default, |c| {
             D3D12_CACHED_PIPELINE_STATE {
                 pCachedBlob: c.as_ptr().cast(),
@@ -393,6 +454,13 @@ fn replay() {
     fs::write(folder.join("seed.txt"), seed(&keys)).unwrap();
     blobs::use_pipeline_cache(cache.clone());
     make::feed_watchdog_at(HEART.as_ptr() as usize);
+    if let Some(src) = std::env::var_os("SANT_BYTECODE") {
+        let src = PathBuf::from(src);
+        let bytes: Vec<_> = (0..n + waste)
+            .map(|i| fs::read(src.join(format!("{i}.bin"))).unwrap())
+            .collect();
+        BYTECODE.set(bytes).unwrap();
+    }
     let init = Instant::now();
     let f = FIX.get_or_init(|| fixture(salt, rounds));
     // SAFETY: dedicated device, one direct queue. All objects survive the
@@ -440,6 +508,11 @@ fn replay() {
         let start = Instant::now();
         let psos: Vec<_> = (0..n + waste).map(|i| make::created(pending(i))).collect();
         let create_us = start.elapsed().as_micros();
+        if param("SANT_DUP", 0) > 0 {
+            for (i, p) in psos.iter().enumerate() {
+                assert!(Arc::ptr_eq(&make::created(pending(i)), p));
+            }
+        }
         assert!(psos.iter().all(|p| make::peek(p).is_none()));
         let barrier = Instant::now();
         make::wait_until_all_made();
@@ -452,11 +525,16 @@ fn replay() {
             }
         }
         std::thread::sleep(Duration::from_millis(lead as u64));
+        if param("SANT_EXPIRE", 0) > 0 {
+            super::save_pipeline_cache();
+        }
         let mem1 = memory(&adapter);
         assert!(psos.iter().all(|p| make::peek(p).is_none()));
         let before = f.calls.load(Relaxed);
+        let issued = f.started.load(Relaxed);
         let demanded = Instant::now();
         let mut wait = vec![];
+        let mut repeated = 0;
         let mut expected = vec![];
         for x in 0..(2 * n) {
             let i = if x < n { x } else { 2 * n - 1 - x };
@@ -482,6 +560,8 @@ fn replay() {
             let h = make::ready(p).expect("no lost request");
             if x < n {
                 wait.push(t.elapsed().as_micros() as u64);
+            } else {
+                repeated += t.elapsed().as_nanos() as u64;
             }
             assert_eq!(h.compute, i % 2 == 0);
             list.SetPipelineState(&h.pso);
@@ -530,17 +610,26 @@ fn replay() {
         super::save_pipeline_cache();
         let end_us = start.elapsed().as_micros();
         let mem3 = memory(&adapter);
+        println!("ORDER {wait:?}");
         wait.sort_unstable();
         let qtile = |p: usize| wait[(wait.len() * p).div_ceil(100) - 1];
+        let driver_us = DRIVER.load(Relaxed);
+        let front_us = FRONT.load(Relaxed);
         let calls = f.calls.load(Relaxed);
         assert!(calls >= n as u64);
-        assert!(calls <= (n + waste) as u64, "duplicate host builds {calls}");
+        assert!(
+            blobs::MADE.load(Relaxed) <= (n + waste) as u64,
+            "duplicate cold builds"
+        );
+        if hits + waste <= 64 && param("SANT_EXPIRE", 0) == 0 {
+            assert!(calls <= (n + waste) as u64, "duplicate host builds {calls}");
+        }
         assert_eq!(make::waiting(), 0);
         if param("SANT_FAULT", 0) > 0 {
             assert_eq!(f.faults.load(Relaxed), 2);
         }
         println!(
-            "RESULT n={n} lead={lead} hits={hits} waste={waste} salt={salt} init_us={init_us} create_us={create_us} barrier_us={barrier_us} before={before} demand_us={demand_us} wait_us={} p50={} p95={} p99={} max={} submit_us={submit_us} fence_us={fence_us} end_us={end_us} work_us={} calls={calls} made={} loaded={} passed={} local0={} local1={} local2={} local3={} shared0={} shared1={} shared2={} shared3={} budget={} hash={hash}",
+            "RESULT n={n} lead={lead} hits={hits} waste={waste} salt={salt} init_us={init_us} create_us={create_us} barrier_us={barrier_us} before={before} issued={issued} demand_us={demand_us} wait_us={} p50={} p95={} p99={} max={} repeated_ns={repeated} submit_us={submit_us} fence_us={fence_us} end_us={end_us} driver_us={driver_us} front_us={front_us} work_us={} calls={calls} made={} loaded={} passed={} local0={} local1={} local2={} local3={} shared0={} shared1={} shared2={} shared3={} budget={} hash={hash}",
             wait.iter().sum::<u64>(),
             qtile(50),
             qtile(95),
