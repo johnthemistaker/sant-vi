@@ -1160,6 +1160,23 @@ pub(crate) fn report() {
 mod tests {
     use super::*;
 
+    // Windows can keep a just-deleted file pending briefly even after
+    // remove_file returned Ok. Only retry ERROR_DIR_NOT_EMPTY. Never clean
+    // a leftover entry: the final remove_dir must succeed on its own.
+    fn remove_empty_fixture(path: &Path) -> std::io::Result<()> {
+        let began = Instant::now();
+        loop {
+            match std::fs::remove_dir(path) {
+                Err(e) if cfg!(windows) && e.raw_os_error() == Some(145)
+                    && began.elapsed() < Duration::from_millis(500) =>
+                {
+                    std::thread::sleep(Duration::from_millis(5));
+                }
+                result => return result,
+            }
+        }
+    }
+
     #[test]
     fn scan_uses_metadata_and_load_validates_payload() -> std::io::Result<()> {
         let root = std::env::temp_dir().join(format!("larp-blob-scan-{}", std::process::id()));
@@ -1196,9 +1213,9 @@ mod tests {
         );
         std::fs::remove_file(&path)?;
         std::fs::remove_file(&other_path)?;
-        std::fs::remove_dir(path.parent().unwrap())?;
-        std::fs::remove_dir(other_path.parent().unwrap())?;
-        std::fs::remove_dir(root)
+        remove_empty_fixture(path.parent().unwrap())?;
+        remove_empty_fixture(other_path.parent().unwrap())?;
+        remove_empty_fixture(&root)
     }
 
     #[test]
@@ -1230,9 +1247,9 @@ mod tests {
             assert!(on_disk(name));
             std::fs::remove_file(path)?;
         }
-        std::fs::remove_dir(dir.join("00"))?;
-        std::fs::remove_dir(dir)?;
-        std::fs::remove_dir(root)
+        remove_empty_fixture(&dir.join("00"))?;
+        remove_empty_fixture(dir)?;
+        remove_empty_fixture(&root)
     }
 
     const MIB: u64 = 1 << 20;
