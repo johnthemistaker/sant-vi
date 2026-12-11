@@ -5679,3 +5679,6 @@ mod triangles_shader_tests {
         assert!(unsafe { blob.GetBufferSize() } > 0);
     }
 }
+
+#[cfg(test)]
+pub(crate) mod gpu_test;
