@@ -785,6 +785,11 @@ impl HostPipeline {
     /// state `g`, or for one compute shader. With `quad`, the quad mask
     /// variant of the graphics one (`super::quad_pipeline`).
     pub(crate) fn new(shaders: &[Arc<Shader>], g: Option<&GraphicsState>, quad: bool) -> Option<HostPipeline> {
+        #[cfg(test)]
+        if super::replay::standalone() {
+            assert!(!quad && g.is_none());
+            return super::replay::build(&shaders[0]);
+        }
         Self::build(shaders, g, quad, false)
     }
 
