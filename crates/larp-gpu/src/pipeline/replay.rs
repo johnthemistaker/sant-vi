@@ -26,6 +26,11 @@ use windows::{
     core::{Interface, s},
 };
 
+pub(crate) static CATALOG: OnceLock<usize> = OnceLock::new();
+pub(crate) fn isolated() -> bool {
+    CATALOG.get().is_some() || standalone()
+}
+
 fn dir() -> PathBuf {
     std::env::var_os("SANT_FIXTURE").unwrap().into()
 }
@@ -36,7 +41,11 @@ fn param(k: &str, d: usize) -> usize {
 #[test]
 #[ignore = "only reads a private copy of creation metadata"]
 fn catalog() {
+    CATALOG.set(param("SANT_FORMAT_MASK", 7)).unwrap();
     let root = dir();
+    use std::io::Write;
+    let mut states = (param("SANT_STATES", 0) != 0)
+        .then(|| std::io::BufWriter::new(fs::File::create(root.join("states.tsv")).unwrap()));
     blobs::use_pipeline_cache(root.clone());
     let began = Instant::now();
     let list = super::created::list();
@@ -44,6 +53,17 @@ fn catalog() {
     let mut keys = HashSet::new();
     for r in &list {
         let k = r.key();
+        if let Some(writer) = states.as_mut()
+            && let Some(g) = r.graphics()
+        {
+            let programs = r
+                .shaders
+                .iter()
+                .map(|(s, h)| format!("{s}:{h}"))
+                .collect::<Vec<_>>()
+                .join(",");
+            writeln!(writer, "{k}\t{programs}\t{}", g.describe()).unwrap();
+        }
         if keys.insert(k.clone()) {
             let ty = if matches!(&r.shaders[..], [("compute", _)]) {
                 "C"
