@@ -1637,6 +1637,8 @@ pub(crate) fn device_ready() -> bool {
 /// The host GPU, created on first use; `None` without one (a run then
 /// behaves as before: nothing executes).
 pub(crate) fn host() -> Option<&'static Host> {
+    #[cfg(test)]
+    assert!(!crate::pipeline::replay::isolated(), "unexpected host initialization in standalone test");
     HOST.get_or_init(|| match create() {
         Ok(host) => Some(host),
         Err(e) => {

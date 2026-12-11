@@ -362,6 +362,10 @@ pub fn ensure() -> Outcome {
 /// profile from here on (the module's comment). What was found or done is
 /// said in one line; a failure leaves the steps to the user.
 pub(crate) fn apply() {
+    // Unit tests own no application profile, even if another test probes device capabilities.
+    if cfg!(test) {
+        return;
+    }
     let setting = format_args!("{SETTING:#010x}");
     match ensure() {
         Outcome::NotHere(why) => tracing::debug!(why, "NVIDIA driver profile: nothing set, no NVAPI driver settings here"),
