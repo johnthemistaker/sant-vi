@@ -546,3 +546,6 @@ pub(crate) fn counts() -> [u64; 5] {
         COUNT[3].load(Ordering::Relaxed),
     ]
 }
+
+#[cfg(test)]
+mod replay;
