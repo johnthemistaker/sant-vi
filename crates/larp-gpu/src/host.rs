@@ -12181,7 +12181,7 @@ impl HostList {
     /// `len` bytes of upload memory (256-byte aligned) until the list is
     /// reset: the host GPU address and the CPU pointer.
     pub(crate) fn scratch(&self, len: u64) -> Option<(u64, *mut u8)> {
-        self.scratch_at(len, false, 256).map(|(_, gpu, data)| (gpu, data))
+        self.scratch_at(len, false, 256, false).map(|(_, gpu, data, _)| (gpu, data))
     }
 
     /// As [`Self::scratch`], for a view of the bytes: the buffer they are
@@ -12197,7 +12197,7 @@ impl HostList {
     /// takes a count of its own (`InterfaceRef::to_owned`).
     #[allow(clippy::type_complexity)]
     pub(crate) fn scratch_view(&self, len: u64) -> Option<(windows::core::InterfaceRef<'_, ID3D12Resource>, u64, u64, *mut u8)> {
-        let (place, gpu, data) = self.scratch_at(len, true, 256)?;
+        let (place, gpu, data, _) = self.scratch_at(len, true, 256, false)?;
         let (buffer, offset) = place?;
         Some((buffer, offset, gpu, data))
     }
@@ -12207,16 +12207,16 @@ impl HostList {
     /// Cuts scratch consumption for small 1–16 word table lists by up to 16×,
     /// keeping a command list's tables in one chunk and avoiding cross-chunk copies.
     #[allow(clippy::type_complexity)]
-    pub(crate) fn scratch_words(&self, words: usize) -> Option<(windows::core::InterfaceRef<'_, ID3D12Resource>, u64, u64, *mut u8)> {
-        let (place, gpu, data) = self.scratch_at(words as u64 * 4, true, 16)?;
+    pub(crate) fn scratch_words(&self, words: usize, paged: bool) -> Option<(windows::core::InterfaceRef<'_, ID3D12Resource>, u64, u64, *mut u8)> {
+        let (place, _, data, granted) = self.scratch_at(words as u64 * 4, true, 16, paged)?;
         let (buffer, offset) = place?;
-        Some((buffer, offset, gpu, data))
+        Some((buffer, offset, granted, data))
     }
 
     /// [`Self::scratch`]; with `place`, also the buffer, lent as
     /// [`Self::scratch_view`] says, and the offset in it.
     #[allow(clippy::type_complexity)]
-    fn scratch_at(&self, len: u64, place: bool, align: u64) -> Option<(Option<(windows::core::InterfaceRef<'_, ID3D12Resource>, u64)>, u64, *mut u8)> {
+    fn scratch_at(&self, len: u64, place: bool, align: u64, paged: bool) -> Option<(Option<(windows::core::InterfaceRef<'_, ID3D12Resource>, u64)>, u64, *mut u8, u64)> {
         // SAFETY: a buffer the list holds until its reset or release, which
         // a recording call that borrows the list does not see happen
         // ([`Self::scratch_view`]).
@@ -12234,7 +12234,7 @@ impl HostList {
             let gpu = unsafe { buffer.GetGPUVirtualAddress() };
             let place = place.then(|| (lent(&buffer), 0));
             self.deferred().hold_upload(buffer, len);
-            return Some((place, gpu, data));
+            return Some((place, gpu, data, len));
         }
         // Align `s.used` up to `align` when a 256-byte allocation follows a 16-byte one.
         let mut at = s.used.next_multiple_of(align);
@@ -12256,9 +12256,12 @@ impl HostList {
             at = 0;
         }
         let (data, gpu) = (s.chunks[s.current].0.data, s.chunks[s.current].0.gpu);
-        s.used = at + len;
+        // Reserve only after choosing a chunk that fits the actual request. Never
+        // advance to a larger chunk just to satisfy the speculative tail.
+        let granted = table_page::grant(len, s.chunks[s.current].1 - at, paged);
+        s.used = at + granted;
         let place = place.then(|| (lent(&s.chunks[s.current].0.buffer), at));
-        Some((place, gpu + at, (data + at as usize) as *mut u8))
+        Some((place, gpu + at, (data + at as usize) as *mut u8, granted))
     }
 
     /// The bytes of scratch chunks the list holds now (after a reset:
@@ -16720,3 +16723,5 @@ mod borderless_tests {
         }
     }
 }
+
+pub(crate) mod table_page;
