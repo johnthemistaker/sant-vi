@@ -389,14 +389,14 @@ pub(crate) fn ready(p: &Arc<Pending>) -> Option<&HostPipeline> {
         return made.as_ref();
     }
     let frame = crate::frame::current();
+    let mut _unexpected = None;
     if p.asked.load(Ordering::Relaxed) == u64::MAX
         && p.asked.compare_exchange(u64::MAX, frame, Ordering::Relaxed, Ordering::Relaxed).is_ok()
     {
         if let Some(base) = &p.base {
             super::created::note_quad(&base.key);
-        } else {
-            ahead::note(p);
         }
+        _unexpected = ahead::note(p);
     }
     start(p, REQUESTED);
     if p.shaders.iter().any(|shader| shader.cull) {
@@ -1431,10 +1431,15 @@ fn next(worker: usize) -> Job {
         }
         if worker < cap.min(ahead::LANES) && !queue.ahead.is_empty() {
             if ahead::open() {
-                if !ahead::device_available() {
-                    // No device initialization from a speculative thread.
-                    queue = AVAILABLE.wait_timeout(queue, Duration::from_millis(50))
-                        .unwrap_or_else(|e| e.into_inner()).0;
+                // No device initialization from a speculative thread. Wake
+                // immediately for demand even during an admission delay.
+                let delay = if ahead::device_available() {
+                    ahead::pause()
+                } else {
+                    Duration::from_millis(50)
+                };
+                if !delay.is_zero() {
+                    queue = AVAILABLE.wait_timeout(queue, delay).unwrap_or_else(|e| e.into_inner()).0;
                     continue;
                 }
                 if let Some((_, p)) = queue.ahead.pop_first() {

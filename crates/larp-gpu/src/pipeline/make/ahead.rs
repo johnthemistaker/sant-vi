@@ -18,7 +18,44 @@ const KEEP: usize = 64;
 const WINDOW: Duration = Duration::from_secs(90);
 pub(super) const LANES: usize = 2;
 
+// Let a just-created pipeline go directly to demand. Pause guesses for
+// the duration of any unexpected first use and a quiet interval afterwards.
+// Running driver calls are not cancellable. This gate only prevents starts.
+const FIRST_BATCH_MS: u64 = 12;
+const QUIET_MS: u64 = 100;
+
+#[derive(Default)]
+struct Pacing {
+    active: AtomicU64,
+    until_ms: AtomicU64,
+}
+
+impl Pacing {
+    fn delay(&self, ms: u64) -> Duration {
+        if self.active.load(Ordering::Acquire) != 0 {
+            return Duration::from_millis(QUIET_MS);
+        }
+        Duration::from_millis(
+            self.until_ms
+                .load(Ordering::Acquire)
+                .max(FIRST_BATCH_MS)
+                .saturating_sub(ms),
+        )
+    }
+
+    fn enter(&self) {
+        self.active.fetch_add(1, Ordering::AcqRel);
+    }
+
+    fn leave(&self, ms: u64) {
+        self.until_ms
+            .fetch_max(ms.saturating_add(QUIET_MS), Ordering::Release);
+        self.active.fetch_sub(1, Ordering::AcqRel);
+    }
+}
+
 struct Plan {
+    pace: Pacing,
     start: Instant,
     ranks: HashMap<String, usize>,
     previous: Vec<String>,
@@ -118,6 +155,7 @@ fn load() -> Option<Plan> {
         "pipeline ahead: live lazy creations only"
     );
     Some(Plan {
+        pace: Pacing::default(),
         start,
         ranks,
         previous,
@@ -189,18 +227,34 @@ pub(in crate::pipeline) fn stop() {
 
 // Called once per first ask. The stored order is the order of demand,
 // including disk hits. Speculation never trains itself.
-pub(super) fn note(p: &Pending) {
-    if p.base.is_some() {
-        return;
-    }
+pub(super) fn note(p: &Pending) -> Option<Unexpected> {
     if let Some(plan) = plan() {
         let mut h = plan.history.lock().unwrap_or_else(|e| e.into_inner());
-        if h.len() < MAX_HINTS {
+        if p.base.is_none() && h.len() < MAX_HINTS {
             h.push(p.key.clone());
             plan.dirty.store(true, Ordering::Release);
         }
+        if p.ahead.is_none() && !plan.ranks.is_empty() && open() {
+            plan.pace.enter();
+            return Some(Unexpected(plan));
+        }
+    }
+    None
+}
+
+pub(super) struct Unexpected(&'static Plan);
+impl Drop for Unexpected {
+    fn drop(&mut self) {
+        self.0.pace.leave(self.0.start.elapsed().as_millis() as u64);
     }
 }
+
+pub(super) fn pause() -> Duration {
+    plan().map_or(Duration::ZERO, |p| {
+        p.pace.delay(p.start.elapsed().as_millis() as u64)
+    })
+}
+
 pub(in crate::pipeline) fn dirty() -> bool {
     plan().is_some_and(|p| p.dirty.load(Ordering::Acquire))
 }
@@ -382,6 +436,20 @@ pub(in crate::pipeline) fn save() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn unexpected_requests_stop_starts_until_the_last_one_finishes() {
+        let p = Pacing::default();
+        assert_eq!(p.delay(0), Duration::from_millis(FIRST_BATCH_MS));
+        assert_eq!(p.delay(20), Duration::ZERO);
+        p.enter();
+        p.enter();
+        p.leave(1000);
+        assert!(!p.delay(1900).is_zero());
+        p.leave(2000);
+        assert_eq!(p.delay(2099), Duration::from_millis(1));
+        assert!(p.delay(2100).is_zero());
+    }
 
     #[test]
     fn bounded_recent_first_without_duplicates() {
