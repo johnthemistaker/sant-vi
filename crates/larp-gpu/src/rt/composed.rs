@@ -16,9 +16,7 @@ cbuffer C:register(b0){uint n;};
 void main(uint i:SV_DispatchThreadID){
     if(i>=n)return;
     uint2 item=ranges.Load2(i*8);
-    uint hash=0;
-    for(uint j=0;j<item.y;++j)hash=(hash*31u)^pages.Load(item.x+j*4u);
-    output.Store(i*4u,hash);
+    for(uint j=0;j<item.y;++j)output.Store(i*64u+j*4u,pages.Load(item.x+j*4u));
 }
 ";
 
@@ -31,7 +29,6 @@ struct Tables {
     ranges_ptr: usize,
     p: Pass,
     words: Vec<(u32, [u32; 16])>,
-    expected: Vec<u32>,
 }
 
 impl Tables {
@@ -72,13 +69,13 @@ impl Tables {
         );
         let result = resource(
             &dev.d,
-            bytes,
+            bytes * 16,
             D3D12_HEAP_TYPE_DEFAULT,
             D3D12_RESOURCE_STATE_UNORDERED_ACCESS,
         );
         let read = resource(
             &dev.d,
-            bytes,
+            bytes * 16,
             D3D12_HEAP_TYPE_READBACK,
             D3D12_RESOURCE_STATE_COPY_DEST,
         );
@@ -102,12 +99,12 @@ impl Tables {
         )
         .unwrap();
         let mut words = Vec::new();
-        let mut expected = Vec::new();
+
         for i in 0..WORDS {
             let len = [1, 4, 5, 12, 8, 6, 7, 16][i % 8];
             let w: [u32; 16] =
                 std::array::from_fn(|j| ((i * 11 + j + 121) as u32).wrapping_mul(0x9e3779b9));
-            expected.push(w[..len].iter().fold(0u32, |a, x| a.wrapping_mul(31) ^ x));
+
             words.push((len as u32, w));
         }
         Self {
@@ -119,7 +116,6 @@ impl Tables {
             ranges_ptr,
             p,
             words,
-            expected,
         }
     }
     fn record(&self, dev: &Device, mode: u64, epoch: u64, busy: bool) -> (usize, u64) {
@@ -165,7 +161,9 @@ impl Tables {
                 (1, at, addr as *mut u32)
             });
             unsafe {
-                std::ptr::copy_nonoverlapping(w.as_ptr(), ptr, *n as usize);
+                // Every arm and iteration changes the words, detecting stale copies.
+                let fresh = w.map(|v| v ^ (epoch as u32).wrapping_mul(0x85ebca6b));
+                std::ptr::copy_nonoverlapping(fresh.as_ptr(), ptr, *n as usize);
             }
             ranges.push([offset as u32, *n]);
         }
@@ -199,12 +197,15 @@ impl Tables {
         }
         (locked, cursor.into_inner().unwrap())
     }
-    fn check(&self) {
+    fn check(&self, epoch: u64) {
         unsafe {
             let mut ptr = std::ptr::null_mut();
             self.read.Map(0, None, Some(&mut ptr)).unwrap();
-            let data = std::slice::from_raw_parts(ptr.cast::<u32>(), WORDS);
-            assert_eq!(data, self.expected);
+            let data = std::slice::from_raw_parts(ptr.cast::<u32>(), WORDS * 16);
+            for (row, (n, w)) in data.chunks_exact(16).zip(&self.words) {
+                let fresh = w.map(|v| v ^ (epoch as u32).wrapping_mul(0x85ebca6b));
+                assert_eq!(&row[..*n as usize], &fresh[..*n as usize]);
+            }
             self.read.Unmap(0, Some(&D3D12_RANGE::default()));
         }
     }
@@ -279,7 +280,7 @@ fn d3d_composed() {
             let indexed = arm & 1 != 0;
             let mode = arm / 2;
             let tic = Instant::now();
-            let (len, _, used) = copy_plan(&descs, indexed);
+            let (len, _, used) = production_plan(&descs, indexed);
             assert_eq!(indexed, used);
             let pool = placed(&dev.d, len.next_multiple_of(16));
             let result = placed(&dev.d, bytes);
@@ -314,7 +315,7 @@ fn d3d_composed() {
             let times = dev.run(2);
             let wall = tic.elapsed().as_secs_f64() * 1e6;
             let [local, shared] = dev.mem();
-            t.check();
+            t.check(k * 6 + i);
             unsafe {
                 let mut ptr = std::ptr::null_mut();
                 back.Map(0, None, Some(&mut ptr)).unwrap();

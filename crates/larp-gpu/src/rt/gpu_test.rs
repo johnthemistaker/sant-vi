@@ -238,6 +238,11 @@ fn desc(
 #[test]
 fn layout_limits() {
     let plan = |v, n| copy_plan(&[desc(v, n, 6, 16, 16, 0, false)], true);
+    assert_eq!(
+        production_plan(&[desc(80, 128, 6, 16, 16, 0, false)], true),
+        (4620, 128, false)
+    );
+    assert!(production_plan(&[desc(320, 512, 6, 16, 16, 0, false)], true).2);
     assert_eq!(plan(0, 0), (12, 0, false));
     assert!(plan(65536, 65535).2);
     assert!(!plan(65537, 65535).2);
@@ -507,3 +512,6 @@ fn d3d_positions() {
 
 #[path = "composed.rs"]
 mod composed;
+
+#[path = "residency.rs"]
+mod residency;

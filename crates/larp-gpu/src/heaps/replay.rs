@@ -52,7 +52,7 @@ fn placed(dev: &Device, n: u64) -> ID3D12Resource {
     )
     .expect("placed buffer")
 }
-fn tile_map(dev: &Device, r: &ID3D12Resource, offset: u32, tile: &Tiles, on: bool) {
+pub(crate) fn tile_map(dev: &Device, r: &ID3D12Resource, offset: u32, tile: &Tiles, on: bool) {
     let coord = [D3D12_TILED_RESOURCE_COORDINATE {
         X: offset,
         ..Default::default()
