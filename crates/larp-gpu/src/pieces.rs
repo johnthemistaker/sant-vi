@@ -1634,3 +1634,5 @@ mod fit_tests {
         assert_eq!(take_units(&mut free, 5), Some(10));
     }
 }
+#[cfg(test)]
+mod placement_test;

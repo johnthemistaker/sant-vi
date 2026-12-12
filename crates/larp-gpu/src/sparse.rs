@@ -540,6 +540,18 @@ pub(crate) fn send(host: &crate::host::Host) {
     if geometry {
         host.geometry_tiles_sent();
     }
+    #[cfg(test)]
+    if std::env::var_os("SANT_MAP_FENCE").is_some() {
+        // Standalone harness has no real host submission to retire mappings.
+        // Use the same graphics queue and join before observing or retiring.
+        let fence: ID3D12Fence = unsafe { host.device.CreateFence(0, D3D12_FENCE_FLAG_NONE).unwrap() };
+        host.tiles_send(false, |q| unsafe { q.Signal(&fence,1).unwrap() });
+        let start = std::time::Instant::now();
+        while unsafe { fence.GetCompletedValue() } != 1 {
+            assert!(start.elapsed().as_secs() < 5);
+            std::thread::yield_now();
+        }
+    }
     // The buffers before their pieces: no buffer left maps a piece given back.
     if !back.is_empty() || !ended.is_empty() {
         crate::host::retire((ended, back));
@@ -701,3 +713,11 @@ pub(crate) fn position_memory() -> (u64, u64) {
 pub(crate) mod relocate;
 #[path = "sparse/packing.rs"]
 mod packing;
+
+#[cfg(test)]
+pub(crate) fn placement_bytes(s: &Sparse) -> u64 {
+    let r = registry();
+    let e = &r.buffers[&s.id];
+    assert!(e.chunks.values().all(|c| c.mapped && c.users > 0));
+    e.chunks.len() as u64 * e.chunk
+}
