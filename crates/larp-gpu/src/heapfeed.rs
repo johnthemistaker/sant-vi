@@ -1044,6 +1044,7 @@ struct SubmitCoalescer {
     block_buf: Vec<u8>,
     skip_ranges: Vec<(usize, usize)>,
     conflict_seqs: Vec<u64>,
+    large_ranges: Vec<(u64,u64,u64)>,
     cards_own_gen: u64,
     cards_own: Option<Arc<Vec<(usize, usize)>>>,
 }
@@ -1057,6 +1058,7 @@ static SUBMIT_COALESCE: Mutex<SubmitCoalescer> = Mutex::new(SubmitCoalescer {
     block_buf: Vec::new(),
     skip_ranges: Vec::new(),
     conflict_seqs: Vec::new(),
+    large_ranges: Vec::new(),
     cards_own_gen: 0,
     cards_own: None,
 });
@@ -1116,7 +1118,7 @@ fn build_skip_ranges(
 ///   in `queued` (or another write in `overlap_out`), with the conflicting large
 ///   writes' sorted `seq` boundaries written to `conflict_seqs`.
 fn partition_overlapping_small_writes(
-    queued: &[Queued],
+    queued: impl ExactSizeIterator<Item=(u64,u64,u64)>,
     writes: &mut Vec<ShardedSmallWrite>,
     small_min: u64,
     small_max: u64,
@@ -1125,19 +1127,17 @@ fn partition_overlapping_small_writes(
 ) {
     overlap_out.clear();
     conflict_seqs.clear();
-    if queued.is_empty() || writes.is_empty() {
+    if queued.len()==0 || writes.is_empty() {
         return;
     }
     // First pass: check exact byte overlap (pad = 0) against large writes.
     let mut conflict_spans: Vec<(u64, u64)> = Vec::new();
-    for q in queued {
-        let lo = q.at;
-        let hi = q.at.saturating_add(q.len);
+    for (lo,hi,seq) in queued {
         if lo >= small_max || hi <= small_min {
             continue;
         }
         if writes.iter().any(|w| w.at < hi && w.at + u64::from(w.len) > lo) {
-            conflict_seqs.push(q.seq);
+            conflict_seqs.push(seq);
             conflict_spans.push((lo, hi));
         }
     }
@@ -3046,12 +3046,21 @@ pub(crate) fn send(number: u64, send: impl FnOnce(&[CopyUp<&ID3D12Resource>])) {
             block_buf,
             skip_ranges,
             conflict_seqs,
+            large_ranges,
             cards_own,
             ..
         } = &mut *sc;
         let cards_own_slice: &[(usize, usize)] = cards_own.as_deref().map_or(&[], Vec::as_slice);
         let max_gap = if cards_own_slice.is_empty() { 0 } else { coalesce_gap() };
-        partition_overlapping_small_writes(&queued, writes, small_min, small_max, overlap_writes, conflict_seqs);
+        let large = queued.iter().map(|q|(q.at,q.at.saturating_add(q.len),q.seq));
+        if use_sweep(writes.len(),queued.len()) {
+            large_ranges.clear();
+            large_ranges.extend(large.filter(|(lo,hi,_)| *lo<small_max && *hi>small_min && *lo<*hi));
+            sweep_conflicts(writes,overlap_writes,conflict_seqs,large_ranges);
+            if large_ranges.capacity()>65536 {*large_ranges=Vec::new();}
+        }else{
+            partition_overlapping_small_writes(large, writes, small_min, small_max, overlap_writes, conflict_seqs);
+        }
         if !writes.is_empty() {
             // Merge `cards_own`, all large `queued` spans, and any `overlap_writes`
             // spans into non-bridgeable barriers so every clean small write gets
@@ -4201,3 +4210,6 @@ mod tests {
         assert_eq!(actual, expected);
     }
 }
+
+mod conflict;
+use conflict::{sweep_conflicts,use_sweep};
