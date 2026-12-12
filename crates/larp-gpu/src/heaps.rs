@@ -114,7 +114,22 @@ fn layout(kind: Kind) -> Layout {
     })
 }
 
+// All DEFAULT bands live in one pool. The existing one-spare rule
+// therefore holds across classes as well as across sizes.
+#[derive(Clone,Copy,Debug,PartialEq,Eq)]
+enum Band {General, Fixed, Geometry}
+fn band(kind:Kind,tile:Option<crate::hostmem::Pool>,bytes:u64)->Band{
+    if kind!=Kind::Card{return Band::General}
+    static MODE:std::sync::OnceLock<String>=std::sync::OnceLock::new();
+    let mode=MODE.get_or_init(||std::env::var("LARP_TILE_HEAPS").unwrap_or_default()).as_str();
+    match tile{
+        Some(crate::hostmem::Pool::RayTracing) if bytes<=4<<20 && matches!(mode,"rt"|"split")=>Band::Fixed,
+        Some(crate::hostmem::Pool::Geometry) if bytes<=16<<20 && mode=="split"=>Band::Geometry,
+        _=>Band::General
+    }
+}
 struct Heap {
+    band:Band,
     born_ms: u64,
     generation: u64,
     released_at: u64,
@@ -173,10 +188,11 @@ fn pools() -> std::sync::MutexGuard<'static, [Pool; 4]> {
 /// releases it before. Two takes short of room at once make a heap each; one
 /// that empties goes by the rule for empty heaps, as any other.
 #[track_caller]
-fn take(device: &ID3D12Device, kind: Kind, len: u64, tile: bool) -> Option<(ID3D12Heap, usize, u64)> {
+fn take(device: &ID3D12Device, kind: Kind, len: u64, tile: Option<crate::hostmem::Pool>) -> Option<(ID3D12Heap, usize, u64)> {
     let policy = layout(kind);
-    let high = policy.ends && !tile;
-    let bytes = policy.bytes;
+    let high = policy.ends && tile.is_none();
+    let band=band(kind,tile,len);
+    let bytes = match band {Band::General=>policy.bytes, Band::Fixed|Band::Geometry=>16<<20};
     debug_assert!(len > 0 && len <= bytes && len.is_multiple_of(STEP));
     {
         let mut pools = pools();
@@ -187,7 +203,7 @@ fn take(device: &ID3D12Device, kind: Kind, len: u64, tile: bool) -> Option<(ID3D
             .enumerate()
             .filter_map(|(i, h)| {
                 let h = h.as_ref()?;
-                if h.free_bytes < len { return None; }
+                if h.free_bytes < len || h.band!=band { return None; }
                 let (&at, &n) = if high {
                     h.free.iter().rev().find(|&(_, &n)| n >= len)?
                 } else {
@@ -248,7 +264,7 @@ fn take(device: &ID3D12Device, kind: Kind, len: u64, tile: bool) -> Option<(ID3D
     if bytes > len {
         free.insert(if high { 0 } else { len }, bytes - len);
     }
-    let made = Heap { born_ms: crate::host::now_ms(), generation: crate::f2::id(), released_at: 0, capacity: bytes, heap: heap.clone(), free, free_bytes: bytes - len, empty_since: None };
+    let made = Heap { band, born_ms: crate::host::now_ms(), generation: crate::f2::id(), released_at: 0, capacity: bytes, heap: heap.clone(), free, free_bytes: bytes - len, empty_since: None };
     let mut pools = pools();
     let pool = &mut pools[kind as usize];
     let number = match pool.heaps.iter().position(Option::is_none) {
@@ -433,7 +449,7 @@ pub(crate) fn buffer(
     if len > MOST {
         return None;
     }
-    let (heap, number, at) = take(device, kind, len, false)?;
+    let (heap, number, at) = take(device, kind, len, None)?;
     let desc = D3D12_RESOURCE_DESC {
         Dimension: D3D12_RESOURCE_DIMENSION_BUFFER,
         Width: size.max(1),
@@ -536,7 +552,7 @@ pub(crate) fn tiles(device: &ID3D12Device, kind: Kind, pool: crate::hostmem::Poo
     if len == 0 || !len.is_multiple_of(STEP) || len > MOST {
         return None;
     }
-    let (heap, number, at) = take(device, kind, len, true)?;
+    let (heap, number, at) = take(device, kind, len, Some(pool))?;
     crate::hostmem::piece(pool, kind.place(), len);
     Some(Tiles { heap, number, at, len, kind, pool })
 }
@@ -571,9 +587,20 @@ pub(crate) fn card_pieces() -> (u64,u64,u64) {
 pub(crate) fn trace_heaps() {
     let now=crate::host::now_ms();
     let snapshots:Vec<_>=pools()[Kind::Card as usize].heaps.iter().flatten().map(|h|{
-        (h.generation,h.capacity,h.capacity-h.free_bytes,h.free.values().max().copied().unwrap_or(0),h.empty(),now.saturating_sub(h.born_ms),h.empty_since.map(|e|now.saturating_sub(e)),h.released_at)
+        (h.band,h.generation,h.capacity,h.capacity-h.free_bytes,h.free.values().max().copied().unwrap_or(0),h.empty(),now.saturating_sub(h.born_ms),h.empty_since.map(|e|now.saturating_sub(e)),h.released_at)
     }).collect();
-    for (id,capacity,occupied,largest,empty,age,idle,finished) in snapshots {
-        crate::f2::emit("default", format_args!("id={id} capacity={capacity} occupied={occupied} largest={largest} empty={empty} age_ms={age} idle_ms={idle:?} last_return_completed={finished}"));
+    for (band,id,capacity,occupied,largest,empty,age,idle,finished) in snapshots {
+        crate::f2::emit("default", format_args!("id={id} band={band:?} capacity={capacity} occupied={occupied} largest={largest} empty={empty} age_ms={age} idle_ms={idle:?} last_return_completed={finished}"));
     }
+}
+
+#[cfg(test)]
+#[test]
+fn only_bounded_rt_and_geometry_are_segregated(){
+    for k in [Kind::Upload,Kind::Shared,Kind::ReadBack]{
+        assert_eq!(band(k,Some(crate::hostmem::Pool::RayTracing),STEP),Band::General);
+    }
+    assert_eq!(band(Kind::Card,None,STEP),Band::General);
+    assert_eq!(band(Kind::Card,Some(crate::hostmem::Pool::RayTracing),5<<20),Band::General);
+    assert_eq!(band(Kind::Card,Some(crate::hostmem::Pool::Geometry),17<<20),Band::General);
 }

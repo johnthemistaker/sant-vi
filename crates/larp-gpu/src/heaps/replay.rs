@@ -33,6 +33,7 @@ fn stats() -> (u64, u64, u64, u64) {
 }
 fn row(dev: &Device, case: &str, phase: &str, k: u32, live: u64, start: Instant) {
     let us = start.elapsed().as_secs_f64() * 1e6;
+    if crate::f2::on(){trace_heaps();}
     let (cap, taken, spare, longest) = stats();
     assert_eq!(taken, live);
     let [local, shared] = dev.mem();
