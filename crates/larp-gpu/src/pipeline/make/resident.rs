@@ -9,7 +9,7 @@ pub(super) struct Choice {
     pub base: Option<usize>,
     pub quad: Option<usize>,
 }
-type Plan = HashMap<String, Choice>;
+pub(super) type Plan = HashMap<String, Choice>;
 fn parse(text: &str) -> Option<Plan> {
     let (head, body) = text.split_once('\n')?;
     if head.strip_prefix("SANT3 ")? != blake3::hash(body.as_bytes()).to_hex().as_str() {
@@ -50,7 +50,10 @@ pub(super) fn plan() -> Option<&'static Plan> {
         if parsed.is_none() {
             tracing::warn!("Sant-VI 3: invalid plan, retaining native lazy policy");
         }
-        parsed
+        parsed.map(|mut plan| {
+            feedback::restore(&mut plan);
+            plan
+        })
     })
     .as_ref()
 }
@@ -69,17 +72,29 @@ pub(super) fn dispatch(
     let t = Instant::now();
     let mut selected = Vec::new();
     let mut matched = 0;
+    let learned_keys = feedback::has_families().then(||
+        list.iter().map(|row| row.key()).collect::<Vec<_>>());
+    let relatives = learned_keys.as_ref().map(|keys| feedback::relatives(list, keys, plan, drawn));
+    if let Some(extra) = &relatives {
+        tracing::info!(siblings = extra.len(), "S3: bounded family preloads");
+    }
     for (i, row) in list.iter().enumerate() {
-        let key = row.key();
+        let fresh;
+        let key = if let Some(keys) = &learned_keys {
+            &keys[i]
+        } else {
+            fresh = row.key();
+            &fresh
+        };
         let compute = matches!(row.shaders.as_slice(), [("compute", _)]);
-        let c = plan.get(&key).copied().unwrap_or_default();
+        let c = plan.get(key).or_else(|| relatives.as_ref()?.get(&i)).copied().unwrap_or_default();
         let base = c
             .base
             .or(c.quad)
-            .or_else(|| (drawn.contains(&key) || quads.contains(&key) || (compute && all_compute())).then_some(usize::MAX));
+            .or_else(|| (drawn.contains(key) || quads.contains(key) || (compute && all_compute())).then_some(usize::MAX));
         let quad = c
             .quad
-            .or_else(|| quads.contains(&key).then_some(usize::MAX));
+            .or_else(|| quads.contains(key).then_some(usize::MAX));
         matched += usize::from(c.base.is_some()) + usize::from(c.quad.is_some());
         if let Some(rank) = base {
             selected.push((rank, i, false));
@@ -172,6 +187,9 @@ impl Drop for Creation<'_> {
     fn drop(&mut self) {
         let v = COST.replace(self.previous);
         let us = self.start.elapsed().as_micros() as u64;
+        if us >= 20_000 {
+            feedback::observe(self.p, v.cached, v.cold, 0);
+        }
         if us >= 20000 || v.rejections != 0 || crate::timeline::on() {
             let base = self.p.base.as_deref().unwrap_or(self.p);
             tracing::info!(key=%self.p.key,base=%base.key,quad=self.p.base.is_some(),compute=self.p.computes(),ahead=self.queued,us,cached_us=v.cached,cold_us=v.cold,rejected=v.rejections,ready=self.p.made.get().is_some_and(Option::is_some),frame=crate::frame::current(),"S3 create");

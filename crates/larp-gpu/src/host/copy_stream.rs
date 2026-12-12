@@ -172,3 +172,8 @@ mod tests {
         assert_eq!(sent, [(12, 24, 48, 2), (14, 26, 56, 4)]);
     }
 }
+
+pub(super) fn skip_disjoint() -> bool {
+    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *ON.get_or_init(|| std::env::var_os("LARP_S3_COPY_ORDER").is_some_and(|v| v == "1"))
+}

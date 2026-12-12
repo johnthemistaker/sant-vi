@@ -1245,6 +1245,8 @@ fn build_skip_ranges(
     out.truncate(write + 1);
 }
 
+mod components;
+
 /// Partitions `writes` in-place into:
 /// - `writes` (clean): small writes strictly disjoint from every large write in
 ///   `queued` AND from every write moved to `overlap_out`. These commute with
@@ -1264,6 +1266,15 @@ fn partition_overlapping_small_writes(
     overlap_out.clear();
     conflict_seqs.clear();
     if queued.is_empty() || writes.is_empty() {
+        return;
+    }
+    if writes.len() >= 64 && queued.len() >= 8 && components::enabled()
+        && writes.iter().all(|w| w.len > 0 && w.at.checked_add(u64::from(w.len)).is_some())
+        && queued.iter().all(|q| q.len > 0)
+    {
+        components::split(writes,
+            queued.iter().map(|q| (q.at, q.at.saturating_add(q.len), q.seq)),
+            overlap_out, conflict_seqs);
         return;
     }
     // First pass: check exact byte overlap (pad = 0) against large writes.

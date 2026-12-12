@@ -426,6 +426,14 @@ fn copy_spans(places: impl ExactSizeIterator<Item = (usize, u64, u64)>) -> Vec<C
     }));
     starts.sort_unstable();
     let mut spans: Vec<CopySpan> = Vec::with_capacity(starts.len());
+    // Mixed destinations often miss the small interleaved fast path even
+    // when the sort proves them disjoint. No priority queue in that case.
+    if starts.len() >= 32 && copy_stream::skip_disjoint()
+        && starts.windows(2).all(|p| p[0].0 != p[1].0 || p[0].3 <= p[1].1)
+    {
+        spans.extend(starts.into_iter().map(|(_,from,copy,to)| CopySpan{copy,from,to}));
+        return spans;
+    }
     let mut active = std::collections::BinaryHeap::new();
     for buffer in starts.chunk_by(|a, b| a.0 == b.0) {
         let mut next = buffer.iter().peekable();

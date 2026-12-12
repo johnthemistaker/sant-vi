@@ -36,6 +36,7 @@ use std::time::{Duration, Instant};
 
 use super::Shader;
 mod resident;
+pub(super) mod feedback;
 use super::host::{GraphicsState, HostPipeline};
 
 /// Startup preload priority tiers for graphics pipelines kept resident in RAM.
@@ -899,6 +900,9 @@ fn wait_for(p: &Arc<Pending>, frame: u64) {
         }
     }
     let waited = started.elapsed();
+    if waited.as_micros() >= 20_000 {
+        feedback::observe(p, 0, 0, waited.as_micros() as u64);
+    }
     if waited.as_micros() >= 2000 {
         tracing::info!(key=%p.key,frame,wait_us=waited.as_micros() as u64,here=made_here_flag,"S3 wait");
     }

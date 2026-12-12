@@ -58,6 +58,7 @@ use windows::Win32::Graphics::Direct3D12::D3D12_VIEWPORT;
 /// Words after which a stream is handed to the translating threads (384:
 /// the best of 128, 384, 1024 and 4096 at a heavy spot).
 const CHUNK: usize = 384;
+mod bindings;
 
 fn chunk() -> usize {
     CHUNK
@@ -289,16 +290,24 @@ impl Front {
         }
         let fresh = take_word_buf();
         let words = std::mem::replace(&mut self.words, fresh);
-        let refs = std::mem::take(&mut self.refs);
+        let mut refs = std::mem::take(&mut self.refs);
         recording.handed.fetch_add(1, Release);
         let schedule = {
             let mut inner = held(&recording.inner);
             inner.chunks.push_back(words);
             if !refs.is_empty() {
-                inner.refs.extend(refs);
+                if inner.refs.is_empty() {
+                    std::mem::swap(&mut inner.refs, &mut refs);
+                } else {
+                    inner.refs.append(&mut refs);
+                }
             }
             !std::mem::replace(&mut inner.scheduled, true)
         };
+        // All COM ownership moved into the recording. Reuse only empty storage.
+        if refs.capacity() <= 512 {
+            self.refs = refs;
+        }
         if !schedule {
             // A thread (of ours, or the title's) is on it and takes this
             // chunk too, in order.
@@ -1488,7 +1497,16 @@ extern "system" fn copy_texture_region_x(
 fn translate(list: This, stream: &[u64], abandoned: &AtomicBool) -> (u64, bool) {
     let (mut i, mut calls, mut closed) = (0, 0, false);
     let mut skip = abandoned.load(Acquire);
+    let grouped = bindings::enabled();
+    let mut merged = 0;
     while i < stream.len() {
+        if grouped && !skip && let Some((n, count)) = bindings::prefix(&stream[i..], calls) {
+            with_state(list, |_, state| bindings::apply(&stream[i..i+n], state));
+            i += n;
+            calls += count;
+            merged += count - 1;
+            continue;
+        }
         let (op, len) = (stream[i] & 0xffff, (stream[i] >> 16) as usize);
         let w = &stream[i + 1..(i + 1 + len).min(stream.len())];
         i += 1 + len;
@@ -1609,6 +1627,9 @@ fn translate(list: This, stream: &[u64], abandoned: &AtomicBool) -> (u64, bool) 
             }
             _ => {}
         }
+    }
+    if merged > 0 && crate::timeline::on() {
+        crate::timeline::event("binding_runs",0,[list as u64,calls,merged,0,0,0]);
     }
     (calls, closed)
 }
