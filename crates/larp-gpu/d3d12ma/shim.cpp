@@ -213,3 +213,19 @@ extern "C" void larp_d3d12ma_blocks(Heaps* heaps, UINT64* count, UINT64* bytes) 
         *bytes += s.BlockBytes;
     }
 }
+
+// Each custom pool has fixed-size blocks, MinBlockCount=0. BlockVector::Free
+// retains at most one empty block. Count only an actual whole unused range.
+extern "C" void sant_pool_stats(Heaps* heaps, UINT64* out) {
+    for (unsigned i=0; i<5; ++i) {
+        D3D12MA::DetailedStatistics s = {};
+        heaps->pools[i]->CalculateStatistics(&s);
+        const UINT64 block = heaps->pools[i]->GetDesc().BlockSize;
+        *out++ = s.Stats.BlockCount;
+        *out++ = s.Stats.BlockBytes;
+        *out++ = s.Stats.AllocationBytes;
+        *out++ = s.UnusedRangeSizeMax;
+        *out++ = (block && s.UnusedRangeSizeMax == block) ? 1 : 0;
+        *out++ = s.Stats.AllocationCount;
+    }
+}

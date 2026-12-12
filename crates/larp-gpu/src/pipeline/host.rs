@@ -1824,6 +1824,7 @@ fn root_signature(
     samplers: &[D3D12_STATIC_SAMPLER_DESC],
     flags: D3D12_ROOT_SIGNATURE_FLAGS,
 ) -> windows::core::Result<(ID3D12RootSignature, Arc<[u8]>)> {
+    let _time = crate::f2::phase(1);
     let key = root_key(device, params, samplers, flags);
     if let Some(cached) = ROOT_CACHE
         .read()

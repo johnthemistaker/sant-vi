@@ -209,6 +209,7 @@ pub(super) fn offer(p: &Arc<Pending>) {
     if !open() {
         return;
     }
+    p.queued_at.store(crate::f2::now(),Ordering::Release);
     q.ahead.insert(slot.rank, p.clone());
     // notify_one can repeatedly wake a worker above the in-world cap.
     if q.ahead.len() <= LANES {
@@ -361,6 +362,7 @@ pub(super) fn run(p: &Arc<Pending>) {
     if p.asked.load(Ordering::Relaxed) != u64::MAX || !open() {
         return;
     }
+    let mut event = p.trace("probe_failed",p.queued_at.load(Ordering::Acquire));
     slot.started.store(true, Ordering::Release);
     plan.tried.fetch_add(1, Ordering::Relaxed);
     let start = Instant::now();
@@ -372,17 +374,20 @@ pub(super) fn run(p: &Arc<Pending>) {
     plan.elapsed_us
         .fetch_add(start.elapsed().as_micros() as u64, Ordering::Relaxed);
     if passed {
+        crate::f2::Pso::outcome(&mut event,"disk_index");
         plan.skipped.fetch_add(1, Ordering::Relaxed);
     } else if let Some(made) = made {
         plan.built.fetch_add(1, Ordering::Relaxed);
         let mut shelf = plan.shelf.lock().unwrap_or_else(|e| e.into_inner());
         if open() && shelf.len() < KEEP {
+            crate::f2::Pso::outcome(&mut event,"retained");
             shelf.push(p.clone());
             *value = Some(Box::new(made));
         } else if p.asked.load(Ordering::Relaxed) != u64::MAX {
+            crate::f2::Pso::outcome(&mut event,"handoff");
             // An active demand will take this value immediately.
             *value = Some(Box::new(made));
-        }
+        } else {crate::f2::Pso::outcome(&mut event,"retention_limit");}
     } else {
         // Do not set Pending::made, warmed or queue_state on a failure.
         plan.failed.fetch_add(1, Ordering::Relaxed);
@@ -397,6 +402,7 @@ pub(super) fn take(p: &Pending) -> Option<HostPipeline> {
         .unwrap_or_else(|e| e.into_inner())
         .take()?;
     if let Some(plan) = plan() {
+        crate::f2::source("retained");
         plan.taken.fetch_add(1, Ordering::Relaxed);
     }
     Some(*h)
@@ -415,6 +421,7 @@ pub(in crate::pipeline) fn save() {
         for item in retained {
             if let Some(s) = &item.ahead {
                 let value = s.value.lock().unwrap_or_else(|e| e.into_inner()).take();
+                if value.is_some() && crate::f2::on(){crate::f2::emit("discard",format_args!("key={} reason=window_closed",item.key()));}
                 expired += usize::from(value.is_some());
             }
         }

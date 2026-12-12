@@ -115,6 +115,9 @@ fn layout(kind: Kind) -> Layout {
 }
 
 struct Heap {
+    born_ms: u64,
+    generation: u64,
+    released_at: u64,
     capacity: u64,
     heap: ID3D12Heap,
     /// Free pieces: offset to length, none touching another.
@@ -245,7 +248,7 @@ fn take(device: &ID3D12Device, kind: Kind, len: u64, tile: bool) -> Option<(ID3D
     if bytes > len {
         free.insert(if high { 0 } else { len }, bytes - len);
     }
-    let made = Heap { capacity: bytes, heap: heap.clone(), free, free_bytes: bytes - len, empty_since: None };
+    let made = Heap { born_ms: crate::host::now_ms(), generation: crate::f2::id(), released_at: 0, capacity: bytes, heap: heap.clone(), free, free_bytes: bytes - len, empty_since: None };
     let mut pools = pools();
     let pool = &mut pools[kind as usize];
     let number = match pool.heaps.iter().position(Option::is_none) {
@@ -275,6 +278,7 @@ fn put_back(kind: Kind, heap: usize, mut at: u64, mut len: u64) {
         let mut pools = pools();
         let pool = &mut pools[kind as usize];
         let Some(Some(h)) = pool.heaps.get_mut(heap) else { return };
+        h.released_at = crate::host::finished();
         h.free_bytes += len;
         if let Some((&before, &n)) = h.free.range(..at).next_back()
             && before + n == at
@@ -307,6 +311,9 @@ fn put_back(kind: Kind, heap: usize, mut at: u64, mut len: u64) {
 fn release(kind: Kind, released: Option<Heap>) {
     if let Some(h) = released {
         crate::hostmem::heap_of_pieces_gone(kind.place(), h.capacity);
+        if kind==Kind::Card && crate::f2::on(){
+            crate::f2::emit("heap_exit",format_args!("id={} capacity={} age_ms={} last_return_completed={} completed={}",h.generation,h.capacity,crate::host::now_ms().saturating_sub(h.born_ms),h.released_at,crate::host::finished()));
+        }
         COUNT[3].fetch_add(1, Ordering::Relaxed);
         drop(h);
     }
@@ -559,4 +566,14 @@ pub(crate) fn card_pieces() -> (u64,u64,u64) {
         result.2=result.2.max(h.free.values().copied().max().unwrap_or(0));
     }
     result
+}
+
+pub(crate) fn trace_heaps() {
+    let now=crate::host::now_ms();
+    let snapshots:Vec<_>=pools()[Kind::Card as usize].heaps.iter().flatten().map(|h|{
+        (h.generation,h.capacity,h.capacity-h.free_bytes,h.free.values().max().copied().unwrap_or(0),h.empty(),now.saturating_sub(h.born_ms),h.empty_since.map(|e|now.saturating_sub(e)),h.released_at)
+    }).collect();
+    for (id,capacity,occupied,largest,empty,age,idle,finished) in snapshots {
+        crate::f2::emit("default", format_args!("id={id} capacity={capacity} occupied={occupied} largest={largest} empty={empty} age_ms={age} idle_ms={idle:?} last_return_completed={finished}"));
+    }
 }

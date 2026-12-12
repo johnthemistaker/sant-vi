@@ -43,6 +43,7 @@ use windows::Win32::Graphics::Dxgi::{CreateDXGIFactory2, DXGI_CREATE_FACTORY_FLA
 use windows::core::{HRESULT, Interface};
 
 unsafe extern "C" {
+    fn sant_pool_stats(heaps:*mut c_void, out:*mut u64);
     fn larp_d3d12ma_create(device: *mut c_void, adapter: *mut c_void, block: u64, heaps: *mut *mut c_void) -> HRESULT;
     fn larp_d3d12ma_texture(
         heaps: *mut c_void,
@@ -220,5 +221,25 @@ mod tests {
         assert_eq!(select_block_size(Some("256"), true), 256 << 20);
         assert_eq!(select_block_size(Some("7"), true), BLOCK_COMPACT);
         assert_eq!(select_block_size(Some("257"), false), BLOCK);
+    }
+}
+
+pub(crate) fn trace_pools(){
+    let Some(a)=ALLOCATOR.get().and_then(Option::as_ref) else{return};
+    let mut stats=[[0u64;6];5];
+    // SAFETY: allocator lives for this process and the ABI writes five rows of six u64s.
+    unsafe{sant_pool_stats(a.raw,stats.as_mut_ptr().cast())};
+    static PREV:std::sync::Mutex<[(u64,u64,u64);5]>=std::sync::Mutex::new([(0,0,0);5]);
+    let now=crate::host::now_ms();
+    for (i,[blocks,capacity,occupied,largest,empty,live]) in stats.into_iter().enumerate(){
+        let (since,last_exit)={
+            let mut old=PREV.lock().unwrap_or_else(|e|e.into_inner());
+            let (n,t,f)=old[i];
+            let since=if empty==0{0}else if t==0{now}else{t};
+            let last=if n>blocks{crate::host::finished()}else{f};
+            old[i]=(blocks,since,last);(since,last)
+        };
+        let idle=if since>0{now.saturating_sub(since)}else{0};
+        crate::f2::emit("texpool",format_args!("pool={i} blocks={blocks} capacity={capacity} occupied={occupied} largest={largest} empty={empty} allocations={live} observed_idle_ms={idle} last_shrink_completed={last_exit}"));
     }
 }

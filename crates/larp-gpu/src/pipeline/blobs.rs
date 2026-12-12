@@ -503,19 +503,22 @@ enum Found {
 /// The entry named `name`: still in the writer's queue, or on disk.
 fn read(name: &str) -> Found {
     if let Some(blob) = QUEUED.lock().unwrap_or_else(|e| e.into_inner()).as_ref().and_then(|q| q.get(name)) {
+        crate::f2::source("pending_write");
         return Found::Blob(blob.clone());
     }
     if let Some(blob) = stage::take(name) {
+        crate::f2::source("staged");
         return Found::Blob(blob);
     }
     let Some(dir) = entries() else { return Found::Absent };
     let _zone = larp_tracy::zone!("pipeline blob: read");
     let began = Instant::now();
-    let bytes = std::fs::read(path_of(dir, name));
+    crate::f2::source("disk");
+    let bytes = crate::f2::measure(2,|| std::fs::read(path_of(dir, name)));
     let found = match bytes {
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => Found::Absent,
         Err(_) => Found::Damaged,
-        Ok(bytes) => validated_payload(&bytes)
+        Ok(bytes) => crate::f2::measure(3,||validated_payload(&bytes))
             .map_or(Found::Damaged, |payload| Found::Blob(Arc::from(payload))),
     };
     COUNTS.read.add(began.elapsed());
@@ -623,6 +626,7 @@ pub(crate) fn pipeline(
     kind: &str,
     create: impl Fn(Option<&[u8]>) -> windows::core::Result<ID3D12PipelineState>,
 ) -> windows::core::Result<ID3D12PipelineState> {
+    crate::f2::blob(name);
     if (kind != "compute" || super::make::ahead::probing()) && pass_over_if_on_disk(name) {
         return Err(windows::core::Error::from(windows::Win32::Foundation::E_ABORT));
     }
@@ -633,7 +637,7 @@ pub(crate) fn pipeline(
             let created = Instant::now();
             let made = {
                 let _call = call("load", name);
-                create(Some(&blob))
+                crate::f2::measure(4,||create(Some(&blob)))
             };
             match made {
                 Ok(pso) => {
@@ -650,6 +654,7 @@ pub(crate) fn pipeline(
                     return Ok(pso);
                 }
                 Err(e) => {
+                    crate::f2::refused(e.code().0);
                     invalidate_indexed(name);
                     let first = {
                         let mut refused = REFUSED.lock().unwrap_or_else(|e| e.into_inner());
@@ -670,6 +675,7 @@ pub(crate) fn pipeline(
             }
         }
         Found::Absent => {
+            crate::f2::source("absent");
             if let (Some(index), Some(key)) = (DISK_INDEX.get(), parse_hex(name)) {
                 index.remove(&key);
             }
@@ -677,6 +683,7 @@ pub(crate) fn pipeline(
             ("no blob".to_owned(), false)
         }
         Found::Damaged => {
+            crate::f2::source("damaged");
             invalidate_indexed(name);
             COUNTS.damaged.fetch_add(1, Relaxed);
             ("its blob damaged".to_owned(), true)
@@ -685,7 +692,7 @@ pub(crate) fn pipeline(
     let created = Instant::now();
     let pso = {
         let _call = call("make", name);
-        create(None)?
+        crate::f2::measure(5,||create(None)).inspect_err(|e|crate::f2::refused(e.code().0))?
     };
     COUNTS.without[kind].add(created.elapsed());
     MADE.fetch_add(1, Relaxed);
@@ -888,6 +895,7 @@ fn ensure_parent_dir(parent: &Path) -> std::io::Result<()> {
 /// room in this thread's patience ([`room_patience`]: a worker's
 /// [`ROOM_PATIENCE`], none for a title thread) is not kept.
 fn queue(name: &str, blob: Arc<[u8]>, replace: bool) {
+    let _time=crate::f2::phase(6);
     let _ = stage::remove(name);
     let len = blob.len() as u64;
     let cap = queue_cap(crate::host::available_commit_headroom());

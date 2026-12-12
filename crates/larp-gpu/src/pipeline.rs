@@ -436,6 +436,7 @@ fn timed(cell: &OnceLock<Option<Translated>>, init: impl FnOnce() -> Option<Tran
     if let Some(t) = cell.get() {
         return t.as_ref();
     }
+    let _time = crate::f2::phase(0);
     let began = std::time::Instant::now();
     // Speculation must never cache a negative translation. Normal requests
     // keep negative caching. Only plain stages are probed (no quad or

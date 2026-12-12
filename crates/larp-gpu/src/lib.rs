@@ -79,6 +79,7 @@ mod draw;
 mod drivercache;
 pub mod dxgi;
 pub mod fence;
+pub(crate) mod f2;
 pub mod frame;
 pub mod hdr;
 mod finals;

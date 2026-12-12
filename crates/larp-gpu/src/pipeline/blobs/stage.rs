@@ -32,6 +32,7 @@ pub(super) fn prefetch(name: &str) {
     if READS.fetch_add(1, Relaxed) >= FILES {
         return;
     }
+    let io=crate::f2::phase(2);
     let Ok(file) = std::fs::File::open(super::path_of(dir, name)) else {
         return;
     };
@@ -43,7 +44,8 @@ pub(super) fn prefetch(name: &str) {
     if file.take(SINGLE + 1).read_to_end(&mut bytes).is_err() || bytes.len() as u64 != meta.len() {
         return;
     }
-    let Some(data) = super::validated_payload(&bytes) else {
+    drop(io);
+    let Some(data) = crate::f2::measure(3,||super::validated_payload(&bytes)) else {
         return;
     };
     let data = Arc::<[u8]>::from(data);

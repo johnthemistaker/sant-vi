@@ -44,6 +44,7 @@ pub(crate) struct Pending {
     shaders: Vec<Arc<Shader>>,
     pub(crate) graphics: Option<Box<GraphicsState>>,
     queue_state: AtomicU8,
+    queued_at: AtomicU64,
     made: OnceLock<Option<HostPipeline>>,
     ahead: Option<Box<ahead::Slot>>,
     /// What identifies it across runs (shader containers and state).
@@ -76,6 +77,7 @@ impl Pending {
             shaders,
             graphics,
             queue_state: AtomicU8::new(NOT_QUEUED),
+            queued_at: AtomicU64::new(0),
             made: OnceLock::new(),
             ahead: None,
             key,
@@ -95,6 +97,7 @@ impl Pending {
             shaders: base.shaders.clone(),
             graphics: None,
             queue_state: AtomicU8::new(NOT_QUEUED),
+            queued_at: AtomicU64::new(0),
             made: OnceLock::new(),
             ahead: None,
             key: quad_key(&base.key),
@@ -119,6 +122,7 @@ impl Pending {
     /// ([`start`]): an ask before the choice is seen by it, and one after
     /// finds the pipeline not queued.
     fn make(&self) {
+        let mut trace = self.trace("no_publication", self.queued_at.load(Ordering::Acquire));
         if self.made.get().is_some() {
             return;
         }
@@ -174,12 +178,14 @@ impl Pending {
         if keep {
             let kept = if compute { &KEPT_COMPUTE } else { &KEPT_FOR_DRAWS };
             kept.fetch_add(u64::from(made.is_some()), Ordering::Relaxed);
+            crate::f2::Pso::outcome(&mut trace, if made.is_some() {"published"} else {"failed"});
             let _ = self.made.set(made);
             // Full fence before reading `DONE_WAITERS` in `notify_done` so a waiter
             // that increments `DONE_WAITERS` before re-checking `self.made.get()`
             // can never miss a wakeup.
             std::sync::atomic::fence(Ordering::SeqCst);
         } else {
+            crate::f2::Pso::outcome(&mut trace,"unasked_blob_only");
             RELEASED.fetch_add(1, Ordering::Relaxed);
             drop(made);
         }
@@ -197,6 +203,10 @@ impl Pending {
     }
 
     /// Whether it is a compute pipeline.
+    fn trace(&self, action: &'static str, queued: u64) -> Option<crate::f2::Pso<'_>> {
+        crate::f2::pso(self.key(), self.base.as_ref().map_or(self.key(), |b| b.key()), &self.shaders, queued, action)
+    }
+
     fn computes(&self) -> bool {
         matches!(self.shaders.as_slice(), [only] if only.stage == "compute")
     }
@@ -389,6 +399,7 @@ pub(crate) fn ready(p: &Arc<Pending>) -> Option<&HostPipeline> {
         return made.as_ref();
     }
     let frame = crate::frame::current();
+    let _ask = p.trace("demand",0);
     let mut _unexpected = None;
     if p.asked.load(Ordering::Relaxed) == u64::MAX
         && p.asked.compare_exchange(u64::MAX, frame, Ordering::Relaxed, Ordering::Relaxed).is_ok()
@@ -582,6 +593,7 @@ fn wait_for(p: &Arc<Pending>, frame: u64) {
         }
     }
     let waited = started.elapsed();
+    if crate::f2::on(){crate::f2::emit("wait",format_args!("key={} frame={frame} here={made_here_flag} wait_us={} available={}",p.key(),waited.as_micros(),p.made.get().is_some_and(Option::is_some)));}
     if waited >= Duration::from_millis(50) {
         let kind = if p.computes() {
             "compute"
@@ -1284,6 +1296,7 @@ impl Queue {
         if prev >= priority {
             return None;
         }
+        if prev == NOT_QUEUED {p.queued_at.store(crate::f2::now(), Ordering::Release);}
         p.queue_state.store(priority, Ordering::Relaxed);
         if priority == REQUESTED {
             self.requested.push_back(p.clone());
