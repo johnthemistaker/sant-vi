@@ -1855,6 +1855,8 @@ struct Stored {
     hashes: Option<Arc<Hashes>>,
 }
 
+mod empty;
+
 /// Every complete mip texture on the card by its name (module comment,
 /// "Kept textures"). Under the handles' lock.
 #[derive(Default)]
@@ -1864,6 +1866,7 @@ struct Store {
     kept: BTreeMap<u64, Name>,
     tick: u64,
     kept_bytes: u64,
+    next_empty: u64,
     /// Bytes dropped that the system may count still: submissions started
     /// and the frame at the drop, the bytes.
     going: VecDeque<(u64, u64, u64)>,
@@ -1978,6 +1981,9 @@ impl Store {
         }
         let Some([heaps, taken]) = crate::texheap::bytes() else { return };
         let mut free = heaps.saturating_sub(taken) + going;
+        if free < asked && f.used>=f.target() && empty::enabled() {
+            free=free.saturating_add(self.prefer_empty(frame,asked-free));
+        }
         while free < asked {
             let Some(bytes) = self.drop_oldest(frame) else { break };
             free += bytes;

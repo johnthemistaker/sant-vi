@@ -248,12 +248,16 @@ pub(crate) fn bytes() -> Option<[u64; 2]> {
 /// texture with a heap of its own, or one not placed here.
 /// (LarpCity PR #5691: heap compaction.)
 pub(crate) fn heap_of(texture: &ID3D12Resource) -> Option<u64> {
+    occupancy(texture).map(|x|x.0)
+}
+
+pub(crate) fn occupancy(texture: &ID3D12Resource) -> Option<(u64,u64,u64)> {
     let allocator = ALLOCATOR.get()?.as_ref()?;
     let (mut heap, mut taken, mut size) = (0u64, 0u64, 0u64);
     // SAFETY: the allocator is live for the run, the texture is the caller's
     // live reference; the out pointers are ours.
     unsafe { larp_d3d12ma_where(allocator.raw, texture.as_raw(), &mut heap, &mut taken, &mut size) };
-    (heap != 0).then_some(heap)
+    (heap != 0).then_some((heap,taken,size))
 }
 
 /// The heaps of the pools for textures that are no targets that hold at
