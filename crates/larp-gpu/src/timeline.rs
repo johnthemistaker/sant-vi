@@ -202,3 +202,17 @@ fn synthetic_timeline() {
     assert_eq!(body.lines().count(), 1 + 4 * 64 * 5);
     assert!(body.lines().all(|s| s.split('\t').count() == 14));
 }
+
+/// Reconnect worker-side submissions with the call that detached their lists.
+pub(crate) fn install(x: Context) -> Option<Scope> {
+    if !on() {
+        return None;
+    }
+    Some(Scope(
+        "fifo_run",
+        x,
+        now(),
+        [0; 6],
+        Some(CURRENT.replace(x)),
+    ))
+}

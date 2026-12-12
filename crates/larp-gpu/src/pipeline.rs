@@ -1118,6 +1118,7 @@ pub(crate) fn end_pipeline_lookahead() {
 /// (`blobs::end`), and the title's creations the lists on disk lack
 /// (`created::save`).
 pub fn save_pipeline_cache() {
+    crate::submitahead::drain(crate::submitahead::Drain::Other);
     make::ahead::shutdown();
     blobs::end();
     blobs::save_created();
