@@ -409,16 +409,15 @@ struct EvacuationBlock {
     UINT64 id, used, capacity, allocations;
 };
 
-static bool better_block(const EvacuationBlock& a, const EvacuationBlock& b) {
-    const UINT64 lhs = a.used * b.capacity;
-    const UINT64 rhs = b.used * a.capacity;
-    if (lhs != rhs) return lhs < rhs;
-    if (a.allocations != b.allocations) return a.allocations < b.allocations;
-    return a.id < b.id;
+// Circular, stable ID order. The native side cannot know which handles
+// remain eligible on the Rust side. Never starve the next page of blocks.
+static bool next_block(UINT64 a, UINT64 b, UINT64 after) {
+    if ((a > after) != (b > after)) return a > after;
+    return a < b;
 }
 
 extern "C" UINT64 sant_evacuation_blocks(Heaps* heaps, EvacuationBlock* rows, UINT64 cap,
-                                        UINT64 max_bytes, UINT64 max_allocations, UINT64* growth) {
+                                        UINT64 max_bytes, UINT64 max_allocations, UINT64* growth, UINT64 after) {
     *growth = InterlockedCompareExchange64(&heaps->growth, 0, 0);
     if (!TryAcquireSRWLockShared(&heaps->lock)) return 0;
     UINT64 count = 0;
@@ -430,7 +429,7 @@ extern "C" UINT64 sant_evacuation_blocks(Heaps* heaps, EvacuationBlock* rows, UI
                     block->allocations > max_allocations) continue;
                 const EvacuationBlock item{ block->id, block->bytes, capacity, block->allocations };
                 UINT64 at = count;
-                while (at > 0 && better_block(item, rows[at - 1])) {
+                while (at > 0 && next_block(item.id, rows[at - 1].id, after)) {
                     if (at < cap) rows[at] = rows[at - 1];
                     --at;
                 }

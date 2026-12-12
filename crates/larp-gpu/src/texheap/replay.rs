@@ -357,9 +357,14 @@ fn replay(
     let sparse = allocator.0.sparse_textures();
     assert_eq!(sparse.as_ref(), &[sources[0].0, sources[1].0]);
     if arm == 2 {
-        let (blocks, _) = allocator.0.evacuation_blocks();
-        assert_eq!(blocks.as_ref().len(), sources.len());
-        for (block, (id, textures)) in blocks.as_ref().iter().zip(&sources) {
+        let (page, _) = allocator.0.evacuation_page(0);
+        let blocks: &[super::compaction::EvacuationBlock] = &page;
+        if let Some(first) = page.first() {
+            let (rotated, _) = allocator.0.evacuation_page(first.id);
+            assert_eq!(rotated.last().unwrap().id, first.id);
+        }
+        assert_eq!(blocks.len(), sources.len());
+        for (block, (id, textures)) in blocks.iter().zip(&sources) {
             assert_eq!(
                 (block.id, block.allocations, block.used, block.capacity),
                 (*id, 1, size, pool)

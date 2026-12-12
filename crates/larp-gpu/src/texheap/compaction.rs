@@ -61,6 +61,7 @@ unsafe extern "C" {
         max_bytes: u64,
         max_allocations: u64,
         growth: *mut u64,
+        after: u64,
     ) -> u64;
     fn sant_evacuation_used(
         heaps: *mut c_void,
@@ -71,7 +72,12 @@ unsafe extern "C" {
 }
 
 pub(crate) fn evacuation_blocks() -> Option<(impl AsRef<[EvacuationBlock]>, u64)> {
-    Some(ALLOCATOR.get()?.as_ref()?.evacuation_blocks())
+    static AFTER: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    use std::sync::atomic::Ordering::Relaxed;
+    let (mut page,growth)=ALLOCATOR.get()?.as_ref()?.evacuation_page(AFTER.load(Relaxed));
+    if let Some(last)=page.last(){AFTER.store(last.id,Relaxed);}
+    page.sort_unstable_by_key(|b| (b.used * 1024 / b.capacity.max(1),b.allocations,b.id));
+    Some((page,growth))
 }
 
 pub(crate) fn evacuation_unchanged(resource: &ID3D12Resource, block: EvacuationBlock) -> bool {
@@ -80,13 +86,13 @@ pub(crate) fn evacuation_unchanged(resource: &ID3D12Resource, block: EvacuationB
 }
 
 impl Allocator {
-    pub(super) fn evacuation_blocks(&self) -> (impl AsRef<[EvacuationBlock]>, u64) {
+    pub(super) fn evacuation_page(&self, after:u64) -> (smallvec::SmallVec<[EvacuationBlock; BLOCK_CANDIDATES]>, u64) {
         let mut rows = [EvacuationBlock::default(); BLOCK_CANDIDATES];
         let mut growth = 0;
         // SAFETY: the live allocator writes at most the specified number of rows.
         let len = unsafe {
             sant_evacuation_blocks(
-                self.raw, rows.as_mut_ptr(), rows.len() as u64, MOVE_BYTES, MOVE_TEXTURES, &mut growth,
+                self.raw, rows.as_mut_ptr(), rows.len().min(8) as u64, MOVE_BYTES, MOVE_TEXTURES, &mut growth, after,
             )
         };
         (rows.into_iter().take(len as usize).collect::<smallvec::SmallVec<[_; BLOCK_CANDIDATES]>>(), growth)
