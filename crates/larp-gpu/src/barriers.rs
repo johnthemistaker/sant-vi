@@ -788,6 +788,11 @@ pub(crate) fn read(count: u32, groups: *const u8, read: &mut Read) {
 /// the layout transition.
 const BARRIER_FLAG_DISCARD: u32 = 1;
 
+pub(crate) fn fresh_target(texture:&ID3D12Resource,layout:u32)->Texture{
+    Texture{sync:[SYNC_NONE,SYNC_ALL],access:[ACCESS_NO_ACCESS,ACCESS_COMMON],
+        layout:[LAYOUT_UNDEFINED,layout],resource:texture.as_raw(),sub:WHOLE,flags:BARRIER_FLAG_DISCARD}
+}
+
 impl Texture {
     fn discards_contents(&self) -> bool {
         self.flags & BARRIER_FLAG_DISCARD != 0 || self.layout.contains(&LAYOUT_UNDEFINED)

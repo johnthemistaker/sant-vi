@@ -6740,6 +6740,86 @@ impl Host {
         list
     }
 
+    /// Initialise one unpublished placed target whose slot has no overlapping
+    /// allocations. A private queue can complete this even when creation runs
+    /// during submission preparation, without waiting on either title queue.
+    pub(crate) fn initialize_placed_target(&self, texture: &ID3D12Resource, layout: u32) -> bool {
+        struct AliasInit {
+            pair: Prelude,
+            queue: ID3D12CommandQueue,
+            fence: ID3D12Fence,
+            event: HANDLE,
+            sent: u64,
+        }
+        // SAFETY: D3D12 objects and the event handle are used under the lock.
+        unsafe impl Send for AliasInit {}
+        static INIT: OnceLock<Option<Mutex<AliasInit>>> = OnceLock::new();
+        let Some(init) = INIT.get_or_init(|| {
+            let setup = || {
+                let pair = self.own_pair()?;
+                // SAFETY: plain creation of private objects of the host device.
+                let (queue, fence, event) = unsafe {
+                    (
+                        self.device.CreateCommandQueue(&D3D12_COMMAND_QUEUE_DESC::default()).ok()?,
+                        self.device.CreateFence(0, D3D12_FENCE_FLAG_NONE).ok()?,
+                        CreateEventW(None, false, false, None).ok()?,
+                    )
+                };
+                Some(Mutex::new(AliasInit { pair, queue, fence, event, sent: 0 }))
+            };
+            let runner = setup();
+            if runner.is_none() {
+                tracing::warn!("alias pool: no private queue for initialisation, using committed fallback");
+            }
+            runner
+        }) else {
+            return false;
+        };
+        let mut runner = init.lock().unwrap_or_else(|e| e.into_inner());
+        let (alloc, list) = &runner.pair;
+        let barrier = crate::barriers::fresh_target(texture, layout);
+        // SAFETY: this list's previous fence completed. The resource is
+        // unpublished and holds the heap, with no other allocation in its span.
+        let cmd: windows::core::Result<ID3D12CommandList> = unsafe {
+            (|| {
+                let cmd = list.cast()?;
+                alloc.Reset()?;
+                list.Reset(alloc, None)?;
+                crate::barriers::record_textures(list, &[barrier]);
+                list.Close()?;
+                Ok(cmd)
+            })()
+        };
+        let cmd = match cmd {
+            Ok(cmd) => cmd,
+            Err(e) => {
+                tracing::warn!(error = %e, "alias pool: initialisation failed before submission, using committed fallback");
+                return false;
+            }
+        };
+        runner.sent += 1;
+        let value = runner.sent;
+        // SAFETY: closed list and live private queue, fence, event and texture.
+        unsafe {
+            runner.queue.ExecuteCommandLists(&[Some(cmd)]);
+            if let Err(e) = runner
+                .queue
+                .Signal(&runner.fence, value)
+                .and_then(|()| runner.fence.SetEventOnCompletion(value, runner.event))
+            {
+                fail(format_args!("could not fence a placed texture's initialisation ({e})"));
+            }
+            wait_card(runner.event, "placed texture initialisation");
+            if runner.fence.GetCompletedValue() != value {
+                fail(format_args!("placed texture initialisation did not complete"));
+            }
+        }
+        if value == 1 {
+            tracing::info!("alias pool: initialising fresh nonoverlapping placed targets (LARP_ALIAS_INIT=1)");
+        }
+        true
+    }
+
     /// An allocator and a closed list of their own, for the card copies'
     /// lists ([`CardWork`], [`RelayFetch`]): sent and waited for on threads
     /// of their own, they keep their allocators.

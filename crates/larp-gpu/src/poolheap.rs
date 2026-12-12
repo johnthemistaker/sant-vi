@@ -90,6 +90,22 @@ struct Place {
     heap: usize,
     offset: u64,
     desc: D3D12_RESOURCE_DESC,
+    init: Option<std::sync::Arc<Mutex<bool>>>,
+}
+
+pub(crate) struct Placed {
+    pub(crate) heap: ID3D12Heap,
+    pub(crate) offset: u64,
+    /// Present for a fresh RT/DS slot disjoint from every other allocation.
+    /// The lock serializes creations at the same slot. The first successful
+    /// initialization consumes it for the lifetime of this heap layout.
+    pub(crate) init: Option<std::sync::Arc<Mutex<bool>>>,
+}
+
+fn init_on() -> bool {
+    static ON: std::sync::LazyLock<bool> =
+        std::sync::LazyLock::new(|| std::env::var("LARP_ALIAS_INIT").as_deref() == Ok("1"));
+    *ON
 }
 
 /// A reservation's layout.
@@ -162,7 +178,7 @@ pub(crate) fn gone(object: usize, address: usize) {
 /// Where the host copy of the texture at `address`, of host description
 /// `desc`, is placed: the heap and the offset. `None`: it is made with
 /// memory of its own.
-pub(crate) fn texture(address: usize, desc: &D3D12_RESOURCE_DESC) -> Option<(ID3D12Heap, u64)> {
+pub(crate) fn texture(address: usize, desc: &D3D12_RESOURCE_DESC) -> Option<Placed> {
     let found = place(address, desc);
     if found.is_some() {
         COUNT[PLACED_TEXTURES].fetch_add(1, Relaxed);
@@ -177,7 +193,7 @@ pub(crate) fn buffer(address: usize, size: u64) -> Option<(ID3D12Heap, u64)> {
     if found.is_some() {
         COUNT[PLACED_BUFFERS].fetch_add(1, Relaxed);
     }
-    found
+    found.map(|p| (p.heap, p.offset))
 }
 
 /// A placement the host refused: the caller made the copy on its own.
@@ -226,7 +242,7 @@ fn same(a: &D3D12_RESOURCE_DESC, b: &D3D12_RESOURCE_DESC) -> bool {
         == (b.Dimension, b.Width, b.Height, b.DepthOrArraySize, b.MipLevels, b.Format, b.SampleDesc.Count, b.SampleDesc.Quality, b.Flags)
 }
 
-fn place(address: usize, desc: &D3D12_RESOURCE_DESC) -> Option<(ID3D12Heap, u64)> {
+fn place(address: usize, desc: &D3D12_RESOURCE_DESC) -> Option<Placed> {
     let range = crate::regions::pool_range_of(address)?;
     if !crate::cardmem::share_pool() {
         return None;
@@ -266,7 +282,7 @@ fn place(address: usize, desc: &D3D12_RESOURCE_DESC) -> Option<(ID3D12Heap, u64)
         COUNT[UNLIKE].fetch_add(1, Relaxed);
         return None;
     }
-    Some((layout.heaps[place.heap].clone(), place.offset))
+    Some(Placed { heap: layout.heaps[place.heap].clone(), offset: place.offset, init: place.init.clone() })
 }
 
 enum Why {
@@ -302,6 +318,7 @@ fn lay_out(members: &BTreeMap<usize, Member>, range: (usize, usize), placement: 
         size: u64,
         alignment: u64,
         heap: usize,
+        extent_known: bool,
     }
     let mut options = D3D12_FEATURE_DATA_D3D12_OPTIONS::default();
     // SAFETY: a plain query into a structure of the size given.
@@ -326,8 +343,8 @@ fn lay_out(members: &BTreeMap<usize, Member>, range: (usize, usize), placement: 
         if !any {
             continue;
         }
-        let (size, alignment) = if m.desc.Dimension == D3D12_RESOURCE_DIMENSION_BUFFER {
-            (m.desc.Width.next_multiple_of(PAGE as u64), PAGE as u64)
+        let (size, alignment, extent_known) = if m.desc.Dimension == D3D12_RESOURCE_DIMENSION_BUFFER {
+            (m.desc.Width.next_multiple_of(PAGE as u64), PAGE as u64, true)
         } else {
             // SAFETY: a plain query on a live device.
             let info = unsafe { host.device.GetResourceAllocationInfo(0, &[m.desc]) };
@@ -341,9 +358,17 @@ fn lay_out(members: &BTreeMap<usize, Member>, range: (usize, usize), placement: 
             (
                 info.SizeInBytes.max(castable.map_or(0, |c| c.0)),
                 info.Alignment.max(castable.map_or(0, |c| c.1)).max(PAGE as u64),
+                m.casts.is_empty() || castable.is_some(),
             )
         };
-        ones.push(One { address, desc: m.desc, size, alignment, heap: if one_heap { 0 } else { kind(&m.desc) } });
+        ones.push(One {
+            address,
+            desc: m.desc,
+            size,
+            alignment,
+            heap: if one_heap { 0 } else { kind(&m.desc) },
+            extent_known,
+        });
     }
     let mut shares: Vec<Vec<bool>> = vec![vec![false; ones.len()]; ones.len()];
     for there in by_page.values() {
@@ -438,12 +463,43 @@ fn lay_out(members: &BTreeMap<usize, Member>, range: (usize, usize), placement: 
         held >> 20,
         heaps.len(),
     );
+    let initialize = init_on();
+    let verified_heaps: [bool; 3] = std::array::from_fn(|heap| {
+        initialize && placed.get(heap).is_some_and(|p| p.iter().all(|&(_, _, i)| ones[i].extent_known))
+    });
     let places = ones
         .iter()
         .enumerate()
-        .map(|(i, o)| (o.address, Place { heap: o.heap, offset: offsets[i], desc: o.desc }))
+        .map(|(i, o)| {
+            let offset = offsets[i];
+            let init = (verified_heaps[o.heap]
+                && kind(&o.desc) == 0
+                && can_discard(i, offset, offset + o.size, &placed[o.heap]))
+                .then(|| std::sync::Arc::new(Mutex::new(false)));
+            (o.address, Place { heap: o.heap, offset, desc: o.desc, init })
+        })
         .collect();
     Ok(Layout { range, placement, heaps, places })
+}
+
+/// With measured extents, a discard is independent only if every other
+/// placement in this heap is disjoint, including buffers and partial aliases.
+fn can_discard(slot: usize, from: u64, to: u64, placed: &[(u64, u64, usize)]) -> bool {
+    placed.iter().all(|&(a, b, other)| other == slot || b <= from || a >= to)
+}
+
+#[cfg(test)]
+mod init_tests {
+    use super::can_discard;
+
+    #[test]
+    fn alias_init_allows_adjacent_placements_and_excludes_overlap() {
+        let placed = [(0, 64, 0), (64, 128, 1), (96, 160, 2), (160, 224, 3), (160, 224, 4)];
+        assert!(can_discard(0, 0, 64, &placed));
+        assert!(!can_discard(1, 64, 128, &placed));
+        assert!(!can_discard(2, 96, 160, &placed));
+        assert!(!can_discard(3, 160, 224, &placed));
+    }
 }
 
 /// The size and alignment of a texture of `desc` made castable to `casts`,

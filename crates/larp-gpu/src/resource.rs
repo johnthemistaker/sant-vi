@@ -2335,14 +2335,15 @@ fn host_texture(
         let formats: Vec<windows::Win32::Graphics::Dxgi::Common::DXGI_FORMAT> =
             casts.iter().map(|&f| windows::Win32::Graphics::Dxgi::Common::DXGI_FORMAT(f as i32)).collect();
         let mut texture: Option<ID3D12Resource> = None;
-        if let Some((pool_heap, offset)) = &in_pool {
+        if let Some(place) = &in_pool {
             let _zone = larp_tracy::zone!("host texture: CreatePlacedResource2");
+            let mut init = place.init.as_ref().map(|m| m.lock().unwrap_or_else(|e| e.into_inner()));
             // SAFETY: as the committed creation below, in a live heap at
             // an offset of its layout's.
             let made = unsafe {
                 device.CreatePlacedResource2(
-                    pool_heap,
-                    *offset,
+                    &place.heap,
+                    place.offset,
                     &desc1,
                     D3D12_BARRIER_LAYOUT(state as i32),
                     clear_value.as_ref().map(|v| std::ptr::from_ref(v).cast()),
@@ -2351,9 +2352,17 @@ fn host_texture(
                 )
             };
             match (made, texture.take()) {
-                (Ok(()), Some(t)) if crate::poolheap::hold(&t, pool_heap) => {
-                    pooled.set(true);
-                    return Ok(Some(t));
+                (Ok(()), Some(t)) if crate::poolheap::hold(&t, &place.heap) => {
+                    // Finish the discard while this fresh placement is still
+                    // private, before any descriptor or upload can name it.
+                    if init.as_deref().is_none_or(|done| *done) || host.initialize_placed_target(&t, state) {
+                        if let Some(done) = init.as_deref_mut() {
+                            *done = true;
+                        }
+                        pooled.set(true);
+                        return Ok(Some(t));
+                    }
+                    crate::poolheap::refused();
                 }
                 (made, _) => {
                     crate::poolheap::refused();
@@ -2362,7 +2371,7 @@ fn host_texture(
                         tracing::warn!(
                             error = ?made.err(),
                             desc = ?d,
-                            offset,
+                            offset = place.offset,
                             "a texture of the alias pool could not be placed in the pool's heap: committed instead (said \
                              once; counted)"
                         );
