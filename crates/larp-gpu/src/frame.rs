@@ -88,7 +88,11 @@ pub(crate) extern "system" fn set_interval(
         0 => SIXTIETH,
         us => Duration::from_micros(u64::from(us)),
     };
-    tracing::info!(?interval, "frame interval: asked by the title");
+    tracing::info!(?interval, asked_us=length, frame=current(), "frame interval: asked by the title");
+    if crate::f2::on() {
+        let requested = std::env::var("LARP_FRAME_RATE").unwrap_or_default();
+        crate::f2::emit("interval", format_args!("env={requested} asked_us={length} clock_ns={}", interval.as_nanos()));
+    }
     // A new interval starts from now, after the last tick handed out.
     let first = LAST
         .iter()
@@ -275,4 +279,18 @@ mod tests {
 
         sleep_then_spin(Duration::MAX);
     }
+}
+
+#[cfg(test)]
+#[test]
+fn sant_interval_roundtrip_after_resets() {
+    let before = clock().take();
+    for (rate, us) in [(30,33333),(40,25000),(60,16667),(30,33333),(60,16667)] {
+        assert_eq!((1_000_000u32 + rate/2) / rate,us);
+        assert_eq!(set_interval(std::ptr::null(),std::ptr::null(),us,1,0), S_OK);
+        assert_eq!(clock_interval().as_micros(),u128::from(us));
+        let (tick,_) = next_tick(0);
+        assert!(tick > last(0).load(Ordering::Relaxed));
+    }
+    *clock() = before;
 }

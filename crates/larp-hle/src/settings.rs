@@ -1039,3 +1039,22 @@ mod tests {
         std::fs::remove_file(path).unwrap();
     }
 }
+
+#[cfg(test)]
+#[test]
+#[ignore = "one process for each environment setting"]
+fn sant_frame_rate_field() {
+    let def = SETTINGS.iter().find(|d| d.key == "frame_rate").unwrap();
+    let expected = std::env::var("SANT_RATE_TEST").unwrap().parse::<u32>().unwrap();
+    let o = Opt { def, wanted: None, running: None, queued: None, title: None, env: env(def) };
+    let actual = o.written().expect("official env reader");
+    assert_eq!(actual, f64::from(expected));
+    let mut block = [0xabu8; BLOCK_SIZE];
+    let before = block;
+    // SAFETY: private local block of the declared size.
+    unsafe { put(block.as_mut_ptr(),def.target,actual) };
+    assert_eq!(&block[..0x660],&before[..0x660]);
+    assert_eq!(&block[0x660..0x664],&expected.to_le_bytes());
+    assert_eq!(&block[0x664..],&before[0x664..]);
+    println!("FRAME_FIELD fps={expected} offset=0x660 desired_unchanged=true");
+}
