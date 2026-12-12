@@ -253,7 +253,7 @@ pub(crate) fn hints_enabled() -> bool {
 /// wait on a producer, retain a title object, or treat a bind as a draw.
 /// A missed admission falls through to normal demand, including on failure.
 pub(in crate::pipeline) fn bind_hint(p: &Arc<Pending>) {
-    if p.made.get().is_some() || p.ahead.get().is_some()
+    if super::adaptive::lanes() != 1 || p.made.get().is_some() || p.ahead.get().is_some()
         || p.asked.load(Ordering::Acquire) != u64::MAX
         || p.shaders.is_empty() || !open() || super::adaptive::busy()
         || super::super::skipped_shader(&p.shaders).is_some()
@@ -467,6 +467,17 @@ pub(super) fn run(p: &Arc<Pending>) {
     let mut value = slot.value.lock().unwrap_or_else(|e| e.into_inner());
     if p.asked.load(Ordering::Relaxed) != u64::MAX || !open() {
         return;
+    }
+    if slot.rank == HINT {
+        // Only the single in-world lane accepts hints. Do not issue an
+        // expensive Create when no space remains for the result: this
+        // also prevents a burst from repeatedly reopening its own blobs.
+        let shelf = plan.shelf.lock().unwrap_or_else(|e| e.into_inner());
+        let hints = shelf.iter().filter(|(item,_)| item.ahead.get().is_some_and(|s| s.rank == HINT)).count();
+        if hints >= 4 || shelf.len() >= 128 ||
+            shelf.iter().map(|x| x.1).sum::<u64>() + (2 << 20) > plan.hold_bytes {
+            return;
+        }
     }
     let mut event = p.trace("probe_failed", p.queued_at.load(Ordering::Acquire));
     slot.started.store(true, Ordering::Release);
