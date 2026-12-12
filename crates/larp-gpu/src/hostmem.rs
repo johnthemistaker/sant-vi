@@ -412,7 +412,7 @@ pub(crate) fn second() {
 /// the mip handles' lock (`crate::mips::kept_bytes`): once a line, not by
 /// the panel.
 fn line(groups: Option<[[u64; 4]; 2]>, passed: bool, as_info: bool) {
-    if crate::f2::on() { crate::heaps::trace_heaps();crate::texheap::trace_pools(); }
+    if crate::f2::on() { crate::heaps::trace_heaps();crate::texheap::trace_pools();crate::shadow::trace_copies(); }
     let mb = |b: u64| b >> 20;
     let a = now();
     let kept = crate::mips::kept_bytes();

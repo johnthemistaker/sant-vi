@@ -6015,3 +6015,21 @@ mod wide_chunk_tests {
         assert_eq!(after.load(Ordering::Relaxed), 16);
     }
 }
+
+pub(crate) fn trace_copies(){
+    let map=LOOSE.lock().unwrap_or_else(|e|e.into_inner());
+    let mut bytes=0;
+    let mut unbounded=0;
+    let mut local=0;
+    let mut used=0;
+    for s in map.values(){
+        bytes+=s.len;
+        if s.unsized_asks.load(Ordering::Relaxed)>0{unbounded+=s.len}
+        if s.owned||s.mapped||s.card.is_some(){local+=s.len}
+        used+=s.asked[1].load(Ordering::Relaxed).saturating_sub(s.asked[0].load(Ordering::Relaxed));
+    }
+    let distinct=cover(map.keys().copied());
+    let count=map.len();
+    drop(map);
+    crate::f2::emit("loose",format_args!("count={count} bytes={bytes} local_logical={local} distinct={distinct} unbounded={unbounded} asked_span={used} owned_live={} taken_live={}",OWNED_LIVE[1].load(Ordering::Relaxed),TAKEN_LIVE[1].load(Ordering::Relaxed)));
+}
