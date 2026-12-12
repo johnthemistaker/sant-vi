@@ -1309,18 +1309,23 @@ pub(crate) fn created(p: Pending) -> Arc<Pending> {
     // The title and the catalogue reader converge here via SHARED. A
     // missing record can still be admitted as a live creation by identity.
     let wants = resident::plan().and_then(|r|r.get(p.key())).copied().unwrap_or_default();
-    if !p.computes() && (wants.base.is_some() || prior_draws().contains(p.key())) {
+    let requested = wants.base.is_some() || wants.quad.is_some();
+    if !p.computes() && (requested || prior_draws().contains(p.key())) {
         p.mark_preload_drawn();
     }
     let selective=lazy && resident::plan().is_some();
     if (!selective && preload_on_creation(lazy, p.computes(), p.preload_tier()))
-        || (selective && (wants.base.is_some() || p.preload_tier()==TIER_DRAWN
+        || (selective && (requested || p.preload_tier()==TIER_DRAWN
             || (p.computes() && resident::all_compute()))) {
         queue(&p);
     }
     if lazy && !p.computes() {
         static QUADS: OnceLock<HashSet<String>> = OnceLock::new();
         if wants.quad.is_some() || QUADS.get_or_init(super::created::quads).contains(p.key()) {
+            if !requested {
+                p.mark_preload_drawn();
+                queue(&p);
+            }
             let q = shared(Pending::quad_of(&p));
             q.mark_preload_drawn();
             queue(&q);
@@ -1796,7 +1801,7 @@ fn start(p: &Arc<Pending>, priority: u8) {
         return;
     }
     if !workers() {
-        if p.queue_state.swap(MAKING, Ordering::Relaxed) == NOT_QUEUED {
+        if claim_inline(p) {
             p.make();
         }
         return;
@@ -1807,6 +1812,30 @@ fn start(p: &Arc<Pending>, priority: u8) {
             PEAK.fetch_max(WAITING.fetch_add(1, Ordering::Relaxed) + 1, Ordering::Relaxed);
         }
         if priority==REQUESTED {AVAILABLE.notify_all();} else {AVAILABLE.notify_one();}
+    }
+}
+
+// No worker started. Serialize the claim with release_if_unasked even
+// in this mode. Never call into the driver with QUEUE held.
+fn claim_inline(p: &Pending) -> bool {
+    let _queue = QUEUE.lock().unwrap_or_else(|e| e.into_inner());
+    p.queue_state.compare_exchange(NOT_QUEUED, MAKING, Ordering::Relaxed, Ordering::Relaxed).is_ok()
+}
+
+#[test]
+fn inline_promotion_racing_release_has_a_producer() {
+    for _ in 0..128 {
+        let p = Pending::new(Vec::new(), None);
+        assert!(claim_inline(&p));
+        std::thread::scope(|s| {
+            let waiter = s.spawn(|| {
+                p.asked.store(7, Ordering::Relaxed);
+                claim_inline(&p)
+            });
+            let released = p.release_if_unasked();
+            assert_eq!(released, waiter.join().unwrap());
+            assert_eq!(p.queue_state.load(Ordering::Relaxed), MAKING);
+        });
     }
 }
 
