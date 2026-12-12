@@ -15,7 +15,7 @@ impl Choice {
     }
 }
 pub(super) type Plan = HashMap<String, Choice>;
-fn parse(text: &str) -> Option<Plan> {
+pub(super) fn parse(text: &str) -> Option<Plan> {
     let (head, body) = text.split_once('\n')?;
     if head.strip_prefix("SANT3 ")? != blake3::hash(body.as_bytes()).to_hex().as_str() {
         return None;
@@ -77,9 +77,14 @@ pub(super) fn dispatch(
     let t = Instant::now();
     let mut selected = Vec::new();
     let mut matched = 0;
-    let learned_keys = feedback::has_families().then(||
+    let families = feedback::has_families();
+    let learned_keys = (families || feedback::refill_enabled()).then(||
         list.iter().map(|row| row.key()).collect::<Vec<_>>());
-    let relatives = learned_keys.as_ref().map(|keys| feedback::relatives(list, keys, plan, drawn, quads));
+    let expanded = learned_keys.as_ref().and_then(|keys| {
+        feedback::supplement(plan, list, keys, containers)
+    });
+    let plan = expanded.as_ref().unwrap_or(plan);
+    let relatives = learned_keys.as_ref().filter(|_| families).map(|keys| feedback::relatives(list, keys, plan, drawn, quads));
     if let Some(extra) = &relatives {
         tracing::info!(siblings = extra.len(), "S3: bounded family preloads");
     }

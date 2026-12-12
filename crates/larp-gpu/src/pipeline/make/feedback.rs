@@ -142,7 +142,7 @@ fn open() -> Option<Journal> {
     })
 }
 
-fn rank(plan: &mut Plan, prior: &Rows) {
+fn rank(plan: &mut Plan, prior: &Rows) -> usize {
     let mut order: Vec<_> = prior.iter().filter(|(_, v)| v.score() >= 200_000).collect();
     order.sort_by_key(|(k, c)| (std::cmp::Reverse(c.score()), *k));
     // Reserve an ordered prefix for measured demand. Never remove a
@@ -169,10 +169,28 @@ fn rank(plan: &mut Plan, prior: &Rows) {
             c.base = Some(index);
         }
     }
+    room
 }
+
+mod refill;
+pub(super) use refill::{supplement,refill_enabled};
+
 pub(super) fn restore(plan: &mut Plan) {
     if let Some(j) = JOURNAL.get_or_init(open) {
-        rank(plan, &j.prior);
+        let room = rank(plan, &j.prior);
+        if std::env::var_os("LARP_S31_REFILL").is_some_and(|s| s == "1") {
+            let _ = refill::ROOM.set(room);
+        }
+    }
+}
+
+/// Only the thread winning the first-demand CAS reports its observation.
+/// A publication racing that observer is a miss at the initial probe.
+pub(super) fn first_use(p: &Pending, frame: u64, published: bool, ready: bool) {
+    static LOG: OnceLock<bool> = OnceLock::new();
+    if *LOG.get_or_init(|| std::env::var_os("LARP_S31_FIRST_USE").is_some_and(|v| v=="1")) {
+        let base = p.base.as_deref().unwrap_or(p);
+        tracing::info!(key=%p.key, base=%base.key, quad=p.base.is_some(), frame, published, ready, "S31 first demand");
     }
 }
 
