@@ -388,12 +388,18 @@ pub(crate) struct Twin {
     /// [`twin_plane_resource`]) since they were made: what shaders write a
     /// twin through. For the memory line ([`census`]): twins made with
     /// their depth texture that nothing ever asked for.
-    #[cfg(feature = "diagnostics")]
     asked: [std::sync::atomic::AtomicBool; 2],
 }
 
 impl Drop for Twin {
     fn drop(&mut self) {
+        if crate::f2::on() {
+            use windows::core::Interface;
+            let asked = self.asked.each_ref().map(|x|x.load(std::sync::atomic::Ordering::Relaxed));
+            crate::f2::emit("twin_retire", format_args!("colour={:p} bytes={} plane_bytes={} asked={asked:?} scratch={:p} completed={}",
+                self.colour.texture.as_raw(),self.colour.bytes,self.plane.as_ref().map_or(0,|p|p.bytes),
+                self.through.as_ref().map_or(std::ptr::null_mut(),|b|b.as_raw()),crate::host::finished()));
+        }
         TWINS[0].fetch_sub(1, std::sync::atomic::Ordering::Relaxed);
     }
 }
@@ -418,8 +424,7 @@ pub(crate) fn twin_resource<'a>(
         return None;
     }
     let (_, twin) = hosted(this, true)?;
-    #[cfg(feature = "diagnostics")]
-    if let Some(t) = &twin {
+    if (cfg!(feature = "diagnostics") || crate::f2::on()) && let Some(t) = &twin {
         t.asked[0].store(true, std::sync::atomic::Ordering::Relaxed);
     }
     // SAFETY: as in `host_resource`: the twin lives as long as the host
@@ -437,8 +442,7 @@ pub(crate) fn twin_plane_resource<'a>(
     }
     let (_, twin) = hosted(this, true)?;
     let twin = twin?;
-    #[cfg(feature = "diagnostics")]
-    if twin.plane.is_some() {
+    if (cfg!(feature = "diagnostics") || crate::f2::on()) && twin.plane.is_some() {
         twin.asked[1].store(true, std::sync::atomic::Ordering::Relaxed);
     }
     // SAFETY: as in `twin_resource`.
@@ -588,7 +592,6 @@ fn twin_texture(
         colour: std::sync::Arc::new(HostTexture::own(texture, UNORDERED_ACCESS)),
         through,
         plane,
-        #[cfg(feature = "diagnostics")]
         asked: Default::default(),
     }))
 }
@@ -1605,6 +1608,12 @@ fn hosted(this: This, make: bool) -> Option<Made> {
     }
     let mut host = HostTexture::new(texture, layout);
     host.filled = fills(&r.desc);
+    if crate::f2::on() && (host.bytes >= 1 << 20 || twin.is_some()) {
+        use windows::core::Interface;
+        crate::f2::emit("texture_object",format_args!("object={this:p} resource={:p} address={:#x} bytes={} flags={} filled={} placed={} twin={:p}",
+            host.texture.as_raw(),r.data() as usize,host.bytes,r.desc.flags,host.filled,r.host.placed.load(Relaxed),
+            twin.as_ref().map_or(std::ptr::null_mut(),|t|t.colour.texture.as_raw())));
+    }
     if !casts.is_empty() {
         use crate::formatviews::{N, add};
         add(N::Made, 1);
@@ -2058,6 +2067,10 @@ impl Drop for HostTexture {
     fn drop(&mut self) {
         use std::sync::atomic::Ordering::Relaxed;
         crate::host::invalidate_target_views();
+        if crate::f2::on() && self.bytes >= 1 << 20 {
+            use windows::core::Interface;
+            crate::f2::emit("texture_retire",format_args!("resource={:p} bytes={} completed={}",self.texture.as_raw(),self.bytes,crate::host::finished()));
+        }
         HOST_TEXTURES[0].fetch_sub(1, Relaxed);
         HOST_TEXTURES[1].fetch_sub(self.bytes, Relaxed);
         if !self.casts.is_empty() {

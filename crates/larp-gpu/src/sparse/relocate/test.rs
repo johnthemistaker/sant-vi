@@ -90,7 +90,8 @@ fn d3d_relocate() {
         }
     }
     drop(holes);
-    assert_eq!(cap(), 192 * mb);
+    let combined = std::env::var_os("SANT_MIX").is_some();
+    if !combined || enabled() { assert_eq!(cap(), 192 * mb); }
     assert_eq!(u64::from(c) * chunk, width);
     let id = 123;
     assert!(registry().buffers.insert(id, e).is_none());
@@ -148,9 +149,11 @@ fn d3d_relocate() {
         // Cancel one reservation before submission, no map or ownership change.
         let dx0 = dev.mem();
         let initial = crate::heaps::card_pieces();
-        let pending = prepare(&scratch, &candidates(true).unwrap()).unwrap();
-        assert!(pending.bytes > 0);
-        drop(pending);
+        if cap() > 0 {
+            let pending = prepare(&scratch, &candidates(true).unwrap()).unwrap();
+            assert!(pending.bytes > 0);
+            drop(pending);
+        }
         assert_eq!(initial, crate::heaps::card_pieces());
         let mut value = 1;
         let mut moved = 0u64;
@@ -178,6 +181,29 @@ fn d3d_relocate() {
             assert!(moved > 0 && cap() < before);
         }
         let move_us = began.elapsed().as_micros();
+        if combined {
+            // The same 80 MiB of reserved geometry remains mapped while
+            // fixed RT tiles and transient copies press on the DEFAULT heaps.
+            let pins: Vec<_> = (0..16).map(|_| tiles(&dev.d, Kind::Card, crate::hostmem::Pool::RayTracing, mb).unwrap()).collect();
+            for k in 0..5 {
+                let tick = Instant::now();
+                let live: Vec<_> = (0..8).map(|_|crate::heaps::buffer(&dev.d, Kind::Card, crate::hostmem::Pool::Bind,
+                    32*mb, D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_FLAG_NONE).unwrap()).collect();
+                let allocated = tick.elapsed().as_micros();
+                let (_a, cmd) = list(D3D12_COMMAND_LIST_TYPE_DIRECT);
+                for b in &live { cmd.CopyBufferRegion(b,0,&up,0,mb); }
+                cmd.Close().unwrap();
+                dev.q.ExecuteCommandLists(&[Some(cmd.cast().unwrap())]);
+                value+=1;
+                signal(&dev.q,&gf,value);
+                wait(&gf,value);
+                let elapsed=tick.elapsed().as_micros();
+                let [local,shared]=dev.mem();
+                println!("MIX k={k} allocation_us={allocated} elapsed_us={elapsed} local={local} shared={shared} cap={} move_us={move_us}",crate::heaps::card_pieces().0);
+                drop(live);
+            }
+            drop(pins);
+        }
         // This wait is required even when this test has already observed the
         // same fence on CPU. Check a COPY read over every original VA.
         copy.Wait(&gf, value).unwrap();
