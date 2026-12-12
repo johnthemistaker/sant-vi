@@ -1211,18 +1211,25 @@ impl HostPipeline {
         } else {
             Cow::Borrowed(g.describe())
         };
-        if mesh.is_some() {
-            // "triangles": the stream names its topology (`mesh_pipeline`).
-            let name = super::blobs::name(
-                "mesh triangles",
-                &root_blob,
-                &[code_bytes(&code(0)), code_bytes(&code(1))],
-                &state,
+        if let Some(ms) = mesh {
+            // Pick only after VSH1 reload and replacement resolution. Hash
+            // exactly the bytes passed to the stream, including quad PSOs.
+            let original = dxils[0].as_deref()?;
+            let replaced = translation(ms, false, fallback)?.replaced;
+            let pixel = code(1);
+            let made = super::mesh_variant::create(
+                &ms.hash, &ms.container, original, replaced, &root_blob,
+                code_bytes(&pixel), &state,
+                |bytes, name| {
+                    let bytecode = D3D12_SHADER_BYTECODE {
+                        pShaderBytecode: bytes.as_ptr().cast(),
+                        BytecodeLength: bytes.len(),
+                    };
+                    mesh_pipeline(&host.device, &root, bytecode, pixel, g, sample_mask, depth_bounds, name)
+                },
+                super::blobs::passed_over,
             );
-            // Before the host compiles it: a crash in the driver's compiler
-            // leaves this line without the "made" line after it.
-            tracing::trace!(?shaders, "host pipeline: creating");
-            let pso = match mesh_pipeline(&host.device, &root, code(0), code(1), g, sample_mask, depth_bounds, &name) {
+            let pso = match made {
                 Ok(pso) => pso,
                 // Its blob is on disk: not made now (`super::blobs::unless_on_disk`).
                 Err(_) if super::blobs::passed_over() => return None,
