@@ -75,7 +75,8 @@ pub(super) fn dispatch(
         let c = plan.get(&key).copied().unwrap_or_default();
         let base = c
             .base
-            .or_else(|| (drawn.contains(&key) || (compute && all_compute())).then_some(usize::MAX));
+            .or(c.quad)
+            .or_else(|| (drawn.contains(&key) || quads.contains(&key) || (compute && all_compute())).then_some(usize::MAX));
         let quad = c
             .quad
             .or_else(|| quads.contains(&key).then_some(usize::MAX));

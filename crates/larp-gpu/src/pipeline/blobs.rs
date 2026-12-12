@@ -694,9 +694,13 @@ pub(crate) fn pipeline(
     let created = Instant::now();
     let pso = {
         let _call = call("make", name);
-        create(None)?
+        create(None)
     };
-    super::make::created_cost(name,false,created.elapsed(),true);
+    super::make::created_cost(name,false,created.elapsed(),pso.is_ok());
+    if let Err(e) = &pso {
+        tracing::warn!(name, hr=e.code().0, "uncached pipeline creation failed");
+    }
+    let pso = pso?;
     COUNTS.without[kind].add(created.elapsed());
     MADE.fetch_add(1, Relaxed);
     crate::host::trail(|| {
@@ -811,10 +815,9 @@ thread_local! {
     static WAITS_FOR_ROOM: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
 }
 
-/// Called by each pipeline worker as it starts: its blobs wait up to
-/// [`ROOM_PATIENCE`] for room in the writers' queue. Every other thread
-/// (the title's, making a pipeline a draw waits for) waits for none: with
-/// the queue full, its blob is not kept.
+/// Only the standalone pipeline baking mode may block on persistence.
+/// Runtime workers can be promoted during creation and must never wait.
+#[allow(dead_code)]
 pub(crate) fn waits_for_room() {
     WAITS_FOR_ROOM.set(true);
 }

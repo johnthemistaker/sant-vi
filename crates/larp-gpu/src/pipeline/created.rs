@@ -380,8 +380,7 @@ fn parse_shaders(bytes: &[u8]) -> (HashMap<String, Vec<u8>>, u64) {
     let next_chunk = std::sync::atomic::AtomicUsize::new(0);
     let results: Vec<Mutex<Option<Vec<String>>>> = (0..chunks.len()).map(|_| Mutex::new(None)).collect();
     std::thread::scope(|s| {
-        for _ in 0..threads {
-            s.spawn(|| loop {
+        let hash = || loop {
                 let idx = next_chunk.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
                 let Some(&chunk) = chunks.get(idx) else { break };
                 let mut hashes = Vec::with_capacity(chunk.len());
@@ -389,8 +388,11 @@ fn parse_shaders(bytes: &[u8]) -> (HashMap<String, Vec<u8>>, u64) {
                     hashes.push(blake3::hash(container).to_hex()[..16].to_owned());
                 }
                 *results[idx].lock().unwrap_or_else(|e| e.into_inner()) = Some(hashes);
-            });
+        };
+        for _ in 1..threads {
+            if std::thread::Builder::new().spawn_scoped(s, hash).is_err() { break; }
         }
+        hash();
     });
     for (chunk, slot) in chunks.into_iter().zip(results) {
         let hashes = slot.into_inner().unwrap_or_else(|e| e.into_inner()).expect("all chunks hashed");

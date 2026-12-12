@@ -336,6 +336,7 @@ impl Pending {
         if self.made.get().is_some() {
             return;
         }
+        let speculative = self.asked.load(Ordering::Relaxed) == u64::MAX;
         let _track=resident::Creation::begin(self);
         let host = || match &self.base {
             None => HostPipeline::new(&self.shaders, self.graphics.as_deref(), false),
@@ -405,10 +406,21 @@ impl Pending {
         if skipped {
             super::manifest::SKIPPED.fetch_add(1, Ordering::Relaxed);
         }
-        let Some(made) = warmed else {
+        let Some(mut made) = warmed else {
             notify_done();
             return;
         };
+        // Never cache a transient speculative failure as the final draw result.
+        // release_if_unasked serializes the decision with promotion. If a draw
+        // won the race, finish its one retry here and wake it even on failure.
+        if speculative && made.is_none() {
+            if self.release_if_unasked() {
+                notify_done();
+                return;
+            }
+            forget_described();
+            made = host();
+        }
         let compute = made.is_some() && self.computes();
         let keep = made.is_none() || compute || keep_preload || {
             let _queue = QUEUE.lock().unwrap_or_else(|e| e.into_inner());
@@ -1285,7 +1297,7 @@ pub(crate) fn created(p: Pending) -> Arc<Pending> {
             listed();
         } else if lazy {
             HOLD.store(true, Ordering::Relaxed);
-            LISTED_QUEUED.store(true, Ordering::Relaxed);
+            LISTED_QUEUED.store(true, Ordering::Release);
             tracing::info!(drawn = prior_draws().len(), "pipelines: selective startup for lazy compilation");
             progress();
         } else {
@@ -1333,9 +1345,19 @@ pub(crate) fn created(p: Pending) -> Arc<Pending> {
 /// says what it draws to. In one run 382 of the 451 pipelines with a
 /// variant drew to the two six-target sets, which 6,924 of the listed
 /// creations do.
+static LISTING: AtomicBool = AtomicBool::new(false);
+struct ReadingList;
+impl Drop for ReadingList {
+    fn drop(&mut self) {
+        LISTED_QUEUED.store(true, Ordering::Release);
+        LISTING.store(false, Ordering::Release);
+    }
+}
 fn listed() {
+    LISTING.store(true, Ordering::Release);
     HOLD.store(true, Ordering::Relaxed);
     let spawned = std::thread::Builder::new().name("larp-pipelines-listed".into()).spawn(|| {
+        let _reading = ReadingList;
         let began = Instant::now();
         // Before any listed pipeline is queued: those it names with a blob on
         // disk are passed over undescribed (`Pending::make`).
@@ -1346,7 +1368,6 @@ fn listed() {
         let drawn_keys = prior_draws();
         if let Some(plan)=resident::plan() {
             resident::dispatch(plan,&list,&containers,&with_variant,drawn_keys);
-            LISTED_QUEUED.store(true, Ordering::Release);
             return;
         }
         let target_sets: HashSet<String> = list
@@ -1394,11 +1415,10 @@ fn listed() {
             ms = began.elapsed().as_millis() as u64,
             "pipelines: those of the title's creations in earlier runs are queued"
         );
-        LISTED_QUEUED.store(true, Ordering::Relaxed);
     });
     if let Err(e) = spawned {
         tracing::warn!(error = %e, "pipelines: no thread to queue the listed ones");
-        LISTED_QUEUED.store(true, Ordering::Relaxed);
+        drop(ReadingList);
     }
     progress();
 }
@@ -1447,7 +1467,7 @@ pub fn wait_until_all_made() {
     AT_PHASES.store(true, Ordering::Relaxed);
     AVAILABLE.notify_all();
     sync_driver_compiler_priority(true);
-    while WAITING.load(Ordering::Relaxed) > 0 {
+    while LISTING.load(Ordering::Acquire) || WAITING.load(Ordering::Acquire) > 0 {
         std::thread::sleep(Duration::from_millis(50));
     }
     AT_PHASES.store(false, Ordering::Relaxed);
@@ -1500,13 +1520,14 @@ fn progress() {
         let mut shown: Option<(u64, u64)> = None;
         loop {
             std::thread::sleep(Duration::from_millis(250));
-            let waiting = WAITING.load(Ordering::Relaxed);
+            let listed = LISTED_QUEUED.load(Ordering::Acquire);
+            let waiting = WAITING.load(Ordering::Acquire);
             let made = FINISHED.load(Ordering::Relaxed).saturating_sub(batch_from);
             let of = made + waiting;
             let hold = HOLD.load(Ordering::Relaxed);
-            if waiting == 0 {
+            if listed && waiting == 0 {
                 let since = *empty_since.get_or_insert_with(Instant::now);
-                if hold && LISTED_QUEUED.load(Ordering::Relaxed) && since.elapsed() >= HOLD_EMPTY {
+                if hold && since.elapsed() >= HOLD_EMPTY && WAITING.load(Ordering::Acquire) == 0 {
                     HOLD.store(false, Ordering::Relaxed);
                     AVAILABLE.notify_all();
                     sync_driver_compiler_priority(false);
@@ -2261,16 +2282,16 @@ fn sync_driver_compiler_priority(bulk: bool) {
 fn workers() -> bool {
     static RUNNING: OnceLock<bool> = OnceLock::new();
     *RUNNING.get_or_init(|| {
-        let mut running = false;
+        let mut started = 0;
         let (steady, while_held) = worker_count();
-        for i in 0..while_held {
+        for _ in 0..while_held {
+            let i = started;
+            WORKERS.fetch_add(1, Ordering::Relaxed);
             let spawned = std::thread::Builder::new()
                 .name(format!("larp-pipelines-{i}"))
                 .spawn(move || {
                     crate::host::disable_thread_power_throttling();
-                    // Its blobs wait for room in the writers' queue; a
-                    // title thread's do not (`super::blobs::queue`).
-                    super::blobs::waits_for_room();
+                    // Blob persistence must never block a worker delivering a draw.
                     let mut current_bulk = None;
                     sync_worker_priority(bulk_building(), &mut current_bulk);
                     loop {
@@ -2302,13 +2323,13 @@ fn workers() -> bool {
                     }
                 });
             if let Err(e) = spawned {
+                WORKERS.fetch_sub(1, Ordering::Relaxed);
                 tracing::warn!(error = %e, "host pipeline workers: one not started");
             } else {
-                WORKERS.fetch_add(1, Ordering::Relaxed);
-                running = true;
+                started += 1;
             }
         }
-        running
+        started > 0
     })
 }
 
