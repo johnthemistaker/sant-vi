@@ -3985,32 +3985,28 @@ fn insert(resource: usize, start: u64, len: u64, class: Registered) {
         crate::host::retire(shadow);
     }
     if take.is_some() {
-        // B40's 72 bytes belong to the new owner, not to a proven read.
-        // Detach old *CPU mirrors* from future lookups. Do not invalidate
-        // private buffer contents or remove a GPU-owned backing. Descriptor
-        // invalidation and removal share the loose-map critical section.
-        if refresh_windows() {
-            let removed={
-                let mut loose=LOOSE.lock().unwrap_or_else(|e|e.into_inner());
-                detach_mirrors(&mut loose,start,end,|s|s.owned,crate::descriptor::stage::changed)
-            };
-            if !removed.is_empty(){
-                if crate::f2::on(){
-                    for s in &removed{
-                        crate::f2::emit("window_detach",format_args!("owner={start:#x} owner_len={len} mirror={:#x} mirror_len={} used_from={:#x} used_to={:#x} unsized={} submission={}",
-                            s.start,s.len,s.asked[0].load(Ordering::Relaxed),s.asked[1].load(Ordering::Relaxed),s.unsized_asks.load(Ordering::Relaxed),crate::host::started()));
+        // A raw shader directory page may still own the previous mirror.
+        // Never replace it independently. Log takeover separately from an
+        // actual mixed access, including the observed CPU range.
+        let mut events = Vec::new();
+        let trace = crate::f2::on();
+        let windows = {
+            let loose = LOOSE.lock().unwrap_or_else(|e| e.into_inner());
+            loose.range((start.saturating_sub(WINDOW), 0)..(end, 0))
+                .filter(|(k, _)| k.0 + k.1 > start)
+                .inspect(|(_, s)| {
+                    if trace {
+                        events.push((s.start,s.len,s.asked[0].load(Ordering::Relaxed),
+                            s.asked[1].load(Ordering::Relaxed),s.unsized_asks.load(Ordering::Relaxed)));
                     }
-                }
-                crate::host::retire(removed);
-            }
-        }else{
-            let windows = {
-                let loose = LOOSE.lock().unwrap_or_else(|e| e.into_inner());
-                loose.range((start.saturating_sub(WINDOW), 0)..(end, 0)).filter(|(k, _)| k.0 + k.1 > start).count()
-            };
-            for _ in 0..windows {
-                crate::regions::refused(crate::regions::Refused::WindowBefore, start as usize, len as usize);
-            }
+                }).count()
+        };
+        for (mirror,size,lo,hi,unknown) in events {
+            crate::f2::emit("window_takeover",format_args!(
+                "owner={start:#x} owner_len={len} mirror={mirror:#x} mirror_len={size} used_from={lo:#x} used_to={hi:#x} unsized={unknown}"));
+        }
+        for _ in 0..windows {
+            crate::regions::refused(crate::regions::Refused::WindowBefore, start as usize, len as usize);
         }
     }
 }
@@ -6182,49 +6178,3 @@ mod retire_tests {
 
 #[cfg(test)]
 mod retire_bench;
-
-fn refresh_windows()->bool{
-    static ON:std::sync::OnceLock<bool>=std::sync::OnceLock::new();
-    safe_windows() && *ON.get_or_init(||std::env::var_os("LARP_WINDOW_EPOCH").is_some_and(|v|v=="1"))
-}
-
-fn detach_mirrors<T>(map:&mut BTreeMap<(u64,u64),Arc<T>>,start:u64,end:u64,
-    owned:impl Fn(&T)->bool,mut invalidate:impl FnMut(u64,u64))->Vec<Arc<T>>{
-    if start>=end || map.is_empty(){return vec![]}
-    let mut gone=Vec::new();
-    // Look back across *all* starts: an oversized request can span many
-    // 4 MiB grid cells. Never assume that WINDOW bounds a stored range.
-    map.retain(|&(lo,n),item|{
-        let hi=lo.saturating_add(n);
-        if lo<end && start<hi && !owned(item){
-            invalidate(lo,hi);
-            gone.push(item.clone());
-            false
-        }else{true}
-    });
-    gone
-}
-
-#[test]
-#[cfg(test)]
-fn b40_owner_handoff_does_not_destroy_recorded_mirrors(){
-    let at=0x15cfaf000u64;
-    let lo=at & !(WINDOW-1);
-    let mut table=BTreeMap::new();
-    let recorded=Arc::new(false);
-    table.insert((lo,WINDOW),recorded.clone());
-    table.insert((lo-WINDOW,2*WINDOW),Arc::new(false));
-    table.insert((at+72,WINDOW),Arc::new(false));
-    table.insert((at-64,64),Arc::new(false));
-    table.insert((at,72),Arc::new(true));
-    let mut log=vec![];
-    let gone=detach_mirrors(&mut table,at,at+72,|v|*v,|s,e|log.push((s,e)));
-    assert_eq!(log,vec![(lo-WINDOW,lo+WINDOW),(lo,lo+WINDOW)]);
-    assert_eq!(gone.len(),2);
-    assert_eq!(Arc::strong_count(&recorded),2);
-    assert_eq!(table.len(),3);
-    drop(gone);
-    assert_eq!(Arc::strong_count(&recorded),1);
-    assert!(detach_mirrors(&mut table,at,at+72,|v|*v,|_,_|panic!()).is_empty());
-    assert!(safe_window(at-4,at+4,false,(0,at as usize)).is_none());
-}
