@@ -564,6 +564,7 @@ pub(crate) fn ask_ahead(ranges: &[(usize, usize)]) {
     calls::covering(&ahead.ranges, ranges);
 }
 
+mod batch;
 fn ask_ahead_ranges(ranges: &[(usize, usize)], allow_singletons: bool) -> Vec<(usize, usize)> {
     let mut pieces: Vec<(usize, usize)> = ranges
         .iter()
@@ -574,7 +575,11 @@ fn ask_ahead_ranges(ranges: &[(usize, usize)], allow_singletons: bool) -> Vec<(u
     // `writes`, which guards them.
     {
         let before = pieces.len();
-        pieces.retain(|p| !known_view(p.0 * PAGE));
+        if pieces.len() >= 32 && batch::enabled() {
+            batch::filter(&mut pieces);
+        } else {
+            pieces.retain(|p| !known_view(p.0 * PAGE));
+        }
         for _ in pieces.len()..before {
             crate::vmcalls::spared();
         }
@@ -1636,7 +1641,10 @@ fn known_view(at: usize) -> bool {
     if light_refresh() && PUBLISHED.all(block, block + 1) {
         return true;
     }
-    let g = guards_read();
+    guarded_block(&guards_read(), block)
+}
+
+fn guarded_block(g: &Guards, block: usize) -> bool {
     g.is_covered(block, block + 1)
         || g.views.contains(&block)
         || g.protected.contains(&block)

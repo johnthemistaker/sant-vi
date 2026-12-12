@@ -232,3 +232,35 @@ mod s3_copy_tests {
         }
     }
 }
+pub(super) fn islands() -> bool {
+    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *ON.get_or_init(|| std::env::var_os("LARP_S31_COPY_ISLANDS").is_some_and(|s|s=="1"))
+}
+
+#[cfg(test)]
+#[test]
+fn s31_mixed_copy_order() {
+    // Verify original source index per byte, ascending destination and
+    // non-overlap independently of the planner (zero lengths included).
+    for seed in 0usize..1024 {
+        let n=31+seed%197;
+        let mut expected=[[None;512];4];
+        let mut places=Vec::new();
+        for i in 0..n {
+            let b=(i*7+seed)%4;
+            let a=match seed%4 { 0=>i%7, 1=>i*2, 2=>(i*67+seed)%440, _=>if i%5==0 {17} else {2*i} };
+            let len=(seed+i*37)%48;
+            places.push((b,a as u64,len as u64));
+            expected[b][a..a+len].fill(Some(i));
+        }
+        let mut got=[[None;512];4];
+        let mut last=(0,0);
+        for v in copy_spans(places.iter().copied()) {
+            let b=places[v.copy].0;
+            assert!((b,v.from)>=last && v.from<v.to);
+            got[b][v.from as usize..v.to as usize].fill(Some(v.copy));
+            last=(b,v.to);
+        }
+        assert_eq!(got,expected);
+    }
+}
