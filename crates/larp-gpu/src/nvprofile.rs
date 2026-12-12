@@ -363,7 +363,7 @@ pub fn ensure() -> Outcome {
 /// said in one line; a failure leaves the steps to the user.
 pub(crate) fn apply() {
     // Unit tests own no application profile, even if another test probes device capabilities.
-    if cfg!(test) {
+    if cfg!(test) || std::env::var_os("LARP_NVPROFILE_READONLY").is_some_and(|v|v=="1") {
         return;
     }
     let setting = format_args!("{SETTING:#010x}");
