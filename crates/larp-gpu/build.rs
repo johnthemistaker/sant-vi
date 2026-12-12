@@ -2,7 +2,11 @@
 //! `src/texheap.rs`. Only a Windows target has D3D12.
 
 fn main() {
+    // Include the ABI in the build-script fingerprint as well. An isolated
+    // control built into this target may have a newer, incompatible shim.
+    let _ = include_bytes!("d3d12ma/shim.cpp");
     println!("cargo:rerun-if-changed=d3d12ma");
+    println!("cargo:rerun-if-changed=d3d12ma/shim.cpp");
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() != Ok("windows") {
         return;
     }

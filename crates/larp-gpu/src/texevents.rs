@@ -5268,3 +5268,13 @@ mod filled_tests {
         assert_eq!(shown_from_levels(2, 12, 12), 2);
     }
 }
+
+#[path = "texheap/hosted.rs"]
+mod compact_hosted;
+
+// The caller holds MIPS. Refuse a shifted handle, an outstanding upgrade,
+// or an address whose entry is not the one selected for transfer.
+pub(crate) fn stable_for_compaction(handle: u64, source: &Arc<Hosted>) -> bool {
+    with_registry(|r| !r.waiting.contains_key(&handle)
+        && r.entries.get(&handle).is_some_and(|e| Arc::ptr_eq(&e.hosted,source)))
+}

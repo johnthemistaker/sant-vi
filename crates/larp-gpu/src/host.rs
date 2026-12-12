@@ -26,6 +26,7 @@ use crate::hostmem::Pool;
 mod cardwait;
 mod sweepfree;
 pub(crate) mod sendprep;
+mod compact;
 
 /// Resource states without the console's own bits (compression hints from
 /// bit 25 up), which the host rejects.
@@ -10419,6 +10420,11 @@ impl Host {
         // Textures of the title's events (`crate::texevents`): their copies
         // ahead of this submission's lists, then the slots the events wrote.
         crate::submitzones::to(crate::submitzones::Place::TextureSend);
+        // Only a serialized graphics submission publishes a replacement.
+        // Its first copy precedes any uploads and later compute use.
+        if !own && queue==crate::queues::GRAPHICS && crate::texheap::compaction::enabled(){
+            self.compact_streamed_textures(this_submission);
+        }
         self.texture_send(this_submission, prelude_sends.as_mut());
         // Buffer objects (`crate::bufobj`, diagnostics): the lists that used
         // one while a write lock on it was open, against the lock now; and

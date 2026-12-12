@@ -235,6 +235,10 @@ use windows::Win32::Graphics::Direct3D12::*;
 use crate::descriptor::View;
 use crate::texevents::{Hosted, Shape};
 
+#[path = "texheap/streamed.rs"]
+mod compaction;
+pub(crate) use compaction::{compact_streaming, CompactionMove};
+
 /// The bit every handle has set and no address has.
 pub const HANDLE: u64 = 1 << 62;
 
