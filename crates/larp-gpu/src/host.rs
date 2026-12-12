@@ -2850,6 +2850,7 @@ unsafe impl Send for Chunk {}
 /// bytes), the one in use and the bytes used in it.
 #[derive(Default)]
 struct Scratch {
+    table_writes: table_page::Writes,
     chunks: Vec<(Chunk, u64)>,
     current: usize,
     used: u64,
@@ -11380,6 +11381,12 @@ impl HostList {
     }
 
     fn prepare_close(&self) {
+        if self.has_dirty(DIRTY_SCRATCH) && table_page::staged() {
+            // SAFETY: all table recording has finished, the list still owns the
+            // chunks, and even a deferred native close passes here before parking.
+            let mut s=self.scratch.lock().unwrap_or_else(|e| e.into_inner());
+            unsafe{ s.table_writes.flush(); }
+        }
         crate::query::close(self);
         self.card_budget_out();
         // The fills held for the close (`crate::fillclose`), on the thread
@@ -11551,6 +11558,7 @@ impl HostList {
         }
         if dirty & DIRTY_SCRATCH != 0 {
             let mut scratch = self.scratch.lock().unwrap_or_else(|e| e.into_inner());
+            scratch.table_writes.reset();
             (scratch.current, scratch.used) = (0, 0);
             // Every submission of the list has run: nothing reads its
             // scratch memory any more, and the next list to ask takes it.
@@ -12477,7 +12485,7 @@ impl HostList {
     /// `len` bytes of upload memory (256-byte aligned) until the list is
     /// reset: the host GPU address and the CPU pointer.
     pub(crate) fn scratch(&self, len: u64) -> Option<(u64, *mut u8)> {
-        self.scratch_at(len, false, 256).map(|(_, gpu, data)| (gpu, data))
+        self.scratch_at(len, false, 256, false).map(|(_, gpu, data, _)| (gpu, data))
     }
 
     /// As [`Self::scratch`], for a view of the bytes: the buffer they are
@@ -12493,7 +12501,7 @@ impl HostList {
     /// takes a count of its own (`InterfaceRef::to_owned`).
     #[allow(clippy::type_complexity)]
     pub(crate) fn scratch_view(&self, len: u64) -> Option<(windows::core::InterfaceRef<'_, ID3D12Resource>, u64, u64, *mut u8)> {
-        let (place, gpu, data) = self.scratch_at(len, true, 256)?;
+        let (place, gpu, data, _) = self.scratch_at(len, true, 256, false)?;
         let (buffer, offset) = place?;
         Some((buffer, offset, gpu, data))
     }
@@ -12503,16 +12511,16 @@ impl HostList {
     /// Cuts scratch consumption for small 1–16 word table lists by up to 16×,
     /// keeping a command list's tables in one chunk and avoiding cross-chunk copies.
     #[allow(clippy::type_complexity)]
-    pub(crate) fn scratch_words(&self, words: usize) -> Option<(windows::core::InterfaceRef<'_, ID3D12Resource>, u64, u64, *mut u8)> {
-        let (place, gpu, data) = self.scratch_at(words as u64 * 4, true, 16)?;
+    pub(crate) fn scratch_words(&self, words: usize, paged: bool) -> Option<(windows::core::InterfaceRef<'_, ID3D12Resource>, u64, u64, *mut u8)> {
+        let (place, _, data, granted) = self.scratch_at(words as u64 * 4, true, 16, paged)?;
         let (buffer, offset) = place?;
-        Some((buffer, offset, gpu, data))
+        Some((buffer, offset, granted, data))
     }
 
     /// [`Self::scratch`]; with `place`, also the buffer, lent as
     /// [`Self::scratch_view`] says, and the offset in it.
     #[allow(clippy::type_complexity)]
-    fn scratch_at(&self, len: u64, place: bool, align: u64) -> Option<(Option<(windows::core::InterfaceRef<'_, ID3D12Resource>, u64)>, u64, *mut u8)> {
+    fn scratch_at(&self, len: u64, place: bool, align: u64, paged: bool) -> Option<(Option<(windows::core::InterfaceRef<'_, ID3D12Resource>, u64)>, u64, *mut u8, u64)> {
         // SAFETY: a buffer the list holds until its reset or release, which
         // a recording call that borrows the list does not see happen
         // ([`Self::scratch_view`]).
@@ -12530,7 +12538,7 @@ impl HostList {
             let gpu = unsafe { buffer.GetGPUVirtualAddress() };
             let place = place.then(|| (lent(&buffer), 0));
             self.deferred().hold_upload(buffer, len);
-            return Some((place, gpu, data));
+            return Some((place, gpu, data, len));
         }
         // Align `s.used` up to `align` when a 256-byte allocation follows a 16-byte one.
         let mut at = s.used.next_multiple_of(align);
@@ -12552,9 +12560,17 @@ impl HostList {
             at = 0;
         }
         let (data, gpu) = (s.chunks[s.current].0.data, s.chunks[s.current].0.gpu);
-        s.used = at + len;
+        // Reserve only after choosing a chunk that fits the actual request. Never
+        // advance to a larger chunk just to satisfy the speculative tail.
+        let granted = table_page::grant(len, s.chunks[s.current].1 - at, paged);
+        s.used = at + granted;
         let place = place.then(|| (lent(&s.chunks[s.current].0.buffer), at));
-        Some((place, gpu + at, (data + at as usize) as *mut u8))
+        let mut address = data + at as usize;
+        if paged && len<=128 && table_page::staged() {
+            // SAFETY: the entire grant came from this chunk, solely for these tables.
+            address=unsafe{ s.table_writes.reserve(address,granted) };
+        }
+        Some((place, gpu + at, address as *mut u8, granted))
     }
 
     /// The bytes of scratch chunks the list holds now (after a reset:
@@ -14203,6 +14219,20 @@ impl Meter {
     fn intervals_line(&mut self) {
         let mut times = std::mem::take(&mut self.intervals);
         if times.len() >= 2 {
+            static RAW: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+            if *RAW.get_or_init(|| std::env::var_os("LARP_TITLE_PRESENT_RAW").is_some_and(|v| v == "1"))
+                && let Some(end) = self.presented
+            {
+                let began = std::time::Instant::now();
+                let wall = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap_or_default();
+                let end_unix_us = wall.saturating_sub(began.saturating_duration_since(end)).as_micros() as u64;
+                tracing::info!(end_unix_us, samples_us = ?times, "title present intervals raw");
+                tracing::info!(
+                    end_unix_us,
+                    export_us = began.elapsed().as_micros() as u64,
+                    "title present intervals export cost"
+                );
+            }
             let mut steps: Vec<u32> = times.windows(2).map(|w| w[0].abs_diff(w[1])).collect();
             times.sort_unstable();
             steps.sort_unstable();
@@ -16564,6 +16594,8 @@ fn queue_prelude<T>(work: &mut Vec<PreludeWork<T>>, sync: bool, mut fills: Vec<T
         }
     }
 }
+
+pub(crate) mod table_page;
 
 /// A compare shares the open copy-back list when there is one.
 fn new_tail_list_if_needed<T>(has_copybacks: bool, make: impl FnOnce() -> T) -> Option<T> {

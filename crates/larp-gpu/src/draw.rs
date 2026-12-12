@@ -504,6 +504,7 @@ pub(crate) struct State {
     own_table_cache: crate::host::FastMap<(usize, u64, usize), (usize, u64, usize)>,
     /// 1-entry MRU for `list_views`: `(heap_key, chunk, view_slot)`.
     last_list_view: (usize, usize, u32),
+    table_page: crate::host::table_page::Page,
     /// Cached `stage::region_in(&host.heap)` result for `self.heaps[0]`:
     /// `(title_heap_ptr, staged_here)`.
     last_staged_heap: (usize, bool),
@@ -992,6 +993,7 @@ impl State {
     /// shortcut: a list the title runs a second time without a reset then
     /// reads slots others may have taken (logged once).
     pub(crate) fn tables_done(&mut self) {
+        self.table_page = Default::default();
         self.memo.clear();
         self.input_vertex = None;
         self.input_index = None;
@@ -2760,6 +2762,7 @@ impl State {
             own_cache_list,
             own_table_cache,
             last_list_view,
+            table_page,
             last_staged_heap,
             last_sig,
             tables_gone,
@@ -2843,6 +2846,7 @@ impl State {
         *own_cache_list = 0;
         own_table_cache.reuse();
         *last_list_view = (0, 0, 0);
+        *table_page = Default::default();
         *last_staged_heap = (0, false);
         *last_sig = (0, 0, None);
         *tables_gone = false;
@@ -3395,6 +3399,7 @@ impl State {
     pub(crate) fn replay(&mut self, list: &HostList) {
         crate::cardzones::own(list, crate::cardzones::START);
         self.part += 1;
+        self.table_page = Default::default();
         for block in &mut self.upload_blocks {
             block.copy = None;
         }
@@ -6882,7 +6887,12 @@ impl State {
     ) -> Option<(usize, u64, *mut u32)> {
         // (The chunk's buffer is lent for this call, not counted: the list
         // holds the chunk until its reset, `HostList::scratch_words`.)
-        let Some((buffer, offset, _, to)) = list.scratch_words(n) else {
+        let paged = crate::host::table_page::enabled();
+        let id = list.id();
+        if paged && let Some(place) = self.table_page.take(id, heap_key, n) {
+            return Some(place);
+        }
+        let Some((buffer, offset, granted, to)) = list.scratch_words(n, paged) else {
             once!("draw: dropped, no scratch memory for a stage's table lists");
             return None;
         };
@@ -6896,6 +6906,11 @@ impl State {
             host.raw_at(view, &buffer, 0, width);
             self.list_views.insert((heap_key, chunk), view);
             self.last_list_view = (heap_key, chunk, view);
+        }
+        // Publish the unused tail only after a view exists. The page stores
+        // no COM borrow. The HostList owns the mapping up to its next id.
+        if paged {
+            self.table_page.remember(id, heap_key, chunk, offset, to as usize, n, granted);
         }
         Some((chunk, offset, to.cast()))
     }

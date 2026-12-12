@@ -295,7 +295,7 @@ fn folder() -> Result<PathBuf, String> {
 /// an installed folder; skipping them by name keeps the translation in use.
 /// Take a name out of this list when a fixed replacement comes back.
 const RETIRED: &[&str] = &[
-    // Issue #16: vertex explosions on palms, plants and ground cover (v0.4.6–v0.4.8).
+    // Issue #16: vertex explosions on palms, plants and ground cover (v0.4.6â€“v0.4.8).
     "adc5c689b0552cc2.mesh",
     "89a622617919c92a.mesh",
     "a6a6702e5c2a8ba9.mesh",
@@ -662,6 +662,34 @@ fn reads_positions(file: &File) -> bool {
     file.bindings.iter().any(|b| {
         b.kind == 7 && b.space == ROOT_CBV_SPACE && (b.lower..=b.upper).contains(&u32::from(crate::rt::SLOT_POOL))
     })
+}
+
+/// DXC 10.0.26100.0 digests of the six dual-layout readers. load() validates
+/// or recomputes the container digest. A changed compiler, a partial update,
+/// or a foreign reader keeps every writer on the legacy representation.
+pub(crate) fn indexed_readers() -> bool {
+    FOLDER.get().and_then(|r| r.as_ref().ok()).is_some_and(compatible_readers)
+}
+
+fn compatible_readers(files: &HashMap<ReplacementKey, File>) -> bool {
+    const KNOWN: [(u64, u128); 6] = [
+        (0x08e50a381bf0a55d, 0xc45c2c67b0d9494c1144b905003bdd54),
+        (0x0fa0a1fcb90a8d21, 0x2cd3a701c73df61e5536d9e0c4507313),
+        (0x381ef16494cc782d, 0x42cb6e905e7aa1dee3b1a9078ae41ec9),
+        (0x41d9434155880e8a, 0x2bfa8ad15865bc96bbd3192069878c5e),
+        (0x6d7fe7745ab9c6d8, 0x897cd0ff89e2a760c406e6938ea3eba6),
+        (0x8e5d070d8d4793ea, 0x4532ea4548b882376e2de9ed86847c30),
+    ];
+    let mut seen = 0;
+    for ((key, stage), file) in files {
+        if !reads_positions(file) { continue; }
+        if *stage != "compute" || !file.views.iter().any(|v| v.positions) || file.digest_set
+            || !KNOWN.iter().any(|(hash, digest)| *hash == key.0 && file.bytes.get(4..20) == Some(&digest.to_le_bytes()[..])) {
+            return false;
+        }
+        seen += 1;
+    }
+    seen == KNOWN.len()
 }
 
 /// vkd3d-proton's hash of a shader (`vkd3d_shader_hash`, FNV-1 over the

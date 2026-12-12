@@ -110,6 +110,25 @@ fn set_clock_interval(interval: Duration) {
     });
 }
 
+// The title quantizes display requests to a subset of refresh intervals
+// (in B40, 16667 usec). Cap the event source at the selected maximum.
+// Do not accelerate a slower cutscene or touch the title simulation clock.
+fn pacing_rate()->u32{
+    static RATE:std::sync::OnceLock<u32>=std::sync::OnceLock::new();
+    *RATE.get_or_init(||{
+        if !std::env::var_os("LARP_EVENT_CAP").is_some_and(|x|x=="1"){return 0}
+        std::env::var("LARP_FRAME_RATE").ok().and_then(|s|s.parse().ok())
+            .filter(|n|matches!(n,30|40|60)).unwrap_or(0)
+    })
+}
+fn resolved_interval(length:u32,rate:u32)->Duration{
+    let asked=if length==0{SIXTIETH}else{Duration::from_micros(u64::from(length))};
+    match rate {
+        30|40|60=>asked.max(Duration::from_micros((1_000_000+u64::from(rate)/2)/u64::from(rate))),
+        _=>asked,
+    }
+}
+
 fn effective_interval_us(asked_us: u32) -> Duration {
     let override_us = LIVE_OVERRIDE_US.load(Ordering::Relaxed);
     if override_us != 0 && FRAME.load(Ordering::Relaxed) <= LIVE_OVERRIDE_UNTIL.load(Ordering::Acquire) {
@@ -138,8 +157,9 @@ pub(crate) extern "system" fn set_interval(
     _period: u32,
     _flags: u32,
 ) -> HRESULT {
-    let interval = effective_interval_us(length);
-    tracing::info!(?interval, asked_us = length, "frame interval: asked by the title");
+    let rate=pacing_rate();
+    let interval=if rate==0 {effective_interval_us(length)}else{resolved_interval(length,rate)};
+    tracing::info!(?interval, asked_us=length, clock_us=interval.as_micros() as u64, profile=rate, frame=current(),"frame interval: asked by the title");
     set_clock_interval(interval);
     S_OK
 }
@@ -337,5 +357,13 @@ mod tests {
 
         apply_live_fps(None);
         FRAME.store(saved_frame, Ordering::Relaxed);
+    }
+}
+
+#[test]
+fn event_caps_respect_slower_transitions() {
+    for (fps,want) in [(30,33333),(40,25000),(60,16667)]{
+        assert_eq!(resolved_interval(16667,fps).as_micros(),want);
+        assert_eq!(resolved_interval(50000,fps).as_micros(),50000);
     }
 }
