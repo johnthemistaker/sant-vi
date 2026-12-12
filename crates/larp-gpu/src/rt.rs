@@ -4304,7 +4304,15 @@ fn write_copies(copies: &Copies, l: &HostList, jobs: &[Job], writes: &[(usize, A
     crate::cardzones::own(l, "layer: position copies for the builds");
     let mut bound = None;
     let mut previous_views = None;
+    let mut written = std::collections::HashSet::with_capacity(writes.len());
     for (k, range, indexed) in writes {
+        if !written.insert(range.at) {
+            // SAFETY: the list is recording, both passes write the same UAV pool.
+            unsafe { l.list.ResourceBarrier(&[uav_barrier()]) };
+            crate::timeline::event("rt_repeat", 0, [range.at as u64, 0, 0, 0, 0, 0]);
+            written.clear();
+            written.insert(range.at);
+        }
         if bound != Some(*indexed) {
             let pass = if *indexed { copies.indexed.as_ref().expect("indexed pass selected") } else { &copies.triangles };
             pass.bind(l);

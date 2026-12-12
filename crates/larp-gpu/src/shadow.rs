@@ -5585,12 +5585,16 @@ fn loose(address: u64, end: u64, unsized_ask: bool) -> Option<Arc<Shadow>> {
         let gap = gap.and_then(|(lo, hi)| {
             clip_window_to_gap(start, len, address, reach, lo as u64, hi as u64)
         });
-        gap.unwrap_or_else(|| {
-            // Preserve F2.5 reach in the unresolved mixed-owner case, never
-            // silently truncate a lengthless SRV or retire a live mapping.
-            crate::regions::window_over_taken(address as usize,(reach-address) as usize,start as usize,len as usize,std::panic::Location::caller());
-            (start,len)
-        })
+        let Some(bounds) = gap else {
+            // Reject before consulting an old CPU mirror. window_over_taken
+            // counts WindowPart exactly once, including for an unbounded SRV.
+            crate::regions::window_over_taken(
+                address as usize, (reach-address) as usize, start as usize,
+                len as usize, std::panic::Location::caller(),
+            );
+            return None;
+        };
+        bounds
     } else {
         (start, len)
     };
@@ -5618,17 +5622,6 @@ fn loose(address: u64, end: u64, unsized_ask: bool) -> Option<Arc<Shadow>> {
         map.insert((start, len), shadow.clone());
         crate::descriptor::stage::changed(start, start + len);
         return Some(shadow);
-    }
-    // Partly over a taken buffer (`crate::wcheap`): mirrored as any window,
-    // its bytes there title memory's (counted, and said).
-    if crate::regions::touches_taken(start as usize, len as usize) {
-        crate::regions::window_over_taken(
-            address as usize,
-            (end - address) as usize,
-            start as usize,
-            len as usize,
-            std::panic::Location::caller(),
-        );
     }
     let shadow = Arc::new(window_mirror(start, len, false)?);
     #[cfg(feature = "diagnostics")]
@@ -6177,6 +6170,12 @@ mod taken_memory_tests {
 
     #[test]
     fn clip_window_to_gap_keeps_the_ask_covered_or_refuses_it() {
+        // A 4 MiB cached window subsequently acquired a GPU-owned third quarter.
+        let at = 0x1000_0000;
+        for end in [at + (4 << 20), at + (2 << 20) + 36] {
+            assert_eq!(clip_window_to_gap(at, 4 << 20, at + (2 << 20) - 36,
+                end, at, at + (2 << 20)), None);
+        }
         // A 4 MiB window with the gap around it: unchanged.
         assert_eq!(
             clip_window_to_gap(0x1000_0000, 4 << 20, 0x1000_1000, 0x1000_2000, 0x1000_0000, 0x1040_0000),

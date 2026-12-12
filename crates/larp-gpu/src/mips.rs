@@ -2257,6 +2257,11 @@ fn compact(m: &mut Mips, sparse: &[u64]) {
             COMPACTED[3].fetch_add(1, Relaxed);
             continue;
         };
+        if size > COMPACT_MOST_BYTES - bytes {
+            // Do not publish the destination or enqueue an over-budget copy.
+            drop(texture);
+            break;
+        }
         let new = g.hosted.moved(texture, size);
         let mut ops = vec![Op::Copy { from: g.hosted.clone(), into: new.clone(), subresources: (0..count).map(|i| (i, i)).collect() }];
         for &handle in &g.handles {

@@ -91,7 +91,7 @@ pub fn apply_live_fps(fps: Option<u32>) {
     let until = FRAME.load(Ordering::Relaxed).saturating_add(4);
     LIVE_OVERRIDE_US.store(us, Ordering::Relaxed);
     LIVE_OVERRIDE_UNTIL.store(until, Ordering::Release);
-    let interval = Duration::from_micros(us);
+    let interval = resolved_interval(us as u32, pacing_rate());
     tracing::info!(fps, ?interval, "frame interval: applied live frame_rate setting");
     set_clock_interval(interval);
 }
@@ -159,7 +159,8 @@ pub(crate) extern "system" fn set_interval(
 ) -> HRESULT {
     let rate=pacing_rate();
     crate::timeline::event("interval",0,[length as u64,rate as u64,0,0,0,0]);
-    let interval=if rate==0 {effective_interval_us(length)}else{resolved_interval(length,rate)};
+    let effective = effective_interval_us(length);
+    let interval = if rate == 0 { effective } else { effective.max(resolved_interval(length, rate)) };
     tracing::info!(?interval, asked_us=length, clock_us=interval.as_micros() as u64, profile=rate, frame=current(),"frame interval: asked by the title");
     set_clock_interval(interval);
     S_OK

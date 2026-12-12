@@ -1662,9 +1662,7 @@ pub(crate) fn window_over_taken(at: usize, len: usize, start: usize, bytes: usiz
             nth,
             frame = crate::frame::current(),
             buffers = %taken_met(start, bytes),
-            "memory the GPU owns: a window of title memory outside buffers is made partly over a buffer the \
-             GPU owns: it shows title memory's bytes there, not what the GPU holds (the first 16 said, then \
-             each that doubles the count)"
+            "window refused: a CPU mirror would expose stale bytes of a GPU-owned buffer"
         );
     }
 }
