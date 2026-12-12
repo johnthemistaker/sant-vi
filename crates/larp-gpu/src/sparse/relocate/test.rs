@@ -95,7 +95,7 @@ fn d3d_relocate() {
     let id = 123;
     assert!(registry().buffers.insert(id, e).is_none());
     let before = cap();
-    let dx0 = dev.mem();
+
     let up = resource(
         &dev.d,
         width,
@@ -134,6 +134,9 @@ fn d3d_relocate() {
         }
         up.Unmap(0, None);
         update(&dev.q, &mut ops);
+        // Mapping descriptors are temporary. Keeping them here would hold
+        // every original heap beyond its last fence, unlike sparse::send.
+        drop(ops);
         signal(&dev.q, &gf, 1);
         copy.Wait(&gf, 1).unwrap();
         let (_alloc, l) = list(D3D12_COMMAND_LIST_TYPE_COPY);
@@ -143,6 +146,7 @@ fn d3d_relocate() {
         signal(&copy, &cf, 1);
         dev.q.Wait(&cf, 1).unwrap();
         // Cancel one reservation before submission, no map or ownership change.
+        let dx0 = dev.mem();
         let initial = crate::heaps::card_pieces();
         let pending = prepare(&scratch, &candidates(true).unwrap()).unwrap();
         assert!(pending.bytes > 0);
