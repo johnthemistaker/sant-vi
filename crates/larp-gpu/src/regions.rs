@@ -439,6 +439,31 @@ impl OwnedIndex {
             .collect()
     }
 
+    /// The taken-free gap holding `[address, address + len)`: `(lo, hi)` with
+    /// `lo <= address` and `address + len <= hi`, bounded by the taken
+    /// buffers around it (`0` below the first, `usize::MAX` above the last).
+    /// `None` if the range itself touches a taken buffer: no faithful
+    /// window of title memory covers it (issue #266).
+    fn taken_gap(&self, address: usize, len: usize) -> Option<(usize, usize)> {
+        let end = address.checked_add(len.max(1))?;
+        let map = &self.read().map;
+        if meeting(map, address, end).any(|r| r.2 == Owner::Taken) {
+            return None;
+        }
+        let lo = map
+            .range(..address)
+            .rev()
+            .find(|(_, v)| v.1 == Owner::Taken)
+            .map(|(_, v)| v.0)
+            .unwrap_or(0);
+        let hi = map
+            .range(address..)
+            .find(|(_, v)| v.1 == Owner::Taken)
+            .map(|(&s, _)| s)
+            .unwrap_or(usize::MAX);
+        Some((lo, hi))
+    }
+
     fn pool_ranges(&self) -> Vec<(usize, usize)> {
         if let Some(snap) = self.fast.snapshot() {
             if snap.pool_count == 0 {
@@ -869,6 +894,10 @@ pub(crate) fn in_taken(at: usize, len: usize) -> bool {
 }
 
 /// The starts of the taken buffers sharing a byte with `[at, at + len)`.
+pub(crate) fn taken_gap(address: usize, len: usize) -> Option<(usize, usize)> {
+    OWNED.taken_gap(address,len)
+}
+
 pub(crate) fn taken_meeting(at: usize, len: usize) -> Vec<usize> {
     OWNED.taken_meeting(at, len)
 }
@@ -2304,6 +2333,31 @@ mod tests {
                 new_dt.as_secs_f64() * 1e3,
                 old_dt.as_secs_f64() / new_dt.as_secs_f64(),
             );
+        }
+    }
+}
+
+#[cfg(test)]
+mod gap_tests {
+    use super::*;
+    #[test]
+    fn r3_windows_and_ownership_change() {
+        for (at,n,next,len) in [(0x15cf874a0usize,92,0x15cfdea00,0x98),(0x15d9b45e0,1412,0x15d9b6690,0x1e8)] {
+            let index=OwnedIndex::new();
+            assert_eq!(index.taken_gap(at,n),Some((0,usize::MAX)));
+            assert!(index.write().insert_taken(next,next+len));
+            let (lo,hi)=index.taken_gap(at,n).unwrap();
+            assert_eq!(hi,next);
+            let window=crate::shadow::safe_window(at as u64,(at+n) as u64,false,(lo,hi)).unwrap();
+            assert_eq!(window.0+window.1,next as u64);
+            assert!(crate::shadow::safe_window(at as u64,(at+1) as u64,true,(lo,hi)).is_none());
+            assert!(index.taken_gap(next-1,2).is_none());
+            assert!(index.taken_gap(next,1).is_none());
+            assert_eq!(index.taken_gap(next+len,1).unwrap().0,next+len);
+            assert_eq!(index.taken_gap(next-1,1).unwrap().1,next);
+            assert!(index.taken_gap(usize::MAX,4).is_none());
+            assert!(index.write().remove_taken(next).is_some());
+            assert_eq!(index.taken_gap(at,n),Some((0,usize::MAX)));
         }
     }
 }
