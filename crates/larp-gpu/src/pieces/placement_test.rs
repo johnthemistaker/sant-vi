@@ -9,6 +9,11 @@ use windows::Win32::Graphics::Direct3D12::*;
 #[test]
 #[ignore = "isolated sparse geometry, real idle grace and GPU readback"]
 fn d3d_packed_working_set() {
+    assert_eq!(
+        std::env::var("SANT_MAP_FENCE").as_deref(),
+        Ok("1"),
+        "standalone readback requires the graphics mapping fence"
+    );
     let host = crate::host::host().unwrap();
     let mut dev = Device::new();
     let size = chunk_size();

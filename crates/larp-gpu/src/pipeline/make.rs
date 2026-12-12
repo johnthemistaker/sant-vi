@@ -1394,7 +1394,16 @@ fn start(p: &Arc<Pending>, priority: u8) {
         if new {
             PEAK.fetch_max(WAITING.fetch_add(1, Ordering::Relaxed) + 1, Ordering::Relaxed);
         }
-        if priority==REQUESTED && adaptive::enabled(){AVAILABLE.notify_all();}else{AVAILABLE.notify_one();}
+        // A single wake can go to an ineligible or commit-limited worker.
+        // Wake the eligible lanes on an empty -> non-empty transition.
+        // Subsequent bulk pushes still need only one wake.
+        if (priority == REQUESTED && (adaptive::enabled() || queue.requested.len() == 1))
+            || (priority == QUEUED && queue.queued.len() + queue.compute_queued.len() == 1)
+        {
+            AVAILABLE.notify_all();
+        } else {
+            AVAILABLE.notify_one();
+        }
     }
 }
 

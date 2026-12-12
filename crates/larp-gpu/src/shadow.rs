@@ -3992,8 +3992,9 @@ fn insert(resource: usize, start: u64, len: u64, class: Registered) {
         let trace = crate::f2::on();
         let windows = {
             let loose = LOOSE.lock().unwrap_or_else(|e| e.into_inner());
-            loose.range((start.saturating_sub(WINDOW), 0)..(end, 0))
-                .filter(|(k, _)| k.0 + k.1 > start)
+            // The high watermark and the insertions are serialized by LOOSE.
+            let widest = WIDEST_WINDOW.load(Ordering::Relaxed);
+            overlapping_windows(&loose, start, end, widest)
                 .inspect(|(_, s)| {
                     if trace {
                         events.push((s.start,s.len,s.asked[0].load(Ordering::Relaxed),
@@ -5290,6 +5291,33 @@ fn cover(windows: impl Iterator<Item = (u64, u64)>) -> u64 {
 
 /// Copies of title memory outside buffers, by (start, length).
 static LOOSE: Mutex<BTreeMap<(u64, u64), Arc<Shadow>>> = Mutex::new(BTreeMap::new());
+// Windows can span multiple grid cells. A stale upper bound only costs
+// additional range checks. It never invalidates the directory or a mirror.
+static WIDEST_WINDOW: AtomicU64 = AtomicU64::new(WINDOW);
+
+fn overlapping_windows<T>(
+    windows: &BTreeMap<(u64, u64), T>,
+    start: u64,
+    end: u64,
+    widest: u64,
+) -> impl Iterator<Item = (&(u64, u64), &T)> {
+    windows.range((start.saturating_sub(widest), 0)..(end, 0))
+        .filter(move |(k, _)| k.0.saturating_add(k.1) > start)
+}
+
+#[test]
+fn owner_takeover_counts_long_and_clipped_mirrors_but_not_neighbors() {
+    let at = 8 * WINDOW;
+    let m = BTreeMap::from([
+        ((at - 2 * WINDOW, 3 * WINDOW), 1),
+        ((at - WINDOW, WINDOW), 2),
+        ((at - 256, 512), 3),
+        ((at + 72, WINDOW), 4),
+    ]);
+    let v: Vec<_> = overlapping_windows(&m, at, at + 72, 3 * WINDOW)
+        .map(|(_, &id)| id).collect();
+    assert_eq!(v, [1, 3]);
+}
 
 // Do not truncate the reach of a lengthless root descriptor. Preserve
 // CBV alignment and cover the complete view. The BTreeMap key includes
@@ -5355,6 +5383,9 @@ fn loose(address: u64, end: u64, unsized_ask: bool) -> Option<Arc<Shadow>> {
     if let Some(shadow) = map.get(&(start, len)) {
         note(shadow);
         return Some(shadow.clone());
+    }
+    if len > WINDOW {
+        WIDEST_WINDOW.fetch_max(len, Ordering::Relaxed);
     }
     // Memory the GPU owns: a window of its own in the card's memory, kept
     // for the run. Outside buffers there it shows bytes no buffer's copy

@@ -851,7 +851,9 @@ fn run_writer(
             save();
         }
         if matches!(&job, Job::TrimShelf) {
-            super::make::ahead::trim();
+            let _released = super::make::ahead::trim();
+            #[cfg(test)]
+            TRIMMED.fetch_add(_released as u64, Release);
             TRIM_PENDING.store(false, Release);
         }
         if let Job::Entry { name, blob, replace } = job {
@@ -1076,6 +1078,22 @@ fn write(dir: &Path, index: &DiskIndex, name: &str, blob: &[u8], replace: bool) 
             }
         }
     }
+}
+
+#[cfg(test)]
+static TRIMMED: AtomicU64 = AtomicU64::new(0);
+
+#[cfg(test)]
+pub(super) fn sweep_and_wait() -> usize {
+    let before = TRIMMED.load(Acquire);
+    assert!(!TRIM_PENDING.load(Acquire));
+    save_soon();
+    let start = std::time::Instant::now();
+    while TRIM_PENDING.load(Acquire) {
+        assert!(start.elapsed() < Duration::from_secs(5), "PSO writer did not release trim latch");
+        std::thread::yield_now();
+    }
+    (TRIMMED.load(Acquire) - before) as usize
 }
 
 static TRIM_PENDING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);

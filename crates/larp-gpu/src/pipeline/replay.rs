@@ -631,17 +631,38 @@ fn replay() {
             }
             std::thread::sleep(Duration::from_millis(ms));
         }
+        if param("SANT_ROTATE_HINTS", 0) > 0 {
+            assert_eq!(hits, 4);
+            assert!(n >= hits + 8);
+            assert_eq!(f.calls.load(Relaxed), (hits + waste + 4) as u64);
+            assert_eq!(blobs::sweep_and_wait(), 0);
+            std::thread::sleep(Duration::from_millis(2100));
+            assert_eq!(blobs::sweep_and_wait(), 4);
+            assert_eq!(blobs::sweep_and_wait(), 0);
+            // The original four cannot trigger repeated speculative Creates.
+            // The next four were refused by the full shelf and can retry.
+            for p in psos.iter().skip(hits).take(8) {
+                make::ahead::bind_hint(p);
+                make::ahead::bind_hint(p);
+            }
+            let start = Instant::now();
+            while f.calls.load(Relaxed) < (hits + waste + 8) as u64 {
+                assert!(start.elapsed() < Duration::from_secs(5));
+                std::thread::yield_now();
+            }
+            println!("HINT_ROTATION expired=4 retried=4");
+        }
         if param("SANT_AFTER_FILL", 0) > 0 {
             assert!(make::ahead::resident());
             make::ahead::save();
             assert!(!make::ahead::dirty());
             AFTER_FILL.store(1, Relaxed);
-            let n = make::ahead::trim();
+            let n = blobs::sweep_and_wait();
             assert!(n > 0 && n <= 16);
             assert!(make::ahead::resident());
             let mut total = n;
-            for _ in 0..16 { total += make::ahead::trim(); }
-            assert_eq!(make::ahead::trim(),0);
+            for _ in 0..16 { total += blobs::sweep_and_wait(); }
+            assert_eq!(blobs::sweep_and_wait(),0);
             assert!(make::ahead::resident());
             println!("AFTER_FILL first={n} total={total}");
             AFTER_FILL.store(0, Relaxed);

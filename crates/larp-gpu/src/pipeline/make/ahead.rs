@@ -202,6 +202,9 @@ pub(super) struct Slot {
     rank: usize,
     queued: AtomicBool,
     started: AtomicBool,
+    // For live hints only. A refused admission can retry on a later bind.
+    // Once retained, the same field sets its maximum unused lifetime.
+    deadline_ms: AtomicU64,
     value: Mutex<Option<Box<HostPipeline>>>,
 }
 pub(super) fn attach(p: &mut Pending) {
@@ -216,6 +219,7 @@ pub(super) fn attach(p: &mut Pending) {
             rank,
             queued: AtomicBool::new(false),
             started: AtomicBool::new(false),
+            deadline_ms: AtomicU64::new(0),
             value: Mutex::new(None),
         }));
     }
@@ -242,6 +246,23 @@ pub(super) fn offer(p: &Arc<Pending>) {
 }
 
 const HINT: usize = usize::MAX;
+const HINT_LIFETIME_MS: u64 = 2_000;
+const RETRY_MS: u64 = 250;
+
+impl Slot {
+    fn may_retry(&self) -> bool {
+        self.rank == HINT && !self.queued.load(Ordering::Acquire)
+            && crate::host::now_ms() >= self.deadline_ms.load(Ordering::Relaxed)
+    }
+
+    // Called by the sole hint worker when no Create was attempted.
+    fn defer_hint(&self) {
+        if self.rank == HINT {
+            self.deadline_ms.store(crate::host::now_ms() + RETRY_MS, Ordering::Relaxed);
+            self.queued.store(false, Ordering::Release);
+        }
+    }
+}
 
 pub(crate) fn hints_enabled() -> bool {
     static ENABLED: OnceLock<bool> = OnceLock::new();
@@ -253,7 +274,8 @@ pub(crate) fn hints_enabled() -> bool {
 /// wait on a producer, retain a title object, or treat a bind as a draw.
 /// A missed admission falls through to normal demand, including on failure.
 pub(in crate::pipeline) fn bind_hint(p: &Arc<Pending>) {
-    if super::adaptive::lanes() != 1 || p.made.get().is_some() || p.ahead.get().is_some()
+    if super::adaptive::lanes() != 1 || p.made.get().is_some()
+        || p.ahead.get().is_some_and(|s| !s.may_retry())
         || p.asked.load(Ordering::Acquire) != u64::MAX
         || p.shaders.is_empty() || !open() || super::adaptive::busy()
         || super::super::skipped_shader(&p.shaders).is_some()
@@ -270,12 +292,16 @@ pub(in crate::pipeline) fn bind_hint(p: &Arc<Pending>) {
     {
         return;
     }
-    if p.ahead.set(Box::new(Slot {
+    // Reuse the same gate across retries. Never replace a gate that
+    // might already be observed by a foreground claim.
+    let slot = p.ahead.get_or_init(|| Box::new(Slot {
         rank: HINT,
-        queued: AtomicBool::new(true),
+        queued: AtomicBool::new(false),
         started: AtomicBool::new(false),
+        deadline_ms: AtomicU64::new(0),
         value: Mutex::new(None),
-    })).is_err() {
+    }));
+    if !slot.may_retry() || slot.queued.swap(true, Ordering::AcqRel) {
         return;
     }
     p.queued_at.store(crate::f2::now(), Ordering::Release);
@@ -447,6 +473,7 @@ pub(super) fn run(p: &Arc<Pending>) {
     let busy = super::adaptive::busy();
     if !room() || busy {
         if slot.rank == HINT {
+            slot.defer_hint();
             return;
         }
         if plan.catalog.is_empty() && !busy {
@@ -476,6 +503,7 @@ pub(super) fn run(p: &Arc<Pending>) {
         let hints = shelf.iter().filter(|(item,_)| item.ahead.get().is_some_and(|s| s.rank == HINT)).count();
         if hints >= 4 || shelf.len() >= 128 ||
             shelf.iter().map(|x| x.1).sum::<u64>() + (2 << 20) > plan.hold_bytes {
+            slot.defer_hint();
             return;
         }
     }
@@ -511,6 +539,10 @@ pub(super) fn run(p: &Arc<Pending>) {
                 plan.elapsed_us.fetch_add(start.elapsed().as_micros() as u64, Ordering::Relaxed);
                 crate::f2::Pso::outcome(&mut event, "dxil_ready_deferred");
                 slot.started.store(false, Ordering::Release);
+                if slot.rank == HINT {
+                    slot.defer_hint();
+                    return;
+                }
                 let mut q = super::QUEUE.lock().unwrap_or_else(|e| e.into_inner());
                 if open() && slot.rank != HINT {
                     q.ahead.insert(slot.rank, p.clone());
@@ -550,6 +582,9 @@ pub(super) fn run(p: &Arc<Pending>) {
         };
         if open() && retain {
             crate::f2::Pso::outcome(&mut event, "retained");
+            if slot.rank == HINT {
+                slot.deadline_ms.store(crate::host::now_ms() + HINT_LIFETIME_MS, Ordering::Relaxed);
+            }
             shelf.push((p.clone(), charge));
             *value = Some(Box::new(made));
         } else if p.asked.load(Ordering::Relaxed) != u64::MAX {
@@ -597,21 +632,40 @@ pub(in crate::pipeline) fn trim() -> usize {
     let Some(p) = plan() else { return 0 };
     let mut expired = 0;
     let pressure = !p.catalog.is_empty() && device_available() && !room();
-    if !open() || pressure {
-        let retained = if open() && super::adaptive::enabled() {
-            let level = super::adaptive::pressure(super::avail_commit_bytes(), memory());
+    let closed = !open();
+    if closed || pressure || hints_enabled() {
+        let retained = if !closed && super::adaptive::enabled() {
+            let level = if pressure {
+                super::adaptive::pressure(super::avail_commit_bytes(), memory())
+            } else {
+                super::adaptive::Pressure::Normal
+            };
+            let now = crate::host::now_ms();
             let mut shelf = p.shelf.lock().unwrap_or_else(|e| e.into_inner());
             let n = super::adaptive::cut(level, shelf.len());
-            shelf.sort_by_key(|(item, charge)| {
-                let recipe = item.ahead.get().and_then(|s| p.catalog.get(s.rank));
-                recipe.map_or(0, |r| {
-                    super::adaptive::value(r.phase, r.cost, *charge, super::adaptive::lanes() == 1)
+            // Only recycle the capacity, never restart speculative Create
+            // for an expired hint. Expiry also works below the pressure floor.
+            let mut cut: Vec<_> = shelf.extract_if(.., |(item, _)| {
+                item.asked.load(Ordering::Acquire) == u64::MAX &&
+                item.ahead.get().is_some_and(|s| {
+                    s.rank == HINT && now >= s.deadline_ms.load(Ordering::Relaxed)
                 })
-            });
-            let cut: Vec<_> = shelf.drain(..n).collect();
+            }).collect();
+            if n > cut.len() {
+                shelf.sort_by_key(|(item, charge)| {
+                    let recipe = item.ahead.get().and_then(|s| p.catalog.get(s.rank));
+                    recipe.map_or(0, |r| {
+                        super::adaptive::value(r.phase, r.cost, *charge, super::adaptive::lanes() == 1)
+                    })
+                });
+                let remaining = n - cut.len();
+                cut.extend(shelf.drain(..remaining));
+            }
             let left = shelf.len();
             drop(shelf);
-            tracing::info!(?level, n, left, "PSO selective pressure release");
+            if n > 0 {
+                tracing::info!(?level, n, left, "PSO selective pressure release");
+            }
             cut
         } else {
             std::mem::take(&mut *p.shelf.lock().unwrap_or_else(|e| e.into_inner()))
@@ -620,13 +674,16 @@ pub(in crate::pipeline) fn trim() -> usize {
         for (item, charge) in retained {
             if let Some(s) = item.ahead.get() {
                 let value = s.value.lock().unwrap_or_else(|e| e.into_inner()).take();
+                if value.is_some() {
+                    s.started.store(false, Ordering::Release);
+                }
                 if value.is_some() && crate::f2::on() {
                     crate::f2::emit(
                         "discard",
                         format_args!(
                             "key={} reason={}",
                             item.key(),
-                            if pressure { "budget" } else { "window_closed" }
+                            if closed { "window_closed" } else if pressure { "budget" } else { "hint_timeout" }
                         ),
                     );
                 }
@@ -675,11 +732,31 @@ mod tests {
     use super::*;
 
     #[test]
+    fn hint_admission_can_retry_without_another_slot_or_busy_loop() {
+        let slot = Slot {
+            rank: HINT,
+            queued: AtomicBool::new(true),
+            started: AtomicBool::new(false),
+            deadline_ms: AtomicU64::new(0),
+            value: Mutex::new(None),
+        };
+        assert!(!slot.may_retry());
+        slot.defer_hint();
+        assert!(!slot.queued.load(Ordering::Acquire));
+        assert!(slot.deadline_ms.load(Ordering::Relaxed) >= RETRY_MS);
+        slot.deadline_ms.store(0, Ordering::Relaxed);
+        assert!(slot.may_retry());
+        slot.queued.store(true, Ordering::Release);
+        assert!(!slot.may_retry());
+    }
+
+    #[test]
     fn prediction_that_did_not_start_does_not_count_as_coverage() {
         let slot = Slot {
             rank: 5,
             queued: AtomicBool::new(true),
             started: AtomicBool::new(false),
+            deadline_ms: AtomicU64::new(0),
             value: Mutex::new(None),
         };
         assert!(missed(None));
