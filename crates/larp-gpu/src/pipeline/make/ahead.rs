@@ -247,6 +247,7 @@ pub(super) fn launch_catalog() {
     }
 }
 pub(in crate::pipeline) fn world() {
+    super::adaptive::world();
     if plan().is_some_and(|p| p.catalog.is_empty()) {
         stop();
     }
@@ -309,7 +310,7 @@ pub(super) fn pause() -> Duration {
 }
 
 pub(in crate::pipeline) fn dirty() -> bool {
-    plan().is_some_and(|p| p.dirty.load(Ordering::Acquire))
+    super::adaptive::dirty() || plan().is_some_and(|p| p.dirty.load(Ordering::Acquire))
 }
 
 thread_local! {
@@ -379,12 +380,14 @@ fn admitted(commit: Option<u64>, memory: Option<crate::cardmem::Figures>) -> boo
 }
 
 fn room() -> bool {
-    let commit = super::avail_commit_bytes();
+    admitted(super::avail_commit_bytes(), memory())
+}
+fn memory() -> Option<crate::cardmem::Figures> {
     #[cfg(test)]
     if super::super::replay::standalone() {
-        return admitted(commit, super::super::replay::memory_for_probe());
+        return super::super::replay::memory_for_probe();
     }
-    admitted(commit, crate::cardmem::figures())
+    crate::cardmem::figures()
 }
 
 /// Neither the queue nor the shelf is locked across a driver call. A real
@@ -398,12 +401,13 @@ pub(super) fn run(p: &Arc<Pending>) {
     if !open() {
         return;
     }
-    if !room() {
-        if plan.catalog.is_empty() {
+    let busy = super::adaptive::busy();
+    if !room() || busy {
+        if plan.catalog.is_empty() && !busy {
             stop();
         } else {
             plan.pace.until_ms.fetch_max(
-                plan.start.elapsed().as_millis() as u64 + 500,
+                plan.start.elapsed().as_millis() as u64 + if busy { 10 } else { 500 },
                 Ordering::Release,
             );
             let mut q = super::QUEUE.lock().unwrap_or_else(|e| e.into_inner());
@@ -425,6 +429,38 @@ pub(super) fn run(p: &Arc<Pending>) {
     PAYLOAD.set(0);
     let selected = !plan.catalog.is_empty();
     let create_cached = selected && plan.make_cached && plan.hold_bytes != 0;
+    if super::adaptive::enabled() && selected && !create_cached && plan.hold_bytes == 0 {
+        // Opt-in materialization-only arm. Never imply that a disk hit
+        // yielded an object when the caller chose zero residency.
+        crate::f2::source("materialize_only");
+    }
+    // Stage ordinary translations first. If a different key is now
+    // blocking, return the driver lane to it before starting Create.
+    // A speculative failure leaves no negative cache. Quad fallback
+    // and any shader replacements are resolved by the regular builder.
+    if super::adaptive::enabled() {
+        #[cfg(test)]
+        let standalone = super::super::replay::standalone();
+        #[cfg(not(test))]
+        let standalone = false;
+        if !standalone {
+            if !probe(|| p.shaders.iter().all(|s| s.translated().is_some())) {
+                plan.failed.fetch_add(1, Ordering::Relaxed);
+                return;
+            }
+            if p.asked.load(Ordering::Acquire) == u64::MAX
+                && (!open() || super::adaptive::busy() || !room())
+            {
+                crate::f2::Pso::outcome(&mut event, "dxil_ready_deferred");
+                slot.started.store(false, Ordering::Release);
+                let mut q = super::QUEUE.lock().unwrap_or_else(|e| e.into_inner());
+                if open() {
+                    q.ahead.insert(slot.rank, p.clone());
+                }
+                return;
+            }
+        }
+    }
     let (made, passed) = probe(|| {
         super::super::blobs::unless_on_disk(!create_cached, || {
             HostPipeline::new(&p.shaders, p.graphics_state(), p.base.is_some())
@@ -491,6 +527,7 @@ pub(super) fn take(p: &Pending) -> Option<HostPipeline> {
 /// Runs on the existing serialized writer or shutdown path. Never acquire
 /// a slot lock under the shelf lock. Only unsubmitted PSOs may be dropped.
 pub(in crate::pipeline) fn save() {
+    super::adaptive::save();
     let Some(p) = plan() else { return };
     if !p.dirty.swap(false, Ordering::AcqRel) {
         return;
@@ -498,7 +535,27 @@ pub(in crate::pipeline) fn save() {
     let mut expired = 0;
     let pressure = !p.catalog.is_empty() && device_available() && !room();
     if !open() || pressure {
-        let retained = std::mem::take(&mut *p.shelf.lock().unwrap_or_else(|e| e.into_inner()));
+        let retained = if open() && super::adaptive::enabled() {
+            let level = super::adaptive::pressure(super::avail_commit_bytes(), memory());
+            let mut shelf = p.shelf.lock().unwrap_or_else(|e| e.into_inner());
+            let n = super::adaptive::cut(level, shelf.len());
+            shelf.sort_by_key(|(item, charge)| {
+                let recipe = item.ahead.as_ref().and_then(|s| p.catalog.get(s.rank));
+                recipe.map_or(0, |r| {
+                    super::adaptive::value(r.phase, r.cost, *charge, super::adaptive::lanes() == 1)
+                })
+            });
+            let cut: Vec<_> = shelf.drain(..n).collect();
+            let left = shelf.len();
+            drop(shelf);
+            if n != 0 {
+                p.dirty.store(true, Ordering::Release);
+            }
+            tracing::info!(?level, n, left, "PSO selective pressure release");
+            cut
+        } else {
+            std::mem::take(&mut *p.shelf.lock().unwrap_or_else(|e| e.into_inner()))
+        };
         for (item, _) in retained {
             if let Some(s) = &item.ahead {
                 let value = s.value.lock().unwrap_or_else(|e| e.into_inner()).take();

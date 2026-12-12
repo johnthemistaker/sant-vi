@@ -17,8 +17,8 @@ const LOOKUP_BYTES: usize = 64 << 20;
 
 #[derive(Clone)]
 pub(super) struct Recipe {
-    phase: u8,
-    cost: u32,
+    pub(super) phase: u8,
+    pub(super) cost: u32,
     key: String,
     quad: bool,
     offset: u64,
@@ -104,10 +104,17 @@ pub(super) fn read() -> Vec<Recipe> {
         }
         parse(&s)
     };
-    load().unwrap_or_else(|| {
+    let mut selected = load().unwrap_or_else(|| {
         tracing::warn!("PSO catalogue invalid, using live creation policy");
         vec![]
-    })
+    });
+    if super::adaptive::enabled() {
+        // Bring expensive late entries forward when a phase has many cheaper
+        // records. Weight already includes observed reuse across routes.
+        selected
+            .sort_by_key(|r| std::cmp::Reverse(u64::from(r.cost) * [5, 4, 3, 2][r.phase as usize]));
+    }
+    selected
 }
 struct Index {
     records: File,
@@ -257,7 +264,10 @@ mod tests {
         let dir = std::path::PathBuf::from(std::env::var_os("SANT_FIXTURE").unwrap());
         let mut i = Index::open(&dir).unwrap();
         let rows = read();
-        assert_eq!(rows.len(), 63);
+        assert_eq!(
+            rows.len(),
+            std::env::var("SANT_EXPECT_RECIPES").map_or(63, |n| n.parse().unwrap())
+        );
         for row in &rows {
             assert!(i.resolve(row).is_some(), "{}", row.key);
         }

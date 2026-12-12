@@ -35,6 +35,7 @@ use std::sync::{Arc, Condvar, Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
 pub(super) mod ahead;
+pub(crate) mod adaptive;
 pub(super) mod catalog;
 
 use super::Shader;
@@ -400,6 +401,7 @@ pub(crate) fn ready(p: &Arc<Pending>) -> Option<&HostPipeline> {
         return made.as_ref();
     }
     let frame = crate::frame::current();
+    let _demand=adaptive::enter(p);
     let _ask = p.trace("demand",0);
     let mut _unexpected = None;
     if p.asked.load(Ordering::Relaxed) == u64::MAX
@@ -1390,7 +1392,7 @@ fn start(p: &Arc<Pending>, priority: u8) {
         if new {
             PEAK.fetch_max(WAITING.fetch_add(1, Ordering::Relaxed) + 1, Ordering::Relaxed);
         }
-        AVAILABLE.notify_one();
+        if priority==REQUESTED && adaptive::enabled(){AVAILABLE.notify_all();}else{AVAILABLE.notify_one();}
     }
 }
 
@@ -1443,7 +1445,11 @@ fn next(worker: usize) -> Job {
         if let Some(p) = popped {
             return Job::Normal(p);
         }
-        if worker < cap.min(ahead::LANES) && !queue.ahead.is_empty() {
+        if worker < cap.min(adaptive::lanes()) && !queue.ahead.is_empty() {
+            if adaptive::busy(){
+                queue=AVAILABLE.wait_timeout(queue, Duration::from_millis(10)).unwrap_or_else(|e|e.into_inner()).0;
+                continue;
+            }
             if ahead::open() {
                 // No device initialization from a speculative thread. Wake
                 // immediately for demand even during an admission delay.

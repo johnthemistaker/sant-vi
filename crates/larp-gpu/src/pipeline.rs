@@ -1049,7 +1049,7 @@ mod blobs;
 mod created;
 pub(crate) mod host;
 pub(crate) mod samplers;
-mod make;
+pub(crate) mod make;
 #[cfg(test)]
 pub(crate) mod replay;
 

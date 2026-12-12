@@ -589,9 +589,10 @@ fn replay() {
             // First creation is unrelated. All selected live objects arrive
             // only *after* the dense-world transition and lead interval.
             let _trigger = make::created(pending(100000));
-            super::end_pipeline_lookahead();
+            if param("SANT_LOADING",0)==0 {super::end_pipeline_lookahead();}
             std::thread::sleep(Duration::from_millis(lead as u64));
         }
+        if late && param("SANT_LOADING",0)>0 {super::end_pipeline_lookahead();}
         let psos: Vec<_> = (0..n + waste).map(|i| make::created(pending(i))).collect();
         let create_us = start.elapsed().as_micros();
         if param("SANT_DUP", 0) > 0 {

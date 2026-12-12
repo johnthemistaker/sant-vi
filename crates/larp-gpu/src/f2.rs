@@ -63,12 +63,16 @@ pub(crate) fn pso<'a>(
     queued: u64,
     action: &'static str,
 ) -> Option<Pso<'a>> {
-    if !on() {
+    if !on() && (!crate::pipeline::make::adaptive::enabled() || action == "demand") {
         return None;
     }
     let begin = us();
     let seq = id();
-    let stage = format!("{shaders:?}");
+    let stage = if on() {
+        format!("{shaders:?}")
+    } else {
+        String::new()
+    };
     let previous = EVENT.replace(Some(Event {
         seq,
         ..Default::default()
@@ -96,6 +100,18 @@ impl Drop for Pso<'_> {
         let Some(e) = EVENT.replace(self.previous.take()) else {
             return;
         };
+        if crate::pipeline::make::adaptive::enabled() {
+            crate::pipeline::make::adaptive::observed(
+                self.base,
+                self.base != self.key,
+                self.action,
+                e.source,
+                e.times,
+            );
+        }
+        if !on() {
+            return;
+        }
         let queue = if self.queued > 0 {
             self.begin.saturating_sub(self.queued)
         } else {
@@ -140,7 +156,7 @@ pub(crate) fn blob(name: &str) {
     }
 }
 pub(crate) fn source(v: &'static str) {
-    if on() {
+    if on() || crate::pipeline::make::adaptive::enabled() {
         EVENT.with_borrow_mut(|e| {
             if let Some(e) = e {
                 e.source = v
@@ -170,7 +186,14 @@ impl Drop for Timer {
     }
 }
 pub(crate) fn phase(n: usize) -> Timer {
-    Timer(n, now())
+    Timer(
+        n,
+        if crate::pipeline::make::adaptive::enabled() {
+            us()
+        } else {
+            now()
+        },
+    )
 }
 pub(crate) fn measure<T>(n: usize, f: impl FnOnce() -> T) -> T {
     let _t = phase(n);
