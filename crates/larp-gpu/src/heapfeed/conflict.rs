@@ -178,4 +178,79 @@ mod test {
             }
         }
     }
+    #[test]
+    #[ignore = "isolated CPU benchmark"]
+    fn measure_edges() {
+        use std::{hint::black_box, time::Instant};
+        for (kind, n, q, span) in [
+            ("short", 8, 4, 64000),
+            ("edge", 32, 32, 1048576),
+            ("full", 512, 128, 1048576),
+            ("far", 512, 128, 1048576),
+        ] {
+            assert_eq!(use_sweep(n, q), kind != "short");
+            for k in 0..12 {
+                let (w, mut large) = fixture(n, q, 1200 + k, span);
+                if kind == "full" {
+                    for r in &mut large {
+                        r.0 = 0;
+                        r.1 = 1 << 40;
+                    }
+                }
+                if kind == "far" {
+                    for r in &mut large {
+                        r.0 = 1 << 50;
+                        r.1 = r.0 + 512;
+                    }
+                }
+                let lo = w.iter().map(|x| x.at).min().unwrap();
+                let hi = w.iter().map(|x| x.at + u64::from(x.len)).max().unwrap();
+                let mut results = Vec::new();
+                for fast in if k % 2 == 0 {
+                    [false, true]
+                } else {
+                    [true, false]
+                } {
+                    let mut input = w.clone();
+                    let mut ranges = large.clone();
+                    let mut out = Vec::new();
+                    let mut seq = Vec::new();
+                    let t = Instant::now();
+                    for _ in 0..256 {
+                        input.clone_from(&w);
+                        if fast && use_sweep(black_box(input.len()), black_box(large.len())) {
+                            ranges.clear();
+                            ranges.extend(
+                                large
+                                    .iter()
+                                    .copied()
+                                    .filter(|&(a, b, _)| a < hi && b > lo && a < b),
+                            );
+                            sweep_conflicts(&mut input, &mut out, &mut seq, &mut ranges);
+                        } else {
+                            partition_overlapping_small_writes(
+                                large.iter().copied(),
+                                &mut input,
+                                lo,
+                                hi,
+                                &mut out,
+                                &mut seq,
+                            );
+                        }
+                        // The consumer requires these exact orders in both paths.
+                        input.sort_unstable_by_key(|r| (r.at, r.seq));
+                        out.sort_unstable_by_key(|r| r.seq);
+                        black_box((&input, &out, &seq));
+                    }
+                    println!(
+                        "EDGE kind={kind} n={n} q={q} span={span} pair={k} fast={} ns={}",
+                        fast as u8,
+                        t.elapsed().as_nanos() / 256
+                    );
+                    results.push((input, out, seq));
+                }
+                assert_eq!(results[0], results[1]);
+            }
+        }
+    }
 }

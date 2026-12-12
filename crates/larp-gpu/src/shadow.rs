@@ -6159,3 +6159,6 @@ mod retire_tests {
         assert!(dropped.load(Ordering::SeqCst));
     }
 }
+
+#[cfg(test)]
+mod retire_bench;
