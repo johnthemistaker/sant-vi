@@ -1432,8 +1432,12 @@ fn s32_mesh_corpus(){
     assert!(root.is_absolute() && root.ends_with("mesh-corpus"));
     set_host_max_wave(32);set_host_nvidia(true);set_view_heap_limit(999999);set_view_title_limit(606782);
     let mut validator=validator::Validator::load(validator::Validator::default_path().as_deref()).unwrap();
-    let mode=std::env::var("LARP_S32_ISSUE").unwrap();
-    assert!(matches!(mode.as_str(),"0"|"1"));
+    let switch=|key| {
+        let v=std::env::var(key).unwrap();
+        assert!(matches!(v.as_str(),"0"|"1"));
+        v
+    };
+    let mode=format!("u{}-i{}",switch("LARP_S32_UMAD"),switch("LARP_S32_ISSUE"));
     let mut count=0;
     for f in std::fs::read_dir(&root).unwrap(){
         let p=f.unwrap().path();
@@ -1444,7 +1448,13 @@ fn s32_mesh_corpus(){
             let mut shader=translate(&src).unwrap();
             let bytes=shader.dxil.len();
             validator.validate(&mut shader.dxil).unwrap();
-            std::fs::write(p.with_extension(format!("{mode}.dxil")),shader.dxil).unwrap();
+            let dst=p.with_extension(format!("{mode}.dxil"));
+            if dst.exists() {
+                assert_eq!(std::fs::read(dst).unwrap(),shader.dxil,"non-deterministic output for {mode}");
+            } else {
+                use std::io::Write;
+                std::fs::File::create_new(dst).unwrap().write_all(&shader.dxil).unwrap();
+            }
             println!("S32_DXIL {key} {mode} {bytes}");
             count+=1;
         }

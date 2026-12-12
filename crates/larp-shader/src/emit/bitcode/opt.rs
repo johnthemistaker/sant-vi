@@ -13200,6 +13200,7 @@ mod pr3145_tests {
 // Restrict contraction to scalar i32 in one block. Both instructions and
 // UMad produce the low 32 bits, including on overflow. Do not extend the
 // lifetime of either multiplicand across a long stretch of instructions.
+#[cfg(test)]
 impl Module {
     pub(crate) fn s32_contract_integer_addresses(&mut self) -> usize {
         let ty = self.int(32);
@@ -13274,6 +13275,7 @@ fn s32_integer_only() {
 // Issue a scalar read-only load earlier inside the same basic block.
 // Leave all consumers in place. No load crosses another read, a call,
 // synchronization, control flow, side effect or its operand definitions.
+#[cfg(test)]
 impl Module {
     pub(crate) fn s32_issue_scalar_srv(&mut self) -> usize {
         let mut changes=0;
