@@ -74,6 +74,25 @@ fn clock() -> std::sync::MutexGuard<'static, Option<Clock>> {
     CLOCK.lock().unwrap_or_else(|e| e.into_inner())
 }
 
+// The title quantizes display requests to a subset of refresh intervals
+// (in B40, 16667 usec). Cap the event source at the selected maximum.
+// Do not accelerate a slower cutscene or touch the title simulation clock.
+fn pacing_rate()->u32{
+    static RATE:std::sync::OnceLock<u32>=std::sync::OnceLock::new();
+    *RATE.get_or_init(||{
+        if !std::env::var_os("LARP_EVENT_CAP").is_some_and(|x|x=="1"){return 0}
+        std::env::var("LARP_FRAME_RATE").ok().and_then(|s|s.parse().ok())
+            .filter(|n|matches!(n,30|40|60)).unwrap_or(0)
+    })
+}
+fn resolved_interval(length:u32,rate:u32)->Duration{
+    let asked=if length==0{SIXTIETH}else{Duration::from_micros(u64::from(length))};
+    match rate {
+        30|40|60=>asked.max(Duration::from_micros((1_000_000+u64::from(rate)/2)/u64::from(rate))),
+        _=>asked,
+    }
+}
+
 /// Device method: a frame every `length` microseconds. The period is how
 /// many intervals a frame may take to reach the display (pipeline depth),
 /// not part of the rate.
@@ -84,12 +103,10 @@ pub(crate) extern "system" fn set_interval(
     _period: u32,
     _flags: u32,
 ) -> HRESULT {
-    let interval = match length {
-        0 => SIXTIETH,
-        us => Duration::from_micros(u64::from(us)),
-    };
-    crate::timeline::event("interval",0,[length as u64,interval.as_nanos() as u64,0,0,0,0]);
-    tracing::info!(?interval, asked_us=length, frame=current(), "frame interval: asked by the title");
+    let rate=pacing_rate();
+    let interval=resolved_interval(length,rate);
+    crate::timeline::event("interval",0,[length as u64,interval.as_nanos() as u64,rate as u64,_period as u64,_flags as u64,0]);
+    tracing::info!(?interval, asked_us=length, clock_us=interval.as_micros() as u64, profile=rate,frame=current(), "frame interval: asked by the title");
     if crate::f2::on() {
         let requested = std::env::var("LARP_FRAME_RATE").unwrap_or_default();
         crate::f2::emit("interval", format_args!("env={requested} asked_us={length} clock_ns={}", interval.as_nanos()));
@@ -173,6 +190,7 @@ pub(crate) extern "system" fn wait(
     larp_tracy::title_thread_name("title: waits for frame events");
     let _zones = crate::submitzones::enter(crate::submitzones::Place::FrameWait);
     let origin = kind == ORIGIN;
+    let begin_wait=crate::timeline::now();
     let (mut tick, mut wait) = next_tick(kind);
     let limit = Duration::from_millis(u64::from(timeout_ms));
     // A poll: its time is up before the clock's next tick can come.
@@ -206,6 +224,9 @@ pub(crate) extern "system" fn wait(
         use crate::copystat::{C, add};
         add(C::PaceWaits, 1);
         add(C::PaceUs, wait.min(limit).as_micros() as u64);
+    }
+    if begin_wait!=0 {
+        crate::timeline::event("event_wait",begin_wait,[kind as u64,timeout_ms as u64,flags as u64,wait.as_micros() as u64,hr as u64,tick]);
     }
     // A frame begun on a time-out takes no tick: its flip still does.
     if origin && (hr == S_OK || flags & TOKEN_ON_TIMEOUT != 0) {
@@ -295,4 +316,19 @@ fn sant_interval_roundtrip_after_resets() {
         assert!(tick > last(0).load(Ordering::Relaxed));
     }
     *clock() = before;
+}
+
+#[cfg(test)]
+#[test]
+fn event_ceiling_reconciles_b40_and_preserves_slower_requests(){
+    for rate in [30,40,60]{
+        for frame in [0,1,2,77,78,20068]{
+            let _=frame;
+            assert_eq!(resolved_interval(16667,rate).as_micros(),match rate{30=>33333,40=>25000,_=>16667});
+            assert_eq!(resolved_interval(50000,rate).as_micros(),50000);
+        }
+    }
+    assert_eq!(resolved_interval(16667,0).as_micros(),16667);
+    assert_eq!(resolved_interval(0,40).as_micros(),25000);
+    assert_eq!(resolved_interval(33333,40).as_micros(),33333);
 }
