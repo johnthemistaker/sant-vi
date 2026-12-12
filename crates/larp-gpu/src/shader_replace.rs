@@ -683,7 +683,16 @@ fn compatible_readers(files: &HashMap<ReplacementKey, File>) -> bool {
     let mut seen = 0;
     for ((key, stage), file) in files {
         if !reads_positions(file) { continue; }
-        if *stage != "compute" || !file.views.iter().any(|v| v.positions) || file.digest_set
+        let expected:&[u32]=match key.0 {
+            0x08e50a381bf0a55d | 0x41d9434155880e8a=>&[32],
+            0x0fa0a1fcb90a8d21=>&[24],
+            0x381ef16494cc782d=>&[16,24],
+            0x6d7fe7745ab9c6d8 | 0x8e5d070d8d4793ea=>&[8,32],
+            _=>return false,
+        };
+        let views_ok = file.views.iter().filter(|v|v.positions).count()==expected.len()
+            && expected.iter().enumerate().all(|(k,d)|file.views.iter().any(|v|v.positions && v.k as usize==k && v.slot==1 && v.dword==*d));
+        if *stage != "compute" || !views_ok || file.digest_set
             || !KNOWN.iter().any(|(hash, digest)| *hash == key.0 && file.bytes.get(4..20) == Some(&digest.to_le_bytes()[..])) {
             return false;
         }
@@ -1001,4 +1010,21 @@ mod tests {
             assert!(ReplacementHash::parse(invalid).is_none());
         }
     }
+}
+
+#[cfg(test)]
+#[test]
+#[ignore="checks package files without opening the host"]
+fn indexed_package() {
+    let path=std::path::PathBuf::from(std::env::var_os("SANT_READER_DIR").unwrap());
+    let mut files=read(&path).unwrap();
+    assert!(compatible_readers(&files));
+    let key=(ReplacementHash(0x6d7fe7745ab9c6d8),"compute");
+    let mut saved=files.remove(&key).unwrap();
+    assert!(!compatible_readers(&files));
+    saved.bytes[5]^=1;
+    files.insert(key,saved);
+    assert!(!compatible_readers(&files));
+    let stock=std::path::PathBuf::from(std::env::var_os("SANT_STOCK_READERS").unwrap());
+    assert!(!compatible_readers(&read(&stock).unwrap()));
 }

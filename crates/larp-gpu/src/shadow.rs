@@ -5521,7 +5521,7 @@ fn clip_window_to_gap(
     gap_lo: u64,
     gap_hi: u64,
 ) -> Option<(u64, u64)> {
-    let clipped_start = start.max(gap_lo);
+    let clipped_start = start.max(gap_lo.checked_next_multiple_of(256)?);
     let clipped_end = (start + len).min(gap_hi);
     (clipped_end > clipped_start && address >= clipped_start && ask_end <= clipped_end)
         .then(|| (clipped_start, clipped_end - clipped_start))
@@ -5580,19 +5580,17 @@ fn loose(address: u64, end: u64, unsized_ask: bool) -> Option<Arc<Shadow>> {
     // window to the taken-free gap around the ask; an ask touching a taken
     // buffer gets no copy (callers leave the view null or the range unbound).
     let (start, len) = if crate::regions::touches_taken(start as usize, len as usize) {
-        let gap = crate::regions::taken_gap(address as usize, (end - address) as usize);
+        let reach = if unsized_ask { start + len } else { end };
+        let gap = crate::regions::taken_gap(address as usize, (reach - address) as usize);
         let gap = gap.and_then(|(lo, hi)| {
-            clip_window_to_gap(start, len, address, end, lo as u64, hi as u64)
+            clip_window_to_gap(start, len, address, reach, lo as u64, hi as u64)
         });
-        let Some((start, len)) = gap else {
-            crate::regions::refused(
-                crate::regions::Refused::WindowPart,
-                address as usize,
-                (end - address) as usize,
-            );
-            return None;
-        };
-        (start, len)
+        gap.unwrap_or_else(|| {
+            // Preserve F2.5 reach in the unresolved mixed-owner case, never
+            // silently truncate a lengthless SRV or retire a live mapping.
+            crate::regions::window_over_taken(address as usize,(reach-address) as usize,start as usize,len as usize,std::panic::Location::caller());
+            (start,len)
+        })
     } else {
         (start, len)
     };

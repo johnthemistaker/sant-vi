@@ -2756,6 +2756,7 @@ fn job(dest: u64, inputs: u64) -> Option<Job> {
         return Some(job);
     }
     if top {
+        if count.div_ceil(64)>MOST_GROUPS { return refuse(Refusal::Unreadable); }
         // 64-byte instance descriptions in title memory.
         let len = u64::from(count) * 64;
         let Some(copy) = crate::shadow::find(at, len).filter(|c| c.left(at) >= len) else {
@@ -3169,6 +3170,9 @@ fn geometry(
     let vertex_gpu = if vertices > 0 {
         let len = u64::from(vertices - 1) * stride + vertex_bytes(vertex_format);
         let gpu = if quantised {
+            if vertices.div_ceil(64)>MOST_GROUPS || len>u64::from(u32::MAX)-15-HEADER {
+                return Err(Refusal::Unreadable);
+            }
             let header = vb.checked_sub(HEADER).ok_or(Refusal::Header)?;
             // Readable title memory: a page that is not reads as zeros in a
             // copy. A piece's address is not memory: its system copy is
@@ -3206,6 +3210,9 @@ fn geometry(
         }
         // 53 ([`describe`] takes no other)
         _ => {
+            if (indices!=0 && vertices==0) || (indices/3).div_ceil(128)>MOST_GROUPS {
+                return Err(Refusal::Unreadable);
+            }
             let len = crate::bvh::packed_indices(ib);
             if len == 0 {
                 return Err(Refusal::Unreadable);
@@ -3451,8 +3458,8 @@ fn record_jobs(ready: &Ready, l: &HostList, mut jobs: Vec<Job>, rehydrate: bool)
         // The decoders can read title shader writes, just like the builds.
         // SAFETY: an open list and a live buffer.
         let base = unsafe {
-            // Scoped to the decoded-inputs buffer the passes below write.
-            l.list.ResourceBarrier(&[resource_uav_barrier(&out)]);
+            // Decode can also read earlier UAV writes from the title.
+            l.list.ResourceBarrier(&[uav_barrier()]);
             out.GetGPUVirtualAddress()
         };
         let mut at = 0u64;
@@ -3531,6 +3538,9 @@ fn record_jobs(ready: &Ready, l: &HostList, mut jobs: Vec<Job>, rehydrate: bool)
         let Some(addresses) = instance_table(&mut table_upload, &live, |live| upload_instance_table(l, live)) else {
             continue;
         };
+        // Even if every build is later rejected, this dispatch writes shared
+        // instance data and the counters read from another queue.
+        l.note_rt_write();
         let (first, synchronize) = instances_prepared.push(array.at, passes);
         if first {
             ready.copies.instances.bind(l);
@@ -3565,7 +3575,7 @@ fn record_jobs(ready: &Ready, l: &HostList, mut jobs: Vec<Job>, rehydrate: bool)
                 // Scoped to this dispatch's writes: the pool instance array, the
                 // instances buffer, and (bound on the first dispatch) the counts.
                 InstanceWait::PriorWork => {
-                    l.list.ResourceBarrier(&scoped_uav_barriers([&ready.copies._pool, &out, &ready.counts]))
+                    l.list.ResourceBarrier(&[uav_barrier()])
                 }
                 InstanceWait::SameArray => l.list.ResourceBarrier(&[pool_uav_barrier(&ready.copies._pool)]),
             }
@@ -3904,9 +3914,8 @@ fn record_jobs(ready: &Ready, l: &HostList, mut jobs: Vec<Job>, rehydrate: bool)
     // title work. The output transitions above order the decoded build inputs.
     let mut before = Vec::new();
     if !passes {
-        // Scoped to the destination resources the builds write (and to the
-        // layer's scratch, when it is ours); global only if none is known.
-        before.extend(uav_barriers_or_global(build_resources.iter().chain(scratch.iter())));
+        // The title may supply scratch not covered by build_resources.
+        before.push(uav_barrier());
     }
     if let Some(p) = &post {
         before.push(transition(&p.resource, D3D12_RESOURCE_STATE_COMMON, D3D12_RESOURCE_STATE_UNORDERED_ACCESS));
@@ -3954,9 +3963,8 @@ fn record_jobs(ready: &Ready, l: &HostList, mut jobs: Vec<Job>, rehydrate: bool)
             });
             l4.BuildRaytracingAccelerationStructure(desc, info.as_ref().map(std::slice::from_ref));
         }
-        // Scoped to the built structures (and the layer's scratch, when ours):
-        // their writes are what later ray tracing and copies read.
-        let mut after = uav_barriers_or_global(build_resources.iter().chain(scratch.iter()));
+        // Also publish position-pool writes and external scratch accesses.
+        let mut after = vec![uav_barrier()];
         if let Some(p) = &post {
             after.push(transition(&p.resource, D3D12_RESOURCE_STATE_UNORDERED_ACCESS, D3D12_RESOURCE_STATE_COPY_SOURCE));
         }
