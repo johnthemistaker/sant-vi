@@ -406,6 +406,7 @@ impl<R: std::borrow::Borrow<ID3D12Resource>> CopyUp<R> {
 }
 
 mod copy_stream;
+mod submit_probe;
 
 /// One upload's surviving destination bytes, `[from, to)`.
 #[derive(Clone, Copy)]
@@ -10167,6 +10168,7 @@ impl Host {
         submitted: Option<std::sync::MutexGuard<'a, [u64; 2]>>,
     ) -> Option<(std::sync::MutexGuard<'a, [u64; 2]>, Sent)> {
         let trace_start=crate::timeline::now();
+        let mut probe = submit_probe::Probe::begin();
         sendprep::begin();
         let queue = if late { queue } else { crate::queues::GRAPHICS };
         // Diagnostics, with the fed heap's check: the lists' host queue,
@@ -10186,6 +10188,7 @@ impl Host {
         let mut submitted = submitted.unwrap_or_else(|| self.submitted.lock().unwrap_or_else(|e| e.into_inner()));
         let locked = std::time::Instant::now();
         let trace_locked=crate::timeline::now();
+        probe.mark(0);
         crate::cardmem::placeline::mover();
         let step0 = crate::timeline::now();
         crate::submitzones::to(crate::submitzones::Place::Plan);
@@ -10200,6 +10203,7 @@ impl Host {
             PLANNED.with(|p| p.borrow_mut().clear());
         }
         let step1 = crate::timeline::now();
+        probe.mark(1);
         crate::submitzones::to(crate::submitzones::Place::Blocked);
         if !late {
             self.settle(&mut submitted, WHY_SYNC);
@@ -10218,6 +10222,7 @@ impl Host {
             }
         }
         let step2 = crate::timeline::now();
+        probe.mark(2);
         crate::submitzones::to(crate::submitzones::Place::Sweep);
         tick();
         let behind = late && flying();
@@ -10250,10 +10255,12 @@ impl Host {
         // The slots that waited for a texture's host copy, before the
         // lists that may read them run.
         let step3 = crate::timeline::now();
+        probe.mark(3);
         crate::descriptor::make_waiting();
         // The title's freed view slots whose lists have finished go back to its pool.
         crate::slotfree::send();
         let step4 = crate::timeline::now();
+        probe.mark(4);
         let this_submission = STARTED.fetch_add(1, Ordering::AcqRel) + 1;
         let _sant_submission=crate::timeline::submission(this_submission,queue,runs.len(),trace_start,trace_locked,own);
         let phase=crate::timeline::span("submit_order",queue as u64,runs.len() as u64);
@@ -10353,6 +10360,7 @@ impl Host {
         }
         drop(phase);
         let phase=crate::timeline::span("submit_ask",queue as u64,runs.len() as u64);
+        probe.mark(5);
         crate::submitzones::to(crate::submitzones::Place::AskOnce);
         crate::vmcalls::set(crate::vmcalls::Phase::AskOnce);
         // One write-watch asking for everything the submission refreshes
@@ -10395,6 +10403,7 @@ impl Host {
             ranges.clear();
             ranges.extend(spans.values().copied());
             SUBMIT_SPANS.set(spans);
+            probe.mark(6);
             crate::watch::ask_once(&ranges);
             // Steps planned for the card whose source the title wrote under
             // the flights' writes: off the plan, and if that blocks the
@@ -10433,6 +10442,7 @@ impl Host {
             SUBMIT_RANGES.set(ranges);
         }
         crate::vmcalls::set(crate::vmcalls::Phase::Refresh);
+        probe.mark(7);
         let mut noted = PreludeNotes::default();
         // Where groups of `lists` end ([`Host::send_groups`]).
         let mut ends = SUBMIT_ENDS.take();
@@ -10551,6 +10561,7 @@ impl Host {
         }
         crate::submitzones::to(crate::submitzones::Place::Flush);
         batch.flush();
+        probe.mark(8);
         crate::submitzones::to(crate::submitzones::Place::Snapshots);
         crate::watch::ask_once_end();
         crate::vmcalls::set(crate::vmcalls::Phase::Snapshot);
@@ -10580,6 +10591,7 @@ impl Host {
         }
         drop(phase);
         let phase=crate::timeline::span("submit_uploads",queue as u64,runs.len() as u64);
+        probe.mark(9);
         // The pieces' uploads (`crate::pieces`): ahead of everything of
         // this submission.
         crate::submitzones::to(crate::submitzones::Place::PiecesSend);
@@ -10663,6 +10675,7 @@ impl Host {
         crate::poolheap::send(self);
         drop(phase);
         let phase=crate::timeline::span("submit_card_before",queue as u64,runs.len() as u64);
+        probe.mark(10);
         crate::submitzones::to(crate::submitzones::Place::CardBefore);
         let back = declared_writes(runs);
         let card = self.card_before(&back, flown, tail.as_ref(), prelude_sends.as_mut());
@@ -10681,6 +10694,7 @@ impl Host {
         };
         drop(phase);
         let phase=crate::timeline::span("submit_send",queue as u64,runs.len() as u64);
+        probe.mark(11);
         let prepared = std::time::Instant::now();
         // What the lists touch, kept with the flight for the other queue's
         // work while they may run; the lists behind the other queue's
@@ -10754,6 +10768,7 @@ impl Host {
             });
             cut_executed.fire();
             drop(phase);
+            probe.report(this_submission, queue, runs.len(), late);
             self.card_sent(queue);
             lists.clear();
             SUBMIT_LISTS.set(lists);
@@ -10850,6 +10865,7 @@ impl Host {
         // Behind every copy the copy queue was sent so far, as above.
         self.behind_copies(crate::queues::GRAPHICS);
         drop(phase);
+        probe.report(this_submission, queue, runs.len(), late);
         for (i, group) in groups.iter().enumerate() {
             let send = crate::timeline::span("sync_issue",queue as u64,group.len() as u64);
             let _zone = larp_tracy::zone!("synchronous submission: run and wait");

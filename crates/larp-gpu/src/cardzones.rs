@@ -682,6 +682,10 @@ fn landed_on(queue: usize, zones: &OnList, sent: Sending,list_id:u64) {
                     "layer: ray-tracing structure builds"=>2,
                     "layer: streamed texture compaction"=>3,
                     "layer: relocate geometry"=>4,
+                    label if pass_probe_enabled() => match pass_code(label) {
+                        Some(code)=>code,
+                        None=>continue,
+                    },
                     _=>continue,
                 };
                 crate::timeline::emit_for("gpu_zone",sent.link,0,[list_id,queue as u64,code,t[k],t[k+1],sent.submission]);
@@ -1054,4 +1058,33 @@ fn f2_gap_only_splits_known_inter_submission_ticks() {
     assert_eq!(cut_gap(100,400,80),(0,300));
     assert_eq!(cut_gap(100,400,177),(77,223));
     assert_eq!(cut_gap(100,400,500),(300,0));
+}
+
+fn pass_probe_enabled() -> bool {
+    static ON: OnceLock<bool> = OnceLock::new();
+    *ON.get_or_init(|| std::env::var_os("LARP_S31_PASSES").is_some_and(|v| v=="1"))
+}
+
+// Preserve the list's timestamp order. The numbers label shader pairs,
+// not render targets or fixed-function state within one pair.
+fn pass_code(name: &str) -> Option<u64> {
+    let pair=name.strip_prefix(DRAWS)?;
+    let (mesh,pixel)=pair.split_once(" + ")?;
+    let matches_stage=|value:&str,stage:&str| {
+        value==stage || value.strip_suffix(']').and_then(|x|x.rsplit_once('[')).is_some_and(|(_,s)|s==stage)
+    };
+    [
+        ("mesh df4b2c7798c14c90","pixel d9fcb8a4425fc59b"),
+        ("mesh a6a6702e5c2a8ba9","pixel 43fc2af1f70920f1"),
+        ("mesh adc5c689b0552cc2","pixel 64ea0f3428db6a24"),
+    ].iter().position(|&(m,p)|matches_stage(mesh,m) && matches_stage(pixel,p)).map(|i| 31+i as u64)
+}
+
+#[test]
+fn s31_pass_labels(){
+    assert_eq!(pass_code("draws: mesh df4b2c7798c14c90 + pixel d9fcb8a4425fc59b"),Some(31));
+    assert_eq!(pass_code("draws: a [mesh a6a6702e5c2a8ba9] + b [pixel 43fc2af1f70920f1]"),Some(32));
+    assert_eq!(pass_code("draws: mesh adc5c689b0552cc2 + pixel 64ea0f3428db6a24"),Some(33));
+    assert_eq!(pass_code("draws: mesh adc5c689b0552cc2 + pixel d9fcb8a4425fc59b"),None);
+    assert_eq!(pass_code("list start, before a draw or dispatch"),None);
 }
