@@ -158,6 +158,7 @@ pub(crate) extern "system" fn set_interval(
     _flags: u32,
 ) -> HRESULT {
     let rate=pacing_rate();
+    crate::timeline::event("interval",0,[length as u64,rate as u64,0,0,0,0]);
     let interval=if rate==0 {effective_interval_us(length)}else{resolved_interval(length,rate)};
     tracing::info!(?interval, asked_us=length, clock_us=interval.as_micros() as u64, profile=rate, frame=current(),"frame interval: asked by the title");
     set_clock_interval(interval);
@@ -269,6 +270,7 @@ pub(crate) extern "system" fn wait(
     if origin && (hr == S_OK || flags & TOKEN_ON_TIMEOUT != 0) {
         // Tokens count frames (consecutive), not ticks.
         let frame = FRAME.fetch_add(1, Ordering::Relaxed) + 1;
+        crate::timeline::event("origin",0,[frame,tick,wait_us,kind as u64,flags as u64,0]);
         // The title's frame as it begins one: the origin event's new token.
         larp_tracy::frame_mark_named!("title frame (origin event)");
         crate::host::tick();

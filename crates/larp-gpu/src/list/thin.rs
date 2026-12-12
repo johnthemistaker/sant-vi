@@ -621,7 +621,9 @@ impl Recording {
                 self.moved.notify_all();
             }
             // (A global table is read under [`reading`], at each draw.)
+            let at=crate::timeline::now();
             let (_calls, closed) = translate(back, &chunk, &self.abandoned);
+            if at!=0 {crate::timeline::event("thin_chunk",at,[back as u64,chunk.len() as u64,_calls,u64::from(closed),0,0]);}
             prev = Some((chunk, closed));
         }
     }
@@ -792,6 +794,7 @@ pub(crate) fn submitted_as(this: This) -> This {
 /// and lets the submitting thread steal & translate any queued recording in
 /// the batch before ever sleeping on a condvar.
 pub(crate) fn submitted(lists: &[This]) -> Vec<This> {
+    let _span=crate::timeline::span("thin",lists.len() as u64,0);
     let thin_t0 = std::time::Instant::now();
     let mut out = Vec::with_capacity(lists.len());
     let mut slots: Vec<Option<Arc<Recording>>> = Vec::with_capacity(lists.len());
@@ -814,6 +817,7 @@ pub(crate) fn submitted(lists: &[This]) -> Vec<This> {
         }
     }
     if !pending.is_empty() {
+        let _pending = crate::timeline::span("thin_pending",pending.len() as u64,0);
         // Promote every queued recording in this blocking submission to the
         // front of `READY` (preserving batch order) and immediately claim one
         // for this thread if available.
@@ -865,6 +869,7 @@ pub(crate) fn submitted(lists: &[This]) -> Vec<This> {
             }
             // All remaining recordings are actively running on `larp-list-*`
             // threads; wait briefly on the first one.
+            let _wait=crate::timeline::span("thin_wait",pending.len() as u64,0);
             let target = &pending[0];
             let inner = held(&target.inner);
             if !target.done() {
@@ -882,6 +887,7 @@ pub(crate) fn submitted(lists: &[This]) -> Vec<This> {
             Some(recording) => {
                 let back = recording.back();
                 if !back.is_null() {
+                    crate::timeline::event("thin_back",0,[back as u64,i as u64,0,0,0,0]);
                     final_out.push(back);
                 }
             }

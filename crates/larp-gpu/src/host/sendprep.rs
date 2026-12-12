@@ -444,6 +444,7 @@ impl Drop for Clear {
 /// once, sent ahead ([`super::late`]): `false` with the switch off (the
 /// caller sends them as before), else they are sent here.
 pub(crate) fn execute(host: &super::Host, lists: &[This], queue: usize) -> bool {
+    let _sant=crate::timeline::span("sendprep",lists.len() as u64,queue as u64);
     let m = mode();
     if m == OFF {
         return false;
@@ -459,11 +460,13 @@ pub(crate) fn execute(host: &super::Host, lists: &[This], queue: usize) -> bool 
         add(SMALL, 1);
         return false;
     }
+    let _plan_start=crate::timeline::now();
     let planning = Instant::now();
     let mut submitted = Some(host.submitted.lock().unwrap_or_else(|e| e.into_inner()));
     let plan = plan_with(lists, threshold);
     add(PLAN_US, planning.elapsed().as_micros() as u64);
     let groups = plan.bounds.len() - 1;
+    crate::timeline::event("plan",_plan_start,[groups as u64,queue as u64,lists.len() as u64,0,0,0]);
     if groups == 1 {
         return false;
     }

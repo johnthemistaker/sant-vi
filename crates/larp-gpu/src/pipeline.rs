@@ -1213,6 +1213,7 @@ pub(crate) fn prepare_host() {
 pub fn save_pipeline_cache() {
     blobs::end();
     blobs::save_created();
+    crate::timeline::flush();
 }
 
 /// The diagnostics report's line of the pipeline blobs (`blobs::report`).
