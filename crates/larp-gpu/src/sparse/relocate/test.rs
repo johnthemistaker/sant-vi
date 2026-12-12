@@ -150,7 +150,11 @@ fn d3d_relocate() {
         let dx0 = dev.mem();
         let initial = crate::heaps::card_pieces();
         if cap() > 0 {
-            let pending = prepare(&scratch, &candidates(true).unwrap()).unwrap();
+            let pending = if adaptive() {
+                prepare_evacuation(&scratch, &evacuation_candidates(crate::heaps::geometry_heaps()))
+            } else {
+                prepare(&scratch, &candidates(true).unwrap())
+            }.unwrap();
             assert!(pending.bytes > 0);
             drop(pending);
         }
@@ -160,10 +164,14 @@ fn d3d_relocate() {
         let began = Instant::now();
         if enabled() {
             for _ in 0..12 {
-                let Some(from) = candidates(true) else { break };
-                let Some(plan) = prepare(&scratch, &from) else {
-                    break;
+                let placement_began = Instant::now();
+                let plan = if adaptive() {
+                    prepare_evacuation(&scratch, &evacuation_candidates(crate::heaps::geometry_heaps()))
+                } else {
+                    candidates(true).and_then(|from| prepare(&scratch, &from))
                 };
+                let Some(plan) = plan else { break };
+                let placement_us = placement_began.elapsed().as_micros();
                 let cap_in = cap();
                 let (_a, l) = list(D3D12_COMMAND_LIST_TYPE_DIRECT);
                 plan.record(&l);
@@ -176,6 +184,7 @@ fn d3d_relocate() {
                 assert_eq!(cap(), cap_in);
                 wait(&gf, value);
                 drop(old);
+                println!("GEOM_MOVE adaptive={} allocated_us={placement_us} elapsed_us={} reserved_before={cap_in} reserved_after={}", adaptive(), placement_began.elapsed().as_micros(), cap());
                 assert_eq!(va, buf.GetGPUVirtualAddress());
             }
             assert!(moved > 0 && cap() < before);
@@ -185,13 +194,19 @@ fn d3d_relocate() {
             // The same 80 MiB of reserved geometry remains mapped while
             // fixed RT tiles and transient copies press on the DEFAULT heaps.
             let pins: Vec<_> = (0..16).map(|_| tiles(&dev.d, Kind::Card, crate::hostmem::Pool::RayTracing, mb).unwrap()).collect();
+            let transient_readback = resource(&dev.d, 8 * mb, D3D12_HEAP_TYPE_READBACK, D3D12_RESOURCE_STATE_COPY_DEST);
             for k in 0..5 {
                 let tick = Instant::now();
                 let live: Vec<_> = (0..8).map(|_|crate::heaps::buffer(&dev.d, Kind::Card, crate::hostmem::Pool::Bind,
                     32*mb, D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_FLAG_NONE).unwrap()).collect();
                 let allocated = tick.elapsed().as_micros();
                 let (_a, cmd) = list(D3D12_COMMAND_LIST_TYPE_DIRECT);
-                for b in &live { cmd.CopyBufferRegion(b,0,&up,0,mb); }
+                for (index, b) in live.iter().enumerate() {
+                    let offset = index as u64 * mb;
+                    cmd.CopyBufferRegion(b, 0, &up, offset, mb);
+                    cmd.ResourceBarrier(&[crate::host::transition(b, D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_COPY_SOURCE)]);
+                    cmd.CopyBufferRegion(&transient_readback, offset, b, 0, mb);
+                }
                 cmd.Close().unwrap();
                 dev.q.ExecuteCommandLists(&[Some(cmd.cast().unwrap())]);
                 value+=1;
@@ -199,7 +214,11 @@ fn d3d_relocate() {
                 wait(&gf,value);
                 let elapsed=tick.elapsed().as_micros();
                 let [local,shared]=dev.mem();
-                println!("MIX k={k} allocation_us={allocated} elapsed_us={elapsed} local={local} shared={shared} cap={} move_us={move_us}",crate::heaps::card_pieces().0);
+                println!("MIX adaptive={} k={k} allocation_us={allocated} elapsed_us={elapsed} local={local} shared={shared} cap={} move_us={move_us}", adaptive(), crate::heaps::card_pieces().0);
+                transient_readback.Map(0, None, Some(&mut ptr)).unwrap();
+                let data = std::slice::from_raw_parts(ptr.cast::<u32>(), (8 * mb / 4) as usize);
+                assert!(data.iter().enumerate().all(|(i, &v)| v == word(i as u32)));
+                transient_readback.Unmap(0, Some(&D3D12_RANGE::default()));
                 drop(live);
             }
             drop(pins);

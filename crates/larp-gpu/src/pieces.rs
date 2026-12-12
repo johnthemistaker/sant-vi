@@ -135,6 +135,7 @@ const OWN: u64 = LARGE / 2;
 /// buffer holds.
 const CHUNK: u64 = 4 << 20;
 const FIT_LOOK:usize=128;
+const PACKED_BUFFERS: usize = 12;
 pub(crate) fn chunk_size()->u64 {
     static SIZE:std::sync::OnceLock<u64>=std::sync::OnceLock::new();
     *SIZE.get_or_init(||if std::env::var_os("LARP_GEOMETRY_MIB").is_some_and(|v|v=="1"){1<<20}else{CHUNK})
@@ -142,6 +143,10 @@ pub(crate) fn chunk_size()->u64 {
 pub(crate) fn fit_enabled()->bool{
     static FIT:std::sync::OnceLock<bool>=std::sync::OnceLock::new();
     *FIT.get_or_init(||std::env::var_os("LARP_HELD_FIT").is_some_and(|v|v=="1"))
+}
+fn packed_fit_enabled() -> bool {
+    static PACKED: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *PACKED.get_or_init(|| std::env::var_os("LARP_HELD_FIT").is_some_and(|v| v == "packed"))
 }
 /// Upload memory is cut from buffers of this size; a request over
 /// [`OWN_UPLOAD`] gets a buffer of its own.
@@ -257,7 +262,7 @@ struct Buffer {
     resource: ID3D12Resource,
     /// The slots it takes.
     slots: u32,
-    /// A large buffer's free units: first unit → units, apart.
+    /// A large buffer's free units: first unit â†’ units, apart.
     free: Option<BTreeMap<u32, u32>>,
     /// A large buffer that is a reserved one: its memory follows its
     /// pieces' spans.
@@ -466,7 +471,13 @@ impl State {
             return Some((slot, 0, None));
         }
         let n = (len / UNIT) as u32;
-        let mut found = if fit_enabled(){self.held_fit(n)}else{None};
+        let mut found = if packed_fit_enabled() {
+            self.packed_fit(n)
+        } else if fit_enabled() {
+            self.held_fit(n)
+        } else {
+            None
+        };
         if found.is_none() {
             for (&slot, b) in &mut self.buffers {
                 let Some(free) = b.free.as_mut() else { continue };
@@ -524,6 +535,29 @@ impl State {
             }
         }
         None
+    }
+
+    /// Prefer ranges needing fewer new chunks across already open buffers.
+    /// A 0-cost active fit can terminate the search immediately.
+    fn packed_fit(&mut self, n: u32) -> Option<(u32, u32)> {
+        let mut best = None;
+        let buffers = self.buffers.iter().filter_map(|(&slot, b)| {
+            Some((slot, b.free.as_ref()?, b.sparse.as_ref()?))
+        });
+        for (slot, free, sparse) in buffers.take(PACKED_BUFFERS) {
+            let Some((cost, run, at)) = sparse.packed_fit(free, n, UNIT, FIT_LOOK) else { continue };
+            let candidate = (cost, slot, run, at);
+            if best.is_none_or(|old| candidate < old) {
+                best = Some(candidate);
+            }
+            if cost == (0, 0, 0, false) {
+                break;
+            }
+        }
+        let (_, slot, run, at) = best?;
+        let free = self.buffers.get_mut(&slot)?.free.as_mut()?;
+        take_at(free, run, at, n);
+        Some((slot, at))
     }
 
     /// The piece at `address` is released: its space rests until the

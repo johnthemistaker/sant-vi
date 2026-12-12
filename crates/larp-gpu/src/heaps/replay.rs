@@ -285,3 +285,63 @@ fn d3d_heaps() {
         assert_eq!(stats().1, 0);
     }
 }
+
+#[test]
+#[ignore = "standalone D3D12 comparison of RT/geometry spare recreation"]
+fn d3d_tile_spare_ab() {
+    use crate::hostmem::Pool::Geometry;
+    assert_eq!(band(Kind::Card, Some(Geometry), MB), Band::Geometry, "use LARP_TILE_HEAPS=split");
+    let mut dev = Device::new();
+    let mut reserved: Option<ID3D12Resource> = None;
+    let desc = D3D12_RESOURCE_DESC {
+        Dimension: D3D12_RESOURCE_DIMENSION_BUFFER,
+        Width: MB,
+        Height: 1,
+        DepthOrArraySize: 1,
+        MipLevels: 1,
+        Layout: D3D12_TEXTURE_LAYOUT_ROW_MAJOR,
+        SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
+        ..Default::default()
+    };
+    unsafe {
+        dev.d.CreateReservedResource(&desc, D3D12_RESOURCE_STATE_COMMON, None, &mut reserved).unwrap();
+    }
+    let reserved = reserved.unwrap();
+    let up = resource(&dev.d, MB, D3D12_HEAP_TYPE_UPLOAD, D3D12_RESOURCE_STATE_GENERIC_READ);
+    let read = resource(&dev.d, MB, D3D12_HEAP_TYPE_READBACK, D3D12_RESOURCE_STATE_COPY_DEST);
+    let mut generations = std::collections::BTreeSet::new();
+    let mut ptr = std::ptr::null_mut();
+    for cycle in 0..12 {
+        let tick = Instant::now();
+        let pool = if cycle % 2 == 0 { RayTracing } else { Geometry };
+        let piece = tiles(&dev.d, Kind::Card, pool, MB).unwrap();
+        let generation = pools()[0].heaps[piece.number()].as_ref().unwrap().generation;
+        generations.insert(generation);
+        let take_us = tick.elapsed().as_micros();
+        let value = 0x39u8 + cycle;
+        tile_map(&dev, &reserved, 0, &piece, true);
+        unsafe {
+            up.Map(0, None, Some(&mut ptr)).unwrap();
+            std::ptr::write_bytes(ptr.cast::<u8>(), value, MB as usize);
+            up.Unmap(0, None);
+            dev.list.CopyBufferRegion(&reserved, 0, &up, 0, MB);
+        }
+        dev.run(0);
+        unsafe { dev.list.CopyBufferRegion(&read, 0, &reserved, 0, MB) };
+        dev.run(0);
+        unsafe {
+            read.Map(0, None, Some(&mut ptr)).unwrap();
+            let bytes = std::slice::from_raw_parts(ptr.cast::<u8>(), MB as usize);
+            assert!(bytes.iter().all(|&b| b == value));
+            read.Unmap(0, Some(&D3D12_RANGE::default()));
+        }
+        tile_map(&dev, &reserved, 0, &piece, false);
+        dev.run(0);
+        drop(piece);
+        let [local, shared] = dev.mem();
+        println!("TILE_SPARE adaptive={} cycle={cycle} generation={generation} take_us={take_us} total_us={} local={local} shared={shared} reserved={}", adaptive_spare(), tick.elapsed().as_micros(), card_pieces().0);
+        assert_eq!(card_pieces().0, 16 * MB);
+    }
+    assert_eq!(generations.len(), if adaptive_spare() { 1 } else { 7 });
+    clear_replay_spare();
+}

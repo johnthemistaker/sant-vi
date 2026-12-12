@@ -6,11 +6,19 @@ use super::*;
 use std::sync::OnceLock;
 const LIMIT: u64 = 16 << 20;
 const SLACK: u64 = 48 << 20;
+const EVACUATE_BYTES: u64 = 8 << 20;
+const PROBE_MS: u64 = 350;
+const AFTER_MOVE_MS: u64 = 850;
+
+fn adaptive() -> bool {
+    static ADAPTIVE: OnceLock<bool> = OnceLock::new();
+    *ADAPTIVE.get_or_init(|| std::env::var_os("LARP_GEOMETRY_MOVE").is_some_and(|v| v == "adaptive"))
+}
 
 pub(crate) fn enabled() -> bool {
     static ON: OnceLock<bool> = OnceLock::new();
     *ON.get_or_init(|| {
-        std::env::var_os("LARP_GEOMETRY_MOVE").is_some_and(|s| s == "1")
+        (adaptive() || std::env::var_os("LARP_GEOMETRY_MOVE").is_some_and(|s| s == "1"))
             && std::env::var_os("LARP_TILE_HEAPS").is_some_and(|s| s == "split")
     })
 }
@@ -66,14 +74,107 @@ fn candidates(over: bool) -> Option<Vec<usize>> {
 pub(crate) fn plan(host: &crate::host::Host) -> Option<Plan> {
     // Avoid scanning the sparse registry on every command list.
     static TICK: AtomicU64 = AtomicU64::new(0);
+    static SCRATCH: OnceLock<Option<ID3D12Resource>> = OnceLock::new();
+    if adaptive() {
+        return plan_adaptive(|| SCRATCH.get_or_init(|| scratch(&host.device)).as_ref());
+    }
     if !TICK.fetch_add(1, Ordering::Relaxed).is_multiple_of(8) {
         return None;
     }
     let over = crate::cardmem::figures().is_some_and(|m| m.used + m.reserve() / 2 >= m.target());
     let sources = candidates(over)?;
-    static SCRATCH: OnceLock<Option<ID3D12Resource>> = OnceLock::new();
     let tmp = SCRATCH.get_or_init(|| scratch(&host.device)).as_ref()?;
     prepare(tmp, &sources)
+}
+
+fn plan_adaptive<'a>(scratch: impl FnOnce() -> Option<&'a ID3D12Resource>) -> Option<Plan> {
+    static NEXT: AtomicU64 = AtomicU64::new(0);
+    static LAST_HELD: AtomicU64 = AtomicU64::new(0);
+    let now = crate::host::now_ms();
+    if now < NEXT.load(Ordering::Relaxed) {
+        return None;
+    }
+    NEXT.store(now.saturating_add(PROBE_MS), Ordering::Relaxed);
+    let held = HELD[Class::Geometry as usize].load(Ordering::Relaxed);
+    if held > LAST_HELD.swap(held, Ordering::Relaxed).saturating_add(EVACUATE_BYTES) {
+        return None;
+    }
+    if !crate::cardmem::figures().is_some_and(|m| m.used >= m.target()) {
+        return None;
+    }
+    let sources = evacuation_candidates(crate::heaps::geometry_heaps());
+    if sources.is_empty() {
+        return None;
+    }
+    let tmp = scratch()?;
+    let began = std::time::Instant::now();
+    let plan = prepare_evacuation(tmp, &sources);
+    if plan.is_some() {
+        NEXT.store(now.saturating_add(AFTER_MOVE_MS), Ordering::Relaxed);
+    }
+    if crate::f2::on() {
+        crate::f2::emit("geometry_evacuation", format_args!(
+            "candidates={} bytes={} chunks={} cpu_us={}",
+            sources.len(), plan.as_ref().map_or(0, |p| p.bytes), plan.as_ref().map_or(0, |p| p.holds.len()),
+            began.elapsed().as_micros(),
+        ));
+    }
+    plan
+}
+
+fn evacuation_candidates(heaps: Vec<(usize, u64, u64)>) -> Vec<(usize, u64)> {
+    let mut sources: Vec<_> = heaps.into_iter().filter_map(|(id, free, size)| {
+        let used = size - free;
+        (used > 0 && used <= EVACUATE_BYTES && free >= used).then_some((id, used))
+    }).collect();
+    sources.sort_unstable_by_key(|&(id, used)| (used, id));
+    sources.truncate(4);
+    sources
+}
+
+fn prepare_evacuation(tmp: &ID3D12Resource, sources: &[(usize, u64)]) -> Option<Plan> {
+    let r = SPARSE.try_lock().ok()?;
+    let mut occupants = [const { Vec::new() }; 4];
+    let mut inspected = 0;
+    for (&id, entry) in &r.buffers {
+        if entry.class != Class::Geometry {
+            continue;
+        }
+        for (&index, chunk) in &entry.chunks {
+            inspected += 1;
+            if inspected > 4096 {
+                return None;
+            }
+            if let Some(slot) = sources.iter().position(|&(source, _)| source == chunk.tiles.number())
+                && chunk.mapped && chunk.users != 0 && !entry.dead
+            {
+                occupants[slot].push((id, entry, index, chunk));
+            }
+        }
+    }
+    for (&(_, used), chunks) in sources.iter().zip(occupants) {
+        if chunks.iter().map(|(_, e, _, _)| e.chunk).sum::<u64>() != used {
+            continue;
+        }
+        let mut plan = Plan { ops: Vec::new(), holds: Vec::new(), scratch: tmp.clone(), bytes: 0 };
+        for (id, e, index, chunk) in chunks {
+            let Some(target) = crate::heaps::fuller_geometry(&chunk.tiles) else { break };
+            let tiles = (e.chunk / TILE) as u32;
+            plan.ops.push(Op {
+                resource: e.resource.clone(),
+                tile: index * tiles,
+                tiles,
+                heap: Some((target.heap().clone(), (target.at() / TILE) as u32)),
+            });
+            plan.holds.push(Reservation { id, chunk: index, target });
+            plan.bytes += e.chunk;
+        }
+        if plan.bytes == used {
+            return Some(plan);
+        }
+        // All destinations for this source are returned before trying the next.
+    }
+    None
 }
 
 fn prepare(tmp: &ID3D12Resource, sources: &[usize]) -> Option<Plan> {

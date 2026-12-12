@@ -699,3 +699,5 @@ pub(crate) fn position_memory() -> (u64, u64) {
 
 // Relocation protocol adapted from LarpCity #5692. No AS mapping changes.
 pub(crate) mod relocate;
+#[path = "sparse/packing.rs"]
+mod packing;

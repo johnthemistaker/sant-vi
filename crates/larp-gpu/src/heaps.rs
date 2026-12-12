@@ -118,6 +118,16 @@ fn layout(kind: Kind) -> Layout {
 // therefore holds across classes as well as across sizes.
 #[derive(Clone,Copy,Debug,PartialEq,Eq)]
 enum Band {General, Fixed, Geometry}
+
+fn adaptive_spare() -> bool {
+    static ADAPTIVE: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *ADAPTIVE.get_or_init(|| std::env::var_os("LARP_HEAP_SPARE").is_some_and(|v| v == "adaptive"))
+}
+
+fn compatible_band(current: Band, requested: Band, empty: bool, same_size: bool, adaptive: bool) -> bool {
+    current == requested || (adaptive && empty && same_size && current != Band::General && requested != Band::General)
+}
+
 fn band(kind:Kind,tile:Option<crate::hostmem::Pool>,bytes:u64)->Band{
     if kind!=Kind::Card{return Band::General}
     static MODE:std::sync::OnceLock<String>=std::sync::OnceLock::new();
@@ -155,15 +165,16 @@ struct Pool {
     heaps: Vec<Option<Heap>>,
     /// Said once: no more heaps of this kind can be made.
     refused: bool,
+    retry_at: [u64; 3],
 }
 // SAFETY: D3D12 heaps are free-threaded.
 unsafe impl Send for Pool {}
 
 static POOLS: Mutex<[Pool; 4]> = Mutex::new([
-    Pool { heaps: Vec::new(), refused: false },
-    Pool { heaps: Vec::new(), refused: false },
-    Pool { heaps: Vec::new(), refused: false },
-    Pool { heaps: Vec::new(), refused: false },
+    Pool { heaps: Vec::new(), refused: false, retry_at: [0; 3] },
+    Pool { heaps: Vec::new(), refused: false, retry_at: [0; 3] },
+    Pool { heaps: Vec::new(), refused: false, retry_at: [0; 3] },
+    Pool { heaps: Vec::new(), refused: false, retry_at: [0; 3] },
 ]);
 
 /// Buffers placed, buffers given back, pieces lost (a buffer that took no
@@ -192,6 +203,7 @@ fn take(device: &ID3D12Device, kind: Kind, len: u64, tile: Option<crate::hostmem
     let policy = layout(kind);
     let high = policy.ends && tile.is_none();
     let band=band(kind,tile,len);
+    let adaptive = kind == Kind::Card && adaptive_spare();
     let bytes = match band {Band::General=>policy.bytes, Band::Fixed|Band::Geometry=>16<<20};
     debug_assert!(len > 0 && len <= bytes && len.is_multiple_of(STEP));
     {
@@ -203,7 +215,9 @@ fn take(device: &ID3D12Device, kind: Kind, len: u64, tile: Option<crate::hostmem
             .enumerate()
             .filter_map(|(i, h)| {
                 let h = h.as_ref()?;
-                if h.free_bytes < len || h.band!=band { return None; }
+                if h.free_bytes < len || !compatible_band(h.band, band, h.empty(), h.capacity == bytes, adaptive) {
+                    return None;
+                }
                 let (&at, &n) = if high {
                     h.free.iter().rev().find(|&(_, &n)| n >= len)?
                 } else {
@@ -215,6 +229,9 @@ fn take(device: &ID3D12Device, kind: Kind, len: u64, tile: Option<crate::hostmem
         if let Some((_, i, at, n)) = fullest
             && let Some(h) = pool.heaps[i].as_mut()
         {
+            // Fully empty 16 MiB tile heaps have the same D3D12 description.
+            // Once the spare is loaned, the new class owns it until empty.
+            h.band = band;
             h.free.remove(&at);
             if n > len {
                 h.free.insert(if high { at } else { at + len }, n - len);
@@ -224,7 +241,7 @@ fn take(device: &ID3D12Device, kind: Kind, len: u64, tile: Option<crate::hostmem
             h.empty_since = None;
             return Some((h.heap.clone(), i, at));
         }
-        if pool.refused {
+        if pool.refused || (adaptive && pool.retry_at[band as usize] > crate::host::now_ms()) {
             return None;
         }
     }
@@ -250,7 +267,9 @@ fn take(device: &ID3D12Device, kind: Kind, len: u64, tile: Option<crate::hostmem
     let Some(heap) = made.ok().and(heap) else {
         let mut pools = pools();
         let pool = &mut pools[kind as usize];
-        if !pool.refused {
+        if adaptive {
+            pool.retry_at[band as usize] = crate::host::now_ms().saturating_add(250);
+        } else if !pool.refused {
             pool.refused = true;
             tracing::warn!(kind = kind as usize, "no heap for placed buffers: buffers of this kind are committed from now on");
         }
@@ -314,11 +333,17 @@ fn put_back(kind: Kind, heap: usize, mut at: u64, mut len: u64) {
         if kind == Kind::Card {
             h.empty_since = Some(crate::host::now_ms());
         }
-        if pool.heaps.iter().enumerate().any(|(i, h)| i != heap && h.as_ref().is_some_and(Heap::empty)) {
-            pool.heaps[heap].take()
-        } else {
-            None
-        }
+        let new_band = h.band;
+        let other = pool.heaps.iter().enumerate().find_map(|(i, h)| {
+            (i != heap).then_some(h.as_ref()).flatten().filter(|h| h.empty()).map(|h| (i, h.band))
+        });
+        other.and_then(|(i, spare_band)| {
+            // Preserve the larger reserve when it can serve general churn.
+            // An empty 16 MiB reserve can already serve either tile band.
+            let general = kind == Kind::Card && adaptive_spare()
+                && new_band == Band::General && spare_band != Band::General;
+            pool.heaps[if general { i } else { heap }].take()
+        })
     };
     // Dropped outside the lock: the host's release of the heap.
     release(kind, released);
@@ -359,6 +384,16 @@ pub(crate) fn trim_idle_card_spare() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn only_empty_compatible_tile_spares_can_change_bands() {
+        assert!(compatible_band(Band::Fixed, Band::Fixed, false, true, false));
+        assert!(compatible_band(Band::Fixed, Band::Geometry, true, true, true));
+        assert!(!compatible_band(Band::Fixed, Band::Geometry, false, true, true));
+        assert!(!compatible_band(Band::Fixed, Band::Geometry, true, false, true));
+        assert!(!compatible_band(Band::Fixed, Band::Geometry, true, true, false));
+        assert!(!compatible_band(Band::General, Band::Geometry, true, true, true));
+    }
 
     #[test]
     fn trim_requires_a_continuously_empty_spare() {
@@ -573,6 +608,18 @@ pub(crate) fn counts() -> [u64; 5] {
 
 #[cfg(test)]
 pub(crate) mod replay;
+
+/// Empty globals between standalone GPU replay arms using distinct devices.
+#[cfg(test)]
+pub(crate) fn clear_replay_spare() {
+    let spare = {
+        let mut pools = pools();
+        let pool = &mut pools[Kind::Card as usize];
+        assert!(pool.heaps.iter().flatten().all(Heap::empty));
+        pool.heaps.iter_mut().find_map(Option::take)
+    };
+    release(Kind::Card, spare);
+}
 
 /// Backing, free bytes and largest contiguous hole, including the single spare.
 pub(crate) fn card_pieces() -> (u64,u64,u64) {
