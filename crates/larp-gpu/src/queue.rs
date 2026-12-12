@@ -52,7 +52,7 @@ enum Held {
     /// host queue (`crate::queues`) the fence value from which the card has
     /// run what came before the bottom-of-pipe write that met a wait before
     /// it ([`value_met`]; 0: none).
-    Run(Vec<crate::list::Detached>, Vec<usize>, [u64; 2]),
+    Run(Vec<crate::list::Detached>, Vec<usize>, [u64; 2], crate::timeline::Context),
     /// A signal of the queue's, due after what it holds before it.
     Signal(crate::fence::FenceRef, u64),
 }
@@ -310,7 +310,7 @@ fn submit_cut(this: This, lists: &[This]) {
             let mut held = lock(&queue(this).held);
             for (waits, taken, order) in parts {
                 held.extend(waits.into_iter().map(Held::Value));
-                held.push_back(Held::Run(taken, order, [0; 2]));
+                held.push_back(Held::Run(taken, order, [0; 2], crate::timeline::context()));
             }
         }
         let mut waiting = lock(&WAITING);
@@ -328,6 +328,7 @@ fn submit_cut(this: This, lists: &[This]) {
 /// Ported from LarpCity PR #5706 (GPL-3.0-or-later), adapted to VODKA's
 /// queue (`VecDeque<Held>` with the `WAITING_LEN` mirror).
 pub(crate) struct Ahead {
+    origin: crate::timeline::Context,
     queue: usize,
     to: usize,
     head: Vec<(Vec<crate::list::Detached>, Vec<usize>)>,
@@ -345,6 +346,7 @@ impl Ahead {
         let head = if cut > 0 { vec![crate::list::detach(&lists[..cut])] } else { Vec::new() };
         let tail = if cut < lists.len() { crate::list::detach_parts(&lists[cut..]) } else { Vec::new() };
         Ahead {
+            origin: crate::timeline::context(),
             queue: this as usize,
             to: crate::queues::for_kind(queue(this).kind),
             head,
@@ -358,6 +360,7 @@ impl Ahead {
     }
 
     pub(crate) fn run(self) {
+        let _origin = crate::timeline::install(self.origin);
         let this = self.queue as This;
         let Some(host) = crate::host::host() else {
             return;
@@ -374,12 +377,12 @@ impl Ahead {
         {
             let mut held = lock(&queue(this).held);
             for (taken, order) in behind {
-                held.push_back(Held::Run(taken, order, [0; 2]));
+                held.push_back(Held::Run(taken, order, [0; 2], crate::timeline::context()));
                 pushed = true;
             }
             for (waits, taken, order) in self.tail {
                 held.extend(waits.into_iter().map(Held::Value));
-                held.push_back(Held::Run(taken, order, [0; 2]));
+                held.push_back(Held::Run(taken, order, [0; 2], crate::timeline::context()));
                 pushed = true;
             }
         }
@@ -519,7 +522,7 @@ fn drain_held(all: bool) {
                         // The part behind the wait goes behind the write
                         // that meets it, on whichever host queue.
                         if let Some(after) = met
-                            && let Some(Held::Run(_, _, behind)) = held.iter_mut().find(|h| matches!(h, Held::Run(..)))
+                            && let Some(Held::Run(_, _, behind, _)) = held.iter_mut().find(|h| matches!(h, Held::Run(..)))
                         {
                             for (b, a) in behind.iter_mut().zip(after) {
                                 *b = (*b).max(a);
@@ -538,7 +541,8 @@ fn drain_held(all: bool) {
                             }
                         }
                     }
-                    Held::Run(lists, order, after) => {
+                    Held::Run(lists, order, after, context) => {
+                        let _origin = crate::timeline::install(context);
                         // Diagnostics: the fed heap's check names the
                         // lists a released part (`crate::heapfeed::Released`).
                         #[cfg(feature = "diagnostics")]
@@ -648,7 +652,7 @@ pub(crate) fn held_report() -> Vec<String> {
                 format!("a wait for the fence {:#x} to reach {value} (now {})", fence.addr(), crate::fence::value(fence.as_this()))
             }
             Some(Held::Value(wait)) => format!("{wait:?} (in memory now: {:?})", wait.now()),
-            Some(Held::Run(_, order, _)) => format!("a submission of {} lists", order.len()),
+            Some(Held::Run(_, order, _, _)) => format!("a submission of {} lists", order.len()),
             Some(Held::Signal(fence, value)) => format!("a signal of the fence {:#x} to {value}", fence.addr()),
         };
         let count = |f: fn(&Held) -> bool| held.iter().filter(|h| f(h)).count();
@@ -816,7 +820,7 @@ extern "system" fn execute(this: This, count: u32, lists: *const This) {
         crate::submitahead::drain(crate::submitahead::Drain::Other);
         let kept = hold(this, || {
             let (taken, order) = crate::list::detach(lists);
-            Held::Run(taken, order, [0; 2])
+            Held::Run(taken, order, [0; 2], crate::timeline::context())
         });
         // Diagnostics: the order submissions are made in, next to the
         // commands of the frame's `ops` file (which are in recording order).

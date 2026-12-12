@@ -164,7 +164,13 @@ pub(crate) fn context() -> Context {
 }
 pub(crate) fn emit_for(kind: &'static str, x: Context, at: u64, args: Fields) {
     let Some(Some(tx)) = WRITER.get() else { return };
-    let end = micros();
+    emit_interval(tx, kind, x, at, micros(), args)
+}
+pub(crate) fn phase(kind: &'static str, at: u64, end: u64, q: usize, len: usize) {
+    let Some(Some(tx)) = WRITER.get() else { return };
+    emit_interval(tx, kind, context(), at, end, [q as u64, len as u64, 0, 0, 0, 0])
+}
+fn emit_interval(tx: &mpsc::SyncSender<Message>, kind: &'static str, x: Context, at: u64, end: u64, args: Fields) {
     let msg = Message::Row(
         kind,
         x,

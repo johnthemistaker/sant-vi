@@ -10159,7 +10159,7 @@ impl Host {
         let locked = std::time::Instant::now();
         let trace_locked=crate::timeline::now();
         crate::cardmem::placeline::mover();
-        let phase=crate::timeline::span("submit_plan",queue as u64,runs.len() as u64);
+        let step0 = crate::timeline::now();
         crate::submitzones::to(crate::submitzones::Place::Plan);
         let was_working = working(true);
         submitting(1, runs.len());
@@ -10171,8 +10171,7 @@ impl Host {
         } else {
             PLANNED.with(|p| p.borrow_mut().clear());
         }
-        drop(phase);
-        let phase=crate::timeline::span("submit_dependencies",queue as u64,runs.len() as u64);
+        let step1 = crate::timeline::now();
         crate::submitzones::to(crate::submitzones::Place::Blocked);
         if !late {
             self.settle(&mut submitted, WHY_SYNC);
@@ -10190,8 +10189,7 @@ impl Host {
                 self.settle(&mut submitted, why);
             }
         }
-        drop(phase);
-        let phase=crate::timeline::span("submit_sweep",queue as u64,runs.len() as u64);
+        let step2 = crate::timeline::now();
         crate::submitzones::to(crate::submitzones::Place::Sweep);
         tick();
         let behind = late && flying();
@@ -10223,16 +10221,19 @@ impl Host {
         let behind = late && flying();
         // The slots that waited for a texture's host copy, before the
         // lists that may read them run.
-        drop(phase);
-        let phase=crate::timeline::span("submit_slots",queue as u64,runs.len() as u64);
+        let step3 = crate::timeline::now();
         crate::descriptor::make_waiting();
         // The title's freed view slots whose lists have finished go back to its pool.
         crate::slotfree::send();
-        drop(phase);
-        let phase=crate::timeline::span("submit_order",queue as u64,runs.len() as u64);
+        let step4 = crate::timeline::now();
         let this_submission = STARTED.fetch_add(1, Ordering::AcqRel) + 1;
         let _sant_submission=crate::timeline::submission(this_submission,queue,runs.len(),trace_start,trace_locked,own);
+        let phase=crate::timeline::span("submit_order",queue as u64,runs.len() as u64);
         if crate::timeline::on(){
+            crate::timeline::phase("submit_plan",step0,step1,queue,runs.len());
+            crate::timeline::phase("submit_dependencies",step1,step2,queue,runs.len());
+            crate::timeline::phase("submit_sweep",step2,step3,queue,runs.len());
+            crate::timeline::phase("submit_slots",step3,step4,queue,runs.len());
             for (i,l) in runs.iter().enumerate(){crate::timeline::event("list",0,[l.id(),i as u64,queue as u64,late as u64,after[0],after[1]]);}
         }
         // The graphics queue's work of this submission (its sends, and its
@@ -10820,7 +10821,9 @@ impl Host {
         crate::vmcalls::set(crate::vmcalls::Phase::Card);
         // Behind every copy the copy queue was sent so far, as above.
         self.behind_copies(crate::queues::GRAPHICS);
+        drop(phase);
         for (i, group) in groups.iter().enumerate() {
+            let send = crate::timeline::span("sync_issue",queue as u64,group.len() as u64);
             let _zone = larp_tracy::zone!("synchronous submission: run and wait");
             let started = std::time::Instant::now();
             // SAFETY: closed lists; the fence and event are ours.
@@ -10829,8 +10832,10 @@ impl Host {
                     self.card_sent(crate::queues::GRAPHICS);
                     self.fences[crate::queues::GRAPHICS].SetEventOnCompletion(value, self.event)
                 });
+                drop(send);
                 match waited {
                     Ok(()) => {
+                        let _sync = crate::timeline::span("sync_wait",queue as u64,group.len() as u64);
                         working(false);
                         let _waiting = crate::submitzones::within(crate::submitzones::Kind::Landings);
                         let _noted = crate::stall::doing(crate::stall::Doing::CardWait, this_submission);
@@ -10907,6 +10912,7 @@ impl Host {
             }
             let _ = (i, started);
         }
+        let _sync_tail = crate::timeline::span("sync_tail",queue as u64,runs.len() as u64);
         cut_executed.fire();
         crate::cardzones::layers_unread();
         FINISHED.store(this_submission, Ordering::Release);
