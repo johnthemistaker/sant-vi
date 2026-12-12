@@ -48,7 +48,7 @@ pub(crate) struct Pending {
     queue_state: AtomicU8,
     queued_at: AtomicU64,
     made: OnceLock<Option<HostPipeline>>,
-    ahead: Option<Box<ahead::Slot>>,
+    ahead: OnceLock<Box<ahead::Slot>>,
     /// What identifies it across runs (shader containers and state).
     key: String,
     /// The frame a draw or dispatch first asked for it in ([`first_ask`]).
@@ -81,7 +81,7 @@ impl Pending {
             queue_state: AtomicU8::new(NOT_QUEUED),
             queued_at: AtomicU64::new(0),
             made: OnceLock::new(),
-            ahead: None,
+            ahead: OnceLock::new(),
             key,
             asked: AtomicU64::new(u64::MAX),
             warmed: AtomicBool::new(false),
@@ -101,7 +101,7 @@ impl Pending {
             queue_state: AtomicU8::new(NOT_QUEUED),
             queued_at: AtomicU64::new(0),
             made: OnceLock::new(),
-            ahead: None,
+            ahead: OnceLock::new(),
             key: quad_key(&base.key),
             asked: AtomicU64::new(u64::MAX),
             warmed: AtomicBool::new(false),
@@ -1260,6 +1260,7 @@ const GRAPHICS_SCAN: usize = 256;
 struct Queue {
     // A separate lane. Never counted by WAITING or waited on by the load barrier.
     ahead: std::collections::BTreeMap<usize, Arc<Pending>>,
+    hints: VecDeque<Arc<Pending>>,
     ahead_active: usize,
     /// Compute pipelines, made ahead of the graphics variants: the slowest
     /// to make start with every worker free, not as the last few.
@@ -1278,6 +1279,7 @@ impl Queue {
     const fn new() -> Self {
         Self {
             ahead: std::collections::BTreeMap::new(),
+            hints: VecDeque::new(),
             ahead_active: 0,
             compute_queued: VecDeque::new(),
             queued: VecDeque::new(),
@@ -1445,7 +1447,7 @@ fn next(worker: usize) -> Job {
         if let Some(p) = popped {
             return Job::Normal(p);
         }
-        if worker < cap.min(adaptive::lanes()) && !queue.ahead.is_empty() {
+        if worker < cap.min(adaptive::lanes()) && (!queue.ahead.is_empty() || !queue.hints.is_empty()) {
             if adaptive::busy(){
                 queue=AVAILABLE.wait_timeout(queue, Duration::from_millis(10)).unwrap_or_else(|e|e.into_inner()).0;
                 continue;
@@ -1462,11 +1464,12 @@ fn next(worker: usize) -> Job {
                     queue = AVAILABLE.wait_timeout(queue, delay).unwrap_or_else(|e| e.into_inner()).0;
                     continue;
                 }
-                if let Some((_, p)) = queue.ahead.pop_first() {
+                if let Some(p) = queue.hints.pop_front().or_else(|| queue.ahead.pop_first().map(|(_, p)| p)) {
                     queue.ahead_active += 1;
                     return Job::Ahead(p);
                 }
             } else {
+                queue.hints.clear();
                 queue.ahead.clear();
             }
         }

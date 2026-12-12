@@ -617,6 +617,15 @@ fn replay() {
         if param("SANT_EXPIRE", 0) > 0 {
             super::save_pipeline_cache();
         }
+        if let Some(ms) = std::env::var("SANT_HINT_MS").ok().and_then(|v| v.parse::<u64>().ok()) {
+            if make::ahead::hints_enabled() {
+                for p in psos.iter().skip(hits).take(8) {
+                    make::ahead::bind_hint(p);
+                    make::ahead::bind_hint(p);
+                }
+            }
+            std::thread::sleep(Duration::from_millis(ms));
+        }
         let mem1 = memory(&adapter);
         assert!(psos.iter().all(|p| make::peek(p).is_none()));
         let before = f.calls.load(Relaxed);

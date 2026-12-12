@@ -253,6 +253,9 @@ impl Front {
         if self.closed || self.recording.is_none() {
             return;
         }
+        if op == Plain::SET_PIPELINE as u64 || op == RESET {
+            crate::pipeline::recorded_bind(args[0] as This);
+        }
         self.words.push(op | (args.len() as u64) << 16);
         self.words.extend_from_slice(args);
         if self.words.len() >= chunk() {

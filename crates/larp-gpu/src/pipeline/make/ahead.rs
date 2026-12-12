@@ -212,7 +212,7 @@ pub(super) fn attach(p: &mut Pending) {
         return;
     }
     if let Some(&rank) = plan.ranks.get(p.key()) {
-        p.ahead = Some(Box::new(Slot {
+        let _ = p.ahead.set(Box::new(Slot {
             rank,
             queued: AtomicBool::new(false),
             started: AtomicBool::new(false),
@@ -221,8 +221,8 @@ pub(super) fn attach(p: &mut Pending) {
     }
 }
 pub(super) fn offer(p: &Arc<Pending>) {
-    let Some(slot) = &p.ahead else { return };
-    if slot.queued.swap(true, Ordering::Relaxed)
+    let Some(slot) = p.ahead.get() else { return };
+    if slot.rank == HINT || slot.queued.swap(true, Ordering::Relaxed)
         || p.shaders.is_empty()
         || super::super::skipped_shader(&p.shaders).is_some()
         || !super::workers()
@@ -239,6 +239,48 @@ pub(super) fn offer(p: &Arc<Pending>) {
     if q.ahead.len() <= LANES {
         super::AVAILABLE.notify_all();
     }
+}
+
+const HINT: usize = usize::MAX;
+
+pub(crate) fn hints_enabled() -> bool {
+    static ENABLED: OnceLock<bool> = OnceLock::new();
+    *ENABLED.get_or_init(|| super::adaptive::enabled() &&
+        std::env::var_os("LARP_PSO_BIND_HINT").is_some_and(|x| x == "1"))
+}
+
+/// An actual recorded bind is stronger evidence than a prediction. Never
+/// wait on a producer, retain a title object, or treat a bind as a draw.
+/// A missed admission falls through to normal demand, including on failure.
+pub(in crate::pipeline) fn bind_hint(p: &Arc<Pending>) {
+    if p.made.get().is_some() || p.ahead.get().is_some()
+        || p.asked.load(Ordering::Acquire) != u64::MAX
+        || p.shaders.is_empty() || !open() || super::adaptive::busy()
+        || super::super::skipped_shader(&p.shaders).is_some()
+        || !plan().is_some_and(|plan| !plan.catalog.is_empty() && plan.hold_bytes != 0)
+    {
+        return;
+    }
+    // The regular admission and claim both use this lock. A caller
+    // entering after installation must observe the same gate in take().
+    let Ok(mut q) = super::QUEUE.try_lock() else { return };
+    if q.hints.len() >= 8 || !q.requested.is_empty() || !open()
+        || p.queue_state.load(Ordering::Relaxed) != super::NOT_QUEUED
+        || p.asked.load(Ordering::Acquire) != u64::MAX
+    {
+        return;
+    }
+    if p.ahead.set(Box::new(Slot {
+        rank: HINT,
+        queued: AtomicBool::new(true),
+        started: AtomicBool::new(false),
+        value: Mutex::new(None),
+    })).is_err() {
+        return;
+    }
+    p.queued_at.store(crate::f2::now(), Ordering::Release);
+    q.hints.push_back(p.clone());
+    if q.hints.len() == 1 { super::AVAILABLE.notify_all(); }
 }
 
 pub(super) fn launch_catalog() {
@@ -288,7 +330,7 @@ pub(super) fn note(p: &Pending) -> Option<Unexpected> {
             h.push(p.key.clone());
             plan.dirty.store(true, Ordering::Release);
         }
-        if !plan.ranks.is_empty() && open() && missed(p.ahead.as_deref()) {
+        if !plan.ranks.is_empty() && open() && missed(p.ahead.get().map(Box::as_ref)) {
             plan.pace.enter();
             return Some(Unexpected(plan));
         }
@@ -360,6 +402,7 @@ pub(in crate::pipeline) fn shutdown() {
     }
     stop();
     let mut q = super::QUEUE.lock().unwrap_or_else(|e| e.into_inner());
+    q.hints.clear();
     q.ahead.clear();
     let (q, _) = DRAINED
         .wait_timeout_while(q, Duration::from_secs(2), |q| q.ahead_active > 0)
@@ -397,12 +440,15 @@ fn memory() -> Option<crate::cardmem::Figures> {
 pub(super) fn run(p: &Arc<Pending>) {
     let _active = Active;
     let Some(plan) = plan() else { return };
-    let Some(slot) = &p.ahead else { return };
+    let Some(slot) = p.ahead.get() else { return };
     if !open() {
         return;
     }
     let busy = super::adaptive::busy();
     if !room() || busy {
+        if slot.rank == HINT {
+            return;
+        }
         if plan.catalog.is_empty() && !busy {
             stop();
         } else {
@@ -454,7 +500,7 @@ pub(super) fn run(p: &Arc<Pending>) {
                 crate::f2::Pso::outcome(&mut event, "dxil_ready_deferred");
                 slot.started.store(false, Ordering::Release);
                 let mut q = super::QUEUE.lock().unwrap_or_else(|e| e.into_inner());
-                if open() {
+                if open() && slot.rank != HINT {
                     q.ahead.insert(slot.rank, p.clone());
                 }
                 return;
@@ -483,7 +529,10 @@ pub(super) fn run(p: &Arc<Pending>) {
                 .map(|s| s.container.len() as u64)
                 .sum::<u64>();
         let retain = if selected {
-            shelf.len() < 128 && shelf.iter().map(|r| r.1).sum::<u64>() + charge <= plan.hold_bytes
+            // At most four not-yet-consumed first-bind guesses. They
+            // cannot push out a ranked object or exceed the common budget.
+            let room = slot.rank != HINT || shelf.iter().filter(|(p,_)| p.ahead.get().is_some_and(|s| s.rank == HINT)).count() < 4;
+            room && shelf.len() < 128 && shelf.iter().map(|r| r.1).sum::<u64>() + charge <= plan.hold_bytes
         } else {
             shelf.len() < KEEP
         };
@@ -505,7 +554,7 @@ pub(super) fn run(p: &Arc<Pending>) {
 }
 
 pub(super) fn take(p: &Pending) -> Option<HostPipeline> {
-    let slot = p.ahead.as_ref()?;
+    let slot = p.ahead.get()?;
     let h = slot
         .value
         .lock()
@@ -540,7 +589,7 @@ pub(in crate::pipeline) fn save() {
             let mut shelf = p.shelf.lock().unwrap_or_else(|e| e.into_inner());
             let n = super::adaptive::cut(level, shelf.len());
             shelf.sort_by_key(|(item, charge)| {
-                let recipe = item.ahead.as_ref().and_then(|s| p.catalog.get(s.rank));
+                let recipe = item.ahead.get().and_then(|s| p.catalog.get(s.rank));
                 recipe.map_or(0, |r| {
                     super::adaptive::value(r.phase, r.cost, *charge, super::adaptive::lanes() == 1)
                 })
@@ -557,7 +606,7 @@ pub(in crate::pipeline) fn save() {
             std::mem::take(&mut *p.shelf.lock().unwrap_or_else(|e| e.into_inner()))
         };
         for (item, _) in retained {
-            if let Some(s) = &item.ahead {
+            if let Some(s) = item.ahead.get() {
                 let value = s.value.lock().unwrap_or_else(|e| e.into_inner()).take();
                 if value.is_some() && crate::f2::on() {
                     crate::f2::emit(

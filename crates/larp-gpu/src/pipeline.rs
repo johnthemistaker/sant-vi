@@ -699,6 +699,20 @@ pub(crate) fn bound(this: This) {
     }
 }
 
+/// The front retained the COM reference before writing SET_PIPELINE.
+/// No draw, title address or pointer to a recording is sent to the worker.
+pub(crate) fn recorded_bind(this: This) {
+    // SAFETY: the front owns a live COM reference. Check its table
+    // before accessing the private Pipeline layout.
+    if !this.is_null() && make::ahead::hints_enabled()
+        && unsafe { &*this }.table() == FUNCTIONS.0.as_ptr() {
+        let p = pipeline(this);
+        if !p.builder {
+            make::ahead::bind_hint(&p.host);
+        }
+    }
+}
+
 /// The host pipeline of a title pipeline; `None` if one of its shaders does
 /// not translate, the host refuses it, or it is still being made (its first
 /// use starts that, see [`make`]).
