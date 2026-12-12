@@ -339,6 +339,8 @@ impl Shader {
     #[cold]
     #[inline(never)]
     fn unreplaced_translated_slow(&self) -> Option<&Translated> {
+        // This driver rejection fallback never asks for another translation.
+        let _gate = self.translation_gate.lock().unwrap_or_else(|e| e.into_inner());
         timed(&self.unreplaced, || {
             if self.container.is_empty() {
                 return None;
@@ -381,9 +383,8 @@ impl Shader {
     #[inline(never)]
     fn quad_translated_slow(&self) -> Option<&Translated> {
         // The quad path may acquire the base gate, never vice versa.
-        let _gate = self.quad_gate.lock().unwrap_or_else(|e| e.into_inner());
-        timed(
-            &self.quad,
+        quad_once(
+            &self.quad_gate, &self.quad,
             || {
                 if self.stage != "pixel" || self.translated()?.replaced {
                     if self.stage == "pixel" {
@@ -426,6 +427,11 @@ impl Shader {
     }
 }
 
+fn quad_once<'a, T>(gate: &Mutex<()>, cell: &'a OnceLock<Option<T>>, init: impl FnOnce() -> Option<T>) -> Option<&'a T> {
+    let _gate = gate.lock().unwrap_or_else(|e| e.into_inner());
+    timed(cell,init)
+}
+
 /// The time taken to have a shader's translation (or its quad mask
 /// variant's), in ns since the start: by the thread that made it (with the
 /// cache's read and the console program's parse; a variant's includes its
@@ -436,7 +442,7 @@ pub(crate) static TRANSLATION_NS: [std::sync::atomic::AtomicU64; 2] =
 
 /// `cell`'s translation, made by `init` on first use, its time counted in
 /// [`TRANSLATION_NS`] unless it was there already.
-fn timed(cell: &OnceLock<Option<Translated>>, init: impl FnOnce() -> Option<Translated>) -> Option<&Translated> {
+fn timed<T>(cell: &OnceLock<Option<T>>, init: impl FnOnce() -> Option<T>) -> Option<&T> {
     if let Some(t) = cell.get() {
         return t.as_ref();
     }

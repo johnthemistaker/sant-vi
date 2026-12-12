@@ -739,8 +739,33 @@ mod tests {
     }
 
     #[test]
-    fn failed_speculative_translation_is_retryable_and_demand_failure_is_final() {
+    fn shared_quad_translation_is_single_flight() {
+        use std::sync::atomic::AtomicUsize;
         let cell = OnceLock::new();
+        let gate = Mutex::new(());
+        let calls=AtomicUsize::new(0);
+        let barrier=std::sync::Barrier::new(6);
+        std::thread::scope(|s| {
+            for i in 0..6 {
+                let execute = || super::super::super::quad_once(&gate,&cell,||{
+                    calls.fetch_add(1,Ordering::SeqCst);
+                    std::thread::sleep(Duration::from_millis(5));
+                    Some(72u32)
+                });
+                let fence=&barrier;
+                s.spawn(move ||{
+                    fence.wait();
+                    let result=if i<4 {probe(execute)} else {execute()};
+                    assert_eq!(result,Some(&72));
+                });
+            }
+        });
+        assert_eq!(calls.load(Ordering::SeqCst),1);
+    }
+
+    #[test]
+    fn failed_speculative_translation_is_retryable_and_demand_failure_is_final() {
+        let cell: OnceLock<Option<u32>> = OnceLock::new();
         assert!(probe(|| super::super::super::timed(&cell, || None)).is_none());
         assert!(cell.get().is_none());
         assert!(!probing());

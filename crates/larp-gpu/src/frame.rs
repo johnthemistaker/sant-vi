@@ -322,13 +322,44 @@ fn sant_interval_roundtrip_after_resets() {
 #[test]
 fn event_ceiling_reconciles_b40_and_preserves_slower_requests(){
     for rate in [30,40,60]{
-        for frame in [0,1,2,77,78,20068]{
-            let _=frame;
-            assert_eq!(resolved_interval(16667,rate).as_micros(),match rate{30=>33333,40=>25000,_=>16667});
-            assert_eq!(resolved_interval(50000,rate).as_micros(),50000);
-        }
+        assert_eq!(resolved_interval(16667,rate).as_micros(),match rate{30=>33333,40=>25000,_=>16667});
+        assert_eq!(resolved_interval(50000,rate).as_micros(),50000);
     }
     assert_eq!(resolved_interval(16667,0).as_micros(),16667);
     assert_eq!(resolved_interval(0,40).as_micros(),25000);
     assert_eq!(resolved_interval(33333,40).as_micros(),33333);
+}
+
+#[cfg(test)]
+#[test]
+#[ignore="separate process per event cadence"]
+fn profile_clock_events() {
+    let rate=pacing_rate();
+    let period=match rate { 30=>33333,40=>25000,60=>16667,_=>panic!("profile") };
+    // Use non-origin events on the actual clock, without initializing
+    // title, reflex, watchdog or presentation. Include a real timeout,
+    // five resets, a slow cutscene and a deliberately missed interval.
+    let kind=if ORIGIN == 0 {1} else {0};
+    let mut token=321u64;
+    let device=std::ptr::null();
+    for (round,ask) in [16667,16667,50000,16667,16667].into_iter().enumerate() {
+        let before=last(kind).load(Ordering::Relaxed);
+        assert_eq!(set_interval(device,device,ask,1,0),S_OK);
+        assert_eq!(clock_interval().as_micros(), u128::from(ask.max(period)));
+        assert_eq!(wait(device,kind,0,std::ptr::null(),0,&mut token),TIMEOUT);
+        assert_eq!(last(kind).load(Ordering::Relaxed),before);
+        let start=Instant::now();
+        for _ in 0..5 {
+            assert_eq!(wait(device,kind,500,std::ptr::null(),0,&mut token),S_OK);
+        }
+        let us=start.elapsed().as_micros();
+        assert_eq!(token,321);
+        let latest=last(kind).load(Ordering::Relaxed);
+        assert!(latest>=before+5);
+        let step=clock_interval();
+        std::thread::sleep(step*2);
+        assert_eq!(wait(device,kind,500,std::ptr::null(),0,&mut token),S_OK);
+        assert!(last(kind).load(Ordering::Relaxed)>latest);
+        println!("EVENT rate={rate} round={round} ask={ask} period={} elapsed_us={us} ticks={}",step.as_micros(),latest-before);
+    }
 }
