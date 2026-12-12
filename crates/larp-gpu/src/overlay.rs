@@ -16,6 +16,7 @@
 //! uploaded by its own worker, so a present only records the copy.
 
 mod font;
+mod sant;
 pub mod perf;
 
 use std::sync::{Mutex, OnceLock};
@@ -35,6 +36,8 @@ pub enum Tone {
     Now,
     /// "Takes effect at the next start".
     Later,
+    /// A control or mode shown as a filled keycap.
+    Key,
     /// A colour of its own (the performance panel's memory pools).
     Rgb([u8; 3]),
 }
@@ -43,6 +46,14 @@ pub enum Tone {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Band {
     Plain,
+    /// The Sant-VI performance display.
+    Masthead { compact: bool },
+    /// Settings layout, with the scroll range in list coordinates.
+    Tabs { active: usize, first: usize, selected: usize, total: usize },
+    Option(TableFill),
+    Detail,
+    Section,
+    Pool { share: u16, colour: [u8; 3] },
     /// The panel's title row.
     Title,
     /// The row the cursor is on.
@@ -66,7 +77,14 @@ pub enum Band {
     Meter { parts: Vec<(u16, [u8; 3])>, mark: Option<u16>, thick: u8 },
 }
 
-/// Text at a column of the panel's grid.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum TableFill {
+    Plain,
+    Focus,
+    Input,
+}
+
+/// Text in reading order. Only the legacy banner uses grid columns.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Span {
     pub column: u16,
@@ -80,12 +98,17 @@ pub struct Row {
     pub spans: Vec<Span>,
 }
 
-/// A panel: rows of spans on a grid `columns` characters wide (what is
-/// past the edge is cut).
+/// A panel of rows. The banner uses `columns`, Sant-VI measures text in pixels.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Panel {
     pub columns: u16,
     pub rows: Vec<Row>,
+}
+
+impl Panel {
+    fn sant(&self) -> bool {
+        matches!(self.rows.first().map(|r| &r.band), Some(Band::Masthead { .. } | Band::Tabs { .. }))
+    }
 }
 
 /// A place a panel is drawn at, each with a panel of its own: the middle
@@ -98,7 +121,8 @@ enum Place {
     Top = 2,
 }
 
-const PLACES: [Place; 3] = [Place::Middle, Place::Corner, Place::Top];
+// The interactive menu owns the foreground when it and the corner HUD overlap.
+const PLACES: [Place; 3] = [Place::Corner, Place::Middle, Place::Top];
 
 /// A place's panel: whether it shows, and the panel with its number (one
 /// more at each show, over all places).
@@ -189,6 +213,8 @@ const MARGIN: u32 = 20;
 struct Look {
     /// Pixels of the picture for one before scaling; need not be whole.
     scale: f32,
+    /// Use a second column for performance data on short outputs.
+    wide: bool,
     /// Around the rows, and between the panel's sides and its text.
     margin: u32,
     /// A plain row's height.
@@ -198,14 +224,17 @@ struct Look {
 }
 
 impl Look {
-    /// The settings menu's, at a whole scale.
-    fn menu(scale: u32) -> Look {
-        Look { scale: scale as f32, margin: MARGIN, row: ROW_H, border: true }
+    fn menu(scale: f32) -> Look {
+        Look { scale, wide: false, margin: MARGIN, row: ROW_H, border: true }
     }
 
     /// The corner and top banner panels: closer set, with a crisp launcher card border.
     fn corner(scale: f32) -> Look {
-        Look { scale, margin: 12, row: 22, border: true }
+        Look { scale, wide: false, margin: 12, row: 22, border: true }
+    }
+
+    fn perf(scale: f32) -> Look {
+        Self::corner(scale)
     }
 
     /// A length before scaling, in the picture's pixels.
@@ -214,10 +243,8 @@ impl Look {
     }
 }
 
-/// Theme palette for all in-game overlays (F9 performance HUD, F10 settings
-/// menu, and pipeline compilation banner). Mirrors the VODKA launcher's CSS
-/// design tokens (`launcher/src/theme.css`), defaulting to **Ember** (dark
-/// volcanic charcoal & orange) and overridable via `LARP_OVERLAY_THEME`.
+/// The in-game palettes. Explicit `LARP_OVERLAY_THEME` values override the
+/// menus' default Sant-VI palette and the pipeline banner's Ember default.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 struct OverlayPalette {
     bg: [u8; 3],
@@ -251,6 +278,22 @@ fn parse_hex_rgb(value: &str) -> Option<[u8; 3]> {
 }
 
 impl OverlayPalette {
+    const SANT: Self = Self {
+        bg: [13, 20, 34],
+        bg_elevated: [21, 32, 51],
+        surface: [31, 47, 68],
+        surface_hover: [45, 64, 86],
+        border: [44, 58, 78],
+        border_strong: [70, 89, 110],
+        fg: [250, 247, 237],
+        fg_muted: [184, 199, 216],
+        fg_subtle: [141, 163, 185],
+        accent: [255, 139, 98],
+        ok: [106, 228, 202],
+        warn: [255, 205, 116],
+        danger: [255, 127, 137],
+    };
+
     const EMBER: Self = Self {
         bg: [0x0c, 0x0b, 0x0a],
         bg_elevated: [0x14, 0x12, 0x10],
@@ -402,47 +445,31 @@ impl OverlayPalette {
     }
 }
 
-fn palette() -> &'static OverlayPalette {
-    static PALETTE: OnceLock<OverlayPalette> = OnceLock::new();
-    PALETTE.get_or_init(|| {
-        std::env::var("LARP_OVERLAY_THEME")
-            .ok()
-            .filter(|s| !s.trim().is_empty())
-            .map(|s| OverlayPalette::parse(&s))
-            .unwrap_or(OverlayPalette::EMBER)
-    })
+fn palette(sant: bool) -> &'static OverlayPalette {
+    static OVERRIDE: OnceLock<Option<OverlayPalette>> = OnceLock::new();
+    OVERRIDE
+        .get_or_init(|| {
+            std::env::var("LARP_OVERLAY_THEME")
+                .ok()
+                .filter(|s| !s.trim().is_empty())
+                .map(|s| OverlayPalette::parse(&s))
+        })
+        .as_ref()
+        .unwrap_or(if sant { &OverlayPalette::SANT } else { &OverlayPalette::EMBER })
 }
 
 pub(crate) fn accent_rgb() -> [u8; 3] {
-    palette().accent
+    palette(false).accent
 }
 
-pub(crate) fn ok_rgb() -> [u8; 3] {
-    palette().ok
-}
-
-pub(crate) fn free_rgb() -> [u8; 3] {
-    palette().border_strong
-}
-
-pub(crate) fn other_rgb() -> [u8; 3] {
-    palette().fg_subtle
-}
-
-pub(crate) fn unnamed_rgb() -> [u8; 3] {
-    palette().surface_hover
-}
-
-fn tone(t: Tone) -> [u8; 3] {
-    let p = palette();
+fn tone(t: Tone, p: &OverlayPalette) -> [u8; 3] {
     match t {
         Tone::Heading => p.fg,
         Tone::Text => p.text(),
         Tone::Dim => p.fg_muted,
-        Tone::Value => p.accent,
-        Tone::Fixed => p.warn,
+        Tone::Value | Tone::Key => p.accent,
+        Tone::Fixed | Tone::Later => p.warn,
         Tone::Now => p.ok,
-        Tone::Later => p.warn,
         Tone::Rgb(colour) => colour,
     }
 }
@@ -450,9 +477,12 @@ fn tone(t: Tone) -> [u8; 3] {
 fn row_height(band: &Band, look: &Look) -> u32 {
     match band {
         Band::Title => TITLE_H,
+        Band::Masthead { .. } | Band::Tabs { .. } | Band::Option(_) | Band::Detail => unreachable!(),
+        Band::Section => look.row + 6,
         Band::Rule => RULE_H,
         Band::Bars(_) | Band::Head => 2 * look.row,
         Band::Meter { thick, .. } => u32::from(*thick) + 3,
+        Band::Pool { .. } => GLYPH_H,
         Band::Plain | Band::Selected => look.row,
     }
 }
@@ -460,25 +490,57 @@ fn row_height(band: &Band, look: &Look) -> u32 {
 /// Where the first row starts before scaling: a title row against the
 /// border, any other a margin below it.
 fn top(panel: &Panel, look: &Look) -> u32 {
-    if panel.rows.first().is_some_and(|r| r.band == Band::Title) { 1 } else { look.margin }
+    if panel.rows.first().is_some_and(|r| r.band == Band::Title) {
+        1
+    } else {
+        look.margin
+    }
 }
 
 /// The panel's size in pixels before scaling.
 fn size(panel: &Panel, look: &Look) -> (u32, u32) {
+    if panel.sant() {
+        return sant::size(panel, look);
+    }
     let width = 2 * look.margin + u32::from(panel.columns) * CELL_W;
     let height = top(panel, look) + look.margin + panel.rows.iter().map(|r| row_height(&r.band, look)).sum::<u32>();
     (width, height)
 }
 
-/// The largest whole scale at which the menu's panel fits the output, from
-/// one for each 1080 rows of it; 0 if it does not fit at 1.
-fn scale(panel: &Panel, width: u32, height: u32) -> u32 {
-    let (w, h) = size(panel, &Look::menu(1));
-    let mut s = (height / 1080).max(1);
-    while s > 0 && (w * s > width || h * s > height) {
-        s -= 1;
+/// Fit the available output in eighths of a pixel, with a minimum readable
+/// size. The same layout is used at every scale so focus never moves.
+fn fit(
+    panel: &Panel,
+    (width, height): (u32, u32),
+    preferred: f32,
+    minimum: u32,
+    inset: u32,
+    look_at: impl Fn(f32) -> Look,
+) -> Option<Look> {
+    let desired = (preferred * 8.0).floor() as u32;
+    (minimum..=desired).rev().find_map(|step| {
+        let look = look_at(step as f32 / 8.0);
+        let (w, h) = size(panel, &look);
+        (look.px(w + 2 * inset) <= width && look.px(h + 2 * inset) <= height).then_some(look)
+    })
+}
+
+fn menu_look(panel: &Panel, width: u32, height: u32) -> Option<Look> {
+    if panel.sant() {
+        return sant::fit(panel, width, height, (height as f32 / 1080.0).clamp(1.0, 4.0), 12);
     }
-    s
+    let preferred = (height as f32 / 1080.0).clamp(1.0, 4.0);
+    fit(panel, (width, height), preferred, 5, 12, Look::menu)
+}
+
+const CORNER_INSET: u32 = 16;
+
+fn corner_look(panel: &Panel, width: u32, height: u32, scale: f32) -> Option<Look> {
+    if panel.sant() {
+        sant::fit(panel, width, height, scale / 0.75, CORNER_INSET)
+    } else {
+        fit(panel, (width, height), scale, (scale * 8.0).round() as u32, CORNER_INSET, Look::corner)
+    }
 }
 
 /// A panel drawn: `width` x `height` pixels, RGB, rows top to bottom.
@@ -494,11 +556,15 @@ pub(crate) struct Picture {
 /// text keeps its shape at a scale that is not whole; at a whole scale
 /// every pixel is covered wholly or not at all.
 fn raster(panel: &Panel, look: Look) -> Picture {
-    let p = palette();
+    if panel.sant() {
+        return sant::raster(panel, look);
+    }
+    let p = palette(false);
     let (w, h) = size(panel, &look);
     let px = |v: u32| look.px(v);
     let (width, height) = (px(w).max(1), px(h).max(1));
     let one = px(1).max(1);
+    let x_col = |col: u16| px(look.margin + u32::from(col) * CELL_W);
     let mut pixels = vec![p.bg; (width * height) as usize];
     let mut fill = |x0: u32, y0: u32, x1: u32, y1: u32, colour: [u8; 3]| {
         let (x0, x1) = (x0.min(width), x1.min(width));
@@ -523,6 +589,12 @@ fn raster(panel: &Panel, look: Look) -> Picture {
         let rh = row_height(&row.band, &look);
         let (y0, y1) = (px(y), px(y + rh));
         match &row.band {
+            Band::Masthead { .. } | Band::Tabs { .. } | Band::Option(_) | Band::Detail | Band::Pool { .. } => unreachable!(),
+            Band::Section => {
+                let left = px(look.margin / 2);
+                fill(left, y0 + px(3), width - left, y1 - px(2), p.surface);
+                fill(left, y0 + px(3), left + one, y1 - px(2), p.accent);
+            }
             Band::Title => {
                 fill(one, y0, width - one, y1, p.bg_elevated);
                 fill(one, y1.saturating_sub(one), width - one, y1, p.border);
@@ -538,17 +610,17 @@ fn raster(panel: &Panel, look: Look) -> Picture {
                 fill(px(look.margin), line, width - px(look.margin), line + one, p.border);
             }
             Band::Bars(bars) => {
-                // A baseline, and the bars standing on it in slots of three
-                // (two of bar, one of gap) before scaling.
+                // One pixel between bars before scaling.
                 let (left, right) = (look.margin, w - look.margin);
+                let stride = 3;
                 let base = y + rh - 1;
                 fill(px(left), px(base), px(right), y1, p.border);
-                let shown = bars.len().min(((right - left) / 3) as usize);
-                let mut x = right - shown as u32 * 3;
+                let shown = bars.len().min(((right - left) / stride) as usize);
+                let mut x = right - shown as u32 * stride;
                 for &(tall, tone_of) in &bars[bars.len() - shown..] {
                     let bar = (u32::from(tall) * (rh - 2) / 255).max(u32::from(tall > 0));
-                    fill(px(x), px(base - bar), px(x + 2), px(base), tone(tone_of));
-                    x += 3;
+                    fill(px(x), px(base - bar), px(x + stride - 1), px(base), tone(tone_of, p));
+                    x += stride;
                 }
                 y += rh;
                 continue;
@@ -585,7 +657,12 @@ fn raster(panel: &Panel, look: Look) -> Picture {
                 (true, _) => (1, first + 14),
                 (false, _) => (1, first),
             };
-            texts.push((u32::from(span.column), at, big, span.text.as_str(), tone(span.tone)));
+            if span.tone == Tone::Key {
+                let left = x_col(span.column).saturating_sub(px(4));
+                let right = x_col(span.column + span.text.chars().count() as u16) + px(4);
+                fill(left, px(at.saturating_sub(3)), right, px(at + GLYPH_H + 1), p.surface_hover);
+            }
+            texts.push((u32::from(span.column), at, big, span.text.as_str(), tone(span.tone, p)));
         }
         y += rh;
     }
@@ -752,7 +829,7 @@ mod copy {
     use windows::Win32::Graphics::Direct3D12::*;
     use windows::Win32::Graphics::Dxgi::Common::*;
 
-    use super::{Look, PLACES, Panel, Picture, Place, SLOTS, Texel, encode, perf, picture, raster, scale, size};
+    use super::{CORNER_INSET, PLACES, Panel, Picture, Place, SLOTS, Texel, corner_look, encode, menu_look, perf, picture, raster};
 
     /// A place's drawn panel: an upload buffer laid out as a texture of the
     /// back buffer's format, for one output, and the number of the panel in
@@ -772,9 +849,6 @@ mod copy {
         footprint: D3D12_PLACED_SUBRESOURCE_FOOTPRINT,
         inset: u32,
     }
-
-    /// Between the corner's panel and the output's edges, before scaling.
-    const CORNER_INSET: u32 = 16;
 
     /// The scale the corner's panel is drawn at: the monitor's scale for
     /// text (its DPI over 96) times how much the picture is stretched into
@@ -799,12 +873,6 @@ mod copy {
             DXGI_FORMAT_R16G16B16A16_FLOAT => Texel::Rgba16f,
             _ => return None,
         })
-    }
-
-    fn corner_look(panel: &Panel, width: u32, height: u32) -> Option<Look> {
-        let look = Look::corner(corner_scale(height));
-        let (w, h) = size(panel, &look);
-        (look.px(w + 2 * CORNER_INSET) <= width && look.px(h + 2 * CORNER_INSET) <= height).then_some(look)
     }
 
     fn prepare(
@@ -834,7 +902,7 @@ mod copy {
 
     pub(super) fn prepare_corner(panel: &Panel, (width, height, format): CornerOutput) -> Option<Prepared> {
         let host = crate::host::host()?;
-        let look = corner_look(panel, width, height)?;
+        let look = corner_look(panel, width, height, corner_scale(height))?;
         let picture = raster(panel, look);
         prepare(host, &picture, format, texel(format)?, look.px(CORNER_INSET))
     }
@@ -884,11 +952,8 @@ mod copy {
         }
         let d = drawn.get_or_insert_with(|| Drawn { output, panel: None, number: 0 });
         let look_of = |panel: &Panel| match place {
-            Place::Middle => {
-                let s = scale(panel, width, height);
-                (s > 0).then(|| Look::menu(s))
-            }
-            Place::Corner | Place::Top => corner_look(panel, width, height),
+            Place::Middle => menu_look(panel, width, height),
+            Place::Corner | Place::Top => corner_look(panel, width, height, corner_scale(height)),
         };
         if let Some((number, picture, look)) = picture(place, d.number, look_of) {
             let inset = if place == Place::Middle { 0 } else { look.px(CORNER_INSET) };

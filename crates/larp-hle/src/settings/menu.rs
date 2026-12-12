@@ -7,13 +7,17 @@
 
 use std::time::{Duration, Instant};
 
-use larp_game::settings::{Page, Target, When};
-use larp_gpu::overlay::{self, Band, Panel, Row, Span, Tone};
+use larp_game::settings::{Page, Setting, Target, When};
+use larp_gpu::overlay::{self, Tone};
 
 use crate::modules::gameinput::mnk;
 use crate::vehicle::AutoCenterMode;
 
-use super::{Pick, QUEUED, State, file, save, state};
+use super::{Pick, QUEUED, State, save, state};
+
+mod view;
+mod pt;
+use view::{Detail, Mode, OptionRow, VISIBLE, View};
 
 /// The menu's actions, as bits of what is held.
 pub const UP: u32 = 1;
@@ -32,17 +36,6 @@ const DIRECTIONS: u32 = UP | DOWN | LEFT | RIGHT;
 /// A direction held repeats after this, then this often.
 const REPEAT_AFTER: Duration = Duration::from_millis(350);
 const REPEAT_EVERY: Duration = Duration::from_millis(90);
-
-const COLUMNS: u16 = 76;
-/// Options shown at once; the list scrolls past them.
-const VISIBLE: usize = 14;
-const LABEL_AT: u16 = 2;
-const VALUE_AT: u16 = 34;
-const WHEN_AT: u16 = 60;
-/// Rows of the selected option's description.
-const ABOUT_ROWS: usize = 2;
-/// Rows of when its change takes effect.
-const EFFECT_ROWS: usize = 2;
 
 const PAGES: [Page; 2] = [Page::Picture, Page::Untested];
 const CONTROLS_PAGE: usize = 2;
@@ -191,6 +184,7 @@ pub fn input_with_keys(held: u32, anything: bool, raw_vks: &[u8]) -> bool {
                 rb.wait_release = false;
                 s.menu.rebind = Some(rb);
                 mnk::set_capturing_rebind(true);
+                show(s);
             }
             s.menu.held = held;
             return true;
@@ -210,25 +204,25 @@ pub fn input_with_keys(held: u32, anything: bool, raw_vks: &[u8]) -> bool {
             s.menu.rebind_swallow = true;
             let meta = mnk::CONTROLS[rb.control_idx];
             if vk == 0x1B /* Esc */ {
-                s.menu.note = Some("Rebind cancelled.".to_owned());
+                s.menu.note = Some("Alteração de tecla cancelada.".to_owned());
             } else if vk == 0x2E /* Delete */ {
                 s.menu.note = Some(match mnk::set_binding(meta.key, None) {
                     Ok(path) => format!(
-                        "Cleared {} (saved {}).",
-                        meta.label,
+                        "Vínculo removido para {} (salvo em {}).",
+                        binding_label(meta.key, meta.label),
                         path.file_name().and_then(|n| n.to_str()).unwrap_or("bindings.ini")
                     ),
-                    Err(e) => format!("Cleared {}, could not save ({e}).", meta.label),
+                    Err(e) => format!("Vínculo de {} removido, mas falha ao salvar ({e}).", binding_label(meta.key, meta.label)),
                 });
             } else {
                 let name = mnk::vk_name(vk);
                 s.menu.note = Some(match mnk::set_binding(meta.key, Some(vk)) {
                     Ok(path) => format!(
-                        "Bound {} -> {name} ({}).",
-                        meta.label,
+                        "{} vinculada a {name} ({}).",
+                        binding_label(meta.key, meta.label),
                         path.file_name().and_then(|n| n.to_str()).unwrap_or("bindings.ini")
                     ),
-                    Err(e) => format!("Could not bind {} -> {name} ({e}).", meta.label),
+                    Err(e) => format!("Falha ao vincular {} a {name} ({e}).", binding_label(meta.key, meta.label)),
                 });
             }
             show(s);
@@ -445,14 +439,14 @@ fn apply_control_choice(s: &mut State, row: ControlRow, idx: usize) {
         ControlRow::PromptStyle => {
             let mode = mnk::PromptMode::ALL.get(idx).copied().unwrap_or_default();
             mnk::set_prompt_mode(mode).map(|p| {
-                format!("Prompts -> {} (next start, {})", mode.as_str(), file_label(&p))
+                format!("Ícones: {} (próxima inicialização, {})", mode.as_str(), file_label(&p))
             })
         }
         ControlRow::Bind(_) | ControlRow::ResetDefaults => return,
     };
     s.menu.note = Some(match res {
         Ok(msg) => msg,
-        Err(e) => format!("Could not save bindings.ini ({e})."),
+        Err(e) => format!("Falha ao salvar bindings.ini ({e})."),
     });
 }
 
@@ -487,7 +481,7 @@ fn act_on_controls(s: &mut State, act: u32) {
         s.menu.page = (s.menu.page + 1) % PAGE_COUNT;
     } else if act & CONFIRM != 0 {
         if !mnk::enabled() {
-            s.menu.note = Some("Mouse & Keyboard inactive (check Enabled=1 or bindings.ini syntax).".to_owned());
+            s.menu.note = Some("Mouse e teclado inativos. Confira Enabled=1 e a sintaxe de bindings.ini.".to_owned());
             return;
         }
         match row {
@@ -498,10 +492,10 @@ fn act_on_controls(s: &mut State, act: u32) {
             ControlRow::ResetDefaults => {
                 s.menu.note = Some(match mnk::reset_defaults() {
                     Ok(p) => format!(
-                        "Reset controls to defaults ({}).",
+                        "Controles padrão restaurados ({}).",
                         p.file_name().and_then(|n| n.to_str()).unwrap_or("bindings.ini")
                     ),
-                    Err(e) => format!("Could not reset bindings.ini ({e})."),
+                    Err(e) => format!("Falha ao restaurar bindings.ini ({e})."),
                 });
             }
             _ => s.menu.edit = Some(control_current_idx(row)),
@@ -560,7 +554,7 @@ fn act_on(s: &mut State, act: u32) {
         match s.opts[o].def.env.filter(|_| s.opts[o].env.is_some()) {
             Some(var) => {
                 s.menu.note = Some(format!(
-                    "Fixed by {var} in the environment: not changed here."
+                    "Valor fixado pela variável de ambiente {var}."
                 ))
             }
             None => s.menu.edit = Some(index(s.opts[o].wanted)),
@@ -617,351 +611,407 @@ fn change(s: &mut State, o: usize, to: Pick) {
     );
 }
 
-fn wrap(text: &str, width: usize) -> Vec<String> {
-    let mut lines = vec![String::new()];
-    for word in text.split_whitespace() {
-        let line = lines.last_mut().expect("one line at least");
-        if !line.is_empty() && line.len() + 1 + word.len() > width {
-            lines.push(word.to_owned());
-        } else {
-            if !line.is_empty() {
-                line.push(' ');
-            }
-            line.push_str(word);
+fn timing(when: When) -> (&'static str, Tone) {
+    match when {
+        When::Now => ("Agora", Tone::Now),
+        When::Reset => ("Agora*", Tone::Now),
+        When::Start(_) => ("Ao iniciar", Tone::Later),
+    }
+}
+
+fn when_help(when: When) -> String {
+    match when {
+        When::Now => "Entra em vigor imediatamente.".into(),
+        When::Reset => "* Entra em vigor imediatamente. O jogo recria os recursos do renderizador.".into(),
+        When::Start(why) => {
+            let why = match why {
+                "the title makes its window and back buffers at this size once, at start" => "o jogo cria a janela e os buffers de apresentação nessa resolução na inicialização",
+                "the title queries HDR capability once at startup" => "o jogo verifica a disponibilidade de HDR na inicialização",
+                "the title's shaders are translated with it once, at start" => "a tradução dos shaders acontece na inicialização",
+                "the title's code is patched for it once, before it runs" => "o código do jogo recebe a alteração antes de iniciar",
+                "no hook of the condition of the settings manager's update" => "a atualização do gerenciador de configurações não foi interceptada",
+                "none of DLSS, FSR and XeSS is there, or no hook of the title's frame reset" => "nenhum de DLSS, FSR e XeSS está disponível ou a reinicialização de quadros não foi interceptada",
+                _ => why,
+            };
+            format!("Entra em vigor na próxima inicialização ({why}).")
         }
     }
-    lines
 }
 
-fn span(column: u16, text: impl Into<String>, tone: Tone) -> Span {
-    Span { column, text: text.into(), tone }
+fn display_value(value: &str) -> String {
+    match value {
+        "on" => "Ligado",
+        "off" => "Desligado",
+        "title" => "Padrão do jogo",
+        "DLSS where the card has it, else FSR" => "DLSS ou FSR",
+        "full" => "Completo",
+        "1 level down" => "1 nível abaixo",
+        "2 levels down" => "2 níveis abaixo",
+        "low" => "Baixa",
+        "medium" => "Média",
+        "high" => "Alta",
+        "ultra" => "Ultra",
+        "boost" => "Boost",
+        "native" => "Nativa",
+        "rcas" => "RCAS",
+        "cas" => "CAS",
+        "dlss" => "DLSS",
+        "xess" => "XeSS",
+        "fsr" => "FSR",
+        "tap" => "Repetir A",
+        "holda" => "Manter A",
+        "click" => "Pressionar LS",
+        "hold" => "Manter LS",
+        "auto" => "Automático",
+        "xbox" => "Xbox",
+        "playstation" => "PlayStation",
+        "keys" => "Teclado",
+        "none" | "(unbound)" => "Sem vínculo",
+        "(off)" => "Inativo",
+        "press Enter" => "Use A ou Enter",
+        "auto (1.5s)" => "Auto (1,5 s)",
+        "borderless" => "Sem bordas",
+        "windowed" => "Em janela",
+        "ultra quality" => "Ultraqualidade",
+        "quality" => "Qualidade",
+        "balanced" => "Equilibrado",
+        "performance" => "Desempenho",
+        "ultra performance" => "Ultradesempenho",
+        _ => {
+            for (prefix, label) in [("title (", "Padrão do jogo"), ("default (", "Padrão")] {
+                if let Some(inner) = value.strip_prefix(prefix).and_then(|v| v.strip_suffix(')')) {
+                    return format!("{label} ({})", display_value(inner));
+                }
+            }
+            if value.contains('.') && value.parse::<f64>().is_ok() {
+                return value.replace('.', ",");
+            }
+            return value.to_owned();
+        }
+    }
+    .to_owned()
 }
 
-fn row(band: Band, spans: Vec<Span>) -> Row {
-    Row { band, spans }
-}
-
-fn rule() -> Row {
-    row(Band::Rule, Vec::new())
-}
-
-fn when_text(when: When) -> (&'static str, Tone) {
-    match when {
-        When::Now => ("now", Tone::Now),
-        When::Reset => ("now, resets", Tone::Now),
-        When::Start(_) => ("next start", Tone::Later),
+fn setting_label(def: &Setting) -> &'static str {
+    match def.key {
+        "resolution" => "Resolução",
+        "display_mode" => "Modo de janela",
+        "frame_rate" => "Limite de FPS",
+        "upscaler" => "Reconstrução de imagem",
+        "upscaler_mode" => "Modo de reconstrução",
+        "upscaler_sharpening" => "Intensidade da nitidez",
+        "upscaler_sharpener" => "Filtro de nitidez DLSS",
+        "frame_generation" => "Geração de quadros",
+        "frame_generator" => "Gerador de quadros",
+        "frame_warp" => "Reflex 2 Frame Warp",
+        "texture_detail" => "Detalhe das texturas",
+        "depth_of_field" => "Profundidade de campo",
+        "first_person" => "Visão em primeira pessoa",
+        "vignette" => "Vinheta",
+        "aim_vignette" => "Vinheta de mira e velocidade",
+        "dark_edges" => "Bordas escuras",
+        "heat_haze" => "Distorção de calor",
+        "draw_scale" => "Distância de desenho",
+        "crowd_density" => "Densidade de pedestres",
+        "traffic_density" => "Densidade de tráfego",
+        "scaling_mode" => "Escala de renderização",
+        "taa" => "Antisserrilhamento temporal",
+        "motion_blur" => "Desfoque de movimento",
+        "motion_blur_limit" => "Limite do desfoque",
+        "motion_blur_scale" => "Intensidade do desfoque",
+        "sync_interval" => "Intervalo de sincronização",
+        _ => pt::experimental(def.key).map_or(def.label, |t| t.0),
     }
 }
 
-fn title_bar(page: usize) -> Row {
-    let mut title = vec![span(1, "Settings", Tone::Heading)];
-    let mut column = 42;
-    for (i, name) in ["Picture", "Untested", "Controls"].iter().enumerate() {
-        let tone = if i == page { Tone::Value } else { Tone::Dim };
-        let text = if i == page {
-            format!("[{name}]")
-        } else {
-            format!(" {name} ")
-        };
-        let width = text.len() as u16 + 1;
-        title.push(span(column, text, tone));
-        column += width;
+fn setting_help(def: &Setting) -> &'static str {
+    match def.key {
+        "resolution" => "Resolução de saída da janela, dos buffers de apresentação e dos alvos que usam esse tamanho. A resolução interna é uma fração da saída.",
+        "display_mode" => "O modo sem bordas ocupa a tela inteira com Direct Flip e permite alternar rapidamente com Alt+Tab. Em janela, você pode mover a janela pela tela. Use Alt+Enter para alternar entre os modos.",
+        "hdr" => "Saída HDR10 (BT.2020 PQ). Requer HDR ativado no Windows para a tela em uso. Usa SDR se o HDR estiver indisponível.",
+        "frame_rate" => "Quadros por segundo que o jogo tenta atingir. Define o intervalo de quadro solicitado e o passo mínimo do relógio do jogo.",
+        "upscaler" => "Por padrão, usa DLSS se a placa for compatível e FSR nas demais. A reconstrução pode usar NVIDIA DLSS ou AMD FSR (FSR 4 nas placas AMD compatíveis, FSR 3.1 nas demais). Desligado usa a reconstrução do jogo, com resolução interna de 2/3 da saída.",
+        "upscaler_mode" => "Escala de cada lado da imagem com DLSS ou FSR: nativa 1,0 (DLAA no DLSS, Native AA no FSR, só Series X e com maior uso de VRAM), Ultraqualidade 0,77, Qualidade 0,667, Equilibrado 0,58, Desempenho 0,5 e Ultradesempenho 0,333. Arredonda para o múltiplo de 16 pixels mais próximo.",
+        "upscaler_sharpening" => "Nitidez da imagem reconstruída (desligada a 1,0). DLSS usa AMD RCAS ou CAS, FSR usa o próprio RCAS e a reconstrução do jogo não aplica esse filtro.",
+        "upscaler_sharpener" => "Filtro de nitidez do DLSS. AMD RCAS reduz halos e ruído (padrão). AMD CAS ajusta o microcontraste. Muda durante o jogo.",
+        "ray_reconstruction" => "Usa DLSS para reduzir ruído em reflexos e sombras com ray tracing. Requer nvngx_dlssd.dll. Os filtros espaciais do jogo são definidos na inicialização.",
+        "frame_generation" => "Insere de um a três quadros entre os quadros do jogo (2x a 4x). FSR suporta 2x. XeSS suporta 2x em NVIDIA/AMD e até 4x em Intel Arc. Requer reconstrução com DLSS, FSR ou XeSS.",
+        "frame_generator" => "O padrão prioriza DLSS e usa FSR se DLSS não estiver disponível. Gera quadros com NVIDIA DLSS (Streamline, RTX 40/50 ou MFG-Unlocker), AMD FSR (2x em qualquer placa) ou Intel XeSS (2x em NVIDIA/AMD, 2x a 4x em Intel Arc). XeSS requer libxess_fg.dll e libxell.dll em xess\\ ao lado de vodka.exe. A seleção do XeSS entra em vigor ao reiniciar.",
+        "reflex" => "Em placas NVIDIA, o driver adia o início de cada quadro até a GPU poder processá-lo, reduzindo o atraso dos comandos. Boost também mantém a GPU no clock mais alto.",
+        "frame_warp" => "Experimental. Reflex 2 Frame Warp requer nvngx_latewarp.dll em dlss/ ou streamline/. Ajusta o quadro 3D à mira mais recente antes de exibi-lo e preserva o HUD. Funciona melhor em primeira pessoa, com FPS alto e sem geração de quadros. Desligado por padrão.",
+        "texture_detail" => "Usa texturas carregadas um ou dois níveis abaixo dos que o jogo solicita, em qualquer distância. Cada nível a menos poupa cerca de 3/4 da memória das texturas mais próximas. Veja a VRAM no F9.",
+        "depth_of_field" => "Experimental. Desligado remove o desfoque de profundidade de campo e mantém tudo em foco.",
+        "first_person" => "Usa a visão da personagem a pé e ao dirigir. F7 também alterna a opção. Apenas na versão 1.0.2.1 do jogo.",
+        "vignette" => "Experimental. Desligado mantém os cantos claros e deixa o passe final um pouco mais lento.",
+        "aim_vignette" => "Experimental, apenas na versão 1.0.2.1. Desligado remove a vinheta escura ao mirar ou se mover rápido. A exposição permanece como está.",
+        "dark_edges" => "Experimental e parcial. Religue se aparecerem blocos quadrados. Desligado mantém claras as bordas superior, inferior e laterais.",
+        "heat_haze" => "Experimental. Desligado remove a distorção do ar quente e preserva o céu e a atmosfera.",
+        "draw_scale" => "Ajusta as distâncias de detalhe de objetos e vegetação. Abaixo de 100%, descarta mais objetos pequenos para reduzir chamadas de desenho na CPU em tempo real.",
+        "crowd_density" => "Ajusta em tempo real a densidade de pedestres e de eventos de ambiente (0% a 150%) para controlar o custo de IA e desenho na CPU. Versão 1.0.2.1.",
+        "traffic_density" => "Ajusta em tempo real a densidade de veículos em circulação e estacionados (0% a 150%) para controlar o custo de simulação e desenho na CPU. Versão 1.0.2.1.",
+        "scaling_mode" => "Resolução interna do jogo como fração da resolução de saída. DLSS e FSR usam a escala do modo de reconstrução.",
+        "taa" => "Antisserrilhamento temporal do jogo. 0 desliga. Acima de 0 liga. O padrão do jogo é 1.",
+        "motion_blur" => "Controla o desfoque de movimento do jogo.",
+        "motion_blur_limit" => "Limita o comprimento máximo do rastro de desfoque. O padrão do jogo é 16.",
+        "motion_blur_scale" => "Multiplica o comprimento do rastro de desfoque. O padrão do jogo é 1.",
+        "gamma" => "Gamma da imagem. O valor padrão do jogo, 15, equivale a 2,4 (gamma x 0,0533 + 1,6).",
+        "sync_interval" => "Número de atualizações da tela por quadro. Só define o FPS com Limite de FPS em 0.",
+        _ => pt::experimental(def.key).map_or(def.about, |t| t.1),
     }
-    row(Band::Title, title)
 }
 
-fn control_row_view(r: ControlRow) -> (&'static str, String, &'static str, &'static str) {
-    match r {
+fn binding_label(key: &str, label: &'static str) -> &'static str {
+    match key {
+        "MoveUp" => "Avançar / Acelerar",
+        "MoveDown" => "Recuar / Frear",
+        "MoveLeft" => "Mover / Virar à esquerda",
+        "MoveRight" => "Mover / Virar à direita",
+        "Sprint" => "Corrida automática",
+        "RT" => "Atirar / Gatilho direito",
+        "LT" => "Mirar / Gatilho esquerdo",
+        "A" => "Correr / Confirmar (A)",
+        "B" => "Recarregar / Voltar (B)",
+        "X" => "Pular / Golpear (X)",
+        "Y" => "Entrar / Sair do veículo (Y)",
+        "LB" => "Roda de armas (LB)",
+        "RB" => "Cobertura / Tiro no carro",
+        "LS" => "Agachar / Buzinar (LS)",
+        "RS" => "Olhar para trás (RS)",
+        "Focus" => "Foco / Ação especial (LS+RS)",
+        "Menu" => "Pausar / Menu (Start)",
+        "View" => "Câmera / Mapa (View)",
+        "DpadUp" => "Direcional ↑ / Celular",
+        "DpadDown" => "Direcional ↓",
+        "DpadLeft" => "Direcional esquerdo",
+        "DpadRight" => "Direcional direito / Ação",
+        "Handbrake" => "Freio de mão (A)",
+        "AircraftYawLeft" => "Guinada à esquerda (X)",
+        "AircraftYawRight" => "Guinada à direita (B)",
+        "Headlights" => "Faróis",
+        "QuickThrow" => "Arremesso rápido / Detonar",
+        "SwitchShoulder" => "Trocar ombro da câmera",
+        "Dive" => "Mergulhar",
+        "VehicleAim" => "Mirar em veículo",
+        "RightStickMouse" => "Mouse no analógico direito",
+        "LookUp" => "Analógico direito ↑",
+        "LookDown" => "Analógico direito ↓",
+        "LookLeft" => "Analógico direito à esq.",
+        "LookRight" => "Analógico direito à dir.",
+        _ => label,
+    }
+}
+
+fn control_view(r: ControlRow) -> (&'static str, String, &'static str, Tone, &'static str) {
+    let (label, value, about) = match r {
         ControlRow::AimSensitivity => (
-            "Aim sensitivity",
-            format!("{:.4}", mnk::aim_sensitivity()),
-            "now",
-            "1:1 native mouse sensitivity (rad/count). Hotkeys: [ / ] adjust live.",
+            "Sensibilidade de mira",
+            display_value(&format!("{:.4}", mnk::aim_sensitivity())),
+            "Sensibilidade nativa do mouse em 1:1 (rad/contagem). [ e ] ajustam durante o jogo.",
         ),
         ControlRow::StickSensitivity => (
-            "Stick sensitivity",
-            format!("{:.3}", mnk::stick_sensitivity()),
-            "now",
-            "Mouse-to-right-stick speed (used on weapon wheel and Alt RightStickMouse).",
+            "Sensibilidade do analógico",
+            display_value(&format!("{:.3}", mnk::stick_sensitivity())),
+            "Velocidade do mouse ao emular o analógico direito na roda de armas e com Alt (RightStickMouse).",
         ),
         ControlRow::InvertY => (
-            "Invert Y",
-            if mnk::invert_y() { "on" } else { "off" }.to_owned(),
-            "now",
-            "Invert vertical 1:1 mouse aiming.",
+            "Inverter eixo Y",
+            display_value(if mnk::invert_y() { "on" } else { "off" }),
+            "Inverte a mira vertical do mouse em 1:1.",
         ),
         ControlRow::SprintMode => (
-            "Sprint mode",
-            mnk::sprint_mode().as_str().to_owned(),
-            "now",
-            "Optional Auto-Sprint mode: tap (auto-tap A), holda (hold A), click/hold (LS for Standard FPS).",
+            "Modo de corrida",
+            display_value(mnk::sprint_mode().as_str()),
+            "A corrida automática pode repetir ou manter o botão A. As opções do analógico esquerdo (LS) usam o perfil Standard FPS.",
         ),
         ControlRow::KeyboardDriving => (
-            "Keyboard driving",
-            if mnk::keyboard_driving_setting() { "on" } else { "off" }.to_owned(),
-            "now",
-            "W/S gas/brake, Shift/Ctrl lean, Space handbrake (boats keep jump), Q/E aircraft yaw. F5 toggles.",
+            "Dirigir pelo teclado",
+            display_value(if mnk::keyboard_driving_setting() { "on" } else { "off" }),
+            "W/S acelera e freia, Shift/Ctrl inclina, Espaço aciona o freio de mão (pula em barcos) e Q/E faz a guinada no ar. F5 alterna.",
         ),
         ControlRow::VehicleAutoCenter => (
-            "Vehicle auto-center",
+            "Centralizar câmera",
             match mnk::vehicle_auto_center_mode() {
-                AutoCenterMode::Off => "off",
-                AutoCenterMode::Auto => "auto (1.5s)",
-                AutoCenterMode::On => "on",
-            }
-            .to_owned(),
-            if crate::vehicle::auto_center_hook_active() { "now" } else { "next start" },
-            "Vehicle follow camera: auto (1.5s mouse hold), off (never), or on (stock). F8 cycles live.",
+                AutoCenterMode::Off => "Desligado",
+                AutoCenterMode::Auto => "Auto (1,5 s)",
+                AutoCenterMode::On => "Ligado",
+            }.to_owned(),
+            "Câmera de veículos: automático pausa por 1,5 s após mover o mouse, desligado não centraliza e ligado segue o padrão do jogo. F8 alterna.",
         ),
         ControlRow::NativeActions => (
-            "Native PC actions",
-            if mnk::native_actions_enabled() { "on" } else { "off" }.to_owned(),
-            "now",
-            "Surgical GTA VI native controls: wheel weapon switch, H headlights, G quick-throw, X shoulder, Ctrl dive, RMB car aim.",
+            "Ações nativas de PC",
+            display_value(if mnk::native_actions_enabled() { "on" } else { "off" }),
+            "Ações nativas de PC: roda troca arma, H faróis, G arremesso rápido, X troca de ombro, Ctrl mergulho e botão direito mira no carro.",
         ),
         ControlRow::WheelWeaponSwitch => (
-            "Wheel weapon switch",
-            if mnk::wheel_weapon_switch_enabled() { "on" } else { "off" }.to_owned(),
-            "now",
-            "Scroll wheel cycles weapons on foot and items inside Weapon Wheel (Map zoom and Menus unaffected).",
+            "Roda do mouse troca arma",
+            display_value(if mnk::wheel_weapon_switch_enabled() { "on" } else { "off" }),
+            "A roda do mouse alterna armas a pé e itens na roda de armas, preservando o zoom do mapa e os comandos dos menus.",
         ),
         ControlRow::PromptStyle => (
-            "Button prompts",
-            mnk::prompt_mode().as_str().to_owned(),
-            "next start",
-            "On-screen icon style: auto (PC key caps with bindings.ini), keys, xbox, or playstation.",
+            "Ícones dos comandos",
+            display_value(mnk::prompt_mode().as_str()),
+            "Escolha os ícones de teclado, Xbox ou PlayStation. No modo automático, o jogo exibe teclas de PC com bindings.ini.",
         ),
         ControlRow::Bind(i) => {
             let m = mnk::CONTROLS[i];
-            (m.label, mnk::format_binding(m.key), "rebind", m.about)
+            return (binding_label(m.key, m.label), display_value(&mnk::format_binding(m.key)), "Vínculo", Tone::Dim, pt::binding(m.key, m.about));
         }
         ControlRow::ResetDefaults => (
-            "Reset controls to defaults",
-            "press Enter".to_owned(),
-            "now",
-            "Restore all default Mouse & Keyboard settings and bindings in bindings.ini.",
+            "Restaurar controles padrão",
+            display_value("press Enter"),
+            "Restaura os ajustes de mouse e teclado e as teclas padrão em bindings.ini.",
         ),
-    }
+    };
+    let when = if matches!(r, ControlRow::PromptStyle)
+        || matches!(r, ControlRow::VehicleAutoCenter) && !crate::vehicle::auto_center_hook_active()
+    {
+        When::Start("")
+    } else {
+        When::Now
+    };
+    let (timing, tone) = timing(when);
+    (label, value, timing, tone, about)
 }
 
-fn show_controls(s: &State) {
+fn controls_panel(s: &State) -> overlay::Panel {
     let list = control_rows();
     let at = s.menu.cursor[CONTROLS_PAGE].min(list.len().saturating_sub(1));
     let top = s.menu.top[CONTROLS_PAGE];
-    let mut rows = Vec::new();
-    rows.push(title_bar(CONTROLS_PAGE));
-    rows.push(row(
-        Band::Plain,
-        vec![
-            span(1, "Live Mouse & Keyboard (set in-game Controls preset to Classic).", Tone::Dim),
-            span(WHEN_AT + 6, format!("{}/{}", at + 1, list.len()), Tone::Dim),
-        ],
-    ));
-    rows.push(rule());
-
-    for slot in 0..VISIBLE {
-        let Some(&item) = list.get(top + slot) else {
-            rows.push(row(Band::Plain, Vec::new()));
-            continue;
-        };
-        let selected = top + slot == at;
-        let (label, value, when, _) = control_row_view(item);
-        let label_tone = if selected { Tone::Heading } else { Tone::Text };
-        let when_tone = match when {
-            "next start" => Tone::Later,
-            "rebind" => Tone::Dim,
-            _ => Tone::Now,
-        };
-        let mut spans = vec![span(LABEL_AT, label, label_tone)];
-        if selected && s.menu.rebind.is_some() {
-            spans.push(span(VALUE_AT, "[ Press key... ]", Tone::Later));
-            spans.push(span(WHEN_AT, "listening", Tone::Later));
-        } else if let Some(e) = s.menu.edit.filter(|_| selected) {
-            spans.push(span(VALUE_AT, format!("< {} >", control_choice_text(item, e)), Tone::Value));
-            spans.push(span(WHEN_AT, when, when_tone));
+    let mode = match (s.menu.rebind, s.menu.edit) {
+        (Some(Rebind { wait_release: true, .. }), _) => Mode::Release,
+        (Some(_), _) => Mode::Capture,
+        (None, Some(_)) => Mode::Edit,
+        _ => Mode::Browse,
+    };
+    let options = list
+        .iter()
+        .enumerate()
+        .skip(top)
+        .take(VISIBLE)
+        .map(|(i, &item)| {
+            let (label, mut value, mut timing, mut tone, _) = control_view(item);
+            if i == at {
+                match mode {
+                    Mode::Release | Mode::Capture => {
+                        value = if mode == Mode::Release { "Solte o botão" } else { "Pressione a tecla" }.to_owned();
+                        timing = "Captura";
+                        tone = Tone::Later;
+                    }
+                    Mode::Edit => {
+                        let choice = display_value(&control_choice_text(item, s.menu.edit.unwrap()));
+                        value = format!("< {choice} >");
+                    }
+                    Mode::Browse => {}
+                }
+            }
+            OptionRow { label: label.into(), value, timing, tone }
+        })
+        .collect();
+    let selected = list.get(at).copied();
+    let about = selected.map_or("", |item| control_view(item).4);
+    let effect = if s.menu.rebind.is_some() {
+        "Use uma tecla ou um botão do mouse (Mouse1 a Mouse5). Esc cancela. Delete limpa o vínculo.".to_owned()
+    } else if let Some(ControlRow::Bind(i)) = selected {
+        format!("Padrão: {}. Aplica na hora e salva em bindings.ini.", display_value(mnk::CONTROLS[i].default_text))
+    } else {
+        let timing = if selected.is_some_and(|item| control_view(item).3 == Tone::Later) {
+            "Aplica na próxima inicialização"
         } else {
-            spans.push(span(VALUE_AT, value, Tone::Value));
-            spans.push(span(WHEN_AT, when, when_tone));
-        }
-        rows.push(row(if selected { Band::Selected } else { Band::Plain }, spans));
-    }
-
-    rows.push(rule());
-    let about_text = list.get(at).map_or("", |&item| control_row_view(item).3);
-    let mut about = wrap(about_text, (COLUMNS - 2) as usize);
-    about.resize(ABOUT_ROWS, String::new());
-    for line in about.into_iter().take(ABOUT_ROWS) {
-        rows.push(row(Band::Plain, vec![span(1, line, Tone::Text)]));
-    }
-
-    let effect_text = if s.menu.rebind.is_some() {
-        "Press any keyboard key or Mouse1..Mouse5 to bind. Esc cancels; Delete clears.".to_owned()
-    } else if let Some(ControlRow::Bind(i)) = list.get(at).copied() {
-        format!("Default: {}. Applies immediately and saves to bindings.ini.", mnk::CONTROLS[i].default_text)
-    } else {
-        "Applies immediately and saves to bindings.ini. Hotkeys: F5 on-foot, F6 cursor, F8 auto-center, [/] sens.".to_owned()
+            "Aplica na hora"
+        };
+        format!("{timing} e salva em bindings.ini. Atalhos: F5 (a pé), F6 (cursor), F8 (câmera), [ e ] (mira).")
     };
-    let mut effect = wrap(&effect_text, (COLUMNS - 2) as usize);
-    effect.resize(EFFECT_ROWS, String::new());
-    for line in effect.into_iter().take(EFFECT_ROWS) {
-        rows.push(row(
-            Band::Plain,
-            vec![span(1, line, if s.menu.rebind.is_some() { Tone::Later } else { Tone::Now })],
-        ));
-    }
-
     let status = s.menu.note.clone().unwrap_or_else(|| match mnk::bindings_path() {
-        Some(p) => format!("File: {}", p.display()),
-        None => "Inactive: Mouse & Keyboard disabled (LARP_MNK=0, Enabled=0, or invalid bindings.ini).".to_owned(),
+        Some(p) => format!("Arquivo: {}", p.display()),
+        None => "Mouse e teclado inativos (LARP_MNK=0, Enabled=0 ou bindings.ini inválido).".to_owned(),
     });
-    let max_status = (COLUMNS - 2) as usize;
-    let status = if status.chars().count() > max_status {
-        let tail: String = status
-            .chars()
-            .rev()
-            .take(max_status - 3)
-            .collect::<Vec<_>>()
-            .into_iter()
-            .rev()
-            .collect();
-        format!("...{tail}")
-    } else {
-        status
-    };
-    rows.push(row(Band::Plain, vec![span(1, status, Tone::Later)]));
-    rows.push(rule());
-    let hints = if s.menu.rebind.is_some() {
-        "Press key or Mouse1-5   Esc cancel   Delete clear"
-    } else if s.menu.edit.is_some() {
-        "Left/Right choose   A/Enter set   B/Esc cancel"
-    } else {
-        "Up/Down move  Left/Right tab  Enter edit/rebind  Esc close  F10 hide"
-    };
-    rows.push(row(Band::Plain, vec![span(1, hints, Tone::Dim)]));
-    overlay::show(Panel { columns: COLUMNS, rows });
+    view::panel(View {
+        page: CONTROLS_PAGE,
+        banner: "Mouse e teclado · Use o perfil Clássico no jogo",
+        first: top,
+        selected: at,
+        total: list.len(),
+        options,
+        detail: Detail { about, effect, status },
+        mode,
+        action: match selected {
+            Some(ControlRow::Bind(_)) => "Vincular",
+            Some(ControlRow::ResetDefaults) => "Restaurar",
+            _ => "Editar",
+        },
+    })
 }
 
-/// The panel for the menu as it stands, shown from the next present.
-fn show(s: &State) {
-    let page = s.menu.page;
-    if page == CONTROLS_PAGE {
-        show_controls(s);
-        return;
-    }
+fn settings_panel(s: &State, page: usize) -> overlay::Panel {
     let list = on_page(s, page);
     let at = s.menu.cursor[page].min(list.len().saturating_sub(1));
     let top = s.menu.top[page];
-    let mut rows = Vec::new();
-    rows.push(title_bar(page));
-    let about_page = match PAGES[page] {
-        Page::Picture => "Read in the title's code.",
-        Page::Untested => "Read by the title; their effect on this host is not known.",
-    };
-    rows.push(row(
-        Band::Plain,
-        vec![
-            span(1, about_page, Tone::Dim),
-            span(WHEN_AT + 6, format!("{}/{}", at + 1, list.len()), Tone::Dim),
-        ],
-    ));
-    rows.push(rule());
-    for slot in 0..VISIBLE {
-        let Some(&o) = list.get(top + slot) else {
-            rows.push(row(Band::Plain, Vec::new()));
-            continue;
-        };
-        let opt = &s.opts[o];
-        let selected = top + slot == at;
-        let label_tone = if selected { Tone::Heading } else { Tone::Text };
-        let mut spans = vec![span(LABEL_AT, opt.def.label, label_tone)];
-        match (&opt.env, s.menu.edit.filter(|_| selected)) {
-            (Some((text, _)), _) => {
-                spans.push(span(VALUE_AT, text.clone(), Tone::Fixed));
-                spans.push(span(WHEN_AT, "environment", Tone::Fixed));
-            }
-            (None, Some(e)) => {
-                spans.push(span(
-                    VALUE_AT,
-                    format!("< {} >", opt.text(pick(e))),
-                    Tone::Value,
-                ));
-                let (w, t) = when_text(opt.when(s.live));
-                spans.push(span(WHEN_AT, w, t));
-            }
-            (None, None) => {
-                spans.push(span(VALUE_AT, opt.text(opt.wanted), Tone::Value));
-                let (w, t) = when_text(opt.when(s.live));
-                spans.push(span(WHEN_AT, w, t));
-            }
-        }
-        rows.push(row(
-            if selected {
-                Band::Selected
+    let options = list
+        .iter()
+        .enumerate()
+        .skip(top)
+        .take(VISIBLE)
+        .map(|(i, &o)| {
+            let opt = &s.opts[o];
+            let (value, timing, tone) = if let Some((text, _)) = &opt.env {
+                (display_value(text), "Ambiente", Tone::Fixed)
             } else {
-                Band::Plain
-            },
-            spans,
-        ));
-    }
-    rows.push(rule());
+                let (timing, tone) = timing(opt.when(s.live));
+                let value = match s.menu.edit.filter(|_| i == at) {
+                    Some(edit) => format!("< {} >", display_value(&opt.text(pick(edit)))),
+                    None => display_value(&opt.text(opt.wanted)),
+                };
+                (value, timing, tone)
+            };
+            OptionRow { label: setting_label(opt.def).into(), value, timing, tone }
+        })
+        .collect();
     let selected = list.get(at).map(|&o| &s.opts[o]);
-    let mut about = selected.map_or_else(Vec::new, |o| wrap(o.def.about, (COLUMNS - 2) as usize));
-    about.resize(ABOUT_ROWS, String::new());
-    for line in about.into_iter().take(ABOUT_ROWS) {
-        rows.push(row(Band::Plain, vec![span(1, line, Tone::Text)]));
-    }
-    let (effect, effect_tone, state_line) = match selected {
+    let (effect, state_line) = match selected {
         Some(o) => match (&o.env, o.def.env) {
             (Some((text, _)), Some(var)) => (
-                format!("Fixed by {var}={text} in the environment; the file's value is not used."),
-                Tone::Fixed,
+                format!("Valor fixado no ambiente: {var}={text}. O arquivo não tem efeito nesta opção."),
                 String::new(),
             ),
             _ => {
                 let when = o.when(s.live);
-                let tone = if matches!(when, When::Now | When::Reset) {
-                    Tone::Now
-                } else {
-                    Tone::Later
-                };
-                let running = if o.wanted != o.running && !matches!(when, When::Now | When::Reset) {
-                    format!("This run: {}.", o.text(o.running))
+                let running = if o.wanted != o.running && matches!(when, When::Start(_)) {
+                    format!("Em uso nesta execução: {}.", display_value(&o.text(o.running)))
                 } else {
                     super::ours_status(o.def.target)
                 };
-                (file::when(when), tone, running)
+                (when_help(when), running)
             }
         },
-        None => (String::new(), Tone::Dim, String::new()),
+        None => (String::new(), String::new()),
     };
-    let mut effect = wrap(&effect, (COLUMNS - 2) as usize);
-    effect.resize(EFFECT_ROWS, String::new());
-    for line in effect.into_iter().take(EFFECT_ROWS) {
-        rows.push(row(Band::Plain, vec![span(1, line, effect_tone)]));
-    }
-    let line = s.menu.note.clone().unwrap_or(state_line);
-    rows.push(row(Band::Plain, vec![span(1, line, Tone::Later)]));
-    if s.manager.is_none() && selected.is_some_and(|o| o.def.target.in_block()) {
-        let last = rows.len() - 1;
-        rows[last] = row(
-            Band::Plain,
-            vec![span(
-                1,
-                "No hooks for this build: the title's settings are not changed.",
-                Tone::Fixed,
-            )],
-        );
-    }
-    rows.push(rule());
-    let hints = if s.menu.edit.is_some() {
-        "Left/Right choose   A/Enter set   B/Esc cancel"
+    let status = if s.manager.is_none() && selected.is_some_and(|o| o.def.target.in_block()) {
+        "Esta versão não tem hooks para aplicar as configurações do jogo.".to_owned()
     } else {
-        "Up/Down move   Left/Right page   A/Enter change   B/Esc close   F10 hide"
+        s.menu.note.clone().unwrap_or(state_line)
     };
-    rows.push(row(Band::Plain, vec![span(1, hints, Tone::Dim)]));
-    overlay::show(Panel {
-        columns: COLUMNS,
-        rows,
+    view::panel(View {
+        page,
+        banner: match PAGES[page] {
+            Page::Picture => "Ajustes de imagem e renderização",
+            Page::Untested => "O efeito destas opções pode variar neste PC.",
+        },
+        first: top,
+        selected: at,
+        total: list.len(),
+        options,
+        detail: Detail { about: selected.map_or("", |o| setting_help(o.def)), effect, status },
+        mode: if s.menu.edit.is_some() { Mode::Edit } else { Mode::Browse },
+        action: if selected.is_some_and(|o| o.env.is_some()) { "Ver bloqueio" } else { "Editar" },
+    })
+}
+
+/// Publishes a fresh panel from the current selection and edit state.
+fn show(s: &State) {
+    overlay::show(if s.menu.page == CONTROLS_PAGE {
+        controls_panel(s)
+    } else {
+        settings_panel(s, s.menu.page)
     });
 }
 
@@ -969,16 +1019,25 @@ fn show(s: &State) {
 mod tests {
     use super::*;
 
-    /// The screen effects' help texts carry their warnings: each is shown whole in the
-    /// panel's rows for it, and each label fits before the value's column.
     #[test]
-    fn the_screen_effects_help_fits_the_panel() {
+    fn the_screen_effects_keep_their_experimental_warning() {
         for key in ["depth_of_field", "vignette", "aim_vignette", "dark_edges", "heat_haze"] {
             let def = larp_game::settings::SETTINGS.iter().find(|s| s.key == key).expect(key);
-            let about = wrap(def.about, (COLUMNS - 2) as usize);
-            assert!(about.len() <= ABOUT_ROWS, "{key}: {about:?}");
-            assert!(def.about.starts_with("Experimental"), "{key}");
-            assert!(def.label.chars().count() < usize::from(VALUE_AT - LABEL_AT), "{key}");
+            assert!(setting_help(def).starts_with("Experimental"), "{key}");
+        }
+    }
+
+    #[test]
+    fn localized_defaults_and_help() {
+        assert_eq!(display_value("default (borderless)"), "Padrão (Sem bordas)");
+        assert_eq!(display_value("title (medium)"), "Padrão do jogo (Média)");
+        for item in larp_game::settings::SETTINGS {
+            if item.page == Page::Untested && !item.at_launch() && !item.ini_only() {
+                assert!(pt::experimental(item.key).is_some(), "{}", item.key);
+            }
+        }
+        for item in mnk::CONTROLS {
+            assert!(!pt::binding(item.key, "").is_empty(), "{}", item.key);
         }
     }
 }

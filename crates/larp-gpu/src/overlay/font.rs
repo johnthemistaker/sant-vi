@@ -1,4 +1,4 @@
-//! The overlay's font: our own glyphs for the printable ASCII characters,
+//! The overlay's font: our own glyphs for the printable ASCII and Portuguese characters,
 //! five pixels wide and nine high (seven above the baseline, two below
 //! it), drawn here by hand. `#` is a pixel set; rows top to bottom, split
 //! by `/`. [`glyph`] smooths them to ten by eighteen (Scale2x), which
@@ -110,6 +110,62 @@ pub(crate) const HEIGHT: usize = 9;
 /// The glyph of `c` as rows of bits (bit 4 the left column), a box for
 /// what the font does not have.
 fn rows(c: char) -> [u8; HEIGHT] {
+    const ACUTE: [u8; 2] = [0b00010, 0b00100];
+    const GRAVE: [u8; 2] = [0b01000, 0b00100];
+    const CIRCUMFLEX: [u8; 2] = [0b00100, 0b01010];
+    const TILDE: [u8; 2] = [0b01010, 0b10100];
+    const DIAERESIS: [u8; 2] = [0b01010, 0];
+    let accented = match c {
+        'á' => Some(('a', ACUTE)),
+        'Á' => Some(('A', ACUTE)),
+        'é' => Some(('e', ACUTE)),
+        'É' => Some(('E', ACUTE)),
+        'í' => Some(('i', ACUTE)),
+        'Í' => Some(('I', ACUTE)),
+        'ó' => Some(('o', ACUTE)),
+        'Ó' => Some(('O', ACUTE)),
+        'ú' => Some(('u', ACUTE)),
+        'Ú' => Some(('U', ACUTE)),
+        'à' => Some(('a', GRAVE)),
+        'À' => Some(('A', GRAVE)),
+        'â' => Some(('a', CIRCUMFLEX)),
+        'Â' => Some(('A', CIRCUMFLEX)),
+        'ê' => Some(('e', CIRCUMFLEX)),
+        'Ê' => Some(('E', CIRCUMFLEX)),
+        'ô' => Some(('o', CIRCUMFLEX)),
+        'Ô' => Some(('O', CIRCUMFLEX)),
+        'ã' => Some(('a', TILDE)),
+        'Ã' => Some(('A', TILDE)),
+        'õ' => Some(('o', TILDE)),
+        'Õ' => Some(('O', TILDE)),
+        'ü' => Some(('u', DIAERESIS)),
+        'Ü' => Some(('U', DIAERESIS)),
+        _ => None,
+    };
+    if let Some((base, accent)) = accented {
+        let mut out = rows(base);
+        if base.is_ascii_uppercase() {
+            out.copy_within(..7, 2);
+        }
+        out[..2].copy_from_slice(&accent);
+        return out;
+    }
+    match c {
+        'ç' | 'Ç' => {
+            let mut out = rows(if c == 'ç' { 'c' } else { 'C' });
+            out[7] = 0b00100;
+            out[8] = 0b01000;
+            return out;
+        }
+        '…' => return [0, 0, 0, 0, 0, 0, 0b10101, 0, 0],
+        '↑' => return [0, 0b00100, 0b01110, 0b10101, 0b00100, 0b00100, 0b00100, 0, 0],
+        '↓' => return [0, 0b00100, 0b00100, 0b00100, 0b10101, 0b01110, 0b00100, 0, 0],
+        '↔' => return [0, 0, 0b01010, 0b10001, 0b11111, 0b10001, 0b01010, 0, 0],
+        '↕' => return [0, 0b00100, 0b01110, 0b10101, 0b00100, 0b10101, 0b01110, 0b00100, 0],
+        '·' => return [0, 0, 0, 0, 0b00100, 0, 0, 0, 0],
+        '—' => return [0, 0, 0, 0, 0b11111, 0, 0, 0, 0],
+        _ => {}
+    }
     let code = c as u32;
     if !(0x20..0x7F).contains(&code) {
         return [0x1F, 0x11, 0x11, 0x11, 0x11, 0x11, 0x1F, 0, 0];

@@ -325,10 +325,10 @@ mod sampler {
     use crate::hostmem::{Place, Pool};
     use super::{BUSY, COPIED, Ordering, PRESENTS, Size, TOGGLES, toggles};
 
-    /// The panel's width in characters. The graph has a bar for each three
-    /// pixels of it before scaling ([`GRAPH`] frames).
-    const COLUMNS: u16 = 30;
-    const GRAPH: usize = COLUMNS as usize * 4;
+    const COLUMNS: u16 = 40;
+    const COMPACT_COLUMNS: u16 = 34;
+    /// Recent frames retained for the frame-time graph.
+    const GRAPH: usize = 120;
     /// How often the panel is made anew.
     const REFRESH: Duration = Duration::from_millis(250);
     /// The frames the rate and the time are of: the last second's.
@@ -565,25 +565,38 @@ mod sampler {
     }
 
     /// A span that ends at the panel's right edge.
-    fn right(text: impl Into<String>, tone: Tone) -> Span {
+    fn right(columns: u16, text: impl Into<String>, tone: Tone) -> Span {
         let text = text.into();
-        span(COLUMNS.saturating_sub(text.chars().count() as u16), text, tone)
+        span(columns.saturating_sub(text.chars().count() as u16), text, tone)
     }
 
-    /// A row of a label at the left and its value at the right.
+    fn pair(band: Band, label: &str, value: impl Into<String>, tone: Tone, columns: u16) -> Row {
+        let value = right(columns, value, tone);
+        Row { band, spans: vec![span(0, label, Tone::Dim), value] }
+    }
+
     fn line(label: &str, value: impl Into<String>, tone: Tone) -> Row {
+        pair(Band::Plain, label, value, tone, COLUMNS)
+    }
+
+    fn section(label: &str, value: impl Into<String>) -> Row {
+        let mut row = pair(Band::Section, label, value, Tone::Dim, COLUMNS);
+        row.spans[0].tone = Tone::Value;
+        row
+    }
+
+    fn shortcut(hint: &str) -> Row {
         Row {
             band: Band::Plain,
-            spans: vec![span(0, label, Tone::Dim), right(value, tone)],
+            spans: vec![span(0, "F9", Tone::Key), span(4, hint, Tone::Dim)],
         }
     }
 
-    /// A frame time as the rate it makes and itself, in the columns every
-    /// such row shares: "<rate> fps  <time> ms", the time with a decimal
+    /// A frame time as the rate it makes and itself, with a decimal
     /// under 100 ms.
     fn rate_and_time(ms: f32) -> String {
         let time = if ms < 99.95 { format!("{ms:.1}") } else { format!("{ms:.0}") };
-        format!("{:>3.0} fps {time:>6} ms", 1000.0 / ms.max(0.001))
+        format!("{:.0} fps  ·  {time} ms", 1000.0 / ms.max(0.001))
     }
 
     fn gb(bytes: u64) -> f64 {
@@ -596,23 +609,23 @@ mod sampler {
         if bytes >= 1 << 30 { format!("{:.1} GB", gb(bytes)) } else { format!("{} MB", bytes >> 20) }
     }
 
-    /// A pool's colour, harmonized with the VODKA launcher theme palette.
-    fn colour(pool: Pool) -> [u8; 3] {
+    /// Display names and meter colours for the VRAM pools.
+    fn pool_view(pool: Pool) -> (&'static str, [u8; 3]) {
         match pool {
-            Pool::Streamed => [0xf9, 0x73, 0x16],   // Ember orange
-            Pool::Textures => [0xfb, 0xbf, 0x24],   // Warm amber
-            Pool::Copies => [0x4a, 0xde, 0x80],     // Ready green
-            Pool::FedHeap => [0x38, 0xbd, 0xf8],    // Crisp sky
-            Pool::Geometry => [0xc0, 0x84, 0xfc],   // Soft violet
-            Pool::RayTracing => [0xf8, 0x71, 0x71], // Coral red
-            Pool::Bind => [0x2d, 0xd4, 0xbf],       // Teal
-            Pool::FrameGen => [0xf4, 0x72, 0xb6],   // Rose
-            Pool::Sharpen => [0x86, 0xef, 0xac],    // Mint
-            Pool::RayReconstruction => [0x81, 0x8c, 0xf8], // Periwinkle
-            Pool::Upload => [0xa3, 0xe6, 0x35],     // Lime
-            Pool::ReadBack => [0xd6, 0xb2, 0x8a],   // Sand
-            Pool::Diagnostics => [0xa8, 0x9f, 0x96],// Warm stone
-            Pool::AliasPool => [0xfd, 0xe0, 0x47],  // Bright gold
+            Pool::Streamed => ("Texturas streaming", [115, 232, 209]),
+            Pool::Textures => ("Objetos de textura", [255, 199, 130]),
+            Pool::Copies => ("Cópias do jogo", [166, 221, 151]),
+            Pool::FedHeap => ("Heap gráfico", [126, 205, 249]),
+            Pool::Geometry => ("Geometria", [195, 174, 254]),
+            Pool::RayTracing => ("Ray tracing", [251, 156, 147]),
+            Pool::Bind => ("Vínculos e tabelas", [117, 194, 180]),
+            Pool::FrameGen => ("Geração de quadros", [246, 157, 205]),
+            Pool::Sharpen => ("Nitidez", [173, 225, 190]),
+            Pool::RayReconstruction => ("Ray Reconstruction", [159, 172, 255]),
+            Pool::Upload => ("Upload / staging", [187, 219, 131]),
+            Pool::ReadBack => ("Leitura de volta", [214, 180, 148]),
+            Pool::Diagnostics => ("Diagnóstico", [165, 190, 198]),
+            Pool::AliasPool => ("Pool de alias", [238, 216, 135]),
         }
     }
 
@@ -628,49 +641,51 @@ mod sampler {
     /// colour and its size, with a bar of its share of the same scale
     /// under it; the smaller ones, whatever they are, in one row.
     fn memory(rows: &mut Vec<Row>, budget: u64, used: u64) {
-        let free = super::super::free_rgb();
-        let other = super::super::other_rgb();
-        let unnamed_c = super::super::unnamed_rgb();
+        let palette = super::super::palette(true);
+        let free = palette.border_strong;
+        let other = palette.fg_subtle;
+        let unnamed_c = super::super::blend(palette.fg_muted, palette.surface_hover, 0.4);
         let a = crate::hostmem::now();
-        let mut parts: Vec<(&str, u64, [u8; 3])> =
-            a.largest(Place::Card).into_iter().map(|(p, bytes)| (p.name(), bytes, colour(p))).collect();
+        let mut parts: Vec<(&str, u64, [u8; 3])> = a
+            .largest(Place::Card)
+            .into_iter()
+            .map(|(pool, bytes)| {
+                let (name, colour) = pool_view(pool);
+                (name, bytes, colour)
+            })
+            .collect();
         if a.free[Place::Card as usize] > 0 {
-            parts.push(("heaps' free space", a.free[Place::Card as usize], free));
+            parts.push(("Livre nos heaps", a.free[Place::Card as usize], free));
         }
         parts.sort_by_key(|&(_, bytes, _)| std::cmp::Reverse(bytes));
         let named = a.total(Place::Card);
         let unnamed = used.saturating_sub(named);
         let scale = budget.max(used).max(named).max(1);
         let share = |bytes: u64| (u128::from(bytes) * u128::from(u16::MAX) / u128::from(scale)) as u16;
-        let meter = |parts: Vec<(u16, [u8; 3])>, mark: Option<u16>, thick: u8| Row {
-            band: Band::Meter { parts, mark, thick },
-            spans: Vec::new(),
-        };
         let stacked = parts.iter().map(|&(_, bytes, c)| (share(bytes), c)).chain([(share(unnamed), unnamed_c)]).collect();
-        rows.push(meter(stacked, Some(share(budget)), 4));
+        rows.push(Row { band: Band::Meter { parts: stacked, mark: Some(share(budget)), thick: 6 }, spans: Vec::new() });
         if unnamed > 0 {
             let at = parts.iter().position(|p| p.1 < unnamed).unwrap_or(parts.len());
-            parts.insert(at, ("named by no pool", unnamed, unnamed_c));
+            parts.insert(at, ("Fora dos pools", unnamed, unnamed_c));
         }
         let small: u64 = parts.iter().filter(|p| p.1 < ROW_LEAST).map(|p| p.1).sum();
         parts.retain(|p| p.1 >= ROW_LEAST);
         if small > 0 {
-            parts.push(("the smaller ones", small, other));
+            parts.push(("Pools menores", small, other));
         }
         for (name, bytes, c) in parts {
-            // The remainder's name in the panel's dim tone: its colour is
-            // dimmer, as its bar's place is.
-            let tone = if c == unnamed_c { Tone::Dim } else { Tone::Rgb(c) };
-            let spans = vec![span(0, name, tone), right(size(bytes), Tone::Text)];
-            rows.push(Row { band: Band::Plain, spans });
-            rows.push(meter(vec![(share(bytes), c)], None, 2));
+            let value = right(COLUMNS, size(bytes), Tone::Text);
+            rows.push(Row {
+                band: Band::Pool { share: share(bytes), colour: c },
+                spans: vec![span(0, name, Tone::Text), value],
+            });
         }
     }
 
     impl Sampler {
         fn panel(&self) -> Panel {
             // The title's frames: the last second's rate, large, and its
-            // frame time; after the rate, in brackets, what the swap chain
+            // frame time; alongside the rate, what the swap chain
             // was given while frame generation runs.
             let each = crate::dlssfg::generated_each();
             let xess = crate::xefg::status().map(|(_, shown_each)| shown_each);
@@ -692,31 +707,21 @@ mod sampler {
                 (n, sum) = (n + 1, sum + ms);
             }
             let longest = self.times.iter().copied().fold(0.0f32, f32::max);
-            let mut head = Vec::new();
+            let compact = Size::of(self.toggles) == Size::Simple;
+            let columns = if compact { COMPACT_COLUMNS } else { COLUMNS };
+            let mut rows = vec![Row {
+                band: Band::Masthead { compact },
+                spans: vec![span(0, "SANT-VI", Tone::Value), right(columns, "DESEMPENHO", Tone::Dim)],
+            }];
+            let rate = if n > 0 { format!("{:.0}", n as f32 * 1000.0 / sum) } else { "—".to_owned() };
+            let unit_at = rate.chars().count() as u16 * 2 + 1;
+            let mut head = vec![span(0, rate, Tone::Heading), span(unit_at, "FPS reais", Tone::Dim)];
             if n > 0 {
-                let rate = format!("{:.0}", n as f32 * 1000.0 / sum);
-                let mut after = rate.chars().count() as u16 * 2 + 1;
-                head.push(span(0, rate, Tone::Heading));
-                if let Some(shown) = shown {
-                    let shown = format!("({shown:.0})");
-                    let width = shown.chars().count() as u16;
-                    head.push(span(after, shown, Tone::Rgb(super::super::ok_rgb())));
-                    after += width + 1;
-                }
-                head.push(span(after, "fps", Tone::Dim));
-                head.push(right(format!("{:.1} ms", sum / n as f32), Tone::Value));
-            } else {
-                head.push(span(0, "-", Tone::Dim));
-                head.push(span(3, "fps", Tone::Dim));
+                head.push(right(columns, format!("{:.1} ms", sum / n as f32), Tone::Value));
             }
-            let mut rows = vec![Row { band: Band::Head, spans: head }];
-            if Size::of(self.toggles) == Size::Simple {
-                if let Some([one, _, _]) = super::frame_lows(self.minute.iter().copied()) {
-                    rows.push(line("1% low", rate_and_time(one), Tone::Value));
-                } else {
-                    rows.push(line("1% low", "-", Tone::Dim));
-                }
-                return Panel { columns: COLUMNS, rows };
+            rows.push(Row { band: Band::Head, spans: head });
+            if let Some(shown) = shown {
+                rows.push(pair(Band::Plain, "FPS apresentados", format!("{shown:.0}"), Tone::Now, columns));
             }
             // The frames' times, a bar each, the top of the graph the
             // longest (at least 33.3 ms, a frame at 30 fps); one more than
@@ -725,6 +730,9 @@ mod sampler {
             sorted.sort_by(f32::total_cmp);
             let median = sorted.get(sorted.len() / 2).copied().unwrap_or(0.0);
             let top = longest.max(1000.0 / 30.0);
+            if !compact {
+                rows.push(section("Tempo de quadro", format!("0 – {top:.0} ms")));
+            }
             let bars = self
                 .times
                 .iter()
@@ -737,30 +745,41 @@ mod sampler {
                 band: Band::Bars(bars),
                 spans: Vec::new(),
             });
+            if compact {
+                let low = super::frame_lows(self.minute.iter().copied());
+                let (value, tone) = low.map_or_else(
+                    || ("—".into(), Tone::Dim),
+                    |[one, _, _]| (rate_and_time(one), Tone::Value),
+                );
+                rows.push(pair(Band::Plain, "1% mais lentos", value, tone, columns));
+                rows.push(shortcut("Ver painel completo"));
+                return Panel { columns, rows };
+            }
             // The last minute's frames: the slowest hundredth and the
             // slowest thousandth of them, each as the mean of those
             // frames' times (at least one frame), and the longest.
             if let Some([one, tenth, longest]) = super::frame_lows(self.minute.iter().copied()) {
-                rows.push(line("1% low", rate_and_time(one), Tone::Value));
-                rows.push(line("0.1% low", rate_and_time(tenth), Tone::Value));
-                rows.push(line("longest", rate_and_time(longest), Tone::Dim));
+                rows.push(line("1% mais lentos", rate_and_time(one), Tone::Value));
+                rows.push(line("0,1% mais lentos", rate_and_time(tenth), Tone::Value));
+                rows.push(line("Quadro mais longo", rate_and_time(longest), Tone::Dim));
             } else {
-                for label in ["1% low", "0.1% low", "longest"] {
+                for label in ["1% mais lentos", "0,1% mais lentos", "Quadro mais longo"] {
                     rows.push(line(label, "-", Tone::Dim));
                 }
             }
+            rows.push(section("Recursos", ""));
             // The card's last second, from the frame line.
             let [busy, copied] = [&BUSY, &COPIED].map(|v| f32::from_bits(v.load(Ordering::Relaxed)));
             if !busy.is_nan() {
-                rows.push(line("GPU", format!("{busy:.0}%  {copied:.0} MB/frame"), Tone::Value));
+                rows.push(line("GPU", format!("{busy:.0}% · {copied:.0} MB/quadro"), Tone::Value));
             }
             // The processors: this process's share of all of them, and the
             // whole PC's (near 100% the PC is the limit, not the card).
             if let Some((own, pc, busiest)) = super::cpu_percent() {
                 let tone = if pc >= 90.0 { Tone::Fixed } else { Tone::Value };
-                rows.push(line("CPU", format!("{own:.0}%  PC {pc:.0}%"), tone));
+                rows.push(line("CPU", format!("{own:.0}%  ·  PC {pc:.0}%"), tone));
                 let tone = if busiest >= 90.0 { Tone::Fixed } else { Tone::Value };
-                rows.push(line("busiest thread", format!("{busiest:.0}%"), tone));
+                rows.push(line("Thread mais ocupada", format!("{busiest:.0}%"), tone));
             }
             // Memory: the process's private memory in the PC's physical
             // memory (`crate::host::private_resident`); the card's own memory in
@@ -772,14 +791,15 @@ mod sampler {
             if let Some(g) = crate::host::host().and_then(|h| h.video_memory_groups()) {
                 let over = |group: [u64; 4]| if group[1] > group[0] { Tone::Fixed } else { Tone::Value };
                 let target = crate::cardmem::figures().map_or(g[0][0], |f| f.target());
-                rows.push(line("VRAM", format!("{:.1} / {:.1} / {:.1} GB", gb(g[0][1]), gb(target), gb(g[0][0])), over(g[0])));
+                rows.push(line("VRAM · uso / alvo / teto", format!("{:.1} / {:.1} / {:.1} GB", gb(g[0][1]), gb(target), gb(g[0][0])), over(g[0])));
                 memory(&mut rows, g[0][0], g[0][1]);
                 if g[1][1] >= 1 << 29 {
-                    rows.push(line("shared", format!("{:.1} / {:.1} GB", gb(g[1][1]), gb(g[1][0])), over(g[1])));
+                    rows.push(line("Memória compartilhada", format!("{:.1} / {:.1} GB", gb(g[1][1]), gb(g[1][0])), over(g[1])));
                 }
             }
             // Reflex 2 Frame Warp metrics (only shown in the expanded panel when enabled).
             if let Some(fw) = crate::framewarp::overlay_stats() {
+                rows.push(section("Frame Warp", ""));
                 for (label, value, tone) in framewarp_rows(fw) {
                     rows.push(line(label, value, tone));
                 }
@@ -788,33 +808,34 @@ mod sampler {
             // made, those being made now and those queued behind them (the
             // queue's count holds both).
             let [made, loaded, making, waiting] = crate::pipeline::host_counts();
-            rows.push(line("pipelines", format!("{}", made + loaded), Tone::Value));
+            rows.push(section("Pipelines", format!("{} prontas", made + loaded)));
             if waiting > 0 {
-                rows.push(line("compiling", format!("{making} now, {} queued", waiting.saturating_sub(making)), Tone::Fixed));
+                rows.push(line("Compilação", format!("{making} ativas · {} na fila", waiting.saturating_sub(making)), Tone::Fixed));
             }
-            Panel { columns: COLUMNS, rows }
+            rows.push(shortcut("Ocultar painel"));
+            Panel { columns, rows }
         }
     }
 
-    /// Formats 1–2 compact Reflex 2 Frame Warp rows guaranteed to fit in [`COLUMNS`] (30).
+    /// Formats the Reflex 2 Frame Warp rows for the complete view.
     fn framewarp_rows(fw: crate::framewarp::OverlayStats) -> Vec<(&'static str, String, Tone)> {
         let mut out = Vec::with_capacity(2);
         if fw.missing_dll {
-            out.push(("frame warp", "no latewarp DLL".into(), Tone::Fixed));
+            out.push(("Estado", "DLL latewarp ausente".into(), Tone::Fixed));
             return out;
         }
         if !fw.trusted {
-            out.push(("frame warp", "calibrating".into(), Tone::Dim));
+            out.push(("Estado", "Calibrando".into(), Tone::Dim));
             return out;
         }
         if fw.backend == 0 && fw.warped_frames == 0 {
-            out.push(("frame warp", "Reflex 2 ready".into(), Tone::Dim));
+            out.push(("Estado", "Reflex 2 pronto".into(), Tone::Dim));
             return out;
         }
-        out.push(("frame warp", "Reflex 2".into(), Tone::Rgb(super::super::ok_rgb())));
-        out.push(("input age", format!("{:.1} ms", fw.age_ms), Tone::Value));
+        out.push(("Estado", "Reflex 2".into(), Tone::Now));
+        out.push(("Idade da entrada", format!("{:.1} ms", fw.age_ms), Tone::Value));
         let gpu_ms = fw.gpu_us as f64 / 1000.0;
-        out.push(("warp gpu", format!("{gpu_ms:.2} ms  {:.1} deg", fw.warp_deg), Tone::Value));
+        out.push(("GPU warp", format!("{gpu_ms:.2} ms · {:.1} graus", fw.warp_deg), Tone::Value));
         out
     }
 
@@ -857,7 +878,7 @@ mod sampler {
             for stats in cases {
                 for (label, value, _) in framewarp_rows(stats) {
                     assert!(
-                        label.len() + 1 + value.len() <= COLUMNS as usize,
+                        label.chars().count() + 1 + value.chars().count() <= COLUMNS as usize,
                         "row too wide: '{label}' + '{value}' > {COLUMNS}"
                     );
                 }
