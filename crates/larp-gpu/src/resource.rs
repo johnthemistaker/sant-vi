@@ -376,7 +376,7 @@ pub(crate) struct Twin {
     /// that plane (8 bits a texel) and this the buffer the two are copied
     /// through: no colour format shares a family with a depth-stencil
     /// format, but the host copies between a buffer and one plane.
-    pub(crate) through: Option<windows::Win32::Graphics::Direct3D12::ID3D12Resource>,
+    pub(crate) through: Option<std::sync::Arc<windows::Win32::Graphics::Direct3D12::ID3D12Resource>>,
     /// For a depth texture with a stencil plane: the twin of its depth
     /// plane, 16 bits a texel for the console's 16-bit depth-stencil
     /// formats and a 32-bit float otherwise. No host colour format holds
@@ -535,7 +535,7 @@ fn twin_texture(
                 Some(&mut bytes),
             );
         }
-        let Some(buffer) = host.uav_buffer(crate::hostmem::Pool::Textures, bytes) else {
+        let Some(buffer) = stencil_scratch(bytes,||host.uav_buffer(crate::hostmem::Pool::Textures, bytes)) else {
             TWINS[1].fetch_add(1, Relaxed);
             return None;
         };
@@ -577,6 +577,12 @@ fn twin_texture(
     } else {
         None
     };
+    if crate::f2::on(){
+        use windows::core::Interface;
+        crate::f2::emit("twin",format_args!("depth={:p} width={} height={} format={} plane_bytes={} scratch={:p} capacity={}",
+             depth.as_raw(),d.width,d.height,d.format,plane.as_ref().map_or(0,|x|x.bytes),
+             through.as_ref().map_or(std::ptr::null_mut(),|b|b.as_raw()),through.as_ref().map_or(0,|b|unsafe{b.GetDesc()}.Width)));
+    }
     TWINS[0].fetch_add(1, Relaxed);
     Some(std::sync::Arc::new(Twin {
         colour: std::sync::Arc::new(HostTexture::own(texture, UNORDERED_ACCESS)),
@@ -3456,3 +3462,71 @@ static RESOURCE_FUNCTIONS: Table<32> = {
     f[14] = heap_properties as *const (); // 0x70
     Table(f)
 };
+
+pub(crate) fn share_stencil()->bool{
+    static ON:std::sync::OnceLock<bool>=std::sync::OnceLock::new();
+    *ON.get_or_init(||std::env::var_os("LARP_TWIN_SCRATCH").is_some_and(|s|s=="1"))
+}
+type ScratchResource=windows::Win32::Graphics::Direct3D12::ID3D12Resource;
+
+/// A twin holds its buffer, every recorded use holds the twin. A weak
+/// lookup cannot prolong its lifetime. A copy fills every footprint it
+/// consumes and restores COMMON. Touch::of orders cross-queue uses.
+fn stencil_scratch(bytes:u64,make:impl FnOnce()->Option<ScratchResource>)->Option<std::sync::Arc<ScratchResource>>{
+    use std::sync::{Arc,Mutex,Weak};
+    if !share_stencil(){return make().map(Arc::new)}
+    static SHARED:Mutex<Weak<ScratchResource>>=Mutex::new(Weak::new());
+    let fits=|s:&Weak<ScratchResource>|s.upgrade().filter(|b|unsafe{b.GetDesc()}.Width>=bytes);
+    if let Some(b)=fits(&SHARED.lock().unwrap_or_else(|e|e.into_inner())){return Some(b)}
+    let new=make().map(Arc::new)?;
+    let mut pool=SHARED.lock().unwrap_or_else(|e|e.into_inner());
+    if let Some(b)=fits(&pool){return Some(b)}
+    *pool=Arc::downgrade(&new);
+    Some(new)
+}
+
+#[cfg(test)]
+#[test]
+#[ignore="standalone D3D12 through-buffer lifetime and complete overwrite"]
+fn d3d_stencil_scratch(){
+    use windows::Win32::Graphics::Direct3D12::*;
+    use crate::rt::gpu_test::{resource,Device};
+    use crate::host::transition;
+    let mut dev=Device::new();
+    let bytes=8<<20;
+    let n=16;
+    let up=resource(&dev.d,n*4,D3D12_HEAP_TYPE_UPLOAD,D3D12_RESOURCE_STATE_GENERIC_READ);
+    let back=resource(&dev.d,n*4,D3D12_HEAP_TYPE_READBACK,D3D12_RESOURCE_STATE_COPY_DEST);
+    let initial=dev.mem();
+    let mut made=0;
+    let mut held=Vec::new();
+    let mut ptr=std::ptr::null_mut();
+    // SAFETY: disjoint writes, explicit transitions and resources live to signal.
+    unsafe{
+        up.Map(0,None,Some(&mut ptr)).unwrap();
+        for i in 0..n {
+            ptr.cast::<u32>().add(i as usize).write(31245+i as u32);
+            let b=stencil_scratch(bytes,||{
+                made+=1;
+                Some(resource(&dev.d,bytes,D3D12_HEAP_TYPE_DEFAULT,D3D12_RESOURCE_STATE_COMMON))
+            }).unwrap();
+            dev.list.ResourceBarrier(&[transition(&b,D3D12_RESOURCE_STATE_COMMON,D3D12_RESOURCE_STATE_COPY_DEST)]);
+            dev.list.CopyBufferRegion(b.as_ref(),0,&up,i*4,4);
+            dev.list.ResourceBarrier(&[transition(&b,D3D12_RESOURCE_STATE_COPY_DEST,D3D12_RESOURCE_STATE_COPY_SOURCE)]);
+            dev.list.CopyBufferRegion(&back,i*4,b.as_ref(),0,4);
+            dev.list.ResourceBarrier(&[transition(&b,D3D12_RESOURCE_STATE_COPY_SOURCE,D3D12_RESOURCE_STATE_COMMON)]);
+            held.push(b);
+        }
+        up.Unmap(0,None);
+        assert_eq!(made,if share_stencil(){1}else{n});
+        let weak=std::sync::Arc::downgrade(&held[0]);
+        dev.run(0);
+        back.Map(0,None,Some(&mut ptr)).unwrap();
+        for i in 0..n{assert_eq!(ptr.cast::<u32>().add(i as usize).read(),31245+i as u32);}
+        back.Unmap(0,Some(&D3D12_RANGE::default()));
+        let now=dev.mem();
+        drop(held);
+        assert!(weak.upgrade().is_none());
+        println!("TWIN requests={n} buffers={made} delta={} shared={} after_drop={} verified={n}",now[0].saturating_sub(initial[0]),now[1],dev.mem()[0]);
+    }
+}

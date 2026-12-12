@@ -2533,6 +2533,7 @@ fn record_twin_copy(
         }
         return true;
     };
+    let through=through.as_ref();
     // A stencil plane and its twin: each mip and slice of the plane goes
     // into the buffer, laid out as the host lays the plane out for copies,
     // and from the buffer into the other texture, whole subresources both
@@ -4332,6 +4333,7 @@ struct Touch {
     /// The submission's accesses to layer-owned RT structures and position arrays.
     rt_read: bool,
     rt_write: bool,
+    shared_stencil: bool,
     /// The value of its host queue's fence signalled last before its
     /// lists: its marks (the signals behind its groups,
     /// [`Host::send_groups`]) and its fence are above it, and no other
@@ -4353,6 +4355,9 @@ impl Touch {
             let dirty = list.dirty.load(Ordering::Relaxed);
             t.rt_read |= dirty & DIRTY_RT_READ != 0;
             t.rt_write |= dirty & DIRTY_RT_WRITE != 0;
+            if dirty & DIRTY_TWINS!=0 && crate::resource::share_stencil(){
+                t.shared_stencil |= list.twins.lock().unwrap_or_else(|e|e.into_inner()).values().any(|t|t.through.is_some());
+            }
             if dirty & DIRTY_NAMED != 0 {
                 for (&key, n) in list.named.lock().unwrap_or_else(|e| e.into_inner()).iter() {
                     t.textures.entry(key).or_insert(TexUse { write: false, bracket: false }).write |= n.write;
@@ -4485,6 +4490,7 @@ fn meet(a: &Touch, b: &Touch) -> Shared {
     if !a.card.is_empty() && !b.card.is_empty() {
         s.order = true;
     }
+    if a.shared_stencil && b.shared_stencil {s.order=true;}
     if (a.rt_write && (b.rt_read || b.rt_write)) || (b.rt_write && a.rt_read) {
         s.order = true;
     }
@@ -16579,6 +16585,9 @@ mod lazy_touch_and_submit_tests {
 
     #[test]
     fn rt_writes_order_cross_queue_hazards() {
+        let scratch=Touch{shared_stencil:true,..Touch::default()};
+        assert!(meet(&scratch,&scratch).order);
+        assert!(!meet(&scratch,&Touch::default()).order);
         let none = Touch::default();
         let read = Touch { rt_read: true, ..Touch::default() };
         let write = Touch { rt_write: true, ..Touch::default() };
