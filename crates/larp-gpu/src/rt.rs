@@ -247,6 +247,16 @@ fn made() -> Option<&'static Ready> {
     READY.get().and_then(Option::as_ref)
 }
 
+fn guards_on() -> bool {
+    static ON: std::sync::LazyLock<bool> =
+        std::sync::LazyLock::new(|| std::env::var("LARP_RT_GUARDS").as_deref() == Ok("1"));
+    *ON
+}
+
+fn guarded_source(source: &str) -> String {
+    format!("#define RT_GUARDS 1\n{source}")
+}
+
 fn make_ready() -> Option<Ready> {
     let _zone = larp_tracy::zone!("ray tracing: set-up");
     let host = host()?;
@@ -267,8 +277,17 @@ fn make_ready() -> Option<Ready> {
         return None;
     }
     let device = host.device.cast::<ID3D12Device5>().ok()?;
-    let decode = pass(&host.device, "packed indices", DECODE, &DECODE_ROOT)?;
-    let positions = pass(&host.device, "quantised positions", POSITIONS, &DECODE_ROOT)?;
+    let (decode, positions) = if guards_on() {
+        (
+            pass(&host.device, "guarded packed indices", &guarded_source(DECODE), &GUARDED_DECODE_ROOT)?,
+            pass(&host.device, "guarded quantised positions", &guarded_source(POSITIONS), &DECODE_ROOT)?,
+        )
+    } else {
+        (
+            pass(&host.device, "packed indices", DECODE, &DECODE_ROOT)?,
+            pass(&host.device, "quantised positions", POSITIONS, &DECODE_ROOT)?,
+        )
+    };
     let size = pool_bytes();
     let Some(copies) = make_copies(&host.device, size) else {
         tracing::warn!(
@@ -278,7 +297,7 @@ fn make_ready() -> Option<Ready> {
         return None;
     };
     if !off() {
-        tracing::info!(mb = size >> 20, "host ray tracing: on, the triangles' positions are copied into a pool");
+        tracing::info!(mb = size >> 20, guards = guards_on(), "host ray tracing: on, the triangles' positions are copied into a pool");
     }
     let dwords = COUNTS_DWORDS;
     let (counts, data) = host.shared_buffer(crate::hostmem::Pool::RayTracing, u64::from(dwords) * 4)?;
@@ -1444,6 +1463,9 @@ pub(crate) fn structure(list: &HostList, title: Option<u64>, hash: &str, view: u
         });
         return None;
     };
+    if guards_on() {
+        list.note_rt_read();
+    }
     let pool = ready.copies.gpu;
     if let Some(title) = title
         && let Some(s) = map_read().as_ref().and_then(|m| m.get(&title)).filter(|s| s.top)
@@ -2079,6 +2101,9 @@ pub(crate) fn heap_structures(list: &HostList, hash: &str) -> bool {
         count(hash, P_DROPPED);
         return false;
     }
+    if guards_on() {
+        list.note_rt_read();
+    }
     H[H_DISPATCHES].fetch_add(1, Ordering::Relaxed);
     // A slot the title wrote with another view since is let go of here.
     let entries: Vec<(u64, u64)> = heap_slots()
@@ -2241,8 +2266,8 @@ struct Job {
     count: u32,
     /// Bottom level: the geometry descriptions (host addresses).
     geometries: Vec<D3D12_RAYTRACING_GEOMETRY_DESC>,
-    /// Bottom level: packed index buffers to decode (geometry, source, triangles, corner swap).
-    decodes: Vec<(usize, (u64, u64), u32, bool)>,
+    /// Bottom level: packed index buffers (geometry, source, triangles, corner swap, input bytes).
+    decodes: Vec<(usize, (u64, u64), u32, bool, u32)>,
     /// Bottom level: quantised positions (vertex format 16) to decode (geometry, source of the
     /// header and vertices, vertices, stride).
     positions: Vec<(usize, (u64, u64), u32, u32)>,
@@ -2604,6 +2629,9 @@ pub(crate) fn copied(list: usize, dest: u64, source: u64, mode: u32) {
         if from_range.is_some() && range.is_some() {
             copy_barriers.push(pool_uav_barrier(&ready.copies._pool));
         }
+        if guards_on() {
+            l.note_rt_write();
+        }
         // SAFETY: an open list; both structures live while the list holds them.
         unsafe {
             l4.ResourceBarrier(&copy_barriers);
@@ -2737,8 +2765,8 @@ fn job(dest: u64, inputs: u64) -> Option<Job> {
     for i in 0..u64::from(count.min(MOST_GEOMETRIES)) {
         match geometry(at + i * 56, &mut copies) {
             Ok((g, decode, positions, transform, seen)) => {
-                if let Some((source, triangles, swap)) = decode {
-                    job.decodes.push((job.geometries.len(), source, triangles, swap));
+                if let Some((source, triangles, swap, bytes)) = decode {
+                    job.decodes.push((job.geometries.len(), source, triangles, swap, bytes));
                 }
                 if let Some((source, stride)) = positions {
                     // SAFETY: triangle descriptions (`geometry` makes only those).
@@ -3088,7 +3116,7 @@ fn geometry(
 ) -> Result<
     (
         D3D12_RAYTRACING_GEOMETRY_DESC,
-        Option<((u64, u64), u32, bool)>,
+        Option<((u64, u64), u32, bool, u32)>,
         Option<((u64, u64), u32)>,
         Option<(u64, [u32; 12])>,
         Seen,
@@ -3121,6 +3149,11 @@ fn geometry(
     let vertex_gpu = if vertices > 0 {
         let len = u64::from(vertices - 1) * stride + vertex_bytes(vertex_format);
         let gpu = if quantised {
+            if guards_on()
+                && (vertices.div_ceil(64) > MOST_GROUPS || guarded_input_bytes(HEADER + len).is_none())
+            {
+                return Err(Refusal::Unreadable);
+            }
             let header = vb.checked_sub(HEADER).ok_or(Refusal::Header)?;
             // Readable title memory: a page that is not reads as zeros in a
             // copy. A piece's address is not memory: its system copy is
@@ -3162,12 +3195,23 @@ fn geometry(
             if len == 0 {
                 return Err(Refusal::Unreadable);
             }
+            let triangles = indices / 3;
+            // The root SRV is unbounded. Leave room for its alignment bias in
+            // the shader's byte arithmetic and reject shapes D3D12 cannot dispatch.
+            let bytes = if guards_on() {
+                if (triangles > 0 && vertices == 0) || triangles.div_ceil(128) > MOST_GROUPS {
+                    return Err(Refusal::Unreadable);
+                }
+                guarded_input_bytes(len).ok_or(Refusal::Unreadable)?
+            } else {
+                0
+            };
             let gpu = copy_of(ib, len)?;
             if gpu % 4 != 0 {
                 return Err(Refusal::Alignment);
             }
             // (the decoded buffer's address is set when it is made)
-            (0, Some(((gpu & !15, gpu & 15), indices / 3, swap)))
+            (0, Some(((gpu & !15, gpu & 15), triangles, swap, bytes)))
         }
     };
     // SAFETY: triangle descriptions (`describe` makes only those).
@@ -3407,11 +3451,17 @@ fn record_jobs(ready: &Ready, l: &HostList, mut jobs: Vec<Job>, rehydrate: bool)
             ready.decode.bind(l);
         }
         for job in &mut jobs {
-            for &(g, (source, bias), triangles, swap) in &job.decodes {
-                // SAFETY: an open list, live buffers (the copy is held by the list).
+            for &(g, (source, bias), triangles, swap, bytes) in &job.decodes {
+                // SAFETY: an open list, live buffers (the copy is held by the list);
+                // the geometry contains a triangle description.
                 unsafe {
-                    let constants = [triangles, u32::from(swap), bias as u32, 0];
-                    l.list.SetComputeRoot32BitConstants(0, 4, constants.as_ptr().cast(), 0);
+                    let (vertices, count) = if guards_on() {
+                        (job.geometries[g].Anonymous.Triangles.VertexCount, GUARDED_DECODE_ROOT.constants)
+                    } else {
+                        (0, DECODE_ROOT.constants)
+                    };
+                    let constants = [triangles, u32::from(swap), bias as u32, vertices, bytes];
+                    l.list.SetComputeRoot32BitConstants(0, count, constants.as_ptr().cast(), 0);
                     l.list.SetComputeRootShaderResourceView(1, source);
                     l.list.SetComputeRootUnorderedAccessView(2, base + at);
                     l.list.Dispatch(triangles.div_ceil(2).div_ceil(64).max(1), 1, 1);
@@ -3486,6 +3536,10 @@ fn record_jobs(ready: &Ready, l: &HostList, mut jobs: Vec<Job>, rehydrate: bool)
         #[cfg(feature = "diagnostics")]
         count_instances(&job.described, &live.table, &live.offsets);
         let array_gpu = ready.copies.gpu + array.at;
+        // Even an array prepared for a build refused later is a pool write.
+        if guards_on() {
+            l.note_rt_write();
+        }
         // SAFETY: a live buffer.
         let out_gpu = unsafe { out.GetGPUVirtualAddress() };
         // SAFETY: an open list, live buffers.
@@ -3827,6 +3881,9 @@ fn record_jobs(ready: &Ready, l: &HostList, mut jobs: Vec<Job>, rehydrate: bool)
     if !before.is_empty() {
         // SAFETY: an open list; the post-build buffer starts in common.
         unsafe { l4.ResourceBarrier(&before) };
+    }
+    if guards_on() {
+        l.note_rt_write();
     }
     l.used_pipeline_static("[layer: host ray-tracing builds]");
     // The copies of the positions, from what the builds read.
@@ -4368,6 +4425,7 @@ struct RootShape {
 }
 
 const DECODE_ROOT: RootShape = RootShape { constants: 4, srvs: 1, uavs: 1 };
+const GUARDED_DECODE_ROOT: RootShape = RootShape { constants: 5, ..DECODE_ROOT };
 /// [`INSTANCES`]: the copies' offsets beside the table (t2), the instance array (u2).
 const INSTANCES_ROOT: RootShape = RootShape { constants: 4, srvs: 3, uavs: 3 };
 const TRIANGLES_ROOT: RootShape = RootShape { constants: 16, srvs: 3, uavs: 1 };
@@ -4425,6 +4483,11 @@ fn pass(device: &ID3D12Device, what: &str, source: &str, shape: &RootShape) -> O
     }
 }
 
+/// The byte count the guarded decoders can address after aligning the root SRV down.
+fn guarded_input_bytes(bytes: u64) -> Option<u32> {
+    u32::try_from(bytes).ok().filter(|&n| n <= u32::MAX - 15)
+}
+
 /// The bytes [`DECODE`] writes for `triangles` triangles, on 256 bytes: 12 a pair.
 fn decoded_indices(triangles: u32) -> u64 {
     (u64::from(triangles.div_ceil(2)) * 12).next_multiple_of(256)
@@ -4442,7 +4505,11 @@ fn decoded_indices(triangles: u32) -> u64 {
 /// past the triangle dwords is 0 0 0. `swap`: corners 0 and 2 change places (the geometry's
 /// stride bit 15).
 const DECODE: &str = r"
+#ifdef RT_GUARDS
+cbuffer C : register(b0) { uint triangles; uint swap; uint bias; uint vertex_count; uint ib_bytes; };
+#else
 cbuffer C : register(b0) { uint triangles; uint swap; uint bias; uint unused; };
+#endif
 ByteAddressBuffer ib : register(t0);
 RWByteAddressBuffer outb : register(u0);
 uint u16at(uint o) {
@@ -4450,27 +4517,54 @@ uint u16at(uint o) {
     uint w = ib.Load(a & ~3u);
     return (w >> ((a & 2u) * 8u)) & 0xFFFFu;
 }
-uint3 corners(uint t, uint first, uint words) {
+uint3 corners(uint t, uint first, uint words, uint blocks) {
     if (t >= triangles || t >= words) return uint3(0u, 0u, 0u);
     uint tri = ib.Load(bias + first + 4u * t);
-    uint2 rec = ib.Load2(bias + 12u + 16u * (tri >> 21));
+    uint block = tri >> 21;
+#ifdef RT_GUARDS
+    if (block >= blocks) return uint3(0u, 0u, 0u);
+#endif
+    uint2 rec = ib.Load2(bias + 12u + 16u * block);
     uint base = (((rec.x >> 14) & 1u) << 16) | (rec.y & 0xFFFFu);
     uint at = first + 4u * words;
     uint c0 = tri & 0x7Fu;
     uint c1 = (tri >> 7) & 0x7Fu;
     uint c2 = (tri >> 14) & 0x7Fu;
     if (swap != 0u) { uint c = c0; c0 = c2; c2 = c; }
-    return uint3(u16at(at + 2u * (base + c0)), u16at(at + 2u * (base + c1)), u16at(at + 2u * (base + c2)));
+#ifdef RT_GUARDS
+    // The word load for the largest 16-bit index must fit, including its
+    // other half. The stream and bias are both word aligned.
+    uint last = 2u * (base + max(c0, max(c1, c2)));
+    uint remaining = ib_bytes - at;
+    if (remaining < 4u || (last & ~3u) > remaining - 4u) return uint3(0u, 0u, 0u);
+#endif
+    uint3 v = uint3(u16at(at + 2u * (base + c0)), u16at(at + 2u * (base + c1)), u16at(at + 2u * (base + c2)));
+#ifdef RT_GUARDS
+    if (any(v >= vertex_count)) return uint3(0u, 0u, 0u);
+#endif
+    return v;
 }
 [numthreads(64, 1, 1)]
 void main(uint3 id : SV_DispatchThreadID) {
     uint p = id.x;
     if (2u * p >= triangles) return;
+#ifdef RT_GUARDS
+    if (ib_bytes < 12u || vertex_count == 0u) {
+        outb.Store3(12u * p, uint3(0u, 0u, 0u));
+        return;
+    }
+#endif
     uint blocks = ib.Load(bias) & 0x1FFFFu;
     uint words = ib.Load(bias + 4u);
     uint first = 12u + 16u * blocks;
-    uint3 a = corners(2u * p, first, words);
-    uint3 b = corners(2u * p + 1u, first, words);
+#ifdef RT_GUARDS
+    if (first > ib_bytes || words > ((ib_bytes - first) >> 2)) {
+        outb.Store3(12u * p, uint3(0u, 0u, 0u));
+        return;
+    }
+#endif
+    uint3 a = corners(2u * p, first, words, blocks);
+    uint3 b = corners(2u * p + 1u, first, words, blocks);
     outb.Store3(12u * p, uint3(a.x | (a.y << 16), a.z | (b.x << 16), b.y | (b.z << 16)));
 }
 ";
@@ -4515,7 +4609,13 @@ void main(uint3 id : SV_DispatchThreadID) {
     float3 q = float3(float(d.x >> 8), float(((d.y & 0xFFFFu) << 8) | (d.x & 0xFFu)), float(d.y >> 16));
     float3 p = q * scale + offset;
     float3 o = head.w == 0u ? p.zyx : (head.w == 1u ? p.yzx : p);
-    outb.Store3(12u * v, asuint(o));
+    uint3 bits = asuint(o);
+#ifdef RT_GUARDS
+    // DXR marks a triangle inactive if a vertex's x coordinate is NaN.
+    // Preserve every finite FP32 coordinate, including large finite values.
+    if (any((bits & 0x7F800000u) == 0x7F800000u)) bits = uint3(0x7FC00000u, 0x7FC00000u, 0x7FC00000u);
+#endif
+    outb.Store3(12u * v, bits);
 }
 ";
 
@@ -5672,6 +5772,47 @@ pub(crate) fn report(frames: f64) {
     );
     if !examples.is_empty() {
         tracing::debug!("  host ray tracing, committed hits' samples (lanes since the last report):\n{}", examples.join("\n"));
+    }
+}
+
+#[cfg(test)]
+mod guard_tests {
+    use super::*;
+
+    #[test]
+    fn input_bytes_leave_room_for_the_root_srv_bias() {
+        let limit = u32::MAX - 15;
+        assert_eq!(guarded_input_bytes(u64::from(limit)), Some(limit));
+        assert_eq!(guarded_input_bytes(u64::from(limit) + 1), None);
+        assert_eq!(guarded_input_bytes(u64::from(u32::MAX) + 1), None);
+    }
+
+    #[test]
+    fn guarded_and_legacy_input_shaders_compile() {
+        for source in [DECODE, POSITIONS] {
+            let guarded = guarded_source(source);
+            for source in [source, guarded.as_str()] {
+                let mut code: Option<ID3DBlob> = None;
+                // SAFETY: source and entry/target names live through the call.
+                unsafe {
+                    D3DCompile(
+                        source.as_ptr().cast(),
+                        source.len(),
+                        PCSTR::null(),
+                        None,
+                        None,
+                        s!("main"),
+                        s!("cs_5_1"),
+                        0,
+                        0,
+                        &mut code,
+                        None,
+                    )
+                }
+                .expect("RT input shader compiles");
+                assert!(code.is_some());
+            }
+        }
     }
 }
 
