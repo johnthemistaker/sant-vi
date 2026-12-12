@@ -12497,11 +12497,12 @@ impl HostList {
             at = 0;
         }
         if s.current == s.chunks.len() {
-            let size = if s.chunks.is_empty() && len <= SCRATCH_FIRST {
-                SCRATCH_FIRST
-            } else {
-                SCRATCH_CHUNK
-            };
+            let size = scratch_fit::size(s.chunks.last().map(|chunk| chunk.1), len);
+            if crate::f2::on() {
+                crate::timeline::event("scratch_grow", 0, [
+                    s.chunks.len() as u64, size, len, at, paged as u64, align,
+                ]);
+            }
             let chunk = take_chunk(host, size)?;
             s.chunks.push((chunk, size));
             s.used = 0;
@@ -17003,3 +17004,4 @@ mod borderless_tests {
 }
 
 pub(crate) mod table_page;
+mod scratch_fit;
