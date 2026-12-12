@@ -643,6 +643,7 @@ pub(crate) fn pipeline(
                 let _call = call("load", name);
                 create(Some(&blob))
             };
+            super::make::created_cost(name,true,created.elapsed(),made.is_ok());
             match made {
                 Ok(pso) => {
                     COUNTS.with_blob[kind].add(created.elapsed());
@@ -695,6 +696,7 @@ pub(crate) fn pipeline(
         let _call = call("make", name);
         create(None)?
     };
+    super::make::created_cost(name,false,created.elapsed(),true);
     COUNTS.without[kind].add(created.elapsed());
     MADE.fetch_add(1, Relaxed);
     crate::host::trail(|| {

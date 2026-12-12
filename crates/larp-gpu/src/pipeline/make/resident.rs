@@ -1,0 +1,193 @@
+//! Sant-VI 3: replay the subset of actual program identities needed by
+//! previous runs, including exact quad masks. The shader and driver cache
+//! remain native. No blob or DXIL is ever treated as a usable D3D12 PSO.
+use super::*;
+use std::cell::Cell;
+
+#[derive(Default, Clone, Copy)]
+pub(super) struct Choice {
+    pub base: Option<usize>,
+    pub quad: Option<usize>,
+}
+type Plan = HashMap<String, Choice>;
+fn parse(text: &str) -> Option<Plan> {
+    let (head, body) = text.split_once('\n')?;
+    if head.strip_prefix("SANT3 ")? != blake3::hash(body.as_bytes()).to_hex().as_str() {
+        return None;
+    }
+    let mut plan = Plan::new();
+    for (i, row) in body.lines().enumerate() {
+        let (k, q) = row.split_once(' ')?;
+        if i >= 6144
+            || k.len() != 32
+            || !k
+                .bytes()
+                .all(|c| c.is_ascii_hexdigit() && !c.is_ascii_uppercase())
+        {
+            return None;
+        }
+        let choice = plan.entry(k.to_owned()).or_default();
+        let slot = match q {
+            "0" => &mut choice.base,
+            "1" => &mut choice.quad,
+            _ => return None,
+        };
+        if slot.replace(i).is_some() {
+            return None;
+        }
+    }
+    (!plan.is_empty()).then_some(plan)
+}
+pub(super) fn plan() -> Option<&'static Plan> {
+    static PLAN: OnceLock<Option<Plan>> = OnceLock::new();
+    PLAN.get_or_init(|| {
+        let p = std::env::var_os("LARP_S3_PLAN")?;
+        let parsed = std::fs::metadata(&p)
+            .ok()
+            .filter(|m| m.len() <= 256 * 1024)
+            .and_then(|_| std::fs::read_to_string(p).ok())
+            .and_then(|s| parse(&s));
+        if parsed.is_none() {
+            tracing::warn!("Sant-VI 3: invalid plan, retaining native lazy policy");
+        }
+        parsed
+    })
+    .as_ref()
+}
+pub(super) fn all_compute() -> bool {
+    static ALL: OnceLock<bool> = OnceLock::new();
+    *ALL.get_or_init(|| std::env::var_os("LARP_S3_COMPUTE").is_some_and(|v| v == "1"))
+}
+
+pub(super) fn dispatch(
+    plan: &Plan,
+    list: &[super::super::created::Listed],
+    containers: &HashMap<String, Vec<u8>>,
+    quads: &HashSet<String>,
+    drawn: &HashSet<String>,
+) {
+    let t = Instant::now();
+    let mut selected = Vec::new();
+    let mut matched = 0;
+    for (i, row) in list.iter().enumerate() {
+        let key = row.key();
+        let compute = matches!(row.shaders.as_slice(), [("compute", _)]);
+        let c = plan.get(&key).copied().unwrap_or_default();
+        let base = c
+            .base
+            .or_else(|| (drawn.contains(&key) || (compute && all_compute())).then_some(usize::MAX));
+        let quad = c
+            .quad
+            .or_else(|| quads.contains(&key).then_some(usize::MAX));
+        matched += usize::from(c.base.is_some()) + usize::from(c.quad.is_some());
+        if let Some(rank) = base {
+            selected.push((rank, i, false));
+        }
+        if !compute && let Some(rank) = quad {
+            selected.push((rank, i, true));
+        }
+    }
+    selected.sort_unstable();
+    let mut counts = [0usize; 3];
+    let mut missing = 0;
+    for (_, i, quad) in selected {
+        let row = &list[i];
+        let shaders: Option<Vec<_>> = row
+            .shaders
+            .iter()
+            .map(|(stage, hash)| {
+                containers
+                    .get(hash)
+                    .map(|bytes| super::super::shader(stage, bytes))
+            })
+            .collect();
+        let Some(shaders) = shaders else {
+            missing += 1;
+            continue;
+        };
+        let base = shared(Pending::new(shaders, row.graphics()));
+        let p = if quad {
+            shared(Pending::quad_of(&base))
+        } else {
+            base
+        };
+        p.mark_preload_drawn();
+        counts[if p.computes() {
+            0
+        } else if quad {
+            2
+        } else {
+            1
+        }] += 1;
+        queue(&p);
+    }
+    tracing::info!(
+        listed = list.len(),
+        matched,
+        missing,
+        compute = counts[0],
+        graphics = counts[1],
+        quad = counts[2],
+        ms = t.elapsed().as_millis() as u64,
+        "Sant-VI 3: resident work issued before menu release"
+    );
+}
+#[derive(Clone, Copy, Default)]
+struct Costs {
+    cached: u64,
+    cold: u64,
+    rejections: u32,
+}
+thread_local! {static COST:Cell<Costs>=const{Cell::new(Costs{cached:0,cold:0,rejections:0})};}
+pub(in crate::pipeline) fn created_cost(_name: &str, blob: bool, elapsed: Duration, ok: bool) {
+    let mut v = COST.get();
+    if blob {
+        v.cached += elapsed.as_micros() as u64;
+    } else {
+        v.cold += elapsed.as_micros() as u64;
+    }
+    if !ok {
+        v.rejections += 1;
+    }
+    COST.set(v);
+}
+pub(super) struct Creation<'a> {
+    start: Instant,
+    p: &'a Pending,
+    queued: bool,
+    previous: Costs,
+}
+impl<'a> Creation<'a> {
+    pub(super) fn begin(p: &'a Pending) -> Self {
+        Self {
+            start: Instant::now(),
+            p,
+            queued: p.asked.load(Ordering::Relaxed) == u64::MAX,
+            previous: COST.replace(Costs::default()),
+        }
+    }
+}
+impl Drop for Creation<'_> {
+    fn drop(&mut self) {
+        let v = COST.replace(self.previous);
+        let us = self.start.elapsed().as_micros() as u64;
+        if us >= 20000 || v.rejections != 0 || crate::timeline::on() {
+            let base = self.p.base.as_deref().unwrap_or(self.p);
+            tracing::info!(key=%self.p.key,base=%base.key,quad=self.p.base.is_some(),compute=self.p.computes(),ahead=self.queued,us,cached_us=v.cached,cold_us=v.cold,rejected=v.rejections,ready=self.p.made.get().is_some_and(Option::is_some),frame=crate::frame::current(),"S3 create");
+        }
+    }
+}
+
+#[cfg(test)]
+#[test]
+fn recipe_identity_limits() {
+    let a = "123456789012345678901234567890ab";
+    let wrap = |body: &str| format!("SANT3 {}\n{body}", blake3::hash(body.as_bytes()).to_hex());
+    let body = format!("{a} 0\n{a} 1\n");
+    let plan = parse(&wrap(&body)).unwrap();
+    assert_eq!(plan[a].quad, Some(1));
+    assert_eq!(plan[a].base, Some(0));
+    assert!(parse(&wrap(&body.repeat(2))).is_none());
+    assert!(parse(&wrap(&format!("{a} 2\n"))).is_none());
+    assert!(parse(&wrap(&body).replace(" 0\n", " 1\n")).is_none());
+}

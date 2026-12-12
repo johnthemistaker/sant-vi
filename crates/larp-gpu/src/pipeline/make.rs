@@ -35,6 +35,7 @@ use std::sync::{Arc, Condvar, Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
 use super::Shader;
+mod resident;
 use super::host::{GraphicsState, HostPipeline};
 
 /// Startup preload priority tiers for graphics pipelines kept resident in RAM.
@@ -335,6 +336,7 @@ impl Pending {
         if self.made.get().is_some() {
             return;
         }
+        let _track=resident::Creation::begin(self);
         let host = || match &self.base {
             None => HostPipeline::new(&self.shaders, self.graphics.as_deref(), false),
             Some(base) => {
@@ -885,6 +887,9 @@ fn wait_for(p: &Arc<Pending>, frame: u64) {
         }
     }
     let waited = started.elapsed();
+    if waited.as_micros() >= 2000 {
+        tracing::info!(key=%p.key,frame,wait_us=waited.as_micros() as u64,here=made_here_flag,"S3 wait");
+    }
     crate::host::note_hitch_us(crate::host::HITCH_PSO_WAIT, waited.as_micros() as u64);
     if waited >= Duration::from_millis(50) {
         let kind = if p.computes() {
@@ -1276,7 +1281,9 @@ pub(crate) fn created(p: Pending) -> Arc<Pending> {
     static START: std::sync::Once = std::sync::Once::new();
     let lazy = lazy_pipelines();
     START.call_once(|| {
-        if lazy {
+        if lazy && resident::plan().is_some() {
+            listed();
+        } else if lazy {
             HOLD.store(true, Ordering::Relaxed);
             LISTED_QUEUED.store(true, Ordering::Relaxed);
             tracing::info!(drawn = prior_draws().len(), "pipelines: selective startup for lazy compilation");
@@ -1287,15 +1294,21 @@ pub(crate) fn created(p: Pending) -> Arc<Pending> {
     });
     CREATED[usize::from(p.computes())].fetch_add(1, Ordering::Relaxed);
     let p = shared(p);
-    if !p.computes() && prior_draws().contains(p.key()) {
+    // The title and the catalogue reader converge here via SHARED. A
+    // missing record can still be admitted as a live creation by identity.
+    let wants = resident::plan().and_then(|r|r.get(p.key())).copied().unwrap_or_default();
+    if !p.computes() && (wants.base.is_some() || prior_draws().contains(p.key())) {
         p.mark_preload_drawn();
     }
-    if preload_on_creation(lazy, p.computes(), p.preload_tier()) {
+    let selective=lazy && resident::plan().is_some();
+    if (!selective && preload_on_creation(lazy, p.computes(), p.preload_tier()))
+        || (selective && (wants.base.is_some() || p.preload_tier()==TIER_DRAWN
+            || (p.computes() && resident::all_compute()))) {
         queue(&p);
     }
     if lazy && !p.computes() {
         static QUADS: OnceLock<HashSet<String>> = OnceLock::new();
-        if QUADS.get_or_init(super::created::quads).contains(p.key()) {
+        if wants.quad.is_some() || QUADS.get_or_init(super::created::quads).contains(p.key()) {
             let q = shared(Pending::quad_of(&p));
             q.mark_preload_drawn();
             queue(&q);
@@ -1331,6 +1344,11 @@ fn listed() {
         let containers = super::created::containers();
         let with_variant = super::created::quads();
         let drawn_keys = prior_draws();
+        if let Some(plan)=resident::plan() {
+            resident::dispatch(plan,&list,&containers,&with_variant,drawn_keys);
+            LISTED_QUEUED.store(true, Ordering::Release);
+            return;
+        }
         let target_sets: HashSet<String> = list
             .iter()
             .filter(|listed| with_variant.contains(&listed.key()))
@@ -1767,7 +1785,7 @@ fn start(p: &Arc<Pending>, priority: u8) {
         if new {
             PEAK.fetch_max(WAITING.fetch_add(1, Ordering::Relaxed) + 1, Ordering::Relaxed);
         }
-        AVAILABLE.notify_one();
+        if priority==REQUESTED {AVAILABLE.notify_all();} else {AVAILABLE.notify_one();}
     }
 }
 
@@ -2444,3 +2462,5 @@ mod tests {
         assert!(headroom_allows_preload(None, PRELOAD_UNSEEN_FLOOR_BYTES));
     }
 }
+
+pub(super) use resident::created_cost;
