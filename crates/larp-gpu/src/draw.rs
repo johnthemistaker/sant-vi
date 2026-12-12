@@ -8913,3 +8913,10 @@ mod lasts_tests {
         assert_eq!(pool.bytes(), 0);
     }
 }
+
+#[cfg(test)]
+impl State {
+    pub(crate) fn sant_snapshot(&self) -> String {
+        format!("{:?} {:?}",self.roots_ref(false),self.roots_ref(true))
+    }
+}

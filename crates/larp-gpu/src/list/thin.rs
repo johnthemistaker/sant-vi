@@ -1245,11 +1245,35 @@ extern "system" fn barrier_groups(this: This, count: u32, groups: *const u8) {
     // SAFETY: as above.
     let gs = unsafe { std::slice::from_raw_parts(groups.cast::<Group>(), count as usize) };
     let f = front(this);
+    if batch::on() && gs.len()<=8 {
+        let mut args=[0u64;10];
+        let mut blobs:[&[u8];8]=[&[];8];
+        args[0]=u64::from(count);
+        args[1]=1;
+        for (i,g) in gs.iter().enumerate(){
+            args[2+i]=u64::from(g.kind) | u64::from(g.count)<<32;
+            // SAFETY: validated above. The blobs are copied in this call.
+            blobs[i]=unsafe {group_bytes(f,g)};
+        }
+        f.put_with(BARRIER_GROUPS,&args[..gs.len()+2],&blobs[..gs.len()]);
+        return;
+    }
     let mut heads: Vec<u64> = Vec::with_capacity(gs.len());
     let mut blobs: Vec<&[u8]> = Vec::with_capacity(gs.len());
     for g in gs {
         heads.push(u64::from(g.kind) | u64::from(g.count) << 32);
-        let size = group_record_size(g.kind).unwrap_or(0);
+        let bytes = unsafe {group_bytes(f,g)};
+        blobs.push(bytes);
+    }
+    let mut args = vec![u64::from(count), 1];
+    args.extend_from_slice(&heads);
+    f.put_with(BARRIER_GROUPS, &args, &blobs);
+}
+
+// SAFETY: the title supplied a live array for the group, consumed before
+// returning from barrier_groups. Retain all referenced COM resources.
+unsafe fn group_bytes<'a>(f:&mut Front,g:&Group)->&'a [u8] {
+    let size = group_record_size(g.kind).unwrap_or(0);
         let bytes = bytes_of(g.records, size * g.count as usize);
         // Retain every `ID3D12Resource*` referenced by texture (offset 24, stride 64)
         // or buffer (offset 16, stride 40) barrier records.
@@ -1266,11 +1290,7 @@ extern "system" fn barrier_groups(this: This, count: u32, groups: *const u8) {
                 f.retain(raw as This);
             }
         }
-        blobs.push(bytes);
-    }
-    let mut args = vec![u64::from(count), 1];
-    args.extend_from_slice(&heads);
-    f.put_with(BARRIER_GROUPS, &args, &blobs);
+    bytes
 }
 
 extern "system" fn viewports(this: This, count: u32, items: *const D3D12_VIEWPORT) {
@@ -1481,6 +1501,18 @@ fn translate(list: This, stream: &[u64], abandoned: &AtomicBool) -> (u64, bool) 
         if skip && op != CLOSE && op != RESET {
             continue;
         }
+        // Only adjacent recorded bindings; no dereference of title table
+        // data, no user code, no lock held across draw, cut or reset.
+        if matches!(op,TABLE|ROOT_VIEW) && len==3 && batch::on() {
+            let first=i-4;
+            let n=batch::prefix(&stream[first..],calls);
+            if n>1 {
+                with_state(list, |_, state| batch::apply(state,&stream[first..first+n*4]));
+                i+=(n-1)*4;
+                calls+=(n-1) as u64;
+                continue;
+            }
+        }
         if run_plain(op, list, w) {
             continue;
         }
@@ -1504,13 +1536,20 @@ fn translate(list: This, stream: &[u64], abandoned: &AtomicBool) -> (u64, bool) 
                     super::barrier_groups(list, n as u32, std::ptr::null());
                     continue;
                 }
-                let mut groups: Vec<Group> = Vec::with_capacity(n);
+                let mut stack = [Group {kind:0,count:0,records:std::ptr::null()};8];
+                let mut heap;
+                let groups = if batch::on() && n<=stack.len() {
+                    &mut stack[..n]
+                }else{
+                    heap=vec![stack[0];n];
+                    &mut heap[..]
+                };
                 let mut from = 2 + n;
                 for k in 0..n {
                     let head = w[2 + k];
                     let (kind, count) = (head as u32, (head >> 32) as u32);
                     let bytes = group_record_size(kind).unwrap_or(0) * count as usize;
-                    groups.push(Group { kind, count, records: at(w, from, bytes) });
+                    groups[k]=Group { kind, count, records: at(w, from, bytes) };
                     from += bytes.div_ceil(8);
                 }
                 super::barrier_groups(list, n as u32, groups.as_ptr().cast());
@@ -1875,3 +1914,5 @@ mod upload_tests {
         assert!(dropped.load(Ordering::SeqCst), "pinned COM object must be released when recording ends");
     }
 }
+
+mod batch;
