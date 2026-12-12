@@ -24,14 +24,14 @@ impl Drop for ReplayAllocator {
 }
 
 impl ReplayAllocator {
-    fn new(device: &ID3D12Device, adapter: &IDXGIAdapter) -> Self {
+    fn new(device: &ID3D12Device, adapter: &IDXGIAdapter, mode: i32) -> Self {
         let mut raw = std::ptr::null_mut();
         unsafe {
             larp_d3d12ma_create(
                 device.as_raw(),
                 adapter.as_raw(),
                 BLOCK_COMPACT,
-                1,
+                mode,
                 &mut raw,
             )
             .ok()
@@ -283,8 +283,41 @@ fn pattern(texture: usize, subresource: usize, depth: usize, row: usize, byte: u
     (mixed >> 15) as u8
 }
 
-fn replay(gpu: &mut ReplayDevice, adapter: &IDXGIAdapter, desc: D3D12_RESOURCE_DESC) {
-    let allocator = ReplayAllocator::new(&gpu.device, adapter);
+fn verify_rows(layout: &Layout, readbacks: &[ID3D12Resource]) -> usize {
+    let mut checked = 0;
+    for (index, readback) in readbacks.iter().enumerate() {
+        let mut ptr = std::ptr::null_mut();
+        unsafe {
+            readback.Map(0, None, Some(&mut ptr)).unwrap();
+            let data = std::slice::from_raw_parts(ptr.cast::<u8>(), layout.total as usize);
+            for (sub, depth, row, offset, len) in layout.data_rows() {
+                let row_data = &data[offset..offset + len];
+                if let Some(byte) = row_data
+                    .iter()
+                    .enumerate()
+                    .position(|(byte, &actual)| actual != pattern(index, sub, depth, row, byte))
+                {
+                    panic!(
+                        "unexpected bits at texture {index}, subresource {sub}, z {depth}, row {row}, byte {byte}"
+                    );
+                }
+                checked += len;
+            }
+            readback.Unmap(0, Some(&D3D12_RANGE::default()));
+        }
+    }
+    checked
+}
+
+fn replay(
+    gpu: &mut ReplayDevice,
+    adapter: &IDXGIAdapter,
+    desc: D3D12_RESOURCE_DESC,
+    arm: i32,
+    churn: bool,
+) {
+    // Arm zero tracks IDs for fixture construction but submits the original textures.
+    let allocator = ReplayAllocator::new(&gpu.device, adapter, arm.max(1));
     let size = unsafe { gpu.device.GetResourceAllocationInfo(0, &[desc]).SizeInBytes };
     let pool = BLOCK_COMPACT / 2;
     assert!(
@@ -323,27 +356,50 @@ fn replay(gpu: &mut ReplayDevice, adapter: &IDXGIAdapter, desc: D3D12_RESOURCE_D
     }
     let sparse = allocator.0.sparse_textures();
     assert_eq!(sparse.as_ref(), &[sources[0].0, sources[1].0]);
+    if arm == 2 {
+        let (blocks, _) = allocator.0.evacuation_blocks();
+        assert_eq!(blocks.as_ref().len(), sources.len());
+        for (block, (id, textures)) in blocks.as_ref().iter().zip(&sources) {
+            assert_eq!(
+                (block.id, block.allocations, block.used, block.capacity),
+                (*id, 1, size, pool)
+            );
+            assert!(allocator.0.evacuation_unchanged(&textures[0], *block));
+            let stale = compaction::EvacuationBlock {
+                allocations: 2,
+                ..*block
+            };
+            assert!(!allocator.0.evacuation_unchanged(&textures[0], stale));
+        }
+    }
 
     let layout = Layout::new(&gpu.device, &desc);
     let mut uploads = Vec::new();
     let mut readbacks = Vec::new();
     let mut destinations = Vec::new();
+    let mut placement_us = 0;
     for (index, (id, textures)) in sources.iter().enumerate() {
-        let old = &textures[0];
-        assert!(
-            allocator
+        if arm != 0 {
+            let old = &textures[0];
+            assert!(
+                allocator
+                    .0
+                    .relocate_texture(&gpu.device, old, *id, size - 1)
+                    .is_none()
+            );
+            let start = std::time::Instant::now();
+            let (new, moved) = allocator
                 .0
-                .relocate_texture(&gpu.device, old, *id, size - 1)
-                .is_none()
-        );
-        let (new, moved) = allocator
-            .0
-            .relocate_texture(&gpu.device, old, *id, size)
-            .expect("existing fuller heap");
-        assert_eq!(moved, size);
-        let dest_id = allocator.0.texture_heap_id(&new).unwrap();
-        assert!(heaps.iter().any(|(id, _)| *id == dest_id));
-        destinations.push(new);
+                .relocate_texture(&gpu.device, old, *id, size)
+                .expect("existing fuller heap");
+            placement_us += start.elapsed().as_micros();
+            assert_eq!(moved, size);
+            let dest_id = allocator.0.texture_heap_id(&new).unwrap();
+            assert!(heaps.iter().any(|(id, _)| *id == dest_id));
+            destinations.push(new);
+        } else {
+            destinations.push(textures[0].clone());
+        }
         let upload = gpu.buffer(
             layout.total,
             D3D12_HEAP_TYPE_UPLOAD,
@@ -378,9 +434,13 @@ fn replay(gpu: &mut ReplayDevice, adapter: &IDXGIAdapter, desc: D3D12_RESOURCE_D
     let sample = || {
         use windows::Win32::Graphics::Dxgi::*;
         let a: IDXGIAdapter3 = adapter.cast().unwrap();
-        [DXGI_MEMORY_SEGMENT_GROUP_LOCAL, DXGI_MEMORY_SEGMENT_GROUP_NON_LOCAL].map(|segment| {
+        [
+            DXGI_MEMORY_SEGMENT_GROUP_LOCAL,
+            DXGI_MEMORY_SEGMENT_GROUP_NON_LOCAL,
+        ]
+        .map(|segment| {
             let mut v = DXGI_QUERY_VIDEO_MEMORY_INFO::default();
-            unsafe { a.QueryVideoMemoryInfo(0,segment,&mut v).unwrap() };
+            unsafe { a.QueryVideoMemoryInfo(0, segment, &mut v).unwrap() };
             v.CurrentUsage
         })
     };
@@ -401,7 +461,9 @@ fn replay(gpu: &mut ReplayDevice, adapter: &IDXGIAdapter, desc: D3D12_RESOURCE_D
     let begin = std::time::Instant::now();
     gpu.run(|list| unsafe {
         for (((_, textures), new), readback) in sources.iter().zip(&destinations).zip(&readbacks) {
-            compaction::record_copy(list, &textures[0], new, rest);
+            if arm != 0 {
+                compaction::record_copy(list, &textures[0], new, rest);
+            }
             list.ResourceBarrier(&[crate::host::transition(
                 new,
                 rest,
@@ -416,39 +478,55 @@ fn replay(gpu: &mut ReplayDevice, adapter: &IDXGIAdapter, desc: D3D12_RESOURCE_D
     let elapsed = begin.elapsed().as_micros();
     let after = allocator.blocks();
     let [local1, shared1] = sample();
-    println!("TEX fmt={} local0={local0} local1={local1} shared0={shared0} shared1={shared1} copy_readback_us={elapsed}",desc.Format.0);
-    assert!(
-        after.0 < before.0 && before.1 - after.1 >= pool,
-        "{before:?} -> {after:?}"
+    println!(
+        "TEX arm={arm} fmt={} local0={local0} local1={local1} shared0={shared0} shared1={shared1} placement_us={placement_us} copy_readback_us={elapsed} reserved0={} reserved1={}",
+        desc.Format.0, before.1, after.1
     );
-
-    let mut checked = 0;
-    for (index, readback) in readbacks.iter().enumerate() {
-        let mut ptr = std::ptr::null_mut();
-        unsafe {
-            readback.Map(0, None, Some(&mut ptr)).unwrap();
-            let data = std::slice::from_raw_parts(ptr.cast::<u8>(), layout.total as usize);
-            for (sub, depth, row, offset, len) in layout.data_rows() {
-                let row_data = &data[offset..offset + len];
-                if let Some(byte) = row_data
-                    .iter()
-                    .enumerate()
-                    .position(|(byte, &actual)| actual != pattern(index, sub, depth, row, byte))
-                {
-                    panic!(
-                        "unexpected bits at texture {index}, subresource {sub}, z {depth}, row {row}, byte {byte}"
-                    );
-                }
-                checked += len;
-            }
-            readback.Unmap(0, Some(&D3D12_RANGE::default()));
-        }
+    if arm == 0 {
+        assert_eq!(before, after);
+    } else {
+        assert!(
+            after.0 < before.0 && before.1 - after.1 >= pool,
+            "{before:?} -> {after:?}"
+        );
     }
+
+    let checked = verify_rows(&layout, &readbacks);
     println!(
         "{:?}: {} subresources per texture, {checked} bytes checked, pool {before:?} -> {after:?}",
         desc.Format,
         layout.footprints.len()
     );
+    if churn {
+        for cycle in 0..4 {
+            let start = std::time::Instant::now();
+            let streaming: Vec<_> = (0..each * 4)
+                .map(|_| allocator.texture(&gpu.device, &desc))
+                .collect();
+            let placement = start.elapsed().as_micros();
+            gpu.run(|list| unsafe {
+                for (index, texture) in streaming.iter().enumerate() {
+                    list.ResourceBarrier(&[compaction::aliasing_barrier(texture)]);
+                    layout.transfer(list, texture, &uploads[index % uploads.len()], true);
+                }
+            });
+            let [local, shared] = sample();
+            let peak = allocator.blocks().1;
+            drop(streaming);
+            let retained = allocator.blocks().1;
+            let elapsed = start.elapsed().as_micros();
+            gpu.run(|list| unsafe {
+                for (original, readback) in destinations.iter().zip(&readbacks) {
+                    layout.transfer(list, original, readback, false);
+                }
+            });
+            assert_eq!(verify_rows(&layout, &readbacks), checked);
+            println!(
+                "TEX_RETURN arm={arm} cycle={cycle} placement_us={placement} total_us={} local={local} shared={shared} reserved_peak={peak} reserved_tail={retained}",
+                elapsed
+            );
+        }
+    }
 }
 
 #[test]
@@ -469,7 +547,7 @@ fn texture_compaction_d3d12_replay() {
         Layout: D3D12_TEXTURE_LAYOUT_UNKNOWN,
         ..Default::default()
     };
-    replay(&mut gpu, &adapter, bc_array);
+    replay(&mut gpu, &adapter, bc_array, 1, false);
     let volume = D3D12_RESOURCE_DESC {
         Dimension: D3D12_RESOURCE_DIMENSION_TEXTURE3D,
         Width: 256,
@@ -478,5 +556,66 @@ fn texture_compaction_d3d12_replay() {
         Format: DXGI_FORMAT_R8G8B8A8_UNORM,
         ..bc_array
     };
-    replay(&mut gpu, &adapter, volume);
+    replay(&mut gpu, &adapter, volume, 1, false);
+}
+
+#[test]
+#[ignore = "standalone D3D12 A/B for fragmented textures, copy fences and stream return"]
+fn texture_compaction_pressure_ab() {
+    let desc = D3D12_RESOURCE_DESC {
+        Dimension: D3D12_RESOURCE_DIMENSION_TEXTURE2D,
+        Width: 1024,
+        Height: 1024,
+        DepthOrArraySize: 2,
+        MipLevels: 5,
+        Format: DXGI_FORMAT_BC7_UNORM,
+        SampleDesc: DXGI_SAMPLE_DESC {
+            Count: 1,
+            Quality: 0,
+        },
+        Layout: D3D12_TEXTURE_LAYOUT_UNKNOWN,
+        ..Default::default()
+    };
+    let volume = D3D12_RESOURCE_DESC {
+        Dimension: D3D12_RESOURCE_DIMENSION_TEXTURE3D,
+        Width: 256,
+        Height: 128,
+        DepthOrArraySize: 16,
+        Format: DXGI_FORMAT_R8G8B8A8_UNORM,
+        ..desc
+    };
+    let sequence = if std::env::var_os("SANT_MEM_BA").is_some() {
+        [2, 0]
+    } else {
+        [0, 2]
+    };
+    for arm in sequence {
+        let (mut gpu, adapter) = ReplayDevice::new();
+        // Extra local allocations take part in every arm without requiring
+        // oversubscription or a title-specific budget on the test adapter.
+        let pressure = gpu.buffer(
+            256 << 20,
+            D3D12_HEAP_TYPE_DEFAULT,
+            D3D12_RESOURCE_STATE_COPY_DEST,
+        );
+        let payload = gpu.buffer(
+            1 << 20,
+            D3D12_HEAP_TYPE_UPLOAD,
+            D3D12_RESOURCE_STATE_GENERIC_READ,
+        );
+        let mut mapped = std::ptr::null_mut();
+        unsafe {
+            payload.Map(0, None, Some(&mut mapped)).unwrap();
+            std::ptr::write_bytes(mapped.cast::<u8>(), 0x59, 1 << 20);
+            payload.Unmap(0, None);
+        }
+        gpu.run(|list| unsafe {
+            for offset in (0..(256u64 << 20)).step_by(1 << 20) {
+                list.CopyBufferRegion(&pressure, offset, &payload, 0, 1 << 20);
+            }
+        });
+        replay(&mut gpu, &adapter, desc, arm, true);
+        replay(&mut gpu, &adapter, volume, arm, true);
+        drop(pressure);
+    }
 }

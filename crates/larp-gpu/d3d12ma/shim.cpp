@@ -36,6 +36,7 @@ struct HeapUsage {
     ID3D12Heap* heap;
     UINT64 id;
     UINT64 bytes;
+    UINT64 allocations;
     int pool;
     HeapUsage* next;
 };
@@ -54,7 +55,9 @@ struct Heaps {
     UINT64 block;
     UINT64 sizes[5];
     bool tracking;
+    bool adaptive;
     bool disabled;
+    volatile LONG64 growth;
     SRWLOCK lock = SRWLOCK_INIT;
     static constexpr unsigned bucket_count = 128;
     HeapUsage* buckets[bucket_count];
@@ -91,6 +94,7 @@ struct Piece final : IUnknown {
         if (left != 0) return left;
         AcquireSRWLockExclusive(&heaps->lock);
         usage->bytes -= allocation->GetSize();
+        --usage->allocations;
         if (usage->bytes == 0) {
             *usage_link(heaps, usage->heap) = usage->next;
             delete usage;
@@ -111,11 +115,12 @@ static Piece* track(Heaps* heaps, D3D12MA::Allocation* allocation, int pool) {
         ID3D12Heap* heap = allocation->GetHeap();
         HeapUsage** link = usage_link(heaps, heap);
         HeapUsage* usage = *link;
-        if (!usage) usage = new (std::nothrow) HeapUsage{ heap, ++heaps->next_id, 0, pool, nullptr };
+        if (!usage) usage = new (std::nothrow) HeapUsage{ heap, ++heaps->next_id, 0, 0, pool, nullptr };
         if (usage) piece = new (std::nothrow) Piece(heaps, allocation, usage);
         if (piece) {
             *link = usage;
             usage->bytes += allocation->GetSize();
+            ++usage->allocations;
         } else {
             if (!*link) delete usage;
             heaps->disabled = true;
@@ -173,6 +178,7 @@ extern "C" HRESULT larp_d3d12ma_create(ID3D12Device* device, IDXGIAdapter* adapt
     Heaps made = {};
     made.block = block;
     made.tracking = track_moves != FALSE;
+    made.adaptive = track_moves == 2;
     const UINT64 tiny_block = block >= (16ULL << 20) ? (block / 4) : block;
     const UINT64 med_block  = block >= (16ULL << 20) ? (block / 2) : block;
     made.sizes[0] = med_block;
@@ -264,13 +270,15 @@ static HRESULT place(Heaps* heaps, ID3D12Device* device, const D3D12_RESOURCE_DE
         }
         D3D12MA::ALLOCATION_DESC in = {};
         in.CustomPool = heaps->pools[pool_idx];
+        const bool watch_growth = heaps->adaptive && !target;
         in.Flags = D3D12MA::ALLOCATION_FLAG_STRATEGY_MIN_MEMORY |
-                   (grow ? D3D12MA::ALLOCATION_FLAG_NONE : D3D12MA::ALLOCATION_FLAG_NEVER_ALLOCATE);
+                   (grow && !watch_growth ? D3D12MA::ALLOCATION_FLAG_NONE : D3D12MA::ALLOCATION_FLAG_NEVER_ALLOCATE);
         hr = heaps->allocator->AllocateMemory(&in, info, &piece);
-        if (FAILED(hr) && !grow) {
+        if (FAILED(hr) && (!grow || watch_growth)) {
             in.Flags = D3D12MA::ALLOCATION_FLAG_STRATEGY_MIN_MEMORY;
             hr = heaps->allocator->AllocateMemory(&in, info, &piece);
-            *how = 1;
+            if (watch_growth && SUCCEEDED(hr)) InterlockedIncrement64(&heaps->growth);
+            if (!grow) *how = 1;
         }
     }
     if (FAILED(hr)) return hr;
@@ -395,6 +403,60 @@ extern "C" UINT64 larp_d3d12ma_sparse(Heaps* heaps, UINT64* ids, UINT64* total, 
     return count;
 }
 
+// Compact entire low-occupancy blocks. These rows include every native
+// allocation, including ones with no movable Rust owner (for example linger).
+struct EvacuationBlock {
+    UINT64 id, used, capacity, allocations;
+};
+
+static bool better_block(const EvacuationBlock& a, const EvacuationBlock& b) {
+    const UINT64 lhs = a.used * b.capacity;
+    const UINT64 rhs = b.used * a.capacity;
+    if (lhs != rhs) return lhs < rhs;
+    if (a.allocations != b.allocations) return a.allocations < b.allocations;
+    return a.id < b.id;
+}
+
+extern "C" UINT64 sant_evacuation_blocks(Heaps* heaps, EvacuationBlock* rows, UINT64 cap,
+                                        UINT64 max_bytes, UINT64 max_allocations, UINT64* growth) {
+    *growth = InterlockedCompareExchange64(&heaps->growth, 0, 0);
+    if (!TryAcquireSRWLockShared(&heaps->lock)) return 0;
+    UINT64 count = 0;
+    if (!heaps->disabled) {
+        for (const HeapUsage* first : heaps->buckets) {
+            for (const HeapUsage* block = first; block; block = block->next) {
+                const UINT64 capacity = heaps->sizes[block->pool];
+                if (block->bytes > max_bytes || block->bytes > capacity / 2 ||
+                    block->allocations > max_allocations) continue;
+                const EvacuationBlock item{ block->id, block->bytes, capacity, block->allocations };
+                UINT64 at = count;
+                while (at > 0 && better_block(item, rows[at - 1])) {
+                    if (at < cap) rows[at] = rows[at - 1];
+                    --at;
+                }
+                if (at == cap) continue;
+                rows[at] = item;
+                if (count < cap) ++count;
+            }
+        }
+    }
+    ReleaseSRWLockShared(&heaps->lock);
+    return count;
+}
+
+extern "C" UINT64 sant_evacuation_used(Heaps* heaps, ID3D12Resource* texture,
+                                      UINT64 id, UINT64 allocations) {
+    Piece* piece = piece_of(texture);
+    if (!piece) return 0;
+    AcquireSRWLockShared(&heaps->lock);
+    const HeapUsage* block = piece->usage;
+    const UINT64 bytes = piece->heaps == heaps && !heaps->disabled &&
+        block->id == id && block->allocations == allocations ? block->bytes : 0;
+    ReleaseSRWLockShared(&heaps->lock);
+    piece->Release();
+    return bytes;
+}
+
 extern "C" HRESULT larp_d3d12ma_relocate(Heaps* heaps, ID3D12Device* device, ID3D12Resource* from,
                                        UINT64 expected_id, UINT64 limit,
                                        ID3D12Resource** texture, UINT64* bytes) {
@@ -415,7 +477,11 @@ extern "C" HRESULT larp_d3d12ma_relocate(Heaps* heaps, ID3D12Device* device, ID3
     if (!sparse) return E_FAIL;
 
     const D3D12_RESOURCE_DESC desc = from->GetDesc();
-    const D3D12_RESOURCE_ALLOCATION_INFO info = device->GetResourceAllocationInfo(0, 1, &desc);
+    // Relocation repeats the original resource description verbatim, so the
+    // native placement already carries its validated size and alignment.
+    const D3D12_RESOURCE_ALLOCATION_INFO info = heaps->adaptive
+        ? D3D12_RESOURCE_ALLOCATION_INFO{ placement->GetSize(), placement->GetAlignment() }
+        : device->GetResourceAllocationInfo(0, 1, &desc);
     if (info.SizeInBytes != placement->GetSize() || !info.Alignment) return E_FAIL;
     D3D12MA::ALLOCATION_DESC request = {};
     request.CustomPool = heaps->pools[old->pool];
@@ -428,7 +494,8 @@ extern "C" HRESULT larp_d3d12ma_relocate(Heaps* heaps, ID3D12Device* device, ID3
     const HeapUsage* dest = *usage_link(heaps, allocation->GetHeap());
     const UINT64 half = heaps->sizes[old->pool] / 2;
     const bool denser = !heaps->disabled && old->bytes <= half &&
-                        dest && dest != old && dest->pool == old->pool && dest->bytes > half;
+                        dest && dest != old && dest->pool == old->pool &&
+                        (heaps->adaptive ? dest->bytes > old->bytes : dest->bytes > half);
     ReleaseSRWLockShared(&heaps->lock);
     if (!denser) {
         allocation->Release();

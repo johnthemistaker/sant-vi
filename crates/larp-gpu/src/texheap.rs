@@ -104,7 +104,9 @@ fn allocator(host: &crate::host::Host) -> Option<&'static Allocator> {
     // Query budget before entering `OnceLock::get_or_init` to avoid any re-entrancy
     // through `cardmem::look() -> texheap::bytes()`.
     let override_mb = std::env::var("LARP_TEX_BLOCK_MB").ok();
-    let block = select_block_size(override_mb.as_deref(), crate::cardmem::tight_budget());
+    let mode = compaction::mode();
+    let selected = select_block_size(override_mb.as_deref(), crate::cardmem::tight_budget());
+    let block = if mode == 2 { selected.min(BLOCK_COMPACT) } else { selected };
     ALLOCATOR
         .get_or_init(|| {
             // SAFETY: plain queries and object creation; the allocator
@@ -118,7 +120,7 @@ fn allocator(host: &crate::host::Host) -> Option<&'static Allocator> {
                         host.device.as_raw(),
                         adapter.as_raw(),
                         block,
-                        compaction::enabled().into(),
+                        mode,
                         &mut allocator,
                     )
                     .ok()?;

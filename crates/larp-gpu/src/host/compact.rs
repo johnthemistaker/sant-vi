@@ -8,20 +8,64 @@ impl Host {
     /// uploads. Relocation only reads textures whose earlier upload landed.
     pub(super) fn compact_streamed_textures(&self, number: u64) {
         use crate::texevents::Hosted;
-        let handles = crate::mips::compact_streaming(
-            &self.device,
-            number,
-            Hosted::complete_for_compaction,
-            Hosted::relocated,
-            |moves| self.send_compacted_textures(number, moves),
-        );
+        let send = |moves: &[CompactionMove]| self.send_compacted_textures(number, moves);
+        let adaptive = crate::texheap::compaction::mode() == 2;
+        let handles = if adaptive {
+            crate::mips::compact_adaptive(
+                &self.device,
+                number,
+                || self.texture_compaction_idle(number),
+                Hosted::complete_for_compaction,
+                Hosted::relocated,
+                send,
+            )
+        } else {
+            crate::mips::compact_streaming(
+                &self.device,
+                number,
+                Hosted::complete_for_compaction,
+                Hosted::relocated,
+                send,
+            )
+        };
+        let measure = adaptive && !handles.is_empty() && crate::f2::on();
+        let started = measure.then(std::time::Instant::now);
+        let mut refreshed = 0;
         for handle in handles {
             let slots = crate::texevents::slots_showing(handle);
             crate::mips::remade(slots.len() as u64);
+            refreshed += slots.len();
             for slot in slots {
                 crate::descriptor::remake(slot, crate::descriptor::host::By::Drain);
             }
         }
+        if let Some(started) = started {
+            crate::f2::emit(
+                "texture_publish",
+                format_args!(
+                    "submission={number} slots={refreshed} cpu_us={}",
+                    started.elapsed().as_micros(),
+                ),
+            );
+        }
+    }
+
+    // No preceding title list may fetch a mutable bindless descriptor.
+    // A GPU completion can be newer than the relay's CPU watermark. The
+    // submission lock prevents a new title send between these observations
+    // and publication. Mip uploads and the copy itself use the direct queue.
+    fn texture_compaction_idle(&self, number: u64) -> bool {
+        if finished() >= number.saturating_sub(1) {
+            return true;
+        }
+        [crate::queues::GRAPHICS, crate::queues::COMPUTE]
+            .into_iter()
+            .all(|q| {
+                let latest = self.signalled[q].load(Ordering::Acquire);
+                // SAFETY: a query on this host's live queue fence.
+                let done = unsafe { self.fences[q].GetCompletedValue() };
+                done != u64::MAX && done >= latest
+            })
     }
 
     fn send_compacted_textures(&self, number: u64, moves: &[CompactionMove]) -> bool {

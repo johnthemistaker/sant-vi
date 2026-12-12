@@ -27,9 +27,75 @@ unsafe extern "C" {
     ) -> HRESULT;
 }
 
+pub(crate) fn mode() -> i32 {
+    static MODE: OnceLock<i32> = OnceLock::new();
+    *MODE.get_or_init(|| match std::env::var("LARP_TEX_COMPACT").as_deref() {
+        Ok("1") => 1,
+        Ok("adaptive") => 2,
+        _ => 0,
+    })
+}
+
 pub(crate) fn enabled() -> bool {
-    static ENABLED: OnceLock<bool> = OnceLock::new();
-    *ENABLED.get_or_init(|| std::env::var_os("LARP_TEX_COMPACT").is_some_and(|v| v == "1"))
+    mode() != 0
+}
+
+const BLOCK_CANDIDATES: usize = 32;
+pub(crate) const MOVE_BYTES: u64 = 8 << 20;
+pub(crate) const MOVE_TEXTURES: u64 = 12;
+
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Default)]
+pub(crate) struct EvacuationBlock {
+    pub id: u64,
+    pub used: u64,
+    pub capacity: u64,
+    pub allocations: u64,
+}
+
+unsafe extern "C" {
+    fn sant_evacuation_blocks(
+        heaps: *mut c_void,
+        rows: *mut EvacuationBlock,
+        cap: u64,
+        max_bytes: u64,
+        max_allocations: u64,
+        growth: *mut u64,
+    ) -> u64;
+    fn sant_evacuation_used(
+        heaps: *mut c_void,
+        texture: *mut c_void,
+        id: u64,
+        allocations: u64,
+    ) -> u64;
+}
+
+pub(crate) fn evacuation_blocks() -> Option<(impl AsRef<[EvacuationBlock]>, u64)> {
+    Some(ALLOCATOR.get()?.as_ref()?.evacuation_blocks())
+}
+
+pub(crate) fn evacuation_unchanged(resource: &ID3D12Resource, block: EvacuationBlock) -> bool {
+    ALLOCATOR.get().and_then(Option::as_ref)
+        .is_some_and(|allocator| allocator.evacuation_unchanged(resource, block))
+}
+
+impl Allocator {
+    pub(super) fn evacuation_blocks(&self) -> (impl AsRef<[EvacuationBlock]>, u64) {
+        let mut rows = [EvacuationBlock::default(); BLOCK_CANDIDATES];
+        let mut growth = 0;
+        // SAFETY: the live allocator writes at most the specified number of rows.
+        let len = unsafe {
+            sant_evacuation_blocks(
+                self.raw, rows.as_mut_ptr(), rows.len() as u64, MOVE_BYTES, MOVE_TEXTURES, &mut growth,
+            )
+        };
+        (rows.into_iter().take(len as usize).collect::<smallvec::SmallVec<[_; BLOCK_CANDIDATES]>>(), growth)
+    }
+
+    pub(super) fn evacuation_unchanged(&self, resource: &ID3D12Resource, block: EvacuationBlock) -> bool {
+        // SAFETY: both allocator and resource are live.
+        unsafe { sant_evacuation_used(self.raw, resource.as_raw(), block.id, block.allocations) == block.used }
+    }
 }
 
 pub(crate) fn candidates() -> Option<impl AsRef<[u64]>> {

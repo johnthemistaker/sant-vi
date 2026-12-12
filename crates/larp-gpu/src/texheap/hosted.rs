@@ -3,6 +3,10 @@
 use super::*;
 
 impl Hosted {
+    pub(crate) fn compaction_slot_count(handle: u64) -> usize {
+        with_registry(|registry| registry.by_address.get(&handle).map_or(0, |slots| slots.len()))
+    }
+
     pub(crate) fn complete_for_compaction(&self, finished: u64) -> bool {
         let sent = self.sent.load(Relaxed);
         self.ready() && sent != 0 && sent <= finished && self.queued.load(Relaxed) == 0

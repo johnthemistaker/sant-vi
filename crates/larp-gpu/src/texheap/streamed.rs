@@ -3,6 +3,10 @@
 use super::*;
 use crate::texheap::compaction as heap;
 
+#[path = "adaptive.rs"]
+mod adaptive;
+pub(crate) use adaptive::{Index, compact_adaptive};
+
 const MAX_BYTES: u64 = 32 << 20;
 const MAX_TEXTURES: usize = 48;
 const MAX_REFUSALS: u32 = 4;
@@ -151,9 +155,21 @@ pub(crate) fn compact_streaming(
         return Vec::new();
     }
 
+    install(m, moves, number, publish)
+}
+
+fn install(
+    m: &mut Mips,
+    moves: Vec<CompactionMove>,
+    number: u64,
+    publish: impl Fn(&Hosted, ID3D12Resource, u64, u64) -> Arc<Hosted>,
+) -> Vec<u64> {
     let mut refreshed = Vec::new();
     for CompactionMove { group, into, bytes } in moves {
         let new = publish(&group.source, into, bytes, number);
+        if heap::mode() == 2 {
+            m.store.compact.replace(&group.source, &new);
+        }
         if let Some(stored) = group.name.and_then(|name| m.store.by_name.get_mut(&name)) {
             stored.hosted = new.clone();
         }

@@ -237,7 +237,7 @@ use crate::texevents::{Hosted, Shape};
 
 #[path = "texheap/streamed.rs"]
 mod compaction;
-pub(crate) use compaction::{compact_streaming, CompactionMove};
+pub(crate) use compaction::{compact_adaptive, compact_streaming, CompactionMove};
 
 /// The bit every handle has set and no address has.
 pub const HANDLE: u64 = 1 << 62;
@@ -687,6 +687,11 @@ fn mip_record(m: &mut Mips, handle: u64) -> Result<&mut Record, usize> {
 fn free(m: &mut Mips, handle: u64) {
     let Some((index, _)) = parts(handle) else { return };
     let Some(slot) = m.slots.get_mut(index as usize) else { return };
+    if crate::texheap::compaction::mode() == 2
+        && let Some(r) = &slot.record
+    {
+        m.store.compact_unshow(handle, r);
+    }
     slot.record = None;
     slot.generation = slot.generation.wrapping_add(1).max(1);
     m.free.push_back(index);
@@ -1542,6 +1547,7 @@ fn complete(store: &mut Store, handle: u64, r: &mut Record, c: Change) {
         if let (Some(old_name), Some((_, _, old))) = (r.shown_name, &r.shown) {
             store.release(old_name, old);
         }
+        store.compact_show(handle, r, &hosted, Some(name), true);
         r.shown = Some((c.first, shape, hosted));
         (r.shown_name, r.shown_whole, r.shown_hashes) = (Some(name), true, c.found_hashes);
         return;
@@ -1618,6 +1624,7 @@ fn complete(store: &mut Store, handle: u64, r: &mut Record, c: Change) {
     if let (Some(old_name), Some((_, _, old))) = (r.shown_name, &r.shown) {
         store.release(old_name, old);
     }
+    store.compact_show(handle, r, &hosted, indexed, whole);
     r.shown = Some((c.first, shape, hosted));
     (r.shown_name, r.shown_whole, r.shown_hashes) = (indexed, whole, hashes);
 }
@@ -1693,6 +1700,7 @@ struct Stored {
 #[derive(Default)]
 struct Store {
     by_name: HashMap<Name, Stored>,
+    compact: compaction::Index,
     /// The kept side, least recently kept first: by when, the name.
     kept: BTreeMap<u64, Name>,
     tick: u64,
@@ -1753,7 +1761,9 @@ impl Store {
             self.kept_bytes = self.kept_bytes.saturating_sub(s.bytes);
             add(SUPERSEDED, 1);
         }
-        self.by_name.insert(name, Stored { hosted: hosted.clone(), key, users: 1, since: 0, bytes: 0, hashes });
+        if let Some(old) = self.by_name.insert(name, Stored { hosted: hosted.clone(), key, users: 1, since: 0, bytes: 0, hashes }) {
+            self.compact.forget_unused(&old.hosted);
+        }
         true
     }
 
@@ -1767,6 +1777,7 @@ impl Store {
             return;
         }
         let Some(bytes) = s.hosted.bytes() else {
+            self.compact.forget_unused(hosted);
             self.by_name.remove(&name);
             return;
         };
@@ -1830,6 +1841,7 @@ impl Store {
     fn drop_oldest(&mut self, frame: u64) -> Option<u64> {
         let (_, name) = self.kept.pop_first()?;
         let s = self.by_name.remove(&name)?;
+        self.compact.forget_unused(&s.hosted);
         self.kept_bytes = self.kept_bytes.saturating_sub(s.bytes);
         self.going.push_back((crate::host::started(), frame, s.bytes));
         add(DROPPED, 1);
@@ -1867,7 +1879,7 @@ pub(crate) fn kept_bytes() -> u64 {
 /// submission within the same frame.
 ///
 /// NOTE: Do NOT call `ID3D12Device1::SetResidencyPriority` on `Hosted::made()`
-/// resources — they are placed resources (`CreatePlacedResource` inside D3D12MA
+/// resources â€” they are placed resources (`CreatePlacedResource` inside D3D12MA
 /// heaps), and the D3D12 spec forbids `SetResidencyPriority` on placed resources
 /// (triggers `DXGI_ERROR_INVALID_CALL` 0x887A0001 when VRAM crosses threshold).
 pub(crate) fn submission() {
@@ -2460,11 +2472,15 @@ thread_local! {
 /// and its upload memory goes.
 pub(crate) fn sent(handle: u64) {
     with_mips(|m| {
-        if let Ok(r) = record(m, handle)
-            && let Some(l) = r.loaded.as_mut()
-        {
+        let Ok(r) = record(m, handle) else { return };
+        if let Some(l) = r.loaded.as_mut() {
             l.unsent = None;
             l.sent = true;
+        } else if crate::texheap::compaction::mode() == 2
+            && let Some((_, _, hosted)) = &r.shown
+        {
+            let hosted = hosted.clone();
+            m.store.compact.ready(&hosted);
         }
     });
 }
