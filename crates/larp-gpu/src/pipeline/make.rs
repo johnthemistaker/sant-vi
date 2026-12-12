@@ -1433,7 +1433,26 @@ fn next(worker: usize) -> Job {
     let mut queue = QUEUE.lock().unwrap_or_else(|e| e.into_inner());
     let cap = in_world_worker_cap();
     let req_cap = in_world_requested_cap();
+    let mut low = false;
     loop {
+        if bulk_building() && worker >= THROTTLED_WORKERS
+            && (!queue.queued.is_empty() || !queue.compute_queued.is_empty())
+        {
+            if let Some(p) = queue.pop_requested(worker) {
+                return Job::Normal(p);
+            }
+            drop(queue);
+            low = throttle_bulk(worker, low, avail_commit_bytes());
+            queue = QUEUE.lock().unwrap_or_else(|e| e.into_inner());
+            if low && bulk_building() {
+                if let Some(p) = queue.pop_requested(worker) {
+                    return Job::Normal(p);
+                }
+                queue = AVAILABLE.wait_timeout(queue, Duration::from_millis(100))
+                    .unwrap_or_else(|e|e.into_inner()).0;
+                continue;
+            }
+        }
         // MiniXS #501: during gameplay (!bulk_building()), cap background QUEUED
         // workers to `in_world_worker_cap()` (2 on 6C/12T), while letting up to
         // `req_cap` (4 on 6C/12T) drain on-screen REQUESTED pipelines quickly.
@@ -1535,7 +1554,7 @@ fn avail_commit_bytes() -> Option<u64> {
 }
 
 /// The commit headroom under which bulk compilation is throttled to
-/// [`THROTTLED_WORKERS`] ([`wait_for_commit_headroom`], and offline
+/// [`THROTTLED_WORKERS`] ([`throttle_bulk`], and offline
 /// [`effective_compile_slots`]).
 const COMMIT_LOW_BYTES: u64 = 4 << 30;
 /// The workers that keep compiling while the commit headroom is low.
@@ -1545,7 +1564,7 @@ const THROTTLED_WORKERS: usize = 2;
 /// `prepare-shaders --pipelines`) may compile at once with
 /// `commit_headroom` bytes left: all of them when it is not known or at
 /// [`COMMIT_LOW_BYTES`] and over, [`THROTTLED_WORKERS`] under it, as a
-/// run's bulk compile ([`wait_for_commit_headroom`]). Never none.
+/// run's bulk compile ([`throttle_bulk`]). Never none.
 pub(crate) fn effective_compile_slots(max_threads: usize, commit_headroom: Option<u64>) -> usize {
     let max = max_threads.max(1);
     match commit_headroom {
@@ -1554,45 +1573,12 @@ pub(crate) fn effective_compile_slots(max_threads: usize, commit_headroom: Optio
     }
 }
 
-/// Issue #129: during bulk first-time pipeline compilation, cap extra workers
-/// (`worker >= 2`) if Windows commit headroom drops below 4 GiB until it recovers
-/// above 6 GiB, preventing unbounded commit-charge exhaustion on high-core PCs.
-fn wait_for_commit_headroom(worker: usize) {
-    const RESUME_BYTES: u64 = 6 << 30;
-    const SAMPLE_STRIDE: u64 = 16;
-
-    static CHECKS: AtomicU64 = AtomicU64::new(0);
-    static THROTTLED: AtomicBool = AtomicBool::new(false);
-    static WARNED: AtomicBool = AtomicBool::new(false);
-
-    if worker < THROTTLED_WORKERS {
-        return;
-    }
-    let already = THROTTLED.load(Ordering::Relaxed);
-    if !already && !CHECKS.fetch_add(1, Ordering::Relaxed).is_multiple_of(SAMPLE_STRIDE) {
-        return;
-    }
-    let Some(mut avail) = avail_commit_bytes() else {
-        return;
-    };
-    if !already && avail >= COMMIT_LOW_BYTES {
-        return;
-    }
-    THROTTLED.store(true, Ordering::Relaxed);
-    if !WARNED.swap(true, Ordering::Relaxed) {
-        tracing::warn!(
-            avail_mb = avail >> 20,
-            "host pipeline workers: low Windows commit headroom; throttling bulk compile to 2 workers until memory drains"
-        );
-    }
-    while avail < RESUME_BYTES {
-        std::thread::sleep(Duration::from_millis(100));
-        match avail_commit_bytes() {
-            Some(next) => avail = next,
-            None => break,
-        }
-    }
-    THROTTLED.store(false, Ordering::Relaxed);
+/// Throttle only *unclaimed* bulk jobs. An accepted request must never
+/// wait for commit recovery behind its own MAKING state. No driver or OS
+/// calls are made under the queue lock.
+fn throttle_bulk(worker: usize, was_low: bool, available: Option<u64>) -> bool {
+    let limit = if was_low { 6 << 30 } else { COMMIT_LOW_BYTES };
+    worker >= THROTTLED_WORKERS && available.is_some_and(|n| n < limit)
 }
 
 /// Whether bulk startup/loading pipeline compilation is active (menu hold or
@@ -1891,8 +1877,6 @@ fn workers() -> bool {
                         sync_worker_priority(bulk, &mut current_bulk);
                         if !bulk {
                             sync_driver_compiler_priority(false);
-                        } else {
-                            wait_for_commit_headroom(i);
                         }
                         let began = Instant::now();
                         BUSY.fetch_add(1, Ordering::Relaxed);
@@ -1960,6 +1944,28 @@ mod tests {
     use super::*;
 
     const GIB: u64 = 1 << 30;
+
+    #[test]
+    fn persistent_low_commit_cannot_strand_a_request() {
+        let mut q = Queue::new();
+        for worker in 2..8 {
+            let p = Arc::new(Pending::new(Vec::new(), None));
+            assert_eq!(q.push(&p, QUEUED), Some(true));
+            for _ in 0..8 {
+                assert!(throttle_bulk(worker, true, Some(1)));
+                assert!(q.pop_requested(worker).is_none());
+                assert_eq!(p.queue_state.load(Ordering::Acquire), QUEUED);
+            }
+            assert_eq!(q.push(&p, REQUESTED), Some(false));
+            assert!(Arc::ptr_eq(&p, &q.pop_requested(worker).unwrap()));
+            assert_eq!(p.queue_state.load(Ordering::Acquire), MAKING);
+            assert!(q.pop(worker).is_none());
+        }
+        assert!(!throttle_bulk(0, true, Some(0)));
+        assert!(!throttle_bulk(1, true, Some(0)));
+        assert!(throttle_bulk(2, true, Some(5 * GIB)));
+        assert!(!throttle_bulk(2, true, Some(6 * GIB)));
+    }
 
     #[test]
     fn offline_compile_slots_follow_the_bulk_throttle() {

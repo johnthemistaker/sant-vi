@@ -267,7 +267,11 @@ fn fixture(salt: u32, rounds: usize) -> Fixture {
         }
     }
 }
+static AFTER_FILL: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 pub(super) fn memory_for_probe() -> Option<crate::cardmem::Figures> {
+    if AFTER_FILL.load(Relaxed) != 0 {
+        return Some(crate::cardmem::Figures { used: 8 << 30, budget: 7 << 30, system: 8 << 30 });
+    }
     if param("SANT_PRESSURE", 0) > 0 {
         return None;
     }
@@ -399,6 +403,7 @@ fn pending(i: usize) -> Pending {
             container: bytecode,
             builder_spilled: OnceLock::new(),
             translation_gate: std::sync::Mutex::new(()),
+            quad_gate: std::sync::Mutex::new(()),
             translated: OnceLock::new(),
             unreplaced: OnceLock::new(),
             quad: OnceLock::new(),
@@ -625,6 +630,21 @@ fn replay() {
                 }
             }
             std::thread::sleep(Duration::from_millis(ms));
+        }
+        if param("SANT_AFTER_FILL", 0) > 0 {
+            assert!(make::ahead::resident());
+            make::ahead::save();
+            assert!(!make::ahead::dirty());
+            AFTER_FILL.store(1, Relaxed);
+            let n = make::ahead::trim();
+            assert!(n > 0 && n <= 16);
+            assert!(make::ahead::resident());
+            let mut total = n;
+            for _ in 0..16 { total += make::ahead::trim(); }
+            assert_eq!(make::ahead::trim(),0);
+            assert!(make::ahead::resident());
+            println!("AFTER_FILL first={n} total={total}");
+            AFTER_FILL.store(0, Relaxed);
         }
         let mem1 = memory(&adapter);
         assert!(psos.iter().all(|p| make::peek(p).is_none()));

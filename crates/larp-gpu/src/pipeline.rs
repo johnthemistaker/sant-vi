@@ -66,6 +66,7 @@ pub(crate) struct Shader {
     /// Cached [`Shader::is_builder_spilled`] result (#1700).
     builder_spilled: OnceLock<bool>,
     translation_gate: Mutex<()>,
+    quad_gate: Mutex<()>,
     translated: OnceLock<Option<Translated>>,
     /// Pure translation without `shader_replace`, made only if D3D12 refuses a
     /// pipeline that used a shader replacement.
@@ -117,6 +118,7 @@ fn shader(stage: &'static str, bytes: &[u8]) -> Arc<Shader> {
                 container: bytes.to_vec(),
                 builder_spilled: OnceLock::new(),
                 translation_gate: std::sync::Mutex::new(()),
+                quad_gate: std::sync::Mutex::new(()),
                 translated: OnceLock::new(),
                 unreplaced: OnceLock::new(),
                 quad: OnceLock::new(),
@@ -378,6 +380,8 @@ impl Shader {
     #[cold]
     #[inline(never)]
     fn quad_translated_slow(&self) -> Option<&Translated> {
+        // The quad path may acquire the base gate, never vice versa.
+        let _gate = self.quad_gate.lock().unwrap_or_else(|e| e.into_inner());
         timed(
             &self.quad,
             || {
@@ -439,8 +443,7 @@ fn timed(cell: &OnceLock<Option<Translated>>, init: impl FnOnce() -> Option<Tran
     let _time = crate::f2::phase(0);
     let began = std::time::Instant::now();
     // Speculation must never cache a negative translation. Normal requests
-    // keep negative caching. Only plain stages are probed (no quad or
-    // replacement fallback), serialized by the shader's translation_gate.
+    // keep negative caching. Each variant holds its own gate.
     if make::ahead::probing() {
         let result = init();
         if result.is_some() {
@@ -509,6 +512,7 @@ pub(crate) fn quad_mask_stage(first: &Shader) -> Option<Arc<Shader>> {
         container: Vec::new(),
         builder_spilled: OnceLock::new(),
         translation_gate: std::sync::Mutex::new(()),
+        quad_gate: std::sync::Mutex::new(()),
         translated,
         unreplaced: OnceLock::new(),
         quad: OnceLock::new(),

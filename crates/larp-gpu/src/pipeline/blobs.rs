@@ -739,6 +739,7 @@ enum Job {
     /// Wakes a writer to save the list of the title's creations, and say
     /// the counts' line after it ([`CREATED_WANTED`], [`run_writer`]).
     Created,
+    TrimShelf,
 }
 
 /// The bytes of the blobs handed to the writers and not written yet, and
@@ -848,6 +849,10 @@ fn run_writer(
     for job in jobs {
         if created.swap(false, AcqRel) {
             save();
+        }
+        if matches!(&job, Job::TrimShelf) {
+            super::make::ahead::trim();
+            TRIM_PENDING.store(false, Release);
         }
         if let Job::Entry { name, blob, replace } = job {
             entry(name, blob, replace);
@@ -1003,7 +1008,7 @@ fn send(job: Job) -> bool {
     }
     let index = match &job {
         Job::Entry { name, .. } => shard(name, writers.len()),
-        Job::Created => 0,
+        Job::Created | Job::TrimShelf => 0,
     };
     writers[index].send(job).is_ok()
 }
@@ -1073,6 +1078,8 @@ fn write(dir: &Path, index: &DiskIndex, name: &str, blob: &[u8], replace: bool) 
     }
 }
 
+static TRIM_PENDING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
 /// Called once a second by the host's sweep: at most
 /// every 20 s, when the title created pipelines the list lacks or
 /// entries were written since the last time, the writer appends to the
@@ -1081,6 +1088,10 @@ pub(crate) fn save_soon() {
     static LAST: AtomicU64 = AtomicU64::new(0);
     static WRITTEN: AtomicU64 = AtomicU64::new(0);
     let now = crate::host::now_ms();
+    if super::make::ahead::resident() && !TRIM_PENDING.swap(true, AcqRel)
+        && !send(Job::TrimShelf) {
+        TRIM_PENDING.store(false, Release);
+    }
     if now < LAST.load(Relaxed) + 20_000 {
         return;
     }

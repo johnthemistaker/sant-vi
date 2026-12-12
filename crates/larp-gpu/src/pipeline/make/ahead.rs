@@ -508,6 +508,7 @@ pub(super) fn run(p: &Arc<Pending>) {
             if p.asked.load(Ordering::Acquire) == u64::MAX
                 && (!open() || super::adaptive::busy() || !room())
             {
+                plan.elapsed_us.fetch_add(start.elapsed().as_micros() as u64, Ordering::Relaxed);
                 crate::f2::Pso::outcome(&mut event, "dxil_ready_deferred");
                 slot.started.store(false, Ordering::Release);
                 let mut q = super::QUEUE.lock().unwrap_or_else(|e| e.into_inner());
@@ -584,14 +585,16 @@ pub(super) fn take(p: &Pending) -> Option<HostPipeline> {
     Some(*h)
 }
 
-/// Runs on the existing serialized writer or shutdown path. Never acquire
-/// a slot lock under the shelf lock. Only unsubmitted PSOs may be dropped.
-pub(in crate::pipeline) fn save() {
-    super::adaptive::save();
-    let Some(p) = plan() else { return };
-    if !p.dirty.swap(false, Ordering::AcqRel) {
-        return;
-    }
+/// Residency checks are separate from disk checkpoints. The sweep
+/// only queues work. All COM releases run on the writer, outside locks.
+pub(in crate::pipeline) fn resident() -> bool {
+    super::adaptive::enabled() && open() && plan().is_some_and(|p| {
+        p.shelf.try_lock().is_ok_and(|s| !s.is_empty())
+    })
+}
+
+pub(in crate::pipeline) fn trim() -> usize {
+    let Some(p) = plan() else { return 0 };
     let mut expired = 0;
     let pressure = !p.catalog.is_empty() && device_available() && !room();
     if !open() || pressure {
@@ -608,15 +611,13 @@ pub(in crate::pipeline) fn save() {
             let cut: Vec<_> = shelf.drain(..n).collect();
             let left = shelf.len();
             drop(shelf);
-            if n != 0 {
-                p.dirty.store(true, Ordering::Release);
-            }
             tracing::info!(?level, n, left, "PSO selective pressure release");
             cut
         } else {
             std::mem::take(&mut *p.shelf.lock().unwrap_or_else(|e| e.into_inner()))
         };
-        for (item, _) in retained {
+        let mut bytes = 0u64;
+        for (item, charge) in retained {
             if let Some(s) = item.ahead.get() {
                 let value = s.value.lock().unwrap_or_else(|e| e.into_inner()).take();
                 if value.is_some() && crate::f2::on() {
@@ -629,9 +630,22 @@ pub(in crate::pipeline) fn save() {
                         ),
                     );
                 }
-                expired += usize::from(value.is_some());
+                if value.is_some() { expired += 1; bytes += charge; }
             }
         }
+        if expired > 0 {
+            tracing::info!(expired, estimated_bytes=bytes, "PSO shelf reclaimed");
+        }
+    }
+    expired
+}
+
+pub(in crate::pipeline) fn save() {
+    super::adaptive::save();
+    let Some(p) = plan() else { return };
+    let expired = if !open() || !super::adaptive::enabled() { trim() } else { 0 };
+    if !p.dirty.swap(false, Ordering::AcqRel) {
+        return;
     }
     let history = p.history.lock().unwrap_or_else(|e| e.into_inner()).clone();
     if !history.is_empty()

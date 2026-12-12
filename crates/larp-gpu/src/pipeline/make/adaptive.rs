@@ -87,12 +87,16 @@ fn update(base: &str, quad: bool, change: impl FnOnce(&mut Entry)) {
 pub(crate) fn observed(base: &str, quad: bool, action: &str, source: &str, times: [u64; 7]) {
     if !matches!(
         action,
-        "retained" | "published" | "handoff" | "retention_limit"
+        "retained" | "published" | "handoff" | "retention_limit" | "dxil_ready_deferred"
     ) {
         return;
     }
     update(base, quad, |e| {
-        e.attempts = e.attempts.saturating_add(1);
+        // A later take() publishes an existing object. A deferred
+        // translation has not reached Create yet. Count physical creates.
+        if source != "retained" && action != "dxil_ready_deferred" {
+            e.attempts = e.attempts.saturating_add(1);
+        }
         e.cached = e.cached.max(times[4]);
         e.cold = e.cold.max(times[5]);
         e.dxil = e.dxil.max(times[0]);
@@ -197,6 +201,20 @@ mod tests {
         assert_eq!(cut(Pressure::Critical, 47), 47);
         assert!(value(2, 3600, 200000, true) > value(0, 350, 80000, true));
     }
+    #[test]
+    fn count_create_once_and_preserve_deferred_translation() {
+        let key = "0123456789abcdef0123456789abcdef";
+        for (action,source,dxil,cached) in [
+            ("dxil_ready_deferred","",57000,0),
+            ("retained","disk",3,312000),
+            ("published","retained",0,0),
+        ] {
+            observed(key,true,action,source,[dxil,0,0,0,cached,0,0]);
+        }
+        let row = ROWS.lock().unwrap().remove(&(key.to_owned(),true)).unwrap();
+        assert_eq!((row.attempts,row.cached,row.dxil,row.hit),(1,312000,57000,true));
+    }
+
     #[test]
     fn unknown_limits_fail_closed() {
         let mut m = crate::cardmem::Figures {
