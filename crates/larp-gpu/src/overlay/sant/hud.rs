@@ -57,6 +57,12 @@ impl<'a> Data<'a> {
     fn vram(&self) -> &'a str {
         self.value("VRAM total").unwrap_or("—")
     }
+    fn warp_height(&self) -> i32 {
+        22 * ["Frame Warp", "Aval. / Present / falhas", "Entrada / giro"]
+            .iter()
+            .filter(|k| self.value(k).is_some())
+            .count() as i32
+    }
     fn extra_lines(&self) -> i32 {
         i32::from(self.value("Memória compartilhada").is_some())
     }
@@ -76,7 +82,10 @@ pub(super) fn layout(panel: &Panel, wide: bool, compact: bool) -> Layout {
         321 + memory + 84
     };
     Layout {
-        size: ((if wide { 2 * WIDTH } else { WIDTH }) as u32, h as u32),
+        size: (
+            (if wide { 2 * WIDTH } else { WIDTH }) as u32,
+            (h + data.warp_height()) as u32,
+        ),
     }
 }
 
@@ -261,7 +270,7 @@ pub(super) fn paint(c: &mut Canvas<'_, '_>, panel: &Panel, wide: bool, compact: 
     }
     let end = if wide { w - 18 } else { edge };
     let origin = if wide { WIDTH + 18 } else { 18 };
-    let base = h - 77;
+    let base = h - 77 - d.warp_height();
     c.rect(origin, base, WIDTH - 36, 1, p.border_strong);
     c.label(origin, base + 25, 55, 17, p.fg_muted, "PSOs");
     let ready = d.get("Pipelines");
@@ -294,19 +303,38 @@ pub(super) fn paint(c: &mut Canvas<'_, '_>, panel: &Panel, wide: bool, compact: 
             &stat,
         );
     }
-    if let Some(age) = d.value("Idade da entrada") {
-        c.label(origin, base + 51, 110, 17, p.fg_muted, "Reflex 2");
+    if let Some(phase) = d.value("Frame Warp") {
         c.label(
-            origin + 91,
-            base + 51,
-            166,
-            -17,
+            origin,
+            base + 49,
+            263,
+            14,
             p.fg,
-            &age.replace('.', ","),
+            &format!("Reflex 2 · {phase}"),
         );
-    } else if let Some(status) = d.value("Estado") {
-        c.label(origin, base + 51, 264, 16, p.fg_muted, status);
-    } else {
+        if let Some(counts) = d.value("Aval. / Present / falhas") {
+            c.label(
+                origin,
+                base + 71,
+                263,
+                13,
+                p.fg_muted,
+                &format!("Aval./Present/falhas  {counts}"),
+            );
+        }
+        if let Some(turn) = d.value("Entrada / giro") {
+            c.label(
+                origin,
+                base + 93,
+                263,
+                14,
+                p.fg,
+                &format!("Entrada / giro   {turn}"),
+            );
+        }
+    }
+    let base = base + d.warp_height();
+    {
         c.label(origin, base + 51, 150, 17, p.fg_muted, "Pior quadro");
         let ms = d
             .get("Quadro mais longo")

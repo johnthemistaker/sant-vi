@@ -143,7 +143,7 @@ pub fn mode() -> Mode {
     Mode::from_u8(MODE.load(Ordering::Relaxed))
 }
 
-/// Fast-path check: true when Reflex 2 Frame Warp is enabled.
+/// Fast-path request bit only. Availability and presentation are tracked separately.
 #[inline]
 pub fn active() -> bool {
     MODE.load(Ordering::Relaxed) != Mode::Off as u8
@@ -1046,6 +1046,22 @@ fn discovery() -> &'static (Option<PathBuf>, Phase) {
         (Some(p), Phase::Requested)
     })
 }
+fn loaded_module() -> Option<PathBuf> {
+    use std::os::windows::ffi::OsStringExt;
+    use windows_sys::Win32::System::LibraryLoader::{GetModuleFileNameW, GetModuleHandleW};
+    let name: Vec<u16> = "nvngx_latewarp.dll".encode_utf16().chain(Some(0)).collect();
+    // SAFETY: the live NGX feature owns the module. Both buffers are valid.
+    let handle = unsafe { GetModuleHandleW(name.as_ptr()) };
+    if handle.is_null() {
+        return None;
+    }
+    let mut path = vec![0u16; 32768];
+    let n = unsafe { GetModuleFileNameW(handle, path.as_mut_ptr(), path.len() as u32) } as usize;
+    if n == 0 || n >= path.len() {
+        return None;
+    }
+    Some(PathBuf::from(std::ffi::OsString::from_wide(&path[..n])))
+}
 pub fn latewarp_dll_path() -> Option<PathBuf> {
     discovery().0.clone()
 }
@@ -1180,6 +1196,15 @@ impl NgxLatewarpState {
                 return false;
             }
             self.handle = handle;
+            let loaded = loaded_module().and_then(|p| p.canonicalize().ok());
+            let expected = latewarp_dll_path().and_then(|p| p.canonicalize().ok());
+            if loaded.is_none() || loaded != expected {
+                tracing::warn!(?loaded, ?expected, "Sant Reflex 2 module mismatch");
+                self.failed = true;
+                fail(Phase::Unverified);
+                return false;
+            }
+            tracing::info!(?loaded, "Sant Reflex 2 module verified");
             self.width = out_size[0];
             self.height = out_size[1];
             tracing::info!(
@@ -1655,7 +1680,9 @@ pub(crate) fn record_warp(
     }
 
     if !ok {
-        fail(failure_phase(!ngx.handle.is_null()));
+        if !BLOCKED.load(Ordering::Acquire) {
+            fail(failure_phase(!ngx.handle.is_null()));
+        }
         return None;
     }
     gate::evaluated(age_ms, turn_deg);

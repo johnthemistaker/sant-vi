@@ -814,6 +814,25 @@ mod sampler {
     }
 
     #[test]
+    fn framewarp_full_panel_reserves_status_and_metrics() {
+        let panel = |rows: Vec<Row>| Panel { columns:COLUMNS, rows };
+        let mut rows=vec![Row{band:Band::Masthead{compact:false},spans:vec![]},
+             Row{band:Band::Head,spans:vec![span(0,"30",Tone::Value)]},
+             section("Pipelines","10 prontos"),shortcut("F9")];
+        let reference=crate::overlay::sant::size(&panel(rows.clone()),&crate::overlay::Look::perf(1.));
+        rows.insert(2,line("Frame Warp","Aplicado",Tone::Fixed));
+        rows.insert(3,line("Aval. / Present / falhas","1/1/0",Tone::Value));
+        rows.insert(4,line("Entrada / giro","6.1 ms / 1.50°",Tone::Value));
+        let p=panel(rows);
+        let full=crate::overlay::sant::size(&p,&crate::overlay::Look::perf(1.));
+        assert_eq!(full.1,reference.1+66);
+        for (w,h) in [(1920,1080),(1280,720),(800,450)] {
+            let look=crate::overlay::sant::fit(&p,w,h,1.,6).unwrap();
+            let img=crate::overlay::sant::raster(&p,look);
+            assert!(img.width<=w && img.height<=h);
+        }
+    }
+    #[test]
     fn framewarp_overlay_rows_fit_columns() {
         let (status,_,_,_,_,_)=crate::framewarp::metrics();
         assert!("Frame Warp".len()+1+status.chars().count()<=COLUMNS as usize);

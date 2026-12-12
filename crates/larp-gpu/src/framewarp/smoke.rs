@@ -126,9 +126,15 @@ fn hardware() {
             r.unwrap()
         };
         let fmt = DXGI_FORMAT_R8G8B8A8_UNORM;
-        for (id, (w, h, yaw)) in [(512u32, 256u32, 1.5f64), (768, 384, -1.5), (512, 256, 1.5)]
-            .into_iter()
-            .enumerate()
+        for (id, (w, h, yaw)) in [
+            (512u32, 256u32, 1.5f64),
+            (1920, 1080, -1.5),
+            (1920, 1080, 0.75),
+            (768, 384, -1.5),
+            (512, 256, 1.5),
+        ]
+        .into_iter()
+        .enumerate()
         {
             let allocator: ID3D12CommandAllocator = d
                 .CreateCommandAllocator(D3D12_COMMAND_LIST_TYPE_DIRECT)
@@ -201,8 +207,8 @@ fn hardware() {
             );
             let mut feature = NgxLatewarpState::new().expect("ABI/allocate failed");
             let mut v = super::tests::test_view([0.; 3], 0., 0.);
-            v.aspect = 2.;
-            v.to_clip[0][0] = v.to_clip[1][1] / 2.;
+            v.aspect = w as f32 / h as f32;
+            v.to_clip[0][0] = v.to_clip[1][1] / f64::from(v.aspect);
             let dst = orbit_view(&v, yaw.to_radians(), 0., 0.);
             assert!(
                 feature.evaluate(
@@ -280,6 +286,12 @@ fn hardware() {
             assert!((far - near).abs() <= 1.);
             assert!((w as f64 / 2. - near) * yaw > 1.);
             assert_eq!(mark, 0xff0000ff);
+            let loaded = loaded_module().expect("NGX did not expose the Latewarp module");
+            println!("MODULE {}", loaded.display());
+            assert_eq!(
+                loaded.canonicalize().unwrap(),
+                latewarp_dll_path().unwrap().canonicalize().unwrap()
+            );
         }
         CloseHandle(event).unwrap();
     }
