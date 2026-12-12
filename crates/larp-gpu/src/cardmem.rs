@@ -119,11 +119,11 @@ pub(crate) struct Figures {
 }
 
 impl Figures {
-    /// What the layer aims to stay under: the budget less a thirty-second
+    /// What the layer aims to stay under: the budget less a sixteenth
     /// of it, at least [`MARGIN_LEAST`].
     /// (LarpCity PR #5691.)
     pub(crate) fn target(&self) -> u64 {
-        self.budget.saturating_sub((self.budget / 32).max(MARGIN_LEAST))
+        self.budget.saturating_sub((self.budget / 16).max(MARGIN_LEAST))
     }
 
     /// The free space the streamed textures' heaps are held at while the
@@ -140,7 +140,7 @@ impl Figures {
 /// 5226 MB that never moved, with streamed textures thinned for want of
 /// room.)
 /// (LarpCity PR #5691.)
-const MARGIN_LEAST: u64 = 160 << 20;
+const MARGIN_LEAST: u64 = 256 << 20;
 /// The bounds of [`Figures::reserve`].
 const RESERVE_LEAST: u64 = 256 << 20;
 const RESERVE_MOST: u64 = 1 << 30;
@@ -225,17 +225,13 @@ pub fn texture_drop() -> u32 {
     TEXTURE_DROP.load(Relaxed) as u32
 }
 
-/// The levels below the title's choice for a texture the title put in
-/// `band` (0 the coarsest, 3 the finest and nearest): the player's texture
-/// detail, or the streaming pressure's where that asks for more
-/// ([`Pressure`]). Called at every band the title chooses; the pressure is
-/// stepped by the frame ([`pressure_tick`]), not here: the title chooses
-/// bands only when it looks at a texture again, which may be seldom.
-/// (LarpCity PR #5691.)
-pub fn band_drop(band: u32) -> u32 {
-    BAND_CALLS.fetch_add(1, Relaxed);
-    texture_drop().max(adaptive_drop(PRESSURE_LEVEL.load(Relaxed) as u32, band))
+/// The only permitted drop is the user's explicit texture setting.
+pub fn band_drop(_band: u32) -> u32 {
+    texture_drop()
 }
+
+// Sant-VI: distance pressure and elastic budgets are never armed.
+pub(crate) const ADAPTIVE_DETAIL: bool = false;
 
 /// Bands chosen since the start, for the pressure's periodic line.
 static BAND_CALLS: AtomicU64 = AtomicU64::new(0);
@@ -380,6 +376,7 @@ static PRESSURE: Mutex<(Pressure, u64)> = Mutex::new((Pressure::NEW, 0));
 /// nothing.
 /// (LarpCity PR #5691: compaction cadence hook.)
 pub(crate) fn pressure_tick(frame: u64) {
+    if !ADAPTIVE_DETAIL { return; }
     let last = PRESSURE_FRAME.load(Relaxed);
     if last == frame || PRESSURE_FRAME.compare_exchange(last, frame, Relaxed, Relaxed).is_err() {
         return;
@@ -704,9 +701,9 @@ mod tests {
 
     #[test]
     fn the_target_is_unchanged_by_the_upscaler_room() {
-        // (LarpCity PR #5691: the margin is a thirty-second now.)
+        // (LarpCity PR #5691: the margin is a sixteenth now.)
         let f = Figures { budget: EIGHT_GB_BUDGET, system: EIGHT_GB_BUDGET, used: 0 };
-        assert_eq!(f.target(), EIGHT_GB_BUDGET - EIGHT_GB_BUDGET / 32);
+        assert_eq!(f.target(), EIGHT_GB_BUDGET - EIGHT_GB_BUDGET / 16);
     }
 
     // LarpCity PR #5691: the streaming pressure.
@@ -758,14 +755,14 @@ mod tests {
     }
 
     #[test]
-    fn a_small_cards_target_leaves_a_thirty_second_of_its_budget() {
+    fn a_small_cards_target_leaves_a_sixteenth_of_its_budget() {
         let f = |budget: u64| Figures { budget, system: budget, used: 0 };
-        // A 6 GB laptop's budget: 5226 MB, the target 163 MB under it.
-        assert_eq!(f(5226 << 20).target() >> 20, 5226 - 5226 / 32 - 1);
+        // A 6 GB laptop's budget: 5226 MB, the target 327 MB under it.
+        assert_eq!(f(5226 << 20).target() >> 20, 5226 - 5226 / 16 - 1);
         // A small budget keeps the least margin.
-        assert_eq!(f(4096 << 20).target(), (4096 - 160) << 20);
-        // A large one a thirty-second.
-        assert_eq!(f(16 << 30).target(), (16 << 30) - (512 << 20));
+        assert_eq!(f(4096 << 20).target(), (4096 - 256) << 20);
+        // A large one a sixteenth.
+        assert_eq!(f(16 << 30).target(), (16 << 30) - (1024 << 20));
     }
 
     #[test]

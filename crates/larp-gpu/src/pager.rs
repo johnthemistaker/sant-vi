@@ -271,7 +271,7 @@ pub fn open(base: usize, len: usize) {
     ARENA[1].store(pages as usize * PAGE, Relaxed);
     *state() = Some(State::new(base, pages));
     lower_categories();
-    elastic_arm(pages as u64 * PAGE as u64);
+    if crate::cardmem::ADAPTIVE_DETAIL { elastic_arm(pages as u64 * PAGE as u64); }
     tracing::debug!(
         base = format_args!("{base:#x}"),
         len = format_args!("{:#x}", pages as usize * PAGE),
@@ -1529,6 +1529,7 @@ fn elastic_next(
 /// use, the free space in the texture heaps and the target: the new budget
 /// if it moved.
 pub(crate) fn elastic_tick(card: u64, room: u64, target: u64) -> Option<u64> {
+    if !crate::cardmem::ADAPTIVE_DETAIL { return None; }
     let base = ELASTIC_BASE.load(Relaxed);
     if base == 0 || ARENA[1].load(Relaxed) == 0 {
         return None;
