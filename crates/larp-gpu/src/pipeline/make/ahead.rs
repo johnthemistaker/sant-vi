@@ -642,7 +642,6 @@ pub(in crate::pipeline) fn trim() -> usize {
             };
             let now = crate::host::now_ms();
             let mut shelf = p.shelf.lock().unwrap_or_else(|e| e.into_inner());
-            let n = super::adaptive::cut(level, shelf.len());
             // Only recycle the capacity, never restart speculative Create
             // for an expired hint. Expiry also works below the pressure floor.
             let mut cut: Vec<_> = shelf.extract_if(.., |(item, _)| {
@@ -651,20 +650,27 @@ pub(in crate::pipeline) fn trim() -> usize {
                     s.rank == HINT && now >= s.deadline_ms.load(Ordering::Relaxed)
                 })
             }).collect();
-            if n > cut.len() {
+            if level != super::adaptive::Pressure::Normal {
                 shelf.sort_by_key(|(item, charge)| {
                     let recipe = item.ahead.get().and_then(|s| p.catalog.get(s.rank));
                     recipe.map_or(0, |r| {
                         super::adaptive::value(r.phase, r.cost, *charge, super::adaptive::lanes() == 1)
                     })
                 });
-                let remaining = n - cut.len();
-                cut.extend(shelf.drain(..remaining));
             }
+            let requested = super::adaptive::cut(level, shelf.iter().rev().map(|r| r.1));
+            let remaining = if level == super::adaptive::Pressure::Critical {
+                requested
+            } else {
+                requested.saturating_sub(cut.len())
+            };
+            cut.extend(shelf.drain(..remaining));
+            let n = cut.len();
             let left = shelf.len();
+            let estimated_left = shelf.iter().map(|r| r.1).sum::<u64>();
             drop(shelf);
             if n > 0 {
-                tracing::info!(?level, n, left, "PSO selective pressure release");
+                tracing::info!(?level, n, left, estimated_left, "PSO selective pressure release");
             }
             cut
         } else {

@@ -269,8 +269,17 @@ fn fixture(salt: u32, rounds: usize) -> Fixture {
 }
 static AFTER_FILL: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 pub(super) fn memory_for_probe() -> Option<crate::cardmem::Figures> {
-    if AFTER_FILL.load(Relaxed) != 0 {
-        return Some(crate::cardmem::Figures { used: 8 << 30, budget: 7 << 30, system: 8 << 30 });
+    let stage = AFTER_FILL.load(Relaxed);
+    if stage == 3 {
+        return None;
+    }
+    if stage != 0 {
+        let used = match stage {
+            2 => 7 << 30,
+            4 => (7 << 30) - (128 << 20),
+            _ => 8 << 30,
+        };
+        return Some(crate::cardmem::Figures { used, budget: 7 << 30, system: 8 << 30 });
     }
     if param("SANT_PRESSURE", 0) > 0 {
         return None;
@@ -656,15 +665,27 @@ fn replay() {
             assert!(make::ahead::resident());
             make::ahead::save();
             assert!(!make::ahead::dirty());
-            AFTER_FILL.store(1, Relaxed);
-            let n = blobs::sweep_and_wait();
-            assert!(n > 0 && n <= 16);
-            assert!(make::ahead::resident());
-            let mut total = n;
-            for _ in 0..16 { total += blobs::sweep_and_wait(); }
-            assert_eq!(blobs::sweep_and_wait(),0);
-            assert!(make::ahead::resident());
-            println!("AFTER_FILL first={n} total={total}");
+            let stages: &[u64] = if param("SANT_AFTER_FILL", 0) == 2 {
+                &[4, 2, 1, 3]
+            } else {
+                &[1]
+            };
+            let mut left = hits + waste;
+            assert_eq!(f.calls.load(Relaxed), left as u64);
+            for &stage in stages {
+                AFTER_FILL.store(stage, Relaxed);
+                let n = blobs::sweep_and_wait();
+                assert!(n <= 16 || stage == 3);
+                let mut total = n;
+                for _ in 0..32 { total += blobs::sweep_and_wait(); }
+                assert_eq!(blobs::sweep_and_wait(), 0);
+                left -= total;
+                let bound = match stage { 4 => 64, 2 => 32, 1 => 8, _ => 0 };
+                // The generated shaders fit the byte tier before the count tier.
+                assert_eq!(left, (hits + waste).min(bound));
+                assert_eq!(make::ahead::resident(), left != 0);
+                println!("AFTER_FILL first={n} total={total} left={left} stage={stage}");
+            }
             AFTER_FILL.store(0, Relaxed);
         }
         let mem1 = memory(&adapter);

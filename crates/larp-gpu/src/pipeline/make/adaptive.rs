@@ -160,6 +160,7 @@ pub(super) enum Pressure {
     Normal,
     Target,
     Budget,
+    Severe,
     Critical,
 }
 pub(super) fn pressure(commit: Option<u64>, m: Option<crate::cardmem::Figures>) -> Pressure {
@@ -169,7 +170,11 @@ pub(super) fn pressure(commit: Option<u64>, m: Option<crate::cardmem::Figures>) 
     if commit.is_none_or(|c| c < super::COMMIT_LOW_BYTES) || m.budget == 0 {
         return Pressure::Critical;
     }
-    if m.used >= m.budget {
+    // Two internal reserve widths over budget: shed all but a small
+    // emergency tier. Commit starvation always bypasses every floor.
+    if m.used.saturating_sub(m.budget) >= (m.budget / 8).max(1) {
+        Pressure::Severe
+    } else if m.used >= m.budget {
         Pressure::Budget
     } else if m.used >= m.target() {
         Pressure::Target
@@ -177,14 +182,29 @@ pub(super) fn pressure(commit: Option<u64>, m: Option<crate::cardmem::Figures>) 
         Pressure::Normal
     }
 }
-pub(super) fn cut(p: Pressure, n: usize) -> usize {
-    match p {
-        Pressure::Normal => 0,
-        Pressure::Target => n.saturating_sub(24).div_ceil(4).min(8),
-        Pressure::Budget => n.saturating_sub(8).div_ceil(3).min(16),
-        Pressure::Critical => n,
-    }
+/// Charges in decreasing value order. A small number of large objects
+/// must never evade the byte limit. Keep both a count and an estimated
+/// byte bound; these are not physical DXGI allocation measurements.
+pub(super) fn cut(
+    pressure: Pressure,
+    charges: impl ExactSizeIterator<Item = u64>,
+) -> usize {
+    let n = charges.len();
+    let (objects, bytes, steps, burst) = match pressure {
+        Pressure::Normal => return 0,
+        Pressure::Target => (64, 16 << 20, 4, 8),
+        Pressure::Budget => (32, 8 << 20, 3, 16),
+        Pressure::Severe => (8, 2 << 20, 3, 16),
+        Pressure::Critical => return n,
+    };
+    let mut total = 0u64;
+    let keep = charges.take(objects).take_while(|cost| {
+        total = total.saturating_add(*cost);
+        total <= bytes
+    }).count();
+    (n - keep).div_ceil(steps).min(burst)
 }
+
 pub(super) fn value(phase: u8, weight: u32, bytes: u64, world: bool) -> u64 {
     let phase_bonus = if world && phase == 0 { 1 } else { 2 };
     (weight as u64).saturating_mul(phase_bonus) * 1024 / (16 + bytes.div_ceil(65536))
@@ -195,12 +215,34 @@ mod tests {
     use super::*;
     #[test]
     fn budget_does_not_empty_the_city_shelf() {
-        assert_eq!(cut(Pressure::Normal, 47), 0);
-        assert_eq!(cut(Pressure::Target, 47), 6);
-        assert_eq!(cut(Pressure::Budget, 47), 13);
-        assert_eq!(cut(Pressure::Critical, 47), 47);
+        let small = || std::iter::repeat_n(128 << 10, 47);
+        assert_eq!(cut(Pressure::Normal, small()), 0);
+        assert_eq!(cut(Pressure::Target, small()), 0);
+        assert_eq!(cut(Pressure::Budget, small()), 5);
+        assert_eq!(cut(Pressure::Severe, small()), 13);
+        assert_eq!(cut(Pressure::Critical, small()), 47);
         assert!(value(2, 3600, 200000, true) > value(0, 350, 80000, true));
     }
+    #[test]
+    fn trim_limits_charges_and_keeps_the_highest_ranked_prefix() {
+        for (level, expected) in [
+            (Pressure::Target, 16), (Pressure::Budget, 8),
+            (Pressure::Severe, 2), (Pressure::Critical, 0),
+        ] {
+            let mut charges = vec![1 << 20; 96];
+            for _ in 0..64 {
+                let count = cut(level, charges.iter().copied());
+                assert!(count <= 16 || level == Pressure::Critical);
+                if count == 0 { break; }
+                charges.truncate(charges.len() - count);
+            }
+            assert_eq!(charges.len(), expected);
+        }
+        assert_eq!(cut(Pressure::Budget, [9 << 20].into_iter()), 1);
+        assert_eq!(cut(Pressure::Budget, [5 << 20, 3 << 20].into_iter()), 0);
+        assert_eq!(cut(Pressure::Budget, [1, u64::MAX].into_iter()), 1);
+    }
+
     #[test]
     fn count_create_once_and_preserve_deferred_translation() {
         let key = "0123456789abcdef0123456789abcdef";
@@ -228,5 +270,8 @@ mod tests {
         assert_eq!(pressure(Some(6 << 30), Some(m)), Pressure::Target);
         m.used = m.budget;
         assert_eq!(pressure(Some(6 << 30), Some(m)), Pressure::Budget);
+        m.used += m.budget / 8;
+        assert_eq!(pressure(Some(6 << 30), Some(m)), Pressure::Severe);
+        assert_eq!(pressure(Some(1 << 30), Some(m)), Pressure::Critical);
     }
 }
