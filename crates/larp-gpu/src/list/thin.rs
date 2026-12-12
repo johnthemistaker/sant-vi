@@ -95,6 +95,7 @@ pub(crate) fn on() -> bool {
 }
 
 mod adapt;
+mod demand;
 
 /// `LARP_DEFER_LISTS=auto` ([`adapt`]).
 static AUTO: OnceLock<bool> = OnceLock::new();
@@ -542,6 +543,37 @@ impl Recording {
         }
     }
 
+    /// Every chunk of a closed front has been handed over before submit
+    /// looks for it in READY. If no submit recording is there, the remaining
+    /// owners should finish without assistance. Periodically retry the
+    /// claim so that a concurrent requeue cannot strand the submitter.
+    fn wait_closed(&self) -> bool {
+        if self.done() {
+            return true;
+        }
+        let inner = held(&self.inner);
+        if self.done() {
+            return true;
+        }
+        let at = crate::submitzones::detail_now();
+        self.waiters.fetch_add(1, AcqRel);
+        let inner = self.moved.wait_timeout_while(inner, std::time::Duration::from_millis(8), |_| !self.done());
+        self.waiters.fetch_sub(1, Release);
+        drop(inner);
+        if at != 0 {
+            crate::timeline::event("thin_wait", at, [self.back_ptr.load(Acquire) as u64, 1, 0, 0, 0, 0]);
+        }
+        self.done()
+    }
+
+    fn assist(self: &Arc<Self>) {
+        let at = crate::submitzones::detail_now();
+        self.run_guarded();
+        if at != 0 {
+            crate::timeline::event("thin_assist", at, [self.back_ptr.load(Acquire) as u64, 0, 0, 0, 0, 0]);
+        }
+    }
+
     fn run_guarded(self: &Arc<Self>) {
         if std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| self.run())).is_err() {
             crate::host::fail(format_args!("a thread that translates lists panicked"));
@@ -623,7 +655,12 @@ impl Recording {
             // (A global table is read under [`reading`], at each draw.)
             let at=crate::timeline::now();
             let (_calls, closed) = translate(back, &chunk, &self.abandoned);
-            if at!=0 {crate::timeline::event("thin_chunk",at,[back as u64,chunk.len() as u64,_calls,u64::from(closed),0,0]);}
+            if at != 0 {
+                crate::timeline::event("thin_chunk", at, [
+                    back as u64, chunk.len() as u64, _calls, u64::from(closed),
+                    u64::from(TRANSLATOR.get()), 0,
+                ]);
+            }
             prev = Some((chunk, closed));
         }
     }
@@ -772,6 +809,7 @@ pub(crate) fn submitted(lists: &[This]) -> Vec<This> {
     let mut out = Vec::with_capacity(lists.len());
     let mut slots: Vec<Option<Arc<Recording>>> = Vec::with_capacity(lists.len());
     let mut pending: Vec<Arc<Recording>> = Vec::new();
+    let closing = crate::submitzones::detail_span("thin_close", lists.len() as u64, 0);
     for &l in lists {
         if !is_front(l) {
             out.push(l);
@@ -789,34 +827,28 @@ pub(crate) fn submitted(lists: &[This]) -> Vec<This> {
             slots.push(Some(recording));
         }
     }
+    drop(closing);
     if !pending.is_empty() {
+        let demand = demand::enabled();
         let _pending = crate::timeline::span("thin_pending",pending.len() as u64,0);
         // Promote every queued recording in this blocking submission to the
         // front of `READY` (preserving batch order) and immediately claim one
         // for this thread if available.
-        let mut first_claimed: Option<Arc<Recording>> = None;
-        {
+        let (claimed, promoted) = {
+            let _promote = crate::submitzones::detail_span("thin_promote", pending.len() as u64, 0);
+            let rank = demand::rank(&pending, demand, Arc::as_ptr);
+            let lock = crate::submitzones::detail_span("thin_ready_lock", 0, 0);
             let mut ready = held(&READY);
-            if !ready.is_empty() {
-                let mut promoted: Vec<Arc<Recording>> = Vec::new();
-                for rec in &pending {
-                    if !rec.done()
-                        && let Some(pos) = ready.iter().position(|r| Arc::ptr_eq(r, rec))
-                        && let Some(r) = ready.remove(pos)
-                    {
-                        promoted.push(r);
-                    }
-                }
-                if let Some((first, rest)) = promoted.split_first() {
-                    first_claimed = Some(first.clone());
-                    for r in rest.iter().rev() {
-                        ready.push_front(r.clone());
-                    }
-                }
-            }
+            drop(lock);
+            demand::promote(&mut ready, &pending, rank, Arc::as_ptr, |r| {
+                r.handed.load(Acquire).saturating_sub(r.translated.load(Acquire))
+            })
+        };
+        if crate::submitzones::detail_on() {
+            crate::timeline::event("thin_promoted", 0, [promoted as u64, u64::from(demand), 0, 0, 0, 0]);
         }
-        if let Some(rec) = first_claimed {
-            rec.run_guarded();
+        if let Some(rec) = claimed {
+            rec.assist();
         }
         // Drain all remaining incomplete recordings: prefer stealing any
         // queued item in this batch over sleeping on an in-flight item.
@@ -826,7 +858,10 @@ pub(crate) fn submitted(lists: &[This]) -> Vec<This> {
                 break;
             }
             let claimed = {
+                let _seek = crate::submitzones::detail_span("thin_seek", pending.len() as u64, 0);
+                let lock = crate::submitzones::detail_span("thin_ready_lock", 1, 0);
                 let mut ready = held(&READY);
+                drop(lock);
                 let mut found = None;
                 for rec in &pending {
                     if let Some(pos) = ready.iter().position(|r| Arc::ptr_eq(r, rec)) {
@@ -837,7 +872,13 @@ pub(crate) fn submitted(lists: &[This]) -> Vec<This> {
                 found
             };
             if let Some(rec) = claimed {
-                rec.run_guarded();
+                rec.assist();
+                continue;
+            }
+            if demand {
+                if pending.iter().all(|rec| rec.wait_closed()) {
+                    break;
+                }
                 continue;
             }
             // All remaining recordings are actively running on `larp-list-*`
@@ -846,9 +887,13 @@ pub(crate) fn submitted(lists: &[This]) -> Vec<This> {
             let inner = held(&target.inner);
             if !target.done() {
                 target.waiters.fetch_add(1, AcqRel);
+                let at = crate::submitzones::detail_now();
                 let res = target.moved.wait_timeout(inner, std::time::Duration::from_millis(1));
                 target.waiters.fetch_sub(1, Release);
                 drop(res);
+                if at != 0 {
+                    crate::timeline::event("thin_wait", at, [target.back_ptr.load(Acquire) as u64, 0, 0, 0, 0, 0]);
+                }
             }
         }
     }
@@ -963,7 +1008,12 @@ pub(crate) fn reading(i: u32) -> Option<std::sync::RwLockReadGuard<'static, ()>>
         return None;
     }
     let lane = SHARD.get().min(lanes() - 1);
-    Some(LOCKS[i as usize % TABLES][lane].0.read().unwrap_or_else(|e| e.into_inner()))
+    let at = crate::submitzones::detail_now();
+    let guard = LOCKS[i as usize % TABLES][lane].0.read().unwrap_or_else(|e| e.into_inner());
+    if at != 0 && crate::timeline::now().saturating_sub(at) >= 100 {
+        crate::timeline::event("thin_table_lock", at, [u64::from(i), lane as u64, 0, 0, 0, 0]);
+    }
+    Some(guard)
 }
 
 // ---------------------------------------------------------------------------

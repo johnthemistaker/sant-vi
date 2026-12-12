@@ -236,12 +236,16 @@ fn submit_cut(this: This, lists: &[This]) {
     // `LARP_SUBMIT_AHEAD`: detach host lists on the title thread and prepare/submit on the layer thread.
     if crate::submitahead::on() {
         let began = std::time::Instant::now();
+        let detach = crate::submitzones::detail_span("queue_detach", lists.len() as u64, 1);
         let ahead = Ahead::take(this, lists);
+        drop(detach);
         crate::dlssfg::submitted(lists);
         crate::submitahead::push_lists(ahead, began);
         return;
     }
+    let lock_held = crate::submitzones::detail_span("queue_held_lock", this as u64, 0);
     let held = lock(&queue(this).held);
+    drop(lock_held);
     let first = if held.is_empty() {
         lists
             .iter()
@@ -274,7 +278,9 @@ fn submit_cut(this: This, lists: &[This]) {
         // Sent to the card and not waited for: their host sides are taken
         // from the title's lists (which it may reset before they have run)
         // and come back, with their tables' slots, when they are settled.
+        let detach = crate::submitzones::detail_span("queue_detach", first as u64, 0);
         let (taken, order) = crate::list::detach(&lists[..first]);
+        drop(detach);
         host.execute_late(taken, order, crate::queues::for_kind(queue(this).kind), [0; 2]);
     } else if first > 0 && !late {
         let now: Vec<_> = lists[..first]

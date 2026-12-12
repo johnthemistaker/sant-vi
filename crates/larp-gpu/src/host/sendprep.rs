@@ -410,6 +410,85 @@ fn cut_bounds_with(sums: &[Summary], groups: usize, threshold: u64) -> Vec<usize
     bounds
 }
 
+/// Candidate lookups for the dependency scan of a planned buffer copy.
+/// Keep both the destination and each later copy's source searchable.
+/// Results are visited in command order, including zero-length spans
+/// whose endpoint can satisfy the existing strict overlap comparisons.
+struct CopyScan {
+    ranges: Vec<(usize, usize, usize)>,
+    max_end: Vec<usize>,
+}
+
+pub(super) fn indexed_copy_plan() -> bool {
+    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *ON.get_or_init(|| std::env::var("LARP_SUBMIT_RANGE_INDEX").is_ok_and(|v| {
+        matches!(v.trim(), "1" | "on" | "true")
+    }))
+}
+
+pub(super) fn skip_covered_flights() -> bool {
+    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *ON.get_or_init(|| std::env::var("LARP_SUBMIT_FLIGHT_RANGES").is_ok_and(|v| {
+        matches!(v.trim(), "1" | "on" | "true")
+    }))
+}
+
+/// A short or early-rejected plan never builds an index. Count only
+/// linear scans that reached the end of the dependency loop.
+#[derive(Default)]
+pub(super) struct CopySearch {
+    complete_linear: usize,
+    scan: Option<CopyScan>,
+}
+
+impl CopySearch {
+    pub(super) fn finished_linear(&mut self) {
+        self.complete_linear += 1;
+    }
+
+    pub(super) fn shortlist<I: IntoIterator<Item = (usize, usize, usize)>>(
+        &mut self,
+        from: usize,
+        to: usize,
+        steps: usize,
+        ranges: impl FnOnce() -> I,
+        out: &mut Vec<usize>,
+    ) -> bool {
+        if self.complete_linear < 3 || steps < 128 {
+            return false;
+        }
+        self.scan.get_or_insert_with(|| CopyScan::new(ranges())).shortlist(from, to, out)
+    }
+}
+
+impl CopyScan {
+    fn new(ranges: impl IntoIterator<Item = (usize, usize, usize)>) -> Self {
+        let mut ranges: Vec<_> = ranges.into_iter().collect();
+        ranges.sort_unstable_by_key(|&(start, _, _)| start);
+        let mut max = 0;
+        let max_end = ranges.iter().map(|&(_, end, _)| {
+            max = max.max(end);
+            max
+        }).collect();
+        Self { ranges, max_end }
+    }
+
+    /// Use the full scan when the range is dense or a long interval makes
+    /// the shortlist too wide. The index only removes impossible overlaps.
+    fn shortlist(&self, from: usize, to: usize, out: &mut Vec<usize>) -> bool {
+        let end = self.ranges.partition_point(|&(start, _, _)| start < to);
+        let start = self.max_end[..end].partition_point(|&end| end <= from);
+        if end - start > (self.ranges.len() / 4).max(16) {
+            return false;
+        }
+        out.clear();
+        out.extend(self.ranges[start..end].iter().filter_map(|&(_, end, slot)| (from < end).then_some(slot)));
+        out.sort_unstable();
+        out.dedup();
+        true
+    }
+}
+
 /// The call this thread is sending, for the hooks in `Host::submit`.
 struct Call {
     mode: u8,
@@ -462,7 +541,9 @@ pub(crate) fn execute(host: &super::Host, lists: &[This], queue: usize) -> bool 
     }
     let _plan_start=crate::timeline::now();
     let planning = Instant::now();
+    let lock = crate::submitzones::detail_span("sendprep_lock", queue as u64, lists.len() as u64);
     let mut submitted = Some(host.submitted.lock().unwrap_or_else(|e| e.into_inner()));
+    drop(lock);
     let plan = plan_with(lists, threshold);
     add(PLAN_US, planning.elapsed().as_micros() as u64);
     let groups = plan.bounds.len() - 1;
@@ -720,6 +801,178 @@ fn say(d: &[u64; N], frames: f64, when: &str) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn fase25_copy_scan_keeps_reference_order_and_coverage() {
+        let mut seed = 0x12dab2f4u32;
+        let mut next = || {
+            seed = seed.wrapping_mul(1664525).wrapping_add(1013904223);
+            (seed >> 8) as usize
+        };
+        let mut ranges = vec![(100, 100, 1), (96, 108, 1), (110, 120, 2), (0, 110, 7)];
+        ranges.extend((8..512).flat_map(|slot| {
+            let a = next() % 100_000;
+            let b = next() % 100_000;
+            [(a, a + next() % 256, slot), (b, b + next() % 256, slot)]
+        }));
+        let index = CopyScan::new(ranges.iter().copied());
+        let mut scratch = Vec::new();
+        let queries = [(100, 101), (99, 110), (109, 110), (110, 111), (1, 100_000)]
+            .into_iter()
+            .chain((0..1024).map(|_| {
+                let a = next() % 100_000;
+                (a, a + next() % 1000)
+            }));
+        let mut indexed = 0;
+        for (from, to) in queries {
+            let mut expected: Vec<_> = ranges.iter().filter_map(|&(a, b, slot)| {
+                (a < to && from < b).then_some(slot)
+            }).collect();
+            expected.sort_unstable();
+            expected.dedup();
+            if index.shortlist(from, to, &mut scratch) {
+                indexed += 1;
+                assert_eq!(scratch, expected, "{from}..{to}");
+            }
+        }
+        assert!(indexed > 100);
+        assert!(!index.shortlist(1, 100_000, &mut scratch));
+    }
+
+    #[test]
+    fn fase25_copy_search_waits_for_three_complete_scans() {
+        let mut search = CopySearch::default();
+        let mut scratch = Vec::new();
+        for _ in 0..3 {
+            let never = || -> std::iter::Empty<_> { panic!("index built before three complete scans") };
+            assert!(!search.shortlist(5, 6, 128, never, &mut scratch));
+            search.finished_linear();
+        }
+        let ranges = || [(0, 10, 2), (6, 7, 3)];
+        assert!(search.shortlist(5, 6, 128, ranges, &mut scratch));
+        assert_eq!(scratch, [2]);
+    }
+
+    #[test]
+    fn fase25_flight_ranges_keep_owner_and_relay_coverage() {
+        let batches = [
+            vec![(1, 0, 12), (2, 0, 12), (1, 12, 16)],
+            vec![(1, 4, 8), (2, 2, 10), (0, 12, 12)],
+            vec![(1, 8, 17), (3, 4, 5)],
+            vec![],
+            vec![(0, 4, 7)],
+        ];
+        let (mut written, mut by_copy) = (Vec::new(), Vec::new());
+        let (mut reference_written, mut reference_by_copy) = (Vec::new(), Vec::new());
+        for (i, batch) in batches.iter().enumerate() {
+            let ranges = || batch.iter().copied();
+            let changed = super::super::extend_flight_ranges(&mut written, &mut by_copy, ranges, true);
+            assert_eq!(changed, !matches!(i, 1 | 3));
+            super::super::extend_flight_ranges(&mut reference_written, &mut reference_by_copy, ranges, false);
+            assert_eq!(written, reference_written);
+            assert_eq!(by_copy, reference_by_copy);
+        }
+
+        // The second flight still contributes after the overlapping first
+        // flight lands. Rebuild from individual flights, as the relay does.
+        let remaining = batches[1..].iter().flatten().copied();
+        written.clear();
+        by_copy.clear();
+        super::super::join_ranges(&mut written, remaining.clone().map(|(_, a, b)| (a, b)));
+        super::super::join_copy_ranges(&mut by_copy, remaining);
+        assert_eq!(written, [(2, 17)]);
+        assert_eq!(by_copy, [(0, 4, 7), (1, 4, 17), (2, 2, 10), (3, 4, 5)]);
+    }
+
+    /// CPU-only kernels used by the actual dependency and flight paths.
+    #[test]
+    #[ignore = "release CPU A/B, no GPU or title"]
+    fn fase25_submit_prep_ab() {
+        use std::hint::black_box;
+        const LOOPS: usize = 512;
+        let mut scratch = Vec::new();
+        for (case, steps, checks) in [("short", 19, 2), ("sparse_burst", 1024, 98), ("dense_burst", 512, 98)] {
+            let ranges: Vec<_> = (0..steps).map(|slot| {
+                let from = if case == "dense_burst" { slot } else { slot * 1024 };
+                (from, from + 64, slot)
+            }).collect();
+            let queries: Vec<_> = (0..checks).map(|i| {
+                if case == "dense_burst" { (0, steps + 64) } else { (i * 1024 + 12, i * 1024 + 20) }
+            }).collect();
+            let run = |enabled: bool, scratch: &mut Vec<usize>| {
+                let mut search = enabled.then(CopySearch::default);
+                let mut hash = 0u64;
+                'query: for &(from, to) in black_box(&queries) {
+                    let range_iter = || black_box(&ranges).iter().copied();
+                    let short = search.as_mut().is_some_and(|search| {
+                        search.shortlist(from, to, ranges.len(), range_iter, scratch)
+                    });
+                    let n = if short { scratch.len() } else { ranges.len() };
+                    for i in 0..n {
+                        let slot = if short { scratch[i] } else { i };
+                        let (a, b, _) = ranges[slot];
+                        if a < to && from < b {
+                            hash = hash.wrapping_mul(17).wrapping_add(slot as u64 + 1);
+                            if case == "dense_burst" {
+                                // A conflict often refuses the plan before the full scan.
+                                continue 'query;
+                            }
+                        }
+                    }
+                    if !short && let Some(search) = &mut search {
+                        search.finished_linear();
+                    }
+                }
+                hash
+            };
+            let expected = run(false, &mut scratch);
+            for rep in 0..12 {
+                for enabled in [rep % 2 != 0, rep % 2 == 0] {
+                    let begin = Instant::now();
+                    let mut hash = 0u64;
+                    for _ in 0..LOOPS {
+                        hash = hash.wrapping_add(black_box(run(enabled, &mut scratch)));
+                    }
+                    let ns = begin.elapsed().as_nanos();
+                    assert_eq!(hash, expected.wrapping_mul(LOOPS as u64));
+                    println!(r#"{{"suite":"copy_scan","case":"{case}","rep":{rep},"enabled":{enabled},"iterations":{LOOPS},"ns":{ns},"hash":{hash}}}"#);
+                }
+            }
+        }
+
+        let seed: Vec<_> = (0..1024).map(|i| (i % 16, i * 256, i * 256 + 128)).collect();
+        for (case, count) in [("empty", 0), ("covered", 98), ("new_owner", 98)] {
+            let mut batch: Vec<_> = seed.iter().take(count).copied().collect();
+            if case == "new_owner" {
+                for (owner, _, _) in &mut batch {
+                    *owner += 16;
+                }
+            }
+            let (mut w, mut by) = (Vec::new(), Vec::new());
+            super::super::extend_flight_ranges(&mut w, &mut by, || seed.iter().copied(), false);
+            let (mut expected_w, mut expected_by) = (w.clone(), by.clone());
+            super::super::extend_flight_ranges(&mut expected_w, &mut expected_by, || batch.iter().copied(), false);
+            for rep in 0..12 {
+                for enabled in [rep % 2 != 0, rep % 2 == 0] {
+                    let mut snapshots = vec![(w.clone(), by.clone()); LOOPS];
+                    let begin = Instant::now();
+                    let mut publish = 0usize;
+                    for (written, by_copy) in &mut snapshots {
+                        publish += usize::from(super::super::extend_flight_ranges(
+                            written, by_copy, || black_box(&batch).iter().copied(), enabled,
+                        ));
+                    }
+                    let ns = begin.elapsed().as_nanos();
+                    for (written, by_copy) in snapshots {
+                        assert_eq!(written, expected_w);
+                        assert_eq!(by_copy, expected_by);
+                    }
+                    assert_eq!(publish, if enabled && case != "new_owner" { 0 } else { LOOPS });
+                    println!(r#"{{"suite":"flight_ranges","case":"{case}","rep":{rep},"enabled":{enabled},"iterations":{LOOPS},"ns":{ns},"publish":{publish}}}"#);
+                }
+            }
+        }
+    }
 
     #[test]
     fn only_heavy_batches_are_split_at_title_list_boundaries() {

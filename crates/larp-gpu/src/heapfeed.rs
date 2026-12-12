@@ -1487,8 +1487,11 @@ fn take_all(number: u64, feed_queued: &mut Vec<Queued>, sc: &mut SubmitCoalescer
     sc.writes.clear();
     let mut small_min = u64::MAX;
     let mut small_max = 0u64;
+    let lock = crate::submitzones::detail_span("feed_shard_locks", number, shards.len() as u64);
     let mut held: Vec<std::sync::MutexGuard<'static, Shard>> =
         shards.iter().map(|m| m.lock().unwrap_or_else(|e| e.into_inner())).collect();
+    drop(lock);
+    let take = crate::submitzones::detail_span("feed_take", number, shards.len() as u64);
     let generation = next_generation();
     let mut queues = Vec::with_capacity(held.len());
     for (idx, s) in held.iter_mut().enumerate() {
@@ -1508,6 +1511,8 @@ fn take_all(number: u64, feed_queued: &mut Vec<Queued>, sc: &mut SubmitCoalescer
         }
     }
     drop(held);
+    drop(take);
+    let _merge = crate::submitzones::detail_span("feed_merge", number, queues.len() as u64);
     merge_in_seq(feed_queued, queues, |q| q.seq);
     (generation, small_min, small_max)
 }
@@ -1573,8 +1578,12 @@ fn writers_done(generation: usize) {
             || SHARD_WRITING.iter().any(|w| w.0[generation].load(Ordering::Acquire) != 0)
     };
     let mut since = None;
+    let mut wait = None;
     while busy() {
-        spins += 1;
+        if spins == 0 {
+            wait = crate::submitzones::detail_span("feed_writers_wait", generation as u64, 0);
+        }
+        spins = spins.saturating_add(1);
         if spins < 64 {
             std::hint::spin_loop();
         } else {
@@ -1582,6 +1591,7 @@ fn writers_done(generation: usize) {
             std::thread::yield_now();
         }
     }
+    drop(wait);
     if let Some(since) = since {
         waited_long(since.elapsed());
     }
@@ -2995,7 +3005,9 @@ pub(crate) fn send(number: u64, send: impl FnOnce(&[CopyUp<&ID3D12Resource>])) {
     let mut queued = SPARE.take();
     let mut made = None;
     let (mut guard, held) = loop {
+        let lock = crate::submitzones::detail_span("feed_lock", number, 0);
         let mut guard = feed();
+        drop(lock);
         let held = std::time::Instant::now();
         let Err(want) = guard.flush_pending(&mut made) else {
             break (guard, held);
@@ -3008,12 +3020,15 @@ pub(crate) fn send(number: u64, send: impl FnOnce(&[CopyUp<&ID3D12Resource>])) {
             None => {
                 no_upload_memory();
                 // Leave the unflushed writes buffered for the next drain.
+                let _lock = crate::submitzones::detail_span("feed_lock", number, 1);
                 let guard = feed();
                 break (guard, std::time::Instant::now());
             }
         }
     };
+    let lock = crate::submitzones::detail_span("feed_coalesce_lock", number, 0);
     let mut sc = SUBMIT_COALESCE.lock().unwrap_or_else(|e| e.into_inner());
+    drop(lock);
     QUEUED.store(!guard.pending_small.is_empty(), Ordering::Release);
     std::mem::swap(&mut queued, &mut guard.queued);
     take_queued_pieces(&queued, |q| (q.arena, q.pieces), |arena| guard.staging.taken(arena, number));
@@ -3032,6 +3047,7 @@ pub(crate) fn send(number: u64, send: impl FnOnce(&[CopyUp<&ID3D12Resource>])) {
         return;
     };
     if !sc.writes.is_empty() {
+        let _coalesce = crate::submitzones::detail_span("feed_coalesce", number, sc.writes.len() as u64);
         let own_gen = CARDS_OWN_GEN.load(Ordering::Acquire);
         if sc.cards_own_gen != own_gen {
             sc.cards_own = CARDS_OWN.read().unwrap_or_else(|e| e.into_inner()).clone();

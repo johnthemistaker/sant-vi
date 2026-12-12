@@ -171,6 +171,7 @@ fn push(work: Work) {
     }
     let mut line = lock();
     if line.queue.len() >= MOST_QUEUED {
+        let _full = crate::submitzones::detail_span("fifo_backpressure", line.queue.len() as u64, 0);
         let began = Instant::now();
         while line.queue.len() >= MOST_QUEUED {
             line = RAN.wait(line).unwrap_or_else(|e| e.into_inner());
@@ -266,6 +267,7 @@ fn worker() {
             add(LATE, 1);
         }
         let began = Instant::now();
+        let active = crate::submitzones::detail_span("fifo_active", delay, 0);
         if std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| run(work))).is_err() {
             // Mirror the title-thread FFI boundary where unwinding is impossible.
             tracing::error!(
@@ -273,6 +275,7 @@ fn worker() {
             );
             std::process::abort();
         }
+        drop(active);
         add(RUN_US, began.elapsed().as_micros() as u64);
         {
             let mut line = lock();
@@ -348,6 +351,66 @@ mod tests {
         assert!(!opted_value("false"));
         assert!(!opted_value(""));
         assert!(!opted_value("2"));
+    }
+
+    #[test]
+    #[ignore = "release FIFO A/B, CPU closures only"]
+    fn fase25_fifo_completion_ab() {
+        use std::hint::black_box;
+        use std::time::Instant;
+
+        // Warm the same persistent worker as production before opening a pair.
+        push(Work::Call(Box::new(|| {})));
+        wait_all(Drain::Other);
+        for (case, count) in [("short", 5), ("wide", 32), ("bursty", 196)] {
+            let mut reference = None;
+            for rep in 0..12 {
+                for fifo in [rep % 2 != 0, rep % 2 == 0] {
+                    let seen = Arc::new(Mutex::new(Vec::with_capacity(count)));
+                    let begin = Instant::now();
+                    let mut calls = Vec::with_capacity(count);
+                    for id in 0..count {
+                        let at = Instant::now();
+                        let seen = seen.clone();
+                        let action = move || {
+                            let started = at.elapsed().as_nanos();
+                            let units = if id % 19 == 0 && count > 5 { 16_384 } else { 256 };
+                            let mut hash = id as u64;
+                            for _ in 0..units {
+                                hash = black_box(hash).rotate_left(3).wrapping_mul(7).wrapping_add(17);
+                            }
+                            let finished = at.elapsed().as_nanos();
+                            seen.lock().unwrap().push((id, started, finished, hash));
+                        };
+                        if fifo {
+                            push(Work::Call(Box::new(action)));
+                        } else {
+                            action();
+                        }
+                        calls.push(at.elapsed().as_nanos());
+                    }
+                    let returns_ns = begin.elapsed().as_nanos();
+                    let drain = Instant::now();
+                    if fifo {
+                        wait_all(Drain::Present);
+                    }
+                    let drain_ns = drain.elapsed().as_nanos();
+                    let complete_ns = begin.elapsed().as_nanos();
+                    let seen = seen.lock().unwrap();
+                    assert!(seen.iter().map(|r| r.0).eq(0..count));
+                    let hash = seen.iter().fold(0u64, |acc, r| acc.wrapping_mul(31).wrapping_add(r.3));
+                    assert_eq!(hash, *reference.get_or_insert(hash));
+                    let p95 = |mut samples: Vec<u128>| {
+                        samples.sort_unstable();
+                        samples[(samples.len() * 95).div_ceil(100) - 1]
+                    };
+                    let start_p95_ns = p95(seen.iter().map(|r| r.1).collect());
+                    let finish_p95_ns = p95(seen.iter().map(|r| r.2).collect());
+                    let return_p95_ns = p95(calls);
+                    println!(r#"{{"suite":"fifo","case":"{case}","rep":{rep},"fifo":{fifo},"calls":{count},"returns_ns":{returns_ns},"complete_ns":{complete_ns},"drain_ns":{drain_ns},"return_p95_ns":{return_p95_ns},"start_p95_ns":{start_p95_ns},"finish_p95_ns":{finish_p95_ns},"hash":{hash}}}"#);
+                }
+            }
+        }
     }
 
     /// Calls run in strict FIFO order even past a full line, and `wait_all` waits for completion.

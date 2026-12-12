@@ -13,6 +13,29 @@
 //! A reader of the trace finds the frames by "the title's present".
 
 use std::cell::RefCell;
+use std::sync::OnceLock;
+
+/// Extra CPU events are independently gated to keep ordinary timeline runs comparable.
+#[inline]
+pub(crate) fn detail_on() -> bool {
+    static DETAIL: OnceLock<bool> = OnceLock::new();
+    *DETAIL.get_or_init(|| std::env::var("LARP_CPU_SUBMIT_TRACE").is_ok_and(|v| {
+        matches!(v.trim(), "1" | "on" | "true")
+    })) && crate::timeline::on()
+}
+
+pub(crate) fn detail_span(kind: &'static str, a: u64, b: u64) -> Option<crate::timeline::Scope> {
+    if detail_on() {
+        crate::timeline::span(kind, a, b)
+    } else {
+        None
+    }
+}
+
+#[inline]
+pub(crate) fn detail_now() -> u64 {
+    if detail_on() { crate::timeline::now() } else { 0 }
+}
 use larp_tracy::Zone;
 
 /// A place or stage that has a zone.

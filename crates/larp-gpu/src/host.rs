@@ -660,7 +660,10 @@ pub(crate) fn references(object: &impl Interface) -> u32 {
 fn sweep() {
     tick();
     // Staged views, every few frames (`crate::descriptor::stage`).
-    crate::descriptor::stage::sweep();
+    {
+        let _views = crate::submitzones::detail_span("submit_sweep_views", 0, 0);
+        crate::descriptor::stage::sweep();
+    }
     static LAST: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
     let now = now_ms();
     let last = LAST.load(Ordering::Relaxed);
@@ -671,11 +674,18 @@ fn sweep() {
     {
         return;
     }
-    crate::pipeline::save_lists_soon();
-    crate::drivercache::start();
-    crate::shadow::let_go_idle();
-    crate::heaps::trim_idle_card_spare();
+    {
+        let _cache = crate::submitzones::detail_span("submit_sweep_cache", 0, 0);
+        crate::pipeline::save_lists_soon();
+        crate::drivercache::start();
+    }
+    {
+        let _idle = crate::submitzones::detail_span("submit_sweep_idle", 0, 0);
+        crate::shadow::let_go_idle();
+        crate::heaps::trim_idle_card_spare();
+    }
     let finished = finished();
+    let _uploads = crate::submitzones::detail_span("submit_sweep_uploads", finished, 0);
     crate::shadow::trim_uploads(finished, now);
     crate::heapfeed::trim_uploads(finished, now);
 }
@@ -5100,7 +5110,9 @@ fn plan_card_order(runs: &[&HostList]) {
     // The card copies go in a list of the card's own work.
     let card = CARD_WORK.lock().unwrap_or_else(|e| e.into_inner()).is_some();
     let (written, by_copy, owners) = {
+        let lock = crate::submitzones::detail_span("submit_line_lock", 0, 0);
         let line = line();
+        drop(lock);
         if line.written.is_empty() {
             return;
         }
@@ -5133,6 +5145,7 @@ fn plan_card_order(runs: &[&HostList]) {
         src: usize,
         shadow_ptr: usize,
     }
+    let indexed = sendprep::indexed_copy_plan();
     let mut items: Vec<Item> = Vec::new();
     for (i, list) in runs.iter().enumerate() {
         for (step_idx, step) in list.deferred().copies.iter().enumerate() {
@@ -5154,6 +5167,7 @@ fn plan_card_order(runs: &[&HostList]) {
                 Step::Exact(shadow, address, len, _) => item(3, *address, *len, 0, Arc::as_ptr(shadow) as usize),
                 &Step::HostRead(src, len, _) => item(3, src, len, 0, 0),
                 Step::GpuWrite(shadow, address, len) => item(4, *address, *len, 0, Arc::as_ptr(shadow) as usize),
+                Step::Run(_) if indexed => return,
                 Step::Run(_) => item(5, 0, 0, 0, 0),
                 Step::Host(_) => continue,
             });
@@ -5202,6 +5216,8 @@ fn plan_card_order(runs: &[&HostList]) {
         writes.push(to);
         true
     }
+    let mut copy_search = (indexed && card).then(sendprep::CopySearch::default);
+    let mut candidates = Vec::new();
     for (n, t) in items.iter().enumerate() {
         match t.kind {
             1 if fill_late() => {
@@ -5252,7 +5268,17 @@ fn plan_card_order(runs: &[&HostList]) {
                     // after it that reads them, and anything that writes
                     // them, keeps the settle.
                     let mut extra: Vec<(Arc<crate::shadow::Shadow>, usize, usize)> = Vec::new();
-                    for (m, u) in items.iter().enumerate() {
+                    let ranges = || items.iter().enumerate().flat_map(|(slot, t)| {
+                        let src = (t.kind == 0).then(|| (t.src, t.src + (t.to - t.from), slot));
+                        std::iter::once((t.from, t.to, slot)).chain(src)
+                    });
+                    let short = copy_search.as_mut().is_some_and(|search| {
+                        search.shortlist(dst, dst + len, items.len(), ranges, &mut candidates)
+                    });
+                    let count = if short { candidates.len() } else { items.len() };
+                    for i in 0..count {
+                        let m = if short { candidates[i] } else { i };
+                        let u = &items[m];
                         if m == n {
                             continue;
                         }
@@ -5292,6 +5318,9 @@ fn plan_card_order(runs: &[&HostList]) {
                             (3, _) => return Err("a texture, a read on the CPU or an exact refresh after it reads its destination"),
                             _ => return Err("another step of the submission touches its destination"),
                         }
+                    }
+                    if !short && let Some(search) = &mut copy_search {
+                        search.finished_linear();
                     }
                     // One list does the card copies: the source is read
                     // there, each destination written, none both.
@@ -5556,6 +5585,47 @@ fn join_copy_ranges(
     ranges.truncate(kept);
 }
 
+/// The relay rebuilds both indexes from the surviving flights. Adding a
+/// flight whose per-owner ranges are already covered changes neither index
+/// now, but the flight must still be kept for that rebuild.
+fn extend_flight_ranges<I: Iterator<Item = (usize, usize, usize)>>(
+    written: &mut Vec<(usize, usize)>,
+    by_copy: &mut Vec<(usize, usize, usize)>,
+    ranges: impl Fn() -> I,
+    skip_covered: bool,
+) -> bool {
+    if skip_covered && ranges().all(|(owner, from, to)| {
+        if from >= to {
+            return true;
+        }
+        let at = by_copy.partition_point(|&(o, a, _)| (o, a) <= (owner, from));
+        at != 0 && by_copy[at - 1].0 == owner && to <= by_copy[at - 1].2
+    }) {
+        return false;
+    }
+    join_ranges(written, ranges().map(|(_, a, b)| (a, b)));
+    join_copy_ranges(by_copy, ranges());
+    true
+}
+
+fn publish_flight_ranges(
+    written: &mut Vec<(usize, usize)>,
+    by_copy: &mut Vec<(usize, usize, usize)>,
+    sent: &Sent,
+) -> bool {
+    let ranges = || sent.back.iter().flat_map(|(shadow, ranges)| {
+        let owner = std::sync::Arc::as_ptr(shadow) as usize;
+        ranges.iter().map(move |&(a, b)| (owner, a, b))
+    })
+    .chain(sent.backs.iter().map(|&(a, b)| (0, a, b)))
+    .chain(closed_in_line(&sent.closed));
+    let publish = extend_flight_ranges(written, by_copy, ranges, sendprep::skip_covered_flights());
+    if publish {
+        in_air_changed(written, by_copy);
+    }
+    publish
+}
+
 /// Whether anything is in the air.
 fn flying() -> bool {
     if !late() {
@@ -5574,7 +5644,9 @@ fn flying() -> bool {
 fn late_blocked(runs: &[&HostList]) -> Option<usize> {
     let _zone = larp_tracy::zone!("late_blocked");
     let (written, by_copy) = {
+        let lock = crate::submitzones::detail_span("submit_line_lock", 1, 0);
         let line = line();
+        drop(lock);
         if line.written.is_empty() {
             return None;
         }
@@ -5986,7 +6058,9 @@ fn late_threads() {
 /// as waiting for the card. The caller may hold the submission lock: the
 /// thread that lands flights never takes it.
 fn relay_wait(why: usize, done: impl Fn(&Line) -> bool) {
+    let lock = crate::submitzones::detail_span("relay_line_lock", why as u64, 0);
     let mut line = line();
+    drop(lock);
     if done(&line) {
         return;
     }
@@ -5999,11 +6073,13 @@ fn relay_wait(why: usize, done: impl Fn(&Line) -> bool) {
     let zone = crate::submitzones::within(crate::submitzones::Kind::Landings);
     let waiting = std::time::Instant::now();
     let noted = crate::stall::doing(crate::stall::Doing::LineWait, why as u64);
+    let wait = crate::submitzones::detail_span("relay_wait", why as u64, 0);
     while !done(&line) {
         line = LINE_LANDED.wait(line).unwrap_or_else(|e| e.into_inner());
     }
     drop(noted);
     drop(line);
+    drop(wait);
     drop(zone);
     stood(waiting);
     working(was_working);
@@ -9873,29 +9949,21 @@ impl Host {
             crate::list::recycle(lists, &order);
             return None;
         };
-        let most = {
+        let order_len = order.len();
+        let at = crate::submitzones::detail_now();
+        let context = if at != 0 {
+            crate::timeline::Context { submission: sent.number, ..crate::timeline::context() }
+        } else {
+            crate::timeline::Context::EMPTY
+        };
+        let (most, registered, published) = {
             let mut line = line();
+            if at != 0 {
+                crate::timeline::emit_for("submit_flight_lock", context, at, [queue as u64, 0, 0, 0, 0, 0]);
+            }
+            let registered = if at != 0 { crate::timeline::now() } else { 0 };
             let Line { line: items, written, by_copy, lists: flying, .. } = &mut *line;
-            join_ranges(
-                written,
-                sent.back
-                    .iter()
-                    .flat_map(|(_, ranges)| ranges.iter().copied())
-                    .chain(sent.backs.iter().copied())
-                    .chain(closed_in_line(&sent.closed).map(|(_, a, b)| (a, b))),
-            );
-            join_copy_ranges(
-                by_copy,
-                sent.back
-                    .iter()
-                    .flat_map(|(shadow, ranges)| {
-                        let owner = std::sync::Arc::as_ptr(shadow) as usize;
-                        ranges.iter().map(move |&(a, b)| (owner, a, b))
-                    })
-                    .chain(sent.backs.iter().map(|&(a, b)| (0, a, b)))
-                    .chain(closed_in_line(&sent.closed)),
-            );
-            in_air_changed(written, by_copy);
+            let published = publish_flight_ranges(written, by_copy, &sent);
             *flying += order.len();
             items.push(Late::Run(Flight {
                 number: sent.number,
@@ -9912,8 +9980,13 @@ impl Host {
                 sent_at: sent.sent_at,
             }));
             items.extend(sent.writes.into_iter().map(|(at, what, bytes, mark)| Late::Write(at, what, bytes, mark)));
-            *flying >= LATE_MOST
+            (*flying >= LATE_MOST, registered, published)
         };
+        if registered != 0 {
+            crate::timeline::emit_for("submit_flight_publish", context, registered, [
+                queue as u64, order_len as u64, u64::from(published), 0, 0, 0,
+            ]);
+        }
         LATE_STATS[0].fetch_add(1, Ordering::Relaxed);
         RELAY_MOVED.notify_one();
         crate::submitzones::to(crate::submitzones::Place::Most);
@@ -9959,26 +10032,7 @@ impl Host {
         {
             let mut line = line();
             let Line { line: items, written, by_copy, lists: flying, .. } = &mut *line;
-            join_ranges(
-                written,
-                sent.back
-                    .iter()
-                    .flat_map(|(_, ranges)| ranges.iter().copied())
-                    .chain(sent.backs.iter().copied())
-                    .chain(closed_in_line(&sent.closed).map(|(_, a, b)| (a, b))),
-            );
-            join_copy_ranges(
-                by_copy,
-                sent.back
-                    .iter()
-                    .flat_map(|(shadow, ranges)| {
-                        let owner = std::sync::Arc::as_ptr(shadow) as usize;
-                        ranges.iter().map(move |&(a, b)| (owner, a, b))
-                    })
-                    .chain(sent.backs.iter().map(|&(a, b)| (0, a, b)))
-                    .chain(closed_in_line(&sent.closed)),
-            );
-            in_air_changed(written, by_copy);
+            publish_flight_ranges(written, by_copy, &sent);
             *flying += 1;
             items.push(Late::Run(Flight {
                 number,
@@ -10034,7 +10088,9 @@ impl Host {
         unique: bool,
         submitted: Option<std::sync::MutexGuard<'a, [u64; 2]>>,
     ) -> Option<(std::sync::MutexGuard<'a, [u64; 2]>, Sent)> {
-        let trace_start=crate::timeline::now();
+        use crate::submitzones::detail_span;
+
+        let trace_start = crate::timeline::now();
         sendprep::begin();
         let queue = if late { queue } else { crate::queues::GRAPHICS };
         // Diagnostics, with the fed heap's check: the lists' host queue,
@@ -10051,11 +10107,18 @@ impl Host {
         let _phase = crate::vmcalls::enter(crate::vmcalls::Phase::Begin);
         // One submission at a time from preparation to copy-back: snapshots
         // and the ranges shaders write are per host copy, not per submission.
-        let mut submitted = submitted.unwrap_or_else(|| self.submitted.lock().unwrap_or_else(|e| e.into_inner()));
+        let mut submitted = submitted.unwrap_or_else(|| {
+            let _lock = detail_span("submit_lock", queue as u64, runs.len() as u64);
+            self.submitted.lock().unwrap_or_else(|e| e.into_inner())
+        });
         #[cfg(feature = "diagnostics")]
         let locked = std::time::Instant::now();
-        let trace_locked=crate::timeline::now();
-        crate::cardmem::placeline::mover();
+        let trace_locked = crate::timeline::now();
+        {
+            let _mover = detail_span("submit_mover", queue as u64, 0);
+            crate::cardmem::placeline::mover();
+        }
+        let plan = detail_span("submit_plan", queue as u64, runs.len() as u64);
         crate::submitzones::to(crate::submitzones::Place::Plan);
         let was_working = working(true);
         submitting(1, runs.len());
@@ -10067,6 +10130,8 @@ impl Host {
         } else {
             PLANNED.with(|p| p.borrow_mut().clear());
         }
+        drop(plan);
+        let dependencies = detail_span("submit_dependencies", queue as u64, runs.len() as u64);
         crate::submitzones::to(crate::submitzones::Place::Blocked);
         if !late {
             self.settle(&mut submitted, WHY_SYNC);
@@ -10084,8 +10149,12 @@ impl Host {
                 self.settle(&mut submitted, why);
             }
         }
+        drop(dependencies);
         crate::submitzones::to(crate::submitzones::Place::Sweep);
-        tick();
+        {
+            let _tick = detail_span("submit_tick", queue as u64, 0);
+            tick();
+        }
         let behind = late && flying();
         // Before this submission counts as started: what the sweep lets go
         // of is named by no list, and nothing runs now (behind flights the
@@ -10093,8 +10162,10 @@ impl Host {
         // one at every present).
         static SWEPT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
         if sweepfree::enabled() {
+            let _sweep = detail_span("submit_sweep", queue as u64, 1);
             sweepfree::sweep();
         } else if !behind {
+            let _sweep = detail_span("submit_sweep", queue as u64, 0);
             sweep();
             SWEPT.store(now_ms(), Ordering::Relaxed);
         } else if now_ms() > SWEPT.load(Ordering::Relaxed) + SWEEP_SETTLE_MS {
@@ -10108,9 +10179,11 @@ impl Host {
                 READ_SETTLES[6].fetch_add(1, Ordering::Relaxed);
                 READ_SETTLES[7].fetch_add(waiting.elapsed().as_micros() as u64, Ordering::Relaxed);
             }
+            let _sweep = detail_span("submit_sweep", queue as u64, 0);
             sweep();
             SWEPT.store(now_ms(), Ordering::Relaxed);
         }
+        let slots = detail_span("submit_slots", queue as u64, 0);
         crate::submitzones::to(crate::submitzones::Place::Begin);
         let behind = late && flying();
         // The slots that waited for a texture's host copy, before the
@@ -10118,8 +10191,10 @@ impl Host {
         crate::descriptor::make_waiting();
         // The title's freed view slots whose lists have finished go back to its pool.
         crate::slotfree::send();
+        drop(slots);
         let this_submission = STARTED.fetch_add(1, Ordering::AcqRel) + 1;
-        let _sant_submission=crate::timeline::submission(this_submission,queue,runs.len(),trace_start,trace_locked,own);
+        let _sant_submission = crate::timeline::submission(this_submission, queue, runs.len(), trace_start, trace_locked, own);
+        let order = detail_span("submit_order", queue as u64, runs.len() as u64);
         if crate::timeline::on(){
             for (i,l) in runs.iter().enumerate(){crate::timeline::event("list",0,[l.id(),i as u64,queue as u64,late as u64,after[0],after[1]]);}
         }
@@ -10160,6 +10235,7 @@ impl Host {
         self.object_send(this_submission, prelude_sends.as_mut());
         // The ranges shaders write are counted for it (with the relay).
         crate::shadow::preparing(this_submission);
+        drop(order);
         let started = std::time::Instant::now();
         #[cfg(feature = "diagnostics")]
         let (lock, before) = ((locked - called).as_micros() as u64, (started - locked).as_micros() as u64);
@@ -10201,6 +10277,7 @@ impl Host {
         }
         crate::submitzones::to(crate::submitzones::Place::AskOnce);
         crate::vmcalls::set(crate::vmcalls::Phase::AskOnce);
+        let ask = detail_span("submit_ask", queue as u64, 0);
         // One write-watch asking for everything the submission refreshes
         // (`crate::watch::ask_once`): per copy, the span of its refreshed
         // ranges.
@@ -10278,6 +10355,8 @@ impl Host {
             }
             SUBMIT_RANGES.set(ranges);
         }
+        drop(ask);
+        let steps = detail_span("submit_steps", queue as u64, runs.len() as u64);
         crate::vmcalls::set(crate::vmcalls::Phase::Refresh);
         let mut noted = PreludeNotes::default();
         // Where groups of `lists` end ([`Host::send_groups`]).
@@ -10397,6 +10476,8 @@ impl Host {
         }
         crate::submitzones::to(crate::submitzones::Place::Flush);
         batch.flush();
+        drop(steps);
+        let snapshots_trace = detail_span("submit_snapshots", queue as u64, 0);
         crate::submitzones::to(crate::submitzones::Place::Snapshots);
         crate::watch::ask_once_end();
         crate::vmcalls::set(crate::vmcalls::Phase::Snapshot);
@@ -10424,6 +10505,8 @@ impl Host {
             self.settle(&mut submitted, WHY_MOST);
             settled += settling.elapsed();
         }
+        drop(snapshots_trace);
+        let uploads = detail_span("submit_uploads", queue as u64, 0);
         // The pieces' uploads (`crate::pieces`): ahead of everything of
         // this submission.
         crate::submitzones::to(crate::submitzones::Place::PiecesSend);
@@ -10498,6 +10581,8 @@ impl Host {
         if !own && queue==crate::queues::GRAPHICS && crate::sparse::relocate::enabled(){
             self.move_geometry(this_submission);
         }
+        drop(uploads);
+        let before_card = detail_span("submit_card_before", queue as u64, 0);
         crate::submitzones::to(crate::submitzones::Place::CardBefore);
         let back = declared_writes(runs);
         let card = self.card_before(&back, flown, tail.as_ref(), prelude_sends.as_mut());
@@ -10556,13 +10641,17 @@ impl Host {
         } else {
             None
         };
+        drop(before_card);
         if late {
+            let send = detail_span("submit_send", queue as u64, 0);
             crate::submitzones::to(crate::submitzones::Place::Execute);
             let signalled = crate::submitzones::host(|| {
                 // The compute queue's lists and the relay's fetch go to the
                 // queues one at a time ([`Host::behind_fetch`]).
                 let _order = (queue == crate::queues::COMPUTE).then(|| {
+                    let trace_lock = detail_span("submit_queue_order_lock", queue as u64, 0);
                     let order = QUEUE_ORDER.lock().unwrap_or_else(|e| e.into_inner());
+                    drop(trace_lock);
                     self.behind_fetch();
                     order
                 });
@@ -10581,6 +10670,8 @@ impl Host {
                 self.send_groups(&mut submitted, queue, &lists, &ends)
             });
             self.card_sent(queue);
+            drop(send);
+            let _after = detail_span("submit_after_send", queue as u64, runs.len() as u64);
             lists.clear();
             SUBMIT_LISTS.set(lists);
             prelude.clear();
@@ -10668,6 +10759,7 @@ impl Host {
         };
         #[cfg(not(feature = "diagnostics"))]
         let groups = [&lists[..]];
+        let _sync = detail_span("submit_sync", queue as u64, runs.len() as u64);
         crate::submitzones::to(crate::submitzones::Place::Sync);
         submitting(2, runs.len());
         crate::vmcalls::set(crate::vmcalls::Phase::Card);
@@ -10684,6 +10776,7 @@ impl Host {
                 });
                 match waited {
                     Ok(()) => {
+                        let _wait = detail_span("submit_sync_wait", crate::queues::GRAPHICS as u64, i as u64);
                         working(false);
                         let _waiting = crate::submitzones::within(crate::submitzones::Kind::Landings);
                         let _noted = crate::stall::doing(crate::stall::Doing::CardWait, this_submission);
