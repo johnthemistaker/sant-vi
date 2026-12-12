@@ -81,7 +81,7 @@ pub(super) fn dispatch(
     let learned_keys = (families || feedback::refill_enabled()).then(||
         list.iter().map(|row| row.key()).collect::<Vec<_>>());
     let expanded = learned_keys.as_ref().and_then(|keys| {
-        feedback::supplement(plan, list, keys, containers)
+        feedback::supplement(plan, list, keys, containers, drawn, quads)
     });
     let plan = expanded.as_ref().unwrap_or(plan);
     let relatives = learned_keys.as_ref().filter(|_| families).map(|keys| feedback::relatives(list, keys, plan, drawn, quads));

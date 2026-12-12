@@ -69,7 +69,8 @@ impl Probe {
                 snapshots,
                 uploads,
                 before,
-                issue,
+                async_issue_us = if late { issue } else { 0 },
+                sync_before_issue_us = if late { 0 } else { issue },
                 "S31 submit us"
             );
         }

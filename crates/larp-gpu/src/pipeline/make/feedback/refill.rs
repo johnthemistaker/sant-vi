@@ -77,6 +77,8 @@ pub(in crate::pipeline::make) fn supplement(
     list: &[Listed],
     keys: &[String],
     containers: &HashMap<String, Vec<u8>>,
+    drawn: &std::collections::HashSet<String>,
+    quads: &std::collections::HashSet<String>,
 ) -> Option<Plan> {
     let room = *ROOM.get()?;
     if room == 0 {
@@ -84,9 +86,29 @@ pub(in crate::pipeline::make) fn supplement(
     }
     let prior = &JOURNAL.get()?.as_ref()?.prior;
     let (out, left) = expand(plan, prior, room, list, keys, containers);
+    // The cap limits promotion as well as extra work. Count identities,
+    // not duplicate catalog records, and report the native overlap separately.
+    let mut promoted = 0;
+    let mut seen = std::collections::HashSet::new();
+    for (key, row) in keys.iter().zip(list) {
+        let Some(after) = out.get(key) else { continue };
+        let before = plan.get(key).copied().unwrap_or_default();
+        let add_base = before.base_rank().is_none() && after.base_rank().is_some();
+        let add_quad = before.quad.is_none() && after.quad.is_some();
+        if (!add_base && !add_quad) || !seen.insert(key) {
+            continue;
+        }
+        let native = drawn.contains(key)
+            || quads.contains(key)
+            || (matches!(row.shaders.as_slice(), [("compute", _)])
+                && super::super::resident::all_compute());
+        promoted += usize::from(add_base && native) + usize::from(add_quad && quads.contains(key));
+    }
     tracing::info!(
         room,
-        added = room - left,
+        charged = room - left,
+        promoted,
+        new_objects = room - left - promoted,
         left,
         "S31 supplemental catalog objects"
     );

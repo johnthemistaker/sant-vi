@@ -421,6 +421,10 @@ struct CopySpan {
 /// immutable staging memory and destinations are separate, non-aliasing
 /// buffers. The resulting copies write disjoint ranges in destination order.
 fn copy_spans(places: impl ExactSizeIterator<Item = (usize, u64, u64)>) -> Vec<CopySpan> {
+    copy_spans_with(places,copy_stream::islands())
+}
+
+fn copy_spans_with(places: impl ExactSizeIterator<Item=(usize,u64,u64)>, enable_islands:bool) -> Vec<CopySpan> {
     let mut starts = Vec::with_capacity(places.len());
     starts.extend(places.enumerate().filter_map(|(index, (buffer, at, len))| {
         if len == 0 { return None; }
@@ -438,7 +442,7 @@ fn copy_spans(places: impl ExactSizeIterator<Item = (usize, u64, u64)>) -> Vec<C
         spans.extend(starts.into_iter().map(|(_,from,copy,to)| CopySpan{copy,from,to}));
         return spans;
     }
-    let islands = starts.len() >= 32 && copy_stream::islands();
+    let islands = starts.len() >= 32 && enable_islands;
     let mut active = std::collections::BinaryHeap::new();
     for buffer in starts.chunk_by(|a, b| a.0 == b.0) {
         let mut next = buffer.iter().peekable();
