@@ -1432,7 +1432,7 @@ fn s32_mesh_corpus(){
     assert!(root.is_absolute() && root.ends_with("mesh-corpus"));
     set_host_max_wave(32);set_host_nvidia(true);set_view_heap_limit(999999);set_view_title_limit(606782);
     let mut validator=validator::Validator::load(validator::Validator::default_path().as_deref()).unwrap();
-    let mode=std::env::var("LARP_S32_UMAD").unwrap();
+    let mode=std::env::var("LARP_S32_ISSUE").unwrap();
     assert!(matches!(mode.as_str(),"0"|"1"));
     let mut count=0;
     for f in std::fs::read_dir(&root).unwrap(){

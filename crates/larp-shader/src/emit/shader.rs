@@ -872,6 +872,9 @@ impl Shader {
             if self.mesh.is_some() && std::env::var_os("LARP_S32_UMAD").is_some_and(|v| v=="1") {
                 self.m.s32_contract_integer_addresses();
             }
+            if self.mesh.is_some() && std::env::var_os("LARP_S32_ISSUE").is_some_and(|v| v=="1") {
+                self.m.s32_issue_scalar_srv();
+            }
             let used = self.m.usage();
             for (flag, used) in [
                 (flags::ROVS, used.rovs),
