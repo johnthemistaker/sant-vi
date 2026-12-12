@@ -10,12 +10,13 @@ pub(super) struct Glyph {
     pub stride: usize,
     pub mask: Vec<u8>,
 }
-type Masks = HashMap<(i32, bool, char), Glyph>;
+type Masks = HashMap<(i32, bool, bool, char), Glyph>;
 thread_local! {
     static MASKS: RefCell<Masks> = RefCell::new(Masks::new());
 }
 
 pub(super) struct Face<'a> {
+    pub(super) mono: bool,
     cache: &'a mut Masks,
     #[cfg(windows)]
     native: Option<win::Font>,
@@ -27,6 +28,7 @@ pub(super) fn draw<T>(run: impl FnOnce(&mut Face<'_>) -> T) -> T {
             cache.clear();
         }
         run(&mut Face {
+            mono: false,
             cache,
             #[cfg(windows)]
             native: None,
@@ -36,34 +38,36 @@ pub(super) fn draw<T>(run: impl FnOnce(&mut Face<'_>) -> T) -> T {
 
 impl Face<'_> {
     pub fn get(&mut self, size: i32, bold: bool, c: char) -> &Glyph {
-        self.cache.entry((size, bold, c)).or_insert_with(|| {
-            #[cfg(windows)]
-            {
-                if self.native.as_ref().map(|f| f.style) != Some((size, bold)) {
-                    self.native = win::Font::new(size, bold);
+        self.cache
+            .entry((size, bold, self.mono, c))
+            .or_insert_with(|| {
+                #[cfg(windows)]
+                {
+                    if self.native.as_ref().map(|f| f.style) != Some((size, bold, self.mono)) {
+                        self.native = win::Font::new(size, bold, self.mono);
+                    }
+                    if let Some(g) = self.native.as_ref().and_then(|font| font.mask(c)) {
+                        return g;
+                    }
                 }
-                if let Some(g) = self.native.as_ref().and_then(|font| font.mask(c)) {
-                    return g;
+                // The built-in face also keeps CPU-only non-Windows builds usable.
+                let map = super::super::font::glyph(c);
+                let h = size as usize;
+                let stride = (h * 10 / 18).max(1);
+                let mut mask = vec![0; stride * h];
+                for (i, value) in mask.iter_mut().enumerate() {
+                    if map[i / stride * 18 / h][i % stride * 10 / stride] {
+                        *value = 64;
+                    }
                 }
-            }
-            // The built-in face also keeps CPU-only non-Windows builds usable.
-            let map = super::super::font::glyph(c);
-            let h = size as usize;
-            let stride = (h * 10 / 18).max(1);
-            let mut mask = vec![0; stride * h];
-            for (i, value) in mask.iter_mut().enumerate() {
-                if map[i / stride * 18 / h][i % stride * 10 / stride] {
-                    *value = 64;
+                Glyph {
+                    advance: stride as i32 + 1,
+                    x: 0,
+                    y: -size / 2,
+                    stride,
+                    mask,
                 }
-            }
-            Glyph {
-                advance: stride as i32 + 1,
-                x: 0,
-                y: -size / 2,
-                stride,
-                mask,
-            }
-        })
+            })
     }
 }
 
@@ -119,20 +123,22 @@ mod win {
     }
 
     pub(super) struct Font {
-        pub style: (i32, bool),
+        pub style: (i32, bool, bool),
         dc: Handle,
         font: Handle,
         old: Handle,
     }
 
     impl Font {
-        pub fn new(size: i32, bold: bool) -> Option<Self> {
-            let name: Vec<_> = "Segoe UI\0".encode_utf16().collect();
+        pub fn new(size: i32, bold: bool, mono: bool) -> Option<Self> {
+            let name: Vec<_> = (if mono { "Consolas\0" } else { "Segoe UI\0" })
+                .encode_utf16()
+                .collect();
             // SAFETY: name is terminated; the DC and font are private to this call's
             // thread. Drop restores the previous font before either handle is freed.
             unsafe {
                 let mut out = Self {
-                    style: (size, bold),
+                    style: (size, bold, mono),
                     dc: CreateCompatibleDC(null_mut()),
                     font: null_mut(),
                     old: null_mut(),

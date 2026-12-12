@@ -2,7 +2,7 @@
 
 use larp_gpu::overlay::{Band, Panel, Row, Span, TableFill, Tone};
 
-pub(super) const VISIBLE: usize = 14;
+pub(super) const VISIBLE: usize = 10;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub(super) enum Mode {

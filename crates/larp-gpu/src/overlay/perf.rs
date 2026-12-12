@@ -20,7 +20,7 @@
 
 use std::sync::atomic::{AtomicU32, AtomicU64, Ordering};
 
-/// The panel's size: off, simple (FPS, frame time, 1% low), or full.
+/// The panel's size: off, compact telemetry strip, or full.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Size {
     Off = 0,
@@ -611,36 +611,22 @@ mod sampler {
 
     /// Display names and meter colours for the VRAM pools.
     fn pool_view(pool: Pool) -> (&'static str, [u8; 3]) {
-        match pool {
-            Pool::Streamed => ("Texturas streaming", [115, 232, 209]),
-            Pool::Textures => ("Objetos de textura", [255, 199, 130]),
-            Pool::Copies => ("Cópias do jogo", [166, 221, 151]),
-            Pool::FedHeap => ("Heap gráfico", [126, 205, 249]),
-            Pool::Geometry => ("Geometria", [195, 174, 254]),
-            Pool::RayTracing => ("Ray tracing", [251, 156, 147]),
-            Pool::Bind => ("Vínculos e tabelas", [117, 194, 180]),
-            Pool::FrameGen => ("Geração de quadros", [246, 157, 205]),
-            Pool::Sharpen => ("Nitidez", [173, 225, 190]),
-            Pool::RayReconstruction => ("Ray Reconstruction", [159, 172, 255]),
-            Pool::Upload => ("Upload / staging", [187, 219, 131]),
-            Pool::ReadBack => ("Leitura de volta", [214, 180, 148]),
-            Pool::Diagnostics => ("Diagnóstico", [165, 190, 198]),
-            Pool::AliasPool => ("Pool de alias", [238, 216, 135]),
-        }
+        let name=match pool {
+            Pool::Streamed=>"Streaming",Pool::Textures=>"Texturas",Pool::Geometry=>"Geometria",
+            Pool::RayTracing=>"Ray Tracing",Pool::Copies=>"Cópias",Pool::AliasPool=>"Alias",
+            Pool::Bind=>"Tabelas",Pool::FedHeap=>"Heap gráfico",Pool::FrameGen=>"FrameGen",
+            Pool::Sharpen=>"Nitidez",Pool::RayReconstruction=>"RR",Pool::Upload=>"Upload",
+            Pool::ReadBack=>"Leitura",Pool::Diagnostics=>"Diagnóstico",
+        };
+        (name,super::super::palette(true).fg)
     }
 
     /// A pool with less than this on the card has no row of its own.
     const ROW_LEAST: u64 = 64 << 20;
 
-    /// The card's memory by the layer's pools, under the `VRAM` row: a bar
-    /// of the pools and the free space of the layer's heaps stacked,
-    /// largest first, and the memory no pool names after them, on a scale
-    /// whose whole width is the larger of `budget` and `used` (or of what
-    /// the pools hold), with a mark at the budget; then, largest first, a
-    /// row for each of these of [`ROW_LEAST`] or more, its name in its
-    /// colour and its size, with a bar of its share of the same scale
-    /// under it; the smaller ones, whatever they are, in one row.
-    fn memory(rows: &mut Vec<Row>, budget: u64, used: u64) {
+    /// The meter shows process usage and the internal target on one
+    /// scale. Accounted pools, spare space and the residual are disjoint.
+    fn memory(rows: &mut Vec<Row>, budget: u64, used: u64, target:u64) {
         let palette = super::super::palette(true);
         let free = palette.border_strong;
         let other = palette.fg_subtle;
@@ -655,24 +641,28 @@ mod sampler {
             })
             .collect();
         if a.free[Place::Card as usize] > 0 {
-            parts.push(("Livre nos heaps", a.free[Place::Card as usize], free));
+            parts.push(("Livre", a.free[Place::Card as usize], free));
         }
         parts.sort_by_key(|&(_, bytes, _)| std::cmp::Reverse(bytes));
         let named = a.total(Place::Card);
         let unnamed = used.saturating_sub(named);
         let scale = budget.max(used).max(named).max(1);
         let share = |bytes: u64| (u128::from(bytes) * u128::from(u16::MAX) / u128::from(scale)) as u16;
-        let stacked = parts.iter().map(|&(_, bytes, c)| (share(bytes), c)).chain([(share(unnamed), unnamed_c)]).collect();
-        rows.push(Row { band: Band::Meter { parts: stacked, mark: Some(share(budget)), thick: 6 }, spans: Vec::new() });
+        let stacked = vec![(share(used), if used>budget {palette.warn} else {palette.ok})];
+        rows.push(Row { band: Band::Meter { parts: stacked, mark: Some(share(target.min(budget))), thick: 6 }, spans: Vec::new() });
         if unnamed > 0 {
             let at = parts.iter().position(|p| p.1 < unnamed).unwrap_or(parts.len());
-            parts.insert(at, ("Fora dos pools", unnamed, unnamed_c));
+            parts.insert(at, ("Sem pool", unnamed, unnamed_c));
         }
         let small: u64 = parts.iter().filter(|p| p.1 < ROW_LEAST).map(|p| p.1).sum();
         parts.retain(|p| p.1 >= ROW_LEAST);
         if small > 0 {
             parts.push(("Pools menores", small, other));
         }
+        parts.sort_by_key(|p|match p.0{
+            "Streaming"=>0,"Texturas"=>1,"Geometria"=>2,"Ray Tracing"=>3,"Cópias"=>4,"Alias"=>5,
+            "Livre"=>8,"Sem pool"=>9,_=>6
+        });
         for (name, bytes, c) in parts {
             let value = right(COLUMNS, size(bytes), Tone::Text);
             rows.push(Row {
@@ -752,6 +742,11 @@ mod sampler {
                     |[one, _, _]| (rate_and_time(one), Tone::Value),
                 );
                 rows.push(pair(Band::Plain, "1% mais lentos", value, tone, columns));
+                if let Some(g)=crate::host::host().and_then(|h|h.video_memory_groups()) {
+                    rows.push(line("VRAM",format!("{:.1} / {:.1} GB",gb(g[0][1]),gb(g[0][0])),Tone::Value));
+                }
+                let busy=f32::from_bits(BUSY.load(Ordering::Relaxed));
+                if busy.is_finite(){rows.push(line("GPU",format!("{busy:.0}%"),Tone::Value));}
                 rows.push(shortcut("Ver painel completo"));
                 return Panel { columns, rows };
             }
@@ -791,8 +786,8 @@ mod sampler {
             if let Some(g) = crate::host::host().and_then(|h| h.video_memory_groups()) {
                 let over = |group: [u64; 4]| if group[1] > group[0] { Tone::Fixed } else { Tone::Value };
                 let target = crate::cardmem::figures().map_or(g[0][0], |f| f.target());
-                rows.push(line("VRAM · uso / alvo / teto", format!("{:.1} / {:.1} / {:.1} GB", gb(g[0][1]), gb(target), gb(g[0][0])), over(g[0])));
-                memory(&mut rows, g[0][0], g[0][1]);
+                rows.push(line("VRAM total", format!("{:.1} / {:.1} GB", gb(g[0][1]), gb(g[0][0])), over(g[0])));
+                memory(&mut rows, g[0][0], g[0][1],target);
                 if g[1][1] >= 1 << 29 {
                     rows.push(line("Memória compartilhada", format!("{:.1} / {:.1} GB", gb(g[1][1]), gb(g[1][0])), over(g[1])));
                 }
@@ -808,9 +803,9 @@ mod sampler {
             // made, those being made now and those queued behind them (the
             // queue's count holds both).
             let [made, loaded, making, waiting] = crate::pipeline::host_counts();
-            rows.push(section("Pipelines", format!("{} prontas", made + loaded)));
+            rows.push(section("Pipelines", format!("{} prontos", made + loaded)));
             if waiting > 0 {
-                rows.push(line("Compilação", format!("{making} ativas · {} na fila", waiting.saturating_sub(making)), Tone::Fixed));
+                rows.push(line("Compilação", format!("{making} comp. · {} fila", waiting.saturating_sub(making)), Tone::Fixed));
             }
             rows.push(shortcut("Ocultar painel"));
             Panel { columns, rows }

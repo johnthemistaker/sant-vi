@@ -279,19 +279,19 @@ fn parse_hex_rgb(value: &str) -> Option<[u8; 3]> {
 
 impl OverlayPalette {
     const SANT: Self = Self {
-        bg: [13, 20, 34],
-        bg_elevated: [21, 32, 51],
-        surface: [31, 47, 68],
-        surface_hover: [45, 64, 86],
-        border: [44, 58, 78],
-        border_strong: [70, 89, 110],
-        fg: [250, 247, 237],
-        fg_muted: [184, 199, 216],
-        fg_subtle: [141, 163, 185],
-        accent: [255, 139, 98],
-        ok: [106, 228, 202],
-        warn: [255, 205, 116],
-        danger: [255, 127, 137],
+        bg: [15, 18, 22],
+        bg_elevated: [19, 22, 27],
+        surface: [37, 42, 50],
+        surface_hover: [47, 54, 64],
+        border: [43, 48, 55],
+        border_strong: [61, 65, 72],
+        fg: [248, 249, 250],
+        fg_muted: [168, 176, 188],
+        fg_subtle: [137, 146, 159],
+        accent: [228, 232, 238],
+        ok: [216, 221, 228],
+        warn: [239, 154, 56],
+        danger: [248, 119, 101],
     };
 
     const EMBER: Self = Self {

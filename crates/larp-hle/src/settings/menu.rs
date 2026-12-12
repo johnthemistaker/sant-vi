@@ -124,9 +124,15 @@ pub(super) struct Menu {
 /// The options of settings page `page`, by index into the state's: not one given
 /// at the launch alone.
 fn on_page(s: &State, page: usize) -> Vec<usize> {
-    (0..s.opts.len())
+    let mut list:Vec<_>=(0..s.opts.len())
         .filter(|&i| s.opts[i].def.page == PAGES[page] && !s.opts[i].def.at_launch() && !s.opts[i].def.ini_only())
-        .collect()
+        .collect();
+    if page==0 {
+        const MAIN:[&str;10]=["display_mode","hdr","frame_rate","upscaler","upscaler_mode",
+            "upscaler_sharpening","ray_reconstruction","frame_generation","reflex","texture_detail"];
+        list.sort_by_key(|&i| MAIN.iter().position(|&k|k==s.opts[i].def.key).unwrap_or(MAIN.len()));
+    }
+    list
 }
 
 fn index(pick: Pick) -> usize {
@@ -621,7 +627,7 @@ fn timing(when: When) -> (&'static str, Tone) {
 
 fn when_help(when: When) -> String {
     match when {
-        When::Now => "Entra em vigor imediatamente.".into(),
+        When::Now => "Aplica imediatamente.".into(),
         When::Reset => "* Entra em vigor imediatamente. O jogo recria os recursos do renderizador.".into(),
         When::Start(why) => {
             let why = match why {
@@ -697,14 +703,14 @@ fn setting_label(def: &Setting) -> &'static str {
         "resolution" => "Resolução",
         "display_mode" => "Modo de janela",
         "frame_rate" => "Limite de FPS",
-        "upscaler" => "Reconstrução de imagem",
-        "upscaler_mode" => "Modo de reconstrução",
-        "upscaler_sharpening" => "Intensidade da nitidez",
+        "upscaler" => "Reconstrução",
+        "upscaler_mode" => "Qualidade",
+        "upscaler_sharpening" => "Nitidez",
         "upscaler_sharpener" => "Filtro de nitidez DLSS",
         "frame_generation" => "Geração de quadros",
         "frame_generator" => "Gerador de quadros",
         "frame_warp" => "Reflex 2 Frame Warp",
-        "texture_detail" => "Detalhe das texturas",
+        "texture_detail" => "Texturas",
         "depth_of_field" => "Profundidade de campo",
         "first_person" => "Visão em primeira pessoa",
         "vignette" => "Vinheta",
@@ -727,7 +733,7 @@ fn setting_label(def: &Setting) -> &'static str {
 fn setting_help(def: &Setting) -> &'static str {
     match def.key {
         "resolution" => "Resolução de saída da janela, dos buffers de apresentação e dos alvos que usam esse tamanho. A resolução interna é uma fração da saída.",
-        "display_mode" => "O modo sem bordas ocupa a tela inteira com Direct Flip e permite alternar rapidamente com Alt+Tab. Em janela, você pode mover a janela pela tela. Use Alt+Enter para alternar entre os modos.",
+        "display_mode" => "Alterna entre janela e tela inteira sem bordas com Alt+Enter.",
         "hdr" => "Saída HDR10 (BT.2020 PQ). Requer HDR ativado no Windows para a tela em uso. Usa SDR se o HDR estiver indisponível.",
         "frame_rate" => "Quadros por segundo que o jogo tenta atingir. Define o intervalo de quadro solicitado e o passo mínimo do relógio do jogo.",
         "upscaler" => "Por padrão, usa DLSS se a placa for compatível e FSR nas demais. A reconstrução pode usar NVIDIA DLSS ou AMD FSR (FSR 4 nas placas AMD compatíveis, FSR 3.1 nas demais). Desligado usa a reconstrução do jogo, com resolução interna de 2/3 da saída.",
@@ -736,7 +742,7 @@ fn setting_help(def: &Setting) -> &'static str {
         "upscaler_sharpener" => "Filtro de nitidez do DLSS. AMD RCAS reduz halos e ruído (padrão). AMD CAS ajusta o microcontraste. Muda durante o jogo.",
         "ray_reconstruction" => "Usa DLSS para reduzir ruído em reflexos e sombras com ray tracing. Requer nvngx_dlssd.dll. Os filtros espaciais do jogo são definidos na inicialização.",
         "frame_generation" => "Insere de um a três quadros entre os quadros do jogo (2x a 4x). FSR suporta 2x. XeSS suporta 2x em NVIDIA/AMD e até 4x em Intel Arc. Requer reconstrução com DLSS, FSR ou XeSS.",
-        "frame_generator" => "O padrão prioriza DLSS e usa FSR se DLSS não estiver disponível. Gera quadros com NVIDIA DLSS (Streamline, RTX 40/50 ou MFG-Unlocker), AMD FSR (2x em qualquer placa) ou Intel XeSS (2x em NVIDIA/AMD, 2x a 4x em Intel Arc). XeSS requer libxess_fg.dll e libxell.dll em xess\\ ao lado de vodka.exe. A seleção do XeSS entra em vigor ao reiniciar.",
+        "frame_generator" => "Escolhe DLSS, FSR ou XeSS para gerar quadros. XeSS precisa de libxess_fg.dll e libxell.dll na pasta xess.",
         "reflex" => "Em placas NVIDIA, o driver adia o início de cada quadro até a GPU poder processá-lo, reduzindo o atraso dos comandos. Boost também mantém a GPU no clock mais alto.",
         "frame_warp" => "Experimental. Reflex 2 Frame Warp requer nvngx_latewarp.dll em dlss/ ou streamline/. Ajusta o quadro 3D à mira mais recente antes de exibi-lo e preserva o HUD. Funciona melhor em primeira pessoa, com FPS alto e sem geração de quadros. Desligado por padrão.",
         "texture_detail" => "Usa texturas carregadas um ou dois níveis abaixo dos que o jogo solicita, em qualquer distância. Cada nível a menos poupa cerca de 3/4 da memória das texturas mais próximas. Veja a VRAM no F9.",
@@ -956,7 +962,7 @@ fn settings_panel(s: &State, page: usize) -> overlay::Panel {
             let (value, timing, tone) = if let Some((text, _)) = &opt.env {
                 (display_value(text), "Ambiente", Tone::Fixed)
             } else {
-                let (timing, tone) = timing(opt.when(s.live));
+                let (timing, tone) = if opt.def.key=="frame_generator" {("XeSS ao iniciar",Tone::Later)} else {timing(opt.when(s.live))};
                 let value = match s.menu.edit.filter(|_| i == at) {
                     Some(edit) => format!("< {} >", display_value(&opt.text(pick(edit)))),
                     None => display_value(&opt.text(opt.wanted)),
@@ -980,7 +986,10 @@ fn settings_panel(s: &State, page: usize) -> overlay::Panel {
                 } else {
                     super::ours_status(o.def.target)
                 };
-                (when_help(when), running)
+                let hint=if o.def.key=="frame_generator" {
+                    "Para usar XeSS, reinicie o jogo após aplicar.".to_owned()
+                } else {when_help(when)};
+                (hint, running)
             }
         },
         None => (String::new(), String::new()),

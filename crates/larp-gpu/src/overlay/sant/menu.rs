@@ -1,4 +1,27 @@
+//! A single scan path: current tab, ten values, focused help, controls.
 use super::*;
+
+fn arrow(c: &mut Canvas<'_, '_>, x: i32, y: i32, left: bool, ink: Color) {
+    let dx = if left { 3 } else { -3 };
+    c.path(&[(x + dx, y - 5), (x - dx, y), (x + dx, y + 5)], 1.45, ink);
+}
+fn human(value: &str) -> &str {
+    let clean = value
+        .strip_prefix("< ")
+        .and_then(|v| v.strip_suffix(" >"))
+        .unwrap_or(value);
+    clean
+        .strip_prefix("Padrão (")
+        .and_then(|s| s.strip_suffix(')'))
+        .unwrap_or(clean)
+}
+fn fitted(c: &mut Canvas<'_, '_>, s: &str, width: i32, em: i32) -> i32 {
+    let mut n = em;
+    while n > 13 && c.units(s, n) > width {
+        n -= 1;
+    }
+    n
+}
 
 pub(super) fn paint(c: &mut Canvas<'_, '_>, panel: &Panel) {
     let p = c.p;
@@ -14,248 +37,154 @@ pub(super) fn paint(c: &mut Canvas<'_, '_>, panel: &Panel) {
     };
     let (body, footer) = panel.rows[1..].split_at(panel.rows.len() - 3);
     let detail = &footer[0].spans;
-    c.rect(842, 0, 538, 754, p.bg_elevated);
-    coast::draw(c, 842, 0, 538, 196);
-    c.brand(44, 48);
-    c.rect(187, 28, 1, 40, p.border_strong);
-    c.label(216, 47, 556, -40, p.fg, "Configurações");
-    c.rect(40, 147, 762, 1, p.border);
-    for (i, tab) in tabs.spans[..3].iter().enumerate() {
-        let x = [44, 218, 403][i];
-        let on = i == active;
-        let ink = if on { p.accent } else { p.fg_muted };
-        let y = 116;
-        match i {
-            0 => {
-                c.path(
-                    &[
-                        (x, y - 8),
-                        (x + 22, y - 8),
-                        (x + 22, y + 6),
-                        (x, y + 6),
-                        (x, y - 8),
-                    ],
-                    2.,
-                    ink,
-                );
-                c.line((x + 6, y + 11), (x + 16, y + 11), 2., ink);
-                c.line((x + 11, y + 6), (x + 11, y + 11), 2., ink);
-            }
-            1 => {
-                c.path(&[(x + 6, y - 10), (x + 16, y - 10)], 2., ink);
-                c.path(
-                    &[
-                        (x + 8, y - 10),
-                        (x + 8, y - 3),
-                        (x + 1, y + 10),
-                        (x + 21, y + 10),
-                        (x + 14, y - 3),
-                        (x + 14, y - 10),
-                    ],
-                    2.,
-                    ink,
-                );
-                c.line((x + 6, y + 3), (x + 16, y + 3), 2., ink);
-            }
-            _ => {
-                c.path(
-                    &[
-                        (x, y - 8),
-                        (x + 25, y - 8),
-                        (x + 25, y + 8),
-                        (x, y + 8),
-                        (x, y - 8),
-                    ],
-                    2.,
-                    ink,
-                );
-                for i in 0..4 {
-                    c.disc(x + 5 + i * 5, y - 2, 1, ink);
-                }
-                c.line((x + 8, y + 3), (x + 17, y + 3), 2., ink);
-            }
+    let editing = detail[0].tone == Tone::Later;
+    let (left, end) = (32, 576);
+    c.rect(left, 65, end - left, 1, p.border);
+    let mut x = left;
+    for (i, tab) in tabs.spans.iter().take(3).enumerate() {
+        let text = tab.text.to_uppercase();
+        let ink = if i == active { p.fg } else { p.fg_subtle };
+        let width = c.units(&text, -15);
+        c.label(x, 43, width + 1, -15, ink, &text);
+        if i == active {
+            c.rect(x, 64, width, 2, p.fg);
         }
-        c.label(x + 36, y, 142, -22, if on { p.fg } else { ink }, &tab.text);
-        if on {
-            let w = c.units(&tab.text, -22);
-            c.rect(x - 3, 144, w + 43, 4, p.accent);
-        }
+        x += width + 32;
     }
-    c.right(
-        799,
-        117,
-        190,
-        -18,
-        p.fg_muted,
-        &format!("{:02}  /  {:02}", (selected + 1).min(total), total),
-    );
-
-    let mut selected_item = None;
-    for (i, row) in body.iter().enumerate() {
+    if editing {
+        c.right(end, 43, 202, -13, p.fg, &detail[0].text);
+    } else if first > 0 || active != 0 {
+        c.right(
+            end,
+            43,
+            110,
+            14,
+            p.fg_subtle,
+            &format!("{} / {}", selected + 1, total),
+        );
+    }
+    let mut focus = None;
+    for (index, row) in body.iter().enumerate() {
         let Band::Option(fill) = row.band else {
             continue;
         };
-        let focus = fill != TableFill::Plain;
+        let focused = fill != TableFill::Plain;
         let hot = fill == TableFill::Input;
-        let cy = 185 + i as i32 * 40;
-        let value = &row.spans[1].text;
-        let timing = &row.spans[2];
-        let ink = if focus { p.bg } else { p.text() };
-        if focus {
-            selected_item = Some(&row.spans);
-            c.rect(32, cy - 20, 756, 40, if hot { p.accent } else { p.fg });
-            c.path(&[(45, cy - 5), (50, cy), (45, cy + 5)], 2.5, p.bg);
+        let lock = row.spans[2].tone == Tone::Fixed;
+        let y = 101 + index as i32 * 35;
+        if focused {
+            focus = Some(&row.spans);
+            let color = if hot { p.surface_hover } else { p.surface };
+            c.rect(left + 2, y - 17, end - left - 4, 34, color);
+            c.rect(left, y - 15, end - left, 30, color);
+            c.rect(left, y - 16, 3, 32, p.fg);
         }
-        c.label(
-            65,
-            cy,
-            387,
-            if focus { -21 } else { 21 },
-            ink,
-            &row.spans[0].text,
-        );
-        let fixed = matches!(timing.tone, Tone::Fixed | Tone::Later);
-        let tint = if focus {
-            p.bg
-        } else if fixed {
-            p.warn
+        let ink = if focused { p.fg } else { p.ok };
+        let tint = if focused { p.fg } else { p.fg_muted };
+        let name = &row.spans[0].text;
+        let raw = &row.spans[1].text;
+        let value = if hot {
+            raw.strip_prefix("< ")
+                .and_then(|v| v.strip_suffix(" >"))
+                .unwrap_or(raw)
         } else {
-            p.fg_muted
+            human(raw)
         };
-        c.right(755, cy, 294, -19, tint, value);
-        if !hot {
-            match timing.tone {
-                Tone::Fixed => {
-                    c.path(
-                        &[
-                            (768, cy),
-                            (768, cy - 4),
-                            (771, cy - 7),
-                            (774, cy - 7),
-                            (777, cy - 4),
-                            (777, cy),
-                        ],
-                        1.8,
-                        tint,
-                    );
-                    c.rect(766, cy - 1, 13, 9, tint);
-                }
-                Tone::Later => {
-                    c.disc(772, cy, 7, tint);
-                    c.disc(772, cy, 5, if focus { p.fg } else { p.bg });
-                    c.path(&[(772, cy - 3), (772, cy), (775, cy + 1)], 1.4, tint);
-                }
-                Tone::Now if timing.text.ends_with('*') => {
-                    c.label(
-                        767,
-                        cy + 3,
-                        18,
-                        -19,
-                        if focus { p.bg } else { p.fg_subtle },
-                        "*",
-                    );
-                }
-                _ => {}
-            }
-        }
-    }
-    if total > body.len() {
-        c.rect(802, 165, 3, 560, p.border);
-        let start = first * 560 / total;
-        let end = (first + body.len()) * 560 / total;
-        c.rect(802, 165 + start as i32, 3, (end - start) as i32, p.accent);
-    }
-
-    let x = 877;
-    let width = 468;
-    let mut y = 226;
-    let editing = detail[0].tone == Tone::Later;
-    let badge = if editing {
-        detail[0].text.clone()
-    } else {
-        tabs.spans[active].text.to_uppercase()
-    };
-    c.label(
-        x,
-        y,
-        287,
-        -16,
-        if editing { p.warn } else { p.accent },
-        &badge,
-    );
-    if let Some(item) = selected_item {
-        let state = &item[2];
-        let ink = if matches!(state.tone, Tone::Fixed | Tone::Later) {
-            p.warn
-        } else {
-            p.ok
-        };
-        c.right(1345, y, 180, -18, ink, &state.text);
-        y += 45;
-        for line in c.wrap(&item[0].text, width, -32, 2) {
-            c.label(x, y, width, -32, p.fg, &line);
-            y += 38;
-        }
-        for line in c.wrap(&item[1].text, width, -23, 2) {
-            c.label(x, y, width, -23, if editing { p.warn } else { p.ok }, &line);
-            y += 29;
-        }
-        y += 19;
-        let mut em = 20;
-        let mut lines = loop {
-            let blocks = [
-                c.wrap(&detail[1].text, width, em, 11),
-                c.wrap(&detail[2].text, width, em - 1, 5),
-                c.wrap(&detail[3].text, width, em - 2, 4),
-            ];
-            let need: i32 = blocks
-                .iter()
-                .filter(|b| !b.is_empty())
-                .map(|b| b.len() as i32 * (em + 6) + 14)
-                .sum();
-            if y + need <= 710 || em <= 16 {
-                break blocks;
-            }
-            em -= 1;
-        };
-        // Reserve space for the effect and the last line of status even when
-        // the driver supplies a long diagnostic. Shorten the help body first.
-        let available = ((694 - y - 28) / (em + 6) + 1).max(3) as usize;
-        let extra = lines[1].len() + lines[2].len();
-        if lines[0].len() + extra > available {
-            lines[0] = c.wrap(
-                &detail[1].text,
-                width,
-                em,
-                available.saturating_sub(extra).max(1),
+        let em = fitted(c, value, 218, 16);
+        let em = if hot { -em } else { em };
+        let need = (c.units(value, em) + 5).min(218);
+        let x = 538 - need;
+        let space = x - 46 - 32;
+        let label_size = fitted(c, name, space, 16);
+        c.label(46, y, space, label_size, ink, name);
+        c.right(538, y, need, em, tint, value);
+        if lock {
+            c.path(
+                &[
+                    (552, y - 1),
+                    (552, y - 5),
+                    (555, y - 7),
+                    (558, y - 7),
+                    (561, y - 5),
+                    (561, y - 1),
+                ],
+                1.25,
+                tint,
             );
-        }
-        for (i, block) in lines.iter().enumerate() {
-            if block.is_empty() {
-                continue;
-            }
-            let color = [p.text(), ink, p.fg_muted][i];
-            for line in block {
-                if y > 694 {
-                    break;
-                }
-                c.label(x, y, width, em - i as i32, color, line);
-                y += em + 6;
-            }
-            y += 14;
+            c.rect(551, y - 1, 11, 8, tint);
+        } else if !value.is_empty() && row.spans[2].text != "Captura" {
+            arrow(c, x - 12, y, true, tint);
+            arrow(c, 556, y, false, tint);
         }
     }
-    c.rect(x, 705, width, 1, p.border_strong);
-    c.label(x, 729, width, 17, p.fg_muted, &tabs.spans[3].text);
-    c.rect(0, 754, 1380, 1, p.border);
-    let mut x = 40;
-    let y = 794;
-    for hint in footer[1].spans.chunks_exact(2) {
-        if hint[0].text == "F10" {
-            x = 1182;
+    c.rect(left, 450, end - left, 1, p.border);
+    // Real status takes precedence over a long description; never replace
+    // the action instructions when changing, locking or capturing a key.
+    let status = if detail[2].text.starts_with("Valor fixado")
+        && detail[3].text.starts_with("Valor fixado")
+    {
+        ""
+    } else {
+        detail[3].text.as_str()
+    };
+    let effect = &detail[2].text;
+    let note = &detail[1].text;
+    let mut description = note.clone();
+    if let Some(row) = focus {
+        let value = human(&row[1].text);
+        if c.units(value, 13) > 218 || c.units(&row[0].text, 13) > 280 {
+            description = format!("{} · {}. {}", row[0].text, value, note);
         }
-        x = c.key(x, y, &hint[0].text, 17) + 12;
-        c.label(x, y, 191, 19, p.fg, &hint[1].text);
-        x += c.units(&hint[1].text, 19) + 44;
+    }
+    let mut em = 14;
+    let width = end - left;
+    let mut blocks;
+    loop {
+        blocks = [
+            c.wrap(&description, width, em, 6),
+            c.wrap(effect, width, em, 4),
+            c.wrap(status, width, em, 3),
+        ];
+        if blocks.iter().map(Vec::len).sum::<usize>() <= 4 || em <= 12 {
+            break;
+        }
+        em -= 1;
+    }
+    let mut left_lines = 4usize;
+    for i in [2, 1, 0] {
+        let max = left_lines
+            .saturating_sub(blocks[..i].iter().filter(|z| !z.is_empty()).count())
+            .max(1);
+        if blocks[i].len() > max {
+            blocks[i] = c.wrap([description.as_str(), effect, status][i], width, em, max);
+        }
+        left_lines = left_lines.saturating_sub(blocks[i].len());
+    }
+    let mut y = 471;
+    for (block, color) in blocks.iter().zip([p.ok, p.fg_muted, p.fg]) {
+        for line in block {
+            c.label(left, y, width, em, color, line);
+            y += 16;
+        }
+    }
+    let mut x = left;
+    let hints = &footer[1].spans;
+    for pair in hints.chunks_exact(2) {
+        let key = pair[0].text.as_str();
+        if key == "F10" {
+            continue;
+        }
+        let (key, action) = match (key, pair[1].text.as_str()) {
+            ("↕", _) => ("↑↓", "Navegar"),
+            ("↔", _) => ("←→", "Abas"),
+            ("A/Enter", v) => ("Enter", v),
+            ("B/Esc", v) => ("Esc", v),
+            (_, v) => (key, v),
+        };
+        let a = c.units(key, 13);
+        let b = c.units(action, 13);
+        c.label(x, 539, a + 1, 13, p.fg_muted, key);
+        c.label(x + a + 6, 539, b + 1, 13, p.fg_muted, action);
+        x += a + b + 30;
     }
 }

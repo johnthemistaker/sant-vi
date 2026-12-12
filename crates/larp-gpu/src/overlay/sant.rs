@@ -1,6 +1,5 @@
 //! Pixel layout for the F9 and F10 panels. All geometry is in design pixels,
 //! text is measured and rasterized at the final output resolution.
-mod coast;
 mod hud;
 mod menu;
 mod typeface;
@@ -8,7 +7,7 @@ mod typeface;
 use super::{Band, Look, OverlayPalette, Panel, Picture, Row, TableFill, Tone, blend, palette};
 
 type Color = [u8; 3];
-const MENU: (u32, u32) = (1380, 834);
+const MENU: (u32, u32) = (608, 562);
 
 pub(super) fn size(panel: &Panel, look: &Look) -> (u32, u32) {
     match panel.rows[0].band {
@@ -25,7 +24,11 @@ pub(super) fn fit(panel: &Panel, w: u32, h: u32, preferred: f32, inset: u32) -> 
         Look::perf(preferred)
     };
     let (width, height) = size(panel, &look);
-    if matches!(panel.rows[0].band, Band::Masthead { compact: false }) && h <= 740 && w >= 720 {
+    if matches!(panel.rows[0].band, Band::Masthead { compact: false })
+        && height + 2 * inset > h
+        && w >= 680
+        && h <= 720
+    {
         look.wide = true;
     }
     let (width, height) = if look.wide {
@@ -50,6 +53,7 @@ pub(super) fn raster(panel: &Panel, look: Look) -> Picture {
     let (w, h) = size(panel, &look);
     let (width, height) = (look.px(w), look.px(h));
     typeface::draw(|face| {
+        face.mono = matches!(panel.rows[0].band, Band::Masthead { .. });
         let mut c = Canvas {
             pic: Picture {
                 width,
@@ -60,6 +64,11 @@ pub(super) fn raster(panel: &Panel, look: Look) -> Picture {
             p,
             face,
         };
+        let radius = match panel.rows[0].band {
+            Band::Masthead { compact: true } => 5,
+            _ => 10,
+        };
+        c.frame(w as i32, h as i32, radius);
         match panel.rows[0].band {
             Band::Masthead { compact } => hud::paint(&mut c, panel, look.wide, compact),
             _ => menu::paint(&mut c, panel),
@@ -256,18 +265,38 @@ impl Canvas<'_, '_> {
         lines
     }
 
-    fn brand(&mut self, x: i32, y: i32) {
+    fn frame(&mut self, w: i32, h: i32, r: i32) {
         let p = self.p;
-        // Slanted VI monogram, cut from three parallel strokes.
-        self.path(&[(x, y - 9), (x + 7, y + 9), (x + 20, y - 9)], 5., p.accent);
-        self.line((x + 18, y + 9), (x + 31, y - 9), 5., p.accent);
-        self.label(x + 44, y, 100, -19, p.fg, "SANT-VI");
-    }
-
-    fn key(&mut self, x: i32, y: i32, key: &str, em: i32) -> i32 {
-        let w = self.units(key, -em) + 18;
-        self.rect(x, y - 14, w, 28, self.p.surface_hover);
-        self.label(x + 9, y, w - 16, -em, self.p.fg, key);
-        x + w
+        let border = if self.face.mono {
+            p.border_strong
+        } else {
+            p.border
+        };
+        self.rect(r, 0, w - 2 * r, 1, border);
+        self.rect(r, h - 1, w - 2 * r, 1, border);
+        self.rect(0, r, 1, h - 2 * r, border);
+        self.rect(w - 1, r, 1, h - 2 * r, border);
+        let (width, height) = (self.pic.width as i32, self.pic.height as i32);
+        let radius = self.px(r).max(1);
+        for y in 0..radius {
+            for x in 0..radius {
+                let a = (radius - x) as f32 - 0.5;
+                let b = (radius - y) as f32 - 0.5;
+                let d = (a * a + b * b).sqrt() - radius as f32;
+                let value = if d > 0. {
+                    blend(border, [5, 7, 9], d.min(1.))
+                } else {
+                    blend(border, p.bg, (-d - 0.45).clamp(0., 1.))
+                };
+                for (u, v) in [
+                    (x, y),
+                    (width - 1 - x, y),
+                    (x, height - 1 - y),
+                    (width - 1 - x, height - 1 - y),
+                ] {
+                    self.dot(u, v, value, 1.);
+                }
+            }
+        }
     }
 }

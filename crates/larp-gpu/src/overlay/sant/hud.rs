@@ -1,261 +1,320 @@
+//! Two F9 density levels share the same samples, measured on the CPU.
 use super::*;
 
-const WIDTH: i32 = 392;
+const WIDTH: i32 = 300;
+const BAR: i32 = 536;
 
 pub(super) struct Layout {
     pub size: (u32, u32),
-    split: usize,
-    tail: usize,
 }
-
-fn height(row: &Row) -> i32 {
-    match row.band {
-        Band::Section => 39,
-        Band::Bars(_) => 76,
-        Band::Meter { .. } | Band::Pool { .. } => 21,
-        _ => 25,
+struct Data<'a> {
+    rate: &'a str,
+    ms: String,
+    shown: Option<&'a str>,
+    chart: &'a [(u8, Tone)],
+    rows: &'a [Row],
+}
+impl<'a> Data<'a> {
+    fn read(panel: &'a Panel) -> Self {
+        let head = &panel.rows[1].spans;
+        let rows = &panel.rows[2..panel.rows.len() - 1];
+        let chart = rows
+            .iter()
+            .find_map(|r| match &r.band {
+                Band::Bars(v) => Some(v.as_slice()),
+                _ => None,
+            })
+            .unwrap_or(&[]);
+        let shown = rows
+            .first()
+            .filter(|r| r.band == Band::Plain)
+            .map(|r| r.spans[1].text.as_str());
+        Self {
+            rate: &head[0].text,
+            ms: head
+                .get(2)
+                .map_or_else(|| "— ms".into(), |s| s.text.replace('.', ",")),
+            shown,
+            chart,
+            rows,
+        }
     }
-}
-
-fn metrics(panel: &Panel) -> (&[Row], Option<&str>) {
-    let presented = matches!(panel.rows[2].band, Band::Plain);
-    let start = if presented { 3 } else { 2 };
-    (
-        &panel.rows[start..panel.rows.len() - 1],
-        presented.then(|| panel.rows[2].spans[1].text.as_str()),
-    )
+    fn value(&self, label: &str) -> Option<&'a str> {
+        self.rows
+            .iter()
+            .find(|r| r.spans.first().is_some_and(|s| s.text == label))
+            .and_then(|r| r.spans.get(1))
+            .map(|s| s.text.as_str())
+    }
+    fn get(&self, label: &str) -> &'a str {
+        self.value(label).unwrap_or("—")
+    }
+    fn pools(&self) -> impl Iterator<Item = &'a Row> + '_ {
+        self.rows
+            .iter()
+            .filter(|r| matches!(r.band, Band::Pool { .. }))
+    }
+    fn vram(&self) -> &'a str {
+        self.value("VRAM total").unwrap_or("—")
+    }
+    fn extra_lines(&self) -> i32 {
+        i32::from(self.value("Memória compartilhada").is_some())
+    }
 }
 
 pub(super) fn layout(panel: &Panel, wide: bool, compact: bool) -> Layout {
     if compact {
         return Layout {
-            size: (346, 155),
-            split: 0,
-            tail: 0,
+            size: (BAR as u32, 34),
         };
     }
-    let (rows, _) = metrics(panel);
-    let split = if wide {
-        rows.iter()
-            .position(|r| matches!(r.band, Band::Meter { .. }))
-            .map(|i| i.saturating_sub(1))
-            .unwrap_or_else(|| {
-                rows.iter()
-                    .enumerate()
-                    .skip(2)
-                    .find(|(_, r)| r.band == Band::Section)
-                    .map_or(rows.len(), |(i, _)| i)
-            })
+    let data = Data::read(panel);
+    let memory = 51 + 26 * (data.pools().count() as i32 + data.extra_lines());
+    let h = if wide {
+        341.max(memory + 19) + 84
     } else {
-        rows.len()
+        321 + memory + 84
     };
-    let left = 122 + rows[..split].iter().map(height).sum::<i32>();
-    let right = 16 + rows[split..].iter().map(height).sum::<i32>();
-    // Keep each section together. If the pool list dominates the right
-    // column, put the final section in the free space below the CPU data.
-    let mut tail = rows.len();
-    let mut body = left.max(right);
-    if wide && right > left {
-        for i in (split..rows.len())
-            .rev()
-            .filter(|&i| rows[i].band == Band::Section)
-        {
-            let moved = rows[i..].iter().map(height).sum::<i32>();
-            let new_height = (left + moved).max(right - moved);
-            if new_height < body {
-                tail = i;
-                body = new_height;
-            }
-        }
-    }
     Layout {
-        size: (
-            (if wide { 2 * WIDTH } else { WIDTH }) as u32,
-            (body + 53) as u32,
-        ),
-        split,
-        tail,
+        size: ((if wide { 2 * WIDTH } else { WIDTH }) as u32, h as u32),
     }
+}
+
+fn graph(c: &mut Canvas<'_, '_>, x: i32, y: i32, w: i32, h: i32, bars: &[(u8, Tone)]) {
+    let ink = c.p.ok;
+    let mut previous = None;
+    let n = bars.len();
+    if n < 2 {
+        c.rect(x, y + h / 2, w, 1, c.p.border_strong);
+        return;
+    }
+    for (i, &(v, _)) in bars.iter().enumerate() {
+        let here = (
+            x + (i as i32 * (w - 1) / (n - 1) as i32),
+            y + h - i32::from(v) * h / 255,
+        );
+        if let Some(old) = previous {
+            c.line(old, here, 1.0, ink);
+        }
+        previous = Some(here);
+    }
+}
+
+fn metric(c: &mut Canvas<'_, '_>, x: i32, w: i32, label: &str, value: &str, unit_first: bool) {
+    let p = c.p;
+    let (left, right, before) = if unit_first {
+        (label, value, true)
+    } else {
+        (value, label, false)
+    };
+    let mut em = 13;
+    while em > 10 && c.units(left, em) + c.units(right, em) + 6 > w {
+        em -= 1;
+    }
+    let space = if left.is_empty() || right.is_empty() {
+        0
+    } else {
+        c.units(" ", em)
+    };
+    let a = c.units(left, em);
+    let b = c.units(right, em);
+    let at = x + ((w - a - b - space) / 2).max(0);
+    c.label(
+        at,
+        17,
+        a.min(w),
+        em,
+        if before { p.fg_muted } else { p.fg },
+        left,
+    );
+    c.label(
+        at + a + space,
+        17,
+        (x + w - at - a - space).max(0),
+        em,
+        if before { p.fg } else { p.fg_muted },
+        right,
+    );
+}
+
+fn strip(c: &mut Canvas<'_, '_>, d: &Data<'_>) {
+    for x in [62, 132, 212, 330, 466] {
+        c.rect(x, 10, 1, 14, c.p.border_strong);
+    }
+    metric(c, 3, 58, "FPS", d.rate, false);
+    metric(c, 63, 68, "ms", d.ms.trim_end_matches(" ms"), false);
+    metric(
+        c,
+        133,
+        78,
+        "1% MÍN",
+        d.get("1% mais lentos")
+            .split_whitespace()
+            .next()
+            .unwrap_or("—"),
+        true,
+    );
+    graph(c, 224, 10, 94, 14, d.chart);
+    metric(c, 331, 134, "VRAM", &d.get("VRAM").replace('.', ","), true);
+    metric(c, 467, 68, "GPU", d.get("GPU"), true);
 }
 
 pub(super) fn paint(c: &mut Canvas<'_, '_>, panel: &Panel, wide: bool, compact: bool) {
     let p = c.p;
-    let Layout {
-        size: (w, h),
-        split,
-        tail,
-    } = layout(panel, wide, compact);
-    let (w, h) = (w as i32, h as i32);
-    let head = &panel.rows[1].spans;
-    let hint = &panel.rows.last().unwrap().spans;
-    let (rows, presented) = metrics(panel);
-    let rate = &head[0].text;
-    let time = head
-        .get(2)
-        .map_or("—", |v| v.text.as_str())
-        .replace('.', ",");
-    let end = if compact { w - 16 } else { WIDTH - 20 };
+    let d = Data::read(panel);
     if compact {
-        c.rect(0, 0, 4, h, p.accent);
-        let em = if rate.len() > 3 { -32 } else { -41 };
-        c.label(17, 28, 89, em, p.fg, rate);
-        c.label(17, 59, 95, -15, p.fg_muted, "FPS reais");
-        if let Band::Bars(bars) = &rows[0].band {
-            graph(c, 109, 14, 110, 50, bars);
-        }
-        c.right(end, 22, 105, -20, p.ok, &time);
-        if let Some(n) = presented {
-            c.right(end, 50, 111, -15, p.fg, &format!("{n} exibidos"));
-        }
-        c.label(18, 89, 143, 16, p.fg_muted, &rows[1].spans[0].text);
-        c.right(
-            end,
-            89,
-            166,
-            -16,
-            p.fg,
-            &rows[1].spans[1].text.replace('.', ","),
-        );
-        c.rect(16, 109, w - 32, 1, p.border);
-        let next = c.key(17, 132, &hint[0].text, 14);
-        c.label(next + 9, 132, 180, 15, p.fg_muted, &hint[1].text);
-        c.right(end, 132, 85, -15, p.accent, "SANT-VI");
+        strip(c, &d);
         return;
     }
-    c.rect(0, 0, WIDTH, 122, p.bg_elevated);
-    c.brand(22, 27);
-    c.right(end, 27, 193, -14, p.fg_muted, &panel.rows[0].spans[1].text);
-    c.label(
-        18,
-        80,
-        114,
-        if rate.len() > 3 { -38 } else { -58 },
+    let (w, h) = layout(panel, wide, false).size;
+    let (w, h) = (w as i32, h as i32);
+    let end = WIDTH - 18;
+    let big = if d.rate.len() > 3 { -32 } else { -47 };
+    c.label(17, 40, 111, big, p.fg, d.rate);
+    let x_fps = 24 + c.units(d.rate, big);
+    c.label(x_fps, 31, 54, -20, p.fg, "FPS");
+    c.right(
+        end,
+        if d.shown.is_some() { 31 } else { 40 },
+        125,
+        -17,
         p.fg,
-        rate,
+        &d.ms,
     );
-    let offset = 20
-        + c.units(rate, if rate.len() > 3 { -38 } else { -58 })
-            .min(114)
-        + 10;
-    c.label(offset, 72, 105, -17, p.fg, &head[1].text);
-    c.label(offset, 96, 105, -17, p.ok, &time);
-    if let Some(n) = presented {
-        c.right(end, 70, 130, -30, p.accent, n);
-        c.right(end, 101, 149, 15, p.fg_muted, "FPS apresentados");
+    if let Some(n) = d.shown {
+        c.right(end, 51, 134, 15, p.fg_muted, &format!("{n} exibidos"));
     }
-    if wide {
-        c.rect(WIDTH, 12, 1, h - 66, p.border);
+    graph(c, 18, 87, WIDTH - 36, 35, d.chart);
+    for (i, (tag, key)) in [("1%", "1% mais lentos"), ("0,1%", "0,1% mais lentos")]
+        .iter()
+        .enumerate()
+    {
+        let y = 151 + i as i32 * 26;
+        c.label(18, y, 54, 17, p.fg_muted, tag);
+        let val = d.get(key).replace('.', ",").replace("  ·  ", " · ");
+        c.label(75, y, 207, -17, p.fg, &val);
     }
-    let mut offsets = [122, 16];
-    for (i, row) in rows.iter().enumerate() {
-        let col = usize::from((split..tail).contains(&i));
-        let x = 20 + WIDTH * col as i32;
-        let y = offsets[col];
-        let w = WIDTH - 40;
-        let h = height(row);
-        let mid = y + h / 2;
-        let end = x + w;
-        match &row.band {
-            Band::Bars(bars) => graph(c, x, y + 3, w, h - 14, bars),
-            Band::Meter { parts, mark, .. } => {
-                c.rect(x, mid - 4, w, 8, p.surface);
-                let at = |v: i32| x + w * v.min(65535) / 65535;
-                let mut pos = 0;
-                for &(n, color) in parts {
-                    let next = pos + i32::from(n);
-                    c.rect(at(pos), mid - 4, at(next) - at(pos), 8, color);
-                    pos = next;
-                }
-                if let Some(m) = mark {
-                    c.rect(at(i32::from(*m)) - 1, mid - 7, 2, 14, p.fg);
-                }
-            }
-            Band::Pool { share, colour } => {
-                c.label(x, mid, 159, 15, p.fg_muted, &row.spans[0].text);
-                c.rect(x + 166, mid - 2, 112, 4, p.surface);
-                c.rect(
-                    x + 166,
-                    mid - 2,
-                    (112 * i32::from(*share) / 65535).max(2),
-                    4,
-                    *colour,
-                );
-                c.right(
-                    end,
-                    mid,
-                    72,
-                    -15,
-                    p.fg,
-                    &row.spans[1].text.replace('.', ","),
-                );
-            }
-            Band::Section => {
-                let label = &row.spans[0].text;
-                let extra = &row.spans[1].text;
-                c.label(x, mid + 2, 188, -19, p.accent, label);
-                let start = x + c.units(label, -19) + 13;
-                let gap = if extra.is_empty() {
-                    0
-                } else {
-                    c.units(extra, 15) + 12
-                };
-                c.rect(start, mid + 2, end - start - gap, 1, p.border_strong);
-                c.right(end, mid + 2, 145, 15, p.fg_muted, extra);
-            }
-            _ => {
-                let v = &row.spans[1];
-                let ink = match v.tone {
-                    Tone::Later | Tone::Fixed => p.warn,
-                    Tone::Now => p.ok,
-                    _ => p.fg,
-                };
-                let text = &v.text.replace('.', ",");
-                let value_width = c.units(text, -16).min(200) + 3;
-                c.label(
-                    x,
-                    mid,
-                    w - value_width - 7,
-                    16,
-                    p.fg_muted,
-                    &row.spans[0].text,
-                );
-                c.right(end, mid, value_width, -16, ink, text);
-            }
+    c.rect(18, 201, WIDTH - 36, 1, p.border_strong);
+    for (i, k) in ["GPU", "CPU", "RAM"].iter().enumerate() {
+        let y = 226 + i as i32 * 26;
+        c.label(18, y, 52, 17, p.fg_muted, k);
+        let v = d
+            .get(k)
+            .split(" ·")
+            .next()
+            .unwrap_or("—")
+            .trim()
+            .replace('.', ",");
+        c.label(75, y, 113, -17, p.fg, &v);
+        if i == 1
+            && let Some(n) = d.value("Thread mais ocupada")
+        {
+            let x = 75 + c.units(&v, -17) + 7;
+            c.label(x, y, end - x, 17, p.ok, &format!("· máx {n}"));
         }
-        offsets[col] += h;
     }
-    c.rect(0, h - 44, w, 44, p.bg_elevated);
-    let next = c.key(20, h - 22, &hint[0].text, 15);
-    c.label(next + 10, h - 22, 215, 16, p.fg_muted, &hint[1].text);
-}
-
-fn graph(c: &mut Canvas<'_, '_>, x: i32, y: i32, w: i32, h: i32, bars: &[(u8, Tone)]) {
-    let p = c.p;
-    for i in 0..=3 {
-        c.rect(x, y + h * i / 3, w, 1, p.border);
+    let (x, y) = if wide {
+        c.rect(WIDTH, 15, 1, h - 106, p.border);
+        (WIDTH + 18, 32)
+    } else {
+        c.rect(18, 303, WIDTH - 36, 1, p.border_strong);
+        (18, 329)
+    };
+    let edge = x + WIDTH - 36;
+    c.label(x, y, 55, 17, p.fg_muted, "VRAM");
+    c.label(x + 57, y, 205, -17, p.fg, &d.vram().replace('.', ","));
+    let width = WIDTH - 36;
+    c.rect(x, y + 17, width, 13, p.surface_hover);
+    if let Some((parts, mark)) = d.rows.iter().find_map(|r| match &r.band {
+        Band::Meter { parts, mark, .. } => Some((parts, mark)),
+        _ => None,
+    }) {
+        let at = |n: u16| (width * i32::from(n) / 65535).min(width - 1);
+        if let Some((n, colour)) = parts.first() {
+            c.rect(x, y + 17, at(*n), 13, *colour);
+        }
+        if let Some(m) = mark {
+            let u = x + at(*m).clamp(2, width - 3);
+            c.rect(u - 2, y + 15, 5, 17, p.bg);
+            c.rect(u, y + 14, 1, 19, p.fg);
+        }
     }
-    let base = y + h;
-    let mut prev = None;
-    for (i, &(value, _)) in bars.iter().rev().enumerate() {
-        let u = x + w - (i as i32 * w / 120);
-        let v = base - i32::from(value) * h / 255;
-        if let Some((a, b)) = prev {
-            for col in u..a {
-                let top = v + (b - v) * (col - u) / (a - u);
-                c.rect(col, top, 1, base - top, blend(p.bg, p.ok, 0.16));
+    let mut at = y + 53;
+    for r in d.pools() {
+        c.label(x, at, 162, 17, p.fg_muted, &r.spans[0].text);
+        c.right(edge, at, 100, -17, p.fg, &r.spans[1].text.replace('.', ","));
+        at += 26;
+    }
+    if let Some(shared) = d.value("Memória compartilhada") {
+        c.label(x, at, 154, 16, p.fg_muted, "Compartilhada");
+        c.right(
+            edge,
+            at,
+            108,
+            -16,
+            p.fg,
+            &shared
+                .split(" /")
+                .next()
+                .map_or_else(|| "—".to_owned(), |v| format!("{} GB", v.replace('.', ","))),
+        );
+    }
+    let end = if wide { w - 18 } else { edge };
+    let origin = if wide { WIDTH + 18 } else { 18 };
+    let base = h - 77;
+    c.rect(origin, base, WIDTH - 36, 1, p.border_strong);
+    c.label(origin, base + 25, 55, 17, p.fg_muted, "PSOs");
+    let ready = d.get("Pipelines");
+    let off = origin + 55;
+    let stat = d
+        .value("Compilação")
+        .map(|v| {
+            let mut words = v.split_whitespace();
+            let active = words.next().unwrap_or("0");
+            if active == "0" {
+                format!("· {} fila", words.nth(2).unwrap_or("0"))
+            } else {
+                format!("· {active} comp.")
             }
-            c.line((u, v), (a, b), 1.9, p.ok);
-        }
-        prev = Some((u, v));
+        })
+        .unwrap_or_default();
+    let mut em = 17;
+    while em > 12 && c.units(ready, -em) + c.units(&stat, -em) + 5 > end - off {
+        em -= 1;
     }
-    for (i, &(value, tone)) in bars.iter().rev().enumerate() {
-        if tone == Tone::Fixed {
-            c.disc(
-                x + w - (i as i32 * w / 120),
-                base - i32::from(value) * h / 255,
-                if w > 200 { 3 } else { 2 },
-                p.accent,
-            );
-        }
+    let a = c.units(ready, -em);
+    c.label(off, base + 25, a + 1, -em, p.fg, ready);
+    if !stat.is_empty() {
+        c.label(
+            off + a + 5,
+            base + 25,
+            end - off - a - 4,
+            -em,
+            p.warn,
+            &stat,
+        );
+    }
+    if let Some(age) = d.value("Idade da entrada") {
+        c.label(origin, base + 51, 110, 17, p.fg_muted, "Reflex 2");
+        c.label(
+            origin + 91,
+            base + 51,
+            166,
+            -17,
+            p.fg,
+            &age.replace('.', ","),
+        );
+    } else if let Some(status) = d.value("Estado") {
+        c.label(origin, base + 51, 264, 16, p.fg_muted, status);
+    } else {
+        c.label(origin, base + 51, 150, 17, p.fg_muted, "Pior quadro");
+        let ms = d
+            .get("Quadro mais longo")
+            .split('·')
+            .next_back()
+            .unwrap_or("—")
+            .trim()
+            .replace('.', ",");
+        c.right(end, base + 51, 113, -17, p.fg, &ms);
     }
 }
