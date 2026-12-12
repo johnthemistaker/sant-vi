@@ -714,6 +714,10 @@ pub fn prepare() -> Result<String, String> {
     let _zone = larp_tracy::zone!("upscaler: prepare");
     crate::streamline::load_dlss_int8();
     let host = crate::host::host().ok_or("no host D3D12 device")?;
+    prepare_device(&host.device)
+}
+
+pub(crate) fn prepare_device(device: &windows::Win32::Graphics::Direct3D12::ID3D12Device) -> Result<String,String> {
     let (module, core) = load_core()?;
     let init = export(module, c"NVSDK_NGX_D3D12_Init_ProjectID")?;
     let get_capability = export(module, c"NVSDK_NGX_D3D12_GetCapabilityParameters")?;
@@ -749,7 +753,6 @@ pub fn prepare() -> Result<String, String> {
         search_dirs.push(p.clone());
     }
     for extra in [
-        std::env::var("LARP_LATEWARP_PATH").ok(),
         std::env::var("LARP_STREAMLINE_DIR").ok(),
         crate::framewarp::latewarp_search_dir(),
     ]
@@ -790,7 +793,7 @@ pub fn prepare() -> Result<String, String> {
             NGX_ENGINE_CUSTOM,
             c"1.0".as_ptr().cast(),
             data.as_ptr(),
-            host.device.as_raw(),
+            device.as_raw(),
             NGX_VERSION_API,
             info,
         )
@@ -806,6 +809,7 @@ pub fn prepare() -> Result<String, String> {
         return Err(format!("NGX gave no capability parameters ({result:#x})"));
     }
     let map = Map { params: caps, layout };
+    crate::framewarp::probe(map);
     let available = map.get_i32(c"SuperSampling.Available");
     let old_driver = map.get_i32(c"SuperSampling.NeedsUpdatedDriver");
     let init_result = map.get_i32(c"SuperSampling.FeatureInitResult");

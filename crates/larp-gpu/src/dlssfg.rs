@@ -391,6 +391,8 @@ pub struct Camera {
 
 static CAMERA_SOURCE: OnceLock<fn() -> Option<Camera>> = OnceLock::new();
 
+pub(crate) fn has_camera_source()->bool { CAMERA_SOURCE.get().is_some() }
+
 /// Sets what reads the title's camera on the thread that records its
 /// upscaler dispatch. Without one no frame is generated.
 pub fn set_camera_source(source: fn() -> Option<Camera>) {
@@ -492,7 +494,7 @@ pub(crate) struct Dispatched {
 
 /// Our copies of a frame's depth and motion vectors. Whoever names them in
 /// a list holds a share until the list has run.
-struct InputCopies {
+pub(crate) struct InputCopies {
     depth: ID3D12Resource,
     vectors: ID3D12Resource,
     made_for: [D3D12_RESOURCE_DESC; 2],
@@ -777,20 +779,13 @@ pub(crate) fn take_for_framewarp() -> Option<crate::framewarp::WarpFrameInputs> 
     Some(crate::framewarp::WarpFrameInputs {
         depth: i.copies.depth.clone(),
         depth_size: i.render,
+        jitter: i.jitter,
+        keep: i.copies.clone(),
         depth_inverted: i.depth_inverted,
         reset: i.reset,
         view,
         consumed: i.consumed,
     })
-}
-
-/// Warped HUDless texture produced inside `streamline_frame` when Frame Warp is
-/// active alongside DLSS FG / MFG-Unlocker, consumed immediately by `host::present`
-/// so Streamline's `HUDLessColor` tag and the swapchain backbuffer stay identical.
-static SL_WARPED: Mutex<Option<ID3D12Resource>> = Mutex::new(None);
-
-pub(crate) fn take_streamline_warped() -> Option<ID3D12Resource> {
-    held(&SL_WARPED).take()
 }
 
 /// The state our input copies rest in between lists.
@@ -1788,7 +1783,6 @@ fn streamline_frame(
     };
     let stretch = size != window;
     let mut tagged = false;
-    let mut warped_for_present: Option<ID3D12Resource> = None;
     let ran = p.run(host, |list| {
         // SAFETY: an open list of ours; the title's picture read where its
         // layout holds a copy's read or bracketed to where one does; our
@@ -1805,36 +1799,10 @@ fn streamline_frame(
                 } else {
                     let (read, unread) = crate::barriers::bracket(shown, crate::barriers::ACCESS_COPY_SOURCE);
                     crate::barriers::record_textures(list, &read);
-                    let fw_src = if crate::framewarp::with_fg_active() {
-                        let fw_in = crate::framewarp::WarpFrameInputs {
-                            depth: inputs.copies.depth.clone(),
-                            depth_size: inputs.render,
-                            depth_inverted: inputs.depth_inverted,
-                            reset: inputs.reset,
-                            view,
-                            consumed: inputs.consumed,
-                        };
-                        crate::framewarp::record_warp(
-                            host,
-                            list,
-                            &shown.texture,
-                            D3D12_RESOURCE_STATE_COPY_SOURCE,
-                            window,
-                            format,
-                            &fw_in,
-                            true,
-                        )
-                    } else {
-                        None
-                    };
-                    let copy_from = fw_src.as_ref().unwrap_or(&shown.texture);
                     list.ResourceBarrier(&[transition(kept, PICTURE_REST, D3D12_RESOURCE_STATE_COPY_DEST)]);
-                    list.CopyResource(kept, copy_from);
+                    list.CopyResource(kept, &shown.texture);
                     list.ResourceBarrier(&[transition(kept, D3D12_RESOURCE_STATE_COPY_DEST, PICTURE_REST)]);
                     crate::barriers::record_textures(list, &unread);
-                    if fw_src.is_some() {
-                        warped_for_present = Some(kept.clone());
-                    }
                 }
             }
         }
@@ -1861,10 +1829,8 @@ fn streamline_frame(
     });
     p.retire(Box::new((hudless.clone(), inputs.copies.clone())));
     if !ran || !tagged {
-        *held(&SL_WARPED) = None;
         return off(&mut earlier, &FAILED[Generator::Dlss.index()], "tag_failed");
     }
-    *held(&SL_WARPED) = warped_for_present;
     static REARM_GRACE: AtomicU32 = AtomicU32::new(0);
     const POST_REARM_GRACE: u32 = 5;
     let active_count = if focus_regained {

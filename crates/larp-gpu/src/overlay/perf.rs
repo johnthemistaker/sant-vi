@@ -792,11 +792,12 @@ mod sampler {
                     rows.push(line("Memória compartilhada", format!("{:.1} / {:.1} GB", gb(g[1][1]), gb(g[1][0])), over(g[1])));
                 }
             }
-            // Reflex 2 Frame Warp metrics (only shown in the expanded panel when enabled).
-            if let Some(fw) = crate::framewarp::overlay_stats() {
-                rows.push(section("Frame Warp", ""));
-                for (label, value, tone) in framewarp_rows(fw) {
-                    rows.push(line(label, value, tone));
+            let (phase, eval, shown, failures, age, degrees) = crate::framewarp::metrics();
+            rows.push(line("Frame Warp", phase, Tone::Fixed));
+            if crate::framewarp::active() {
+                rows.push(line("Aval. / Present / falhas",format!("{eval}/{shown}/{failures}"),Tone::Value));
+                if eval > 0 {
+                    rows.push(line("Entrada / giro",format!("{age:.1} ms / {degrees:.2}°"),Tone::Value));
                 }
             }
             // Host pipelines made and loaded so far; and, while any is being
@@ -812,72 +813,10 @@ mod sampler {
         }
     }
 
-    /// Formats the Reflex 2 Frame Warp rows for the complete view.
-    fn framewarp_rows(fw: crate::framewarp::OverlayStats) -> Vec<(&'static str, String, Tone)> {
-        let mut out = Vec::with_capacity(2);
-        if fw.missing_dll {
-            out.push(("Estado", "DLL latewarp ausente".into(), Tone::Fixed));
-            return out;
-        }
-        if !fw.trusted {
-            out.push(("Estado", "Calibrando".into(), Tone::Dim));
-            return out;
-        }
-        if fw.backend == 0 && fw.warped_frames == 0 {
-            out.push(("Estado", "Reflex 2 pronto".into(), Tone::Dim));
-            return out;
-        }
-        out.push(("Estado", "Reflex 2".into(), Tone::Now));
-        out.push(("Idade da entrada", format!("{:.1} ms", fw.age_ms), Tone::Value));
-        let gpu_ms = fw.gpu_us as f64 / 1000.0;
-        out.push(("GPU warp", format!("{gpu_ms:.2} ms · {:.1} graus", fw.warp_deg), Tone::Value));
-        out
-    }
-
-    #[cfg(test)]
-    mod tests {
-        use super::*;
-        use crate::framewarp::OverlayStats;
-
-        #[test]
-        fn framewarp_overlay_rows_fit_columns() {
-            let cases = [
-                OverlayStats {
-                    backend: 0,
-                    missing_dll: true,
-                    trusted: false,
-                    gpu_us: 0,
-                    age_ms: 0.0,
-                    warp_deg: 0.0,
-                    warped_frames: 0,
-                },
-                OverlayStats {
-                    backend: 0,
-                    missing_dll: false,
-                    trusted: false,
-                    gpu_us: 0,
-                    age_ms: 0.0,
-                    warp_deg: 0.0,
-                    warped_frames: 0,
-                },
-                OverlayStats {
-                    backend: 1,
-                    missing_dll: false,
-                    trusted: true,
-                    gpu_us: 120,
-                    age_ms: 21.6,
-                    warp_deg: 1.4,
-                    warped_frames: 100,
-                },
-            ];
-            for stats in cases {
-                for (label, value, _) in framewarp_rows(stats) {
-                    assert!(
-                        label.chars().count() + 1 + value.chars().count() <= COLUMNS as usize,
-                        "row too wide: '{label}' + '{value}' > {COLUMNS}"
-                    );
-                }
-            }
-        }
+    #[test]
+    fn framewarp_overlay_rows_fit_columns() {
+        let (status,_,_,_,_,_)=crate::framewarp::metrics();
+        assert!("Frame Warp".len()+1+status.chars().count()<=COLUMNS as usize);
+        assert!("Frame Warp".len()+1+"Indisp. · DLL sem validação".chars().count()<=COLUMNS as usize);
     }
 }

@@ -14858,6 +14858,7 @@ impl Host {
         let dlssfg_presented = !xefg && crate::dlssfg::present(self, &p.swap_chain, shown, &laid, size, size, format, read_now);
         note_hitch_us(HITCH_DLSSFG, dlssfg_t0.elapsed().as_micros() as u64);
         if dlssfg_presented {
+            crate::framewarp::admit_present(true);
             p.meter.frame(p.hwnd);
             return Some(false);
         }
@@ -14912,33 +14913,14 @@ impl Host {
             // Experimental native Frame Warp: runs strictly on the HUDless 3D
             // scene before `planes::record` and `overlay::record` composite the
             // HUD/UI unwarped on top.
-            let sl_warped = crate::dlssfg::take_streamline_warped();
-            let direct_warped = if sl_warped.is_none() && !xefg && crate::framewarp::active() {
-                crate::dlssfg::take_for_framewarp().and_then(|fw_in| {
-                    let res = crate::framewarp::record_warp(
-                        self,
-                        list,
-                        texture,
-                        D3D12_RESOURCE_STATE_COPY_SOURCE,
-                        size,
-                        format,
-                        &fw_in,
-                        false,
-                    );
-                    copy.hold(Box::new(fw_in.depth));
-                    res
-                })
-            } else {
-                None
-            };
-            let copy_src = sl_warped.as_ref().or(direct_warped.as_ref()).unwrap_or(texture);
-            list.CopyResource(&back, copy_src);
-            if let Some(ref w) = sl_warped {
-                copy.hold(Box::new(w.clone()));
-            }
-            if let Some(ref w) = direct_warped {
-                copy.hold(Box::new(w.clone()));
-            }
+            let direct_warped = if crate::framewarp::admit_present(xefg) {
+                match crate::dlssfg::take_for_framewarp() {
+                    Some(inputs) => crate::framewarp::record_warp(self, copy, texture,
+                        D3D12_RESOURCE_STATE_COPY_SOURCE, size, format, &inputs),
+                    None => { crate::framewarp::no_input(); None }
+                }
+            } else { None };
+            list.CopyResource(&back, direct_warped.as_ref().unwrap_or(texture));
             if xefg {
                 if let Some(inputs) = crate::xefg::tag(list, texture, D3D12_RESOURCE_STATE_COPY_SOURCE, [width, height]) {
                     copy.hold(Box::new(inputs));
@@ -15010,7 +14992,11 @@ impl Host {
                 }
                 let (sync_interval, flags) = present_params();
                 let present_t0 = std::time::Instant::now();
-                presented(p.swap_chain.Present(sync_interval, flags));
+                let result = p.swap_chain.Present(sync_interval, flags);
+                if direct_warped.is_some() {
+                    crate::framewarp::composed(frame, result.0 == 0);
+                }
+                presented(result);
                 note_hitch_us(HITCH_PRESENT, present_t0.elapsed().as_micros() as u64);
                 if xefg {
                     crate::xefg::after_present();
@@ -15025,12 +15011,6 @@ impl Host {
             #[cfg(not(feature = "diagnostics"))]
             Some(false)
         }
-    }
-
-    /// Graphics queue timestamp frequency in Hz for GPU timing passes (`framewarp`).
-    pub(crate) fn graphics_timestamp_frequency(&self) -> Option<u64> {
-        // SAFETY: live graphics command queue.
-        unsafe { self.queues[crate::queues::GRAPHICS].GetTimestampFrequency().ok() }.filter(|&f| f > 0)
     }
 
     fn presenter(

@@ -744,7 +744,7 @@ fn setting_help(def: &Setting) -> &'static str {
         "frame_generation" => "Insere de um a três quadros entre os quadros do jogo (2x a 4x). FSR suporta 2x. XeSS suporta 2x em NVIDIA/AMD e até 4x em Intel Arc. Requer reconstrução com DLSS, FSR ou XeSS.",
         "frame_generator" => "Escolhe DLSS, FSR ou XeSS para gerar quadros. XeSS precisa de libxess_fg.dll e libxell.dll na pasta xess.",
         "reflex" => "Em placas NVIDIA, o driver adia o início de cada quadro até a GPU poder processá-lo, reduzindo o atraso dos comandos. Boost também mantém a GPU no clock mais alto.",
-        "frame_warp" => "Experimental. Reflex 2 Frame Warp requer nvngx_latewarp.dll em dlss/ ou streamline/. Ajusta o quadro 3D à mira mais recente antes de exibi-lo e preserva o HUD. Funciona melhor em primeira pessoa, com FPS alto e sem geração de quadros. Desligado por padrão.",
+        "frame_warp" => "Rotação da cena antes do HUD. Requer DLL NVIDIA validada, câmera disponível e geração de quadros desligada. Reflex Boost opera separadamente.",
         "texture_detail" => "Usa texturas carregadas um ou dois níveis abaixo dos que o jogo solicita, em qualquer distância. Cada nível a menos poupa cerca de 3/4 da memória das texturas mais próximas. Veja a VRAM no F9.",
         "depth_of_field" => "Experimental. Desligado remove o desfoque de profundidade de campo e mantém tudo em foco.",
         "first_person" => "Usa a visão da personagem a pé e ao dirigir. F7 também alterna a opção. Apenas na versão 1.0.2.1 do jogo.",
@@ -977,7 +977,7 @@ fn settings_panel(s: &State, page: usize) -> overlay::Panel {
         Some(o) => match (&o.env, o.def.env) {
             (Some((text, _)), Some(var)) => (
                 format!("Valor fixado no ambiente: {var}={text}. O arquivo não tem efeito nesta opção."),
-                String::new(),
+                if o.def.key=="frame_warp" { super::ours_status(o.def.target) } else { String::new() },
             ),
             _ => {
                 let when = o.when(s.live);
@@ -994,7 +994,10 @@ fn settings_panel(s: &State, page: usize) -> overlay::Panel {
         },
         None => (String::new(), String::new()),
     };
-    let status = if s.manager.is_none() && selected.is_some_and(|o| o.def.target.in_block()) {
+    let status = if selected.is_some_and(|o|o.def.key=="frame_warp") {
+        let (phase,_,applied,failed,_,_)=larp_gpu::framewarp::metrics();
+        format!("{phase} · Aplicados {applied} · Falhas {failed}")
+    } else if s.manager.is_none() && selected.is_some_and(|o| o.def.target.in_block()) {
         "Esta versão não tem hooks para aplicar as configurações do jogo.".to_owned()
     } else {
         s.menu.note.clone().unwrap_or(state_line)
