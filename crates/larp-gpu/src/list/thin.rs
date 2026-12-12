@@ -188,6 +188,10 @@ pub(super) struct Front {
     /// Last object retained for this recording (avoids redundant atomics on
     /// repeated binds of the same PSO/heap).
     last_ref: usize,
+    // Non-owning hints. Every hit is backed by an AddRef in this front
+    // or its recording until CLOSE. A collision just takes another pin.
+    pin_window: [usize; 8],
+    pin_cache: bool,
     closed: bool,
     submitted: bool,
     /// Blocks [`allocate_upload`] handed out while nothing was recorded (the
@@ -214,6 +218,13 @@ impl Front {
         if addr == self.last_ref {
             return;
         }
+        if self.pin_cache {
+            let slot = ((addr >> 5) ^ (addr >> 10)) & 7;
+            if self.pin_window[slot] == addr {
+                return;
+            }
+            self.pin_window[slot] = addr;
+        }
         // SAFETY: title is actively passing this COM pointer into a list call.
         unsafe { com_add_ref(ptr) };
         self.refs.push(addr);
@@ -230,6 +241,9 @@ impl Front {
         }
         self.words.clear();
         self.last_ref = 0;
+        if self.pin_cache {
+            self.pin_window.fill(0);
+        }
         let refs = std::mem::take(&mut self.refs);
         if !refs.is_empty() {
             release_refs(refs);
@@ -241,6 +255,9 @@ impl Front {
         self.leave();
         let recording = Arc::new(Recording::new(kind));
         self.recording = Some(recording);
+        static PINS: OnceLock<bool> = OnceLock::new();
+        self.pin_cache = *PINS.get_or_init(||
+            std::env::var_os("LARP_S32_PIN_CACHE").is_some_and(|v|v=="1"));
         self.unrecorded.clear();
         self.closed = false;
         self.submitted = false;
@@ -290,16 +307,27 @@ impl Front {
         }
         let fresh = take_word_buf();
         let words = std::mem::replace(&mut self.words, fresh);
-        let refs = std::mem::take(&mut self.refs);
+        let mut reuse = None;
+        let mut refs = std::mem::take(&mut self.refs);
         recording.handed.fetch_add(1, Release);
         let schedule = {
             let mut inner = held(&recording.inner);
             inner.chunks.push_back(words);
             if !refs.is_empty() {
-                inner.refs.extend(refs);
+                if self.pin_cache && inner.refs.is_empty() {
+                    std::mem::swap(&mut inner.refs, &mut refs);
+                } else if self.pin_cache {
+                    inner.refs.append(&mut refs);
+                    if refs.capacity() <= 512 { reuse = Some(refs); }
+                } else {
+                    inner.refs.extend(refs);
+                }
             }
             !std::mem::replace(&mut inner.scheduled, true)
         };
+        if let Some(storage) = reuse {
+            self.refs = storage;
+        }
         if !schedule {
             // A thread (of ours, or the title's) is on it and takes this
             // chunk too, in order.
@@ -1863,6 +1891,51 @@ mod upload_tests {
         unsafe { std::ptr::write_bytes(place, 0xab, 100) };
         assert_eq!(list.thin.unrecorded.len(), 1);
         assert!(list.thin.words.is_empty(), "nothing is written down on a closed list");
+    }
+
+    #[test]
+    fn s32_cross_chunk_pins_end_with_the_recording() {
+        use super::{Front,Plain,held};
+        use std::sync::atomic::{AtomicUsize,Ordering};
+        #[repr(C)]
+        struct Probe { object:Object, retired:*const AtomicUsize }
+        impl Drop for Probe {
+            fn drop(&mut self) {
+                // SAFETY: retired outlives the front and the last recording.
+                unsafe { (*self.retired).fetch_add(1,Ordering::SeqCst); }
+            }
+        }
+        extern "system" fn release(this:This)->u32 {object::release_boxed::<Probe>(this)}
+        static VTABLE: Table<8> = {
+            let mut f=object::missing_table::<{object::PIPELINE},8>();
+            f[2]=release as *const ();Table(f)
+        };
+        for enabled in [false,true] {
+            let retired=AtomicUsize::new(0);
+            let mut front=Front::default();
+            let ptrs: Vec<This>=(0..32).map(|_|{
+                let p:This=Box::into_raw(Box::new(Probe{object:Object::new(&VTABLE),retired:&retired})).cast_const().cast();
+                object::add_ref(p);p
+            }).collect();
+            front.begin(0,std::ptr::null());
+            front.pin_cache=enabled;
+            let rec=front.recording.as_ref().unwrap().clone();
+            // Simulate a worker owning the recording, no global queue or device.
+            held(&rec.inner).scheduled=true;
+            for round in 0..3{
+                for i in 0..1024 {front.retain(ptrs[(i+round)%ptrs.len()]);}
+                front.put(Plain::TOPOLOGY as u64,&[4]);
+                front.hand_over();
+                assert!(front.refs.is_empty());
+            }
+            assert_eq!(held(&rec.inner).chunks.len(),3);
+            for p in ptrs {assert!(release(p)>0);}
+            front.leave();
+            assert_eq!(retired.load(Ordering::SeqCst),0);
+            assert!(front.pin_window.iter().all(|&x|x==0));
+            drop(rec);
+            assert_eq!(retired.load(Ordering::SeqCst),32);
+        }
     }
 
     #[test]

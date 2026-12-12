@@ -69,7 +69,9 @@ fn choose(entries: &[Entry<'_>], limit: usize) -> Vec<usize> {
         if g.total == 1 {
             seeds.push((e.key, e.index));
         } else if g.firsts >= 256 && g.known * 32 < g.total {
-            wide.push((std::cmp::Reverse(g.firsts), g.known, e.key, e.index));
+            // A broad group with no prior use must not be crowded out by
+            // a marginally larger group already represented by the seed.
+            wide.push((g.known * 4096 / g.total, std::cmp::Reverse(g.firsts), e.key, e.index));
         }
     }
     seeds.sort_unstable();
