@@ -497,22 +497,13 @@ pub(crate) fn kept() -> bool {
     KEPT.load(Ordering::Acquire)
 }
 
-fn merge_page_intervals(intervals: &mut Vec<(usize, usize)>) {
-    if intervals.is_empty() {
-        return;
-    }
-    intervals.sort_unstable_by_key(|&(a, b)| (a, b));
-    let mut write = 0;
-    for i in 1..intervals.len() {
-        let (first, last) = intervals[i];
-        if first <= intervals[write].1 {
-            intervals[write].1 = intervals[write].1.max(last);
-        } else {
-            write += 1;
-            intervals[write] = (first, last);
-        }
-    }
-    intervals.truncate(write + 1);
+fn merge_page_intervals(intervals: &mut Vec<(usize,usize)>) {
+    sweep::merge(intervals);
+}
+mod sweep;
+fn use_sweep() -> bool {
+    static ON:std::sync::OnceLock<bool>=std::sync::OnceLock::new();
+    *ON.get_or_init(||std::env::var_os("LARP_S3_WATCH_SWEEP").is_some_and(|v|v=="1"))
 }
 
 #[inline]
@@ -612,13 +603,29 @@ fn ask_ahead_ranges(ranges: &[(usize, usize)], allow_singletons: bool) -> Vec<(u
     }
     merge_page_intervals(&mut covered);
     if allow_singletons {
-        // A failed batch can leave uncovered ranges when it splits down
-        // to individual pieces. Ask about those once for the submission.
-        for (first, last) in pieces {
-            if !ahead_contains(&covered, first, last) && ask_kernel(first, last) {
-                covered.push((first, last));
-                merge_page_intervals(&mut covered);
+        let fast = pieces.len() >= 32 && use_sweep();
+        let begin=crate::timeline::now();
+        let mut attempts=0u64;
+        let mut hits=0u64;
+        let mut ask=|first,last| {
+            let ok=ask_kernel(first,last);
+            attempts+=1;
+            hits+=u64::from(ok);
+            ok
+        };
+        if fast {
+            sweep::singletons(&mut covered,&pieces,&mut ask);
+        } else {
+            for &(first, last) in &pieces {
+                if !ahead_contains(&covered, first, last) && ask(first, last) {
+                    covered.push((first, last));
+                    merge_page_intervals(&mut covered);
+                }
             }
+        }
+        if begin!=0 {
+            crate::timeline::event("watch_singletons",begin,
+                [pieces.len() as u64,attempts,hits,u64::from(fast),covered.len() as u64,0]);
         }
     }
     covered
@@ -673,7 +680,12 @@ pub(crate) fn ask_ahead_done() {
 pub(crate) fn ask_once(ranges: &[(usize, usize)]) {
     let _zone = larp_tracy::zone!("write watch: one asking");
     ask_once_end();
+    let start = crate::timeline::now();
     let covered = ask_ahead_ranges(ranges, true);
+    if start != 0 {
+        crate::timeline::event("watch_batch",start,[ranges.len() as u64,covered.len() as u64,
+            u64::from(use_sweep()),0,0,0]);
+    }
     let final_now = ASKED.fetch_add(1, Ordering::AcqRel) + 1;
     let mut ahead = AHEAD.write().unwrap_or_else(|e| e.into_inner());
     ahead.ranges = covered;
