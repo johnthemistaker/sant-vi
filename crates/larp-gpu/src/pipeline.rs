@@ -1111,7 +1111,7 @@ pub(crate) fn prepare_host() {
 
 /// Stop admitting guesses when the title is rendering its world.
 pub(crate) fn end_pipeline_lookahead() {
-    make::ahead::stop();
+    make::ahead::world();
 }
 
 /// At the end of a run: the pipelines' blobs still queued are written

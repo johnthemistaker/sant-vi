@@ -295,6 +295,11 @@ pub(super) fn build(s: &Shader) -> Option<HostPipeline> {
     // PSO blob and driver path runs on a dedicated device.
     let pso = blobs::pipeline(&name, kind, |cached| {
         f.started.fetch_add(1, Relaxed);
+        if cached.is_some() && i == 0 && param("SANT_REJECT", 0) > 0 {
+            return Err(windows::core::Error::from(
+                windows::Win32::Foundation::E_INVALIDARG,
+            ));
+        }
         if i == 0 && param("SANT_FAULT", 0) != 0 && f.faults.fetch_add(1, Relaxed) == 0 {
             std::thread::sleep(Duration::from_millis(65));
             return Err(windows::core::Error::from(
@@ -487,6 +492,44 @@ fn replay() {
         .map(|i| pending(i).key().to_owned())
         .collect();
     fs::write(folder.join("seed.txt"), seed(&keys)).unwrap();
+    let late = param("SANT_LATE", 0) > 0;
+    if late {
+        let mut d = b"VICPSOS1".to_vec();
+        let mut shaders = b"VICPSHD1".to_vec();
+        let mut rows = String::new();
+        for i in (0..hits).chain(n..n + waste) {
+            let bytecode = (i as u32).to_le_bytes();
+            let h = blake3::hash(&bytecode);
+            let mut body = vec![1, if i % 2 == 0 { 5 } else { 1 }];
+            body.extend_from_slice(
+                &u64::from_be_bytes(h.as_bytes()[..8].try_into().unwrap()).to_le_bytes(),
+            );
+            body.push(0);
+            rows += &format!(
+                "{} {} {} 0 {} {} {}\n",
+                i.min(3),
+                10000 - i,
+                pending(i).key(),
+                d.len(),
+                blake3::hash(&body).to_hex(),
+                shaders.len()
+            );
+            d.extend((body.len() as u32).to_le_bytes());
+            d.extend(body);
+            shaders.extend(4u32.to_le_bytes());
+            shaders.extend(bytecode);
+        }
+        fs::write(cache.join("created-pipelines.bin"), d).unwrap();
+        fs::write(cache.join("created-shaders.bin"), shaders).unwrap();
+        fs::write(
+            folder.join("index.f2"),
+            format!(
+                "SANTCAT1 {}\n{rows}",
+                blake3::hash(rows.as_bytes()).to_hex()
+            ),
+        )
+        .unwrap();
+    }
     blobs::use_pipeline_cache(cache.clone());
     make::feed_watchdog_at(HEART.as_ptr() as usize);
     if let Some(src) = std::env::var_os("SANT_BYTECODE") {
@@ -542,6 +585,13 @@ fn replay() {
         let init_us = init.elapsed().as_micros();
         let mem0 = memory(&adapter);
         let start = Instant::now();
+        if late {
+            // First creation is unrelated. All selected live objects arrive
+            // only *after* the dense-world transition and lead interval.
+            let _trigger = make::created(pending(100000));
+            super::end_pipeline_lookahead();
+            std::thread::sleep(Duration::from_millis(lead as u64));
+        }
         let psos: Vec<_> = (0..n + waste).map(|i| make::created(pending(i))).collect();
         let create_us = start.elapsed().as_micros();
         if param("SANT_DUP", 0) > 0 {
@@ -560,7 +610,9 @@ fn replay() {
                 std::thread::yield_now();
             }
         }
-        std::thread::sleep(Duration::from_millis(lead as u64));
+        if !late {
+            std::thread::sleep(Duration::from_millis(lead as u64));
+        }
         if param("SANT_EXPIRE", 0) > 0 {
             super::save_pipeline_cache();
         }
@@ -657,7 +709,7 @@ fn replay() {
             blobs::MADE.load(Relaxed) <= (n + waste) as u64,
             "duplicate cold builds"
         );
-        if hits + waste <= 64 && param("SANT_EXPIRE", 0) == 0 {
+        if !late && hits + waste <= 64 && param("SANT_EXPIRE", 0) == 0 {
             assert!(calls <= (n + waste) as u64, "duplicate host builds {calls}");
         }
         assert_eq!(make::waiting(), 0);

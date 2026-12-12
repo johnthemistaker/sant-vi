@@ -1,5 +1,5 @@
 //! Predict expensive first uses without putting speculative jobs in the
-//! title's completion count. A hint is only a vote for a *live creation*.
+//! title's completion count. A live creation or a verified catalogue entry supplies the descriptor.
 //! It contains neither a host description nor a blob name. All driver/cache
 //! identity decisions are still made by HostPipeline::new and blobs::pipeline.
 use super::{
@@ -62,7 +62,10 @@ struct Plan {
     history: Mutex<Vec<String>>,
     dirty: AtomicBool,
     closed: AtomicBool,
-    shelf: Mutex<Vec<Arc<Pending>>>,
+    shelf: Mutex<Vec<(Arc<Pending>, u64)>>,
+    catalog: Vec<super::catalog::Recipe>,
+    hold_bytes: u64,
+    make_cached: bool,
     tried: AtomicU64,
     skipped: AtomicU64,
     built: AtomicU64,
@@ -144,18 +147,39 @@ fn load() -> Option<Plan> {
             keys
         })
         .unwrap_or_default();
-    let (previous, ranks) = merge(&learned, &seed);
+    let (previous, mut ranks) = merge(&learned, &seed);
+    let catalog = super::catalog::read();
+    if !catalog.is_empty() {
+        ranks = catalog
+            .iter()
+            .enumerate()
+            .map(|(i, r)| (r.identity(), i))
+            .collect();
+    }
+    let hold_bytes = std::env::var("LARP_PSO_HOLD_MIB")
+        .ok()
+        .and_then(|s| s.parse::<u64>().ok())
+        .unwrap_or(48)
+        .min(128)
+        << 20;
+    let make_cached = std::env::var_os("LARP_PSO_DISK_CREATE").is_some_and(|s| s == "1");
     tracing::info!(
         learned = learned.len(),
         seed = seed.len(),
         distinct = ranks.len(),
         lanes = LANES,
         keep = KEEP,
+        catalog = catalog.len(),
+        hold_bytes,
+        make_cached,
         load_us = start.elapsed().as_micros() as u64,
-        "pipeline ahead: live lazy creations only"
+        "pipeline ahead: sparse catalogue or live lazy creations"
     );
     Some(Plan {
         pace: Pacing::default(),
+        catalog,
+        hold_bytes,
+        make_cached,
         start,
         ranks,
         previous,
@@ -209,7 +233,7 @@ pub(super) fn offer(p: &Arc<Pending>) {
     if !open() {
         return;
     }
-    p.queued_at.store(crate::f2::now(),Ordering::Release);
+    p.queued_at.store(crate::f2::now(), Ordering::Release);
     q.ahead.insert(slot.rank, p.clone());
     // notify_one can repeatedly wake a worker above the in-world cap.
     if q.ahead.len() <= LANES {
@@ -217,9 +241,29 @@ pub(super) fn offer(p: &Arc<Pending>) {
     }
 }
 
-pub(in crate::pipeline) fn open() -> bool {
-    plan().is_some_and(|p| !p.closed.load(Ordering::Acquire) && p.start.elapsed() < WINDOW)
+pub(super) fn launch_catalog() {
+    if let Some(p) = plan() {
+        super::catalog::launch(&p.catalog);
+    }
 }
+pub(in crate::pipeline) fn world() {
+    if plan().is_some_and(|p| p.catalog.is_empty()) {
+        stop();
+    }
+}
+pub(in crate::pipeline) fn open() -> bool {
+    plan().is_some_and(|p| {
+        !p.closed.load(Ordering::Acquire) && (!p.catalog.is_empty() || p.start.elapsed() < WINDOW)
+    })
+}
+
+thread_local! {static PAYLOAD:std::cell::Cell<u64>=const{std::cell::Cell::new(0)};}
+pub(in crate::pipeline) fn payload(n: usize) {
+    if probing() {
+        PAYLOAD.set(n as u64);
+    }
+}
+
 pub(in crate::pipeline) fn stop() {
     if let Some(p) = plan()
         && !p.closed.swap(true, Ordering::AcqRel)
@@ -355,39 +399,69 @@ pub(super) fn run(p: &Arc<Pending>) {
         return;
     }
     if !room() {
-        stop();
+        if plan.catalog.is_empty() {
+            stop();
+        } else {
+            plan.pace.until_ms.fetch_max(
+                plan.start.elapsed().as_millis() as u64 + 500,
+                Ordering::Release,
+            );
+            let mut q = super::QUEUE.lock().unwrap_or_else(|e| e.into_inner());
+            if open() && p.asked.load(Ordering::Relaxed) == u64::MAX {
+                q.ahead.insert(slot.rank, p.clone());
+            }
+            plan.dirty.store(true, Ordering::Release);
+        }
         return;
     }
     let mut value = slot.value.lock().unwrap_or_else(|e| e.into_inner());
     if p.asked.load(Ordering::Relaxed) != u64::MAX || !open() {
         return;
     }
-    let mut event = p.trace("probe_failed",p.queued_at.load(Ordering::Acquire));
+    let mut event = p.trace("probe_failed", p.queued_at.load(Ordering::Acquire));
     slot.started.store(true, Ordering::Release);
     plan.tried.fetch_add(1, Ordering::Relaxed);
     let start = Instant::now();
+    PAYLOAD.set(0);
+    let selected = !plan.catalog.is_empty();
+    let create_cached = selected && plan.make_cached && plan.hold_bytes != 0;
     let (made, passed) = probe(|| {
-        super::super::blobs::unless_on_disk(true, || {
-            HostPipeline::new(&p.shaders, p.graphics.as_deref(), false)
+        super::super::blobs::unless_on_disk(!create_cached, || {
+            HostPipeline::new(&p.shaders, p.graphics_state(), p.base.is_some())
         })
     });
     plan.elapsed_us
         .fetch_add(start.elapsed().as_micros() as u64, Ordering::Relaxed);
     if passed {
-        crate::f2::Pso::outcome(&mut event,"disk_index");
+        crate::f2::Pso::outcome(&mut event, "disk_index");
         plan.skipped.fetch_add(1, Ordering::Relaxed);
     } else if let Some(made) = made {
         plan.built.fetch_add(1, Ordering::Relaxed);
         let mut shelf = plan.shelf.lock().unwrap_or_else(|e| e.into_inner());
-        if open() && shelf.len() < KEEP {
-            crate::f2::Pso::outcome(&mut event,"retained");
-            shelf.push(p.clone());
+        // Driver allocation sizes aren't public. Budget actual blob bytes
+        // plus source containers and a floor per object. Bound the process
+        // separately via available commit and the adapter budget.
+        let charge = PAYLOAD.get().max(64 << 10)
+            + p.shaders
+                .iter()
+                .map(|s| s.container.len() as u64)
+                .sum::<u64>();
+        let retain = if selected {
+            shelf.len() < 128 && shelf.iter().map(|r| r.1).sum::<u64>() + charge <= plan.hold_bytes
+        } else {
+            shelf.len() < KEEP
+        };
+        if open() && retain {
+            crate::f2::Pso::outcome(&mut event, "retained");
+            shelf.push((p.clone(), charge));
             *value = Some(Box::new(made));
         } else if p.asked.load(Ordering::Relaxed) != u64::MAX {
-            crate::f2::Pso::outcome(&mut event,"handoff");
+            crate::f2::Pso::outcome(&mut event, "handoff");
             // An active demand will take this value immediately.
             *value = Some(Box::new(made));
-        } else {crate::f2::Pso::outcome(&mut event,"retention_limit");}
+        } else {
+            crate::f2::Pso::outcome(&mut event, "retention_limit");
+        }
     } else {
         // Do not set Pending::made, warmed or queue_state on a failure.
         plan.failed.fetch_add(1, Ordering::Relaxed);
@@ -402,6 +476,12 @@ pub(super) fn take(p: &Pending) -> Option<HostPipeline> {
         .unwrap_or_else(|e| e.into_inner())
         .take()?;
     if let Some(plan) = plan() {
+        if !plan.catalog.is_empty() {
+            plan.shelf
+                .lock()
+                .unwrap_or_else(|e| e.into_inner())
+                .retain(|(item, _)| !std::ptr::eq(item.as_ref(), p));
+        }
         crate::f2::source("retained");
         plan.taken.fetch_add(1, Ordering::Relaxed);
     }
@@ -416,12 +496,22 @@ pub(in crate::pipeline) fn save() {
         return;
     }
     let mut expired = 0;
-    if !open() {
+    let pressure = !p.catalog.is_empty() && device_available() && !room();
+    if !open() || pressure {
         let retained = std::mem::take(&mut *p.shelf.lock().unwrap_or_else(|e| e.into_inner()));
-        for item in retained {
+        for (item, _) in retained {
             if let Some(s) = &item.ahead {
                 let value = s.value.lock().unwrap_or_else(|e| e.into_inner()).take();
-                if value.is_some() && crate::f2::on(){crate::f2::emit("discard",format_args!("key={} reason=window_closed",item.key()));}
+                if value.is_some() && crate::f2::on() {
+                    crate::f2::emit(
+                        "discard",
+                        format_args!(
+                            "key={} reason={}",
+                            item.key(),
+                            if pressure { "budget" } else { "window_closed" }
+                        ),
+                    );
+                }
                 expired += usize::from(value.is_some());
             }
         }

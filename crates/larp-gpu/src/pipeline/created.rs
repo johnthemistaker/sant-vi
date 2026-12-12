@@ -474,7 +474,7 @@ impl<'a> Reader<'a> {
 }
 
 /// One record's body.
-fn listed(body: &[u8]) -> Option<Listed> {
+pub(super) fn listed(body: &[u8]) -> Option<Listed> {
     let mut at = Reader(body);
     let mut shaders = Vec::new();
     for _ in 0..at.u8()? {

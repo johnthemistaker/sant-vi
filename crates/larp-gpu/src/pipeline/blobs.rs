@@ -634,6 +634,7 @@ pub(crate) fn pipeline(
     let began = Instant::now();
     let (found, replace) = match read(name) {
         Found::Blob(blob) => {
+            super::make::ahead::payload(blob.len());
             let created = Instant::now();
             let made = {
                 let _call = call("load", name);
@@ -896,6 +897,7 @@ fn ensure_parent_dir(parent: &Path) -> std::io::Result<()> {
 /// [`ROOM_PATIENCE`], none for a title thread) is not kept.
 fn queue(name: &str, blob: Arc<[u8]>, replace: bool) {
     let _time=crate::f2::phase(6);
+    super::make::ahead::payload(blob.len());
     let _ = stage::remove(name);
     let len = blob.len() as u64;
     let cap = queue_cap(crate::host::available_commit_headroom());

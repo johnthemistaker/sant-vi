@@ -35,6 +35,7 @@ use std::sync::{Arc, Condvar, Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
 pub(super) mod ahead;
+pub(super) mod catalog;
 
 use super::Shader;
 use super::host::{GraphicsState, HostPipeline};
@@ -936,7 +937,8 @@ fn quad_key(key: &str) -> String {
 static SHARED: Mutex<Option<HashMap<String, Arc<Pending>>>> = Mutex::new(None);
 
 /// The one pipeline with `p`'s key.
-pub(crate) fn shared(p: Pending) -> Arc<Pending> {
+pub(crate) fn shared(mut p: Pending) -> Arc<Pending> {
+    if lazy_pipelines() {ahead::attach(&mut p);}
     let mut shared = SHARED.lock().unwrap_or_else(|e| e.into_inner());
     shared.get_or_insert_with(HashMap::new).entry(p.key.clone()).or_insert_with(|| Arc::new(p)).clone()
 }
@@ -966,16 +968,15 @@ fn lazy_pipelines() -> bool {
 
 /// At the title's creation of a pipeline: the one with its key, queued for
 /// the workers. The first creation starts the listed ones ([`listed`]).
-pub(crate) fn created(mut p: Pending) -> Arc<Pending> {
-    if lazy_pipelines() {
-        ahead::attach(&mut p);
-    } else {
+pub(crate) fn created(p: Pending) -> Arc<Pending> {
+    if !lazy_pipelines() {
         static LISTED: std::sync::Once = std::sync::Once::new();
         LISTED.call_once(listed);
     }
     CREATED[usize::from(p.computes())].fetch_add(1, Ordering::Relaxed);
     let p = shared(p);
     if lazy_pipelines() {
+        ahead::launch_catalog();
         ahead::offer(&p);
     } else {
         queue(&p);
