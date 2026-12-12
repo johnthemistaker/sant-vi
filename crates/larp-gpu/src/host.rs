@@ -422,7 +422,10 @@ struct CopySpan {
 fn copy_spans(places: impl ExactSizeIterator<Item = (usize, u64, u64)>) -> Vec<CopySpan> {
     let mut starts = Vec::with_capacity(places.len());
     starts.extend(places.enumerate().filter_map(|(index, (buffer, at, len))| {
-        (len != 0).then_some((buffer, at, index, at + len))
+        if len == 0 { return None; }
+        // An unrepresentable interval must never prove disjointness.
+        let end = at.checked_add(len).expect("overflow in host upload destination");
+        Some((buffer, at, index, end))
     }));
     starts.sort_unstable();
     let mut spans: Vec<CopySpan> = Vec::with_capacity(starts.len());

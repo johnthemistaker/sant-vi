@@ -3089,7 +3089,7 @@ impl State {
     #[cfg(test)]
     pub(crate) fn s3_roots(&self) -> String {
         let tables = self.table_slots.each_ref().map(|entries|
-            entries.iter().map(|t| (t.table,t.used,t.built.made,t.built.prior)).collect::<Vec<_>>());
+            entries.iter().map(|t| (t.table,t.described,t.used,t.built.made,t.built.prior)).collect::<Vec<_>>());
         format!("{:?} {:?} {:?}", self.graphics, self.compute, tables)
     }
 

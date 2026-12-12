@@ -68,8 +68,9 @@ pub(super) fn apply(mut stream: &[u64], s: &mut State) {
             CV | GV => s.set_view(op == CV, lo, a[1], 0),
             COMPUTE_CONSTANTS | GRAPHICS_CONSTANTS => {
                 let count = a[1] as usize;
-                // SAFETY: copied u64 storage is aligned for u32. prefix
-                // verified that count u32s fit, including odd lengths.
+                // Defend the unsafe slice locally even if a future caller bypasses prefix.
+                assert!(count <= u32::MAX as usize && count.div_ceil(2) <= a.len() - 2);
+                // SAFETY: u64 storage is aligned for u32 and includes all count words.
                 let values = unsafe { std::slice::from_raw_parts(a[2..].as_ptr().cast(), count) };
                 s.set_constants(op == COMPUTE_CONSTANTS, lo, values, hi);
             }
@@ -163,5 +164,71 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn s3_layout_and_abandonment_boundaries() {
+        for compute in [false, true] {
+            for n in [0usize, 1, 2, 3, 7, 8, 9] {
+                let mut v = Vec::new();
+                let mut expected = State::default();
+                for (handle, note) in [
+                    (441, Some(820)),
+                    (441, None),
+                    (441, Some(824)),
+                    (442, None),
+                    (441, Some(856)),
+                ] {
+                    push(
+                        &mut v,
+                        TABLE,
+                        &[
+                            (3 << 32) | compute as u64 | ((note.is_some() as u64) << 1),
+                            handle,
+                            note.unwrap_or(0),
+                        ],
+                    );
+                    expected.set_table_noted(compute, 3, handle, note);
+                }
+                let words: Vec<u32> = (0..n as u32).map(|i| 0x33330001 + i).collect();
+                let mut args = vec![2 | (1 << 32), n as u64];
+                for w in words.chunks(2) {
+                    args.push(u64::from(w[0]) | (u64::from(w.get(1).copied().unwrap_or(0)) << 32));
+                }
+                push(
+                    &mut v,
+                    if compute {
+                        COMPUTE_CONSTANTS
+                    } else {
+                        GRAPHICS_CONSTANTS
+                    },
+                    &args,
+                );
+                expected.set_constants(compute, 2, &words, 1);
+                let mut got = State::default();
+                apply(&v, &mut got);
+                assert_eq!(got.s3_roots(), expected.s3_roots());
+                for pos in 0..130 {
+                    if let Some((_, steps)) = prefix(&v, pos) {
+                        assert!(
+                            steps >= 2
+                                && steps <= 24
+                                && pos / 64 == (pos + steps) / 64
+                                && (pos + steps) % 64 != 0
+                        );
+                    } else {
+                        assert!(pos % 64 >= 62);
+                    }
+                }
+            }
+        }
+    }
+    #[test]
+    #[should_panic]
+    fn malformed_payload_never_reaches_unsafe_slice() {
+        apply(
+            &[COMPUTE_CONSTANTS | (2 << 16), 0, 10],
+            &mut State::default(),
+        );
     }
 }

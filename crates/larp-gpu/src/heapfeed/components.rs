@@ -137,6 +137,7 @@ mod tests {
                 0 => 4,
                 1 => 0,
                 2 => (rand() % 8192) * 64 + 32,
+                4 => 1000000,
                 _ => rand() % 4096,
             };
             large.push((x, x + if mode == 0 { 1 } else { 32 }, i as u64 / 2));
@@ -163,7 +164,7 @@ mod tests {
     #[test]
     #[ignore = "isolated CPU overlap benchmark"]
     fn s3_component_bench() {
-        for mode in 0..4 {
+        for mode in 0..5 {
             for n in [64, 322, 1611] {
                 if mode == 0 && n > 322 {
                     continue;
@@ -174,12 +175,18 @@ mod tests {
                         let mut w = w.clone();
                         let mut out = vec![];
                         let mut b = vec![];
+                        let lo = w.iter().map(|x| x.at).min().unwrap();
+                        let hi = w.iter().map(|x| x.at + x.len as u64).max().unwrap();
                         let t = std::time::Instant::now();
-                        if opt {
-                            split(&mut w, q.iter().copied(), &mut out, &mut b);
-                        } else {
-                            reference(&mut w, &q, &mut out, &mut b);
-                        }
+                        super::super::partition_ranges(
+                            q.iter().copied(),
+                            &mut w,
+                            lo,
+                            hi,
+                            &mut out,
+                            &mut b,
+                            opt,
+                        );
                         w.sort_unstable_by_key(|x| (x.at, x.seq));
                         out.sort_unstable_by_key(|x| x.seq);
                         let ns = t.elapsed().as_nanos();
@@ -190,6 +197,67 @@ mod tests {
                             b.len()
                         );
                     }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn s3_coalesced_bytes_and_barriers() {
+        for n in [63, 64, 65, 322] {
+            for large in [7, 8, 9] {
+                for seed in 1..31 {
+                    let (writes, mut queued) = fixture(n, seed, 3);
+                    queued.resize(large, (2200, 2300, 420));
+                    let image = |opt| {
+                        let mut clean = writes.clone();
+                        let mut conflict = vec![];
+                        let mut borders = vec![];
+                        super::super::partition_ranges(
+                            queued.iter().copied(),
+                            &mut clean,
+                            0,
+                            8192,
+                            &mut conflict,
+                            &mut borders,
+                            opt,
+                        );
+                        let mut bytes = vec![0u8; 8192];
+                        let mut ops: Vec<_> = conflict
+                            .iter()
+                            .map(|w| (w.seq, 1, w.at, w.at + w.len as u64))
+                            .collect();
+                        ops.extend(queued.iter().map(|&(a, b, s)| (s, 0, a, b)));
+                        ops.sort_unstable();
+                        for (seq, kind, a, b) in ops {
+                            bytes[a as usize..b as usize].fill((seq * 2 + kind) as u8);
+                        }
+                        let mut blocks = vec![];
+                        super::super::coalesce_spans_into(
+                            &mut clean,
+                            0,
+                            &[(1500, 1600)],
+                            64,
+                            1024,
+                            2048,
+                            &mut blocks,
+                        );
+                        let mut order: Vec<_> = clean.iter().collect();
+                        order.sort_unstable_by_key(|w| w.seq);
+                        for w in order {
+                            bytes[w.at as usize..w.at as usize + w.len as usize]
+                                .fill((w.seq * 2 + 1) as u8);
+                        }
+                        (
+                            bytes,
+                            borders,
+                            blocks
+                                .iter()
+                                .map(|b| (b.start, b.end, b.count, b.has_overlap))
+                                .collect::<Vec<_>>(),
+                        )
+                    };
+                    assert_eq!(image(false), image(true));
                 }
             }
         }

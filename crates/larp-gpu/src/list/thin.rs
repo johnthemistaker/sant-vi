@@ -290,24 +290,16 @@ impl Front {
         }
         let fresh = take_word_buf();
         let words = std::mem::replace(&mut self.words, fresh);
-        let mut refs = std::mem::take(&mut self.refs);
+        let refs = std::mem::take(&mut self.refs);
         recording.handed.fetch_add(1, Release);
         let schedule = {
             let mut inner = held(&recording.inner);
             inner.chunks.push_back(words);
             if !refs.is_empty() {
-                if inner.refs.is_empty() {
-                    std::mem::swap(&mut inner.refs, &mut refs);
-                } else {
-                    inner.refs.append(&mut refs);
-                }
+                inner.refs.extend(refs);
             }
             !std::mem::replace(&mut inner.scheduled, true)
         };
-        // All COM ownership moved into the recording. Reuse only empty storage.
-        if refs.capacity() <= 512 {
-            self.refs = refs;
-        }
         if !schedule {
             // A thread (of ours, or the title's) is on it and takes this
             // chunk too, in order.

@@ -1263,30 +1263,41 @@ fn partition_overlapping_small_writes(
     overlap_out: &mut Vec<ShardedSmallWrite>,
     conflict_seqs: &mut Vec<u64>,
 ) {
+    partition_ranges(queued.iter().map(|q|(q.at,q.at.saturating_add(q.len),q.seq)), writes,
+        small_min, small_max, overlap_out, conflict_seqs, components::enabled());
+}
+
+fn partition_ranges(
+    queued: impl ExactSizeIterator<Item=(u64,u64,u64)> + Clone,
+    writes: &mut Vec<ShardedSmallWrite>,
+    small_min:u64, small_max:u64, overlap_out:&mut Vec<ShardedSmallWrite>,
+    conflict_seqs:&mut Vec<u64>, indexed:bool,
+) {
     overlap_out.clear();
     conflict_seqs.clear();
-    if queued.is_empty() || writes.is_empty() {
-        return;
-    }
-    if writes.len() >= 64 && queued.len() >= 8 && components::enabled()
-        && writes.iter().all(|w| w.len > 0 && w.at.checked_add(u64::from(w.len)).is_some())
-        && queued.iter().all(|q| q.len > 0)
-    {
-        components::split(writes,
-            queued.iter().map(|q| (q.at, q.at.saturating_add(q.len), q.seq)),
-            overlap_out, conflict_seqs);
-        return;
+    if queued.len()==0 || writes.is_empty() {return;}
+    if indexed && writes.len()>=64 && queued.len()>=8 {
+        // Avoid sorting or allocating when the two bounding ranges are disjoint.
+        let mut valid=true;
+        let mut possible=false;
+        for (lo,hi,_) in queued.clone() {
+            valid &= lo<hi;
+            possible |= lo<small_max && hi>small_min;
+        }
+        if !possible {return;}
+        if valid && writes.iter().all(|w| w.len>0 && w.at.checked_add(u64::from(w.len)).is_some()) {
+            components::split(writes,queued,overlap_out,conflict_seqs);
+            return;
+        }
     }
     // First pass: check exact byte overlap (pad = 0) against large writes.
     let mut conflict_spans: Vec<(u64, u64)> = Vec::new();
-    for q in queued {
-        let lo = q.at;
-        let hi = q.at.saturating_add(q.len);
+    for (lo,hi,seq) in queued {
         if lo >= small_max || hi <= small_min {
             continue;
         }
         if writes.iter().any(|w| w.at < hi && w.at + u64::from(w.len) > lo) {
-            conflict_seqs.push(q.seq);
+            conflict_seqs.push(seq);
             conflict_spans.push((lo, hi));
         }
     }
