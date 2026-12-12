@@ -9,6 +9,11 @@ pub(super) struct Choice {
     pub base: Option<usize>,
     pub quad: Option<usize>,
 }
+impl Choice {
+    pub(super) fn base_rank(self) -> Option<usize> {
+        self.base.into_iter().chain(self.quad).min()
+    }
+}
 pub(super) type Plan = HashMap<String, Choice>;
 fn parse(text: &str) -> Option<Plan> {
     let (head, body) = text.split_once('\n')?;
@@ -88,9 +93,7 @@ pub(super) fn dispatch(
         };
         let compute = matches!(row.shaders.as_slice(), [("compute", _)]);
         let c = plan.get(key).or_else(|| relatives.as_ref()?.get(&i)).copied().unwrap_or_default();
-        let base = c
-            .base
-            .or(c.quad)
+        let base = c.base_rank()
             .or_else(|| (drawn.contains(key) || quads.contains(key) || (compute && all_compute())).then_some(usize::MAX - 1));
         let quad = c
             .quad
@@ -121,6 +124,12 @@ pub(super) fn dispatch(
             missing += 1;
             continue;
         };
+        // Intrinsic bake and cull priorities are not evidence of use.
+        // Let their normal creation path decide retention, never a family guess.
+        if rank==usize::MAX && shaders.iter().any(|s|
+            s.cull || crate::draw::BAKE_PIXEL_SHADERS.contains(&s.hash.as_str())) {
+            continue;
+        }
         let base = shared(Pending::new(shaders, row.graphics()));
         let p = if quad {
             shared(Pending::quad_of(&base))

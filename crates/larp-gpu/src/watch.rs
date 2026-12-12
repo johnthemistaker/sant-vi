@@ -684,7 +684,7 @@ pub(crate) fn ask_once(ranges: &[(usize, usize)]) {
     let covered = ask_ahead_ranges(ranges, true);
     if start != 0 {
         crate::timeline::event("watch_batch",start,[ranges.len() as u64,covered.len() as u64,
-            u64::from(use_sweep()),0,0,0]);
+            0,0,0,0]);
     }
     let final_now = ASKED.fetch_add(1, Ordering::AcqRel) + 1;
     let mut ahead = AHEAD.write().unwrap_or_else(|e| e.into_inner());

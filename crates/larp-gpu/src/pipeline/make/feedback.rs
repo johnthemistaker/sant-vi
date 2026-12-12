@@ -437,6 +437,7 @@ mod tests {
         rank(&mut p, &prior);
         assert_eq!(p[&key].quad, Some(0));
         assert_eq!(p[&key].base, Some(EXTRA + 1));
+        assert_eq!(p[&key].base_rank(), Some(0));
         let many: Rows = (0..LIMIT + 40)
             .map(|i| {
                 (
@@ -519,6 +520,17 @@ fn s3_private_catalog() {
     assert!(family.values().all(|c| c.base == Some(usize::MAX)));
     assert!(open().is_none(), "exclusive writer");
     assert!(j.path.starts_with(&dir));
+    use std::os::windows::fs::OpenOptionsExt;
+    let original = std::fs::read(&j.path).unwrap();
+    let exclusive = std::fs::OpenOptions::new().read(true).share_mode(0).open(&j.path).unwrap();
+    j.dirty.store(true, Release);
+    checkpoint();
+    assert!(dirty(), "failed rename must be retried");
+    drop(exclusive);
+    assert_eq!(std::fs::read(&j.path).unwrap(),original);
+    checkpoint();
+    assert!(!dirty());
+    assert!(!dir.read_dir().unwrap().flatten().any(|e|e.path().extension().is_some_and(|x|x=="partial")));
     let mut rows = j.seen.lock().unwrap();
     rows.insert(
         (bridge.clone(), false),
