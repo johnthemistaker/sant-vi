@@ -2361,3 +2361,40 @@ mod gap_tests {
         }
     }
 }
+
+#[cfg(test)]
+#[test]
+#[ignore = "standalone R3 bounded mirrors, no runtime"]
+fn d3d_window_boundaries(){
+    use crate::rt::gpu_test::{Device,resource};
+    use windows::Win32::Graphics::Direct3D12::*;
+    let mut d=Device::new();
+    for (at,n,next) in [(0x15cf874a0usize,92,0x15cfdea00),(0x15d9b45e0,1412,0x15d9b6690)]{
+        let index=OwnedIndex::new();
+        let base=(at&!((4<<20)-1)) as u64;
+        let r=resource(&d.d,n as u64,D3D12_HEAP_TYPE_READBACK,D3D12_RESOURCE_STATE_COPY_DEST);
+        for generation in 0..3{
+            if generation==1{assert!(index.write().insert_taken(next,next+0x98));}
+            if generation==2{assert!(index.write().remove_taken(next).is_some());}
+            let (start,len)=crate::shadow::safe_window(at as u64,(at+n) as u64,false,index.taken_gap(at,n).unwrap()).unwrap();
+            assert_eq!(start,base);
+            assert_eq!(len,if generation==1{next as u64-base}else{4<<20});
+            let u=resource(&d.d,len,D3D12_HEAP_TYPE_UPLOAD,D3D12_RESOURCE_STATE_GENERIC_READ);
+            let input:Vec<_>=(0..n).map(|i|(i*17+generation*39) as u8).collect();
+            let off=at-start as usize;
+            // SAFETY: full request is inside the bounded resource. Both
+            // buffers are alive through the queue signal and readback.
+            unsafe{
+                let mut ptr=std::ptr::null_mut();
+                u.Map(0,None,Some(&mut ptr)).unwrap();
+                std::ptr::copy_nonoverlapping(input.as_ptr(),ptr.cast::<u8>().add(off),n);
+                u.Unmap(0,None);
+                d.list.CopyBufferRegion(&r,0,&u,off as u64,n as u64);
+                d.run(0);
+                r.Map(0,None,Some(&mut ptr)).unwrap();
+                assert_eq!(std::slice::from_raw_parts(ptr.cast::<u8>(),n),input);
+                r.Unmap(0,Some(&D3D12_RANGE::default()));
+            }
+        }
+    }
+}

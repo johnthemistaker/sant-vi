@@ -105,7 +105,7 @@ impl Drop for Pso<'_> {
         emit(
             "pso",
             format_args!(
-                "id={} key={} base={} variant={} stages={} start_frame={} queued_us={} begin={} queue_us={} translate_us={translate} root_us={root} io_us={io} validate_us={validate} cached_create_us={cached} cold_create_us={cold} enqueue_us={write} blob={} source={} hr={:#x} outcome={} elapsed_us={}",
+                "id={} key={} base={} variant={} stages={} start_frame={} queued_us={} begin={} queue_us={queue} translate_us={translate} root_us={root} io_us={io} validate_us={validate} cached_create_us={cached} cold_create_us={cold} enqueue_us={write} blob={} source={} hr={:#x} outcome={} elapsed_us={}",
                 e.seq,
                 self.key,
                 self.base,
