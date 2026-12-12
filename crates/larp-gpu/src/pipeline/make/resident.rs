@@ -79,6 +79,7 @@ pub(super) fn dispatch(
     let mut matched = 0;
     let families = feedback::has_families();
     let frontier_cap = frontier::limit();
+    if frontier_cap>0 {frontier::begin(t);}
     let learned_keys = (families || frontier_cap > 0 || feedback::refill_enabled()).then(||
         list.iter().map(|row| row.key()).collect::<Vec<_>>());
     let expanded = learned_keys.as_ref().and_then(|keys| {

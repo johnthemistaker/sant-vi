@@ -24,10 +24,18 @@ pub(super) fn limit() -> usize {
 fn admit(elapsed: u64, available: Option<(u64, u64)>) -> bool {
     elapsed < 60_000 && available.is_some_and(|(c, p)| c.min(p) >= 4 << 30)
 }
+static BEGIN: OnceLock<Instant> = OnceLock::new();
+// Charge selection and queue residence against the same admission window.
+// A slow exact queue cannot buy another minute by delaying its first guess.
+pub(super) fn begin(at: Instant) {
+    let _ = BEGIN.set(at);
+}
 pub(super) fn room() -> bool {
-    static BEGIN: OnceLock<Instant> = OnceLock::new();
     static SKIPS: AtomicU64 = AtomicU64::new(0);
-    let age = BEGIN.get_or_init(Instant::now).elapsed().as_millis() as u64;
+    let Some(start) = BEGIN.get() else {
+        return false;
+    };
+    let age = start.elapsed().as_millis() as u64;
     if admit(age, avail_memory_headroom()) {
         return true;
     }
@@ -71,7 +79,12 @@ fn choose(entries: &[Entry<'_>], limit: usize) -> Vec<usize> {
         } else if g.firsts >= 256 && g.known * 32 < g.total {
             // A broad group with no prior use must not be crowded out by
             // a marginally larger group already represented by the seed.
-            wide.push((g.known * 4096 / g.total, std::cmp::Reverse(g.firsts), e.key, e.index));
+            wide.push((
+                g.known * 4096 / g.total,
+                std::cmp::Reverse(g.firsts),
+                e.key,
+                e.index,
+            ));
         }
     }
     seeds.sort_unstable();
@@ -198,36 +211,42 @@ mod tests {
             .map(str::to_owned)
             .collect();
         for round in 0..3 {
-            let t = Instant::now();
-            let extra = select(&rows, &keys, &plan, &drawn, &quad, &inputs, 768);
-            let us = t.elapsed().as_micros();
-            let mut unique = HashSet::new();
-            let mut out = String::new();
-            for i in extra {
-                assert!(
-                    unique.insert(&keys[i])
-                        && !plan.contains_key(&keys[i])
-                        && !drawn.contains(&keys[i])
-                        && !quad.contains(&keys[i])
+            for limit in [96, 192, 384, 512, 640, 768] {
+                let t = Instant::now();
+                let extra = select(&rows, &keys, &plan, &drawn, &quad, &inputs, limit);
+                assert_eq!(extra.len(), limit);
+                let us = t.elapsed().as_micros();
+                let mut unique = HashSet::new();
+                let mut out = String::new();
+                for i in extra {
+                    assert!(
+                        unique.insert(&keys[i])
+                            && !plan.contains_key(&keys[i])
+                            && !drawn.contains(&keys[i])
+                            && !quad.contains(&keys[i])
+                    );
+                    out += &format!(
+                        "{} {} {}\n",
+                        keys[i],
+                        i,
+                        rows[i]
+                            .shaders
+                            .iter()
+                            .map(|(_, h)| inputs[h].len())
+                            .sum::<usize>()
+                    );
+                }
+                println!(
+                    "S32 SELECT {round} {} {} {} {us}",
+                    rows.len(),
+                    inputs.len(),
+                    unique.len()
                 );
-                out += &format!(
-                    "{} {} {}\n",
-                    keys[i],
-                    i,
-                    rows[i]
-                        .shaders
-                        .iter()
-                        .map(|(_, h)| inputs[h].len())
-                        .sum::<usize>()
-                );
+                std::fs::write(p.join(format!("selected-{round}-{limit}.txt")), &out).unwrap();
+                if limit == 768 {
+                    std::fs::write(p.join(format!("selected-{round}.txt")), &out).unwrap();
+                }
             }
-            println!(
-                "S32 SELECT {round} {} {} {} {us}",
-                rows.len(),
-                inputs.len(),
-                unique.len()
-            );
-            std::fs::write(p.join(format!("selected-{round}.txt")), out).unwrap();
             // Only AFTER projecting the current session, reveal its misses.
             drawn.extend(
                 read(&format!("after-{round}.txt"))

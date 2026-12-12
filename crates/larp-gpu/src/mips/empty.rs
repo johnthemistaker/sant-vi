@@ -48,6 +48,29 @@ fn choose(
     }
     None
 }
+// Model the exact trim that follows this preference. Include ineligible
+// entries in the LRU prefix. Never trade one large victim for more bytes
+// or more evictions, and reject a truncated look-ahead.
+fn no_excess(items: &[Item], heap: u64, deficit: u64) -> bool {
+    let prefix = |preferred: bool| {
+        let mut bytes = 0u64;
+        let mut count = 0;
+        for pass in [true, false] {
+            for item in items {
+                if (preferred && item.heap == heap) != pass {
+                    continue;
+                }
+                count += 1;
+                bytes = bytes.checked_add(item.bytes)?;
+                if bytes >= deficit {
+                    return Some((bytes, count));
+                }
+            }
+        }
+        None
+    };
+    matches!((prefix(false),prefix(true)),(Some((b,n)),Some((new,m))) if new<=b && m<=n)
+}
 impl Store {
     pub(super) fn prefer_empty(&mut self, frame: u64, deficit: u64) -> u64 {
         if deficit == 0 || self.kept.is_empty() || frame < self.next_empty {
@@ -59,31 +82,39 @@ impl Store {
             .iter()
             .take(LOOK)
             .take_while(|(k, _)| self.tick.saturating_sub(**k) >= MIN_AGE)
-            .filter_map(|(&since, name)| {
+            .map(|(&since, name)| {
                 let entry = self.by_name.get(name)?;
-                (entry.since == since
-                    && entry.users == 0
-                    && Arc::strong_count(&entry.hosted) == 1
-                    && entry.hosted.settled())
-                .then(|| Item {
+                if entry.since != since || entry.users != 0 {
+                    return None;
+                }
+                let heap = if Arc::strong_count(&entry.hosted) == 1 && entry.hosted.settled() {
+                    entry.hosted.heap()
+                } else {
+                    0
+                };
+                Some(Item {
                     since,
-                    heap: entry.hosted.heap(),
+                    heap,
                     bytes: entry.bytes,
                 })
             })
-            .collect();
+            .collect::<Option<_>>()
+            .unwrap_or_default();
         let Some(heap) = choose(&items, deficit, |item| {
             let entry = self.by_name.get(self.kept.get(&item.since)?)?;
             crate::texheap::occupancy(entry.hosted.made()?)
         }) else {
             return 0;
         };
-        // MIPS is held. Other allocators may refill this block at any
-        // time, so these are dropped cache bytes, never a DXGI claim.
-        let mut bytes = 0;
+        if !no_excess(&items, heap, deficit) {
+            return 0;
+        }
+        // Validate the entire candidate before touching the LRU. We hold
+        // MIPS here; no partial candidate may be published on failure.
+        let mut victims = smallvec::SmallVec::<[_; 8]>::new();
         for item in items.iter().filter(|x| x.heap == heap) {
             let Some(&name) = self.kept.get(&item.since) else {
-                continue;
+                return 0;
             };
             if !self.by_name.get(&name).is_some_and(|e| {
                 e.users == 0
@@ -93,10 +124,14 @@ impl Store {
                     && e.hosted.settled()
                     && Arc::strong_count(&e.hosted) == 1
             }) {
-                continue;
+                return 0;
             }
-            self.kept.remove(&item.since);
-            bytes += self.drop_named(frame, name).unwrap_or(0);
+            victims.push((item.since, name));
+        }
+        let mut bytes = 0;
+        for (since, name) in victims {
+            self.kept.remove(&since);
+            bytes += self.drop_named(frame, name).expect("validated under MIPS");
         }
         if crate::timeline::on() {
             crate::timeline::event(
@@ -152,6 +187,55 @@ mod tests {
             None
         );
         assert_eq!(n, PROBES);
+    }
+    #[test]
+    fn s32_preference_does_not_amplify_trim() {
+        let items = [
+            Item {
+                since: 0,
+                heap: 0,
+                bytes: 8,
+            },
+            Item {
+                since: 1,
+                heap: 2,
+                bytes: 4,
+            },
+        ];
+        assert!(!no_excess(&items, 2, 8));
+        assert!(no_excess(&items, 2, 4));
+        assert!(!no_excess(&items, 2, 16));
+        for mask in 1..256 {
+            let v: Vec<_> = (0..8)
+                .map(|i| Item {
+                    since: i,
+                    heap: if (mask >> i) & 1 == 1 { 2 } else { 0 },
+                    bytes: (i * 13 + mask) % 8 + 1,
+                })
+                .collect();
+            for deficit in 1..=36 {
+                if !no_excess(&v, 2, deficit) {
+                    continue;
+                }
+                let cost = |v: &[Item]| {
+                    let mut bytes = 0;
+                    let mut n = 0;
+                    for item in v {
+                        bytes += item.bytes;
+                        n += 1;
+                        if bytes >= deficit {
+                            break;
+                        }
+                    }
+                    (bytes, n)
+                };
+                let mut sorted = v.clone();
+                sorted.sort_by_key(|x| x.heap != 2);
+                let (a, b) = cost(&v);
+                let (x, y) = cost(&sorted);
+                assert!(x >= deficit && x <= a && y <= b);
+            }
+        }
     }
     #[test]
     fn s32_cache_retirement_simulation() {
