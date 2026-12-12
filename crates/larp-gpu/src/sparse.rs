@@ -696,3 +696,6 @@ pub(crate) fn position_memory() -> (u64, u64) {
     let i=Class::Positions as usize;
     (HELD[i].load(Ordering::Relaxed), REFUSED[i].load(Ordering::Relaxed))
 }
+
+// Relocation protocol adapted from LarpCity #5692. No AS mapping changes.
+pub(crate) mod relocate;

@@ -9627,6 +9627,30 @@ impl Host {
         crate::submitzones::host(|| send(&self.queues[crate::queues::GRAPHICS]));
     }
 
+    // Caller holds the submission lock. Preflight all fallible recording
+    // steps before publishing a single new tile. The old mappings and the
+    // reservation stay live through this graphics flight's completion.
+    fn move_geometry(&self, number:u64) {
+        let Some(plan)=crate::sparse::relocate::plan(self) else{return};
+        let Some((lease,list))=self.small_list() else{return};
+        crate::cardzones::layer(&list,true,"layer: relocate geometry");
+        plan.record(&list);
+        crate::cardzones::layer_close(&list);
+        // SAFETY: this private copy-only list never owns descriptor pages.
+        if unsafe{list.Close()}.is_err(){return}
+        let Ok(sent)=list.cast::<ID3D12CommandList>() else{return};
+        self.behind_copies(crate::queues::GRAPHICS);
+        self.tiles_send(true,|q|plan.send(q,&sent));
+        self.geometry_tiles_sent();
+        let old=plan.commit();
+        if crate::f2::on(){
+            crate::f2::emit("geometry_move",format_args!("submission={number} old_chunks={} copy_before={} tile_fence={}",old.len(),self.copy_sent.load(Ordering::Acquire),self.tiles_sent.load(Ordering::Acquire)));
+        }
+        keep_small(number,(lease,list),Vec::new());
+        self.card_sent(crate::queues::GRAPHICS);
+        retire(old);
+    }
+
     /// A send mapped chunks of the pieces' buffers on the graphics queue
     /// (`crate::sparse::send`, under the submission lock): a fence of
     /// their own is signalled behind them there, for the copy queue
@@ -10448,6 +10472,9 @@ impl Host {
         // what the lists of this submission and later ones use, on the
         // graphics queue ahead of them.
         crate::sparse::send(self);
+        if !own && queue==crate::queues::GRAPHICS && crate::sparse::relocate::enabled(){
+            self.move_geometry(this_submission);
+        }
         crate::submitzones::to(crate::submitzones::Place::CardBefore);
         let back = declared_writes(runs);
         let card = self.card_before(&back, flown, tail.as_ref(), prelude_sends.as_mut());

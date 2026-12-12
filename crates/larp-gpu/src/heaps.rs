@@ -527,6 +527,7 @@ unsafe impl Send for Tiles {}
 unsafe impl Sync for Tiles {}
 
 impl Tiles {
+    pub(crate) fn number(&self)->usize{self.number}
     /// The heap it lies in.
     pub(crate) fn heap(&self) -> &ID3D12Heap {
         &self.heap
@@ -603,4 +604,38 @@ fn only_bounded_rt_and_geometry_are_segregated(){
     assert_eq!(band(Kind::Card,None,STEP),Band::General);
     assert_eq!(band(Kind::Card,Some(crate::hostmem::Pool::RayTracing),5<<20),Band::General);
     assert_eq!(band(Kind::Card,Some(crate::hostmem::Pool::Geometry),17<<20),Band::General);
+}
+
+/// A relocation is never allowed to allocate another heap or touch RT.
+pub(crate) fn geometry_heaps()->Vec<(usize,u64,u64)>{
+    pools()[Kind::Card as usize].heaps.iter().enumerate().filter_map(|(i,h)|{
+        let h=h.as_ref()?;
+        (h.band==Band::Geometry).then_some((i,h.free_bytes,h.capacity))
+    }).collect()
+}
+
+pub(crate) fn fuller_geometry(source:&Tiles)->Option<Tiles>{
+    let len=source.len;
+    let pool=source.pool;
+    if source.kind!=Kind::Card || pool!=crate::hostmem::Pool::Geometry {return None}
+    let (heap,number,at)={
+        let mut ps=pools();
+        let p=&mut ps[Kind::Card as usize];
+        let old=p.heaps.get(source.number)?.as_ref()?;
+        if old.band!=Band::Geometry || old.free_bytes<old.capacity/4 {return None}
+        let (_,number,at,size)=p.heaps.iter().enumerate().filter_map(|(i,h)|{
+            let h=h.as_ref()?;
+            if i==source.number || h.band!=Band::Geometry || h.free_bytes>=old.free_bytes{return None}
+            let (&at,&n)=h.free.iter().find(|&(_, &n)|n>=len)?;
+            Some((h.free_bytes,i,at,n))
+        }).min()?;
+        let h=p.heaps[number].as_mut()?;
+        h.free.remove(&at);
+        if size>len{h.free.insert(at+len,size-len);}
+        h.free_bytes-=len;
+        h.empty_since=None;
+        (h.heap.clone(),number,at)
+    };
+    crate::hostmem::piece(pool,Kind::Card.place(),len);
+    Some(Tiles{heap,number,at,len,pool,kind:Kind::Card})
 }
