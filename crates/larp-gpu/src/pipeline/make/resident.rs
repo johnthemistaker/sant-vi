@@ -78,7 +78,8 @@ pub(super) fn dispatch(
     let mut selected = Vec::new();
     let mut matched = 0;
     let families = feedback::has_families();
-    let learned_keys = (families || feedback::refill_enabled()).then(||
+    let frontier_cap = frontier::limit();
+    let learned_keys = (families || frontier_cap > 0 || feedback::refill_enabled()).then(||
         list.iter().map(|row| row.key()).collect::<Vec<_>>());
     let expanded = learned_keys.as_ref().and_then(|keys| {
         feedback::supplement(plan, list, keys, containers, drawn, quads)
@@ -112,9 +113,19 @@ pub(super) fn dispatch(
         }
     }
     selected.sort_unstable();
+    // Append only after exact, native and existing optional family entries.
+    // Stage guesses use the normal identity check and never synthesize quad.
+    let exact_len = selected.len();
+    if frontier_cap>0 && let Some(keys)=&learned_keys {
+        let mut occupied:HashSet<_>=selected.iter().map(|&(_,i,_)|&keys[i]).collect();
+        for i in frontier::select(list,keys,plan,drawn,quads,containers,frontier_cap) {
+            if occupied.insert(&keys[i]){selected.push((usize::MAX,i,false));}
+        }
+        tracing::info!(frontier_cap,offered=selected.len()-exact_len,"S32 unseen-state preloads");
+    }
     let mut counts = [0usize; 3];
     let mut missing = 0;
-    for (rank, i, quad) in selected {
+    for (ordinal,(rank,i,quad)) in selected.into_iter().enumerate() {
         let row = &list[i];
         let shaders: Option<Vec<_>> = row
             .shaders
@@ -141,7 +152,10 @@ pub(super) fn dispatch(
         } else {
             base
         };
-        if rank == usize::MAX {
+        if ordinal >= exact_len {
+            let _=p.preload_tier.fetch_update(Ordering::AcqRel,Ordering::Acquire,|t|
+                (t!=TIER_DRAWN && t!=TIER_FAMILY).then_some(TIER_FRONTIER));
+        } else if rank == usize::MAX {
             p.mark_family();
         } else {
             p.mark_preload_drawn();

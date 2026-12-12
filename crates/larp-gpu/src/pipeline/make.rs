@@ -36,6 +36,7 @@ use std::time::{Duration, Instant};
 
 use super::Shader;
 mod resident;
+mod frontier;
 pub(super) mod feedback;
 use super::host::{GraphicsState, HostPipeline};
 
@@ -48,6 +49,7 @@ const TIER_NO_DEPTH_SHADOW: u8 = 2;
 /// Remaining non-depth-tested graphics pipelines (lighting, post-FX, UI, decals).
 const TIER_NO_DEPTH_OTHER: u8 = 3;
 const TIER_FAMILY:u8=4;
+const TIER_FRONTIER:u8=5;
 
 /// `LARP_PRELOAD_NO_DEPTH` policy for keeping non-async graphics pipelines
 /// resident in RAM during startup to eliminate mid-gameplay draw stalls.
@@ -347,6 +349,13 @@ impl Pending {
             return;
         }
         let speculative = self.asked.load(Ordering::Relaxed) == u64::MAX;
+        // Only the extra, speculative tier may be dropped before Create.
+        // release_if_unasked serializes with promotion and foreground claim.
+        let extra=self.preload_tier()==TIER_FRONTIER;
+        if extra && speculative && !frontier::room() && self.release_if_unasked(){
+            notify_done();
+            return;
+        }
         let _track=resident::Creation::begin(self);
         let host = || match &self.base {
             None => HostPipeline::new(&self.shaders, self.graphics.as_deref(), false),
@@ -369,7 +378,7 @@ impl Pending {
         // pipelines bypass warming (`keep_preload`) so their host PSOs are
         // loaded from disk blobs into RAM at startup, eliminating multi-second
         // mid-gameplay draw-thread stalls.
-        let keep_preload = self.should_preload_keep();
+        let keep_preload = extra || self.should_preload_keep();
         let warming = !self.computes() && !keep_preload && self.asked.load(Ordering::Relaxed) == u64::MAX;
         let expected = if warming { super::manifest::expected(&self.key) } else { None };
         let decision = super::manifest::warm_decision(
