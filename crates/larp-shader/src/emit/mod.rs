@@ -1423,3 +1423,31 @@ fn signature(part: &[u8]) -> Result<Vec<container::SigElement>, ShaderError> {
     }
     Ok(out)
 }
+
+#[cfg(test)]
+#[test]
+#[ignore="CPU DXIL validation, private shader corpus"]
+fn s32_mesh_corpus(){
+    let root=std::path::PathBuf::from(std::env::var_os("S32_DXIL").unwrap());
+    assert!(root.is_absolute() && root.ends_with("mesh-corpus"));
+    set_host_max_wave(32);set_host_nvidia(true);set_view_heap_limit(999999);set_view_title_limit(606782);
+    let mut validator=validator::Validator::load(validator::Validator::default_path().as_deref()).unwrap();
+    let mode=std::env::var("LARP_S32_UMAD").unwrap();
+    assert!(matches!(mode.as_str(),"0"|"1"));
+    let mut count=0;
+    for f in std::fs::read_dir(&root).unwrap(){
+        let p=f.unwrap().path();
+        if p.extension().is_some_and(|s|s=="container"){
+            let src=std::fs::read(&p).unwrap();
+            let key=p.file_stem().unwrap().to_str().unwrap();
+            assert_eq!(key,&blake3::hash(&src).to_hex().as_str()[..16]);
+            let mut shader=translate(&src).unwrap();
+            let bytes=shader.dxil.len();
+            validator.validate(&mut shader.dxil).unwrap();
+            std::fs::write(p.with_extension(format!("{mode}.dxil")),shader.dxil).unwrap();
+            println!("S32_DXIL {key} {mode} {bytes}");
+            count+=1;
+        }
+    }
+    assert!(count>=6);
+}

@@ -869,6 +869,9 @@ impl Shader {
         let passes = super::shader_opt() & super::bitcode::opt::MODULE;
         if passes != 0 {
             self.m.optimise(passes);
+            if self.mesh.is_some() && std::env::var_os("LARP_S32_UMAD").is_some_and(|v| v=="1") {
+                self.m.s32_contract_integer_addresses();
+            }
             let used = self.m.usage();
             for (flag, used) in [
                 (flags::ROVS, used.rovs),
