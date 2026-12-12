@@ -47,6 +47,7 @@ const TIER_DRAWN: u8 = 1;
 const TIER_NO_DEPTH_SHADOW: u8 = 2;
 /// Remaining non-depth-tested graphics pipelines (lighting, post-FX, UI, decals).
 const TIER_NO_DEPTH_OTHER: u8 = 3;
+const TIER_FAMILY:u8=4;
 
 /// `LARP_PRELOAD_NO_DEPTH` policy for keeping non-async graphics pipelines
 /// resident in RAM during startup to eliminate mid-gameplay draw stalls.
@@ -312,11 +313,19 @@ impl Pending {
         }
     }
 
+    fn mark_family(&self) {
+        // Never demote a concurrent confirmed creation. A sibling may
+        // materialize a blob, but never claims speculative RAM retention.
+        let _=self.preload_tier.fetch_update(Ordering::AcqRel,Ordering::Acquire,|t|
+            (t!=TIER_DRAWN).then_some(TIER_FAMILY));
+    }
+
     fn should_preload_keep(&self) -> bool {
         if self.computes() {
             return false;
         }
         let tier = self.preload_tier();
+        if tier==TIER_FAMILY {return false;}
         (tier != TIER_NONE && preload_allowed_for(tier))
             || (self.asked.load(Ordering::Relaxed) == u64::MAX && extra_retention(self.base.is_some()))
     }
@@ -693,6 +702,7 @@ pub(crate) fn ready(p: &Arc<Pending>) -> Option<&HostPipeline> {
         if p.asked.load(Ordering::Relaxed) == u64::MAX {
             let frame = crate::frame::current();
             if p.asked.compare_exchange(u64::MAX, frame, Ordering::Relaxed, Ordering::Relaxed).is_ok() {
+                feedback::observe(p,0,0,0);
                 if !p.computes() {
                     super::created::note_drawn(&p.key);
                 }
@@ -716,6 +726,7 @@ pub(crate) fn ready(p: &Arc<Pending>) -> Option<&HostPipeline> {
             super::created::note_quad(&base.key);
         }
     }
+    let timing=feedback::enabled().then(Instant::now);
     start(p, REQUESTED);
     if p.shaders.iter().any(|shader| shader.cull) {
         wait_for(p, frame);
@@ -733,6 +744,7 @@ pub(crate) fn ready(p: &Arc<Pending>) -> Option<&HostPipeline> {
             wait_lasting(p, frame);
         }
     }
+    if let Some(t)=timing {feedback::observe(p,0,0,t.elapsed().as_micros() as u64);}
     p.made.get()?.as_ref()
 }
 
@@ -900,9 +912,6 @@ fn wait_for(p: &Arc<Pending>, frame: u64) {
         }
     }
     let waited = started.elapsed();
-    if waited.as_micros() >= 20_000 {
-        feedback::observe(p, 0, 0, waited.as_micros() as u64);
-    }
     if waited.as_micros() >= 2000 {
         tracing::info!(key=%p.key,frame,wait_us=waited.as_micros() as u64,here=made_here_flag,"S3 wait");
     }

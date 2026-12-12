@@ -74,7 +74,7 @@ pub(super) fn dispatch(
     let mut matched = 0;
     let learned_keys = feedback::has_families().then(||
         list.iter().map(|row| row.key()).collect::<Vec<_>>());
-    let relatives = learned_keys.as_ref().map(|keys| feedback::relatives(list, keys, plan, drawn));
+    let relatives = learned_keys.as_ref().map(|keys| feedback::relatives(list, keys, plan, drawn, quads));
     if let Some(extra) = &relatives {
         tracing::info!(siblings = extra.len(), "S3: bounded family preloads");
     }
@@ -91,10 +91,10 @@ pub(super) fn dispatch(
         let base = c
             .base
             .or(c.quad)
-            .or_else(|| (drawn.contains(key) || quads.contains(key) || (compute && all_compute())).then_some(usize::MAX));
+            .or_else(|| (drawn.contains(key) || quads.contains(key) || (compute && all_compute())).then_some(usize::MAX - 1));
         let quad = c
             .quad
-            .or_else(|| quads.contains(key).then_some(usize::MAX));
+            .or_else(|| quads.contains(key).then_some(usize::MAX - 1));
         matched += usize::from(c.base.is_some()) + usize::from(c.quad.is_some());
         if let Some(rank) = base {
             selected.push((rank, i, false));
@@ -106,7 +106,7 @@ pub(super) fn dispatch(
     selected.sort_unstable();
     let mut counts = [0usize; 3];
     let mut missing = 0;
-    for (_, i, quad) in selected {
+    for (rank, i, quad) in selected {
         let row = &list[i];
         let shaders: Option<Vec<_>> = row
             .shaders
@@ -127,7 +127,11 @@ pub(super) fn dispatch(
         } else {
             base
         };
-        p.mark_preload_drawn();
+        if rank == usize::MAX {
+            p.mark_family();
+        } else {
+            p.mark_preload_drawn();
+        }
         counts[if p.computes() {
             0
         } else if quad {
@@ -187,7 +191,7 @@ impl Drop for Creation<'_> {
     fn drop(&mut self) {
         let v = COST.replace(self.previous);
         let us = self.start.elapsed().as_micros() as u64;
-        if us >= 20_000 {
+        if feedback::enabled() {
             feedback::observe(self.p, v.cached, v.cold, 0);
         }
         if us >= 20000 || v.rejections != 0 || crate::timeline::on() {
