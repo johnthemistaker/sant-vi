@@ -306,6 +306,19 @@ impl Sparse {
         &self.resource
     }
 
+    // The allocation path revalidates by taking the span. No chunk
+    // reference escapes this lock and no live piece is displaced.
+    pub(crate) fn first_held(&self, tries:&[(u32,u32)],unit:u64,len:u64)->Option<usize>{
+        let r=registry();
+        let entry=r.buffers.get(&self.id)?;
+        if entry.dead||entry.class!=Class::Geometry{return None}
+        tries.iter().position(|&(_,i)|{
+            let at=u64::from(i)*unit;
+            let Some(last)=at.checked_add(len).and_then(|end|end.checked_sub(1)) else{return false};
+            last<self.width && (at/self.chunk..=last/self.chunk).all(|c|entry.chunks.contains_key(&(c as u32)))
+        })
+    }
+
     /// A span of the `len` bytes at `at` (from its start): every chunk they touch counts a user
     /// more, and one with no memory takes a piece of a heap now. `None` (counted, said once)
     /// where a piece cannot be had: nothing is taken. `None` too for bytes past its end (not
