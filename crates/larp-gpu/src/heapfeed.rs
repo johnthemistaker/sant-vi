@@ -2991,6 +2991,7 @@ pub(crate) fn send(number: u64, send: impl FnOnce(&[CopyUp<&ID3D12Resource>])) {
     thread_local! {
         static SPARE: std::cell::RefCell<Vec<Queued>> = const { std::cell::RefCell::new(Vec::new()) };
     }
+    let _feed_span=crate::timeline::span("heapfeed",number,0);
     let mut queued = SPARE.take();
     let mut made = None;
     let (mut guard, held) = loop {
@@ -3140,6 +3141,9 @@ pub(crate) fn send(number: u64, send: impl FnOnce(&[CopyUp<&ID3D12Resource>])) {
     if queued.is_empty() {
         SPARE.set(queued);
         return;
+    }
+    if crate::timeline::on() {
+        crate::timeline::event("feed_ready",0,[number,queued.len() as u64,queued.iter().map(|q|q.len).sum(),0,0,0]);
     }
     if crate::cardzones::times() {
         lie(&queued);

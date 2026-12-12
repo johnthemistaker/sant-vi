@@ -1121,6 +1121,7 @@ pub fn save_pipeline_cache() {
     make::ahead::shutdown();
     blobs::end();
     blobs::save_created();
+    crate::timeline::flush();
 }
 
 /// The diagnostics report's line of the pipeline blobs (`blobs::report`).

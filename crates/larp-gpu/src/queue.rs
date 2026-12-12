@@ -709,6 +709,7 @@ extern "system" fn execute(this: This, count: u32, lists: *const This) {
     if lists.is_null() {
         return;
     }
+    let _sant_call = crate::timeline::call("execute",this as u64,u64::from(count));
     let _timed = crate::framewaits::call(crate::framewaits::Call::Execute);
     if let Some(host) = crate::host::host() {
         // SAFETY: the title passes `count` lists.
@@ -808,6 +809,7 @@ extern "system" fn signal2_x(
 /// Markers and events only matter to profilers.
 extern "system" fn marker(_: This) {}
 extern "system" fn signal(this: This, fence: This, value: u64) -> HRESULT {
+    let _sant = crate::timeline::call("title_signal",fence as u64,value);
     if fence.is_null() {
         return E_INVALIDARG;
     }
@@ -834,6 +836,7 @@ extern "system" fn signal(this: This, fence: This, value: u64) -> HRESULT {
 /// ([`Held`]) until a signal or a list's bottom-of-pipe write gets the
 /// fence there.
 extern "system" fn wait(this: This, fence: This, value: u64) -> HRESULT {
+    let _sant = crate::timeline::call("title_wait",fence as u64,value);
     if fence.is_null() {
         return E_INVALIDARG;
     }
@@ -1007,6 +1010,7 @@ extern "system" fn present(
     plane_parameters: *const Plane,
     _parameters: *const u8,
 ) -> HRESULT {
+    let _sant_present = crate::timeline::call("present",u64::from(planes),0);
     larp_tracy::title_thread_name("title: presents");
     let _zones = crate::submitzones::enter(crate::submitzones::Place::Present);
     let _timed = crate::framewaits::call(crate::framewaits::Call::Present);

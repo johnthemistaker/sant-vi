@@ -88,6 +88,7 @@ pub(crate) extern "system" fn set_interval(
         0 => SIXTIETH,
         us => Duration::from_micros(u64::from(us)),
     };
+    crate::timeline::event("interval",0,[length as u64,interval.as_nanos() as u64,0,0,0,0]);
     tracing::info!(?interval, asked_us=length, frame=current(), "frame interval: asked by the title");
     if crate::f2::on() {
         let requested = std::env::var("LARP_FRAME_RATE").unwrap_or_default();
@@ -212,6 +213,7 @@ pub(crate) extern "system" fn wait(
         let frame = FRAME.fetch_add(1, Ordering::Relaxed) + 1;
         // The title's frame as it begins one: the origin event's new token.
         larp_tracy::frame_mark_named!("title frame (origin event)");
+        crate::timeline::event("origin",0,[frame,tick,wait.as_micros() as u64,kind as u64,flags as u64,0]);
         crate::host::tick();
         crate::stall::start();
         crate::reflex::submit_begin();

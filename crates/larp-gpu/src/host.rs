@@ -7435,6 +7435,7 @@ impl Host {
     /// and write (the upload buffers and the destinations) is the caller's
     /// to keep until then.
     pub(crate) fn copy_send<R: std::borrow::Borrow<ID3D12Resource>>(&self, number: u64, copies: &[CopyUp<R>]) {
+        let _copy_span=crate::timeline::span("copy_send",number,copies.len() as u64);
         let _zone = larp_tracy::zone!("copy_send");
         if copies.is_empty() {
             return;
@@ -7488,6 +7489,7 @@ impl Host {
                 fail(format_args!("the copy queue's fence could not be signalled ({e})"));
             }
             self.copy_sent.store(value, Ordering::Release);
+            crate::timeline::event("copy_signal",0,[value,0,0,0,0,0]);
             COPY_COUNTS[COPY_SIGNAL_COUNT].fetch_add(1, Ordering::Relaxed);
         }
     }
@@ -7520,6 +7522,7 @@ impl Host {
             fail(format_args!("a host queue could not be told to wait for the copy queue ({e})"));
         }
         COPY_WAITS[1].fetch_add(1, Ordering::Relaxed);
+        crate::timeline::event("copy_wait",0,[queue as u64,value,0,0,0,0]);
         crate::cardzones::behind(queue, crate::cardzones::WAIT_COPY);
     }
 
@@ -9464,6 +9467,7 @@ impl Host {
         // SAFETY: our queue and its fence.
         unsafe { self.queues[queue].Signal(&self.fences[queue], value) }?;
         self.signalled[queue].store(value, Ordering::Release);
+        crate::timeline::event("fence",0,[queue as u64,value,0,0,0,0]);
         Ok(value)
     }
 
@@ -9513,6 +9517,7 @@ impl Host {
         ends: &[usize],
     ) -> windows::core::Result<(Vec<u64>, u64)> {
         let actions = plan_group_actions(ends);
+        crate::timeline::event("prepared",0,[queue as u64,lists.len() as u64,ends.len() as u64,0,0,0]);
         let mut marks = Vec::with_capacity(ends.len());
         let mut start = 0;
         for action in actions {
@@ -10029,6 +10034,7 @@ impl Host {
         unique: bool,
         submitted: Option<std::sync::MutexGuard<'a, [u64; 2]>>,
     ) -> Option<(std::sync::MutexGuard<'a, [u64; 2]>, Sent)> {
+        let trace_start=crate::timeline::now();
         sendprep::begin();
         let queue = if late { queue } else { crate::queues::GRAPHICS };
         // Diagnostics, with the fed heap's check: the lists' host queue,
@@ -10048,6 +10054,7 @@ impl Host {
         let mut submitted = submitted.unwrap_or_else(|| self.submitted.lock().unwrap_or_else(|e| e.into_inner()));
         #[cfg(feature = "diagnostics")]
         let locked = std::time::Instant::now();
+        let trace_locked=crate::timeline::now();
         crate::cardmem::placeline::mover();
         crate::submitzones::to(crate::submitzones::Place::Plan);
         let was_working = working(true);
@@ -10112,6 +10119,10 @@ impl Host {
         // The title's freed view slots whose lists have finished go back to its pool.
         crate::slotfree::send();
         let this_submission = STARTED.fetch_add(1, Ordering::AcqRel) + 1;
+        let _sant_submission=crate::timeline::submission(this_submission,queue,runs.len(),trace_start,trace_locked,own);
+        if crate::timeline::on(){
+            for (i,l) in runs.iter().enumerate(){crate::timeline::event("list",0,[l.id(),i as u64,queue as u64,late as u64,after[0],after[1]]);}
+        }
         // The graphics queue's work of this submission (its sends, and its
         // lists if they run there) goes behind a compute flight the title's
         // value waits before it wait for. Otherwise it waits for compute
@@ -10619,6 +10630,7 @@ impl Host {
                 }));
                 // Each write counts from the signal behind its list's group.
                 let mark = marks.get(group).copied().unwrap_or(fence);
+                crate::timeline::event("group",0,[list.id(),group as u64,mark,queue as u64,0,0]);
                 writes.extend(deferred.writes.iter().map(|&(at, what, bytes)| (at, what, bytes, mark)));
                 group += usize::from(deferred.ends_at_write);
             }
@@ -11254,6 +11266,7 @@ impl HostList {
     }
 
     fn prepare_close(&self) {
+        let _sant_close=crate::timeline::span("close",self.id(),0);
         if self.has_dirty(DIRTY_SCRATCH) && table_page::staged() {
             // SAFETY: all table recording has finished, the list still owns the
             // chunks, and even a deferred native close passes here before parking.

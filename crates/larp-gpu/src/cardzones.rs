@@ -488,6 +488,7 @@ fn behind_name(behind: u8) -> &'static str {
 /// the queue ahead of them (`WAIT_` bits).
 #[derive(Clone, Copy, Default)]
 pub(crate) struct Sending {
+    link: crate::timeline::Context,
     submission: u64,
     clock: u64,
     behind: u8,
@@ -498,6 +499,7 @@ impl Sending {
     fn now(host: &crate::host::Host, queue: usize) -> Self {
         static SUBMISSIONS: AtomicU64 = AtomicU64::new(0);
         Sending {
+            link: crate::timeline::context(),
             submission: SUBMISSIONS.fetch_add(1, Ordering::Relaxed) + 1,
             clock: host.queue_clock(queue).map_or(0, |(now, _)| now),
             behind: WAITS[queue].swap(0, Ordering::Relaxed),
@@ -508,7 +510,7 @@ impl Sending {
 thread_local! {
     /// How the submission this thread prepares was sent, from its first
     /// lists' send on.
-    static SENT: Cell<Sending> = const { Cell::new(Sending { submission: 0, clock: 0, behind: 0 }) };
+    static SENT: Cell<Sending> = const { Cell::new(Sending { link: crate::timeline::Context::EMPTY, submission: 0, clock: 0, behind: 0 }) };
 }
 
 /// Before lists of the submission this thread prepares go to host queue
@@ -613,7 +615,7 @@ pub(crate) fn layers_landed(layers: &mut Vec<Layer>, run: usize, sent: Sending) 
     let n = layers.iter().take_while(|l| l.at.unwrap_or(0) <= run).count();
     let done: Vec<Layer> = layers.drain(..n).collect();
     for layer in &done {
-        landed_on(layer.queue, &layer.zones, if layer.ahead { layer.sent } else { sent });
+        landed_on(layer.queue, &layer.zones, if layer.ahead { layer.sent } else { sent },0);
     }
     SPARE.lock().unwrap_or_else(|e| e.into_inner()).extend(done);
 }
@@ -659,11 +661,11 @@ pub(crate) fn landed(queue: usize, list: &HostList, sent: Sending) {
     if !on() {
         return;
     }
-    landed_on(queue, &list.zones, sent);
+    landed_on(queue, &list.zones, sent,list.id());
 }
 
 /// [`landed`] for a list whose marks are `zones`.
-fn landed_on(queue: usize, zones: &OnList, sent: Sending) {
+fn landed_on(queue: usize, zones: &OnList, sent: Sending,list_id:u64) {
     let m = zones.marks();
     let Some(stamps) = m.stamps.as_ref().filter(|_| m.closed == m.marks.len() + 1) else {
         return;
@@ -673,6 +675,18 @@ fn landed_on(queue: usize, zones: &OnList, sent: Sending) {
     let t = unsafe { std::slice::from_raw_parts(stamps.at, m.closed + usize::from(m.probed)) };
     if times() {
         sum(queue, &m.marks, t);
+        if crate::timeline::on(){
+            for (k,mark) in m.marks.iter().enumerate() {
+                let code=match mark.name.as_ref() {
+                    "layer: position copies for the builds"=>1,
+                    "layer: ray-tracing structure builds"=>2,
+                    "layer: streamed texture compaction"=>3,
+                    "layer: relocate geometry"=>4,
+                    _=>continue,
+                };
+                crate::timeline::emit_for("gpu_zone",sent.link,0,[list_id,queue as u64,code,t[k],t[k+1],sent.submission]);
+            }
+        }
         // The list's end: its close, or behind the read-back a close that
         // measured it took first, so that the time to the next list holds
         // one read-back as any list's does.
@@ -682,6 +696,7 @@ fn landed_on(queue: usize, zones: &OnList, sent: Sending) {
             end = end.max(t[m.closed]);
         }
         SPANS[queue].lock().unwrap_or_else(|e| e.into_inner()).spans.push(Span {
+            list_id,
             start: t[0],
             end,
             sent,
@@ -747,6 +762,7 @@ const BETWEEN: &str = "between lists";
 /// A list landed on a host queue: its first and last timestamp, how it was
 /// sent, and the name of its last mark.
 struct Span {
+    list_id:u64,
     start: u64,
     end: u64,
     sent: Sending,
@@ -816,12 +832,20 @@ const SENT_LATE_MS: u64 = 1;
 /// sending thread before the call that sends, so what the host's own
 /// queueing of the call takes counts as time the queue had the list.
 /// `late`: [`SENT_LATE_MS`] in the queue's ticks.
-fn between(queue: usize, late: u64) -> Gaps {
+fn cut_gap(reach:u64, start:u64, clock:u64)->(u64,u64) {
+    let cut=clock.clamp(reach,start);
+    (cut-reach,start-cut)
+}
+
+fn between(queue: usize, late: u64, hz:u64) -> Gaps {
     let mut spans = SPANS[queue].lock().unwrap_or_else(|e| e.into_inner());
     let mut landed = std::mem::take(&mut spans.spans);
     landed.sort_unstable_by_key(|s| s.start);
     let mut gaps = Gaps::default();
     for s in landed {
+        if crate::timeline::on() {
+            crate::timeline::emit_for("gpu_list",s.sent.link,0,[s.list_id,queue as u64,s.start,s.end,s.sent.clock,s.sent.submission]);
+        }
         if spans.reach != 0 && s.start > spans.reach {
             let gap = s.start - spans.reach;
             gaps.all.add(gap);
@@ -832,7 +856,11 @@ fn between(queue: usize, late: u64) -> Gaps {
                 gaps.unknown.add(gap);
                 0
             } else {
-                let cut = s.sent.clock.clamp(spans.reach, s.start);
+                let (not_sent,queued) = cut_gap(spans.reach,s.start,s.sent.clock);
+                let cut = spans.reach + not_sent;
+                if crate::timeline::on() {
+                    crate::timeline::emit_for("gap",s.sent.link,0,[s.list_id,queue as u64,not_sent,queued,u64::from(s.sent.behind),hz]);
+                }
                 gaps.unsent.add(cut - spans.reach);
                 gaps.sent.add(s.start - cut);
                 let behind = usize::from(s.sent.behind & 7);
@@ -883,7 +911,8 @@ pub(crate) fn report() {
     let mut stood: Vec<String> = Vec::new();
     for queue in 0..2 {
         let hz = crate::host::host().and_then(|h| h.queue_clock(queue)).map(|(_, hz)| hz).filter(|&hz| hz != 0);
-        let gaps = between(queue, hz.map_or(0, |hz| hz * SENT_LATE_MS / 1000));
+        let gaps = between(queue, hz.map_or(0, |hz| hz * SENT_LATE_MS / 1000),hz.unwrap_or(0));
+        crate::timeline::event("frequency",0,[queue as u64,hz.unwrap_or(0),0,0,0,0]);
         let Some(sums) = SUMS[queue].lock().unwrap_or_else(|e| e.into_inner()).take() else {
             continue;
         };
@@ -1017,4 +1046,12 @@ pub(crate) fn program(stage: &str, hash: &str) -> Cow<'static, str> {
         Some(name) => Cow::Owned(name.clone()),
         None => Cow::Owned(format!("{stage} {hash}")),
     }
+}
+
+#[cfg(test)]
+#[test]
+fn f2_gap_only_splits_known_inter_submission_ticks() {
+    assert_eq!(cut_gap(100,400,80),(0,300));
+    assert_eq!(cut_gap(100,400,177),(77,223));
+    assert_eq!(cut_gap(100,400,500),(300,0));
 }
