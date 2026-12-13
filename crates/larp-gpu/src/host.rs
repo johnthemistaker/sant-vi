@@ -23,6 +23,7 @@ use windows::core::{Interface, PCWSTR, w};
 use crate::askwhy::{Ask, Who};
 use crate::hostmem::Pool;
 
+mod card_runs;
 mod cardwait;
 mod sweepfree;
 pub(crate) mod sendprep;
@@ -3623,8 +3624,8 @@ void main(uint3 group : SV_GroupID, uint t : SV_GroupIndex) {
 
 /// Since the last frame-rate line, of our own passes over copies in the
 /// card's memory: hash passes after ranges were sent up, the pieces they
-/// hashed, and compare passes after the lists.
-static CARD_PASSES: [std::sync::atomic::AtomicU64; 3] = [const { std::sync::atomic::AtomicU64::new(0) }; 3];
+/// hashed, compare passes after the lists and their dispatched groups.
+static CARD_PASSES: [std::sync::atomic::AtomicU64; 4] = [const { std::sync::atomic::AtomicU64::new(0) }; 4];
 
 /// One declared range of a copy in the card's memory, in a submission.
 struct CardRange {
@@ -3632,8 +3633,9 @@ struct CardRange {
     /// As declared (title addresses), for the statistics.
     declared: (usize, usize),
     span: crate::shadow::CardSpan,
-    /// Its first piece's dword in the compare's results.
-    at: u32,
+    /// First result dword and work recorded here. Ranges of the same
+    /// shadow may share a result within this plan.
+    pass: card_runs::Pass,
     /// Whether the card compares it; else every piece is fetched.
     compared: bool,
 }
@@ -4186,9 +4188,9 @@ fn inflight_tickets_landed(plans: &[&CardPlan]) {
     // SAFETY: the mapping of the tickets; these plans' fetches have run.
     let table = unsafe { std::slice::from_raw_parts((inflight.table.1 as *const u32).add(1), dwords) };
     for plan in plans.iter().filter(|p| p.inflight) {
-        for r in plan.ranges.iter().filter(|r| r.compared) {
-            for p in 0..r.span.pieces {
-                if let Some(&k) = table.get((r.at + p) as usize)
+        for r in plan.ranges.iter().filter(|r| r.pass.groups != 0) {
+            for p in 0..r.pass.groups {
+                if let Some(&k) = table.get((r.pass.at + p) as usize)
                     && k != INFLIGHT_NONE
                 {
                     inflight.landed = inflight_raise(inflight.landed, k);
@@ -4219,9 +4221,9 @@ fn landable(line: &[Option<(usize, u64)>], completed: [u64; 2]) -> usize {
 /// piece's number in the copy and whether the compare flagged it there (or
 /// did not run). The pieces to fetch, under whichever range: all of them
 /// flagged under any. Two ranges of a plan may hold parts of the same
-/// 64 KiB piece; the compare hashes the whole piece for each and stores
-/// the hash, so the second of them may find it stored already and not
-/// flag it.
+/// 64 KiB piece. Grouped ranges share the result. Separate compares may
+/// have stored the hash already when a later range reaches it. A range
+/// without a compare also forces that piece to be fetched for all of them.
 fn flagged_pieces(flags: &[(usize, u32, bool)]) -> std::collections::HashSet<(usize, u32)> {
     flags.iter().filter(|f| f.2).map(|f| (f.0, f.1)).collect()
 }
@@ -6723,9 +6725,8 @@ impl PreludeSends {
         if let Some(scatter) = self.heap_scatter.take() {
             scatter.signal(host);
         }
-        for handle in self.mips_sent.drain(..) {
-            crate::mips::sent(handle);
-        }
+        crate::mips::sent(&self.mips_sent);
+        self.mips_sent.clear();
     }
 
     fn prepend_into(&mut self, target: &mut Vec<Option<ID3D12CommandList>>, ends: &mut [usize]) {
@@ -6882,8 +6883,14 @@ impl Host {
     /// A new list, closed and on no allocator, as one given back is
     /// ([`HostList::release`]): [`HostList::reset`] opens it.
     #[track_caller]
+    #[allow(dead_code)] // Used by pass recording on diagnostic builds.
     pub(crate) fn new_closed_list(&self) -> windows::core::Result<HostList> {
-        self.counted_list(false, false)
+        self.new_closed_list_for(false)
+    }
+
+    #[track_caller]
+    pub(crate) fn new_closed_list_for(&self, compute: bool) -> windows::core::Result<HostList> {
+        self.counted_list(false, compute)
     }
 
     #[track_caller]
@@ -7563,7 +7570,10 @@ impl Host {
                     counts[2 * copy.class as usize + 1] += len;
                 });
                 list.Close()?;
-                crate::residency::execute(&self.copy_queue, &[Some((*list).clone())]);
+                // This reset list contains only buffer copies. Its lease and
+                // the wait for copy_fence are unchanged. A future texture
+                // command here would require residency::execute instead.
+                crate::residency::execute_buffer_copies(&self.copy_queue, &[Some((*list).clone())]);
                 Ok(())
             })
         };
@@ -8071,20 +8081,21 @@ impl Host {
         for s in &seen {
             s.hosted.drained();
         }
-        for (handle, hosted) in &shows {
+        for (_, hosted) in &shows {
             hosted.set_sent(number);
-            // One exchanged with no drain's copies behind it waited behind
-            // the handle's entry: it is the entry from here on, before the
-            // handle's slots are made again below.
-            crate::texevents::handle_sent(*handle, hosted);
-            // A loaded handle's upload is on the queue ahead of anything
-            // sent from here on (`crate::mips::level_image`). When coalesced,
-            // notify once `ExecuteCommandLists` has submitted the batch.
-            if let Some(batch) = coalesce.as_deref_mut() {
-                batch.mips_sent.push(*handle);
-            } else {
-                crate::mips::sent(*handle);
-            }
+        }
+        // One exchanged with no drain's copies behind it waited behind
+        // the handle's entry: it is the entry from here on, before the
+        // handle's slots are made again below.
+        crate::texevents::handles_sent(&shows);
+        let handles: Vec<u64> = shows.iter().map(|(handle, _)| *handle).collect();
+        // A loaded handle's upload is on the queue ahead of anything
+        // sent from here on (`crate::mips::level_image`). When coalesced,
+        // notify once `ExecuteCommandLists` has submitted the batch.
+        if let Some(batch) = coalesce.as_deref_mut() {
+            batch.mips_sent.extend_from_slice(&handles);
+        } else {
+            crate::mips::sent(&handles);
         }
         if ahead {
             self.card_sent(crate::queues::GRAPHICS);
@@ -8111,7 +8122,7 @@ impl Host {
         }
         drop(seen);
         drop(ops);
-        let handles: Vec<u64> = shows.into_iter().map(|(handle, _)| handle).collect();
+        drop(shows);
         let slots = crate::texevents::slots_showing_batch(&handles);
         crate::mips::remade(slots.len() as u64);
         for slot in slots {
@@ -8487,6 +8498,7 @@ impl Host {
         }
         let mut work = CARD_WORK.lock().unwrap_or_else(|e| e.into_inner());
         let work = work.as_mut()?;
+        let group_pieces = card_runs::enabled();
         // A copy whose shader writes are declared for the first time gets
         // its bytes from before, whole.
         let mut whole: Vec<Arc<crate::shadow::Shadow>> = Vec::new();
@@ -8620,15 +8632,15 @@ impl Host {
                             list.SetComputeRoot32BitConstants(0, 6, constants.as_ptr().cast(), 0);
                             list.Dispatch(run.pieces, 1, 1);
                         } else {
-                            let mut total_pieces = 0u64;
-                            for &(a, b) in ranges {
-                                let run = shadow.card_run(a, b);
-                                total_pieces += u64::from(run.pieces);
-                                let constants = [run.first, run.skew, size as u32, run.pieces, 0, 0];
+                            // The uploads keep their exact byte ranges. Only the hashes
+                            // run over whole pieces, after all uploads have finished.
+                            let spans = ranges.iter().map(|&(a, b)| shadow.card_run(a, b));
+                            let (passes, total_pieces) = card_runs::hashes(group_pieces, spans, |first, skew, pieces| {
+                                let constants = [first, skew, size as u32, pieces, 0, 0];
                                 list.SetComputeRoot32BitConstants(0, 6, constants.as_ptr().cast(), 0);
-                                list.Dispatch(run.pieces, 1, 1);
-                            }
-                            CARD_PASSES[0].fetch_add(ranges.len() as u64, Ordering::Relaxed);
+                                list.Dispatch(pieces, 1, 1);
+                            });
+                            CARD_PASSES[0].fetch_add(passes, Ordering::Relaxed);
                             CARD_PASSES[1].fetch_add(total_pieces, Ordering::Relaxed);
                         }
                     }
@@ -8707,21 +8719,28 @@ impl Host {
         for (shadow, mut ranges) in declared {
             join_ranges(&mut ranges, []);
             let twin = shadow.card_sides().is_some_and(|(_, before, _)| before.is_some());
+            // A new shadow or an unexamined range ends the previous run.
+            let mut head: Option<usize> = None;
             for (from, to) in ranges {
                 let Some(span) = shadow.card_span(from, to) else {
                     continue;
                 };
                 let compared = twin && u64::from(at + span.pieces) * 4 <= work.differs.2;
-                plan.ranges.push(CardRange {
-                    shadow: shadow.clone(),
-                    declared: (from, to),
-                    span,
-                    at,
-                    compared,
-                });
-                if compared {
+                let mut pass = card_runs::Pass { at, groups: if compared { span.pieces } else { 0 } };
+                if !compared {
+                    head = None;
+                } else {
+                    if group_pieces && !head.is_some_and(|i| {
+                        let first = &mut plan.ranges[i];
+                        first.pass.absorb(first.span, span, &mut pass)
+                    }) {
+                        head = Some(plan.ranges.len());
+                    }
+                    // Keep the original reservation, even for shared dwords. No
+                    // change to result capacity or fallback for later ranges.
                     at += span.pieces;
                 }
+                plan.ranges.push(CardRange { shadow: shadow.clone(), declared: (from, to), span, pass, compared });
             }
         }
         work.taken = at;
@@ -8761,18 +8780,22 @@ impl Host {
                     list.SetComputeRootSignature(&work.root);
                     list.SetPipelineState(&work.pso);
                     list.SetComputeRootUnorderedAccessView(3, work.differs.0.GetGPUVirtualAddress());
-                    for r in plan.ranges.iter().filter(|r| r.compared) {
+                    let (mut compares, mut compared_groups) = (0u64, 0u64);
+                    for r in plan.ranges.iter().filter(|r| r.pass.groups != 0) {
                         let Some((_, Some(before), size)) = r.shadow.card_sides() else {
                             continue;
                         };
                         let store = flown;
-                        let constants = [r.span.first, r.span.skew, size as u32, r.span.pieces, r.at * 4, if store { 2 } else { 1 }];
+                        let constants = [r.span.first, r.span.skew, size as u32, r.pass.groups, r.pass.at * 4, if store { 2 } else { 1 }];
                         list.SetComputeRoot32BitConstants(0, 6, constants.as_ptr().cast(), 0);
                         list.SetComputeRootShaderResourceView(1, r.shadow.buffer.GetGPUVirtualAddress());
                         list.SetComputeRootUnorderedAccessView(2, before.GetGPUVirtualAddress());
-                        list.Dispatch(r.span.pieces, 1, 1);
-                        CARD_PASSES[2].fetch_add(1, Ordering::Relaxed);
+                        list.Dispatch(r.pass.groups, 1, 1);
+                        compares += 1;
+                        compared_groups += u64::from(r.pass.groups);
                     }
+                    CARD_PASSES[2].fetch_add(compares, Ordering::Relaxed);
+                    CARD_PASSES[3].fetch_add(compared_groups, Ordering::Relaxed);
                     // The fetch inside the flight (`inflight_fetch`): behind
                     // every compare of the list, the pieces they flagged go
                     // to slots in the PC's memory.
@@ -8793,14 +8816,14 @@ impl Host {
                         list.SetComputeRootUnorderedAccessView(3, inflight.table.0.GetGPUVirtualAddress());
                         list.SetComputeRootUnorderedAccessView(4, inflight.fetched.0.GetGPUVirtualAddress());
                         let mut every = true;
-                        for r in plan.ranges.iter().filter(|r| r.compared) {
+                        for r in plan.ranges.iter().filter(|r| r.pass.groups != 0) {
                             let Some((_, Some(_), size)) = r.shadow.card_sides() else {
                                 every = false;
                                 continue;
                             };
-                            let groups = r.span.pieces.clamp(1, 65535);
+                            let groups = r.pass.groups.clamp(1, 65535);
                             let constants =
-                                [r.span.first, r.span.skew, size as u32, r.span.pieces, r.at * 4, inflight.landed, inflight.fetched.2, groups];
+                                [r.span.first, r.span.skew, size as u32, r.pass.groups, r.pass.at * 4, inflight.landed, inflight.fetched.2, groups];
                             list.SetComputeRoot32BitConstants(0, 8, constants.as_ptr().cast(), 0);
                             list.SetComputeRootShaderResourceView(1, r.shadow.buffer.GetGPUVirtualAddress());
                             list.Dispatch(groups, 1, 1);
@@ -9005,8 +9028,11 @@ impl Host {
                     .ranges
                     .iter()
                     .flat_map(|r| {
-                        (0..r.span.pieces).map(move |p| {
-                            let flagged = !r.compared || differs.get((r.at + p) as usize).is_none_or(|&d| d != 0);
+                        // Visit each dispatched group once. Uncompared ranges
+                        // still force a fetch of every piece they cover.
+                        let count = if r.compared { r.pass.groups } else { r.span.pieces };
+                        (0..count).map(move |p| {
+                            let flagged = !r.compared || differs.get((r.pass.at + p) as usize).is_none_or(|&d| d != 0);
                             (std::sync::Arc::as_ptr(&r.shadow) as usize, r.span.first + p, flagged)
                         })
                     })
@@ -9068,9 +9094,9 @@ impl Host {
             (|| -> windows::core::Result<u64> {
                 allocator.Reset()?;
                 list.Reset(&allocator, None)?;
-                for (shadow, lo, hi, at) in &pieces {
-                    list.CopyBufferRegion(&buffer, *at, &shadow.buffer, *lo as u64, (*hi - *lo) as u64);
-                }
+                card_runs::readbacks(card_runs::enabled(), &pieces, std::sync::Arc::ptr_eq, |shadow, lo, at, len| {
+                    list.CopyBufferRegion(&buffer, at, &shadow.buffer, lo, len);
+                });
                 list.Close()?;
                 let lists = [Some(list.cast::<ID3D12CommandList>()?)];
                 // In the order of the graphics queue, where every send
@@ -9219,11 +9245,12 @@ impl Host {
                 }
                 // Pieces (copy, number) the compare flagged, with their ticket.
                 let mut tickets: std::collections::HashMap<(usize, u32), u32> = std::collections::HashMap::new();
-                let mut flags: Vec<(usize, u32, bool)> = Vec::new();
+                // A ticket is needed once per flagged piece. The merge
+                // below still clips that piece to every original range.
                 for r in &plan.ranges {
                     let copy = Arc::as_ptr(&r.shadow) as usize;
-                    for p in 0..r.span.pieces {
-                        let at = (r.at + p) as usize;
+                    for p in 0..r.pass.groups {
+                        let at = (r.pass.at + p) as usize;
                         let (Some(&flag), Some(&entry)) = (differs.get(at), table.get(at)) else {
                             return false;
                         };
@@ -9237,26 +9264,19 @@ impl Host {
                             }
                             tickets.insert((copy, r.span.first + p), entry);
                         }
-                        flags.push((copy, r.span.first + p, flag != 0));
                     }
                 }
-                let fetched = flagged_pieces(&flags);
                 let mut seen = std::collections::HashSet::new();
                 for r in &plan.ranges {
                     let copy = Arc::as_ptr(&r.shadow) as usize;
                     for p in 0..r.span.pieces {
                         let piece = r.span.first + p;
-                        if !fetched.contains(&(copy, piece)) {
-                            continue;
-                        }
+                        let Some(&k) = tickets.get(&(copy, piece)) else { continue };
                         let (lo, hi) = r.shadow.card_piece(&r.span, p);
                         if lo >= hi || !seen.insert((copy, lo, hi)) {
                             continue;
                         }
                         let from = inflight_piece_from(&r.span, p);
-                        let Some(&k) = tickets.get(&(copy, piece)) else {
-                            return false;
-                        };
                         if lo < from || (hi - from) as u64 > INFLIGHT_SLOT {
                             return false;
                         }
@@ -9494,7 +9514,7 @@ impl Host {
         let mut total = 0u64;
         for (i, r) in plan.ranges.iter().enumerate() {
             for p in 0..r.span.pieces {
-                if r.compared && differs[(r.at + p) as usize] == 0 {
+                if r.compared && differs[(r.pass.at + p) as usize] == 0 {
                     continue;
                 }
                 let (lo, hi) = r.shadow.card_piece(&r.span, p);
@@ -9523,9 +9543,9 @@ impl Host {
                 (|| -> windows::core::Result<()> {
                     allocator.Reset()?;
                     list.Reset(allocator, None)?;
-                    for &(i, lo, hi, at) in &pieces {
-                        list.CopyBufferRegion(fetched, at, &plan.ranges[i].shadow.buffer, lo as u64, (hi - lo) as u64);
-                    }
+                    card_runs::readbacks(card_runs::enabled(), &pieces, PartialEq::eq, |&i, lo, at, len| {
+                        list.CopyBufferRegion(fetched, at, &plan.ranges[i].shadow.buffer, lo, len);
+                    });
                     list.Close()?;
                     crate::residency::execute(&self.queues[crate::queues::GRAPHICS], &[Some(list.cast()?)]);
                     self.card_sent(crate::queues::GRAPHICS);
@@ -14515,11 +14535,11 @@ impl Meter {
         presents_ahead_line();
         crate::shadow::back_line(frames);
         {
-            let [passes, pieces, compares] = [0, 1, 2].map(|i| CARD_PASSES[i].swap(0, Ordering::Relaxed) as f64 / frames);
+            let [passes, pieces, compares, groups] = [0, 1, 2, 3].map(|i| CARD_PASSES[i].swap(0, Ordering::Relaxed) as f64 / frames);
             if passes + compares > 0.0 {
                 tracing::debug!(
                     "our passes over copies in the card's memory per frame: {passes:.0} hash passes over {pieces:.0} pieces after \
-                     ranges were sent up, {compares:.0} compare passes"
+                     ranges were sent up, {compares:.0} compare passes over {groups:.0} pieces"
                 );
             }
         }
@@ -14608,7 +14628,7 @@ impl Meter {
                 let per_frame = |i: usize| card[i] as f64 / frames;
                 tracing::debug!(
                     "host copies in the card's memory: {} copies {} MB, their bytes from before {} MB; per frame: \
-                     {:.1} MB sent up in {:.0} ranges, {:.0} pieces compared on the card, {:.0} of them fetched \
+                     {:.1} MB sent up in {:.0} ranges, {:.0} pieces in declared ranges, {:.0} ranges fetched \
                      ({:.1} MB) with {:.1} more waits for the card ({:.1} ms)",
                     card[7],
                     card[8] >> 20,

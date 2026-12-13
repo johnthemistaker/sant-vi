@@ -848,6 +848,45 @@ impl Shader {
         self.op(block, "discard", Attr::NoUnwind, self.t.void, 82, &[kill]);
     }
 
+    /// Keep the original lowering for signatures outside the validator's
+    /// output budget and for mixed interpolation on one packed input row.
+    /// Do not shrink output counts or rewrite semantics to make them fit.
+    pub(super) fn legacy_signature(&self) -> bool {
+        use super::container::{MESH_OUTPUT_LIMIT, mesh_output_bytes};
+        if let Some(mesh) = self.mesh {
+            return mesh_output_bytes(&self.outputs, &self.prims, mesh.max_vertices, mesh.max_primitives)
+                > MESH_OUTPUT_LIMIT;
+        }
+        self.pixel && self.inputs.iter().enumerate().any(|(i, a)| {
+            a.row.is_some() && self.inputs[..i].iter().any(|b| a.row == b.row && a.interp != b.interp)
+        })
+    }
+
+    /// A one-dimensional group of independent lanes can run in 32-thread
+    /// slices. Keep the original output limits and all per-lane work.
+    pub(super) fn try_fold_mesh_wave32(&mut self) -> bool {
+        let (Some(mesh), Some([threads @ (64 | 96 | 128), 1, 1])) = (self.mesh, self.threads) else {
+            return false;
+        };
+        if self.pixel
+            || self.geometry.is_some()
+            || self.legacy_signature()
+            || mesh.topology != 2
+            || self.lds_dwords != 0
+            || self.lds.is_some()
+            || self.ordered_views
+            || self.wave_size.is_some_and(|w| w != 32)
+            || !super::host_uses_wave32()
+        {
+            return false;
+        }
+        if !self.m.fold_mesh_wave32(threads / 32, self.t.i32, mesh) {
+            return false;
+        }
+        self.threads = Some([32, 1, 1]);
+        true
+    }
+
     /// The finished container.
     pub fn finish(mut self) -> Vec<u8> {
         let ud_size = (self.user_data * 4).next_multiple_of(16);
@@ -885,6 +924,12 @@ impl Shader {
             }
             if used.wave_ops {
                 self.flags |= flags::WAVE_OPS;
+            }
+        }
+        // Inspect the live program, before DXIL metadata and PSV0 record its group size.
+        if passes & super::bitcode::opt::FOLD != 0 {
+            if self.try_fold_mesh_wave32() {
+                super::FOLDED_MESH.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
             }
         }
         let mut resources = None;

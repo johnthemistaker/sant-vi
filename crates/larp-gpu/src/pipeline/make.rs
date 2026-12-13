@@ -2693,6 +2693,7 @@ fn workers() -> bool {
             let i = started;
             WORKERS.fetch_add(1, Ordering::Relaxed);
             let spawned = std::thread::Builder::new()
+                .stack_size(8 << 20)
                 .name(format!("larp-pipelines-{i}"))
                 .spawn(move || {
                     let _handle_guard = WorkerHandleGuard::register(i);

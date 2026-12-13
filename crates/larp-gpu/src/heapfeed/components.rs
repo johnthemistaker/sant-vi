@@ -1,12 +1,5 @@
 //! Keep exact chronological conflict boundaries without rescanning transitive overlaps.
 use super::ShardedSmallWrite as Write;
-use std::sync::OnceLock;
-
-pub(super) fn enabled() -> bool {
-    static ON: OnceLock<bool> = OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("LARP_S3_FEED_INDEX").is_some_and(|v| v == "1"))
-}
-
 #[derive(Default)]
 struct Component {
     begin: u64,

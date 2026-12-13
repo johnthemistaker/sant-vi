@@ -879,7 +879,7 @@ fn sync_covers(a: u32, b: u32) -> bool {
 fn access_covers(a: u32, b: u32) -> bool {
     a == b
         || (a == ACCESS_COMMON && b != ACCESS_NO_ACCESS)
-        || (a != ACCESS_NO_ACCESS && b != ACCESS_NO_ACCESS && a & b == b)
+        || (b != ACCESS_COMMON && a != ACCESS_NO_ACCESS && b != ACCESS_NO_ACCESS && a & b == b)
 }
 
 /// The union of two access masks for a merged barrier, or `None` when
@@ -927,27 +927,36 @@ fn dedup_globals(kept: &mut Vec<Global>) {
 /// either step. When it is off, only the exact-duplicate removal and
 /// `FULL` collapse below run.
 fn dedup_globals_with(kept: &mut Vec<Global>, merge_enabled: bool) {
-    if merge_enabled && kept.len() > 1 {
-        if kept.contains(&FULL) {
-            // `FULL` covers every non-split entry; split halves keep
-            // their pairing beside it.
-            let splits: Vec<Global> = kept.iter().copied().filter(|&g| has_split(g)).collect();
-            kept.clear();
-            kept.push(FULL);
-            kept.extend(splits);
-            return;
-        }
+    if kept.len() < 2 {
+        return;
+    }
+    if kept.contains(&FULL) {
+        // Even with merging disabled, never orphan a split half or discard
+        // a NO_ACCESS side. Compact in order, without allocating at a draw.
+        let mut seen_full = false;
+        kept.retain(|&g| {
+            if g == FULL {
+                !std::mem::replace(&mut seen_full, true)
+            } else {
+                has_split(g) || g.access.contains(&ACCESS_NO_ACCESS)
+            }
+        });
+        return;
+    }
+    if merge_enabled {
         // 1. Merge entries with identical sync masks when neither uses
         //    `NO_ACCESS` and the combined access pair still satisfies
         //    `Global::global_takes()`.
-        let mut merged: Vec<Global> = Vec::with_capacity(kept.len());
-        for &g in kept.iter() {
+        let mut count = 0;
+        for read in 0..kept.len() {
+            let g = kept[read];
             if has_split(g) {
-                merged.push(g);
+                kept[count] = g;
+                count += 1;
                 continue;
             }
             let mut combined = false;
-            for prev in &mut merged {
+            for prev in &mut kept[..count] {
                 if has_split(*prev) {
                     continue;
                 }
@@ -964,42 +973,40 @@ fn dedup_globals_with(kept: &mut Vec<Global>, merge_enabled: bool) {
                 }
             }
             if !combined {
-                merged.push(g);
+                kept[count] = g;
+                count += 1;
             }
         }
         // 2. Drop entries covered on both sync and both access slots by
         //    another entry in the same call (exact duplicates keep the
         //    first). Split entries are neither dropped nor coverers.
-        kept.clear();
-        for (i, &g) in merged.iter().enumerate() {
-            let covered = !has_split(g)
-                && merged.iter().enumerate().any(|(j, &other)| {
-                    i != j
-                        && !(g == other && i < j)
-                        && !has_split(other)
-                        && sync_covers(other.sync[0], g.sync[0])
-                        && sync_covers(other.sync[1], g.sync[1])
-                        && access_covers(other.access[0], g.access[0])
-                        && access_covers(other.access[1], g.access[1])
-                });
+        kept.truncate(count);
+        // Only strict supersets or *earlier* equivalent masks can win.
+        // DRAW and DRAW|PIXEL, for example, describe the same scope.
+        // A removed coverer can itself be replaced transitively.
+        let covers = |a: Global, b: Global| {
+            sync_covers(a.sync[0], b.sync[0]) && sync_covers(a.sync[1], b.sync[1])
+                && access_covers(a.access[0], b.access[0]) && access_covers(a.access[1], b.access[1])
+        };
+        let mut write = 0;
+        for i in 0..count {
+            let g = kept[i];
+            let covered = !has_split(g) && (0..write).chain(i + 1..count).any(|j| {
+                let other = kept[j];
+                !has_split(other) && covers(other, g) && (j < i || !covers(g, other))
+            });
             if !covered {
-                kept.push(g);
+                kept[write] = g;
+                write += 1;
             }
         }
-        return;
-    }
-    if kept.len() <= 1 {
-        return;
-    }
-    if kept.contains(&FULL) {
-        kept.clear();
-        kept.push(FULL);
+        kept.truncate(write);
         return;
     }
     let mut write = 0;
     for read in 0..kept.len() {
         let g = kept[read];
-        if !kept[..write].contains(&g) {
+        if has_split(kept[read]) || !kept[..write].contains(&g) {
             kept[write] = g;
             write += 1;
         }
@@ -2324,6 +2331,41 @@ mod tests {
         let mut full_with_split = vec![narrow, FULL, split_a];
         dedup_globals_with(&mut full_with_split, true);
         assert_eq!(full_with_split, vec![FULL, split_a]);
+    }
+
+    #[test]
+    fn next_barriers_keep_a_representative_for_every_input() {
+        assert!(!access_covers(ACCESS_SHADER_RESOURCE, ACCESS_COMMON));
+        let syncs = [SYNC_DRAW, SYNC_DRAW | SYNC_PIXEL_SHADING, SYNC_PIXEL_SHADING,
+                     SYNC_ALL, SYNC_ALL | SYNC_DRAW, SYNC_ALL_SHADING, SYNC_ALL_SHADING | SYNC_VERTEX_SHADING];
+        let accesses = [ACCESS_SHADER_RESOURCE, ACCESS_COMMON, ACCESS_UNORDERED_ACCESS];
+        let mut cases = vec![];
+        for sync in syncs {
+            for a in accesses {
+                cases.push(Global { sync: [sync; 2], access: [a; 2] });
+            }
+        }
+        for &a in &cases {
+            for &b in &cases {
+                for &c in &cases {
+                    let mut got = vec![a,b,c];
+                    dedup_globals_with(&mut got, true);
+                    for input in [a,b,c] {
+                        assert!(got.iter().any(|output| (0..2).all(|i|
+                            sync_covers(output.sync[i], input.sync[i]) &&
+                            (output.access[i] == 0 || (input.access[i] != 0 &&
+                             output.access[i] & input.access[i] == input.access[i]))
+                        )), "{input:?} lost in {got:?}");
+                    }
+                }
+            }
+        }
+        let split = Global { sync: [SYNC_SPLIT, SYNC_PIXEL_SHADING], access: [ACCESS_SHADER_RESOURCE; 2] };
+        for on in [true, false] {
+            let mut halves = vec![split, FULL, split, FULL];
+            dedup_globals_with(&mut halves, on);
+            assert_eq!(halves, [split, FULL, split]);
+        }
     }
 
     #[test]

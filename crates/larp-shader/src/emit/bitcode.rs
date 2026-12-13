@@ -8,6 +8,7 @@
 use std::collections::{HashMap, HashSet};
 use std::hash::{BuildHasherDefault, Hasher};
 
+mod mesh_wave32;
 pub mod opt;
 mod pairs;
 

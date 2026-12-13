@@ -149,9 +149,29 @@ fn prune(p: &mut Paging, retired: &mut Vec<ID3D12Resource>) {
 /// The lists must be closed, valid for this queue, and their resources
 /// kept alive until the GPU completes the batch.
 pub(crate) unsafe fn execute(queue: &ID3D12CommandQueue, lists: &[Option<ID3D12CommandList>]) {
+    // SAFETY: same contract as this entry point.
+    unsafe { submit::<true>(queue, lists) };
+}
+
+/// Only for Host::copy_send. This queue list is reset before use and contains
+/// exclusively CopyBufferRegion commands. Pending entries are *committed*
+/// read-only textures, never placed aliases, heaps or buffers (resource.rs).
+/// No paging wait is recorded on behalf of a buffer-only list. A later
+/// texture user on this same queue must still go through execute().
+///
+/// # Safety
+/// Same as execute(), and neither operand can be a texture.
+pub(crate) unsafe fn execute_buffer_copies(queue: &ID3D12CommandQueue, lists: &[Option<ID3D12CommandList>]) {
+    // SAFETY: the caller guarantees buffer-only operands.
+    unsafe { submit::<false>(queue, lists) };
+}
+
+unsafe fn submit<const TEXTURES: bool>(queue: &ID3D12CommandQueue, lists: &[Option<ID3D12CommandList>]) {
     #[cfg(feature = "s03a")]
     let _at = crate::probe::now();
-    gate(queue);
+    if TEXTURES {
+        gate(queue);
+    }
     #[cfg(feature = "s03a")]
     let _sent = crate::probe::now();
     // SAFETY: the caller meets ExecuteCommandLists' requirements.
