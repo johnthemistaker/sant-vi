@@ -1,0 +1,34 @@
+2026-11-28T12:29:28.5786552Z início: C:\Games\VIctory-NVIDIA\2026.11.28.01\custom-f0b9876\victory.exe play --series-s --dlss balanced --no-framegen-ready --set VICTORY_FRAMEGEN=0 --set VICTORY_FRAMEGEN_X=0 --set VICTORY_MFG_UNLOCKER=0 --set VICTORY_WARMUP_RESTART=0 --set VICTORY_CARD_BUFFERS_MIN_KB=0 D:\ReC\gta-6\GTA6.Xbox.v1.0.2.1\game_scarlett_master.exe
+2026-11-28T12:29:28.5851556Z binário SHA-256: EB59838E6657099A1380AD75F0C5239ACCBA7EC876B93AD02EC102817FEB00E5
+2026-11-28T12:29:34.1146412Z log: C:\ReC-relatorios\auto\er2-orbita-min0\home\logs\victory-nvidia-play-20261128-122932-19452.log
+2026-11-28T12:30:10.7429655Z captura titulo: PID=19452, HWND=2884848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T12:30:10.7529958Z tecla Enter 0.2
+2026-11-28T12:31:02.2003892Z cena 3D (draws 10618, fila 0)
+2026-11-28T12:31:02.2174473Z fila zerada (0): medição começa
+2026-11-28T12:31:02.3006597Z janela principal: handle=2884848 título='VIctory | VIctory-NVIDIA 5 fps 206.3 ms/frame 11231 draws/frame'
+2026-11-28T12:31:38.5655073Z captura orbita-inicio: PID=19452, HWND=2884848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=PrintWindow
+2026-11-28T12:31:42.3719994Z tecla L 1.5
+2026-11-28T12:31:47.0343854Z captura orbita-01: PID=19452, HWND=2884848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=PrintWindow
+2026-11-28T12:31:48.9682625Z tecla L 1.5
+2026-11-28T12:31:52.9208796Z captura orbita-02: PID=19452, HWND=2884848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T12:31:52.9300273Z tecla L 1.5
+2026-11-28T12:31:56.9091075Z captura orbita-03: PID=19452, HWND=2884848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T12:31:58.7765268Z tecla L 1.5
+2026-11-28T12:32:02.8297774Z captura orbita-04: PID=19452, HWND=2884848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T12:32:02.8398324Z tecla L 1.5
+2026-11-28T12:32:06.7313322Z captura orbita-05: PID=19452, HWND=2884848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T12:32:08.7692906Z tecla L 1.5
+2026-11-28T12:32:12.8935082Z captura orbita-06: PID=19452, HWND=2884848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T12:32:12.9020511Z tecla L 1.5
+2026-11-28T12:32:16.9906814Z captura orbita-07: PID=19452, HWND=2884848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T12:32:19.0382571Z tecla L 1.5
+2026-11-28T12:32:22.9906347Z captura orbita-08: PID=19452, HWND=2884848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T12:32:23.0567427Z tecla L 1.5
+2026-11-28T12:32:26.9975090Z captura orbita-09: PID=19452, HWND=2884848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T12:32:28.9455528Z tecla L 1.5
+2026-11-28T12:32:33.0784486Z captura orbita-10: PID=19452, HWND=2884848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T12:32:33.0971110Z tecla L 1.5
+2026-11-28T12:32:37.0863997Z captura orbita-11: PID=19452, HWND=2884848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T12:32:39.1395781Z captura medicao-fim: PID=19452, HWND=2884848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T12:32:49.0973001Z fechando a janela
+2026-11-28T12:33:09.1067605Z encerrando o processo

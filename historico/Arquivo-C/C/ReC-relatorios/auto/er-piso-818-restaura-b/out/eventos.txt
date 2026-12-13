@@ -1,0 +1,14 @@
+2026-11-28T10:48:50.8230900Z início: C:\Games\VIctory-NVIDIA\2026.11.28.01\pr818\victory.exe play --series-s --dlss balanced --no-framegen-ready --set VICTORY_FRAMEGEN=0 --set VICTORY_FRAMEGEN_X=0 --set VICTORY_MFG_UNLOCKER=0 --set VICTORY_WARMUP_RESTART=0 --set VICTORY_LEAVE_OUT=02384a60fda6f2d0,731a39171b568298 --set VICTORY_AMBIENT_REFLECT_IN=CS_TemporalResolve2_Opaque,CS_TemporalResolve1_Alpha --set VICTORY_AMBIENT_REFLECT=0 D:\ReC\gta-6\GTA6.Xbox.v1.0.2.1\game_scarlett_master.exe
+2026-11-28T10:48:50.8298967Z binário SHA-256: B534671243C698572D4BD71E5E94E2A54D6CFA3AADA679E3A2480FAB709B428C
+2026-11-28T10:48:56.5044003Z log: C:\ReC-relatorios\auto\er-piso-818-restaura-b\home\logs\victory-nvidia-play-20261128-104855-13172.log
+2026-11-28T10:49:32.2728487Z captura titulo falhou: o Windows não trouxe o jogo ao primeiro plano
+2026-11-28T10:49:32.2774534Z tecla Enter 0.2
+2026-11-28T10:50:24.2692128Z cena 3D (draws 2854, fila 0)
+2026-11-28T10:50:24.2800615Z fila zerada (0): medição começa
+2026-11-28T10:50:24.4893406Z janela principal: handle=2950334 título='VIctory | VIctory-NVIDIA 2 fps 554.2 ms/frame 2854 draws/frame'
+2026-11-28T10:50:45.8825510Z captura parado-20 falhou: o Windows não trouxe o jogo ao primeiro plano
+2026-11-28T10:51:00.4301653Z captura parado-35 falhou: o Windows não trouxe o jogo ao primeiro plano
+2026-11-28T10:51:15.4405482Z captura medicao-fim falhou: o Windows não trouxe o jogo ao primeiro plano
+2026-11-28T10:51:19.9406233Z captura parado-55 falhou: o Windows não trouxe o jogo ao primeiro plano
+2026-11-28T10:51:25.8107503Z fechando a janela
+2026-11-28T10:51:45.8316629Z encerrando o processo

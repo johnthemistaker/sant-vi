@@ -1,0 +1,98 @@
+C:\Users\joaop\Projetos\CNF-v1.2.3-agua\medicoes\agua-20261207-170624-rec4-quality\captura\record-toggle-5662
+frame  pass/execution and index lines  violet in>out (lost,new)  A=max in violet
+5663 5772/41593 L155:  663> 627 ( 36,  0)   663/ 663
+5663 731a/41580 L174:  623> 615 (  8,  0)     6/ 623
+Execution order (submission/list, event, index line):
+  0d95 25405/22 e41596 L68
+  982f 25406/6 e41592 L122
+  5772 25406/7 e41593 L155
+  731a 25406/25 e41580 L174
+Same title/host resource and crop: ('0x21dcafc54d0', '0x2203f0e4960'), 320,216,704,288, L102/L166
+0d95 copy refusals: {"refused the frame's copies were at the cap": 12}
+  pixel t0+61 srv (74, 'same-as exec 41593 place compute t0+23 srv') 1280x45x1
+  pixel t1+9 srv (100, "refused the frame's copies were at the cap") 640x360x1
+  pixel t1+10 srv (101, "refused the frame's copies were at the cap") 160x90x13
+982f outputs and 5772 inputs, matched by title/host IDs:
+  L144 compute t1+17 uav format 24 480x272x1; consumer: []
+  L145 compute t1+18 uav format 42 480x272x1; consumer: []
+    RGB9E5 view maxima [0.08789062 0.24609375 0.6953125 ], violet rule 0
+  L146 compute t1+19 uav format 42 480x272x1; consumer: ['compute t1+2 srv']
+    RGB9E5 view maxima [21.25  24.75  36.125], violet rule 0
+  L147 compute t1+20 uav format 24 480x272x1; consumer: []
+  L148 compute t1+23 uav format 42 480x272x1; consumer: []
+    RGB9E5 view maxima [21.25  24.625 36.125], violet rule 0
+  L149 compute t1+25 uav format 24 480x272x1; consumer: ['compute t1+3 srv']
+  (652,435) [ 7.5039062 13.7578125 20.953125  20.953125 ] z2=0.000595822232 mask=0xffff, water=1
+  (652,436) [ 6.8515625 13.125     25.15625   25.15625  ] z2=0.000601244741 mask=0xffff, water=1
+  (652,437) [ 6.4921875 11.8125    57.8125    57.8125   ] z2=0.00060675398 mask=0xffff, water=1
+  (653,437) [0.24816895 0.32763672 0.3154297  1.1601562 ] z2=0 mask=0x0000, water=0
+  (652,438) [ 6.3164062 11.7578125 52.96875   52.96875  ] z2=0.00061267073 mask=0xffff, water=1
+  (652,439) [ 7.0859375 13.265625  22.859375  22.859375 ] z2=0.000618305698 mask=0xffff, water=1
+  f5663-e41596-c3-card.bin: dimension/reciprocal float matches: [('0x150', '640'), ('0x154', '640'), ('0x158', '0.00156250002'), ('0x15c', '0.00156250002'), ('0x170', '640'), ('0x178', '0.00156250002')]
+    c3 fields 0x150..0x178: [('0x150', '640'), ('0x154', '640'), ('0x158', '0.00156250002'), ('0x15c', '0.00156250002'), ('0x160', '320'), ('0x164', '320'), ('0x168', '0.00312500005'), ('0x16c', '0.00312500005'), ('0x170', '640'), ('0x174', '2560'), ('0x178', '0.00156250002')]
+  f5663-e41596-c4-card.bin: dimension/reciprocal float matches: []
+    jitter fields 0x60 and 0x140: (3.048516737180762e-05, -0.0007760028238408267) (3.048516737180762e-05, -0.0007760028238408267)
+5664 5772/41660 L327:  673> 615 ( 58,  0)   673/ 673
+5664 731a/41643 L346:  610> 598 ( 12,  0)     5/ 610
+5665 5772/41726 L498:  728> 670 ( 58,  0)   728/ 728
+5665 731a/41713 L517:  667> 648 ( 19,  0)     9/ 667
+5666 5772/41792 L669:  651> 612 ( 39,  0)   651/ 651
+5666 731a/41774 L688:  605> 595 ( 10,  0)     8/ 605
+5667 5772/41859 L841:  589> 560 ( 29,  0)   589/ 589
+5667 731a/41837 L860:  556> 549 (  7,  0)    12/ 556
+5668 5772/41926 L1013:  633> 593 ( 40,  0)   633/ 633
+5668 731a/41904 L1032:  593> 582 ( 11,  0)     8/ 593
+5669 5772/41994 L1185:  718> 677 ( 41,  0)   718/ 718
+5669 731a/41970 L1204:  672> 663 (  9,  0)    11/ 672
+5670 5772/42060 L1357:  708> 664 ( 44,  0)   708/ 708
+5670 731a/42043 L1376:  661> 655 (  6,  0)     7/ 661
+5671 5772/42127 L1529:  634> 585 ( 49,  0)   634/ 634
+5671 731a/42114 L1548:  580> 573 (  7,  0)     3/ 580
+5672 5772/42194 L1701:  663> 615 ( 48,  0)   663/ 663
+5672 731a/42171 L1720:  607> 597 ( 10,  0)     2/ 607
+C:\Users\joaop\Projetos\CNF-v1.2.3-agua\medicoes\agua-20261207-170953-rec4-balanced\captura\record-toggle-6166
+frame  pass/execution and index lines  violet in>out (lost,new)  A=max in violet
+6167 5772/63703 L153:    3>   3 (  0,  0)     0/   3
+6167 731a/63678 L172:    3>   2 (  1,  0)     0/   3
+Execution order (submission/list, event, index line):
+  0d95 29355/22 e63704 L66
+  982f 29356/6 e63700 L120
+  5772 29356/7 e63703 L153
+  731a 29356/25 e63678 L172
+Same title/host resource and crop: ('0x26cac69ce20', '0x27070bb5dc0'), 280,187,616,250, L100/L164
+0d95 copy refusals: {"refused the frame's copies were at the cap": 12}
+  pixel t0+61 srv (72, 'same-as exec 63703 place compute t0+23 srv') 1120x39x1
+  pixel t1+9 srv (98, "refused the frame's copies were at the cap") 560x312x1
+  pixel t1+10 srv (99, "refused the frame's copies were at the cap") 140x78x13
+982f outputs and 5772 inputs, matched by title/host IDs:
+  L142 compute t1+17 uav format 24 420x236x1; consumer: []
+  L143 compute t1+18 uav format 42 420x236x1; consumer: []
+    RGB9E5 view maxima [0.08398438 0.23242188 0.6640625 ], violet rule 0
+  L144 compute t1+19 uav format 42 420x236x1; consumer: ['compute t1+2 srv']
+    RGB9E5 view maxima [19.25  24.75  36.375], violet rule 0
+  L145 compute t1+20 uav format 24 420x236x1; consumer: []
+  L146 compute t1+23 uav format 42 420x236x1; consumer: []
+    RGB9E5 view maxima [19.25  24.5   36.375], violet rule 0
+  L147 compute t1+25 uav format 24 420x236x1; consumer: ['compute t1+3 srv']
+  f6167-e63704-c3-card.bin: dimension/reciprocal float matches: []
+    c3 fields 0x150..0x178: [('0x150', '640'), ('0x154', '640'), ('0x158', '0.00156250002'), ('0x15c', '0.00156250002'), ('0x160', '320'), ('0x164', '320'), ('0x168', '0.00312500005'), ('0x16c', '0.00312500005'), ('0x170', '640'), ('0x174', '2560'), ('0x178', '0.00156250002')]
+  f6167-e63704-c4-card.bin: dimension/reciprocal float matches: []
+    jitter fields 0x60 and 0x140: (-0.0002983570157084614, 0.00100229331292212) (-0.0002983570157084614, 0.00100229331292212)
+6168 5772/63768 L325:    1>   1 (  0,  0)     0/   1
+6168 731a/63746 L344:    1>   1 (  0,  0)     0/   1
+6169 5772/63835 L497:    0>   0 (  0,  0)     0/   0
+6169 731a/63818 L516:    0>   0 (  0,  0)     0/   0
+6170 5772/63904 L669:    3>   3 (  0,  0)     0/   3
+6170 731a/63885 L688:    3>   0 (  3,  0)     0/   3
+6171 5772/63969 L841:    0>   0 (  0,  0)     0/   0
+6171 731a/63952 L860:    0>   0 (  0,  0)     0/   0
+6172 5772/64039 L1016:    1>   1 (  0,  0)     0/   1
+6172 731a/64021 L1035:    1>   0 (  1,  0)     0/   1
+6173 5772/64112 L1194:    0>   0 (  0,  0)     0/   0
+6173 731a/64090 L1213:    0>   0 (  0,  0)     0/   0
+6174 5772/64185 L1372:    1>   1 (  0,  0)     0/   1
+6174 731a/64161 L1391:    1>   0 (  1,  0)     0/   1
+6175 5772/64260 L1550:    0>   1 (  0,  1)     0/   0
+6175 731a/64246 L1569:    1>   0 (  1,  0)     0/   1
+6176 5772/64328 L1725:    2>   2 (  0,  0)     0/   2
+6176 731a/64311 L1744:    2>   2 (  0,  0)     0/   2

@@ -1,0 +1,10 @@
+D:\ReC\Vice-Tay-data\bench\supervisao-20261127\nvidia-5-custom-v2-20261127\checkpoint-local\6871d6e4b3ac9a10.cdxil@0x0 #6871d6e4b3ac9a10: no parsable DXIL program, native Cs 44800 B
+containers found       1 (in 1 files)
+  with DXIL part       1
+  with LLVM bitcode    0
+  PC-standard layout   0
+  XDAT prefix          0
+  xbop trailer         0
+  with native code     1
+    Cs                 1
+  decoded programs     1 (7805 instructions)

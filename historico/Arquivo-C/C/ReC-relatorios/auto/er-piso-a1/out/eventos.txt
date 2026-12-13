@@ -1,0 +1,12 @@
+2026-11-28T09:46:13.0735020Z início: C:\Games\VIctory-NVIDIA\2026.11.28.01\custom-f0b9876\victory.exe play --series-s --dlss balanced --no-framegen-ready --set VICTORY_FRAMEGEN=0 --set VICTORY_FRAMEGEN_X=0 --set VICTORY_MFG_UNLOCKER=0 --set VICTORY_WARMUP_RESTART=0 --set VICTORY_LEAVE_OUT=02384a60fda6f2d0,731a39171b568298 D:\ReC\gta-6\GTA6.Xbox.v1.0.2.1\game_scarlett_master.exe
+2026-11-28T09:46:13.0786317Z binário SHA-256: EB59838E6657099A1380AD75F0C5239ACCBA7EC876B93AD02EC102817FEB00E5
+2026-11-28T09:46:18.6177665Z log: C:\ReC-relatorios\auto\er-piso-a1\home\logs\victory-nvidia-play-20261128-094617-18540.log
+2026-11-28T09:46:54.9893829Z captura titulo falhou: área cliente fora do monitor: {X=8,Y=31,Width=1920,Height=1061}
+2026-11-28T09:46:54.9946453Z tecla Enter 0.2
+2026-11-28T09:47:54.1000043Z cena 3D (draws 10794, fila 0)
+2026-11-28T09:47:54.1121247Z fila zerada (0): medição começa
+2026-11-28T09:47:54.1865903Z janela principal: handle=162007402 título='VIctory | VIctory-NVIDIA 10 fps 98.8 ms/frame 10794 draws/frame'
+2026-11-28T09:48:14.1425324Z captura c0-parado falhou: área cliente fora do monitor: {X=8,Y=31,Width=1920,Height=1061}
+2026-11-28T09:48:29.1585259Z captura medicao-fim falhou: área cliente fora do monitor: {X=8,Y=31,Width=1920,Height=1061}
+2026-11-28T09:48:41.5218854Z fechando a janela
+2026-11-28T09:49:01.9715323Z encerrando o processo

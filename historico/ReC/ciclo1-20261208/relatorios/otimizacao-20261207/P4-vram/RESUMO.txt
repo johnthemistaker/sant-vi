@@ -1,0 +1,22 @@
+P4 · LarpCity v1.2.4 · RTX 5060 Ti 8 GB · cidade, 1440p Q, FG 3×, DXR
+Worktree P4-vram/wt, branch local/otim-p4, HEAD 101b539 sobre 3171927.
+Patches locais e independentes em execução. Controles abaixo desligados por padrão.
+
+0001 de841e0  LARP_VRAM_DETAIL=1       0 MiB. Separa spares, mips, janelas, slabs e saldo.
+0002 194a77d  LARP_TRIM_CARD_SPARES=1  0/128 MiB sem tiles separados. Até 256 com dois spares.
+0003 cebf27b  LARP_TIGHT_OWNED_SLABS=1  48 MiB a menos no teto de folga. Descontar os committed.
+0004 101b539  LARP_COPY_WINDOW_MB=384  Exemplo: 512−384=128 MiB locais, com custo em RAM/PCIe.
+Mips existentes: testar 128 MiB se o log mostrar cache acima disso; pode aumentar pop-in.
+
+Auto 2374,3 MiB: 883 MiB de folga DXGI mínima amostrada, pool cheio.
+2800 MiB: 208 MiB de folga. Precisa recuperar 192 MiB líquidos para atingir 400.
+3200 MiB: 77 MiB de folga, pico local de 6983, pool 3199,9/3200, nenhuma recusa de arena.
+3200 MiB: 12,26 M recusas/61 s e 5,78 M/60 s. Precisa recuperar 323 MiB para atingir 400.
+A/B inicial em 2374 explícito, mesma rota, uma variável por vez. 2600 é o primeiro degrau sugerido.
+Medir 2800/3000 após recuperar folga. O custo líquido dos patches ainda é desconhecido.
+Keep × scale no mesmo teto. Keep alivia o limite por categoria e preserva o limite global.
+Acompanhar folga DXGI, NON_LOCAL, PCIe RX, p99, camisa/mips em movimento e retorno à zona.
+
+Parser rustfmt, diff --check e reprodução da árvore pelos quatro patches passaram.
+Compilação, teste unitário e execução do jogo ficam na fila do coordenador.
+

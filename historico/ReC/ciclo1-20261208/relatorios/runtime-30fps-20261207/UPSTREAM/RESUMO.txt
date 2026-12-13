@@ -1,0 +1,18 @@
+UPSTREAM — 08/12/2026 | v1.2.6-rc.1 / 6e1c82a | RTX 5060 Ti 8 GB
+P0 #2335: testar contadores de RT em VRAM DEFAULT, cache preservado.
+Autor mediu fila gráfica 40,20 → 35,59 ms em 5070 Ti; confirmar nosso passe.
+P0 #3326: enviar grupos de listas conforme ficam prontos. A/B isolado primeiro.
+P0 #2253: começar as cópias cedo. Revisar a ordem de fences/sparse na RC.
+P0 #3285: medir pausa no primeiro enchimento e queda longa em passadas distintas.
+#2346: testar orçamento manual e blocos/reclaim em separado, com detalhe fixo.
+#2694: testar se CreateHeap/mips aparecer no pico. #2673: se o pico for PSO.
+#3354 reaplica #484 + #3059; testar HOST_FLOAT com cache isolado e paridade visual.
+#3145 e #3458: priorizar no lote v1.3.0 se os shaders locais exibirem os padrões.
+#3426 ou #3436+#3437: tradução fria mais rápida, com rebuild de cache na janela v1.3.0.
+#2975: async com 5 workers perdeu do padrão 8 em RTX 5080. Validar antes de portar.
+#3318: diagnóstico de rejeições do Streamline (#3280), se a falha aparecer.
+#3281/#2925: crashes ocorrem também com 2.048 MiB de heap; guiar correções pelo DRED.
+INLINE_SMALL_COPIES pertence à v1.2.4-linux e atende UMA; ausente na base NVIDIA.
+v1.3.0 tem milestone aberto e sem data. Medir FG 3× à parte dos FPS renderizados.
+Ver ACHADOS.md para riscos, cache, links, evidência e limites do inventário.
+Pesquisa estática e anônima. Nenhum teste de jogo nesta rodada.

@@ -1,0 +1,489 @@
+﻿=== ALL ops touching MRT0 (0x217cb0e1ef0) between L99990 and L184600 (after tiled lighting) ===
+  L99998: BARRIER texture 0x217cb0e1ef0 sub 4294967295+0 0+0 plane 0+0 sync RENDER_TARGET>ALL_SHADING access RENDER_TARGET>UNORDERED_ACCESS layout 2>3 flags 0x0 -> 0 global, 0 dropped (SyncBefore NONE 0, SyncAfter NONE 0)
+  L100215: BARRIER texture 0x217cb0e1ef0 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>RENDER_TARGET access UNORDERED_ACCESS>RENDER_TARGET layout 3>2 flags 0x0
+  L100257: DRAW_TGT [vertex 1d2c970773ce2183, pixel e070816c3b889df0]
+  L100284: DRAW_TGT [vertex 1d2c970773ce2183, pixel e070816c3b889df0]
+  L100299: DRAW_TGT [vertex 1d2c970773ce2183, pixel e070816c3b889df0]
+  L100324: DRAW_TGT [vertex 1d2c970773ce2183, pixel e070816c3b889df0]
+  L100339: DRAW_TGT [vertex 1d2c970773ce2183, pixel e070816c3b889df0]
+  L100364: DRAW_TGT [vertex 1d2c970773ce2183, pixel e070816c3b889df0]
+  L100379: DRAW_TGT [vertex 1d2c970773ce2183, pixel e070816c3b889df0]
+  L100404: DRAW_TGT [vertex 1d2c970773ce2183, pixel e070816c3b889df0]
+  L100421: DRAW_TGT [vertex 1d2c970773ce2183, pixel e070816c3b889df0]
+  L100446: DRAW_TGT [vertex 1d2c970773ce2183, pixel e070816c3b889df0]
+  L100461: DRAW_TGT [vertex 1d2c970773ce2183, pixel e070816c3b889df0]
+  L100486: DRAW_TGT [vertex 1d2c970773ce2183, pixel e070816c3b889df0]
+  L100534: DRAW_TGT [vertex 5d3a25d932263bb7, pixel c94c4c7b5775cc2b]
+  L100567: DRAW_TGT [vertex 531722868851e35a, pixel 55e52a40b5d79b20]
+  L100600: DRAW_TGT [vertex ea44aeafa5b7e1aa, pixel a885ba5d98ce46bf]
+  L100623: DRAW_TGT [vertex 39936c25c221af47, pixel 1407289e381df336]
+  L100646: DRAW_TGT [vertex 531722868851e35a, pixel 55e52a40b5d79b20]
+  L100669: DRAW_TGT [vertex 5d3a25d932263bb7, pixel c94c4c7b5775cc2b]
+  L100682: DRAW_TGT [vertex 531722868851e35a, pixel 55e52a40b5d79b20]
+  L100705: DRAW_TGT [vertex ea44aeafa5b7e1aa, pixel a885ba5d98ce46bf]
+  L100729: DRAW_TGT [vertex 5661fc67ffeefd94, pixel b611cae927f41d36]
+  L100744: DRAW_TGT [vertex 861bd1a467a31f9b, pixel e63bdd53a9b47da8]
+  L100745: DRAW_TGT [vertex 861bd1a467a31f9b, pixel e63bdd53a9b47da8]
+  L100754: DRAW_TGT [vertex 861bd1a467a31f9b, pixel e63bdd53a9b47da8]
+  L100765: DRAW_TGT [vertex 861bd1a467a31f9b, pixel e63bdd53a9b47da8]
+  L100774: DRAW_TGT [vertex 861bd1a467a31f9b, pixel e63bdd53a9b47da8]
+  L100775: DRAW_TGT [vertex 861bd1a467a31f9b, pixel e63bdd53a9b47da8]
+  L100784: DRAW_TGT [vertex 861bd1a467a31f9b, pixel e63bdd53a9b47da8]
+  L100795: DRAW_TGT [vertex 861bd1a467a31f9b, pixel e63bdd53a9b47da8]
+  L100804: DRAW_TGT [vertex 861bd1a467a31f9b, pixel e63bdd53a9b47da8]
+  L100805: DRAW_TGT [vertex 861bd1a467a31f9b, pixel e63bdd53a9b47da8]
+  L100816: DRAW_TGT [vertex 861bd1a467a31f9b, pixel e63bdd53a9b47da8]
+  L100825: DRAW_TGT [vertex 861bd1a467a31f9b, pixel e63bdd53a9b47da8]
+  L100826: DRAW_TGT [vertex 861bd1a467a31f9b, pixel e63bdd53a9b47da8]
+  L100845: DRAW_TGT [vertex 861bd1a467a31f9b, pixel e63bdd53a9b47da8]
+  L100846: DRAW_TGT [vertex 861bd1a467a31f9b, pixel e63bdd53a9b47da8]
+  L100865: DRAW_TGT [vertex 861bd1a467a31f9b, pixel e63bdd53a9b47da8]
+  L100866: DRAW_TGT [vertex 861bd1a467a31f9b, pixel e63bdd53a9b47da8]
+  L100875: DRAW_TGT [vertex 861bd1a467a31f9b, pixel e63bdd53a9b47da8]
+  L100886: DRAW_TGT [vertex 861bd1a467a31f9b, pixel e63bdd53a9b47da8]
+  L100895: DRAW_TGT [vertex 861bd1a467a31f9b, pixel e63bdd53a9b47da8]
+  L100896: DRAW_TGT [vertex 861bd1a467a31f9b, pixel e63bdd53a9b47da8]
+  L100915: DRAW_TGT [vertex 861bd1a467a31f9b, pixel e63bdd53a9b47da8]
+  L100916: DRAW_TGT [vertex 861bd1a467a31f9b, pixel e63bdd53a9b47da8]
+  L100935: DRAW_TGT [vertex 861bd1a467a31f9b, pixel e63bdd53a9b47da8]
+  L100944: DRAW_TGT [vertex 861bd1a467a31f9b, pixel e63bdd53a9b47da8]
+  L100955: DRAW_TGT [vertex 861bd1a467a31f9b, pixel e63bdd53a9b47da8]
+  L100964: DRAW_TGT [vertex 861bd1a467a31f9b, pixel e63bdd53a9b47da8]
+  L100965: DRAW_TGT [vertex 861bd1a467a31f9b, pixel e63bdd53a9b47da8]
+  L100976: DRAW_TGT [vertex 861bd1a467a31f9b, pixel e63bdd53a9b47da8]
+  L102071: BARRIER texture 0x217cb0e1ef0 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>ALL_SHADING access SHADER_RESOURCE>UNORDERED_ACCESS layout 6>3 flags 0x0
+  L102085: BARRIER texture 0x217cb0e1ef0 sub 4294967295+0 0+0 plane 0+0 sync RENDER_TARGET>ALL_SHADING access RENDER_TARGET>SHADER_RESOURCE layout 2>6 flags 0x0
+  L102089: BARRIER texture 0x217cb0e1ef0 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>RENDER_TARGET access UNORDERED_ACCESS>RENDER_TARGET layout 3>2 flags 0x0
+  L102091: BARRIER texture 0x217cb0e1ef0 sub 4294967295+0 0+0 plane 0+0 sync RENDER_TARGET>ALL_SHADING access RENDER_TARGET>SHADER_RESOURCE layout 2>6 flags 0x0
+  L102095: BARRIER texture 0x217cb0e1ef0 sub 4294967295+0 0+0 plane 0+0 sync RENDER_TARGET>ALL_SHADING access RENDER_TARGET>SHADER_RESOURCE layout 2>6 flags 0x0
+  L154001: DRAW_TGT [vertex 8157a974717876a9, pixel 3ded230430ee2590]
+  L154924: DRAW_TGT [mesh a56a584996afb040, pixel 5630e9f88a7bf24d]
+  L156321: DRAW_TGT [mesh a26422c01dcf5612, pixel 6a3a8d3fe52b4eab]
+  L156399: DRAW_TGT [vertex ed734c953c0eac78, pixel 08b139450415cc8f]
+  L156478: DRAW_TGT [vertex ed734c953c0eac78, pixel 08b139450415cc8f]
+  L156521: DRAW_TGT [vertex ed734c953c0eac78, pixel 08b139450415cc8f]
+  L156652: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L156780: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L156938: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L157084: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L157298: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L157383: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L157489: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L157608: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L157723: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L157850: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L157997: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L158114: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L158271: DRAW_TGT [vertex ed734c953c0eac78, pixel 443721b0c4395ab2]
+  L158404: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L158580: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L158653: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L158819: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L159073: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L159242: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L159368: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L159484: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L159613: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L159732: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L159817: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L159951: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L160704: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L161065: TABLE [('cad2edef5ecea3ba', 'Srv', 's1+32')]
+  L161159: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L161269: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L161387: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L161489: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L161577: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L161692: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L161762: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L161839: DRAW_TGT [vertex ed734c953c0eac78, pixel 443721b0c4395ab2]
+  L162016: DRAW_TGT [vertex ed734c953c0eac78, pixel 443721b0c4395ab2]
+  L162544: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L162686: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L162796: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L163080: TABLE [('f0c91b4d2578f5bf', 'Uav', 's1+56')]
+  L163255: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L163729: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L164050: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L164141: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L164234: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L164344: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L164430: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L164518: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L164835: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L164914: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L165046: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L165116: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L165214: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L165323: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L165451: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L165688: DRAW_TGT [vertex ed734c953c0eac78, pixel 443721b0c4395ab2]
+  L166098: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L166213: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L166493: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L166594: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L166769: DRAW_TGT [mesh 87836f07b3b98e3d, pixel cc6def9058a4bc0a]
+  L167006: DRAW_TGT [mesh 38d7a05a71b688dd, pixel 5277115a95efdb8d]
+  L167085: DRAW_TGT [mesh 38d7a05a71b688dd, pixel 5277115a95efdb8d]
+  L167606: DRAW_TGT [mesh 649aa1b64998a5f2, pixel 5630e9f88a7bf24d]
+  L168035: DRAW_TGT [mesh 87836f07b3b98e3d, pixel cc6def9058a4bc0a]
+  L168387: DRAW_TGT [mesh 38d7a05a71b688dd, pixel 5277115a95efdb8d]
+  L168424: DRAW_TGT [mesh 38d7a05a71b688dd, pixel 5277115a95efdb8d]
+  L168556: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L168657: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L168770: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L168901: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L169034: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L169121: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L169378: DRAW_TGT [mesh 04b9be3756e8f41c, pixel 1af4a50c7fb40c97]
+  L169457: TABLE [('130d3d04172e5456', 'Srv', 's1+96')]
+  L169525: DRAW_TGT [mesh 04b9be3756e8f41c, pixel 1af4a50c7fb40c97]
+  L169660: DRAW_TGT [mesh 649aa1b64998a5f2, pixel 5630e9f88a7bf24d]
+  L170246: DRAW_TGT [mesh 04b9be3756e8f41c, pixel 1af4a50c7fb40c97]
+  L170863: BARRIER texture 0x217cb0e1ef0 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>RENDER_TARGET access SHADER_RESOURCE>RENDER_TARGET layout 6>2 flags 0x0
+  L170944: DRAW_TGT [vertex 24abbd85477b8da6, pixel 2de553a08b3f5873]
+  L170991: DRAW_TGT [vertex 24abbd85477b8da6, pixel c706ecc8ef573459]
+  L171020: DRAW_TGT [vertex 24abbd85477b8da6, pixel 49adec105943fef3]
+  L171057: DRAW_TGT [vertex 24abbd85477b8da6, pixel 4536a8bd77616602]
+  L171215: DRAW_TGT [mesh 7f5b9f2086a43c01, pixel 913193ef9fec8415]
+  L171597: DRAW_TGT [mesh 649aa1b64998a5f2, pixel 5630e9f88a7bf24d]
+  L171682: DRAW_TGT [vertex ed734c953c0eac78, pixel 1fc275e1f758fde5]
+  L172173: DRAW_TGT [mesh 674baed2c9ef9873, pixel 86077023d6c1ec62]
+  L173056: DRAW_TGT [mesh 649aa1b64998a5f2, pixel 5630e9f88a7bf24d]
+  L173343: DRAW_TGT [mesh a56a584996afb040, pixel 5630e9f88a7bf24d]
+  L173541: DRAW_TGT [vertex ed734c953c0eac78, pixel 443721b0c4395ab2]
+  L173949: DRAW_TGT [vertex ed734c953c0eac78, pixel f1406e86aae17e7e]
+  L174021: DRAW_TGT [mesh 87836f07b3b98e3d, pixel cc6def9058a4bc0a]
+  L174068: DRAW_TGT [vertex ed734c953c0eac78, pixel 443721b0c4395ab2]
+  L174271: DRAW_TGT [vertex ed734c953c0eac78, pixel f1406e86aae17e7e]
+  L174348: TABLE [('2da4beb386509b77', 'Srv', 's1+8')]
+  L174859: BARRIER texture 0x217cb0e1ef0 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>RENDER_TARGET access SHADER_RESOURCE>RENDER_TARGET layout 6>2 flags 0x0 -> 0 global, 0 dropped (SyncBefore NONE 0, SyncAfter NONE 0)
+  L174954: TABLE [('c89f7bd38af4f529', 'Srv', 's1+48')]
+  L175096: DRAW_TGT [mesh 8883852463c3c70d, pixel 9ff3db5ab8609686]
+  L175255: DRAW_TGT [mesh 8883852463c3c70d, pixel 9ff3db5ab8609686]
+  L175374: DRAW_TGT [mesh 8883852463c3c70d, pixel 9ff3db5ab8609686]
+  L175460: DRAW_TGT [mesh 8883852463c3c70d, pixel 9ff3db5ab8609686]
+  L175545: DRAW_TGT [mesh 8883852463c3c70d, pixel 9ff3db5ab8609686]
+  L175613: DRAW_TGT [mesh 8883852463c3c70d, pixel 9ff3db5ab8609686]
+  L175688: DRAW_TGT [mesh 43c92378a1d4222d, pixel c720c39d47924869]
+  L175809: DRAW_TGT [mesh 43c92378a1d4222d, pixel c720c39d47924869]
+  L175860: BARRIER texture 0x217cb0e1ef0 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>ALL_SHADING access SHADER_RESOURCE>UNORDERED_ACCESS layout 6>3 flags 0x0
+  L175903: TABLE [('731a39171b568298', 'Uav', 's1+96')]
+  L175944: BARRIER texture 0x217cb0e1ef0 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>ALL_SHADING access UNORDERED_ACCESS>SHADER_RESOURCE layout 3>6 flags 0x0 -> 0 global, 0 dropped (SyncBefore NONE 0, SyncAfter NONE 0)
+  L176043: TABLE [('6800ca4531a415e8', 'Srv', 's0+0')]
+  L176308: DRAW_TGT [mesh 43c92378a1d4222d, pixel c720c39d47924869]
+  L176418: DRAW_TGT [mesh eaf10cec1f79b330, pixel 27f6a504dd2c1b36]
+  L176530: BARRIER texture 0x217cb0e1ef0 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>RENDER_TARGET access SHADER_RESOURCE>RENDER_TARGET layout 6>2 flags 0x0 -> 1 global, 0 dropped (SyncBefore NONE 0, SyncAfter NONE 0)
+  L176605: DRAW_TGT [vertex e732a8b4bea4c0dd, pixel 456f02b52910aabc]
+  L176638: BARRIER texture 0x217cb0e1ef0 sub 4294967295+0 0+0 plane 0+0 sync RENDER_TARGET>ALL_SHADING access RENDER_TARGET>SHADER_RESOURCE layout 2>6 flags 0x0
+  L177693: DRAW_TGT [mesh a56a584996afb040, pixel 5630e9f88a7bf24d]
+  L178978: DRAW_TGT [mesh a26422c01dcf5612, pixel 6a3a8d3fe52b4eab]
+  L179012: DRAW_TGT [vertex ed734c953c0eac78, pixel 08b139450415cc8f]
+  L179026: DRAW_TGT [vertex ed734c953c0eac78, pixel 08b139450415cc8f]
+  L179058: DRAW_TGT [vertex ed734c953c0eac78, pixel 08b139450415cc8f]
+  L179135: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L179212: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L179312: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L179399: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L179495: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L179604: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L179694: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L179771: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L179863: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L179944: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L180015: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L180088: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L180191: DRAW_TGT [vertex ed734c953c0eac78, pixel 443721b0c4395ab2]
+  L180280: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L180347: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L180428: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L180520: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L180596: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L180661: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L180771: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L180876: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L180982: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L181074: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L181173: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L181265: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L181820: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L182086: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L182162: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L182252: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L182320: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L182408: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L182497: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L182562: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L182579: DRAW_TGT [vertex ed734c953c0eac78, pixel 443721b0c4395ab2]
+  L182632: DRAW_TGT [vertex ed734c953c0eac78, pixel 443721b0c4395ab2]
+  L183070: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L183143: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L183237: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L183622: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L183992: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L184143: DRAW_TGT [mesh 3b408d7e675fddc5, pixel c5d4ff74b695d1f2]
+  L184238: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L184300: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L184366: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L184457: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L184530: DRAW_TGT [mesh 8c8f0165ddd5199d, pixel 4cde906781d9b043]
+  L184536: BARRIER texture 0x217cb0e1ef0 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>RENDER_TARGET access UNORDERED_ACCESS>RENDER_TARGET layout 3>2 flags 0x0
+  L184592: DRAW_TGT [vertex 25ebc92075b62822, pixel 1cd9bc634417a981]
+
+=== Who writes/reads t1+9 (0x2181abcdb60, 640x360 f57) ===
+  L94116: 14107 list 0x21408c541e0 dispatch 160x180x1 [compute 34fb51b8a0312e82] | 34fb51b8a0312e82: u4=0xa57200 [heap 338832: null] u5=0x1360800 tables ["34fb51b8a0312e82 Sampler s9+0: ImmediateSampler", "34fb51b8a0312e82 Sampler
+  L94961: BARRIER texture 0x2181abcdb60 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>ALL_SHADING access UNORDERED_ACCESS>SHADER_RESOURCE layout 3>6 flags 0x0
+  L102076: BARRIER texture 0x2181abcdb60 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>ALL_SHADING access SHADER_RESOURCE>UNORDERED_ACCESS layout 6>3 flags 0x0
+  L183910: 27530 list 0x21408d6f1e0 dispatch 160x180x1 [compute 34fb51b8a0312e82] | 34fb51b8a0312e82: u4=0xa56200 [heap 338704: null] u5=0x1480800 tables ["34fb51b8a0312e82 Sampler s9+0: ImmediateSampler", "34fb51b8a0312e82 Sampler
+
+=== Who writes t0+61 (0x21812effae0, 1280x45 f57) ===
+  L49602: 7087 list 0x21408c3a610 dispatch 80x45x1 [compute b233a46eb9e0afed] | b233a46eb9e0afed: u4=0x207df40 tables ["b233a46eb9e0afed Srv s0+8: 1280x720 f42 flags 0x5 of 0x218135ecb00", "b233a46eb9e0afed Uav s0+16: uav texture 
+  L52647: )] u5=0x2079920 tables ["5d113aa6830760b6 Sampler s2+0: ImmediateSampler", "5d113aa6830760b6 Sampler s17+0: ImmediateSampler", "5d113aa6830760b6 Srv s0+192: placed uav=false dim 1 2048x1 f0 layout 0x1 at 0x1571dca00", "5
+  L52972: )] u9=0x2079320 tables ["a200eee5c17e3d39 Cbv s0+1424: Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]", "a200eee5c17e3d39 Srv s1+0: buffer Some((6167003136, 235520))", "a200eee5c17e3d39 Srv s1+8: placed u
+  L53061: )] u9=0x2079320 tables ["11ecd5ec8032a477 Cbv s0+1424: Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]", "11ecd5ec8032a477 Srv s1+0: buffer Some((6167003136, 235520))", "11ecd5ec8032a477 Srv s1+8: placed u
+  L53135: )] u9=0x2079320 tables ["221ceb385ecf49e4 Cbv s0+1424: Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]", "221ceb385ecf49e4 Srv s1+0: buffer Some((6167003136, 235520))", "221ceb385ecf49e4 Srv s1+8: placed u
+  L53200: )] u9=0x2079320 tables ["2298b7d0500f8f34 Cbv s0+1424: Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]", "2298b7d0500f8f34 Srv s1+0: buffer Some((6167003136, 235520))", "2298b7d0500f8f34 Srv s1+8: placed u
+  L53389: )] u9=0x2079320 tables ["9e35c87f4456a2ab Cbv s0+1424: Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]", "9e35c87f4456a2ab Srv s1+0: buffer Some((6167003136, 235520))", "9e35c87f4456a2ab Srv s1+8: placed u
+  L53503: )] u9=0x2079320 tables ["f899698165512557 Cbv s0+1424: Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]", "f899698165512557 Srv s1+0: buffer Some((6167003136, 235520))", "f899698165512557 Srv s1+8: placed u
+  L53568: )] u9=0x2079320 tables ["97f6602ef92f466d Cbv s0+1424: Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]", "97f6602ef92f466d Srv s1+0: buffer Some((6167003136, 235520))", "97f6602ef92f466d Srv s1+8: placed u
+  L53621: )] u9=0x2079320 tables ["158d6b25888affae Cbv s0+1424: Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]", "158d6b25888affae Srv s1+0: buffer Some((6167003136, 235520))", "158d6b25888affae Srv s1+8: placed u
+  L53894: )] u9=0x2079320 tables ["2abade932d4f9953 Cbv s0+1424: Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]", "2abade932d4f9953 Srv s1+0: buffer Some((6167003136, 235520))", "2abade932d4f9953 Srv s1+8: placed u
+  L53973: )] u9=0x2079320 tables ["806c036ec0b35243 Cbv s0+1424: Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]", "806c036ec0b35243 Srv s1+0: buffer Some((6167003136, 235520))", "806c036ec0b35243 Srv s1+8: placed u
+  L54142: )] u9=0x2079320 tables ["f4c8f6469ba0327d Cbv s0+1424: Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]", "f4c8f6469ba0327d Srv s1+0: buffer Some((6167003136, 235520))", "f4c8f6469ba0327d Srv s1+8: placed u
+  L54181: )] u9=0x2079320 tables ["e82f519cb6c7087e Cbv s0+1424: Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]", "e82f519cb6c7087e Srv s1+0: buffer Some((6167003136, 235520))", "e82f519cb6c7087e Srv s1+8: placed u
+  L54371: )] u9=0x2079320 tables ["b16218e640eac9a4 Cbv s0+1424: Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]", "b16218e640eac9a4 Srv s1+0: buffer Some((6167003136, 235520))", "b16218e640eac9a4 Srv s1+8: placed u
+  L54387: )] u9=0x2079320 tables ["8109516ad7f33d9a Cbv s0+1424: Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]", "8109516ad7f33d9a Srv s1+0: buffer Some((6167003136, 235520))", "8109516ad7f33d9a Srv s1+8: placed u
+  L54398: )] u9=0x2079320 tables ["410bf89a9d22f138 Cbv s0+1424: Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]", "410bf89a9d22f138 Srv s1+0: buffer Some((6167003136, 235520))", "410bf89a9d22f138 Srv s1+8: placed u
+  L54450: )] u9=0x2079320 tables ["afa451a901c0aa53 Cbv s0+1424: Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]", "afa451a901c0aa53 Srv s1+0: buffer Some((6167003136, 235520))", "afa451a901c0aa53 Srv s1+8: placed u
+  L54959: )] u9=0x2079320 tables ["6c0acd36608ada2a Cbv s0+1424: Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]", "6c0acd36608ada2a Srv s1+0: buffer Some((6167003136, 235520))", "6c0acd36608ada2a Srv s1+8: placed u
+  L54971: )] u9=0x2079320 tables ["065dde37ff897943 Cbv s0+1424: Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]", "065dde37ff897943 Srv s1+0: buffer Some((6167003136, 235520))", "065dde37ff897943 Srv s1+8: placed u
+  L55023: )] u9=0x2079320 tables ["b481338feee8954a Cbv s0+1424: Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]", "b481338feee8954a Srv s1+0: buffer Some((6167003136, 235520))", "b481338feee8954a Srv s1+8: placed u
+  L55044: )] u9=0x2079320 tables ["c6181160bd6502cd Cbv s0+1424: Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]", "c6181160bd6502cd Srv s1+0: buffer Some((6167003136, 235520))", "c6181160bd6502cd Srv s1+8: placed u
+  L55306: )] u9=0x2079320 tables ["a2907e24f58f7484 Cbv s0+1424: Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]", "a2907e24f58f7484 Srv s1+0: buffer Some((6167003136, 235520))", "a2907e24f58f7484 Srv s1+8: placed u
+  L55481: )] u9=0x2079320 tables ["228f9647f5fd577c Cbv s0+1424: Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]", "228f9647f5fd577c Srv s1+0: buffer Some((6167003136, 235520))", "228f9647f5fd577c Srv s1+8: placed u
+  L55616: )] u9=0x2079320 tables ["cadace78b8d98aa8 Cbv s0+1424: Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]", "cadace78b8d98aa8 Srv s1+0: buffer Some((6167003136, 235520))", "cadace78b8d98aa8 Srv s1+8: placed u
+  L55642: )] u9=0x2079320 tables ["12266b887dfbcfe1 Cbv s0+1424: Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]", "12266b887dfbcfe1 Srv s1+0: buffer Some((6167003136, 235520))", "12266b887dfbcfe1 Srv s1+8: placed u
+  L55877: )] u9=0x2079320 tables ["0cb180e8e0a447f0 Cbv s0+1424: Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]", "0cb180e8e0a447f0 Srv s1+0: buffer Some((6167003136, 235520))", "0cb180e8e0a447f0 Srv s1+8: placed u
+  L55937: )] u9=0x2079320 tables ["fb9d4f23bdffa23f Cbv s0+1424: Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]", "fb9d4f23bdffa23f Srv s1+0: buffer Some((6167003136, 235520))", "fb9d4f23bdffa23f Srv s1+8: placed u
+  L56001: )] u9=0x2079320 tables ["2c5d19c27dc889fd Cbv s0+1424: Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]", "2c5d19c27dc889fd Srv s1+0: buffer Some((6167003136, 235520))", "2c5d19c27dc889fd Srv s1+8: placed u
+  L56052: )] u9=0x2079320 tables ["8c6ebfe018c060bc Cbv s0+1424: Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]", "8c6ebfe018c060bc Srv s1+0: buffer Some((6167003136, 235520))", "8c6ebfe018c060bc Srv s1+8: placed u
+  L56116: )] u9=0x2079320 tables ["b85b3c5df8e6d99f Cbv s0+1424: Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]", "b85b3c5df8e6d99f Srv s1+0: buffer Some((6167003136, 235520))", "b85b3c5df8e6d99f Srv s1+8: placed u
+  L56166: )] u9=0x2079320 tables ["1836ba8ea00c0b69 Cbv s0+1424: Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]", "1836ba8ea00c0b69 Srv s1+0: buffer Some((6167003136, 235520))", "1836ba8ea00c0b69 Srv s1+8: placed u
+  L56226: )] u9=0x2079320 tables ["c8957d6f842a487b Cbv s0+1424: Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]", "c8957d6f842a487b Srv s1+0: buffer Some((6167003136, 235520))", "c8957d6f842a487b Srv s1+8: placed u
+  L56281: )] u9=0x2079320 tables ["81d37a4f438d0a0e Cbv s0+1424: Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]", "81d37a4f438d0a0e Srv s1+0: buffer Some((6167003136, 235520))", "81d37a4f438d0a0e Srv s1+8: placed u
+  L65234: )] u5=0x2063040 u6=0x0 [heap 0: Shader(0, Some([42, 2, 5768, 0, 0, 0, 0, 0, 0, 0]))] tables ["f0c91b4d2578f5bf Sampler s22+0: ImmediateSampler", "f0c91b4d2578f5bf Srv s0+16: placed uav=false dim 1 998400x1 f0 layout 0x1 
+  L65687: 9392 list 0x21408dd6f60 dispatch 5x3x1 [compute b538852f58c99307] | b538852f58c99307: u4=0xa57200 [heap 338832: null] u5=0x2062da0 tables ["b538852f58c99307 Sampler s2+0: ImmediateSampler", "b538852f58c99307 Sampler s20+
+  L65950: 9429 list 0x21408dd6f60 dispatch 920x1x1 [compute 39f0e9aeb156a61c] | 39f0e9aeb156a61c: u4=0xa57200 [heap 338832: null] u5=0x2062aa0 u6=0x0 [heap 0: Shader(0, Some([42, 2, 5768, 0, 0, 0, 0, 0, 0, 0]))] tables ["39f0e9aeb
+  L66809: 9560 list 0x21408dd6f60 indirect kind 2 max 1 at 0x1686aff60 [compute 7168dd781ca7efb9] | 7168dd781ca7efb9: u4=0xa59300 [heap 339096: null] u5=0x2061ec0 u6=0x0 [heap 0: Shader(0, Some([42, 2, 5768, 0, 0, 0, 0, 0, 0, 0]))
+  L70009: )] u5=0x1fd8540 tables ["bad01f53f53248e5 Sampler s3+0: ImmediateSampler", "bad01f53f53248e5 Srv s0+32: buffer Some((6237191680, 58368))", "bad01f53f53248e5 Srv s0+96: buffer Some((5894984768, 4100))", "bad01f53f53248e5 
+  L92514: )] u5=0x10b8ae0 [heap 547927: null] tables ["577248728544d74b Sampler s2+0: ImmediateSampler", "577248728544d74b Sampler s18+0: ImmediateSampler", "577248728544d74b Srv s0+8: placed uav=false dim 1 448000x1 f0 layout 0x1
+  L94214: 14123 list 0x21408d64270 indirect kind 2 max 1 at 0x16b90fee0 [compute ff6fdf23ce0b9048] | ff6fdf23ce0b9048: u4=0xa59300 [heap 339096: null] u5=0x1360500 u10=0x0 [heap 0: Shader(0, Some([42, 2, 5768, 0, 0, 0, 0, 0, 0, 0]
+  L150610: 22138 list 0x21408e27d00 dispatch 80x45x1 [compute b233a46eb9e0afed] | b233a46eb9e0afed: u4=0x13bdf40 tables ["b233a46eb9e0afed Srv s0+8: 1280x720 f42 flags 0x5 of 0x218135ecb00", "b233a46eb9e0afed Uav s0+16: uav texture
+  L153747: 22575 list 0x21408e66c20 dispatch 40x23x1 [compute 5d113aa6830760b6] | 5d113aa6830760b6: u4=0xa03200 [heap 328080: null] u5=0x13b9920 tables ["5d113aa6830760b6 Sampler s2+0: ImmediateSampler", "5d113aa6830760b6 Sampler s
+  L153983: 22616 list 0x21408e66c20 indirect kind 0 max 1 at 0x16b6ff850 [vertex a200eee5c17e3d39, pixel a9f4ccee1ac38439] targets [] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 6; stencil false read 0xf
+  L154095: 22635 list 0x21408e66c20 indirect kind 0 max 1 at 0x16b6ff870 [vertex 11ecd5ec8032a477, pixel 4ef7f52b61ea7cb6] targets [] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 6; stencil false read 0xf
+  L154140: 22643 list 0x21408e66c20 indirect kind 0 max 1 at 0x16b6ff890 [vertex 221ceb385ecf49e4, pixel ab8b697b82617abf] targets [] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 6; stencil false read 0xf
+  L154188: 22650 list 0x21408e66c20 indirect kind 0 max 1 at 0x16b6ff8a0 [vertex 2298b7d0500f8f34, pixel afee430d360e8b8c] targets [] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 6; stencil false read 0xf
+  L154278: 22666 list 0x21408e66c20 indirect kind 0 max 1 at 0x16b6ff8d0 [vertex 9e35c87f4456a2ab, pixel 7343c65041679e8f] targets [] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 6; stencil false read 0xf
+  L154309: 22674 list 0x21408e66c20 indirect kind 0 max 1 at 0x16b6ff8f0 [vertex f899698165512557, pixel 33076f25f1436137] targets [] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 6; stencil false read 0xf
+  L154358: 22682 list 0x21408e66c20 indirect kind 0 max 1 at 0x16b6ff910 [vertex 97f6602ef92f466d, pixel b1692124313319f4] targets [] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 6; stencil false read 0xf
+  L154392: 22688 list 0x21408e66c20 indirect kind 0 max 1 at 0x16b6ff920 [vertex 158d6b25888affae, pixel 6663f768dce77155] targets [] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 6; stencil false read 0xf
+  L154542: 22713 list 0x21408e66c20 indirect kind 0 max 1 at 0x16b6ff950 [vertex 2abade932d4f9953, pixel f42adc42cef34cf9] targets [] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 6; stencil false read 0xf
+  L154579: 22718 list 0x21408e66c20 indirect kind 0 max 1 at 0x16b6ff9d0 [vertex 806c036ec0b35243, pixel 2f441e74fcaa1bcc] targets [] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 6; stencil false read 0xf
+  L154694: 22736 list 0x21408e66c20 indirect kind 0 max 1 at 0x16b6ff970 [vertex f4c8f6469ba0327d, pixel c4c70b24fb9a9e6f] targets [] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 6; stencil false read 0xf
+  L154721: 22740 list 0x21408e66c20 indirect kind 0 max 1 at 0x16b6ff9f0 [vertex e82f519cb6c7087e, pixel 766d52cd7d614053] targets [] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 6; stencil false read 0xf
+  L154842: 22759 list 0x21408e66c20 indirect kind 0 max 1 at 0x16b6ff990 [vertex b16218e640eac9a4, pixel 9c100baa942081c7] targets [] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 6; stencil false read 0xf
+  L154885: 22765 list 0x21408e66c20 indirect kind 0 max 1 at 0x16b6ffa10 [vertex 8109516ad7f33d9a, pixel 1b0d5fc04600f31e] targets [] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 6; stencil false read 0xf
+  L154902: 22768 list 0x21408e66c20 indirect kind 0 max 1 at 0x16b6ff9a0 [vertex 410bf89a9d22f138, pixel 5ed78af77dc3f3e2] targets [] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 6; stencil false read 0xf
+  L154977: 22779 list 0x21408e66c20 indirect kind 0 max 1 at 0x16b6ffa20 [vertex afa451a901c0aa53, pixel 94f4fdd63217f833] targets [] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 6; stencil false read 0xf
+  L155305: 22830 list 0x21408e66c20 indirect kind 0 max 1 at 0x16b6ffa50 [vertex 6c0acd36608ada2a, pixel 7ae856a0595f0cbe] targets [] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 6; stencil false read 0xf
+  L155365: 22839 list 0x21408e66c20 indirect kind 0 max 1 at 0x16b6ffad0 [vertex 065dde37ff897943, pixel 6c7c832b06beebb5] targets [] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 6; stencil false read 0xf
+  L155409: 22846 list 0x21408e66c20 indirect kind 0 max 1 at 0x16b6ffb50 [vertex b481338feee8954a, pixel 662d9b72979f58b5] targets [] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 6; stencil false read 0xf
+  L155422: 22849 list 0x21408e66c20 indirect kind 0 max 1 at 0x16b6ffbd0 [vertex c6181160bd6502cd, pixel 2cbe6dcb808ceb68] targets [] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 6; stencil false read 0xf
+  L155617: 22878 list 0x21408e66c20 indirect kind 0 max 1 at 0x16b6ffa70 [vertex a2907e24f58f7484, pixel 91980dc12cb0969a] targets [] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 6; stencil false read 0xf
+  L155655: 22884 list 0x21408e66c20 indirect kind 0 max 1 at 0x16b6ffaf0 [vertex 228f9647f5fd577c, pixel 18fa17c244b1043b] targets [] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 6; stencil false read 0xf
+  L155708: 22891 list 0x21408e66c20 indirect kind 0 max 1 at 0x16b6ffb70 [vertex cadace78b8d98aa8, pixel 32b625e06f106d8c] targets [] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 6; stencil false read 0xf
+  L155762: 22899 list 0x21408e66c20 indirect kind 0 max 1 at 0x16b6ffbf0 [vertex 12266b887dfbcfe1, pixel 220fcfc4973cd801] targets [] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 6; stencil false read 0xf
+  L155942: 22927 list 0x21408e66c20 indirect kind 0 max 1 at 0x16b6ffa90 [vertex 0cb180e8e0a447f0, pixel 0b444570eabb1e3a] targets [] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 6; stencil false read 0xf
+  L155982: 22934 list 0x21408e66c20 indirect kind 0 max 1 at 0x16b6ffb10 [vertex fb9d4f23bdffa23f, pixel 045ba3a4d039b066] targets [] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 6; stencil false read 0xf
+  L156025: 22940 list 0x21408e66c20 indirect kind 0 max 1 at 0x16b6ffb90 [vertex 2c5d19c27dc889fd, pixel a7b1cc29ec8ff217] targets [] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 6; stencil false read 0xf
+  L156042: 22943 list 0x21408e66c20 indirect kind 0 max 1 at 0x16b6ffc10 [vertex 8c6ebfe018c060bc, pixel 0a6150636b6bb031] targets [] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 6; stencil false read 0xf
+  L156126: 22954 list 0x21408e66c20 indirect kind 0 max 1 at 0x16b6ffaa0 [vertex b85b3c5df8e6d99f, pixel 1870bb9633c30fc4] targets [] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 6; stencil false read 0xf
+  L156182: 22963 list 0x21408e66c20 indirect kind 0 max 1 at 0x16b6ffb20 [vertex 1836ba8ea00c0b69, pixel c7b9d33d04ce489f] targets [] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 6; stencil false read 0xf
+  L156276: 22975 list 0x21408e66c20 indirect kind 0 max 1 at 0x16b6ffba0 [vertex c8957d6f842a487b, pixel 6cab7f93bd2f57b1] targets [] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 6; stencil false read 0xf
+  L156303: 22979 list 0x21408e66c20 indirect kind 0 max 1 at 0x16b6ffc20 [vertex 81d37a4f438d0a0e, pixel cb8af919d9e2512c] targets [] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 6; stencil false read 0xf
+  L163080: 24028 list 0x21408dcbff0 dispatch 160x90x1 [compute f0c91b4d2578f5bf] | f0c91b4d2578f5bf: u4=0xa03200 [heap 328080: null] u5=0x13a2640 u6=0x0 [heap 0: Shader(0, Some([42, 2, 5768, 0, 0, 0, 0, 0, 0, 0]))] tables ["f0c91b4
+  L163326: 24066 list 0x21408dcbff0 dispatch 5x3x1 [compute b538852f58c99307] | b538852f58c99307: u4=0xa56200 [heap 338704: null] u5=0x13a23a0 tables ["b538852f58c99307 Sampler s2+0: ImmediateSampler", "b538852f58c99307 Sampler s20
+  L163461: 24087 list 0x21408dcbff0 dispatch 920x1x1 [compute 39f0e9aeb156a61c] | 39f0e9aeb156a61c: u4=0xa56200 [heap 338704: null] u5=0x13a20a0 u6=0x0 [heap 0: Shader(0, Some([42, 2, 5768, 0, 0, 0, 0, 0, 0, 0]))] tables ["39f0e9ae
+  L164148: 24193 list 0x21408dcbff0 indirect kind 2 max 1 at 0x1686aff60 [compute 7168dd781ca7efb9] | 7168dd781ca7efb9: u4=0xa58200 [heap 338960: null] u5=0x13a14c0 u6=0x0 [heap 0: Shader(0, Some([42, 2, 5768, 0, 0, 0, 0, 0, 0, 0])
+  L166768: 24594 list 0x21408dcbff0 dispatch 80x45x1 [compute bad01f53f53248e5] | bad01f53f53248e5: u4=0xa03200 [heap 328080: null] u5=0x16f8540 tables ["bad01f53f53248e5 Sampler s3+0: ImmediateSampler", "bad01f53f53248e5 Srv s0+32
+  L183962: 27541 list 0x21408cc5b30 indirect kind 2 max 1 at 0x16b90fee0 [compute ff6fdf23ce0b9048] | ff6fdf23ce0b9048: u4=0xa58200 [heap 338960: null] u5=0x1480500 u10=0x0 [heap 0: Shader(0, Some([42, 2, 5768, 0, 0, 0, 0, 0, 0, 0]
+  L184592: 27659 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e73d0 [vertex 25ebc92075b62822, pixel 1cd9bc634417a981] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L184617: 27663 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e73d0 [vertex 25ebc92075b62822, pixel 48e74d16cbfa45e3] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L184734: 27680 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e73e0 [vertex 25ebc92075b62822, pixel d45b2b89640bf050] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L184745: 27682 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e73e0 [vertex 25ebc92075b62822, pixel 64952657564ac80b] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L184850: 27698 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e73f0 [vertex 25ebc92075b62822, pixel e9dc7a3acfe9caae] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L184869: 27701 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e73f0 [vertex 25ebc92075b62822, pixel b9bc79bfd0277e66] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L184870: 27702 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e75d0 [vertex 1d7b30217b395cd8, pixel ba7e8d0c6d4fe972] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L184897: 27706 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e75d0 [vertex 1d7b30217b395cd8, pixel 2b4c23611363ca49] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L184973: 27718 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7400 [vertex 25ebc92075b62822, pixel c486b5b0998694d8] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L184984: 27720 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7400 [vertex 25ebc92075b62822, pixel 5681f3efec027bb3] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185001: 27723 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e75e0 [vertex 1d7b30217b395cd8, pixel c8c9598f8c4da0f7] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185022: 27726 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e75e0 [vertex 1d7b30217b395cd8, pixel 657fde7e6b7c5022] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185089: 27736 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7410 [vertex 25ebc92075b62822, pixel 1b14318ca02eeada] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185114: 27740 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7410 [vertex 25ebc92075b62822, pixel 612df2975f0911b8] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185137: 27745 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e77d0 [vertex 72c739b61097456d, pixel 3e7b4f542f8df12c] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185152: 27748 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e77d0 [vertex 72c739b61097456d, pixel 300260edd2874f2d] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185153: 27749 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7420 [vertex 25ebc92075b62822, pixel a9a0b814cd938ec0] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185154: 27750 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7420 [vertex 25ebc92075b62822, pixel 1702071f810bed34] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185165: 27752 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7600 [vertex 1d7b30217b395cd8, pixel 05a8a301c0003780] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185166: 27753 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7600 [vertex 1d7b30217b395cd8, pixel 3be5dacd1837226a] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185173: 27755 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e77e0 [vertex 72c739b61097456d, pixel 0d95a0ceb34fc6f1] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185192: 27758 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e77e0 [vertex 72c739b61097456d, pixel ab5a4fcfd3397eff] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185193: 27759 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7430 [vertex 25ebc92075b62822, pixel e5a6ec7657990b89] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185200: 27761 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7430 [vertex 25ebc92075b62822, pixel a944b2f732760372] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185211: 27763 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7610 [vertex 1d7b30217b395cd8, pixel 8be3f98f633e3561] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185228: 27766 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7610 [vertex 1d7b30217b395cd8, pixel 6714207ed48b0464] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185237: 27768 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e77f0 [vertex 72c739b61097456d, pixel 6992feba843e3b84] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185249: 27771 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e77f0 [vertex 72c739b61097456d, pixel a526d35fb055216b] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185256: 27773 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7440 [vertex 25ebc92075b62822, pixel 78a7a69c077ecfdc] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185267: 27775 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7440 [vertex 25ebc92075b62822, pixel 21e71a8255a23fba] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185276: 27777 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7620 [vertex 1d7b30217b395cd8, pixel 2891d4c723a11554] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185277: 27778 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7620 [vertex 1d7b30217b395cd8, pixel 04fd420176be05c1] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185294: 27781 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7800 [vertex 72c739b61097456d, pixel 960a7c706257ea0b] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185311: 27784 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7800 [vertex 72c739b61097456d, pixel b3cee404a0434d80] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185340: 27788 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7450 [vertex 25ebc92075b62822, pixel a4d6fe2c1450281b] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185361: 27791 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7450 [vertex 25ebc92075b62822, pixel 8dc057ff021fc7f1] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185384: 27795 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7630 [vertex 1d7b30217b395cd8, pixel fd940a43c740ed46] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185405: 27798 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7630 [vertex 1d7b30217b395cd8, pixel c01891759d6c4f2f] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185424: 27801 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7810 [vertex 72c739b61097456d, pixel c3b4b08090e25acf] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185435: 27803 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7810 [vertex 72c739b61097456d, pixel 05e66d0be49e027a] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185462: 27807 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7460 [vertex 25ebc92075b62822, pixel 017e20bf5d2a2258] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185479: 27810 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7460 [vertex 25ebc92075b62822, pixel 6779f6d8f122374e] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185514: 27815 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7640 [vertex 1d7b30217b395cd8, pixel d75041520a656dbf] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185525: 27817 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7640 [vertex 1d7b30217b395cd8, pixel 5911a3b7090199fb] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185550: 27821 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7820 [vertex 72c739b61097456d, pixel fccd4ff79c0c664d] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185561: 27823 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7820 [vertex 72c739b61097456d, pixel 3e8ad5988701d3f6] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185578: 27826 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7470 [vertex 25ebc92075b62822, pixel be640574342f9145] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185597: 27829 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7470 [vertex 25ebc92075b62822, pixel c78c88091754e7c2] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185622: 27833 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7650 [vertex 1d7b30217b395cd8, pixel ebc77e1cefd43d5f] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185639: 27836 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7650 [vertex 1d7b30217b395cd8, pixel 9d611ede930e5962] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185660: 27839 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7830 [vertex 72c739b61097456d, pixel 839a71b2ae1ed3cc] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185679: 27842 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7830 [vertex 72c739b61097456d, pixel edb2f543cc59a381] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185746: 27852 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7660 [vertex 1d7b30217b395cd8, pixel 0ee1af2a410b17d8] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185765: 27855 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7660 [vertex 1d7b30217b395cd8, pixel a054e7d60e882066] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185782: 27858 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7840 [vertex 72c739b61097456d, pixel 15a5b58a3a22df2a] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185803: 27861 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7840 [vertex 72c739b61097456d, pixel 5c328c66aebf35c2] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185828: 27865 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7490 [vertex 25ebc92075b62822, pixel 823fb4575dcee101] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185839: 27867 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7490 [vertex 25ebc92075b62822, pixel 2b12548ea9a26733] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185840: 27868 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7670 [vertex 1d7b30217b395cd8, pixel fd7e2d86959f135e] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185867: 27872 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7670 [vertex 1d7b30217b395cd8, pixel 23833b143a9df9a1] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185886: 27875 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7850 [vertex 72c739b61097456d, pixel 3406fa59069f6845] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185888: 27877 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7850 [vertex 72c739b61097456d, pixel c9fd5909b862647c] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185917: 27881 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e75a0 [vertex 25ebc92075b62822, pixel 01999631eaafe981] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L185940: 27885 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e75a0 [vertex 25ebc92075b62822, pixel e3bcc5316b65b7b0] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186039: 27899 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7960 [vertex 72c739b61097456d, pixel a836ba3bd6a5b237] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186056: 27902 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7960 [vertex 72c739b61097456d, pixel 60b227610d3c32bc] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186078: 27906 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e74a0 [vertex 25ebc92075b62822, pixel 509c6f5687ee4a8a] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186103: 27910 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e74a0 [vertex 25ebc92075b62822, pixel 611b6752059e35b4] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186104: 27911 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7680 [vertex 1d7b30217b395cd8, pixel f58238fa543d5ce3] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186115: 27913 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7680 [vertex 1d7b30217b395cd8, pixel 0add77586f25189d] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186126: 27915 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7860 [vertex 72c739b61097456d, pixel eb4f145a7e0568ee] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186137: 27917 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7860 [vertex 72c739b61097456d, pixel 56547b837d9925bd] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186165: 27924 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7690 [vertex 1d7b30217b395cd8, pixel ecdb5b426197607e] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186182: 27927 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7690 [vertex 1d7b30217b395cd8, pixel c0a91bf2b86b59ba] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186199: 27930 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7870 [vertex 72c739b61097456d, pixel 56f461b68c70d514] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186208: 27932 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7870 [vertex 72c739b61097456d, pixel 652059bbff01b947] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186215: 27934 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e74c0 [vertex 25ebc92075b62822, pixel b83c0eb36755cd84] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186222: 27936 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e74c0 [vertex 25ebc92075b62822, pixel 92ef2381790a1276] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186234: 27939 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e76a0 [vertex 1d7b30217b395cd8, pixel 80879448645a5770] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186241: 27941 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e76a0 [vertex 1d7b30217b395cd8, pixel 71fd409891c40b7a] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186260: 27944 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7880 [vertex 72c739b61097456d, pixel 28c70aed49666625] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186261: 27945 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7880 [vertex 72c739b61097456d, pixel 9ea0bbe23e1d1aad] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186294: 27953 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e76b0 [vertex 1d7b30217b395cd8, pixel 20ff9e83842556e7] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186310: 27957 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e76b0 [vertex 1d7b30217b395cd8, pixel 78f880b15bdf527c] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186335: 27962 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7890 [vertex 72c739b61097456d, pixel c268a62e75a6e6cd] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186356: 27967 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7890 [vertex 72c739b61097456d, pixel af2eb4e9bca12fb6] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186395: 27974 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e74e0 [vertex 25ebc92075b62822, pixel b2b24814c181f319] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186409: 27977 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e74e0 [vertex 25ebc92075b62822, pixel 7b53bfb908e600dc] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186438: 27983 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e76c0 [vertex 1d7b30217b395cd8, pixel bc2a04b36a530fb6] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186463: 27988 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e76c0 [vertex 1d7b30217b395cd8, pixel 5c0525c0cfb49a4c] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186488: 27992 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e78a0 [vertex 72c739b61097456d, pixel 8efefcb585ea794b] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186511: 27997 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e78a0 [vertex 72c739b61097456d, pixel d1bab293b9855d7a] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186531: 28001 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e74f0 [vertex 25ebc92075b62822, pixel eb85ee57dc64978f] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186569: 28007 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e74f0 [vertex 25ebc92075b62822, pixel e719b4c6e4da60b5] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186590: 28012 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e76d0 [vertex 1d7b30217b395cd8, pixel 0296ce709dc01870] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186621: 28018 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e76d0 [vertex 1d7b30217b395cd8, pixel 9c51ec9ad7c1e018] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186632: 28022 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e78b0 [vertex 72c739b61097456d, pixel e3c5c6e1a15f4cd2] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186645: 28026 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e78b0 [vertex 72c739b61097456d, pixel 5af770c45604f8ce] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186682: 28038 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e76e0 [vertex 1d7b30217b395cd8, pixel a9dca1630af9a7e2] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186686: 28042 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e76e0 [vertex 1d7b30217b395cd8, pixel 1dfc591be994933e] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186691: 28047 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e78c0 [vertex 72c739b61097456d, pixel bb126ca8a9cffa15] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186703: 28050 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e78c0 [vertex 72c739b61097456d, pixel c54460b5beb4c89e] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186755: 28061 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e76f0 [vertex 1d7b30217b395cd8, pixel 40bb538794d42890] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186783: 28066 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e76f0 [vertex 1d7b30217b395cd8, pixel e96f7139032f8f5d] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186811: 28071 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e78d0 [vertex 72c739b61097456d, pixel 7359cd38fb6f4e5f] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186840: 28077 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e78d0 [vertex 72c739b61097456d, pixel bf18e2718c0d440e] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186903: 28089 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7700 [vertex 1d7b30217b395cd8, pixel a9e081652a1aef19] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186923: 28093 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7700 [vertex 1d7b30217b395cd8, pixel 7f1732ffa6159eb1] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186944: 28098 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e78e0 [vertex 72c739b61097456d, pixel de68993bba6ad983] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186949: 28101 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e78e0 [vertex 72c739b61097456d, pixel 5d6f22410f5949b7] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186970: 28106 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7530 [vertex 25ebc92075b62822, pixel f51f10b884794568] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186982: 28109 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7530 [vertex 25ebc92075b62822, pixel 54d209e7e321ba05] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L186985: 28112 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7710 [vertex 1d7b30217b395cd8, pixel dc17f8b88d0e48a4] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187000: 28116 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7710 [vertex 1d7b30217b395cd8, pixel e6f7b6d9e22cd324] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187029: 28122 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e78f0 [vertex 72c739b61097456d, pixel 1cfc0a2558857e87] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187053: 28126 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e78f0 [vertex 72c739b61097456d, pixel 1fa497691eb7c266] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187077: 28132 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7540 [vertex 25ebc92075b62822, pixel 785ec243988600c6] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187108: 28138 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7540 [vertex 25ebc92075b62822, pixel 2c8d50980febb198] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187130: 28142 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7720 [vertex 1d7b30217b395cd8, pixel 112608299bba6140] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187132: 28144 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7720 [vertex 1d7b30217b395cd8, pixel 84b8a5a6f75d51ab] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187145: 28148 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7900 [vertex 72c739b61097456d, pixel c37f4bac82b9a6a2] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187160: 28152 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7900 [vertex 72c739b61097456d, pixel a85222eff5bb9244] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187171: 28156 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7550 [vertex 25ebc92075b62822, pixel ebe3cfbb7f589b5a] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187194: 28161 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7550 [vertex 25ebc92075b62822, pixel 2df9f97cd6586068] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187209: 28165 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7730 [vertex 1d7b30217b395cd8, pixel 19fa793c58887164] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187214: 28168 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7730 [vertex 1d7b30217b395cd8, pixel 76c4122122312996] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187236: 28174 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7910 [vertex 72c739b61097456d, pixel dbbaadd28af3826d] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187261: 28179 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7910 [vertex 72c739b61097456d, pixel 0d17116cce6cd5e3] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187281: 28183 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7560 [vertex 25ebc92075b62822, pixel 68f05ab862676b0d] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187296: 28187 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7560 [vertex 25ebc92075b62822, pixel 81e89c94c362212c] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187348: 28196 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7740 [vertex 1d7b30217b395cd8, pixel 252d7d1918382b30] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187350: 28198 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7740 [vertex 1d7b30217b395cd8, pixel 91c9a0113a71a427] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187371: 28203 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7920 [vertex 72c739b61097456d, pixel 911d7fc4b8c8a0f2] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187396: 28208 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7920 [vertex 72c739b61097456d, pixel e976a8bdc0d7f6a6] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187408: 28211 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7570 [vertex 25ebc92075b62822, pixel 60aa3af524b8e3d4] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187446: 28217 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7570 [vertex 25ebc92075b62822, pixel 7e39ed4b99383eeb] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187479: 28223 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7750 [vertex 1d7b30217b395cd8, pixel ae6cafce2e785964] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187511: 28228 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7750 [vertex 1d7b30217b395cd8, pixel 6f6b8d4baad18e0c] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187549: 28236 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7930 [vertex 72c739b61097456d, pixel 2374acfc10e2856d] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187571: 28240 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7930 [vertex 72c739b61097456d, pixel fd9018fe65219125] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187595: 28244 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7580 [vertex 25ebc92075b62822, pixel a36c8b6617d1f517] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187615: 28248 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7580 [vertex 25ebc92075b62822, pixel 8e7bd6d0b2ecdc6f] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187646: 28254 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7760 [vertex 1d7b30217b395cd8, pixel 49e779574d6106dd] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187659: 28258 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7760 [vertex 1d7b30217b395cd8, pixel c27a93c925d7e8ae] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187684: 28262 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7940 [vertex 72c739b61097456d, pixel ea322c5300aa2796] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187695: 28264 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7940 [vertex 72c739b61097456d, pixel 2e51149d58cc6777] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187717: 28268 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7590 [vertex 25ebc92075b62822, pixel 0e44bcc54eaebe5f] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187736: 28271 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7590 [vertex 25ebc92075b62822, pixel cfa481f13ee33032] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44"
+  L187979: 28329 list 0x21408d76f30 indirect kind 0 max 1 at 0x15f5e7700 [vertex 1d2c970773ce2183, pixel e070816c3b889df0] targets ["0x217cb0e1ef0 1280x720 f10"] depth Some("0x2180f312b80 1280x720 f44") state [depth true write 0 fu
+  L187982: 28332 list 0x21408d76f30 indirect kind 0 max 1 at 0x15f5e78e0 [vertex 1d2c970773ce2183, pixel e070816c3b889df0] targets ["0x217cb0e1ef0 1280x720 f10"] depth Some("0x2180f312b80 1280x720 f44") state [depth true write 0 fu
+  L188007: 28336 list 0x21408d76f30 indirect kind 0 max 1 at 0x15f5e7530 [vertex 1d2c970773ce2183, pixel e070816c3b889df0] targets ["0x217cb0e1ef0 1280x720 f10"] depth Some("0x2180f312b80 1280x720 f44") state [depth true write 0 fu
+  L188059: 28345 list 0x21408d76f30 indirect kind 0 max 1 at 0x15f5e7710 [vertex 1d2c970773ce2183, pixel e070816c3b889df0] targets ["0x217cb0e1ef0 1280x720 f10"] depth Some("0x2180f312b80 1280x720 f44") state [depth true write 0 fu
+  L188081: 28349 list 0x21408d76f30 indirect kind 0 max 1 at 0x15f5e78f0 [vertex 1d2c970773ce2183, pixel e070816c3b889df0] targets ["0x217cb0e1ef0 1280x720 f10"] depth Some("0x2180f312b80 1280x720 f44") state [depth true write 0 fu
+  L188104: 28354 list 0x21408d76f30 indirect kind 0 max 1 at 0x15f5e75a0 [vertex 1d2c970773ce2183, pixel e070816c3b889df0] targets ["0x217cb0e1ef0 1280x720 f10"] depth Some("0x2180f312b80 1280x720 f44") state [depth true write 0 fu
+  L188138: 28361 list 0x21408d76f30 indirect kind 0 max 1 at 0x15f5e7960 [vertex 1d2c970773ce2183, pixel e070816c3b889df0] targets ["0x217cb0e1ef0 1280x720 f10"] depth Some("0x2180f312b80 1280x720 f44") state [depth true write 0 fu
+  L188180: 28369 list 0x21408d76f30 indirect kind 0 max 1 at 0x15f5e76e0 [vertex 1d2c970773ce2183, pixel e070816c3b889df0] targets ["0x217cb0e1ef0 1280x720 f10"] depth Some("0x2180f312b80 1280x720 f44") state [depth true write 0 fu
+  L188204: 28373 list 0x21408d76f30 indirect kind 0 max 1 at 0x15f5e78c0 [vertex 1d2c970773ce2183, pixel e070816c3b889df0] targets ["0x217cb0e1ef0 1280x720 f10"] depth Some("0x2180f312b80 1280x720 f44") state [depth true write 0 fu
+  L188282: 28390 list 0x21408d76f30 indexed 144x48 [vertex 5d3a25d932263bb7, pixel c94c4c7b5775cc2b] targets ["0x217cb0e1ef0 1280x720 f10"] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 7; stencil false re
+  L188356: 28403 list 0x21408d76f30 indexed 216x23 [vertex 531722868851e35a, pixel 55e52a40b5d79b20] targets ["0x217cb0e1ef0 1280x720 f10"] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 7; stencil false re
+  L188451: 28422 list 0x21408d76f30 indexed 216x47 [vertex ea44aeafa5b7e1aa, pixel a885ba5d98ce46bf] targets ["0x217cb0e1ef0 1280x720 f10"] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 7; stencil false re
+  L188536: 28437 list 0x21408d76f30 indexed 216x2 [vertex 39936c25c221af47, pixel 1407289e381df336] targets ["0x217cb0e1ef0 1280x720 f10"] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 7; stencil false rea
+  L188655: 28462 list 0x21408d76f30 indexed 216x1 [vertex 531722868851e35a, pixel 55e52a40b5d79b20] targets ["0x217cb0e1ef0 1280x720 f10"] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 7; stencil false rea
+  L188714: 28474 list 0x21408d76f30 indexed 144x29 [vertex 5d3a25d932263bb7, pixel c94c4c7b5775cc2b] targets ["0x217cb0e1ef0 1280x720 f10"] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 7; stencil true rea
+  L188786: 28490 list 0x21408d76f30 indexed 216x4 [vertex 531722868851e35a, pixel 55e52a40b5d79b20] targets ["0x217cb0e1ef0 1280x720 f10"] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 7; stencil true read
+  L188839: 28502 list 0x21408d76f30 indexed 216x9 [vertex ea44aeafa5b7e1aa, pixel a885ba5d98ce46bf] targets ["0x217cb0e1ef0 1280x720 f10"] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 0 func 7; stencil true read
+  L192642: )] u5=0x1a383e0 tables ["577248728544d74b Sampler s2+0: ImmediateSampler", "577248728544d74b Sampler s18+0: ImmediateSampler", "577248728544d74b Srv s0+8: placed uav=false dim 1 448000x1 f0 layout 0x1 at 0x3ba5a740", "57
+
+=== 577248728544d74b in Balanced (full tables) ===
+  L54077: 10050 list 0x13288a7b000 dispatch 140x78x1 [compute 577248728544d74b] | 577248728544d74b: u4=0xa15d00 [heap 330472: null] u5=0x2335fe0 tables ["577248728544d74b Sampler s2+0: ImmediateSampler", "577248728544d74b Sampler s18+0: ImmediateSampler", "577248728544d74b Srv s0+8: placed uav=false dim 1 448000x1 f0 layout 0x1 at 0x470aa740", "577248728544d74b Srv s0+48: buffer Some((5809110976, 16))", "577248728544d74b Srv s0+64: placed uav=false dim 1 2044x1 f0 layout 0x1 at 0x42aeee00", "577248728544d74b Srv s0+72: placed uav=false dim 1 2048x1 f0 layout 0x1 at 0x1571dca00", "577248728544d74b Srv s0+128: placed uav=false dim 1 960000x1 f0 layout 0x1 at 0x40f50000", "577248728544d74b Srv s0+184: 1120x39 f57 flags 0x4 of 0x135fcbaa8a0", "577248728544d74b Srv s0+304: 70x40 f24 flags 0x4 of 0x135fb3842b0", "577248728544d74b Srv s0+552: 1120x624 f28 flags 0x5 of 0x135fd9a57a0", "577248728544d74b Srv s0+568: 1120x39 f57 flags 0x4 of 0x135fcbadc40", "577248728544d74b Srv s0+600: placed uav=false dim 3 64x64 f56 layout 0x105 at 0x400000000100008e", "577248728544d74b Srv s0+624: 70x40 f26 flags 0x4 of 0x135fb383830", "577248728544d74b Cbv s0+808: Constant(0x18152e700, 3424) [9e-44, 9e-44, 0.0, 0.0]", "577248728544d74b Srv s1+0: placed uav=false dim 1 288x1 f0 layout 0x1 at 0x3e2aa1a0", "577248728544d74b Srv s1+8: 1120x624 f19 flags 0x2 of 0x1354c056dc0", "577248728544d74b Srv s1+16: placed uav=false dim 3 420x236 f67 layout 0x102 at 0x183090000", "577248728544d74b Srv s1+24: 420x236 f24 flags 0x4 of 0x135fb385cf0", "577248728544d74b Srv s1+32: 420x236 f41 flags 0x4 of 0x135fb3857b0", "577248728544d74b Srv s1+40: 1120x624 f39 flags 0x2 of 0x135798884e0", "577248728544d74b Uav s1+48: uav texture 1120x624 f10 flags 0x5 of 0x13291b8f6d0", "577248728544d74b Cbv s1+56: Constant(0x3e2a9f00, 480) [-0.47992218, -0.020664826, 0.8770677, 0.0]"] {mem fed,owned,uploaded,up}

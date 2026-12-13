@@ -1,0 +1,14 @@
+2026-11-28T19:58:16.6834582Z início: C:\Games\VIctory-NVIDIA\2026.11.28.01\custom-f0b9876\victory.exe play --series-s --dlss balanced --no-framegen-ready --set VICTORY_FRAMEGEN=0 --set VICTORY_FRAMEGEN_X=0 --set VICTORY_MFG_UNLOCKER=0 --set VICTORY_WARMUP_RESTART=0 --set VICTORY_FRAMEGEN=1 --set VICTORY_FRAMEGEN_X=2 --set VICTORY_TEXTURE_ROOM_PERCENT=80 D:\ReC\gta-6\GTA6.Xbox.v1.0.2.1\game_scarlett_master.exe
+2026-11-28T19:58:16.6919701Z binário SHA-256: EB59838E6657099A1380AD75F0C5239ACCBA7EC876B93AD02EC102817FEB00E5
+2026-11-28T19:58:16.6939709Z seed dos saves: C:\ReC-relatorios\_work\er2-pr822-177ac8a-saves-pre-1145 (19 arquivos iguais a base)
+2026-11-28T19:58:16.7954184Z modo assistido: F9 captura, F10 marca volta; capturas a cada 30 s
+2026-11-28T19:58:24.5500852Z log: C:\ReC-relatorios\auto\fg2-rua-assistido-a\home\logs\victory-nvidia-play-20261128-195822-9880.log
+2026-11-28T19:58:57.7087142Z captura titulo: PID=9880, HWND=1115202, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T19:58:57.7177474Z tecla Enter 0.2
+2026-11-28T19:59:59.0695473Z cena 3D (draws 1433, fila 0)
+2026-11-28T19:59:59.0760861Z fila zerada (0): medição começa
+2026-11-28T19:59:59.1536051Z captura intervalo-0000s: PID=9880, HWND=1115202, cliente={X=0,Y=23,Width=1920,Height=1009}, recorte={X=0,Y=23,Width=1920,Height=1009}, fila=0, método=primeiro plano
+2026-11-28T20:00:30.0525334Z captura intervalo-0031s: PID=9880, HWND=1115202, cliente={X=0,Y=23,Width=1920,Height=1009}, recorte={X=0,Y=23,Width=1920,Height=1009}, fila=0, método=primeiro plano
+2026-11-28T20:01:00.8081064Z captura intervalo-0062s: PID=9880, HWND=1115202, cliente={X=0,Y=23,Width=1920,Height=1009}, recorte={X=0,Y=23,Width=1920,Height=1009}, fila=0, método=primeiro plano
+2026-11-28T20:01:19.8632362Z ABORTO: memória compartilhada do processo 5177 MiB >= 5120
+2026-11-28T20:01:19.8843623Z encerrando o processo

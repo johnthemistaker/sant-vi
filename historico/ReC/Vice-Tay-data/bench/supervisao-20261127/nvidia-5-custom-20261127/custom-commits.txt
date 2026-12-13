@@ -1,0 +1,8 @@
+c49ac6b6f5b7d07238505d43b7ac0017743c700d Corrige a lista de iluminação da água por lane
+c9df7c13e5317a6291b31216cae4f7544c21b3ad Corrige coordenadas, máscaras wave64 e interpolação DXIL
+8ce7e5869284d428cdf1feacc39fe58832079c6f Trata BVH sem dados e limpa NaNs na saída de cor
+b62b01fdb9eebcaa830c893cfdc01329b5d8e6e9 Eleva o orçamento das listas indiretas
+66eda95cd27a02a11fc5b694e16f6f319a2713bd Ativa Reflex de baixa latência apenas junto com FG
+004967501d4dd4b6aa35e9a5acc61040bbeb3cae Compatibiliza o limitador do título com o intervalo em microssegundos
+3b39a74058b9debf7a0406ae1516da899d96d3b1 Espera por descritores dinâmicos sem segurar a submissão
+a85a7a90748edc877a1efb546dea09caef958c5f Permite omitir níveis grandes de texturas BC

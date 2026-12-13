@@ -1,0 +1,48 @@
+2026-11-28T11:20:15.4357102Z início: C:\Games\VIctory-NVIDIA\2026.11.28.01\pr818\victory.exe play --series-s --dlss balanced --no-framegen-ready --set VICTORY_FRAMEGEN=0 --set VICTORY_FRAMEGEN_X=0 --set VICTORY_MFG_UNLOCKER=0 --set VICTORY_WARMUP_RESTART=0 --set VICTORY_LEAVE_OUT=02384a60fda6f2d0,731a39171b568298 --set VICTORY_AMBIENT_REFLECT_IN=CS_TemporalResolve2_Opaque,CS_TemporalResolve1_Alpha --set VICTORY_AMBIENT_REFLECT=0 D:\ReC\gta-6\GTA6.Xbox.v1.0.2.1\game_scarlett_master.exe
+2026-11-28T11:20:15.4404818Z binário SHA-256: B534671243C698572D4BD71E5E94E2A54D6CFA3AADA679E3A2480FAB709B428C
+2026-11-28T11:20:21.0693292Z log: C:\ReC-relatorios\auto\er-rosto-orbita-off\home\logs\victory-nvidia-play-20261128-112019-30836.log
+2026-11-28T11:20:56.6477885Z captura titulo: PID=30836, HWND=1246848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=PrintWindow
+2026-11-28T11:20:56.6561663Z tecla Enter 0.2
+2026-11-28T11:21:56.6719833Z cena 3D (draws 10651, fila 0)
+2026-11-28T11:21:56.6756443Z fila zerada (0): medição começa
+2026-11-28T11:21:56.7181995Z janela principal: handle=1246848 título='VIctory | VIctory-NVIDIA 11 fps 93.2 ms/frame 10705 draws/frame'
+2026-11-28T11:22:32.3524308Z captura orbita-inicio: PID=30836, HWND=1246848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=PrintWindow
+2026-11-28T11:22:38.2519155Z tecla L 1.5
+2026-11-28T11:22:43.1612574Z captura orbita-01: PID=30836, HWND=1246848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=PrintWindow
+2026-11-28T11:22:43.1635920Z tecla L 1.5
+2026-11-28T11:22:47.9120341Z captura orbita-02: PID=30836, HWND=1246848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=PrintWindow
+2026-11-28T11:22:47.9180723Z tecla L 1.5
+2026-11-28T11:22:52.4082394Z captura orbita-03: PID=30836, HWND=1246848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=PrintWindow
+2026-11-28T11:22:52.4109527Z tecla L 1.5
+2026-11-28T11:22:57.0660628Z captura orbita-04: PID=30836, HWND=1246848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=PrintWindow
+2026-11-28T11:22:57.0680847Z tecla L 1.5
+2026-11-28T11:23:01.9002243Z captura orbita-05: PID=30836, HWND=1246848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=PrintWindow
+2026-11-28T11:23:03.8708498Z tecla L 1.5
+2026-11-28T11:23:06.5026326Z captura orbita-06: PID=30836, HWND=1246848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=PrintWindow
+2026-11-28T11:23:08.5760754Z tecla L 1.5
+2026-11-28T11:23:11.4454870Z captura orbita-07: PID=30836, HWND=1246848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=PrintWindow
+2026-11-28T11:23:13.4290632Z tecla L 1.5
+2026-11-28T11:23:16.4008456Z captura orbita-08: PID=30836, HWND=1246848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=PrintWindow
+2026-11-28T11:23:18.4032702Z tecla L 1.5
+2026-11-28T11:23:21.0317131Z captura orbita-09: PID=30836, HWND=1246848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=PrintWindow
+2026-11-28T11:23:23.1729900Z tecla L 1.5
+2026-11-28T11:23:28.6841021Z captura orbita-10: PID=30836, HWND=1246848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=PrintWindow
+2026-11-28T11:23:28.6905160Z tecla L 1.5
+2026-11-28T11:23:31.5109438Z captura orbita-11: PID=30836, HWND=1246848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=PrintWindow
+2026-11-28T11:23:33.4547911Z tecla L 1.5
+2026-11-28T11:23:36.2201651Z captura orbita-12: PID=30836, HWND=1246848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=PrintWindow
+2026-11-28T11:23:38.2047445Z tecla L 1.5
+2026-11-28T11:23:42.8246223Z captura orbita-13: PID=30836, HWND=1246848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=PrintWindow
+2026-11-28T11:23:42.8278121Z tecla L 1.5
+2026-11-28T11:23:47.2442630Z captura orbita-14: PID=30836, HWND=1246848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=PrintWindow
+2026-11-28T11:23:47.2750440Z tecla L 1.5
+2026-11-28T11:23:52.2372933Z captura orbita-15: PID=30836, HWND=1246848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=PrintWindow
+2026-11-28T11:23:52.2401880Z tecla L 1.5
+2026-11-28T11:23:57.0270374Z captura orbita-16: PID=30836, HWND=1246848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=PrintWindow
+2026-11-28T11:23:58.9822191Z tecla L 1.5
+2026-11-28T11:24:01.6595529Z captura orbita-17: PID=30836, HWND=1246848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=PrintWindow
+2026-11-28T11:24:03.5962495Z tecla L 1.5
+2026-11-28T11:24:06.3551077Z captura orbita-18: PID=30836, HWND=1246848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=PrintWindow
+2026-11-28T11:24:12.9009828Z captura medicao-fim: PID=30836, HWND=1246848, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=PrintWindow
+2026-11-28T11:24:22.6869036Z fechando a janela
+2026-11-28T11:24:42.7204615Z encerrando o processo

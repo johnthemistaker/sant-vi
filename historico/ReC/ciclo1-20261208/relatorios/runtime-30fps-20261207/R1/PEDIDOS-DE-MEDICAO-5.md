@@ -1,0 +1,31 @@
+# Fase 5 — Medição sem ETW
+
+## Base e configuração
+
+Usar `bin-r1d\larp.exe` release, com o PDB adjacente. Fixar save 70%, mesma instância isolada, cache quente, 1920×1080, DLSS Qualidade, FG off, DXR ativo e o mesmo INI. Preferir o percurso andando r8, que evita comparar enquadramentos distintos da câmera ociosa em r7. Validar que a janela está na cidade e que a rota e o movimento aconteceram. [Roteiro andando](/C:/Users/joaop/Projetos/CNF-v1.2.3-agua/roteiros/r8-andar-pos-ligacao.txt) · [Roteiro parado](/C:/Users/joaop/Projetos/CNF-v1.2.3-agua/roteiros/r7-parado-pos-ligacao.txt)
+
+**Env comum em todos os braços.** `LARP_RESOLUTION=1920x1080;LARP_FRAME_GENERATION=off;LARP_SUBRENDER_WORKERS=8;LARP_CORES=fast;LARP_FEDHEAP_DIRECT=1;LARP_FEDHEAP_FAST_DIRECT=1;LARP_FAST_DRAW_STATE=1;LARP_FAST_TABLE_REBUILD=1;LARP_DSTORAGE_WORKERS=6`. Deixar ausentes `LARP_RECORDING_SCHED`, `LARP_FAST_BIND_USER_DATA`, `LARP_FAST_TABLE_STANDING`, `LARP_BIND_DETAIL` e outros knobs que não fazem parte do braço. `LARP_SAMPLER`, `LARP_SAMPLER_WINDOW` e `LARP_SAMPLER_HZ` também ficam ausentes no controle. O profiler abre uma subpasta nova por processo sob a pasta passada em `LARP_SAMPLER`.
+
+Nas rodadas release, usar `-AndarSegundos 0 -Segundos 340`. A janela principal é **235–320 s** no r8 e **235–335 s** no r7. Usar a série de frametimes que cobre 240–275 s para comparar as sub-janelas quando o sampler estiver ativo. Guardar tempos de quadro, p10 FPS, p95/p99 e máximo em ms, quadros acima de 50 e de 100 ms e evidência visual. Um braço com menu, mensagem de autosave ou câmera/trajeto diferentes precisa ser repetido antes da comparação.
+
+| Braço | Acrescentar ao env comum | Janelas |
+|---|---|---|
+| `r1d-ctl` | Nenhuma | r8, janela completa e recorte 255–261 s. Repetir após `r1d-s1000`. |
+| `r1d-s1000` | `LARP_SAMPLER=C:\ReC-relatorios\_work\runtime-30fps-20261207\R1\amostras\r8-1000;LARP_SAMPLER_WINDOW=255:6;LARP_SAMPLER_HZ=1000` | r8, foco 255–261 s. Extrair também 247–253 s antes do sampler na mesma sessão. |
+| `r1d-s500` | `LARP_SAMPLER=C:\ReC-relatorios\_work\runtime-30fps-20261207\R1\amostras\r8-500;LARP_SAMPLER_WINDOW=255:6;LARP_SAMPLER_HZ=500` | r8. Repetir se o braço anterior mudar FPS/frametime ou se a taxa efetiva ficar longe da solicitada. |
+| `r1d-r7-s1000` | `LARP_SAMPLER=C:\ReC-relatorios\_work\runtime-30fps-20261207\R1\amostras\r7-1000;LARP_SAMPLER_WINDOW=255:6;LARP_SAMPLER_HZ=1000` | r7 após a ligação, apenas com enquadramento comparável. |
+
+No argumento `-Bracos` do `lote-andar.ps1`, manter `255:6` porque o harness separa os braços por vírgula. O sampler aceita `255,6` quando a chave é enviada diretamente na hashtable `-Ambiente` de `rodar-agua.ps1`. O primeiro formato permite reaproveitar a cópia de dados isolada e a fila do lote. [Parser de -Bracos](/C:/Users/joaop/Projetos/CNF-v1.2.3-agua/ferramentas/lote-andar.ps1:20)
+
+Usar datas efetivas de início e fim de `sampler.tsv` para recortar a atividade. O sampler mede a partir da criação do processo. O harness mede sua própria origem de tempo. Conferir a diferença entre as origens antes de atribuir o primeiro/último quadro. Manter o jogo vivo alguns segundos após a coleta para concluir a escrita dos relatórios. A janela imediatamente depois da amostra pode incluir simbolização e I/O. Comparar o controle contra o sampler **durante** a coleta e guardar o trecho após separadamente.
+
+## Atribuição e corte do bind
+
+1. De `sampler.tsv`, trazer `actual_start_s`, `wall_ms`, `sampler_cpu_ms`, `target_hz_per_thread`, `high_resolution_timer`, `missed_rounds`, `omitted_threads_peak`, `dropped_unique_stack_samples`, `title_unwind_probe` e taxa efetiva por TID. Calcular o percentual de um lógico usado pelo sampler como CPU ms / parede ms. Guardar contagem de tentativas e amostras e o CPU ms por thread selecionada. Reportar se a carga interrompeu a distribuição de amostras ou perturbou frametime.
+2. Em `samples.tsv`, agrupar folha por `fase,módulo,rva,símbolo`. Relatar P1/P30/P65/P69/P78 separadamente e `outside` para outras threads. Em `stacks.folded`, agrupar P1 por pilha e separar callbacks nativos, caminhos do larp, driver e espera aparente. Sublinhar amostras `unmapped`, pilhas de um frame e ausência de símbolo. O profiler observa o ponto em que consegue suspender a thread, incluindo threads que estavam preemptadas ou em espera. A tabela de CPU por TID é auxiliar e não permite atribuir amostras individuais a um núcleo ou inferir ocupação SMT.
+3. Em execuções separadas, usar um build `--profile tracy --features tracy` de r1d, com o sampler ausente nos dois braços. No r8, comparar `tracy-coarse` com `tracy-bind` (`LARP_BIND_DETAIL=1`) em `-Tracy '255,3'` com Tracy 0.14.1, mesma resolução e rota. Exportar `-u` com sessões filtradas pelas fases e pelas cinco zonas novas do bind. Repetir em r7 somente após validar enquadramento. Cortar por TID e intervalo da fase e reportar `bind pipeline and heaps`, `bind stage setup`, `bind memory by address`, `bind user data` e `bind root views` na P1 e em sua cauda, sem dupla contagem.
+4. Se `memory by address` aparecer como bloco dominante, separar coleta de raízes de `memory::ready` com uma zona de diagnóstico em cada lado antes de mexer na validade das entradas. Se `root views` dominar, medir resolução repetida por tipo (CBV/SRV/UAV/RTAS) e invalidadores de memória. Usar os resultados para decidir se há trabalho reutilizável por versão de raiz ou por lista. O usuário-data já teve um braço R1c sem ganho demonstrado. Não usar a fração sem zona como estimativa de custo exclusivo do título.
+
+## Como aprovar as capturas
+
+Confirmar três arquivos não vazios em cada subpasta (`samples.tsv`, `stacks.folded`, `sampler.tsv`) e fases P1/P65/P69/P78 presentes no cenário. A soma da coluna `amostras` do TSV deve coincidir com a soma dos pesos folded. Para a leitura do PDB, checar a presença de nomes ou arquivo:linha para `larp.exe`; com `line-tables-only` a cobertura de nomes pode ser parcial. Um `title_unwind_probe=false` exige tratar as pilhas do título como conservadoras e usar RVA/folha para triagem. A meta de desempenho continua sendo ≥30 FPS reais andando com fluidez e paridade visual, medida no release sem profiler.

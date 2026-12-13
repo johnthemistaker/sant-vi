@@ -1,0 +1,10 @@
+# Save "70%": passa a tela inicial, espera a ligação do Pete acabar (~215 s) e anda para a frente
+# de 230 s a 320 s (90 s). Medir de 235 a 320 s.
+70s press A
+85s press A
+100s press A
+115s press A
+130s press A
+145s press A
+230s stick l 0 1
+320s stick l 0 0

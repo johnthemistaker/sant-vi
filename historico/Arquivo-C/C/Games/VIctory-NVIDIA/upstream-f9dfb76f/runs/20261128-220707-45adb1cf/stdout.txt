@@ -1,0 +1,20 @@
+Log: C:\Games\VIctory-NVIDIA\upstream-f9dfb76f\runs\20261128-220707-45adb1cf\home\logs\victory-nvidia-play-20261129-010712-11012.log
+upscaling      DLSS on, frame generation off, scene at the balanced scale (0.58)
+build          Xbox Series master (b99f876b74d4a77f03af5f878223b27bd647b5c35a79d5decd9f716504239e93)
+title patch    none: the title's FidelityFX path is asked for, its choice of upscaler is left to it
+display        the title's output, scene at 0.58 of it through its FidelityFX path (balanced)
+mapped at      0x7ff885ec0000 (preferred 0x140000000)
+title          7952987A, storage C:\Games\VIctory-NVIDIA\upstream-f9dfb76f\runs\20261128-220707-45adb1cf\home\data\7952987A/storage (2048 MB)
+console        Xbox Series S
+title dll      xboxbvhbuilder.dll at 0x7ff90f760000
+title dll      amd_fidelityfx_loader_xbox.dll at 0x7ff959250000
+title dll      libhttpclient.gdk.dll at 0x7ff9232d0000
+title dll      bink2scarlett.dll at 0x7ff94e8a0000
+bound          xboxbvhbuilder.dll: 9 hle, 48 host, 0 title, 0 missing
+bound          amd_fidelityfx_loader_xbox.dll: 4 hle, 18 host, 0 title, 0 missing
+bound          libhttpclient.gdk.dll: 27 hle, 171 host, 0 title, 0 missing
+bound          bink2scarlett.dll: 7 hle, 53 host, 0 title, 0 missing
+bound          game_scarlett_master.exe: 98 hle, 421 host, 68 title, 0 missing
+frame rate: our clock 1 ms (VICTORY_FRAME_INTERVAL_US); the title's rate 1000 (3 of 3 reads of its setting patched; it asks for 16667 us at 60 Hz)
+title dll      amd_fidelityfx_upscaler_xbox.dll at 0x7ff902170000 (loaded by the title)
+bound          amd_fidelityfx_upscaler_xbox.dll: 7 hle, 79 host, 0 title, 0 missing

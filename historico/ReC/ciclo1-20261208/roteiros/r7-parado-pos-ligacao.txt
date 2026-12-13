@@ -1,0 +1,8 @@
+# Save "70%": passa a tela inicial e fica parado. A ligação do Pete acontece entre ~155 e 215 s.
+# Medir de 230 s até o fim (rodada de 340 s), já sem a ligação.
+70s press A
+85s press A
+100s press A
+115s press A
+130s press A
+145s press A

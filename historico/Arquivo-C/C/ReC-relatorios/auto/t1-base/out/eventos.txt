@@ -1,0 +1,6 @@
+2026-11-28T07:10:18.6744567Z início: C:\Games\VIctory-NVIDIA\2026.11.28.01\custom-f0b9876\victory.exe play --series-s --dlss balanced --no-framegen-ready --set VICTORY_FRAMEGEN=0 --set VICTORY_FRAMEGEN_X=0 --set VICTORY_MFG_UNLOCKER=0 --set VICTORY_WARMUP_RESTART=0 D:\ReC\gta-6\GTA6.Xbox.v1.0.2.1\game_scarlett_master.exe
+2026-11-28T07:10:22.4593410Z log: C:\ReC-relatorios\auto\t1-base\home\logs\victory-nvidia-play-20261128-071020-27368.log
+2026-11-28T07:10:59.3044166Z tecla Enter 0.2
+2026-11-28T07:11:52.7675492Z cena 3D (draws 2166, fila 31)
+2026-11-28T07:11:58.9133304Z ABORTO: memória compartilhada do processo 4151 MiB >= 3072
+2026-11-28T07:11:59.7252910Z encerrando o processo

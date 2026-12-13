@@ -1,0 +1,212 @@
+=== All non-tiled-lighting references to MRT1 (0x218135ed580) ===
+  L65234: [] | f0c91b4d2578f5bf Uav s1+32: uav texture 1280x720 f42 flags 0x5 of 0x218135ed580
+  L100148: [] | e3730d3d043e0d90 Srv s1+16: 1280x720 f42 flags 0x5 of 0x218135ed580
+  L100263: [] | e070816c3b889df0 Srv s1+24: 1280x720 f42 flags 0x5 of 0x218135ed580
+  L163080: ['compute f0c91b4d2578f5bf'] | f0c91b4d2578f5bf Uav s1+32: uav texture 1280x720 f42 flags 0x5 of 0x218135ed580
+  L187832: ['compute e3730d3d043e0d90'] | e3730d3d043e0d90 Srv s1+16: 1280x720 f42 flags 0x5 of 0x218135ed580
+  L187979: ['vertex 1d2c970773ce2183', 'pixel e070816c3b889df0'] | e070816c3b889df0 Srv s1+24: 1280x720 f42 flags 0x5 of 0x218135ed580
+
+=== Key MRT0 (0x217cb0e1ef0) SRV/UAV passes with ALL their f10/f26/f42/f67/Uav/targets ===
+
+[f0c91b4d2578f5bf L65232] 9328 list 0x21408dd6f60 dispatch 160x90x1 [compute f0c91b4d2578f5bf] | f0c91b4d2578f5bf: u4=0xa04900 [heap 328264: Placed(false, [1, 0, 0, 0, 14144, 0, 1, 65537, 0, 1, 0, 1, 0, 0], [0, 1, 5768, 0, 0, 0, 104, 136, 0, 0, 2
+    f0c91b4d2578f5bf Srv s0+432: 1280x720 f19 flags 0x2 of 0x217ca8f9230
+    f0c91b4d2578f5bf Srv s0+488: 1280x45 f57 flags 0x4 of 0x21812effae0
+    f0c91b4d2578f5bf Srv s0+880: 1280x720 f19 flags 0x2 of 0x217ca8f9230
+    f0c91b4d2578f5bf Srv s0+1016: 1280x45 f57 flags 0x4 of 0x21812effe60
+    f0c91b4d2578f5bf Uav s1+8: uav texture 640x360 f62 flags 0x5 of 0x21819759380
+    f0c91b4d2578f5bf Uav s1+16: uav texture 1280x720 f44 flags 0x2 of 0x2180f312b80
+    f0c91b4d2578f5bf Uav s1+24: uav texture 1280x720 f87 flags 0x4 of 0x2180fbcdf10
+    f0c91b4d2578f5bf Uav s1+32: uav texture 1280x720 f42 flags 0x5 of 0x218135ed580
+    f0c91b4d2578f5bf Uav s1+40: uav texture 1280x720 f28 flags 0x4 of 0x2180d346790
+    f0c91b4d2578f5bf Uav s1+48: uav texture 1280x720 f44 flags 0x2 of 0x2180f312b80
+    f0c91b4d2578f5bf Uav s1+56: uav texture 1280x720 f10 flags 0x5 of 0x217cb0e1ef0
+
+[e070816c3b889df0 L100257] 14890 list 0x21408be0f80 indirect kind 0 max 1 at 0x15f5e7520 [vertex 1d2c970773ce2183, pixel e070816c3b889df0] targets ["0x217cb0e1ef0 1280x720 f10"] depth Some("0x2180f312b80 1280x720 f44") state [depth true write 0 fu
+    e070816c3b889df0 Srv s0+488: 1280x45 f57 flags 0x4 of 0x21812effae0
+    e070816c3b889df0 Srv s0+880: 1280x720 f19 flags 0x2 of 0x217ca8f9230
+    e070816c3b889df0 Srv s1+24: 1280x720 f42 flags 0x5 of 0x218135ed580
+    e070816c3b889df0 Srv s1+48: 640x360 f10 flags 0x4 of 0x218127db080
+    e070816c3b889df0 Srv s1+56: 20x12 f57 flags 0x4 of 0x2181972ad90
+
+[cad2edef5ecea3ba L58163] 8302 list 0x21408c40a50 indirect kind 2 max 1 at 0x16b6ff700 [compute cad2edef5ecea3ba] | cad2edef5ecea3ba: u4=0xa26e00 [heap 332656: null] u5=0x22968a0 u6=0x0 [heap 0: Shader(0, Some([42, 2, 5768, 0, 0, 0, 0, 0, 0, 0]))
+    cad2edef5ecea3ba Srv s0+408: 384x384 f10 flags 0x4 of 0x21894af2ea0
+    cad2edef5ecea3ba Srv s0+576: 384x384 f10 flags 0x4 of 0x21894aefa20
+    cad2edef5ecea3ba Srv s1+16: 1280x720 f19 flags 0x2 of 0x217ca8f9230
+    cad2edef5ecea3ba Srv s1+32: 1280x720 f10 flags 0x5 of 0x217cb0e1ef0
+    cad2edef5ecea3ba Srv s1+40: placed uav=false dim 3 640x360 f67 layout 0x102 at 0x17d9f0000
+    cad2edef5ecea3ba Uav s1+64: uav texture 1280x720 f26 flags 0x5 of 0x218145e7240
+
+[2da4beb386509b77 L68903] 9890 list 0x21408cd55d0 dispatch 40x23x1 [compute 2da4beb386509b77] | 2da4beb386509b77: u4=0xa31d00 [heap 334056: null] u5=0x1bffb20 
+    2da4beb386509b77 Srv s1+8: 1280x720 f10 flags 0x5 of 0x217cb0e1ef0
+    2da4beb386509b77 Srv s1+16: 1280x720 f19 flags 0x2 of 0x217ca8f9230
+    2da4beb386509b77 Uav s1+24: uav texture 640x360 f26 flags 0x4 of 0x218191c5290
+    2da4beb386509b77 Uav s1+32: uav texture 640x360 f26 flags 0x4 of 0x218191c5290
+    2da4beb386509b77 Uav s1+40: uav texture 1280x720 f26 flags 0x4 of 0x218191c5370
+    2da4beb386509b77 Uav s1+48: uav texture 640x360 f26 flags 0x4 of 0x218191c5290
+    2da4beb386509b77 Uav s1+56: uav texture 640x360 f26 flags 0x4 of 0x218191c5290
+    2da4beb386509b77 Uav s1+64: uav texture 640x360 f26 flags 0x4 of 0x218191c5290
+
+[130d3d04172e5456 L68985] 9904 list 0x21408c40a50 indirect kind 2 max 1 at 0x16b6ff6c0 [compute 130d3d04172e5456] | 130d3d04172e5456: u4=0xa5d700 [heap 339640: null] u5=0x1279660 [heap 605363: null] u6=0x2 [heap 2: Shader(0, Some([42, 9, 5768, 0,
+    130d3d04172e5456 Srv s0+496: 256x256 f26 flags 0x4 of 0x218112edc10
+    130d3d04172e5456 Srv s0+536: 32x32 f10 flags 0x4 of 0x2181972a3f0
+    130d3d04172e5456 Srv s0+552: 32x4 f26 flags 0x4 of 0x21812ddcc50
+    130d3d04172e5456 Srv s0+560: 128x128 f10 flags 0x4 of 0x217af2a9860
+    130d3d04172e5456 Srv s0+736: 32x32 f42 flags 0x4 of 0x2181adbb7d0
+    130d3d04172e5456 Srv s0+768: 384x384 f10 flags 0x4 of 0x21894af2ea0
+    130d3d04172e5456 Srv s0+776: 256x256 f10 flags 0x4 of 0x21812ddc7f0
+    130d3d04172e5456 Srv s0+832: placed uav=false dim 3 128x128 f67 layout 0x102 at 0x184eb0000
+    130d3d04172e5456 Srv s0+960: 384x384 f10 flags 0x4 of 0x21894aefa20
+    130d3d04172e5456 Srv s1+88: 640x360 f42 flags 0x4 of 0x218145e84a0
+    130d3d04172e5456 Srv s1+96: 1280x720 f10 flags 0x5 of 0x217cb0e1ef0
+    130d3d04172e5456 Uav s1+128: uav texture 640x360 f26 flags 0x5 of 0x218145e8ac0
+
+[2de553a08b3f5873 L71070] 10223 list 0x21408c40a50 indirect kind 0 max 1 at 0x16b90ffd0 [vertex 24abbd85477b8da6, pixel 2de553a08b3f5873] targets ["0x217cb0e1ef0 1280x720 f10"] depth Some("0x217ca8f9230 1280x720 f19") state [depth true write 1 fu
+    2de553a08b3f5873 Srv s0+456: 128x128 f10 flags 0x4 of 0x217af2a9860
+    2de553a08b3f5873 Srv s0+464: placed uav=false dim 3 1280x720 f67 layout 0x0 at 0x16f010000
+    2de553a08b3f5873 Srv s0+640: 256x256 f26 flags 0x1 of 0x217d0f8dbd0
+    2de553a08b3f5873 Srv s0+704: 10x12 f42 flags 0x4 of 0x2180fbcd1f0
+    2de553a08b3f5873 Srv s0+768: 384x384 f26 flags 0x4 of 0x217b1640dd0
+    2de553a08b3f5873 Srv s1+72: 1280x720 f26 flags 0x5 of 0x218145e7240
+
+[c89f7bd38af4f529 L75356] 10849 list 0x21408e63a00 dispatch 80x45x1 [compute c89f7bd38af4f529] | c89f7bd38af4f529: u4=0xa1da80 [heap 331476: Placed(false, [1, 0, 0, 0, 3274036, 0, 1, 65537, 0, 1, 0, 1, 0, 0], [39, 1, 5768, 0, 0, 0, 818509, 0, 1, 
+    c89f7bd38af4f529 Srv s1+16: 1280x720 f19 flags 0x2 of 0x217ca8f9230
+    c89f7bd38af4f529 Srv s1+24: placed uav=false dim 3 640x360 f67 layout 0x102 at 0x15a440000
+    c89f7bd38af4f529 Srv s1+48: 1280x720 f10 flags 0x5 of 0x217cb0e1ef0
+    c89f7bd38af4f529 Uav s1+56: uav texture 640x360 f42 flags 0x4 of 0x217ca8f8f90
+    c89f7bd38af4f529 Uav s1+64: uav texture 640x360 f42 flags 0x4 of 0x217fc40e870
+    c89f7bd38af4f529 Uav s1+72: uav texture 640x360 f42 flags 0x4 of 0x217ca8f8f90
+    c89f7bd38af4f529 Uav s1+88: uav texture 640x360 f42 flags 0x4 of 0x217fc40e870
+
+[731a39171b568298 L76766] 11080 list 0x21408e63a00 indirect kind 2 max 1 at 0x15e2ffe90 [compute 731a39171b568298] | 731a39171b568298: u4=0xa16a00 [heap 330576: Placed(false, [1, 0, 0, 0, 14144, 0, 1, 65537, 0, 1, 0, 1, 0, 0], [0, 1, 5768, 0, 0, 
+    731a39171b568298 Srv s0+480: 1280x720 f19 flags 0x2 of 0x217ca8f9230
+    731a39171b568298 Srv s0+568: 1280x45 f57 flags 0x4 of 0x21812effe60
+    731a39171b568298 Srv s1+24: placed uav=false dim 3 640x360 f67 layout 0x102 at 0x15a350000
+    731a39171b568298 Srv s1+48: placed uav=false dim 3 640x360 f67 layout 0x102 at 0x15a350000
+    731a39171b568298 Srv s1+64: placed uav=false dim 3 640x360 f67 layout 0x102 at 0x26bb70000
+    731a39171b568298 Srv s1+72: 640x360 f19 flags 0x2 of 0x217b1878150
+    731a39171b568298 Uav s1+80: uav texture 640x360 f42 flags 0x4 of 0x217fc40e870
+    731a39171b568298 Uav s1+88: uav texture 1280x720 f34 flags 0x5 of 0x2180fbc6790
+    731a39171b568298 Uav s1+96: uav texture 1280x720 f10 flags 0x5 of 0x217cb0e1ef0
+    731a39171b568298 Uav s1+104: uav texture 640x360 f42 flags 0x4 of 0x217fc40e870
+
+[6800ca4531a415e8 L76925] 11105 list 0x21408d68da0 draw 3x1 [vertex 96c9731667f957ab, pixel 6800ca4531a415e8] targets ["0x218191c4030 480x270 f54"] depth None state [depth false write 0 func 8; stencil false read 0xff write 0x0 front [fail 1 dept
+    6800ca4531a415e8 Srv s0+0: 1280x720 f10 flags 0x5 of 0x217cb0e1ef0
+
+[4e65e4280be47b4b L83029] 12135 list 0x21408e231d0 dispatch 60x34x1 [compute 4e65e4280be47b4b] | 4e65e4280be47b4b: u4=0xa16a00 [heap 330576: Placed(false, [1, 0, 0, 0, 14144, 0, 1, 65537, 0, 1, 0, 1, 0, 0], [0, 1, 5768, 0, 0, 0, 104, 136, 0, 0, 2
+    4e65e4280be47b4b Srv s1+16: 1280x720 f10 flags 0x5 of 0x217cb0e1ef0
+    4e65e4280be47b4b Srv s1+32: 1280x720 f19 flags 0x2 of 0x217ca8f9230
+    4e65e4280be47b4b Uav s1+40: uav texture 480x272 f41 flags 0x4 of 0x217af2a83b0
+    4e65e4280be47b4b Uav s1+48: uav texture 480x272 f54 flags 0x4 of 0x217af2a73f0
+    4e65e4280be47b4b Uav s1+56: uav texture 480x272 f41 flags 0x4 of 0x217b076e360
+
+[348e1e8c414c7eca L86377] 12767 list 0x21408dda180 dispatch 160x90x1 [compute 348e1e8c414c7eca] | 348e1e8c414c7eca: u4=0xa15580 [heap 330412: Shader(0, Some([42, 1, 5768, 0, 0, 0, 0, 0, 0, 0]))] u5=0x1c98680 
+    348e1e8c414c7eca Srv s1+40: placed uav=false dim 3 192x108 f67 layout 0x102 at 0x26c7f0000
+    348e1e8c414c7eca Srv s1+48: placed uav=false dim 3 192x108 f67 layout 0x102 at 0x26c810000
+    348e1e8c414c7eca Srv s1+64: 1280x720 f19 flags 0x2 of 0x217ca8f9230
+    348e1e8c414c7eca Uav s1+72: uav texture 1280x720 f10 flags 0x5 of 0x217cb0e1ef0
+
+[e6d8226a6870f577 L88169] 13093 list 0x21408dda180 dispatch 80x45x1 [compute e6d8226a6870f577] | e6d8226a6870f577: u4=0xa04900 [heap 328264: Placed(false, [1, 0, 0, 0, 14144, 0, 1, 65537, 0, 1, 0, 1, 0, 0], [0, 1, 5768, 0, 0, 0, 104, 136, 0, 0, 2
+    e6d8226a6870f577 Srv s0+168: buffer Some((5861146608, 16))
+    e6d8226a6870f577 Srv s0+784: 1x1 f2 flags 0x1 of 0x2181a244fc0
+    e6d8226a6870f577 Srv s1+0: placed uav=false dim 1 288x1 f0 layout 0x1 at 0x32b95fa0
+    e6d8226a6870f577 Srv s1+8: 1280x720 f10 flags 0x5 of 0x217cb0e1ef0
+    e6d8226a6870f577 Uav s1+16: uav texture 640x360 f26 flags 0x4 of 0x217af232b10
+
+[577248728544d74b L92512] 13865 list 0x21408e607e0 dispatch 160x90x1 [compute 577248728544d74b] | 577248728544d74b: u4=0xa16a00 [heap 330576: Placed(false, [1, 0, 0, 0, 14144, 0, 1, 65537, 0, 1, 0, 1, 0, 0], [0, 1, 5768, 0, 0, 0, 104, 136, 0, 0, 
+    577248728544d74b Srv s0+184: 1280x45 f57 flags 0x4 of 0x21812effae0
+    577248728544d74b Srv s0+568: 1280x45 f57 flags 0x4 of 0x21812effe60
+    577248728544d74b Srv s0+624: 80x46 f26 flags 0x4 of 0x2181adbbb50
+    577248728544d74b Srv s1+8: 1280x720 f19 flags 0x2 of 0x217ca8f9230
+    577248728544d74b Srv s1+16: placed uav=false dim 3 480x272 f67 layout 0x102 at 0x184b80000
+    577248728544d74b Uav s1+48: uav texture 1280x720 f10 flags 0x5 of 0x217cb0e1ef0
+
+[3c0e984537499224 L78024] 11278 list 0x21408c328c0 indirect kind 0 max 1 at 0x15dccffe0 [vertex 7f99b1cc7ccb0f1b, pixel 3c0e984537499224] targets ["0x2181adb8490 1920x1080 f10"] depth None state [depth false write 0 func 8; stencil false read 0xf
+    3c0e984537499224 Srv s0+24: 1280x720 f19 flags 0x2 of 0x217ca8f9230
+    3c0e984537499224 Srv s0+32: 1280x720 f19 flags 0x2 of 0x217ca8f9230
+    3c0e984537499224 Srv s0+40: 1920x1080 f10 flags 0x5 of 0x217d8a88c00
+
+[93cbd0fbe56c13e3 L78177] 11308 list 0x21408dc74c0 dispatch 69x39x1 [compute 93cbd0fbe56c13e3] | 93cbd0fbe56c13e3: u4=0xa1da80 [heap 331476: Placed(false, [1, 0, 0, 0, 3274036, 0, 1, 65537, 0, 1, 0, 1, 0, 0], [39, 1, 5768, 0, 0, 0, 818509, 0, 1, 
+    93cbd0fbe56c13e3 Srv s1+8: 1920x1080 f10 flags 0x5 of 0x217d8a88c00
+    93cbd0fbe56c13e3 Uav s1+16: uav texture 960x540 f26 flags 0x5 of 0x2181adb7f50
+
+=== index.txt first 80 lines ===
+# pass record: continuous recording; from frame 5918
+# watched: 1cd9bc634417a981
+# lines: frame <n> flips <ordinals> present <ordinal> host-present <ordinal>; exec <id> frame <n> submission <ordinal> list-in-submission <k> list <id> pos <p> recorded-at-frame <n> program <stage:hash,...> what <command> (a clear by the title: program clear:<title resource>, what its value); copy (file <name>|same-as exec <id> place <place>|refused <why>) role in|out place <place> resource <title> host <host texture> format <texture format> footprint <format> size <w>x<h>x<d> box <x>,<y>,<w>,<h> pitch <p> rows <r> state <hex>; constants place <place> address <hex> bytes <kept> view <size> bind <file|-> submission <file|-> card (<file>|- <why>); counted <program> <count> submissions <first>..<last>
+# files: a name that is no file of the folder is a line of packs.txt: <name> <file> <first byte> <bytes>, and for a texture <box w> <box h> <footprint format> <pitch> <rows>
+frame 5918 flips 29014 present 29022 host-present 29023
+frame 5919 flips 29030 present 29032 host-present 29033
+exec 68005 frame 5919 submission 29026 list-in-submission 4 list 223734 pos 0 recorded-at-frame 5919 program clear:0x1df4a478450 what depth flags 0x3 to 0 stencil 7, 0 rectangles
+exec 67956 frame 5919 submission 29026 list-in-submission 16 list 223752 pos 0 recorded-at-frame 5918 program clear:0x1dff45a8890 what colour to [0.0, 0.0, 0.0, 0.0], 0 rectangles
+exec 67957 frame 5919 submission 29026 list-in-submission 16 list 223752 pos 1 recorded-at-frame 5918 program clear:0x1dff45a8dd0 what depth flags 0x1 to 0 stencil 0, 0 rectangles
+exec 67958 frame 5919 submission 29026 list-in-submission 16 list 223752 pos 2 recorded-at-frame 5918 program clear:0x1df87cbe4f0 what colour to [0.0, 0.0, 0.0, 0.0], 0 rectangles
+exec 67959 frame 5919 submission 29026 list-in-submission 16 list 223752 pos 3 recorded-at-frame 5918 program clear:0x1df87cbee90 what colour to [0.0, 0.0, 0.0, 0.0], 0 rectangles
+exec 67968 frame 5919 submission 29026 list-in-submission 16 list 223752 pos 4 recorded-at-frame 5918 program clear:0x1dff2c8d070 what colour to [1000000.0, 0.0, 0.0, 0.0], 0 rectangles
+exec 67969 frame 5919 submission 29026 list-in-submission 16 list 223752 pos 5 recorded-at-frame 5918 program clear:0x1dff2c8d150 what colour to [0.0, 0.0, 0.0, 0.0], 0 rectangles
+exec 67970 frame 5919 submission 29026 list-in-submission 16 list 223752 pos 6 recorded-at-frame 5918 program clear:0x1dff45a8eb0 what colour to [0.0, 0.0, 0.0, 0.0], 0 rectangles
+exec 67971 frame 5919 submission 29026 list-in-submission 16 list 223752 pos 7 recorded-at-frame 5918 program clear:0x1dff45a8270 what colour to [0.0, 0.0, 0.0, 0.0], 0 rectangles
+exec 67972 frame 5919 submission 29026 list-in-submission 16 list 223752 pos 8 recorded-at-frame 5918 program clear:0x1dff45a86d0 what colour to [1000000.0, 0.0, 0.0, 0.0], 0 rectangles
+exec 67973 frame 5919 submission 29026 list-in-submission 16 list 223752 pos 9 recorded-at-frame 5918 program clear:0x1dff45a8970 what colour to [0.0, 0.0, 0.0, 0.0], 0 rectangles
+exec 67974 frame 5919 submission 29026 list-in-submission 16 list 223752 pos 10 recorded-at-frame 5918 program clear:0x1dff45a85f0 what colour to [0.0, 0.0, 0.0, 0.0], 0 rectangles
+exec 67960 frame 5919 submission 29027 list-in-submission 19 list 233910 pos 0 recorded-at-frame 5918 program clear:0x1dff402dfb0 what colour to [0.5, 0.5, 0.5, 1.0], 0 rectangles
+exec 67961 frame 5919 submission 29027 list-in-submission 19 list 233910 pos 1 recorded-at-frame 5918 program clear:0x1dff3f416b0 what colour to [0.0, 0.0, 0.0, 1.0], 0 rectangles
+exec 67962 frame 5919 submission 29027 list-in-submission 19 list 233910 pos 2 recorded-at-frame 5918 program clear:0x1dff2d35670 what colour to [0.0, 0.0, 0.0, 0.0], 0 rectangles
+exec 67963 frame 5919 submission 29027 list-in-submission 19 list 233910 pos 3 recorded-at-frame 5918 program clear:0x1dff2d34950 what colour to [0.0, 0.0, 0.0, 0.0], 0 rectangles
+exec 67964 frame 5919 submission 29027 list-in-submission 19 list 233910 pos 4 recorded-at-frame 5918 program clear:0x1dff2d34870 what colour to [0.0, 0.0, 0.0, 0.0], 0 rectangles
+exec 67965 frame 5919 submission 29027 list-in-submission 19 list 233910 pos 5 recorded-at-frame 5918 program clear:0x1dff2d35050 what colour to [0.0, 0.0, 0.0, 0.0], 0 rectangles
+exec 67966 frame 5919 submission 29027 list-in-submission 19 list 233910 pos 6 recorded-at-frame 5918 program clear:0x1dff402cff0 what colour to [0.0, 0.0, 0.0, 0.0], 0 rectangles
+exec 67967 frame 5919 submission 29027 list-in-submission 19 list 233910 pos 7 recorded-at-frame 5918 program clear:0x1df87cbe950 what colour to [-10000.0, -10000.0, -10000.0, -10000.0], 0 rectangles
+exec 67975 frame 5919 submission 29028 list-in-submission 17 list 229700 pos 0 recorded-at-frame 5919 program clear:0x1dff3f3ff10 what colour to [0.0, 0.0, 0.0, 0.0], 0 rectangles
+exec 67976 frame 5919 submission 29028 list-in-submission 17 list 229700 pos 1 recorded-at-frame 5919 program clear:0x1dff33108f0 what colour to [0.0, 0.0, 0.0, 0.0], 0 rectangles
+exec 67977 frame 5919 submission 29028 list-in-submission 21 list 229702 pos 0 recorded-at-frame 5919 program clear:0x1dff2a94350 what colour to [0.0, 0.0, 0.0, 0.0], 0 rectangles
+exec 67978 frame 5919 submission 29028 list-in-submission 26 list 229705 pos 0 recorded-at-frame 5919 program clear:0x1df729b87b0 what depth flags 0x1 to 1 stencil 0, 0 rectangles
+exec 67979 frame 5919 submission 29028 list-in-submission 28 list 229706 pos 0 recorded-at-frame 5919 program clear:0x1df729b7fd0 what depth flags 0x1 to 1 stencil 0, 0 rectangles
+exec 67980 frame 5919 submission 29029 list-in-submission 4 list 229711 pos 0 recorded-at-frame 5919 program clear:0x1df79f44c30 what depth flags 0x1 to 1 stencil 0, 0 rectangles
+exec 67982 frame 5919 submission 29029 list-in-submission 4 list 229711 pos 1 recorded-at-frame 5919 program clear:0x1df79f44c30 what depth flags 0x1 to 1 stencil 0, 0 rectangles
+exec 67983 frame 5919 submission 29029 list-in-submission 4 list 229711 pos 2 recorded-at-frame 5919 program clear:0x1df79f44c30 what depth flags 0x1 to 1 stencil 0, 0 rectangles
+exec 67984 frame 5919 submission 29029 list-in-submission 4 list 229711 pos 3 recorded-at-frame 5919 program clear:0x1df79f44c30 what depth flags 0x1 to 1 stencil 0, 0 rectangles
+exec 67985 frame 5919 submission 29029 list-in-submission 4 list 229711 pos 4 recorded-at-frame 5919 program clear:0x1df79f44c30 what depth flags 0x1 to 1 stencil 0, 0 rectangles
+exec 67986 frame 5919 submission 29029 list-in-submission 4 list 229711 pos 5 recorded-at-frame 5919 program clear:0x1df79f44c30 what depth flags 0x1 to 1 stencil 0, 0 rectangles
+exec 67981 frame 5919 submission 29029 list-in-submission 8 list 229714 pos 0 recorded-at-frame 5919 program clear:0x1dff4b59240 what depth flags 0x1 to 1 stencil 0, 0 rectangles
+exec 67987 frame 5919 submission 29029 list-in-submission 18 list 233948 pos 0 recorded-at-frame 5919 program clear:0x1dff4b57aa0 what colour to [0.0, 0.0, 0.0, 0.0], 0 rectangles
+exec 67988 frame 5919 submission 29029 list-in-submission 18 list 233948 pos 1 recorded-at-frame 5919 program clear:0x1dff4b58280 what depth flags 0x1 to 1 stencil 0, 0 rectangles
+exec 67989 frame 5919 submission 29029 list-in-submission 28 list 233954 pos 0 recorded-at-frame 5919 program clear:0x1dff46dd0b0 what depth flags 0x1 to 0 stencil 0, 0 rectangles
+exec 67990 frame 5919 submission 29029 list-in-submission 28 list 233954 pos 1 recorded-at-frame 5919 program clear:0x1dff481d570 what colour to [0.0, 0.0, 0.0, 0.0], 0 rectangles
+exec 67991 frame 5919 submission 29029 list-in-submission 28 list 233954 pos 2 recorded-at-frame 5919 program clear:0x1dff46de930 what depth flags 0x1 to 0 stencil 0, 0 rectangles
+exec 67992 frame 5919 submission 29030 list-in-submission 0 list 233957 pos 0 recorded-at-frame 5919 program clear:0x1dff46dce10 what colour to [0.0, 0.0, 0.0, 1.0], 0 rectangles
+exec 67993 frame 5919 submission 29030 list-in-submission 2 list 233958 pos 0 recorded-at-frame 5919 program clear:0x1dff46dd970 what colour to [0.0, 0.0, 0.0, 0.0], 0 rectangles
+exec 67994 frame 5919 submission 29030 list-in-submission 2 list 233958 pos 1 recorded-at-frame 5919 program clear:0x1dff46dd510 what colour to [0.5019608, 0.5019608, 1.0, 0.0], 0 rectangles
+exec 67995 frame 5919 submission 29030 list-in-submission 2 list 233958 pos 2 recorded-at-frame 5919 program clear:0x1dff46dd190 what colour to [0.0, 0.0, 0.0, 0.0], 0 rectangles
+exec 68006 frame 5919 submission 29030 list-in-submission 4 list 233963 pos 0 recorded-at-frame 5919 program clear:0x1dff4b58ec0 what colour to [1.0, 1.0, 1.0, 1.0], 0 rectangles
+exec 68007 frame 5919 submission 29030 list-in-submission 4 list 233963 pos 1 recorded-at-frame 5919 program clear:0x1dff4b581a0 what colour to [1.0, 1.0, 1.0, 1.0], 0 rectangles
+exec 68008 frame 5919 submission 29030 list-in-submission 4 list 233963 pos 2 recorded-at-frame 5919 program clear:0x1dff4b57fe0 what depth flags 0x1 to 1 stencil 0, 0 rectangles
+exec 68009 frame 5919 submission 29030 list-in-submission 6 list 233967 pos 0 recorded-at-frame 5919 program clear:0x1dff483d3d0 what colour to [0.0, 0.0, 0.0, 0.0], 0 rectangles
+exec 68011 frame 5919 submission 29030 list-in-submission 6 list 233967 pos 1 recorded-at-frame 5919 program clear:0x1dff3320a40 what colour to [0.0, 0.0, 0.0, 0.0], 0 rectangles
+exec 68022 frame 5919 submission 29030 list-in-submission 20 list 234176 pos 0 recorded-at-frame 5919 program clear:0x1dff4c117b0 what colour to [inf, inf, inf, inf], 0 rectangles
+exec 68023 frame 5919 submission 29030 list-in-submission 22 list 234177 pos 0 recorded-at-frame 5919 program clear:0x1dff483dad0 what colour to [0.0, 0.0, 0.0, 0.0], 0 rectangles
+exec 68024 frame 5919 submission 29030 list-in-submission 22 list 234177 pos 1 recorded-at-frame 5919 program vertex:25ebc92075b62822,pixel:1cd9bc634417a981 what indirect kind 0 max 1 stride 16 at 0x15f5e73d0
+  copy file f5919-e68024-in-vertex-t1-6-srv.prb role in place vertex t1+6 srv resource 0x1dff483bdf0 host 0x1e0944c4ff0 format 62 footprint 62 size 10x6x1 box 0,0,10,6 pitch 256 rows 6 state 0xe0
+  copy file f5919-e68024-in-vertex-t1-7-srv.prb role in place vertex t1+7 srv resource 0x1dff483ccd0 host 0x1e0944c46f0 format 42 footprint 42 size 10x6x1 box 0,0,10,6 pitch 256 rows 6 state 0xe0
+  copy file f5919-e68024-in-vertex-t1-8-srv.prb role in place vertex t1+8 srv resource 0x1dff483c250 host 0x1e0944c5470 format 61 footprint 61 size 10x6x1 box 0,0,10,6 pitch 256 rows 6 state 0xe0
+  copy file f5919-e68024-in-pixel-t0-54-srv.prb role in place pixel t0+54 srv resource 0x1df4a478450 host 0x1dff0f11840 format 19 footprint 39 size 1280x720x1 box 0,0,1280,720 pitch 5120 rows 720 state 0xe0
+  copy file f5919-e68024-in-pixel-t0-57-srv.prb role in place pixel t0+57 srv resource 0x1df75b6a0f0 host 0x1df7c3a7cc0 format 42 footprint 42 size 1280x720x1 box 320,216,704,288 pitch 2816 rows 288 state 0xe0
+  copy file f5919-e68024-in-pixel-t0-61-srv.prb role in place pixel t0+61 srv resource 0x1dfe291ef60 host 0x1e08f748c70 format 57 footprint 57 size 1280x45x1 box 0,0,1280,45 pitch 2560 rows 45 state 0xe0
+  copy file f5919-e68024-in-pixel-t0-72-srv.prb role in place pixel t0+72 srv resource 0x1dff409c770 host 0x1dff3cc1bd0 format 10 footprint 10 size 128x128x7 box 32,38,71,52 pitch 768 rows 52 state 0xe0
+  copy file f5919-e68024-in-pixel-t0-73-srv.prb role in place pixel t0+73 srv resource 0x1dff2d35670 host 0x1e0005a9680 format 27 footprint 27 size 1280x720x1 box 320,216,704,288 pitch 2816 rows 288 state 0xe0
+  copy file f5919-e68024-in-pixel-t0-94-srv.prb role in place pixel t0+94 srv resource 0x1dff2d34870 host 0x1e0005a9900 format 28 footprint 28 size 1280x720x1 box 320,216,704,288 pitch 2816 rows 288 state 0xe0
+  copy file f5919-e68024-in-pixel-t0-95-srv.prb role in place pixel t0+95 srv resource 0x1dff4b57720 host 0x1dff3cc40d0 format 61 footprint 61 size 1280x720x1 box 320,216,704,288 pitch 768 rows 288 state 0xe0
+  copy file f5919-e68024-in-pixel-t0-100-srv.prb role in place pixel t0+100 srv resource 0x1df4a478370 host 0x1e08f7458f0 format 35 footprint 35 size 127x128x1 box 31,38,70,52 pitch 512 rows 52 state 0xe0
+  copy file f5919-e68024-in-pixel-t0-101-srv.prb role in place pixel t0+101 srv resource 0x1dff4b58c20 host 0x1dff3cc3b50 format 28 footprint 28 size 1280x720x1 box 320,216,704,288 pitch 2816 rows 288 state 0xe0
+  copy file f5919-e68024-in-pixel-t0-116-srv.prb role in place pixel t0+116 srv resource 0x1df48323b40 host 0x1e08f746270 format 10 footprint 10 size 384x384x1 box 96,115,212,154 pitch 1792 rows 154 state 0xe0
+  copy file f5919-e68024-in-pixel-t0-117-srv.prb role in place pixel t0+117 srv resource 0x1dff2686e60 host 0x1dff3cc4c50 format 10 footprint 10 size 256x256x1 box 64,76,141,103 pitch 1280 rows 103 state 0xe0
+  copy file f5919-e68024-in-pixel-t0-121-srv.prb role in place pixel t0+121 srv resource 0x1dff4c117b0 host 0x1dff3cc51d0 format 42 footprint 42 size 7680x90x1 box 1920,27,4224,36 pitch 16896 rows 36 state 0xe0
+  copy file f5919-e68024-in-pixel-t0-124-srv.prb role in place pixel t0+124 srv resource 0x1dff481ca10 host 0x1dff3cc59d0 format 41 footprint 41 size 1280x720x1 box 320,216,704,288 pitch 2816 rows 288 state 0xe0
+  copy file f5919-e68024-in-pixel-t0-125-srv.prb role in place pixel t0+125 srv resource 0x1dff2d35050 host 0x1dff0f11f40 format 28 footprint 28 size 1280x720x1 box 320,216,704,288 pitch 2816 rows 288 state 0xe0
+  copy file f5919-e68024-in-pixel-t0-126-srv.prb role in place pixel t0+126 srv resource 0x1dfe369bf50 host 0x1df33537030 format 42 footprint 42 size 1280x720x1 box 320,216,704,288 pitch 2816 rows 288 state 0xe0
+  copy file f5919-e68024-in-pixel-t0-132-srv.prb role in place pixel t0+132 srv resource 0x1df4a4787d0 host 0x1e08f746370 format 10 footprint 10 size 256x256x1 box 64,76,141,103 pitch 1280 rows 103 state 0xe0
+  copy file f5919-e68024-in-pixel-t0-134-srv.prb role in place pixel t0+134 srv resource 0x1dff2d35910 host 0x1dff3cc41d0 format 24 footprint 24 size 1280x720x1 box 320,216,704,288 pitch 2816 rows 288 state 0xe0
+  copy file f5919-e68024-in-pixel-t0-145-srv.prb role in place pixel t0+145 srv resource 0x1dff483b6f0 host 0x1dff3cc4050 format 62 footprint 62 size 2048x1824x1 box 512,547,1127,730 pitch 1280 rows 730 state 0xe0
+  copy file f5919-e68024-in-pixel-t0-146-srv.prb role in place pixel t0+146 srv resource 0x1dff2d34950 host 0x1e0005a9880 format 28 footprint 28 size 1280x720x1 box 320,216,704,288 pitch 2816 rows 288 state 0xe0
+  copy file f5919-e68024-in-pixel-t0-153-srv.prb role in place pixel t0+153 srv resource 0x1dff2a304e0 host 0x1e094784880 format 24 footprint 24 size 16x1x1 box 0,0,16,1 pitch 256 rows 1 state 0xe0
+  copy file f5919-e68024-in-pixel-t0-156-srv.prb role in place pixel t0+156 srv resource 0x1df48323c20 host 0x1e08f745bf0 format 10 footprint 10 size 384x384x1 box 96,115,212,154 pitch 1792 rows 154 state 0xe0
+  copy file f5919-e68024-in-pixel-t0-160-srv.prb role in place pixel t0+160 srv resource 0x1dff3320a40 host 0x1e094785300 format 61 footprint 61 size 1280x720x1 box 320,216,704,288 pitch 768 rows 288 state 0xe0

@@ -1,0 +1,18 @@
+2026-11-28T13:27:09.3113501Z início: C:\Games\VIctory-NVIDIA\2026.11.28.01\custom-f0b9876\victory.exe play --series-s --dlss balanced --no-framegen-ready --set VICTORY_FRAMEGEN=0 --set VICTORY_FRAMEGEN_X=0 --set VICTORY_MFG_UNLOCKER=0 --set VICTORY_WARMUP_RESTART=0 D:\ReC\gta-6\GTA6.Xbox.v1.0.2.1\game_scarlett_master.exe
+2026-11-28T13:27:09.4159169Z binário SHA-256: EB59838E6657099A1380AD75F0C5239ACCBA7EC876B93AD02EC102817FEB00E5
+2026-11-28T13:27:10.3134889Z modo assistido: F9 captura, F10 marca volta; capturas a cada 30 s
+2026-11-28T13:27:15.7524777Z log: C:\ReC-relatorios\auto\er2-rua-manual-a\home\logs\victory-nvidia-play-20261128-132714-24436.log
+2026-11-28T13:27:50.5381666Z captura titulo: PID=24436, HWND=459296, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T13:27:50.5485456Z tecla Enter 0.2
+2026-11-28T13:28:48.0671505Z cena 3D (draws 1029, fila 0)
+2026-11-28T13:28:48.0746805Z fila zerada (0): medição começa
+2026-11-28T13:28:48.2044820Z captura intervalo-0000s: PID=24436, HWND=459296, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T13:29:19.2191697Z captura intervalo-0031s: PID=24436, HWND=459296, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T13:29:49.7270737Z captura intervalo-0062s: PID=24436, HWND=459296, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T13:30:20.4793810Z captura intervalo-0093s: PID=24436, HWND=459296, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T13:30:50.9462691Z captura intervalo-0123s: PID=24436, HWND=459296, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T13:31:21.2199383Z captura intervalo-0153s: PID=24436, HWND=459296, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T13:31:52.1024243Z captura intervalo-0184s: PID=24436, HWND=459296, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T13:32:22.5212232Z captura intervalo-0215s: PID=24436, HWND=459296, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T13:32:54.5504318Z captura intervalo-0246s: PID=24436, HWND=459296, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=PrintWindow
+2026-11-28T13:33:26.2138149Z captura intervalo-0278s: PID=24436, HWND=459296, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano

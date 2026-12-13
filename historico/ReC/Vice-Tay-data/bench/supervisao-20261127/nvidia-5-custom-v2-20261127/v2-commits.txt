@@ -1,0 +1,5 @@
+1b24b5220be6912485345bc698c626bf342261b1 Dimensiona a reserva de targets pelo pico observado
+eca4a693f14eeaf88ad4cdf5fb52def61c4bb699 Reutiliza alocações de State entre desenhos
+9a1c40b762d6083ef19ef97be6fd5a16af4735f8 Limita novos blocos de textura ao orçamento de VRAM
+b528cb27c506833f395f39bbeedf05b108a6031c Recupera texturas sem mapeamento sob pressão de memória
+a412009b90e7d1bb3e4946186d1ef2c45e0ee558 Revert "Ativa Reflex de baixa latência apenas junto com FG"

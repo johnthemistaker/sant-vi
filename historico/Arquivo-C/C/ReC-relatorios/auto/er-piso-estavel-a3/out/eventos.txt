@@ -1,0 +1,16 @@
+2026-11-28T10:02:54.9475996Z início: C:\Games\VIctory-NVIDIA\2026.11.28.01\custom-f0b9876\victory.exe play --series-s --dlss balanced --no-framegen-ready --set VICTORY_FRAMEGEN=0 --set VICTORY_FRAMEGEN_X=0 --set VICTORY_MFG_UNLOCKER=0 --set VICTORY_WARMUP_RESTART=0 --set VICTORY_LEAVE_OUT=02384a60fda6f2d0,731a39171b568298 D:\ReC\gta-6\GTA6.Xbox.v1.0.2.1\game_scarlett_master.exe
+2026-11-28T10:02:54.9527884Z binário SHA-256: EB59838E6657099A1380AD75F0C5239ACCBA7EC876B93AD02EC102817FEB00E5
+2026-11-28T10:03:00.4990270Z log: C:\ReC-relatorios\auto\er-piso-estavel-a3\home\logs\victory-nvidia-play-20261128-100259-11356.log
+2026-11-28T10:03:35.4069581Z captura titulo: PID=11356, HWND=1443794, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0
+2026-11-28T10:03:35.4154032Z tecla Enter 0.2
+2026-11-28T10:04:32.0629803Z cena 3D (draws 11258, fila 0)
+2026-11-28T10:04:32.0686404Z fila zerada (0): medição começa
+2026-11-28T10:04:32.0959816Z janela principal: handle=1443794 título='VIctory | VIctory-NVIDIA 5 fps 194.0 ms/frame 11258 draws/frame'
+2026-11-28T10:04:53.3079667Z captura parado-20: PID=11356, HWND=1443794, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0
+2026-11-28T10:05:08.8054237Z captura parado-35: PID=11356, HWND=1443794, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0
+2026-11-28T10:05:27.6999062Z captura parado-55: PID=11356, HWND=1443794, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0
+2026-11-28T10:05:48.7683829Z captura parado-75: PID=11356, HWND=1443794, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0
+2026-11-28T10:06:07.8008187Z captura parado-95: PID=11356, HWND=1443794, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0
+2026-11-28T10:06:13.7307393Z captura medicao-fim: PID=11356, HWND=1443794, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0
+2026-11-28T10:06:23.5449955Z fechando a janela
+2026-11-28T10:06:43.5540032Z encerrando o processo

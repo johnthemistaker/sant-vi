@@ -1,0 +1,258 @@
+Recorded frames: ['f5919-e68024', 'f5920-e68090', 'f5921-e68154', 'f5922-e68218', 'f5923-e68282', 'f5924-e68346', 'f5925-e68409', 'f5926-e68472']
+
+=== Alpha channel relationship by class (f5920 MRT0, class-0 from d20, others from d19 & d20!=0) ===
+  d20==0x0000 (just written by 1cd9)     n= 87843 | med(A)=3.2695 med(luma_tot)=4.2915 med(maxRGB0)=1.9697 | med|A-luma_tot|=0.9393 med|A-maxRGB0|=1.2344
+      (320,216) MRT0=(0.8184,1.4043,1.8330,A=2.1758) MRT1=(0.5781,0.8750,1.4062) luma_tot=2.1609
+      (321,216) MRT0=(1.0391,1.7695,2.3828,A=2.9570) MRT1=(0.8750,1.3750,2.3125) luma_tot=2.9949
+      (322,216) MRT0=(0.9014,1.5420,2.0742,A=2.8359) MRT1=(0.6719,1.0312,1.6562) luma_tot=2.4442
+  d19==0x0500 & d20!=0 (foliage/tree)    n= 16006 | med(A)=19.7344 med(luma_tot)=22.5063 med(maxRGB0)=4.3438 | med|A-luma_tot|=2.5485 med|A-maxRGB0|=14.6133
+      (762,262) MRT0=(1.0449,1.9121,3.8906,A=5.0703) MRT1=(1.9688,3.4375,6.5000) luma_tot=5.2167
+      (763,262) MRT0=(0.9663,1.8535,3.7363,A=6.1016) MRT1=(2.6250,4.6250,8.5000) luma_tot=6.2801
+      (764,263) MRT0=(1.2100,2.2637,4.6992,A=5.7656) MRT1=(2.1875,3.8125,7.1250) luma_tot=5.9214
+  d19==0x0200 & d20!=0                   n=   143 | med(A)=6.1484 med(luma_tot)=6.2908 med(maxRGB0)=0.7925 | med|A-luma_tot|=0.0870 med|A-maxRGB0|=5.1760
+      (757,216) MRT0=(0.3035,0.4775,0.8203,A=4.3828) MRT1=(2.7500,4.2500,7.2500) luma_tot=4.6128
+      (758,216) MRT0=(0.2993,0.4697,0.8281,A=5.4141) MRT1=(3.3750,5.2500,9.0000) luma_tot=5.5813
+      (759,216) MRT0=(0.2380,0.3804,0.6650,A=5.6914) MRT1=(3.5625,5.5000,9.2500) luma_tot=5.7293
+  d19==0x1e00 & d20!=0 (class 30)        n=   129 | med(A)=57.3750 med(luma_tot)=59.3385 med(maxRGB0)=3.8105 | med|A-luma_tot|=1.5227 med|A-maxRGB0|=51.1152
+      (549,334) MRT0=(5.5156,9.8359,18.9844,A=67.3750) MRT1=(74.0000,68.0000,56.0000) luma_tot=77.9873
+      (550,334) MRT0=(4.0391,8.1875,17.7188,A=6.9570) MRT1=(0.1367,0.2969,0.4375) luma_tot=8.2661
+      (551,334) MRT0=(7.6719,10.5391,18.7344,A=61.3750) MRT1=(66.0000,62.0000,51.0000) luma_tot=72.5776
+  d19==0x3c00 & d20!=0 (water 60)        n=  8687 | med(A)=17.3906 med(luma_tot)=20.8106 med(maxRGB0)=17.5312 | med|A-luma_tot|=4.7925 med|A-maxRGB0|=0.1094
+      (552,335) MRT0=(7.7031,14.6484,24.4375,A=23.0469) MRT1=(3.8750,24.0000,21.5000) luma_tot=33.4215
+      (553,335) MRT0=(7.3711,13.6797,23.0000,A=20.7812) MRT1=(5.2500,41.0000,37.0000) luma_tot=46.1258
+      (554,335) MRT0=(7.2852,14.4141,24.4062,A=22.2969) MRT1=(3.1875,10.5000,13.5000) luma_tot=22.7820
+  d19==0x4100 & d20!=0 (water 65)        n= 12642 | med(A)=19.7812 med(luma_tot)=19.1553 med(maxRGB0)=19.9688 | med|A-luma_tot|=4.1668 med|A-maxRGB0|=0.1719
+      (826,333) MRT0=(6.2617,15.3984,31.2344,A=26.0938) MRT1=(5.1250,45.0000,44.0000) luma_tot=51.0531
+      (829,333) MRT0=(8.5078,16.2344,28.9844,A=27.3438) MRT1=(5.7500,35.0000,33.0000) luma_tot=44.1519
+      (830,333) MRT0=(8.7266,16.9844,28.9375,A=25.5938) MRT1=(5.3750,32.0000,30.0000) luma_tot=42.2894
+  d19==0xffffff & d20!=0 (sky)           n= 44816 | med(A)=0.0000 med(luma_tot)=0.0000 med(maxRGB0)=0.0000 | med|A-luma_tot|=0.0000 med|A-maxRGB0|=0.0000
+      (527,216) MRT0=(0.0000,0.0000,0.0000,A=0.0000) MRT1=(0.0000,0.0000,0.0000) luma_tot=0.0000
+      (528,216) MRT0=(0.0000,0.0000,0.0000,A=0.0000) MRT1=(0.0000,0.0000,0.0000) luma_tot=0.0000
+      (529,216) MRT0=(0.0000,0.0000,0.0000,A=0.0000) MRT1=(0.0000,0.0000,0.0000) luma_tot=0.0000
+
+=== Violet pixels across all 8 frames (B > 1.0 & B > 5*max(R,G)) ===
+  f5919-e68024: vio(B>1 & >5x)=  71  vio_big(B>20 & B-max>15)= 695  maxB=64.50
+  f5920-e68090: vio(B>1 & >5x)=  67  vio_big(B>20 & B-max>15)= 590  maxB=48.91
+  f5921-e68154: vio(B>1 & >5x)=  61  vio_big(B>20 & B-max>15)= 657  maxB=65.69
+  f5922-e68218: vio(B>1 & >5x)=  67  vio_big(B>20 & B-max>15)= 585  maxB=49.47
+  f5923-e68282: vio(B>1 & >5x)=  70  vio_big(B>20 & B-max>15)= 681  maxB=61.50
+  f5924-e68346: vio(B>1 & >5x)=  63  vio_big(B>20 & B-max>15)= 595  maxB=48.91
+  f5925-e68409: vio(B>1 & >5x)=  74  vio_big(B>20 & B-max>15)= 590  maxB=65.75
+  f5926-e68472: vio(B>1 & >5x)=  72  vio_big(B>20 & B-max>15)= 560  maxB=58.25
+
+Total vio pixels pooled across 8 frames: 545
+  gx %  2: {0: 294, 1: 251}
+  gy %  2: {0: 270, 1: 275}
+  gx %  3: {0: 159, 1: 217, 2: 169}
+  gy %  3: {0: 177, 1: 202, 2: 166}
+  gx %  4: {0: 106, 1: 145, 2: 188, 3: 106}
+  gy %  4: {0: 131, 1: 138, 2: 139, 3: 137}
+  gx %  8: {0: 50, 1: 107, 2: 146, 3: 36, 4: 56, 5: 38, 6: 42, 7: 70}
+  gy %  8: {0: 65, 1: 56, 2: 59, 3: 51, 4: 66, 5: 82, 6: 80, 7: 86}
+  gx % 16: {0: 24, 1: 45, 2: 28, 3: 13, 4: 35, 5: 22, 6: 22, 7: 42, 8: 26, 9: 62, 10: 118, 11: 23, 12: 21, 13: 16, 14: 20, 15: 28}
+  gy % 16: {0: 31, 1: 28, 2: 34, 3: 16, 4: 22, 5: 40, 6: 40, 7: 65, 8: 34, 9: 28, 10: 25, 11: 35, 12: 44, 13: 42, 14: 40, 15: 21}
+
+Total vio_big pixels pooled across 8 frames: 4953
+  big gx %  2: {0: 2499, 1: 2454}
+  big gy %  2: {0: 2538, 1: 2415}
+  big gx %  4: {0: 1503, 1: 1425, 2: 996, 3: 1029}
+  big gy %  4: {0: 1239, 1: 1113, 2: 1299, 3: 1302}
+  big gx %  8: {0: 722, 1: 770, 2: 732, 3: 508, 4: 781, 5: 655, 6: 264, 7: 521}
+  big gy %  8: {0: 599, 1: 507, 2: 568, 3: 527, 4: 640, 5: 606, 6: 731, 7: 775}
+  big gx % 16: {0: 394, 1: 396, 2: 247, 3: 206, 4: 326, 5: 345, 6: 161, 7: 340, 8: 328, 9: 374, 10: 485, 11: 302, 12: 455, 13: 310, 14: 103, 15: 181}
+  big gy % 16: {0: 286, 1: 249, 2: 273, 3: 290, 4: 241, 5: 239, 6: 353, 7: 438, 8: 313, 9: 258, 10: 295, 11: 237, 12: 399, 13: 367, 14: 378, 15: 337}
+
+=== 4-neighbor water mask (L,R,U,D) around vio20 pixels (f5919 mask) ===
+  (L=0,R=0,U=0,D=0): 14
+  (L=0,R=0,U=1,D=1): 10
+  (L=0,R=0,U=0,D=1): 7
+  (L=1,R=0,U=0,D=0): 5
+  (L=0,R=0,U=1,D=0): 5
+  (L=0,R=1,U=1,D=0): 5
+  (L=0,R=1,U=1,D=1): 4
+  (L=1,R=1,U=1,D=1): 3
+  (L=1,R=1,U=1,D=0): 3
+  (L=0,R=1,U=0,D=1): 3
+  (L=1,R=0,U=0,D=1): 2
+  (L=1,R=1,U=0,D=0): 2
+
+=== Consumers of MRT0 (0x217cb0e1ef0) as SRV in frame-9589-ops.txt ===
+  L55540: ['vertex ed734c953c0eac78', 'pixel 08b139450415cc8f'] | 7911 list 0x21408c57400 indirect kind 1 max 1 at 0x17e45d1d8 [vertex ed734c953c0eac78, pixel 08b139450415cc8f] targets [
+  L56858: ['vertex ed734c953c0eac78', 'pixel 443721b0c4395ab2'] | 8105 list 0x21408c57400 indirect kind 1 max 1 at 0x17e45d1b0 [vertex ed734c953c0eac78, pixel 443721b0c4395ab2] targets [
+  L58163: ['compute cad2edef5ecea3ba'] | cad2edef5ecea3ba Srv s1+32: 1280x720 f10 flags 0x5 of 0x217cb0e1ef0
+  L65234: [] | )] u5=0x2063040 u6=0x0 [heap 0: Shader(0, Some([42, 2, 5768, 0, 0, 0, 0, 0, 0, 0]))] tables ["f0c91b4d2578f5bf Sampler s
+  L66436: ['vertex ed734c953c0eac78', 'pixel 1fc275e1f758fde5'] | 9504 list 0x21408c57400 indirect kind 1 max 1 at 0x17e45d0d4 [vertex ed734c953c0eac78, pixel 1fc275e1f758fde5] targets [
+  L67798: ['vertex ed734c953c0eac78', 'pixel f1406e86aae17e7e'] | 9710 list 0x21408c57400 indirect kind 1 max 1 at 0x17e45d110 [vertex ed734c953c0eac78, pixel f1406e86aae17e7e] targets [
+  L68903: ['compute 2da4beb386509b77'] | 2da4beb386509b77 Srv s1+8: 1280x720 f10 flags 0x5 of 0x217cb0e1ef0
+  L68985: ['compute 130d3d04172e5456'] | 130d3d04172e5456 Srv s1+96: 1280x720 f10 flags 0x5 of 0x217cb0e1ef0
+  L71070: ['vertex 24abbd85477b8da6', 'pixel 2de553a08b3f5873'] | 10223 list 0x21408c40a50 indirect kind 0 max 1 at 0x16b90ffd0 [vertex 24abbd85477b8da6, pixel 2de553a08b3f5873] targets 
+  L71136: ['vertex 24abbd85477b8da6', 'pixel c706ecc8ef573459'] | 10232 list 0x21408c40a50 indirect kind 0 max 1 at 0x16b90ffd0 [vertex 24abbd85477b8da6, pixel c706ecc8ef573459] targets 
+  L71168: ['vertex 24abbd85477b8da6', 'pixel 49adec105943fef3'] | 10237 list 0x21408c40a50 indirect kind 0 max 1 at 0x16b90ffd0 [vertex 24abbd85477b8da6, pixel 49adec105943fef3] targets 
+  L71192: ['vertex 24abbd85477b8da6', 'pixel 4536a8bd77616602'] | 10243 list 0x21408c40a50 indirect kind 0 max 1 at 0x16b90ffd0 [vertex 24abbd85477b8da6, pixel 4536a8bd77616602] targets 
+  L75358: [] | c89f7bd38af4f529 Srv s1+48: 1280x720 f10 flags 0x5 of 0x217cb0e1ef0
+  L76925: ['vertex 96c9731667f957ab', 'pixel 6800ca4531a415e8'] | 6800ca4531a415e8 Srv s0+0: 1280x720 f10 flags 0x5 of 0x217cb0e1ef0
+  L83031: [] | 4e65e4280be47b4b Srv s1+16: 1280x720 f10 flags 0x5 of 0x217cb0e1ef0
+  L86377: ['compute 348e1e8c414c7eca'] | 12767 list 0x21408dda180 dispatch 160x90x1 [compute 348e1e8c414c7eca] | 348e1e8c414c7eca: u4=0xa15580 [heap 330412: Shad
+  L86473: ['vertex d91fdb5004fdadf1', 'pixel 3ae25b11290cadde'] | 12784 list 0x21408dda180 indexed 264x1 [vertex d91fdb5004fdadf1, pixel 3ae25b11290cadde] targets ["0x217cb0e1ef0 1280x72
+  L86497: ['vertex 67af147c69986fd1', 'pixel 758649b5598455c8'] | 12789 list 0x21408dda180 indexed 264x1 [vertex 67af147c69986fd1, pixel 758649b5598455c8] targets ["0x217cb0e1ef0 1280x72
+  L86521: ['vertex 6e750a37b1da6949', 'pixel d7b97830ede61511'] | 12794 list 0x21408dda180 draw 6468x1 [vertex 6e750a37b1da6949, pixel d7b97830ede61511] targets ["0x217cb0e1ef0 1280x720 
+  L88171: [] | e6d8226a6870f577 Srv s1+8: 1280x720 f10 flags 0x5 of 0x217cb0e1ef0
+  L100744: ['vertex 861bd1a467a31f9b', 'pixel e63bdd53a9b47da8'] | 14954 list 0x21408be0f80 indexed 36x1 [vertex 861bd1a467a31f9b, pixel e63bdd53a9b47da8] targets ["0x217cb0e1ef0 1280x720
+  L163080: ['compute f0c91b4d2578f5bf'] | 24028 list 0x21408dcbff0 dispatch 160x90x1 [compute f0c91b4d2578f5bf] | f0c91b4d2578f5bf: u4=0xa03200 [heap 328080: null
+  L184592: ['vertex 25ebc92075b62822', 'pixel 1cd9bc634417a981'] | 27659 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e73d0 [vertex 25ebc92075b62822, pixel 1cd9bc634417a981] targets 
+  L184617: ['vertex 25ebc92075b62822', 'pixel 48e74d16cbfa45e3'] | 27663 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e73d0 [vertex 25ebc92075b62822, pixel 48e74d16cbfa45e3] targets 
+  L184734: ['vertex 25ebc92075b62822', 'pixel d45b2b89640bf050'] | 27680 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e73e0 [vertex 25ebc92075b62822, pixel d45b2b89640bf050] targets 
+  L184745: ['vertex 25ebc92075b62822', 'pixel 64952657564ac80b'] | 27682 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e73e0 [vertex 25ebc92075b62822, pixel 64952657564ac80b] targets 
+  L184850: ['vertex 25ebc92075b62822', 'pixel e9dc7a3acfe9caae'] | 27698 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e73f0 [vertex 25ebc92075b62822, pixel e9dc7a3acfe9caae] targets 
+  L184869: ['vertex 25ebc92075b62822', 'pixel b9bc79bfd0277e66'] | 27701 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e73f0 [vertex 25ebc92075b62822, pixel b9bc79bfd0277e66] targets 
+  L184870: ['vertex 1d7b30217b395cd8', 'pixel ba7e8d0c6d4fe972'] | 27702 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e75d0 [vertex 1d7b30217b395cd8, pixel ba7e8d0c6d4fe972] targets 
+  L184897: ['vertex 1d7b30217b395cd8', 'pixel 2b4c23611363ca49'] | 27706 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e75d0 [vertex 1d7b30217b395cd8, pixel 2b4c23611363ca49] targets 
+  L184973: ['vertex 25ebc92075b62822', 'pixel c486b5b0998694d8'] | 27718 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7400 [vertex 25ebc92075b62822, pixel c486b5b0998694d8] targets 
+  L184984: ['vertex 25ebc92075b62822', 'pixel 5681f3efec027bb3'] | 27720 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7400 [vertex 25ebc92075b62822, pixel 5681f3efec027bb3] targets 
+  L185001: ['vertex 1d7b30217b395cd8', 'pixel c8c9598f8c4da0f7'] | 27723 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e75e0 [vertex 1d7b30217b395cd8, pixel c8c9598f8c4da0f7] targets 
+  L185022: ['vertex 1d7b30217b395cd8', 'pixel 657fde7e6b7c5022'] | 27726 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e75e0 [vertex 1d7b30217b395cd8, pixel 657fde7e6b7c5022] targets 
+  L185089: ['vertex 25ebc92075b62822', 'pixel 1b14318ca02eeada'] | 27736 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7410 [vertex 25ebc92075b62822, pixel 1b14318ca02eeada] targets 
+  L185114: ['vertex 25ebc92075b62822', 'pixel 612df2975f0911b8'] | 27740 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7410 [vertex 25ebc92075b62822, pixel 612df2975f0911b8] targets 
+  L185137: ['vertex 72c739b61097456d', 'pixel 3e7b4f542f8df12c'] | 27745 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e77d0 [vertex 72c739b61097456d, pixel 3e7b4f542f8df12c] targets 
+  L185152: ['vertex 72c739b61097456d', 'pixel 300260edd2874f2d'] | 27748 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e77d0 [vertex 72c739b61097456d, pixel 300260edd2874f2d] targets 
+  L185153: ['vertex 25ebc92075b62822', 'pixel a9a0b814cd938ec0'] | 27749 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7420 [vertex 25ebc92075b62822, pixel a9a0b814cd938ec0] targets 
+  L185154: ['vertex 25ebc92075b62822', 'pixel 1702071f810bed34'] | 27750 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7420 [vertex 25ebc92075b62822, pixel 1702071f810bed34] targets 
+  L185165: ['vertex 1d7b30217b395cd8', 'pixel 05a8a301c0003780'] | 27752 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7600 [vertex 1d7b30217b395cd8, pixel 05a8a301c0003780] targets 
+  L185166: ['vertex 1d7b30217b395cd8', 'pixel 3be5dacd1837226a'] | 27753 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7600 [vertex 1d7b30217b395cd8, pixel 3be5dacd1837226a] targets 
+  L185173: ['vertex 72c739b61097456d', 'pixel 0d95a0ceb34fc6f1'] | 27755 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e77e0 [vertex 72c739b61097456d, pixel 0d95a0ceb34fc6f1] targets 
+  L185192: ['vertex 72c739b61097456d', 'pixel ab5a4fcfd3397eff'] | 27758 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e77e0 [vertex 72c739b61097456d, pixel ab5a4fcfd3397eff] targets 
+  L185193: ['vertex 25ebc92075b62822', 'pixel e5a6ec7657990b89'] | 27759 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7430 [vertex 25ebc92075b62822, pixel e5a6ec7657990b89] targets 
+  L185200: ['vertex 25ebc92075b62822', 'pixel a944b2f732760372'] | 27761 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7430 [vertex 25ebc92075b62822, pixel a944b2f732760372] targets 
+  L185211: ['vertex 1d7b30217b395cd8', 'pixel 8be3f98f633e3561'] | 27763 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7610 [vertex 1d7b30217b395cd8, pixel 8be3f98f633e3561] targets 
+  L185228: ['vertex 1d7b30217b395cd8', 'pixel 6714207ed48b0464'] | 27766 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7610 [vertex 1d7b30217b395cd8, pixel 6714207ed48b0464] targets 
+  L185237: ['vertex 72c739b61097456d', 'pixel 6992feba843e3b84'] | 27768 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e77f0 [vertex 72c739b61097456d, pixel 6992feba843e3b84] targets 
+  L185249: ['vertex 72c739b61097456d', 'pixel a526d35fb055216b'] | 27771 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e77f0 [vertex 72c739b61097456d, pixel a526d35fb055216b] targets 
+  L185256: ['vertex 25ebc92075b62822', 'pixel 78a7a69c077ecfdc'] | 27773 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7440 [vertex 25ebc92075b62822, pixel 78a7a69c077ecfdc] targets 
+  L185267: ['vertex 25ebc92075b62822', 'pixel 21e71a8255a23fba'] | 27775 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7440 [vertex 25ebc92075b62822, pixel 21e71a8255a23fba] targets 
+  L185276: ['vertex 1d7b30217b395cd8', 'pixel 2891d4c723a11554'] | 27777 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7620 [vertex 1d7b30217b395cd8, pixel 2891d4c723a11554] targets 
+  L185277: ['vertex 1d7b30217b395cd8', 'pixel 04fd420176be05c1'] | 27778 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7620 [vertex 1d7b30217b395cd8, pixel 04fd420176be05c1] targets 
+  L185294: ['vertex 72c739b61097456d', 'pixel 960a7c706257ea0b'] | 27781 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7800 [vertex 72c739b61097456d, pixel 960a7c706257ea0b] targets 
+  L185311: ['vertex 72c739b61097456d', 'pixel b3cee404a0434d80'] | 27784 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7800 [vertex 72c739b61097456d, pixel b3cee404a0434d80] targets 
+  L185340: ['vertex 25ebc92075b62822', 'pixel a4d6fe2c1450281b'] | 27788 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7450 [vertex 25ebc92075b62822, pixel a4d6fe2c1450281b] targets 
+  L185361: ['vertex 25ebc92075b62822', 'pixel 8dc057ff021fc7f1'] | 27791 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7450 [vertex 25ebc92075b62822, pixel 8dc057ff021fc7f1] targets 
+  L185384: ['vertex 1d7b30217b395cd8', 'pixel fd940a43c740ed46'] | 27795 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7630 [vertex 1d7b30217b395cd8, pixel fd940a43c740ed46] targets 
+  L185405: ['vertex 1d7b30217b395cd8', 'pixel c01891759d6c4f2f'] | 27798 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7630 [vertex 1d7b30217b395cd8, pixel c01891759d6c4f2f] targets 
+  L185424: ['vertex 72c739b61097456d', 'pixel c3b4b08090e25acf'] | 27801 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7810 [vertex 72c739b61097456d, pixel c3b4b08090e25acf] targets 
+  L185435: ['vertex 72c739b61097456d', 'pixel 05e66d0be49e027a'] | 27803 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7810 [vertex 72c739b61097456d, pixel 05e66d0be49e027a] targets 
+  L185462: ['vertex 25ebc92075b62822', 'pixel 017e20bf5d2a2258'] | 27807 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7460 [vertex 25ebc92075b62822, pixel 017e20bf5d2a2258] targets 
+  L185479: ['vertex 25ebc92075b62822', 'pixel 6779f6d8f122374e'] | 27810 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7460 [vertex 25ebc92075b62822, pixel 6779f6d8f122374e] targets 
+  L185514: ['vertex 1d7b30217b395cd8', 'pixel d75041520a656dbf'] | 27815 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7640 [vertex 1d7b30217b395cd8, pixel d75041520a656dbf] targets 
+  L185525: ['vertex 1d7b30217b395cd8', 'pixel 5911a3b7090199fb'] | 27817 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7640 [vertex 1d7b30217b395cd8, pixel 5911a3b7090199fb] targets 
+  L185550: ['vertex 72c739b61097456d', 'pixel fccd4ff79c0c664d'] | 27821 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7820 [vertex 72c739b61097456d, pixel fccd4ff79c0c664d] targets 
+  L185561: ['vertex 72c739b61097456d', 'pixel 3e8ad5988701d3f6'] | 27823 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7820 [vertex 72c739b61097456d, pixel 3e8ad5988701d3f6] targets 
+  L185578: ['vertex 25ebc92075b62822', 'pixel be640574342f9145'] | 27826 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7470 [vertex 25ebc92075b62822, pixel be640574342f9145] targets 
+  L185597: ['vertex 25ebc92075b62822', 'pixel c78c88091754e7c2'] | 27829 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7470 [vertex 25ebc92075b62822, pixel c78c88091754e7c2] targets 
+  L185622: ['vertex 1d7b30217b395cd8', 'pixel ebc77e1cefd43d5f'] | 27833 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7650 [vertex 1d7b30217b395cd8, pixel ebc77e1cefd43d5f] targets 
+  L185639: ['vertex 1d7b30217b395cd8', 'pixel 9d611ede930e5962'] | 27836 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7650 [vertex 1d7b30217b395cd8, pixel 9d611ede930e5962] targets 
+  L185660: ['vertex 72c739b61097456d', 'pixel 839a71b2ae1ed3cc'] | 27839 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7830 [vertex 72c739b61097456d, pixel 839a71b2ae1ed3cc] targets 
+  L185679: ['vertex 72c739b61097456d', 'pixel edb2f543cc59a381'] | 27842 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7830 [vertex 72c739b61097456d, pixel edb2f543cc59a381] targets 
+  L185746: ['vertex 1d7b30217b395cd8', 'pixel 0ee1af2a410b17d8'] | 27852 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7660 [vertex 1d7b30217b395cd8, pixel 0ee1af2a410b17d8] targets 
+  L185765: ['vertex 1d7b30217b395cd8', 'pixel a054e7d60e882066'] | 27855 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7660 [vertex 1d7b30217b395cd8, pixel a054e7d60e882066] targets 
+  L185782: ['vertex 72c739b61097456d', 'pixel 15a5b58a3a22df2a'] | 27858 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7840 [vertex 72c739b61097456d, pixel 15a5b58a3a22df2a] targets 
+  L185803: ['vertex 72c739b61097456d', 'pixel 5c328c66aebf35c2'] | 27861 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7840 [vertex 72c739b61097456d, pixel 5c328c66aebf35c2] targets 
+  L185828: ['vertex 25ebc92075b62822', 'pixel 823fb4575dcee101'] | 27865 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7490 [vertex 25ebc92075b62822, pixel 823fb4575dcee101] targets 
+  L185839: ['vertex 25ebc92075b62822', 'pixel 2b12548ea9a26733'] | 27867 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7490 [vertex 25ebc92075b62822, pixel 2b12548ea9a26733] targets 
+  L185840: ['vertex 1d7b30217b395cd8', 'pixel fd7e2d86959f135e'] | 27868 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7670 [vertex 1d7b30217b395cd8, pixel fd7e2d86959f135e] targets 
+  L185867: ['vertex 1d7b30217b395cd8', 'pixel 23833b143a9df9a1'] | 27872 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7670 [vertex 1d7b30217b395cd8, pixel 23833b143a9df9a1] targets 
+  L185886: ['vertex 72c739b61097456d', 'pixel 3406fa59069f6845'] | 27875 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7850 [vertex 72c739b61097456d, pixel 3406fa59069f6845] targets 
+  L185888: ['vertex 72c739b61097456d', 'pixel c9fd5909b862647c'] | 27877 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7850 [vertex 72c739b61097456d, pixel c9fd5909b862647c] targets 
+  L185917: ['vertex 25ebc92075b62822', 'pixel 01999631eaafe981'] | 27881 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e75a0 [vertex 25ebc92075b62822, pixel 01999631eaafe981] targets 
+  L185940: ['vertex 25ebc92075b62822', 'pixel e3bcc5316b65b7b0'] | 27885 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e75a0 [vertex 25ebc92075b62822, pixel e3bcc5316b65b7b0] targets 
+  L186039: ['vertex 72c739b61097456d', 'pixel a836ba3bd6a5b237'] | 27899 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7960 [vertex 72c739b61097456d, pixel a836ba3bd6a5b237] targets 
+  L186056: ['vertex 72c739b61097456d', 'pixel 60b227610d3c32bc'] | 27902 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7960 [vertex 72c739b61097456d, pixel 60b227610d3c32bc] targets 
+  L186078: ['vertex 25ebc92075b62822', 'pixel 509c6f5687ee4a8a'] | 27906 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e74a0 [vertex 25ebc92075b62822, pixel 509c6f5687ee4a8a] targets 
+  L186103: ['vertex 25ebc92075b62822', 'pixel 611b6752059e35b4'] | 27910 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e74a0 [vertex 25ebc92075b62822, pixel 611b6752059e35b4] targets 
+  L186104: ['vertex 1d7b30217b395cd8', 'pixel f58238fa543d5ce3'] | 27911 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7680 [vertex 1d7b30217b395cd8, pixel f58238fa543d5ce3] targets 
+  L186115: ['vertex 1d7b30217b395cd8', 'pixel 0add77586f25189d'] | 27913 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7680 [vertex 1d7b30217b395cd8, pixel 0add77586f25189d] targets 
+  L186126: ['vertex 72c739b61097456d', 'pixel eb4f145a7e0568ee'] | 27915 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7860 [vertex 72c739b61097456d, pixel eb4f145a7e0568ee] targets 
+  L186137: ['vertex 72c739b61097456d', 'pixel 56547b837d9925bd'] | 27917 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7860 [vertex 72c739b61097456d, pixel 56547b837d9925bd] targets 
+  L186165: ['vertex 1d7b30217b395cd8', 'pixel ecdb5b426197607e'] | 27924 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7690 [vertex 1d7b30217b395cd8, pixel ecdb5b426197607e] targets 
+  L186182: ['vertex 1d7b30217b395cd8', 'pixel c0a91bf2b86b59ba'] | 27927 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7690 [vertex 1d7b30217b395cd8, pixel c0a91bf2b86b59ba] targets 
+  L186199: ['vertex 72c739b61097456d', 'pixel 56f461b68c70d514'] | 27930 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7870 [vertex 72c739b61097456d, pixel 56f461b68c70d514] targets 
+  L186208: ['vertex 72c739b61097456d', 'pixel 652059bbff01b947'] | 27932 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7870 [vertex 72c739b61097456d, pixel 652059bbff01b947] targets 
+  L186215: ['vertex 25ebc92075b62822', 'pixel b83c0eb36755cd84'] | 27934 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e74c0 [vertex 25ebc92075b62822, pixel b83c0eb36755cd84] targets 
+  L186222: ['vertex 25ebc92075b62822', 'pixel 92ef2381790a1276'] | 27936 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e74c0 [vertex 25ebc92075b62822, pixel 92ef2381790a1276] targets 
+  L186234: ['vertex 1d7b30217b395cd8', 'pixel 80879448645a5770'] | 27939 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e76a0 [vertex 1d7b30217b395cd8, pixel 80879448645a5770] targets 
+  L186241: ['vertex 1d7b30217b395cd8', 'pixel 71fd409891c40b7a'] | 27941 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e76a0 [vertex 1d7b30217b395cd8, pixel 71fd409891c40b7a] targets 
+  L186260: ['vertex 72c739b61097456d', 'pixel 28c70aed49666625'] | 27944 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7880 [vertex 72c739b61097456d, pixel 28c70aed49666625] targets 
+  L186261: ['vertex 72c739b61097456d', 'pixel 9ea0bbe23e1d1aad'] | 27945 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7880 [vertex 72c739b61097456d, pixel 9ea0bbe23e1d1aad] targets 
+  L186294: ['vertex 1d7b30217b395cd8', 'pixel 20ff9e83842556e7'] | 27953 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e76b0 [vertex 1d7b30217b395cd8, pixel 20ff9e83842556e7] targets 
+  L186310: ['vertex 1d7b30217b395cd8', 'pixel 78f880b15bdf527c'] | 27957 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e76b0 [vertex 1d7b30217b395cd8, pixel 78f880b15bdf527c] targets 
+  L186335: ['vertex 72c739b61097456d', 'pixel c268a62e75a6e6cd'] | 27962 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7890 [vertex 72c739b61097456d, pixel c268a62e75a6e6cd] targets 
+  L186356: ['vertex 72c739b61097456d', 'pixel af2eb4e9bca12fb6'] | 27967 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7890 [vertex 72c739b61097456d, pixel af2eb4e9bca12fb6] targets 
+  L186395: ['vertex 25ebc92075b62822', 'pixel b2b24814c181f319'] | 27974 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e74e0 [vertex 25ebc92075b62822, pixel b2b24814c181f319] targets 
+  L186409: ['vertex 25ebc92075b62822', 'pixel 7b53bfb908e600dc'] | 27977 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e74e0 [vertex 25ebc92075b62822, pixel 7b53bfb908e600dc] targets 
+  L186438: ['vertex 1d7b30217b395cd8', 'pixel bc2a04b36a530fb6'] | 27983 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e76c0 [vertex 1d7b30217b395cd8, pixel bc2a04b36a530fb6] targets 
+  L186463: ['vertex 1d7b30217b395cd8', 'pixel 5c0525c0cfb49a4c'] | 27988 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e76c0 [vertex 1d7b30217b395cd8, pixel 5c0525c0cfb49a4c] targets 
+  L186488: ['vertex 72c739b61097456d', 'pixel 8efefcb585ea794b'] | 27992 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e78a0 [vertex 72c739b61097456d, pixel 8efefcb585ea794b] targets 
+  L186511: ['vertex 72c739b61097456d', 'pixel d1bab293b9855d7a'] | 27997 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e78a0 [vertex 72c739b61097456d, pixel d1bab293b9855d7a] targets 
+  L186531: ['vertex 25ebc92075b62822', 'pixel eb85ee57dc64978f'] | 28001 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e74f0 [vertex 25ebc92075b62822, pixel eb85ee57dc64978f] targets 
+  L186569: ['vertex 25ebc92075b62822', 'pixel e719b4c6e4da60b5'] | 28007 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e74f0 [vertex 25ebc92075b62822, pixel e719b4c6e4da60b5] targets 
+  L186590: ['vertex 1d7b30217b395cd8', 'pixel 0296ce709dc01870'] | 28012 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e76d0 [vertex 1d7b30217b395cd8, pixel 0296ce709dc01870] targets 
+  L186621: ['vertex 1d7b30217b395cd8', 'pixel 9c51ec9ad7c1e018'] | 28018 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e76d0 [vertex 1d7b30217b395cd8, pixel 9c51ec9ad7c1e018] targets 
+  L186632: ['vertex 72c739b61097456d', 'pixel e3c5c6e1a15f4cd2'] | 28022 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e78b0 [vertex 72c739b61097456d, pixel e3c5c6e1a15f4cd2] targets 
+  L186645: ['vertex 72c739b61097456d', 'pixel 5af770c45604f8ce'] | 28026 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e78b0 [vertex 72c739b61097456d, pixel 5af770c45604f8ce] targets 
+  L186682: ['vertex 1d7b30217b395cd8', 'pixel a9dca1630af9a7e2'] | 28038 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e76e0 [vertex 1d7b30217b395cd8, pixel a9dca1630af9a7e2] targets 
+  L186686: ['vertex 1d7b30217b395cd8', 'pixel 1dfc591be994933e'] | 28042 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e76e0 [vertex 1d7b30217b395cd8, pixel 1dfc591be994933e] targets 
+  L186691: ['vertex 72c739b61097456d', 'pixel bb126ca8a9cffa15'] | 28047 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e78c0 [vertex 72c739b61097456d, pixel bb126ca8a9cffa15] targets 
+  L186703: ['vertex 72c739b61097456d', 'pixel c54460b5beb4c89e'] | 28050 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e78c0 [vertex 72c739b61097456d, pixel c54460b5beb4c89e] targets 
+  L186755: ['vertex 1d7b30217b395cd8', 'pixel 40bb538794d42890'] | 28061 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e76f0 [vertex 1d7b30217b395cd8, pixel 40bb538794d42890] targets 
+  L186783: ['vertex 1d7b30217b395cd8', 'pixel e96f7139032f8f5d'] | 28066 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e76f0 [vertex 1d7b30217b395cd8, pixel e96f7139032f8f5d] targets 
+  L186811: ['vertex 72c739b61097456d', 'pixel 7359cd38fb6f4e5f'] | 28071 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e78d0 [vertex 72c739b61097456d, pixel 7359cd38fb6f4e5f] targets 
+  L186840: ['vertex 72c739b61097456d', 'pixel bf18e2718c0d440e'] | 28077 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e78d0 [vertex 72c739b61097456d, pixel bf18e2718c0d440e] targets 
+  L186903: ['vertex 1d7b30217b395cd8', 'pixel a9e081652a1aef19'] | 28089 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7700 [vertex 1d7b30217b395cd8, pixel a9e081652a1aef19] targets 
+  L186923: ['vertex 1d7b30217b395cd8', 'pixel 7f1732ffa6159eb1'] | 28093 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7700 [vertex 1d7b30217b395cd8, pixel 7f1732ffa6159eb1] targets 
+  L186944: ['vertex 72c739b61097456d', 'pixel de68993bba6ad983'] | 28098 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e78e0 [vertex 72c739b61097456d, pixel de68993bba6ad983] targets 
+  L186949: ['vertex 72c739b61097456d', 'pixel 5d6f22410f5949b7'] | 28101 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e78e0 [vertex 72c739b61097456d, pixel 5d6f22410f5949b7] targets 
+  L186970: ['vertex 25ebc92075b62822', 'pixel f51f10b884794568'] | 28106 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7530 [vertex 25ebc92075b62822, pixel f51f10b884794568] targets 
+  L186982: ['vertex 25ebc92075b62822', 'pixel 54d209e7e321ba05'] | 28109 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7530 [vertex 25ebc92075b62822, pixel 54d209e7e321ba05] targets 
+  L186985: ['vertex 1d7b30217b395cd8', 'pixel dc17f8b88d0e48a4'] | 28112 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7710 [vertex 1d7b30217b395cd8, pixel dc17f8b88d0e48a4] targets 
+  L187000: ['vertex 1d7b30217b395cd8', 'pixel e6f7b6d9e22cd324'] | 28116 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7710 [vertex 1d7b30217b395cd8, pixel e6f7b6d9e22cd324] targets 
+  L187029: ['vertex 72c739b61097456d', 'pixel 1cfc0a2558857e87'] | 28122 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e78f0 [vertex 72c739b61097456d, pixel 1cfc0a2558857e87] targets 
+  L187053: ['vertex 72c739b61097456d', 'pixel 1fa497691eb7c266'] | 28126 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e78f0 [vertex 72c739b61097456d, pixel 1fa497691eb7c266] targets 
+  L187077: ['vertex 25ebc92075b62822', 'pixel 785ec243988600c6'] | 28132 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7540 [vertex 25ebc92075b62822, pixel 785ec243988600c6] targets 
+  L187108: ['vertex 25ebc92075b62822', 'pixel 2c8d50980febb198'] | 28138 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7540 [vertex 25ebc92075b62822, pixel 2c8d50980febb198] targets 
+  L187130: ['vertex 1d7b30217b395cd8', 'pixel 112608299bba6140'] | 28142 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7720 [vertex 1d7b30217b395cd8, pixel 112608299bba6140] targets 
+  L187132: ['vertex 1d7b30217b395cd8', 'pixel 84b8a5a6f75d51ab'] | 28144 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7720 [vertex 1d7b30217b395cd8, pixel 84b8a5a6f75d51ab] targets 
+  L187145: ['vertex 72c739b61097456d', 'pixel c37f4bac82b9a6a2'] | 28148 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7900 [vertex 72c739b61097456d, pixel c37f4bac82b9a6a2] targets 
+  L187160: ['vertex 72c739b61097456d', 'pixel a85222eff5bb9244'] | 28152 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7900 [vertex 72c739b61097456d, pixel a85222eff5bb9244] targets 
+  L187171: ['vertex 25ebc92075b62822', 'pixel ebe3cfbb7f589b5a'] | 28156 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7550 [vertex 25ebc92075b62822, pixel ebe3cfbb7f589b5a] targets 
+  L187194: ['vertex 25ebc92075b62822', 'pixel 2df9f97cd6586068'] | 28161 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7550 [vertex 25ebc92075b62822, pixel 2df9f97cd6586068] targets 
+  L187209: ['vertex 1d7b30217b395cd8', 'pixel 19fa793c58887164'] | 28165 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7730 [vertex 1d7b30217b395cd8, pixel 19fa793c58887164] targets 
+  L187214: ['vertex 1d7b30217b395cd8', 'pixel 76c4122122312996'] | 28168 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7730 [vertex 1d7b30217b395cd8, pixel 76c4122122312996] targets 
+  L187236: ['vertex 72c739b61097456d', 'pixel dbbaadd28af3826d'] | 28174 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7910 [vertex 72c739b61097456d, pixel dbbaadd28af3826d] targets 
+  L187261: ['vertex 72c739b61097456d', 'pixel 0d17116cce6cd5e3'] | 28179 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7910 [vertex 72c739b61097456d, pixel 0d17116cce6cd5e3] targets 
+  L187281: ['vertex 25ebc92075b62822', 'pixel 68f05ab862676b0d'] | 28183 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7560 [vertex 25ebc92075b62822, pixel 68f05ab862676b0d] targets 
+  L187296: ['vertex 25ebc92075b62822', 'pixel 81e89c94c362212c'] | 28187 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7560 [vertex 25ebc92075b62822, pixel 81e89c94c362212c] targets 
+  L187348: ['vertex 1d7b30217b395cd8', 'pixel 252d7d1918382b30'] | 28196 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7740 [vertex 1d7b30217b395cd8, pixel 252d7d1918382b30] targets 
+  L187350: ['vertex 1d7b30217b395cd8', 'pixel 91c9a0113a71a427'] | 28198 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7740 [vertex 1d7b30217b395cd8, pixel 91c9a0113a71a427] targets 
+  L187371: ['vertex 72c739b61097456d', 'pixel 911d7fc4b8c8a0f2'] | 28203 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7920 [vertex 72c739b61097456d, pixel 911d7fc4b8c8a0f2] targets 
+  L187396: ['vertex 72c739b61097456d', 'pixel e976a8bdc0d7f6a6'] | 28208 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7920 [vertex 72c739b61097456d, pixel e976a8bdc0d7f6a6] targets 
+  L187408: ['vertex 25ebc92075b62822', 'pixel 60aa3af524b8e3d4'] | 28211 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7570 [vertex 25ebc92075b62822, pixel 60aa3af524b8e3d4] targets 
+  L187446: ['vertex 25ebc92075b62822', 'pixel 7e39ed4b99383eeb'] | 28217 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7570 [vertex 25ebc92075b62822, pixel 7e39ed4b99383eeb] targets 
+  L187479: ['vertex 1d7b30217b395cd8', 'pixel ae6cafce2e785964'] | 28223 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7750 [vertex 1d7b30217b395cd8, pixel ae6cafce2e785964] targets 
+  L187511: ['vertex 1d7b30217b395cd8', 'pixel 6f6b8d4baad18e0c'] | 28228 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7750 [vertex 1d7b30217b395cd8, pixel 6f6b8d4baad18e0c] targets 
+  L187549: ['vertex 72c739b61097456d', 'pixel 2374acfc10e2856d'] | 28236 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7930 [vertex 72c739b61097456d, pixel 2374acfc10e2856d] targets 
+  L187571: ['vertex 72c739b61097456d', 'pixel fd9018fe65219125'] | 28240 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7930 [vertex 72c739b61097456d, pixel fd9018fe65219125] targets 
+  L187595: ['vertex 25ebc92075b62822', 'pixel a36c8b6617d1f517'] | 28244 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7580 [vertex 25ebc92075b62822, pixel a36c8b6617d1f517] targets 
+  L187615: ['vertex 25ebc92075b62822', 'pixel 8e7bd6d0b2ecdc6f'] | 28248 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7580 [vertex 25ebc92075b62822, pixel 8e7bd6d0b2ecdc6f] targets 
+  L187646: ['vertex 1d7b30217b395cd8', 'pixel 49e779574d6106dd'] | 28254 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7760 [vertex 1d7b30217b395cd8, pixel 49e779574d6106dd] targets 
+  L187659: ['vertex 1d7b30217b395cd8', 'pixel c27a93c925d7e8ae'] | 28258 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7760 [vertex 1d7b30217b395cd8, pixel c27a93c925d7e8ae] targets 
+  L187684: ['vertex 72c739b61097456d', 'pixel ea322c5300aa2796'] | 28262 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7940 [vertex 72c739b61097456d, pixel ea322c5300aa2796] targets 
+  L187695: ['vertex 72c739b61097456d', 'pixel 2e51149d58cc6777'] | 28264 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7940 [vertex 72c739b61097456d, pixel 2e51149d58cc6777] targets 
+  L187717: ['vertex 25ebc92075b62822', 'pixel 0e44bcc54eaebe5f'] | 28268 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7590 [vertex 25ebc92075b62822, pixel 0e44bcc54eaebe5f] targets 
+  L187736: ['vertex 25ebc92075b62822', 'pixel cfa481f13ee33032'] | 28271 list 0x21408d7ba60 indirect kind 0 max 1 at 0x15f5e7590 [vertex 25ebc92075b62822, pixel cfa481f13ee33032] targets 
+  L187979: ['vertex 1d2c970773ce2183', 'pixel e070816c3b889df0'] | 28329 list 0x21408d76f30 indirect kind 0 max 1 at 0x15f5e7700 [vertex 1d2c970773ce2183, pixel e070816c3b889df0] targets 
+  L188282: ['vertex 5d3a25d932263bb7', 'pixel c94c4c7b5775cc2b'] | 28390 list 0x21408d76f30 indexed 144x48 [vertex 5d3a25d932263bb7, pixel c94c4c7b5775cc2b] targets ["0x217cb0e1ef0 1280x7
+  L188356: ['vertex 531722868851e35a', 'pixel 55e52a40b5d79b20'] | 28403 list 0x21408d76f30 indexed 216x23 [vertex 531722868851e35a, pixel 55e52a40b5d79b20] targets ["0x217cb0e1ef0 1280x7
+  L188451: ['vertex ea44aeafa5b7e1aa', 'pixel a885ba5d98ce46bf'] | 28422 list 0x21408d76f30 indexed 216x47 [vertex ea44aeafa5b7e1aa, pixel a885ba5d98ce46bf] targets ["0x217cb0e1ef0 1280x7
+  L188536: ['vertex 39936c25c221af47', 'pixel 1407289e381df336'] | 28437 list 0x21408d76f30 indexed 216x2 [vertex 39936c25c221af47, pixel 1407289e381df336] targets ["0x217cb0e1ef0 1280x72
+  L188862: ['vertex 5661fc67ffeefd94', 'pixel b611cae927f41d36'] | 28507 list 0x21408d76f30 indirect kind 1 max 1 at 0x3645ed90 [vertex 5661fc67ffeefd94, pixel b611cae927f41d36] targets [
+  L188976: ['compute e6d8226a6870f577'] | e6d8226a6870f577 Srv s1+8: 1280x720 f10 flags 0x5 of 0x217cb0e1ef0
+
+=== Non-draw/non-dispatch mentions of 0x217cb0e1ef0 in frame-9589-ops.txt ===

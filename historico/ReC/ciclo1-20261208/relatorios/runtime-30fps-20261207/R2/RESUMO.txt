@@ -1,0 +1,17 @@
+R2 Fase 3 — async compute, v1.2.6-rc.1.
+Base 9b44f55, branch local/runtime-v126-async.
+A expansão gráfica 0–7 colide com os IDs compute nativos 5–10.
+A tabela de handoff tem 11 entradas; o próximo ID chega a outro global.
+O objeto async ainda tem backing próprio e inicialização/liberação fixa de seis eventos.
+LARP_ASYNC8=1 avisa da indisponibilidade e conserva o comportamento atual.
+LARP_ASYNC8_VERIFY=1 observa slots, handoffs e dependências de fila rastreadas.
+O modo de diagnóstico começa desligado. As chaves ficam fora do manifesto interno.
+Validação estática no PE de Series X reconhecido pelo porte.
+Controle exploratório em 1440p Q, RT, FG off: 5 workers com uma ou duas filas.
+O braço de 8 workers serve como referência de CPU e conteúdo.
+RELATORIO.md §Fase 3 documenta os RVAs, limites e desenho para liberar a ativação.
+PEDIDOS-DE-MEDICAO-3.md contém os braços r10/r9 e o aquecimento pelo harness v2.
+Build diagnóstico release fe3da1a exportado como bin-v126async.
+Build rc=0 em 105 s com a trava.
+SHA-256 23737A23FF78D3577BFA7B1E6C3A7F03D0CA914D9A27450E4545E27974681492.
+Sem execução de jogo nesta fase.

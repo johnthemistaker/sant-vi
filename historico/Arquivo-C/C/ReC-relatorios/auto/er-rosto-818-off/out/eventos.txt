@@ -1,0 +1,32 @@
+2026-11-28T11:00:53.5214667Z início: C:\Games\VIctory-NVIDIA\2026.11.28.01\pr818\victory.exe play --series-s --dlss balanced --no-framegen-ready --set VICTORY_FRAMEGEN=0 --set VICTORY_FRAMEGEN_X=0 --set VICTORY_MFG_UNLOCKER=0 --set VICTORY_WARMUP_RESTART=0 --set VICTORY_LEAVE_OUT=02384a60fda6f2d0,731a39171b568298 --set VICTORY_AMBIENT_REFLECT_IN=CS_TemporalResolve2_Opaque,CS_TemporalResolve1_Alpha --set VICTORY_AMBIENT_REFLECT=0 D:\ReC\gta-6\GTA6.Xbox.v1.0.2.1\game_scarlett_master.exe
+2026-11-28T11:00:53.5264507Z binário SHA-256: B534671243C698572D4BD71E5E94E2A54D6CFA3AADA679E3A2480FAB709B428C
+2026-11-28T11:00:59.1032941Z log: C:\ReC-relatorios\auto\er-rosto-818-off\home\logs\victory-nvidia-play-20261128-110058-23600.log
+2026-11-28T11:01:35.5609156Z captura titulo: PID=23600, HWND=7276286, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T11:01:35.5712537Z tecla Enter 0.2
+2026-11-28T11:02:34.5215701Z cena 3D (draws 12770, fila 0)
+2026-11-28T11:02:34.5244602Z fila zerada (0): medição começa
+2026-11-28T11:02:34.5519582Z janela principal: handle=7276286 título='VIctory | VIctory-NVIDIA 6 fps 178.4 ms/frame 11154 draws/frame'
+2026-11-28T11:02:55.4925613Z captura c0-parado: PID=23600, HWND=7276286, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T11:03:35.4979795Z tecla L 1.5
+2026-11-28T11:03:45.0136458Z tecla L 1.5
+2026-11-28T11:03:54.5484965Z tecla L 1.5
+2026-11-28T11:04:06.0658886Z tecla L 1.5
+2026-11-28T11:04:15.5456805Z tecla L 1.5
+2026-11-28T11:04:25.0491758Z tecla L 1.5
+2026-11-28T11:04:30.7330920Z captura c0-camera: PID=23600, HWND=7276286, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T11:04:34.4578994Z tecla W 2
+2026-11-28T11:04:42.0092533Z tecla S 2
+2026-11-28T11:04:47.7197502Z tecla W 2
+2026-11-28T11:04:53.4125713Z tecla S 2
+2026-11-28T11:04:59.0291528Z tecla W 2
+2026-11-28T11:05:04.7893421Z tecla S 2
+2026-11-28T11:05:12.4442734Z tecla W 2
+2026-11-28T11:05:18.2092505Z tecla S 2
+2026-11-28T11:05:23.8174380Z tecla W 2
+2026-11-28T11:05:29.5566203Z tecla S 2
+2026-11-28T11:05:33.2893030Z captura c0-andar: PID=23600, HWND=7276286, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T11:05:35.2097576Z tecla J 1.5
+2026-11-28T11:05:41.0014980Z captura medicao-fim: PID=23600, HWND=7276286, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T11:05:44.8121324Z tecla J 1.5
+2026-11-28T11:05:50.5943965Z fechando a janela
+2026-11-28T11:06:10.6014511Z encerrando o processo

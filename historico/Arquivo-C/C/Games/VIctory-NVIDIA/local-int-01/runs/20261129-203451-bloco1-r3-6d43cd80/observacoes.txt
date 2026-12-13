@@ -1,0 +1,3 @@
+﻿rosto/pescoco/olhos (F9 1):
+piso da casa (F9 2):
+exterior/rua (F9 3):

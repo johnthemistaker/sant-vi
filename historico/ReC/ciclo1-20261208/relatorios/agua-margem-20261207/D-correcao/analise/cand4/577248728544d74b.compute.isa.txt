@@ -1,0 +1,1290 @@
+C:\Users\joaop\Projetos\CNF-v1.2.3-agua\medicoes\shader-save\577248728544d74b.compute.cdxil@0x0: no parsable DXIL program, native Cs 6272 B
+    code 6272 B, FNV-1a 0x548e8f85db5f8d19
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 19, user_data: 0, slot: 21 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 18, user_data: 0, slot: 5 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 16, user_data: 0, slot: 0 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 6, user_data: 0, slot: 1 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 0, user_data: 0, slot: 2 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 15, user_data: 0, slot: 3 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 8, user_data: 0, slot: 4 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 11, user_data: 0, slot: 6 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 5, user_data: 0, slot: 7 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 2, user_data: 0, slot: 8 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 3, user_data: 0, slot: 9 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 12, user_data: 0, slot: 10 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 13, user_data: 0, slot: 11 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 14, user_data: 0, slot: 12 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 17, user_data: 0, slot: 13 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 9, user_data: 0, slot: 14 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 10, user_data: 0, slot: 15 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 21, user_data: 0, slot: 16 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 4, user_data: 0, slot: 17 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 1, user_data: 0, slot: 18 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 20, user_data: 0, slot: 19 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 7, user_data: 0, slot: 20 }
+    RootParam { root: Table, table_offset_dwords: 176, sgprs: 1, base_register: 213, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 184, sgprs: 1, base_register: 95, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 192, sgprs: 1, base_register: 291, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 200, sgprs: 1, base_register: 278, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 208, sgprs: 1, base_register: 288, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 216, sgprs: 1, base_register: 108, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 224, sgprs: 1, base_register: 28, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 232, sgprs: 1, base_register: 294, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 240, sgprs: 1, base_register: 119, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 248, sgprs: 1, base_register: 35, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 256, sgprs: 1, base_register: 282, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 264, sgprs: 1, base_register: 264, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 272, sgprs: 1, base_register: 263, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 280, sgprs: 1, base_register: 289, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 288, sgprs: 1, base_register: 34, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 296, sgprs: 1, base_register: 113, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 304, sgprs: 1, base_register: 27, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 312, sgprs: 1, base_register: 284, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 320, sgprs: 1, base_register: 256, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 328, sgprs: 1, base_register: 105, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 336, sgprs: 1, base_register: 214, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 344, sgprs: 1, base_register: 246, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 352, sgprs: 1, base_register: 262, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 360, sgprs: 1, base_register: 279, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 368, sgprs: 1, base_register: 300, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 376, sgprs: 1, base_register: 97, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 384, sgprs: 1, base_register: 89, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 392, sgprs: 1, base_register: 277, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 400, sgprs: 1, base_register: 215, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 408, sgprs: 1, base_register: 73, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 416, sgprs: 1, base_register: 115, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 424, sgprs: 1, base_register: 290, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 432, sgprs: 1, base_register: 45, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 440, sgprs: 1, base_register: 65, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 448, sgprs: 1, base_register: 106, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 456, sgprs: 1, base_register: 77, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 464, sgprs: 1, base_register: 247, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 472, sgprs: 1, base_register: 281, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 480, sgprs: 1, base_register: 59, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 488, sgprs: 1, base_register: 250, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 496, sgprs: 1, base_register: 296, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 504, sgprs: 1, base_register: 109, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 512, sgprs: 1, base_register: 33, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 520, sgprs: 1, base_register: 258, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 528, sgprs: 1, base_register: 283, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 128, sgprs: 1, base_register: 7, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 544, sgprs: 1, base_register: 280, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 552, sgprs: 1, base_register: 116, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 560, sgprs: 1, base_register: 297, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 568, sgprs: 1, base_register: 96, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 576, sgprs: 1, base_register: 249, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 584, sgprs: 1, base_register: 260, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 592, sgprs: 1, base_register: 72, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 600, sgprs: 1, base_register: 50, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 608, sgprs: 1, base_register: 244, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 616, sgprs: 1, base_register: 217, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 624, sgprs: 1, base_register: 26, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 632, sgprs: 1, base_register: 159, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 640, sgprs: 1, base_register: 252, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 648, sgprs: 1, base_register: 286, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 656, sgprs: 1, base_register: 114, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 664, sgprs: 1, base_register: 257, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 672, sgprs: 1, base_register: 21, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 680, sgprs: 1, base_register: 301, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 688, sgprs: 1, base_register: 261, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 696, sgprs: 1, base_register: 255, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 704, sgprs: 1, base_register: 295, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 712, sgprs: 1, base_register: 24, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 720, sgprs: 1, base_register: 251, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 728, sgprs: 1, base_register: 299, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 736, sgprs: 1, base_register: 254, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 744, sgprs: 1, base_register: 111, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 752, sgprs: 1, base_register: 292, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 760, sgprs: 1, base_register: 298, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 768, sgprs: 1, base_register: 287, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 776, sgprs: 1, base_register: 285, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 784, sgprs: 1, base_register: 259, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 792, sgprs: 1, base_register: 10, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 800, sgprs: 1, base_register: 12, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 0, sgprs: 1, base_register: 22, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 816, sgprs: 1, base_register: 9, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 824, sgprs: 1, base_register: 13, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 8, sgprs: 1, base_register: 64, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 16, sgprs: 1, base_register: 48, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 24, sgprs: 1, base_register: 46, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 32, sgprs: 1, base_register: 29, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 40, sgprs: 1, base_register: 248, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 536, sgprs: 1, base_register: 218, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 48, sgprs: 1, base_register: 90, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 56, sgprs: 1, base_register: 18, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 64, sgprs: 1, base_register: 12, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 72, sgprs: 1, base_register: 13, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 80, sgprs: 1, base_register: 47, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 88, sgprs: 1, base_register: 23, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 96, sgprs: 1, base_register: 55, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 104, sgprs: 1, base_register: 91, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 112, sgprs: 1, base_register: 44, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 120, sgprs: 1, base_register: 37, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 136, sgprs: 1, base_register: 160, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 144, sgprs: 1, base_register: 293, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 152, sgprs: 1, base_register: 36, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 160, sgprs: 1, base_register: 219, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 168, sgprs: 1, base_register: 110, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 808, sgprs: 1, base_register: 11, user_data: 4, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 48, sgprs: 1, base_register: 20, user_data: 5, slot: 1 }
+    RootParam { root: Table, table_offset_dwords: 56, sgprs: 1, base_register: 0, user_data: 5, slot: 1 }
+    RootParam { root: Table, table_offset_dwords: 0, sgprs: 1, base_register: 16, user_data: 5, slot: 1 }
+    RootParam { root: Table, table_offset_dwords: 8, sgprs: 1, base_register: 339, user_data: 5, slot: 1 }
+    RootParam { root: Table, table_offset_dwords: 16, sgprs: 1, base_register: 340, user_data: 5, slot: 1 }
+    RootParam { root: Table, table_offset_dwords: 24, sgprs: 1, base_register: 341, user_data: 5, slot: 1 }
+    RootParam { root: Table, table_offset_dwords: 32, sgprs: 1, base_register: 338, user_data: 5, slot: 1 }
+    RootParam { root: Table, table_offset_dwords: 40, sgprs: 1, base_register: 337, user_data: 5, slot: 1 }
+    UsedResource { kind: Sampler, root: ImmediateSampler, table_offset_dwords: 0, lower_bound: 0, stride: 0, dwords: 4, user_data: 0, slot: 2 }
+    UsedResource { kind: Sampler, root: ImmediateSampler, table_offset_dwords: 0, lower_bound: 1, stride: 0, dwords: 4, user_data: 0, slot: 18 }
+    UsedResource { kind: Srv, root: Table, table_offset_dwords: 8, lower_bound: 64, stride: 32, dwords: 4, user_data: 4, slot: 0 }
+    UsedResource { kind: Srv, root: Table, table_offset_dwords: 48, lower_bound: 90, stride: 16, dwords: 4, user_data: 4, slot: 0 }
+    UsedResource { kind: Srv, root: Table, table_offset_dwords: 64, lower_bound: 12, stride: 2044, dwords: 4, user_data: 4, slot: 0 }
+    UsedResource { kind: Srv, root: Table, table_offset_dwords: 72, lower_bound: 13, stride: 2048, dwords: 4, user_data: 4, slot: 0 }
+    UsedResource { kind: Srv, root: Table, table_offset_dwords: 128, lower_bound: 7, stride: 48, dwords: 4, user_data: 4, slot: 0 }
+    UsedResource { kind: Srv, root: Table, table_offset_dwords: 184, lower_bound: 95, stride: 4, dwords: 8, user_data: 4, slot: 0 }
+    UsedResource { kind: Srv, root: Table, table_offset_dwords: 304, lower_bound: 27, stride: 4, dwords: 8, user_data: 4, slot: 0 }
+    UsedResource { kind: Srv, root: Table, table_offset_dwords: 552, lower_bound: 116, stride: 4, dwords: 8, user_data: 4, slot: 0 }
+    UsedResource { kind: Srv, root: Table, table_offset_dwords: 568, lower_bound: 96, stride: 4, dwords: 8, user_data: 4, slot: 0 }
+    UsedResource { kind: Srv, root: Table, table_offset_dwords: 600, lower_bound: 50, stride: 4, dwords: 8, user_data: 4, slot: 0 }
+    UsedResource { kind: Srv, root: Table, table_offset_dwords: 624, lower_bound: 26, stride: 4, dwords: 8, user_data: 4, slot: 0 }
+    UsedResource { kind: Cbv, root: Table, table_offset_dwords: 808, lower_bound: 11, stride: 0, dwords: 4, user_data: 4, slot: 0 }
+    UsedResource { kind: Srv, root: Table, table_offset_dwords: 0, lower_bound: 16, stride: 288, dwords: 4, user_data: 5, slot: 1 }
+    UsedResource { kind: Srv, root: Table, table_offset_dwords: 8, lower_bound: 339, stride: 4, dwords: 8, user_data: 5, slot: 1 }
+    UsedResource { kind: Srv, root: Table, table_offset_dwords: 16, lower_bound: 340, stride: 4, dwords: 8, user_data: 5, slot: 1 }
+    UsedResource { kind: Srv, root: Table, table_offset_dwords: 24, lower_bound: 341, stride: 4, dwords: 8, user_data: 5, slot: 1 }
+    UsedResource { kind: Srv, root: Table, table_offset_dwords: 32, lower_bound: 338, stride: 4, dwords: 8, user_data: 5, slot: 1 }
+    UsedResource { kind: Srv, root: Table, table_offset_dwords: 40, lower_bound: 337, stride: 4, dwords: 8, user_data: 5, slot: 1 }
+    UsedResource { kind: Uav, root: Table, table_offset_dwords: 48, lower_bound: 20, stride: 4, dwords: 8, user_data: 5, slot: 1 }
+    UsedResource { kind: Cbv, root: Table, table_offset_dwords: 56, lower_bound: 0, stride: 0, dwords: 4, user_data: 5, slot: 1 }
+    000000: D5804218 03FF8D4E D6E846BC                   v_nop
+    00000c: D580E70B 03FFDD2D A111A1E8                   v_nop
+    000018: BFA00003                                     s_inst_prefetch 0x0003
+    00001c: BEBC047E                                     s_mov_b64 s[60:61], exec
+    000020: BEFE0A7E                                     s_wqm_b64 exec, exec
+    000024: BEC00305                                     s_mov_b32 s64, s5
+    000028: BE850380                                     s_mov_b32 s5, 0
+    00002c: BEC10380                                     s_mov_b32 s65, 0
+    000030: F4080D02 FA000120                            s_load_dwordx4 s[52:55], s[4:5], 0x000120
+    000038: F40C0420 FA000020                            s_load_dwordx8 s[16:23], s[64:65], 0x000020
+    000040: F40C0202 FA0008E0                            s_load_dwordx8 s[8:15], s[4:5], 0x0008e0
+    000048: D7460001 04050607                            v_lshl_add_u32 v1, s7, 3, v1
+    000050: D7460000 04010606                            v_lshl_add_u32 v0, s6, 3, v0
+    000058: F4080B02 FA000CA0                            s_load_dwordx4 s[44:47], s[4:5], 0x000ca0
+    000060: BEBE047E                                     s_mov_b64 s[62:63], exec
+    000064: 2C040284                                     v_lshrrev_b32 v2, 4, v1
+    000068: 7E0A0D00                                     v_cvt_f32_u32 v5, v0
+    00006c: 7E0E0D01                                     v_cvt_f32_u32 v7, v1
+    000070: 3610028F                                     v_and_b32 v8, 15, v1
+    000074: 06140AF0                                     v_add_f32 v10, 0.5, v5
+    000078: 06160EF0                                     v_add_f32 v11, 0.5, v7
+    00007c: D51A0005 00010308                            v_lshlrev_b32 v5, v8, 1
+    000084: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    000088: F424001A FA000384                            s_buffer_load_dwordx2 s[0:1], s[52:55], 0x000384
+    000090: F0001108 00040900                            image_load v9, v[0:1], s[16:23] dim:SQ_RSRC_IMG_2D unorm
+    000098: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    00009c: 8100C100                                     s_add_i32 s0, s0, -1
+    0000a0: 8101C101                                     s_add_i32 s1, s1, -1
+    0000a4: 26060000                                     v_min_u32 v3, s0, v0
+    0000a8: 26080401                                     v_min_u32 v4, s1, v2
+    0000ac: F4080C20 FA000000                            s_load_dwordx4 s[48:51], s[64:65], null
+    0000b4: F4240016 FA0001A8                            s_buffer_load_dwordx2 s[0:1], s[44:47], 0x0001a8
+    0000bc: F0001108 00020603                            image_load v6, v[3:4], s[8:15] dim:SQ_RSRC_IMG_2D unorm
+    0000c4: 7E000000                                     v_nop
+    0000c8: F40C0320 FA0000C0                            s_load_dwordx8 s[12:19], s[64:65], 0x0000c0
+    0000d0: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    0000d4: F4240098 FA00004C                            s_buffer_load_dwordx2 s[2:3], s[48:51], 0x00004c
+    0000dc: D5030002 0001E401                            v_add_f32 v2, s1, 1.0
+    0000e4: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    0000e8: 0E0E1402                                     v_mul_legacy_f32 v7, s2, v10
+    0000ec: 0E101603                                     v_mul_legacy_f32 v8, s3, v11
+    0000f0: BF8C3F71                                     s_waitcnt vmcnt(1)
+    0000f4: 08041302                                     v_sub_f32 v2, v2, v9
+    0000f8: 7C0C1280                                     v_cmp_ge_f32 vcc, 0, v9
+    0000fc: 7E045502                                     v_rcp_f32 v2, v2
+    000100: 10040400                                     v_mul_f32 v2, s0, v2
+    000104: BF8C3F70                                     s_waitcnt vmcnt(0)
+    000108: 360C0B06                                     v_and_b32 v6, v6, v5
+    00010c: 7DA40C80                                     v_cmpx_eq_u32 exec, 0, v6
+    000110: BF8802BC                                     s_cbranch_execz label_0C04
+    000114: F40C0702 FA000960                            s_load_dwordx8 s[28:35], s[4:5], 0x000960
+    00011c: F40C0520 FA000060                            s_load_dwordx8 s[20:27], s[64:65], 0x000060
+    000124: 7E140B01                                     v_cvt_f32_i32 v10, v1
+    000128: 7E120B00                                     v_cvt_f32_i32 v9, v0
+    00012c: B0080092                                     s_movk_i32 s8, 0x0092
+    000130: BE8903FF 00C00000                            s_mov_b32 s9, lit(0x00c00000)
+    000138: BE8A03FF 18500000                            s_mov_b32 s10, lit(0x18500000)
+    000140: 7E14110A                                     v_cvt_i32_f32 v10, v10
+    000144: 7E161109                                     v_cvt_i32_f32 v11, v9
+    000148: BE8B0380                                     s_mov_b32 s11, 0
+    00014c: 7E200280                                     v_mov_b32 v16, 0
+    000150: F420091A FA0005F0                            s_buffer_load_dword s36, s[52:55], 0x0005f0
+    000158: 361E14BF                                     v_and_b32 v15, 63, v10
+    00015c: 361C16BF                                     v_and_b32 v14, 63, v11
+    000160: F4241096 FA0001B0                            s_buffer_load_dwordx2 s[66:67], s[44:47], 0x0001b0
+    000168: F4240196 FA0004F0                            s_buffer_load_dwordx2 s[6:7], s[44:47], 0x0004f0
+    000170: F4280016 FA000500                            s_buffer_load_dwordx4 s[0:3], s[44:47], 0x000500
+    000178: 7E120302                                     v_mov_b32 v9, v2
+    00017c: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    000180: F11C0808 00450A07                            image_gather4_lz v[10:13], v[7:8], s[20:27], s[8:11] dmask:0x8 dim:SQ_RSRC_IMG_2D
+    000188: F0001128 0007110E                            image_load v17, v[14:16], s[28:35] dim:SQ_RSRC_IMG_2D_ARRAY unorm
+    000190: F000112A 00070E0F 0000100E                   image_load v14, [v15,v14,v16], s[28:35] dim:SQ_RSRC_IMG_2D_ARRAY unorm
+    00019c: 87038F24                                     s_and_b32 s3, s36, 15
+    0001a0: D504000F 00000C07                            v_sub_f32 v15, s7, s6
+    0001a8: D54B8010 00080302                            v_fma_f32 v16, v2, s1, s2 clamp
+    0001b0: D5040012 00000E00                            v_sub_f32 v18, s0, s7
+    0001b8: 561E2112                                     v_fmac_f32 v15, v18, v16
+    0001bc: BF8C3F72                                     s_waitcnt vmcnt(2)
+    0001c0: D54B000A 03CA14FF 40400000                   v_fma_f32 v10, lit(0x40400000), v10, 1.0
+    0001cc: D54B000B 03CA16FF 40400000                   v_fma_f32 v11, lit(0x40400000), v11, 1.0
+    0001d8: D54B000C 03CA18FF 40400000                   v_fma_f32 v12, lit(0x40400000), v12, 1.0
+    0001e4: D54B000D 03CA1AFF 40400000                   v_fma_f32 v13, lit(0x40400000), v13, 1.0
+    0001f0: D554000A 0432170A                            v_max3_f32 v10, v10, v11, v12
+    0001f8: 7E182203                                     v_cvt_f32_ubyte0 v12, s3
+    0001fc: 20141B0A                                     v_max_f32 v10, v10, v13
+    000200: BF8C3F71                                     s_waitcnt vmcnt(1)
+    000204: 562218FF 3F1E377A                            v_fmac_f32 v17, lit(0x3f1e377a), v12
+    00020c: BF8C3F70                                     s_waitcnt vmcnt(0)
+    000210: 561C18FF 3F1E377A                            v_fmac_f32 v14, lit(0x3f1e377a), v12
+    000218: 061414F3                                     v_add_f32 v10, -1.0, v10
+    00021c: 7E164111                                     v_fract_f32 v11, v17
+    000220: 7E18410E                                     v_fract_f32 v12, v14
+    000224: 1E1414FF 40400000                            v_min_f32 v10, lit(0x40400000), v10
+    00022c: D54B000A 03CA14FF BEAAAAAB                   v_fma_f32 v10, lit(0xbeaaaaab), v10, 1.0
+    000238: D54B000A 001A150F                            v_fma_f32 v10, v15, v10, s6
+    000240: 0E16150B                                     v_mul_legacy_f32 v11, v11, v10
+    000244: 0E14150C                                     v_mul_legacy_f32 v10, v12, v10
+    000248: 0E181642                                     v_mul_legacy_f32 v12, s66, v11
+    00024c: 0E161443                                     v_mul_legacy_f32 v11, s67, v10
+    000250: BE86246A                                     s_and_saveexec_b64 s[6:7], vcc
+    000254: BF88004C                                     s_cbranch_execz label_0388
+    000258: F4080020 FA0000E0                            s_load_dwordx4 s[0:3], s[64:65], 0x0000e0
+    000260: F4200216 FA00091C                            s_buffer_load_dword s8, s[44:47], 0x00091c
+    000268: D54B0010 03C9EB08                            v_fma_f32 v16, v8, -2.0, 1.0
+    000270: D54B0012 03CDE907                            v_fma_f32 v18, v7, 2.0, -1.0
+    000278: 7E1402F3                                     v_mov_b32 v10, -1.0
+    00027c: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    000280: F4200000 FA0000C8                            s_buffer_load_dword s0, s[0:3], 0x0000c8
+    000288: D503000E 0001E408                            v_add_f32 v14, s8, 1.0
+    000290: D5030009 00001008                            v_add_f32 v9, s8, s8
+    000298: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    00029c: D510000D 00010000                            v_max_f32 v13, s0, 0
+    0002a4: 061A1B0E                                     v_add_f32 v13, v14, v13
+    0002a8: 0A1C1A00                                     v_subrev_f32 v14, s0, v13
+    0002ac: D507000D 00001008                            v_mul_legacy_f32 v13, s8, s8
+    0002b4: F4280018 FA000010                            s_buffer_load_dwordx4 s[0:3], s[48:51], 0x000010
+    0002bc: F4280218 FA000028                            s_buffer_load_dwordx4 s[8:11], s[48:51], 0x000028
+    0002c4: D54B000F 84361D0E                            v_fma_f32 v15, v14, v14, -v13
+    0002cc: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    0002d0: D54B0013 00080310                            v_fma_f32 v19, v16, s1, s2
+    0002d8: D54B0014 00281310                            v_fma_f32 v20, v16, s9, s10
+    0002e0: 56262400                                     v_fmac_f32 v19, s0, v18
+    0002e4: 56282408                                     v_fmac_f32 v20, s8, v18
+    0002e8: F4280218 FA00001C                            s_buffer_load_dwordx4 s[8:11], s[48:51], 0x00001c
+    0002f0: 0E1A290E                                     v_mul_legacy_f32 v13, v14, v20
+    0002f4: 561A290E                                     v_fmac_f32 v13, v14, v20
+    0002f8: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    0002fc: D54B0017 00281310                            v_fma_f32 v23, v16, s9, s10
+    000304: 562E2408                                     v_fmac_f32 v23, s8, v18
+    000308: 0E1C2F17                                     v_mul_legacy_f32 v14, v23, v23
+    00030c: 561C2713                                     v_fmac_f32 v14, v19, v19
+    000310: 561C2914                                     v_fmac_f32 v14, v20, v20
+    000314: 0E201CF7                                     v_mul_legacy_f32 v16, -4.0, v14
+    000318: BEFD0380                                     s_mov_b32 null, 0
+    00031c: D4050002 00021C80                            v_cmp_lg_f32 s[2:3], 0, v14
+    000324: 0E201F10                                     v_mul_legacy_f32 v16, v16, v15
+    000328: 7E1E030A                                     v_mov_b32 v15, v10
+    00032c: 56201B0D                                     v_fmac_f32 v16, v13, v13
+    000330: D4030000 00022080                            v_cmp_le_f32 s[0:1], 0, v16
+    000338: 87800002                                     s_and_b64 s[0:1], s[2:3], s[0:1]
+    00033c: BE802400                                     s_and_saveexec_b64 s[0:1], s[0:1]
+    000340: 7E146710                                     v_sqrt_f32 v10, v16
+    000344: 061C1D0E                                     v_add_f32 v14, v14, v14
+    000348: 7E1C550E                                     v_rcp_f32 v14, v14
+    00034c: D504000F 2002150D                            v_sub_f32 v15, -v13, v10
+    000354: 08261B0A                                     v_sub_f32 v19, v10, v13
+    000358: 0E1E1D0F                                     v_mul_legacy_f32 v15, v15, v14
+    00035c: 0E141D13                                     v_mul_legacy_f32 v10, v19, v14
+    000360: BEFE0400                                     s_mov_b64 exec, s[0:1]
+    000364: D4040002 00021480                            v_cmp_gt_f32 s[2:3], 0, v10
+    00036c: D4040000 00021E80                            v_cmp_gt_f32 s[0:1], 0, v15
+    000374: D551000A 042A1F09                            v_min3_f32 v10, v9, v15, v10
+    00037c: 87800200                                     s_and_b64 s[0:1], s[0:1], s[2:3]
+    000380: D5010009 0002130A                            v_cndmask_b32 v9, v10, v9, s[0:1]
+    000388: BEFE0406                                     s_mov_b64 exec, s[6:7]
+    00038c: F40C1620 FA000080                            s_load_dwordx8 s[88:95], s[64:65], 0x000080
+    000394: D54B000A 041E18F1                            v_fma_f32 v10, -0.5, v12, v7
+    00039c: D54B000D 042216F0                            v_fma_f32 v13, 0.5, v11, v8
+    0003a4: D54B000C 041E18F0                            v_fma_f32 v12, 0.5, v12, v7
+    0003ac: D54B000B 042216F1                            v_fma_f32 v11, -0.5, v11, v8
+    0003b4: B0000092                                     s_movk_i32 s0, 0x0092
+    0003b8: BE8103FF 00C00000                            s_mov_b32 s1, lit(0x00c00000)
+    0003c0: BE820BA8                                     s_brev_b32 s2, 40
+    0003c4: BE830380                                     s_mov_b32 s3, 0
+    0003c8: F4200198 FA000038                            s_buffer_load_dword s6, s[48:51], 0x000038
+    0003d0: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    0003d4: F080010A 00160F0A 0000000D                   image_sample v15, [v10,v13], s[88:95], s[0:3] dim:SQ_RSRC_IMG_2D
+    0003e0: F0800108 0016100C                            image_sample v16, v[12:13], s[88:95], s[0:3] dim:SQ_RSRC_IMG_2D
+    0003e8: F080010A 0016170C 0000000B                   image_sample v23, [v12,v11], s[88:95], s[0:3] dim:SQ_RSRC_IMG_2D
+    0003f4: F0800108 00160E0A                            image_sample v14, v[10:11], s[88:95], s[0:3] dim:SQ_RSRC_IMG_2D
+    0003fc: 7E000000                                     v_nop
+    000400: BE82047E                                     s_mov_b64 s[2:3], exec
+    000404: BF8C3F73                                     s_waitcnt vmcnt(3)
+    000408: 0824130F                                     v_sub_f32 v18, v15, v9
+    00040c: BF8C3F72                                     s_waitcnt vmcnt(2)
+    000410: 08261310                                     v_sub_f32 v19, v16, v9
+    000414: BF8C3F71                                     s_waitcnt vmcnt(1)
+    000418: 08281317                                     v_sub_f32 v20, v23, v9
+    00041c: BF8C3F70                                     s_waitcnt vmcnt(0)
+    000420: 082A130E                                     v_sub_f32 v21, v14, v9
+    000424: 362424FF 7FFFFFFF                            v_and_b32 v18, lit(0x7fffffff), v18
+    00042c: 362626FF 7FFFFFFF                            v_and_b32 v19, lit(0x7fffffff), v19
+    000434: 362828FF 7FFFFFFF                            v_and_b32 v20, lit(0x7fffffff), v20
+    00043c: 362A2AFF 7FFFFFFF                            v_and_b32 v21, lit(0x7fffffff), v21
+    000444: 7C221206                                     v_cmpx_lt_f32 exec, s6, v9
+    000448: D4060000 00021E06                            v_cmp_ge_f32 s[0:1], s6, v15
+    000450: D5010012 00022480                            v_cndmask_b32 v18, 0, v18, s[0:1]
+    000458: D4060000 00022006                            v_cmp_ge_f32 s[0:1], s6, v16
+    000460: D5010013 00022680                            v_cndmask_b32 v19, 0, v19, s[0:1]
+    000468: D4060000 00022E06                            v_cmp_ge_f32 s[0:1], s6, v23
+    000470: D5010014 00022880                            v_cndmask_b32 v20, 0, v20, s[0:1]
+    000478: D4060000 00021C06                            v_cmp_ge_f32 s[0:1], s6, v14
+    000480: D5010015 00022A80                            v_cndmask_b32 v21, 0, v21, s[0:1]
+    000488: BEFE0402                                     s_mov_b64 exec, s[2:3]
+    00048c: 201E1EFF 3727C5AC                            v_max_f32 v15, lit(0x3727c5ac), v15
+    000494: 202020FF 3727C5AC                            v_max_f32 v16, lit(0x3727c5ac), v16
+    00049c: 20222EFF 3727C5AC                            v_max_f32 v17, lit(0x3727c5ac), v23
+    0004a4: 201C1CFF 3727C5AC                            v_max_f32 v14, lit(0x3727c5ac), v14
+    0004ac: F4080E02 FA0000C0                            s_load_dwordx4 s[56:59], s[4:5], 0x0000c0
+    0004b4: 7E1E550F                                     v_rcp_f32 v15, v15
+    0004b8: F40C0920 FA000040                            s_load_dwordx8 s[36:43], s[64:65], 0x000040
+    0004c0: 7E205510                                     v_rcp_f32 v16, v16
+    0004c4: 7E225511                                     v_rcp_f32 v17, v17
+    0004c8: 0E1E1F12                                     v_mul_legacy_f32 v15, v18, v15
+    0004cc: 7E1C550E                                     v_rcp_f32 v14, v14
+    0004d0: 0E202113                                     v_mul_legacy_f32 v16, v19, v16
+    0004d4: D4040008 00021EFF 3E800000                   v_cmp_gt_f32 s[8:9], lit(0x3e800000), v15
+    0004e0: 0E222314                                     v_mul_legacy_f32 v17, v20, v17
+    0004e4: D4040006 000220FF 3E800000                   v_cmp_gt_f32 s[6:7], lit(0x3e800000), v16
+    0004f0: 0E1C1D15                                     v_mul_legacy_f32 v14, v21, v14
+    0004f4: D4040002 000222FF 3E800000                   v_cmp_gt_f32 s[2:3], lit(0x3e800000), v17
+    000500: 888A0608                                     s_or_b64 s[10:11], s[8:9], s[6:7]
+    000504: D4040000 00021CFF 3E800000                   v_cmp_gt_f32 s[0:1], lit(0x3e800000), v14
+    000510: 888A020A                                     s_or_b64 s[10:11], s[10:11], s[2:3]
+    000514: 888A000A                                     s_or_b64 s[10:11], s[10:11], s[0:1]
+    000518: BEC4240A                                     s_and_saveexec_b64 s[68:69], s[10:11]
+    00051c: BF880064                                     s_cbranch_execz label_06B0
+    000520: 7E1C0280                                     v_mov_b32 v14, 0
+    000524: 7E1E030E                                     v_mov_b32 v15, v14
+    000528: 7E20030E                                     v_mov_b32 v16, v14
+    00052c: 7E22030E                                     v_mov_b32 v17, v14
+    000530: 7E24030E                                     v_mov_b32 v18, v14
+    000534: 7E26030E                                     v_mov_b32 v19, v14
+    000538: 7E12030E                                     v_mov_b32 v9, v14
+    00053c: BEC62408                                     s_and_saveexec_b64 s[70:71], s[8:9]
+    000540: BF88000D                                     s_cbranch_execz label_0578
+    000544: B0080092                                     s_movk_i32 s8, 0x0092
+    000548: BE8903FF 00C00000                            s_mov_b32 s9, lit(0x00c00000)
+    000550: BE8A0BA8                                     s_brev_b32 s10, 40
+    000554: BE8B0380                                     s_mov_b32 s11, 0
+    000558: 7E1202F2                                     v_mov_b32 v9, 1.0
+    00055c: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    000560: F080070A 0049110A 0000000D                   image_sample v[17:19], [v10,v13], s[36:43], s[8:11] dmask:0x7 dim:SQ_RSRC_IMG_2D
+    00056c: F080070A 00450E0A 0000000D                   image_sample v[14:16], [v10,v13], s[20:27], s[8:11] dmask:0x7 dim:SQ_RSRC_IMG_2D
+    000578: BEFE0446                                     s_mov_b64 exec, s[70:71]
+    00057c: BE862406                                     s_and_saveexec_b64 s[6:7], s[6:7]
+    000580: BF880013                                     s_cbranch_execz label_05D0
+    000584: B0080092                                     s_movk_i32 s8, 0x0092
+    000588: BE8903FF 00C00000                            s_mov_b32 s9, lit(0x00c00000)
+    000590: BE8A0BA8                                     s_brev_b32 s10, 40
+    000594: BE8B0380                                     s_mov_b32 s11, 0
+    000598: 061212F2                                     v_add_f32 v9, 1.0, v9
+    00059c: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    0005a0: F0800708 0049140C                            image_sample v[20:22], v[12:13], s[36:43], s[8:11] dmask:0x7 dim:SQ_RSRC_IMG_2D
+    0005a8: BF8C3F70                                     s_waitcnt vmcnt(0)
+    0005ac: 06222314                                     v_add_f32 v17, v20, v17
+    0005b0: 06242515                                     v_add_f32 v18, v21, v18
+    0005b4: 06262716                                     v_add_f32 v19, v22, v19
+    0005b8: F0800708 0045140C                            image_sample v[20:22], v[12:13], s[20:27], s[8:11] dmask:0x7 dim:SQ_RSRC_IMG_2D
+    0005c0: BF8C3F70                                     s_waitcnt vmcnt(0)
+    0005c4: 061C1D14                                     v_add_f32 v14, v20, v14
+    0005c8: 061E1F15                                     v_add_f32 v15, v21, v15
+    0005cc: 06202116                                     v_add_f32 v16, v22, v16
+    0005d0: BEFE0406                                     s_mov_b64 exec, s[6:7]
+    0005d4: BE822402                                     s_and_saveexec_b64 s[2:3], s[2:3]
+    0005d8: BF880015                                     s_cbranch_execz label_0630
+    0005dc: B0080092                                     s_movk_i32 s8, 0x0092
+    0005e0: BE8903FF 00C00000                            s_mov_b32 s9, lit(0x00c00000)
+    0005e8: BE8A0BA8                                     s_brev_b32 s10, 40
+    0005ec: BE8B0380                                     s_mov_b32 s11, 0
+    0005f0: 061212F2                                     v_add_f32 v9, 1.0, v9
+    0005f4: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    0005f8: F080070A 0049140C 0000000B                   image_sample v[20:22], [v12,v11], s[36:43], s[8:11] dmask:0x7 dim:SQ_RSRC_IMG_2D
+    000604: BF8C3F70                                     s_waitcnt vmcnt(0)
+    000608: 06222314                                     v_add_f32 v17, v20, v17
+    00060c: 06242515                                     v_add_f32 v18, v21, v18
+    000610: 06262716                                     v_add_f32 v19, v22, v19
+    000614: F080070A 0045140C 0000000B                   image_sample v[20:22], [v12,v11], s[20:27], s[8:11] dmask:0x7 dim:SQ_RSRC_IMG_2D
+    000620: BF8C3F70                                     s_waitcnt vmcnt(0)
+    000624: 061C1D14                                     v_add_f32 v14, v20, v14
+    000628: 061E1F15                                     v_add_f32 v15, v21, v15
+    00062c: 06202116                                     v_add_f32 v16, v22, v16
+    000630: BEFE0402                                     s_mov_b64 exec, s[2:3]
+    000634: BE862400                                     s_and_saveexec_b64 s[6:7], s[0:1]
+    000638: BF880013                                     s_cbranch_execz label_0688
+    00063c: B0000092                                     s_movk_i32 s0, 0x0092
+    000640: BE8103FF 00C00000                            s_mov_b32 s1, lit(0x00c00000)
+    000648: BE820BA8                                     s_brev_b32 s2, 40
+    00064c: BE830380                                     s_mov_b32 s3, 0
+    000650: 061212F2                                     v_add_f32 v9, 1.0, v9
+    000654: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    000658: F0800708 0009140A                            image_sample v[20:22], v[10:11], s[36:43], s[0:3] dmask:0x7 dim:SQ_RSRC_IMG_2D
+    000660: F0800708 00050B0A                            image_sample v[11:13], v[10:11], s[20:27], s[0:3] dmask:0x7 dim:SQ_RSRC_IMG_2D
+    000668: BF8C3F71                                     s_waitcnt vmcnt(1)
+    00066c: 06222314                                     v_add_f32 v17, v20, v17
+    000670: 06242515                                     v_add_f32 v18, v21, v18
+    000674: 06262716                                     v_add_f32 v19, v22, v19
+    000678: BF8C3F70                                     s_waitcnt vmcnt(0)
+    00067c: 061C1D0B                                     v_add_f32 v14, v11, v14
+    000680: 061E1F0C                                     v_add_f32 v15, v12, v15
+    000684: 0620210D                                     v_add_f32 v16, v13, v16
+    000688: BEFE0406                                     s_mov_b64 exec, s[6:7]
+    00068c: 7E2A5509                                     v_rcp_f32 v21, v9
+    000690: BF8C3F71                                     s_waitcnt vmcnt(1)
+    000694: 0E1A2B11                                     v_mul_legacy_f32 v13, v17, v21
+    000698: 0E222B12                                     v_mul_legacy_f32 v17, v18, v21
+    00069c: 0E242B13                                     v_mul_legacy_f32 v18, v19, v21
+    0006a0: BF8C3F70                                     s_waitcnt vmcnt(0)
+    0006a4: 0E122B0E                                     v_mul_legacy_f32 v9, v14, v21
+    0006a8: 0E142B0F                                     v_mul_legacy_f32 v10, v15, v21
+    0006ac: 0E2A2B10                                     v_mul_legacy_f32 v21, v16, v21
+    0006b0: 8AFE7E44                                     s_andn2_b64 exec, s[68:69], exec
+    0006b4: BF8800F2                                     s_cbranch_execz label_0A80
+    0006b8: 7E140280                                     v_mov_b32 v10, 0
+    0006bc: BE88047E                                     s_mov_b64 s[8:9], exec
+    0006c0: BE8A047E                                     s_mov_b64 s[10:11], exec
+    0006c4: BECA0380                                     s_mov_b32 s74, 0
+    0006c8: BE861F00                                     s_getpc_b64 s[6:7]
+    0006cc: 8006FF06 000010DC                            s_add_u32 s6, s6, lit(0x000010dc)
+    0006d4: 82078007                                     s_addc_u32 s7, s7, 0
+    0006d8: 7E16030A                                     v_mov_b32 v11, v10
+    0006dc: 7E2C030A                                     v_mov_b32 v22, v10
+    0006e0: 7E1A030A                                     v_mov_b32 v13, v10
+    0006e4: 7E1C030A                                     v_mov_b32 v14, v10
+    0006e8: 7E1E030A                                     v_mov_b32 v15, v10
+    0006ec: 7E20030A                                     v_mov_b32 v16, v10
+    0006f0: 8F46814A                                     s_lshl_b32 s70, s74, 1
+    0006f4: B0000092                                     s_movk_i32 s0, 0x0092
+    0006f8: 91479F46                                     s_ashr_i32 s71, s70, 31
+    0006fc: BE8103FF 00C00000                            s_mov_b32 s1, lit(0x00c00000)
+    000704: 8FC88246                                     s_lshl_b64 s[72:73], s[70:71], 2
+    000708: BE820BA8                                     s_brev_b32 s2, 40
+    00070c: 80480648                                     s_add_u32 s72, s72, s6
+    000710: 82490749                                     s_addc_u32 s73, s73, s7
+    000714: BE830380                                     s_mov_b32 s3, 0
+    000718: F4041224 FA000000                            s_load_dwordx2 s[72:73], s[72:73], null
+    000720: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    000724: D5030011 00009048                            v_add_f32 v17, s72, s72
+    00072c: D5030012 00009249                            v_add_f32 v18, s73, s73
+    000734: BEC8047E                                     s_mov_b64 s[72:73], exec
+    000738: D54B0011 041E2242                            v_fma_f32 v17, s66, v17, v7
+    000740: D54B0012 04222443                            v_fma_f32 v18, s67, v18, v8
+    000748: F0800108 00161311                            image_sample v19, v[17:18], s[88:95], s[0:3] dim:SQ_RSRC_IMG_2D
+    000750: BF8C3F70                                     s_waitcnt vmcnt(0)
+    000754: 202826FF 3727C5AC                            v_max_f32 v20, lit(0x3727c5ac), v19
+    00075c: 08261313                                     v_sub_f32 v19, v19, v9
+    000760: 7E285514                                     v_rcp_f32 v20, v20
+    000764: D5070113 00022913                            v_mul_legacy_f32 v19, abs(v19), v20
+    00076c: 7C2826FF 3E800000                            v_cmpx_gt_f32 exec, lit(0x3e800000), v19
+    000774: BF880016                                     s_cbranch_execz label_07D0
+    000778: BF800000                                     s_nop 0x0000
+    00077c: BF800000                                     s_nop 0x0000
+    000780: BF800000                                     s_nop 0x0000
+    000784: F0800708 00091311                            image_sample v[19:21], v[17:18], s[36:43], s[0:3] dmask:0x7 dim:SQ_RSRC_IMG_2D
+    00078c: 062020F2                                     v_add_f32 v16, 1.0, v16
+    000790: BF8C3F70                                     s_waitcnt vmcnt(0)
+    000794: 061A1B13                                     v_add_f32 v13, v19, v13
+    000798: F0800708 00051111                            image_sample v[17:19], v[17:18], s[20:27], s[0:3] dmask:0x7 dim:SQ_RSRC_IMG_2D
+    0007a0: 061C1D14                                     v_add_f32 v14, v20, v14
+    0007a4: 061E1F15                                     v_add_f32 v15, v21, v15
+    0007a8: BE80047E                                     s_mov_b64 s[0:1], exec
+    0007ac: BF8C3F70                                     s_waitcnt vmcnt(0)
+    0007b0: 06141511                                     v_add_f32 v10, v17, v10
+    0007b4: 06161712                                     v_add_f32 v11, v18, v11
+    0007b8: 062C2D13                                     v_add_f32 v22, v19, v22
+    0007bc: 7C2420F6                                     v_cmpx_eq_f32 exec, 4.0, v16
+    0007c0: 7E2202F6                                     v_mov_b32 v17, 4.0
+    0007c4: 8A8A7E0A                                     s_andn2_b64 s[10:11], s[10:11], exec
+    0007c8: BF84007C                                     s_cbranch_scc0 label_09BC
+    0007cc: BF800000                                     s_nop 0x0000
+    0007d0: 87FE0A48                                     s_and_b64 exec, s[72:73], s[10:11]
+    0007d4: 81468246                                     s_add_i32 s70, s70, 2
+    0007d8: B0000092                                     s_movk_i32 s0, 0x0092
+    0007dc: 91479F46                                     s_ashr_i32 s71, s70, 31
+    0007e0: BE8103FF 00C00000                            s_mov_b32 s1, lit(0x00c00000)
+    0007e8: 8FC68246                                     s_lshl_b64 s[70:71], s[70:71], 2
+    0007ec: BE820BA8                                     s_brev_b32 s2, 40
+    0007f0: 80460646                                     s_add_u32 s70, s70, s6
+    0007f4: 82470747                                     s_addc_u32 s71, s71, s7
+    0007f8: BE830380                                     s_mov_b32 s3, 0
+    0007fc: F40411A3 FA000000                            s_load_dwordx2 s[70:71], s[70:71], null
+    000804: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    000808: D5030011 00008C46                            v_add_f32 v17, s70, s70
+    000810: D5030012 00008E47                            v_add_f32 v18, s71, s71
+    000818: BEC6047E                                     s_mov_b64 s[70:71], exec
+    00081c: D54B0011 041E2242                            v_fma_f32 v17, s66, v17, v7
+    000824: D54B0012 04222443                            v_fma_f32 v18, s67, v18, v8
+    00082c: F0800108 00161311                            image_sample v19, v[17:18], s[88:95], s[0:3] dim:SQ_RSRC_IMG_2D
+    000834: BF8C3F70                                     s_waitcnt vmcnt(0)
+    000838: 202826FF 3727C5AC                            v_max_f32 v20, lit(0x3727c5ac), v19
+    000840: 08261313                                     v_sub_f32 v19, v19, v9
+    000844: 7E285514                                     v_rcp_f32 v20, v20
+    000848: D5070113 00022913                            v_mul_legacy_f32 v19, abs(v19), v20
+    000850: 7C2826FF 3E800000                            v_cmpx_gt_f32 exec, lit(0x3e800000), v19
+    000858: BF880017                                     s_cbranch_execz label_08B8
+    00085c: BF800000                                     s_nop 0x0000
+    000860: BF800000                                     s_nop 0x0000
+    000864: BF800000                                     s_nop 0x0000
+    000868: BF800000                                     s_nop 0x0000
+    00086c: F0800708 00091311                            image_sample v[19:21], v[17:18], s[36:43], s[0:3] dmask:0x7 dim:SQ_RSRC_IMG_2D
+    000874: 062020F2                                     v_add_f32 v16, 1.0, v16
+    000878: BF8C3F70                                     s_waitcnt vmcnt(0)
+    00087c: 061A1B13                                     v_add_f32 v13, v19, v13
+    000880: F0800708 00051111                            image_sample v[17:19], v[17:18], s[20:27], s[0:3] dmask:0x7 dim:SQ_RSRC_IMG_2D
+    000888: 061C1D14                                     v_add_f32 v14, v20, v14
+    00088c: 061E1F15                                     v_add_f32 v15, v21, v15
+    000890: BE80047E                                     s_mov_b64 s[0:1], exec
+    000894: BF8C3F70                                     s_waitcnt vmcnt(0)
+    000898: 06141511                                     v_add_f32 v10, v17, v10
+    00089c: 06161712                                     v_add_f32 v11, v18, v11
+    0008a0: 062C2D13                                     v_add_f32 v22, v19, v22
+    0008a4: 7C2420F6                                     v_cmpx_eq_f32 exec, 4.0, v16
+    0008a8: 7E2202F6                                     v_mov_b32 v17, 4.0
+    0008ac: 8A8A7E0A                                     s_andn2_b64 s[10:11], s[10:11], exec
+    0008b0: BF840042                                     s_cbranch_scc0 label_09BC
+    0008b4: BF800000                                     s_nop 0x0000
+    0008b8: 87FE0A46                                     s_and_b64 exec, s[70:71], s[10:11]
+    0008bc: 8148814A                                     s_add_i32 s72, s74, 1
+    0008c0: B0000092                                     s_movk_i32 s0, 0x0092
+    0008c4: 81488148                                     s_add_i32 s72, s72, 1
+    0008c8: BE8103FF 00C00000                            s_mov_b32 s1, lit(0x00c00000)
+    0008d0: 8F468148                                     s_lshl_b32 s70, s72, 1
+    0008d4: BE820BA8                                     s_brev_b32 s2, 40
+    0008d8: 91479F46                                     s_ashr_i32 s71, s70, 31
+    0008dc: BE830380                                     s_mov_b32 s3, 0
+    0008e0: 8FC68246                                     s_lshl_b64 s[70:71], s[70:71], 2
+    0008e4: 80460646                                     s_add_u32 s70, s70, s6
+    0008e8: 82470747                                     s_addc_u32 s71, s71, s7
+    0008ec: F40411A3 FA000000                            s_load_dwordx2 s[70:71], s[70:71], null
+    0008f4: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    0008f8: D5030011 00008C46                            v_add_f32 v17, s70, s70
+    000900: D5030012 00008E47                            v_add_f32 v18, s71, s71
+    000908: BEC6047E                                     s_mov_b64 s[70:71], exec
+    00090c: D54B0011 041E2242                            v_fma_f32 v17, s66, v17, v7
+    000914: D54B0012 04222443                            v_fma_f32 v18, s67, v18, v8
+    00091c: F0800108 00161311                            image_sample v19, v[17:18], s[88:95], s[0:3] dim:SQ_RSRC_IMG_2D
+    000924: BF8C3F70                                     s_waitcnt vmcnt(0)
+    000928: 202826FF 3727C5AC                            v_max_f32 v20, lit(0x3727c5ac), v19
+    000930: 08261313                                     v_sub_f32 v19, v19, v9
+    000934: 7E285514                                     v_rcp_f32 v20, v20
+    000938: D5070113 00022913                            v_mul_legacy_f32 v19, abs(v19), v20
+    000940: 7C2826FF 3E800000                            v_cmpx_gt_f32 exec, lit(0x3e800000), v19
+    000948: BF880017                                     s_cbranch_execz label_09A8
+    00094c: BF800000                                     s_nop 0x0000
+    000950: BF800000                                     s_nop 0x0000
+    000954: BF800000                                     s_nop 0x0000
+    000958: BF800000                                     s_nop 0x0000
+    00095c: F0800708 00091311                            image_sample v[19:21], v[17:18], s[36:43], s[0:3] dmask:0x7 dim:SQ_RSRC_IMG_2D
+    000964: 062020F2                                     v_add_f32 v16, 1.0, v16
+    000968: BF8C3F70                                     s_waitcnt vmcnt(0)
+    00096c: 061A1B13                                     v_add_f32 v13, v19, v13
+    000970: F0800708 00051111                            image_sample v[17:19], v[17:18], s[20:27], s[0:3] dmask:0x7 dim:SQ_RSRC_IMG_2D
+    000978: 061C1D14                                     v_add_f32 v14, v20, v14
+    00097c: 061E1F15                                     v_add_f32 v15, v21, v15
+    000980: BE80047E                                     s_mov_b64 s[0:1], exec
+    000984: BF8C3F70                                     s_waitcnt vmcnt(0)
+    000988: 06141511                                     v_add_f32 v10, v17, v10
+    00098c: 06161712                                     v_add_f32 v11, v18, v11
+    000990: 062C2D13                                     v_add_f32 v22, v19, v22
+    000994: 7C2420F6                                     v_cmpx_eq_f32 exec, 4.0, v16
+    000998: 7E2202F6                                     v_mov_b32 v17, 4.0
+    00099c: 8A8A7E0A                                     s_andn2_b64 s[10:11], s[10:11], exec
+    0009a0: BF840006                                     s_cbranch_scc0 label_09BC
+    0009a4: BF800000                                     s_nop 0x0000
+    0009a8: 87FE0A46                                     s_and_b64 exec, s[70:71], s[10:11]
+    0009ac: 814A8148                                     s_add_i32 s74, s72, 1
+    0009b0: BF08884A                                     s_cmp_gt_u32 s74, 8
+    0009b4: BF84FF4E                                     s_cbranch_scc0 label_06F0
+    0009b8: 7E220310                                     v_mov_b32 v17, v16
+    0009bc: BEFE0408                                     s_mov_b64 exec, s[8:9]
+    0009c0: BE86047E                                     s_mov_b64 s[6:7], exec
+    0009c4: 7C222280                                     v_cmpx_lt_f32 exec, 0, v17
+    0009c8: 7E205511                                     v_rcp_f32 v16, v17
+    0009cc: 0E12210A                                     v_mul_legacy_f32 v9, v10, v16
+    0009d0: 0E14210B                                     v_mul_legacy_f32 v10, v11, v16
+    0009d4: 0E1A210D                                     v_mul_legacy_f32 v13, v13, v16
+    0009d8: 0E22210E                                     v_mul_legacy_f32 v17, v14, v16
+    0009dc: 0E24210F                                     v_mul_legacy_f32 v18, v15, v16
+    0009e0: 0E162116                                     v_mul_legacy_f32 v11, v22, v16
+    0009e4: 8AFE7E06                                     s_andn2_b64 exec, s[6:7], exec
+    0009e8: BF880022                                     s_cbranch_execz label_0A74
+    0009ec: F4080002 FA000100                            s_load_dwordx4 s[0:3], s[4:5], 0x000100
+    0009f4: F40C0502 FA0004C0                            s_load_dwordx8 s[20:27], s[4:5], 0x0004c0
+    0009fc: F420021C FA000004                            s_buffer_load_dword s8, s[56:59], 0x000004
+    000a04: F40C1202 FA0009C0                            s_load_dwordx8 s[72:79], s[4:5], 0x0009c0
+    000a0c: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    000a10: F4200240 FA000240                            s_buffer_load_dword s9, s[0:3], 0x000240
+    000a18: F4240000 FA000250                            s_buffer_load_dwordx2 s[0:1], s[0:3], 0x000250
+    000a20: BE820BA8                                     s_brev_b32 s2, 40
+    000a24: BE830380                                     s_mov_b32 s3, 0
+    000a28: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    000a2c: 7E145409                                     v_rcp_f32 v10, s9
+    000a30: D5078009 00021509                            v_mul_legacy_f32 v9, v9, v10 clamp
+    000a38: D54B0009 03C80309                            v_fma_f32 v9, v9, s1, 1.0
+    000a40: BE8103FF 00C00000                            s_mov_b32 s1, lit(0x00c00000)
+    000a48: 7E124F09                                     v_log_f32 v9, v9
+    000a4c: 0E121200                                     v_mul_legacy_f32 v9, s0, v9
+    000a50: B0000092                                     s_movk_i32 s0, 0x0092
+    000a54: F09C0710 00120C07                            image_sample_lz v[12:14], v[7:9], s[72:79], s[0:3] dmask:0x7 dim:SQ_RSRC_IMG_3D
+    000a5c: F09C0710 00050907                            image_sample_lz v[9:11], v[7:9], s[20:27], s[0:3] dmask:0x7 dim:SQ_RSRC_IMG_3D
+    000a64: BF8C3F71                                     s_waitcnt vmcnt(1)
+    000a68: 0E221A08                                     v_mul_legacy_f32 v17, s8, v13
+    000a6c: 0E241C08                                     v_mul_legacy_f32 v18, s8, v14
+    000a70: 0E1A1808                                     v_mul_legacy_f32 v13, s8, v12
+    000a74: BEFE0406                                     s_mov_b64 exec, s[6:7]
+    000a78: BF8C3F70                                     s_waitcnt vmcnt(0)
+    000a7c: 7E2A030B                                     v_mov_b32 v21, v11
+    000a80: BEFE0444                                     s_mov_b64 exec, s[68:69]
+    000a84: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    000a88: F424001C FA000000                            s_buffer_load_dwordx2 s[0:1], s[56:59], null
+    000a90: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    000a94: 0E1C2400                                     v_mul_legacy_f32 v14, s0, v18
+    000a98: 0E0E1A00                                     v_mul_legacy_f32 v7, s0, v13
+    000a9c: 0E102200                                     v_mul_legacy_f32 v8, s0, v17
+    000aa0: 0E1C1C01                                     v_mul_legacy_f32 v14, s1, v14
+    000aa4: 0E180E01                                     v_mul_legacy_f32 v12, s1, v7
+    000aa8: 0E1A1001                                     v_mul_legacy_f32 v13, s1, v8
+    000aac: 8980C16A                                     s_xor_b64 s[0:1], vcc, -1
+    000ab0: BE862400                                     s_and_saveexec_b64 s[6:7], s[0:1]
+    000ab4: BF880052                                     s_cbranch_execz label_0C00
+    000ab8: F40C0502 FA0008A0                            s_load_dwordx8 s[20:27], s[4:5], 0x0008a0
+    000ac0: F4280216 FA000B80                            s_buffer_load_dwordx4 s[8:11], s[44:47], 0x000b80
+    000ac8: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    000acc: F0001C08 00050700                            image_load v[7:8], v[0:1], s[20:27] dmask:0xc dim:SQ_RSRC_IMG_2D unorm
+    000ad4: D4040002 00010008                            v_cmp_gt_f32 s[2:3], s8, 0
+    000adc: BF8C3F70                                     s_waitcnt vmcnt(0)
+    000ae0: 0E0E0EFF 437F0000                            v_mul_legacy_f32 v7, lit(0x437f0000), v7
+    000ae8: 0E1010FF 437F0000                            v_mul_legacy_f32 v8, lit(0x437f0000), v8
+    000af0: 7E0E0F07                                     v_cvt_u32_f32 v7, v7
+    000af4: 7E100F08                                     v_cvt_u32_f32 v8, v8
+    000af8: D76F0007 041D1108                            v_lshl_or_b32 v7, v8, 8, v7
+    000b00: D4C50000 00020EFF 0000FFFF                   v_cmp_ne_u32 s[0:1], lit(0x0000ffff), v7
+    000b0c: 87800200                                     s_and_b64 s[0:1], s[0:1], s[2:3]
+    000b10: BE9C2400                                     s_and_saveexec_b64 s[28:29], s[0:1]
+    000b14: BF88003A                                     s_cbranch_execz label_0C00
+    000b18: F4080002 FA000200                            s_load_dwordx4 s[0:3], s[4:5], 0x000200
+    000b20: BE9E047E                                     s_mov_b64 s[30:31], exec
+    000b24: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    000b28: E030200C 80000707                            buffer_load_dword v7, v7, s[0:3], 0 idxen offset:12
+    000b30: 7E000000                                     v_nop
+    000b34: F4080002 FA000020                            s_load_dwordx4 s[0:3], s[4:5], 0x000020
+    000b3c: BF8C3F70                                     s_waitcnt vmcnt(0)
+    000b40: 2C0E0E90                                     v_lshrrev_b32 v7, 16, v7
+    000b44: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    000b48: E0302004 80000707                            buffer_load_dword v7, v7, s[0:3], 0 idxen offset:4
+    000b50: BF8C3F70                                     s_waitcnt vmcnt(0)
+    000b54: 360E0EFF 00008004                            v_and_b32 v7, lit(0x00008004), v7
+    000b5c: 7DA40E84                                     v_cmpx_eq_u32 exec, 4, v7
+    000b60: BF880027                                     s_cbranch_execz label_0C00
+    000b64: F40C0502 FA0002E0                            s_load_dwordx8 s[20:27], s[4:5], 0x0002e0
+    000b6c: D4C50002 00020C80                            v_cmp_ne_u32 s[2:3], 0, v6
+    000b74: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    000b78: F0001108 00050303                            image_load v3, v[3:4], s[20:27] dim:SQ_RSRC_IMG_2D unorm
+    000b80: BF8C3F70                                     s_waitcnt vmcnt(0)
+    000b84: 36060B03                                     v_and_b32 v3, v3, v5
+    000b88: D4C50000 00020680                            v_cmp_ne_u32 s[0:1], 0, v3
+    000b90: 89800200                                     s_xor_b64 s[0:1], s[0:1], s[2:3]
+    000b94: 8980C100                                     s_xor_b64 s[0:1], s[0:1], -1
+    000b98: BE802400                                     s_and_saveexec_b64 s[0:1], s[0:1]
+    000b9c: BF880018                                     s_cbranch_execz label_0C00
+    000ba0: D5040003 0000140B                            v_sub_f32 v3, s11, s10
+    000ba8: 0A04040A                                     v_subrev_f32 v2, s10, v2
+    000bac: D5030004 0001E609                            v_add_f32 v4, s9, -1.0
+    000bb4: 080A14F2                                     v_sub_f32 v5, 1.0, v10
+    000bb8: 080C2AF2                                     v_sub_f32 v6, 1.0, v21
+    000bbc: 200606FF 38D1B717                            v_max_f32 v3, lit(0x38d1b717), v3
+    000bc4: 7E065503                                     v_rcp_f32 v3, v3
+    000bc8: D5078002 00020702                            v_mul_legacy_f32 v2, v2, v3 clamp
+    000bd0: D54B0002 03CA0504                            v_fma_f32 v2, v4, v2, 1.0
+    000bd8: 080812F2                                     v_sub_f32 v4, 1.0, v9
+    000bdc: D54B0003 23C81102                            v_fma_f32 v3, -v2, s8, 1.0
+    000be4: 0E0E0408                                     v_mul_legacy_f32 v7, s8, v2
+    000be8: 0E181903                                     v_mul_legacy_f32 v12, v3, v12
+    000bec: 0E1A1B03                                     v_mul_legacy_f32 v13, v3, v13
+    000bf0: 0E1C1D03                                     v_mul_legacy_f32 v14, v3, v14
+    000bf4: 56120907                                     v_fmac_f32 v9, v7, v4
+    000bf8: 56140B07                                     v_fmac_f32 v10, v7, v5
+    000bfc: 562A0D07                                     v_fmac_f32 v21, v7, v6
+    000c00: BEFE0406                                     s_mov_b64 exec, s[6:7]
+    000c04: 8AFE7E3E                                     s_andn2_b64 exec, s[62:63], exec
+    000c08: BF8802D0                                     s_cbranch_execz label_174C
+    000c0c: F40C0520 FA0000A0                            s_load_dwordx8 s[20:27], s[64:65], 0x0000a0
+    000c14: F4240018 FA000008                            s_buffer_load_dwordx2 s[0:1], s[48:51], 0x000008
+    000c1c: 7E180280                                     v_mov_b32 v12, 0
+    000c20: BEB8047E                                     s_mov_b64 s[56:57], exec
+    000c24: 7E1C030C                                     v_mov_b32 v14, v12
+    000c28: 7E1A030C                                     v_mov_b32 v13, v12
+    000c2c: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    000c30: F0001108 00050900                            image_load v9, v[0:1], s[20:27] dim:SQ_RSRC_IMG_2D unorm
+    000c38: D503000A 0001E401                            v_add_f32 v10, s1, 1.0
+    000c40: BF8C3F70                                     s_waitcnt vmcnt(0)
+    000c44: 0812130A                                     v_sub_f32 v9, v10, v9
+    000c48: 7E145509                                     v_rcp_f32 v10, v9
+    000c4c: 7E1202F2                                     v_mov_b32 v9, 1.0
+    000c50: 7E2A0309                                     v_mov_b32 v21, v9
+    000c54: 101E1400                                     v_mul_f32 v15, s0, v10
+    000c58: 7E140309                                     v_mov_b32 v10, v9
+    000c5c: 7C36050F                                     v_cmpx_ngt_f32 exec, v15, v2
+    000c60: BF8802BA                                     s_cbranch_execz label_174C
+    000c64: F40C0702 FA000960                            s_load_dwordx8 s[28:35], s[4:5], 0x000960
+    000c6c: F40C0520 FA000060                            s_load_dwordx8 s[20:27], s[64:65], 0x000060
+    000c74: 7E140B01                                     v_cvt_f32_i32 v10, v1
+    000c78: 7E120B00                                     v_cvt_f32_i32 v9, v0
+    000c7c: B0080092                                     s_movk_i32 s8, 0x0092
+    000c80: BE8903FF 00C00000                            s_mov_b32 s9, lit(0x00c00000)
+    000c88: BE8A03FF 18500000                            s_mov_b32 s10, lit(0x18500000)
+    000c90: 7E14110A                                     v_cvt_i32_f32 v10, v10
+    000c94: 7E161109                                     v_cvt_i32_f32 v11, v9
+    000c98: BE8B0380                                     s_mov_b32 s11, 0
+    000c9c: 7E200280                                     v_mov_b32 v16, 0
+    000ca0: F420091A FA0005F0                            s_buffer_load_dword s36, s[52:55], 0x0005f0
+    000ca8: 361E14BF                                     v_and_b32 v15, 63, v10
+    000cac: 361C16BF                                     v_and_b32 v14, 63, v11
+    000cb0: F4240D16 FA0001B0                            s_buffer_load_dwordx2 s[52:53], s[44:47], 0x0001b0
+    000cb8: F4240196 FA0004F0                            s_buffer_load_dwordx2 s[6:7], s[44:47], 0x0004f0
+    000cc0: F4280016 FA000500                            s_buffer_load_dwordx4 s[0:3], s[44:47], 0x000500
+    000cc8: 7E120302                                     v_mov_b32 v9, v2
+    000ccc: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    000cd0: F11C0808 00450A07                            image_gather4_lz v[10:13], v[7:8], s[20:27], s[8:11] dmask:0x8 dim:SQ_RSRC_IMG_2D
+    000cd8: F0001128 0007110E                            image_load v17, v[14:16], s[28:35] dim:SQ_RSRC_IMG_2D_ARRAY unorm
+    000ce0: F000112A 00070E0F 0000100E                   image_load v14, [v15,v14,v16], s[28:35] dim:SQ_RSRC_IMG_2D_ARRAY unorm
+    000cec: 87038F24                                     s_and_b32 s3, s36, 15
+    000cf0: D504000F 00000C07                            v_sub_f32 v15, s7, s6
+    000cf8: D54B8010 00080302                            v_fma_f32 v16, v2, s1, s2 clamp
+    000d00: D5040012 00000E00                            v_sub_f32 v18, s0, s7
+    000d08: 561E2112                                     v_fmac_f32 v15, v18, v16
+    000d0c: BF8C3F72                                     s_waitcnt vmcnt(2)
+    000d10: D54B000A 03CA14FF 40400000                   v_fma_f32 v10, lit(0x40400000), v10, 1.0
+    000d1c: D54B000B 03CA16FF 40400000                   v_fma_f32 v11, lit(0x40400000), v11, 1.0
+    000d28: D54B000C 03CA18FF 40400000                   v_fma_f32 v12, lit(0x40400000), v12, 1.0
+    000d34: D54B000D 03CA1AFF 40400000                   v_fma_f32 v13, lit(0x40400000), v13, 1.0
+    000d40: D554000A 0432170A                            v_max3_f32 v10, v10, v11, v12
+    000d48: 7E182203                                     v_cvt_f32_ubyte0 v12, s3
+    000d4c: 20141B0A                                     v_max_f32 v10, v10, v13
+    000d50: BF8C3F71                                     s_waitcnt vmcnt(1)
+    000d54: 562218FF 3F1E377A                            v_fmac_f32 v17, lit(0x3f1e377a), v12
+    000d5c: BF8C3F70                                     s_waitcnt vmcnt(0)
+    000d60: 561C18FF 3F1E377A                            v_fmac_f32 v14, lit(0x3f1e377a), v12
+    000d68: 061414F3                                     v_add_f32 v10, -1.0, v10
+    000d6c: 7E164111                                     v_fract_f32 v11, v17
+    000d70: 7E18410E                                     v_fract_f32 v12, v14
+    000d74: 1E1414FF 40400000                            v_min_f32 v10, lit(0x40400000), v10
+    000d7c: D54B000A 03CA14FF BEAAAAAB                   v_fma_f32 v10, lit(0xbeaaaaab), v10, 1.0
+    000d88: D54B000A 001A150F                            v_fma_f32 v10, v15, v10, s6
+    000d90: 0E16150B                                     v_mul_legacy_f32 v11, v11, v10
+    000d94: 0E14150C                                     v_mul_legacy_f32 v10, v12, v10
+    000d98: 0E181634                                     v_mul_legacy_f32 v12, s52, v11
+    000d9c: 0E161435                                     v_mul_legacy_f32 v11, s53, v10
+    000da0: BE86246A                                     s_and_saveexec_b64 s[6:7], vcc
+    000da4: BF88004C                                     s_cbranch_execz label_0ED8
+    000da8: F4080020 FA0000E0                            s_load_dwordx4 s[0:3], s[64:65], 0x0000e0
+    000db0: F4200216 FA00091C                            s_buffer_load_dword s8, s[44:47], 0x00091c
+    000db8: D54B0010 03C9EB08                            v_fma_f32 v16, v8, -2.0, 1.0
+    000dc0: D54B0012 03CDE907                            v_fma_f32 v18, v7, 2.0, -1.0
+    000dc8: 7E1402F3                                     v_mov_b32 v10, -1.0
+    000dcc: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    000dd0: F4200000 FA0000C8                            s_buffer_load_dword s0, s[0:3], 0x0000c8
+    000dd8: D503000E 0001E408                            v_add_f32 v14, s8, 1.0
+    000de0: D5030009 00001008                            v_add_f32 v9, s8, s8
+    000de8: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    000dec: D510000D 00010000                            v_max_f32 v13, s0, 0
+    000df4: 061A1B0E                                     v_add_f32 v13, v14, v13
+    000df8: 0A1C1A00                                     v_subrev_f32 v14, s0, v13
+    000dfc: D507000D 00001008                            v_mul_legacy_f32 v13, s8, s8
+    000e04: F4280018 FA000010                            s_buffer_load_dwordx4 s[0:3], s[48:51], 0x000010
+    000e0c: F4280218 FA000028                            s_buffer_load_dwordx4 s[8:11], s[48:51], 0x000028
+    000e14: D54B000F 84361D0E                            v_fma_f32 v15, v14, v14, -v13
+    000e1c: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    000e20: D54B0013 00080310                            v_fma_f32 v19, v16, s1, s2
+    000e28: D54B0014 00281310                            v_fma_f32 v20, v16, s9, s10
+    000e30: 56262400                                     v_fmac_f32 v19, s0, v18
+    000e34: 56282408                                     v_fmac_f32 v20, s8, v18
+    000e38: F4280218 FA00001C                            s_buffer_load_dwordx4 s[8:11], s[48:51], 0x00001c
+    000e40: 0E1A290E                                     v_mul_legacy_f32 v13, v14, v20
+    000e44: 561A290E                                     v_fmac_f32 v13, v14, v20
+    000e48: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    000e4c: D54B0017 00281310                            v_fma_f32 v23, v16, s9, s10
+    000e54: 562E2408                                     v_fmac_f32 v23, s8, v18
+    000e58: 0E1C2F17                                     v_mul_legacy_f32 v14, v23, v23
+    000e5c: 561C2713                                     v_fmac_f32 v14, v19, v19
+    000e60: 561C2914                                     v_fmac_f32 v14, v20, v20
+    000e64: 0E201CF7                                     v_mul_legacy_f32 v16, -4.0, v14
+    000e68: BEFD0380                                     s_mov_b32 null, 0
+    000e6c: D4050002 00021C80                            v_cmp_lg_f32 s[2:3], 0, v14
+    000e74: 0E201F10                                     v_mul_legacy_f32 v16, v16, v15
+    000e78: 7E1E030A                                     v_mov_b32 v15, v10
+    000e7c: 56201B0D                                     v_fmac_f32 v16, v13, v13
+    000e80: D4030000 00022080                            v_cmp_le_f32 s[0:1], 0, v16
+    000e88: 87800002                                     s_and_b64 s[0:1], s[2:3], s[0:1]
+    000e8c: BE802400                                     s_and_saveexec_b64 s[0:1], s[0:1]
+    000e90: 7E146710                                     v_sqrt_f32 v10, v16
+    000e94: 061C1D0E                                     v_add_f32 v14, v14, v14
+    000e98: 7E1C550E                                     v_rcp_f32 v14, v14
+    000e9c: D504000F 2002150D                            v_sub_f32 v15, -v13, v10
+    000ea4: 08261B0A                                     v_sub_f32 v19, v10, v13
+    000ea8: 0E1E1D0F                                     v_mul_legacy_f32 v15, v15, v14
+    000eac: 0E141D13                                     v_mul_legacy_f32 v10, v19, v14
+    000eb0: BEFE0400                                     s_mov_b64 exec, s[0:1]
+    000eb4: D4040002 00021480                            v_cmp_gt_f32 s[2:3], 0, v10
+    000ebc: D4040000 00021E80                            v_cmp_gt_f32 s[0:1], 0, v15
+    000ec4: D551000A 042A1F09                            v_min3_f32 v10, v9, v15, v10
+    000ecc: 87800200                                     s_and_b64 s[0:1], s[0:1], s[2:3]
+    000ed0: D5010009 0002130A                            v_cndmask_b32 v9, v10, v9, s[0:1]
+    000ed8: BEFE0406                                     s_mov_b64 exec, s[6:7]
+    000edc: F40C1220 FA000080                            s_load_dwordx8 s[72:79], s[64:65], 0x000080
+    000ee4: D54B000A 041E18F1                            v_fma_f32 v10, -0.5, v12, v7
+    000eec: D54B000D 042216F0                            v_fma_f32 v13, 0.5, v11, v8
+    000ef4: D54B000C 041E18F0                            v_fma_f32 v12, 0.5, v12, v7
+    000efc: D54B000B 042216F1                            v_fma_f32 v11, -0.5, v11, v8
+    000f04: B0000092                                     s_movk_i32 s0, 0x0092
+    000f08: BE8103FF 00C00000                            s_mov_b32 s1, lit(0x00c00000)
+    000f10: BE820BA8                                     s_brev_b32 s2, 40
+    000f14: BE830380                                     s_mov_b32 s3, 0
+    000f18: F4200198 FA000038                            s_buffer_load_dword s6, s[48:51], 0x000038
+    000f20: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    000f24: F080010A 00120F0A 0000000D                   image_sample v15, [v10,v13], s[72:79], s[0:3] dim:SQ_RSRC_IMG_2D
+    000f30: F0800108 0012100C                            image_sample v16, v[12:13], s[72:79], s[0:3] dim:SQ_RSRC_IMG_2D
+    000f38: F080010A 0012170C 0000000B                   image_sample v23, [v12,v11], s[72:79], s[0:3] dim:SQ_RSRC_IMG_2D
+    000f44: F0800108 00120E0A                            image_sample v14, v[10:11], s[72:79], s[0:3] dim:SQ_RSRC_IMG_2D
+    000f4c: 7E000000                                     v_nop
+    000f50: BE82047E                                     s_mov_b64 s[2:3], exec
+    000f54: BF8C3F73                                     s_waitcnt vmcnt(3)
+    000f58: 0824130F                                     v_sub_f32 v18, v15, v9
+    000f5c: BF8C3F72                                     s_waitcnt vmcnt(2)
+    000f60: 08261310                                     v_sub_f32 v19, v16, v9
+    000f64: BF8C3F71                                     s_waitcnt vmcnt(1)
+    000f68: 08281317                                     v_sub_f32 v20, v23, v9
+    000f6c: BF8C3F70                                     s_waitcnt vmcnt(0)
+    000f70: 082A130E                                     v_sub_f32 v21, v14, v9
+    000f74: 362424FF 7FFFFFFF                            v_and_b32 v18, lit(0x7fffffff), v18
+    000f7c: 362626FF 7FFFFFFF                            v_and_b32 v19, lit(0x7fffffff), v19
+    000f84: 362828FF 7FFFFFFF                            v_and_b32 v20, lit(0x7fffffff), v20
+    000f8c: 362A2AFF 7FFFFFFF                            v_and_b32 v21, lit(0x7fffffff), v21
+    000f94: 7C221206                                     v_cmpx_lt_f32 exec, s6, v9
+    000f98: D4060000 00021E06                            v_cmp_ge_f32 s[0:1], s6, v15
+    000fa0: D5010012 00022480                            v_cndmask_b32 v18, 0, v18, s[0:1]
+    000fa8: D4060000 00022006                            v_cmp_ge_f32 s[0:1], s6, v16
+    000fb0: D5010013 00022680                            v_cndmask_b32 v19, 0, v19, s[0:1]
+    000fb8: D4060000 00022E06                            v_cmp_ge_f32 s[0:1], s6, v23
+    000fc0: D5010014 00022880                            v_cndmask_b32 v20, 0, v20, s[0:1]
+    000fc8: D4060000 00021C06                            v_cmp_ge_f32 s[0:1], s6, v14
+    000fd0: D5010015 00022A80                            v_cndmask_b32 v21, 0, v21, s[0:1]
+    000fd8: BEFE0402                                     s_mov_b64 exec, s[2:3]
+    000fdc: 201E1EFF 3727C5AC                            v_max_f32 v15, lit(0x3727c5ac), v15
+    000fe4: 202020FF 3727C5AC                            v_max_f32 v16, lit(0x3727c5ac), v16
+    000fec: 20222EFF 3727C5AC                            v_max_f32 v17, lit(0x3727c5ac), v23
+    000ff4: 201C1CFF 3727C5AC                            v_max_f32 v14, lit(0x3727c5ac), v14
+    000ffc: F4080C02 FA0000C0                            s_load_dwordx4 s[48:51], s[4:5], 0x0000c0
+    001004: 7E1E550F                                     v_rcp_f32 v15, v15
+    001008: F40C0920 FA000040                            s_load_dwordx8 s[36:43], s[64:65], 0x000040
+    001010: 7E205510                                     v_rcp_f32 v16, v16
+    001014: 7E225511                                     v_rcp_f32 v17, v17
+    001018: 0E1E1F12                                     v_mul_legacy_f32 v15, v18, v15
+    00101c: 7E1C550E                                     v_rcp_f32 v14, v14
+    001020: 0E202113                                     v_mul_legacy_f32 v16, v19, v16
+    001024: D4040008 00021EFF 3E800000                   v_cmp_gt_f32 s[8:9], lit(0x3e800000), v15
+    001030: 0E222314                                     v_mul_legacy_f32 v17, v20, v17
+    001034: D4040006 000220FF 3E800000                   v_cmp_gt_f32 s[6:7], lit(0x3e800000), v16
+    001040: 0E1C1D15                                     v_mul_legacy_f32 v14, v21, v14
+    001044: D4040002 000222FF 3E800000                   v_cmp_gt_f32 s[2:3], lit(0x3e800000), v17
+    001050: 888A0608                                     s_or_b64 s[10:11], s[8:9], s[6:7]
+    001054: D4040000 00021CFF 3E800000                   v_cmp_gt_f32 s[0:1], lit(0x3e800000), v14
+    001060: 888A020A                                     s_or_b64 s[10:11], s[10:11], s[2:3]
+    001064: 888A000A                                     s_or_b64 s[10:11], s[10:11], s[0:1]
+    001068: BEB6240A                                     s_and_saveexec_b64 s[54:55], s[10:11]
+    00106c: BF880064                                     s_cbranch_execz label_1200
+    001070: 7E1C0280                                     v_mov_b32 v14, 0
+    001074: 7E1E030E                                     v_mov_b32 v15, v14
+    001078: 7E20030E                                     v_mov_b32 v16, v14
+    00107c: 7E0E030E                                     v_mov_b32 v7, v14
+    001080: 7E10030E                                     v_mov_b32 v8, v14
+    001084: 7E12030E                                     v_mov_b32 v9, v14
+    001088: 7E22030E                                     v_mov_b32 v17, v14
+    00108c: BEBA2408                                     s_and_saveexec_b64 s[58:59], s[8:9]
+    001090: BF88000D                                     s_cbranch_execz label_10C8
+    001094: B0080092                                     s_movk_i32 s8, 0x0092
+    001098: BE8903FF 00C00000                            s_mov_b32 s9, lit(0x00c00000)
+    0010a0: BE8A0BA8                                     s_brev_b32 s10, 40
+    0010a4: BE8B0380                                     s_mov_b32 s11, 0
+    0010a8: 7E2202F2                                     v_mov_b32 v17, 1.0
+    0010ac: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    0010b0: F080070A 0049070A 0000000D                   image_sample v[7:9], [v10,v13], s[36:43], s[8:11] dmask:0x7 dim:SQ_RSRC_IMG_2D
+    0010bc: F080070A 00450E0A 0000000D                   image_sample v[14:16], [v10,v13], s[20:27], s[8:11] dmask:0x7 dim:SQ_RSRC_IMG_2D
+    0010c8: BEFE043A                                     s_mov_b64 exec, s[58:59]
+    0010cc: BE862406                                     s_and_saveexec_b64 s[6:7], s[6:7]
+    0010d0: BF880013                                     s_cbranch_execz label_1120
+    0010d4: B0080092                                     s_movk_i32 s8, 0x0092
+    0010d8: BE8903FF 00C00000                            s_mov_b32 s9, lit(0x00c00000)
+    0010e0: BE8A0BA8                                     s_brev_b32 s10, 40
+    0010e4: BE8B0380                                     s_mov_b32 s11, 0
+    0010e8: 062222F2                                     v_add_f32 v17, 1.0, v17
+    0010ec: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    0010f0: F0800708 0049120C                            image_sample v[18:20], v[12:13], s[36:43], s[8:11] dmask:0x7 dim:SQ_RSRC_IMG_2D
+    0010f8: F0800708 0045150C                            image_sample v[21:23], v[12:13], s[20:27], s[8:11] dmask:0x7 dim:SQ_RSRC_IMG_2D
+    001100: BF8C3F71                                     s_waitcnt vmcnt(1)
+    001104: 060E0F12                                     v_add_f32 v7, v18, v7
+    001108: 06101113                                     v_add_f32 v8, v19, v8
+    00110c: 06121314                                     v_add_f32 v9, v20, v9
+    001110: BF8C3F70                                     s_waitcnt vmcnt(0)
+    001114: 061C1D15                                     v_add_f32 v14, v21, v14
+    001118: 061E1F16                                     v_add_f32 v15, v22, v15
+    00111c: 06202117                                     v_add_f32 v16, v23, v16
+    001120: BEFE0406                                     s_mov_b64 exec, s[6:7]
+    001124: BE822402                                     s_and_saveexec_b64 s[2:3], s[2:3]
+    001128: BF880015                                     s_cbranch_execz label_1180
+    00112c: B0080092                                     s_movk_i32 s8, 0x0092
+    001130: BE8903FF 00C00000                            s_mov_b32 s9, lit(0x00c00000)
+    001138: BE8A0BA8                                     s_brev_b32 s10, 40
+    00113c: BE8B0380                                     s_mov_b32 s11, 0
+    001140: 062222F2                                     v_add_f32 v17, 1.0, v17
+    001144: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    001148: F080070A 0049120C 0000000B                   image_sample v[18:20], [v12,v11], s[36:43], s[8:11] dmask:0x7 dim:SQ_RSRC_IMG_2D
+    001154: F080070A 0045150C 0000000B                   image_sample v[21:23], [v12,v11], s[20:27], s[8:11] dmask:0x7 dim:SQ_RSRC_IMG_2D
+    001160: BF8C3F71                                     s_waitcnt vmcnt(1)
+    001164: 060E0F12                                     v_add_f32 v7, v18, v7
+    001168: 06101113                                     v_add_f32 v8, v19, v8
+    00116c: 06121314                                     v_add_f32 v9, v20, v9
+    001170: BF8C3F70                                     s_waitcnt vmcnt(0)
+    001174: 061C1D15                                     v_add_f32 v14, v21, v14
+    001178: 061E1F16                                     v_add_f32 v15, v22, v15
+    00117c: 06202117                                     v_add_f32 v16, v23, v16
+    001180: BEFE0402                                     s_mov_b64 exec, s[2:3]
+    001184: BE862400                                     s_and_saveexec_b64 s[6:7], s[0:1]
+    001188: BF880013                                     s_cbranch_execz label_11D8
+    00118c: B0000092                                     s_movk_i32 s0, 0x0092
+    001190: BE8103FF 00C00000                            s_mov_b32 s1, lit(0x00c00000)
+    001198: BE820BA8                                     s_brev_b32 s2, 40
+    00119c: BE830380                                     s_mov_b32 s3, 0
+    0011a0: 062222F2                                     v_add_f32 v17, 1.0, v17
+    0011a4: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    0011a8: F0800708 0009120A                            image_sample v[18:20], v[10:11], s[36:43], s[0:3] dmask:0x7 dim:SQ_RSRC_IMG_2D
+    0011b0: F0800708 0005150A                            image_sample v[21:23], v[10:11], s[20:27], s[0:3] dmask:0x7 dim:SQ_RSRC_IMG_2D
+    0011b8: BF8C3F71                                     s_waitcnt vmcnt(1)
+    0011bc: 060E0F12                                     v_add_f32 v7, v18, v7
+    0011c0: 06101113                                     v_add_f32 v8, v19, v8
+    0011c4: 06121314                                     v_add_f32 v9, v20, v9
+    0011c8: BF8C3F70                                     s_waitcnt vmcnt(0)
+    0011cc: 061C1D15                                     v_add_f32 v14, v21, v14
+    0011d0: 061E1F16                                     v_add_f32 v15, v22, v15
+    0011d4: 06202117                                     v_add_f32 v16, v23, v16
+    0011d8: BEFE0406                                     s_mov_b64 exec, s[6:7]
+    0011dc: 7E245511                                     v_rcp_f32 v18, v17
+    0011e0: BF8C3F71                                     s_waitcnt vmcnt(1)
+    0011e4: 0E1A2509                                     v_mul_legacy_f32 v13, v9, v18
+    0011e8: 0E0E2507                                     v_mul_legacy_f32 v7, v7, v18
+    0011ec: 0E102508                                     v_mul_legacy_f32 v8, v8, v18
+    0011f0: BF8C3F70                                     s_waitcnt vmcnt(0)
+    0011f4: 0E12250E                                     v_mul_legacy_f32 v9, v14, v18
+    0011f8: 0E14250F                                     v_mul_legacy_f32 v10, v15, v18
+    0011fc: 0E2A2510                                     v_mul_legacy_f32 v21, v16, v18
+    001200: 8AFE7E36                                     s_andn2_b64 exec, s[54:55], exec
+    001204: BF8800F2                                     s_cbranch_execz label_15D0
+    001208: 7E140280                                     v_mov_b32 v10, 0
+    00120c: BE88047E                                     s_mov_b64 s[8:9], exec
+    001210: BE8A047E                                     s_mov_b64 s[10:11], exec
+    001214: BEC20380                                     s_mov_b32 s66, 0
+    001218: BE861F00                                     s_getpc_b64 s[6:7]
+    00121c: 8006FF06 0000058C                            s_add_u32 s6, s6, lit(0x0000058c)
+    001224: 82078007                                     s_addc_u32 s7, s7, 0
+    001228: 7E16030A                                     v_mov_b32 v11, v10
+    00122c: 7E2C030A                                     v_mov_b32 v22, v10
+    001230: 7E1A030A                                     v_mov_b32 v13, v10
+    001234: 7E1C030A                                     v_mov_b32 v14, v10
+    001238: 7E1E030A                                     v_mov_b32 v15, v10
+    00123c: 7E20030A                                     v_mov_b32 v16, v10
+    001240: 8F3A8142                                     s_lshl_b32 s58, s66, 1
+    001244: B0000092                                     s_movk_i32 s0, 0x0092
+    001248: 913B9F3A                                     s_ashr_i32 s59, s58, 31
+    00124c: BE8103FF 00C00000                            s_mov_b32 s1, lit(0x00c00000)
+    001254: 8FC0823A                                     s_lshl_b64 s[64:65], s[58:59], 2
+    001258: BE820BA8                                     s_brev_b32 s2, 40
+    00125c: 80400640                                     s_add_u32 s64, s64, s6
+    001260: 82410741                                     s_addc_u32 s65, s65, s7
+    001264: BE830380                                     s_mov_b32 s3, 0
+    001268: F4041020 FA000000                            s_load_dwordx2 s[64:65], s[64:65], null
+    001270: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    001274: D5030011 00008040                            v_add_f32 v17, s64, s64
+    00127c: D5030012 00008241                            v_add_f32 v18, s65, s65
+    001284: BEC0047E                                     s_mov_b64 s[64:65], exec
+    001288: D54B0011 041E2234                            v_fma_f32 v17, s52, v17, v7
+    001290: D54B0012 04222435                            v_fma_f32 v18, s53, v18, v8
+    001298: F0800108 00121311                            image_sample v19, v[17:18], s[72:79], s[0:3] dim:SQ_RSRC_IMG_2D
+    0012a0: BF8C3F70                                     s_waitcnt vmcnt(0)
+    0012a4: 202826FF 3727C5AC                            v_max_f32 v20, lit(0x3727c5ac), v19
+    0012ac: 08261313                                     v_sub_f32 v19, v19, v9
+    0012b0: 7E285514                                     v_rcp_f32 v20, v20
+    0012b4: D5070113 00022913                            v_mul_legacy_f32 v19, abs(v19), v20
+    0012bc: 7C2826FF 3E800000                            v_cmpx_gt_f32 exec, lit(0x3e800000), v19
+    0012c4: BF880016                                     s_cbranch_execz label_1320
+    0012c8: BF800000                                     s_nop 0x0000
+    0012cc: BF800000                                     s_nop 0x0000
+    0012d0: BF800000                                     s_nop 0x0000
+    0012d4: F0800708 00091311                            image_sample v[19:21], v[17:18], s[36:43], s[0:3] dmask:0x7 dim:SQ_RSRC_IMG_2D
+    0012dc: 062020F2                                     v_add_f32 v16, 1.0, v16
+    0012e0: BF8C3F70                                     s_waitcnt vmcnt(0)
+    0012e4: 061A1B13                                     v_add_f32 v13, v19, v13
+    0012e8: F0800708 00051111                            image_sample v[17:19], v[17:18], s[20:27], s[0:3] dmask:0x7 dim:SQ_RSRC_IMG_2D
+    0012f0: 061C1D14                                     v_add_f32 v14, v20, v14
+    0012f4: 061E1F15                                     v_add_f32 v15, v21, v15
+    0012f8: BE80047E                                     s_mov_b64 s[0:1], exec
+    0012fc: BF8C3F70                                     s_waitcnt vmcnt(0)
+    001300: 06141511                                     v_add_f32 v10, v17, v10
+    001304: 06161712                                     v_add_f32 v11, v18, v11
+    001308: 062C2D13                                     v_add_f32 v22, v19, v22
+    00130c: 7C2420F6                                     v_cmpx_eq_f32 exec, 4.0, v16
+    001310: 7E2202F6                                     v_mov_b32 v17, 4.0
+    001314: 8A8A7E0A                                     s_andn2_b64 s[10:11], s[10:11], exec
+    001318: BF84007C                                     s_cbranch_scc0 label_150C
+    00131c: BF800000                                     s_nop 0x0000
+    001320: 87FE0A40                                     s_and_b64 exec, s[64:65], s[10:11]
+    001324: 813A823A                                     s_add_i32 s58, s58, 2
+    001328: B0000092                                     s_movk_i32 s0, 0x0092
+    00132c: 913B9F3A                                     s_ashr_i32 s59, s58, 31
+    001330: BE8103FF 00C00000                            s_mov_b32 s1, lit(0x00c00000)
+    001338: 8FBA823A                                     s_lshl_b64 s[58:59], s[58:59], 2
+    00133c: BE820BA8                                     s_brev_b32 s2, 40
+    001340: 803A063A                                     s_add_u32 s58, s58, s6
+    001344: 823B073B                                     s_addc_u32 s59, s59, s7
+    001348: BE830380                                     s_mov_b32 s3, 0
+    00134c: F4040E9D FA000000                            s_load_dwordx2 s[58:59], s[58:59], null
+    001354: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    001358: D5030011 0000743A                            v_add_f32 v17, s58, s58
+    001360: D5030012 0000763B                            v_add_f32 v18, s59, s59
+    001368: BEBA047E                                     s_mov_b64 s[58:59], exec
+    00136c: D54B0011 041E2234                            v_fma_f32 v17, s52, v17, v7
+    001374: D54B0012 04222435                            v_fma_f32 v18, s53, v18, v8
+    00137c: F0800108 00121311                            image_sample v19, v[17:18], s[72:79], s[0:3] dim:SQ_RSRC_IMG_2D
+    001384: BF8C3F70                                     s_waitcnt vmcnt(0)
+    001388: 202826FF 3727C5AC                            v_max_f32 v20, lit(0x3727c5ac), v19
+    001390: 08261313                                     v_sub_f32 v19, v19, v9
+    001394: 7E285514                                     v_rcp_f32 v20, v20
+    001398: D5070113 00022913                            v_mul_legacy_f32 v19, abs(v19), v20
+    0013a0: 7C2826FF 3E800000                            v_cmpx_gt_f32 exec, lit(0x3e800000), v19
+    0013a8: BF880017                                     s_cbranch_execz label_1408
+    0013ac: BF800000                                     s_nop 0x0000
+    0013b0: BF800000                                     s_nop 0x0000
+    0013b4: BF800000                                     s_nop 0x0000
+    0013b8: BF800000                                     s_nop 0x0000
+    0013bc: F0800708 00091311                            image_sample v[19:21], v[17:18], s[36:43], s[0:3] dmask:0x7 dim:SQ_RSRC_IMG_2D
+    0013c4: 062020F2                                     v_add_f32 v16, 1.0, v16
+    0013c8: BF8C3F70                                     s_waitcnt vmcnt(0)
+    0013cc: 061A1B13                                     v_add_f32 v13, v19, v13
+    0013d0: F0800708 00051111                            image_sample v[17:19], v[17:18], s[20:27], s[0:3] dmask:0x7 dim:SQ_RSRC_IMG_2D
+    0013d8: 061C1D14                                     v_add_f32 v14, v20, v14
+    0013dc: 061E1F15                                     v_add_f32 v15, v21, v15
+    0013e0: BE80047E                                     s_mov_b64 s[0:1], exec
+    0013e4: BF8C3F70                                     s_waitcnt vmcnt(0)
+    0013e8: 06141511                                     v_add_f32 v10, v17, v10
+    0013ec: 06161712                                     v_add_f32 v11, v18, v11
+    0013f0: 062C2D13                                     v_add_f32 v22, v19, v22
+    0013f4: 7C2420F6                                     v_cmpx_eq_f32 exec, 4.0, v16
+    0013f8: 7E2202F6                                     v_mov_b32 v17, 4.0
+    0013fc: 8A8A7E0A                                     s_andn2_b64 s[10:11], s[10:11], exec
+    001400: BF840042                                     s_cbranch_scc0 label_150C
+    001404: BF800000                                     s_nop 0x0000
+    001408: 87FE0A3A                                     s_and_b64 exec, s[58:59], s[10:11]
+    00140c: 81408142                                     s_add_i32 s64, s66, 1
+    001410: B0000092                                     s_movk_i32 s0, 0x0092
+    001414: 81408140                                     s_add_i32 s64, s64, 1
+    001418: BE8103FF 00C00000                            s_mov_b32 s1, lit(0x00c00000)
+    001420: 8F3A8140                                     s_lshl_b32 s58, s64, 1
+    001424: BE820BA8                                     s_brev_b32 s2, 40
+    001428: 913B9F3A                                     s_ashr_i32 s59, s58, 31
+    00142c: BE830380                                     s_mov_b32 s3, 0
+    001430: 8FBA823A                                     s_lshl_b64 s[58:59], s[58:59], 2
+    001434: 803A063A                                     s_add_u32 s58, s58, s6
+    001438: 823B073B                                     s_addc_u32 s59, s59, s7
+    00143c: F4040E9D FA000000                            s_load_dwordx2 s[58:59], s[58:59], null
+    001444: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    001448: D5030011 0000743A                            v_add_f32 v17, s58, s58
+    001450: D5030012 0000763B                            v_add_f32 v18, s59, s59
+    001458: BEBA047E                                     s_mov_b64 s[58:59], exec
+    00145c: D54B0011 041E2234                            v_fma_f32 v17, s52, v17, v7
+    001464: D54B0012 04222435                            v_fma_f32 v18, s53, v18, v8
+    00146c: F0800108 00121311                            image_sample v19, v[17:18], s[72:79], s[0:3] dim:SQ_RSRC_IMG_2D
+    001474: BF8C3F70                                     s_waitcnt vmcnt(0)
+    001478: 202826FF 3727C5AC                            v_max_f32 v20, lit(0x3727c5ac), v19
+    001480: 08261313                                     v_sub_f32 v19, v19, v9
+    001484: 7E285514                                     v_rcp_f32 v20, v20
+    001488: D5070113 00022913                            v_mul_legacy_f32 v19, abs(v19), v20
+    001490: 7C2826FF 3E800000                            v_cmpx_gt_f32 exec, lit(0x3e800000), v19
+    001498: BF880017                                     s_cbranch_execz label_14F8
+    00149c: BF800000                                     s_nop 0x0000
+    0014a0: BF800000                                     s_nop 0x0000
+    0014a4: BF800000                                     s_nop 0x0000
+    0014a8: BF800000                                     s_nop 0x0000
+    0014ac: F0800708 00091311                            image_sample v[19:21], v[17:18], s[36:43], s[0:3] dmask:0x7 dim:SQ_RSRC_IMG_2D
+    0014b4: 062020F2                                     v_add_f32 v16, 1.0, v16
+    0014b8: BF8C3F70                                     s_waitcnt vmcnt(0)
+    0014bc: 061A1B13                                     v_add_f32 v13, v19, v13
+    0014c0: F0800708 00051111                            image_sample v[17:19], v[17:18], s[20:27], s[0:3] dmask:0x7 dim:SQ_RSRC_IMG_2D
+    0014c8: 061C1D14                                     v_add_f32 v14, v20, v14
+    0014cc: 061E1F15                                     v_add_f32 v15, v21, v15
+    0014d0: BE80047E                                     s_mov_b64 s[0:1], exec
+    0014d4: BF8C3F70                                     s_waitcnt vmcnt(0)
+    0014d8: 06141511                                     v_add_f32 v10, v17, v10
+    0014dc: 06161712                                     v_add_f32 v11, v18, v11
+    0014e0: 062C2D13                                     v_add_f32 v22, v19, v22
+    0014e4: 7C2420F6                                     v_cmpx_eq_f32 exec, 4.0, v16
+    0014e8: 7E2202F6                                     v_mov_b32 v17, 4.0
+    0014ec: 8A8A7E0A                                     s_andn2_b64 s[10:11], s[10:11], exec
+    0014f0: BF840006                                     s_cbranch_scc0 label_150C
+    0014f4: BF800000                                     s_nop 0x0000
+    0014f8: 87FE0A3A                                     s_and_b64 exec, s[58:59], s[10:11]
+    0014fc: 81428140                                     s_add_i32 s66, s64, 1
+    001500: BF088842                                     s_cmp_gt_u32 s66, 8
+    001504: BF84FF4E                                     s_cbranch_scc0 label_1240
+    001508: 7E220310                                     v_mov_b32 v17, v16
+    00150c: BEFE0408                                     s_mov_b64 exec, s[8:9]
+    001510: BE86047E                                     s_mov_b64 s[6:7], exec
+    001514: 7C222280                                     v_cmpx_lt_f32 exec, 0, v17
+    001518: 7E205511                                     v_rcp_f32 v16, v17
+    00151c: 0E0E210D                                     v_mul_legacy_f32 v7, v13, v16
+    001520: 0E12210A                                     v_mul_legacy_f32 v9, v10, v16
+    001524: 0E14210B                                     v_mul_legacy_f32 v10, v11, v16
+    001528: 0E10210E                                     v_mul_legacy_f32 v8, v14, v16
+    00152c: 0E1A210F                                     v_mul_legacy_f32 v13, v15, v16
+    001530: 0E162116                                     v_mul_legacy_f32 v11, v22, v16
+    001534: 8AFE7E06                                     s_andn2_b64 exec, s[6:7], exec
+    001538: BF880022                                     s_cbranch_execz label_15C4
+    00153c: F4080002 FA000100                            s_load_dwordx4 s[0:3], s[4:5], 0x000100
+    001544: F40C0502 FA0004C0                            s_load_dwordx8 s[20:27], s[4:5], 0x0004c0
+    00154c: F4200218 FA000004                            s_buffer_load_dword s8, s[48:51], 0x000004
+    001554: F40C1202 FA0009C0                            s_load_dwordx8 s[72:79], s[4:5], 0x0009c0
+    00155c: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    001560: F4200240 FA000240                            s_buffer_load_dword s9, s[0:3], 0x000240
+    001568: F4240000 FA000250                            s_buffer_load_dwordx2 s[0:1], s[0:3], 0x000250
+    001570: BE820BA8                                     s_brev_b32 s2, 40
+    001574: BE830380                                     s_mov_b32 s3, 0
+    001578: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    00157c: 7E145409                                     v_rcp_f32 v10, s9
+    001580: D5078009 00021509                            v_mul_legacy_f32 v9, v9, v10 clamp
+    001588: D54B0009 03C80309                            v_fma_f32 v9, v9, s1, 1.0
+    001590: BE8103FF 00C00000                            s_mov_b32 s1, lit(0x00c00000)
+    001598: 7E124F09                                     v_log_f32 v9, v9
+    00159c: 0E121200                                     v_mul_legacy_f32 v9, s0, v9
+    0015a0: B0000092                                     s_movk_i32 s0, 0x0092
+    0015a4: F09C0710 00120E07                            image_sample_lz v[14:16], v[7:9], s[72:79], s[0:3] dmask:0x7 dim:SQ_RSRC_IMG_3D
+    0015ac: F09C0710 00050907                            image_sample_lz v[9:11], v[7:9], s[20:27], s[0:3] dmask:0x7 dim:SQ_RSRC_IMG_3D
+    0015b4: BF8C3F71                                     s_waitcnt vmcnt(1)
+    0015b8: 0E1A2008                                     v_mul_legacy_f32 v13, s8, v16
+    0015bc: 0E101E08                                     v_mul_legacy_f32 v8, s8, v15
+    0015c0: 0E0E1C08                                     v_mul_legacy_f32 v7, s8, v14
+    0015c4: BEFE0406                                     s_mov_b64 exec, s[6:7]
+    0015c8: BF8C3F70                                     s_waitcnt vmcnt(0)
+    0015cc: 7E2A030B                                     v_mov_b32 v21, v11
+    0015d0: BEFE0436                                     s_mov_b64 exec, s[54:55]
+    0015d4: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    0015d8: F4240018 FA000000                            s_buffer_load_dwordx2 s[0:1], s[48:51], null
+    0015e0: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    0015e4: 0E1C1A00                                     v_mul_legacy_f32 v14, s0, v13
+    0015e8: 0E0E0E00                                     v_mul_legacy_f32 v7, s0, v7
+    0015ec: 0E101000                                     v_mul_legacy_f32 v8, s0, v8
+    0015f0: 0E1C1C01                                     v_mul_legacy_f32 v14, s1, v14
+    0015f4: 0E180E01                                     v_mul_legacy_f32 v12, s1, v7
+    0015f8: 0E1A1001                                     v_mul_legacy_f32 v13, s1, v8
+    0015fc: 8980C16A                                     s_xor_b64 s[0:1], vcc, -1
+    001600: BE9C2400                                     s_and_saveexec_b64 s[28:29], s[0:1]
+    001604: BF880051                                     s_cbranch_execz label_174C
+    001608: F40C0502 FA0008A0                            s_load_dwordx8 s[20:27], s[4:5], 0x0008a0
+    001610: F4280216 FA000B80                            s_buffer_load_dwordx4 s[8:11], s[44:47], 0x000b80
+    001618: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    00161c: F0001C08 00050700                            image_load v[7:8], v[0:1], s[20:27] dmask:0xc dim:SQ_RSRC_IMG_2D unorm
+    001624: D4040000 00010008                            v_cmp_gt_f32 s[0:1], s8, 0
+    00162c: BF8C3F70                                     s_waitcnt vmcnt(0)
+    001630: 0E0E0EFF 437F0000                            v_mul_legacy_f32 v7, lit(0x437f0000), v7
+    001638: 0E1010FF 437F0000                            v_mul_legacy_f32 v8, lit(0x437f0000), v8
+    001640: 7E0E0F07                                     v_cvt_u32_f32 v7, v7
+    001644: 7E100F08                                     v_cvt_u32_f32 v8, v8
+    001648: D76F0007 041D1108                            v_lshl_or_b32 v7, v8, 8, v7
+    001650: 7D8A0EFF 0000FFFF                            v_cmp_ne_u32 vcc, lit(0x0000ffff), v7
+    001658: 8780006A                                     s_and_b64 s[0:1], vcc, s[0:1]
+    00165c: BE942400                                     s_and_saveexec_b64 s[20:21], s[0:1]
+    001660: BF88003A                                     s_cbranch_execz label_174C
+    001664: F4080002 FA000200                            s_load_dwordx4 s[0:3], s[4:5], 0x000200
+    00166c: BE96047E                                     s_mov_b64 s[22:23], exec
+    001670: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    001674: E030200C 80000707                            buffer_load_dword v7, v7, s[0:3], 0 idxen offset:12
+    00167c: 7E000000                                     v_nop
+    001680: F4080002 FA000020                            s_load_dwordx4 s[0:3], s[4:5], 0x000020
+    001688: BF8C3F70                                     s_waitcnt vmcnt(0)
+    00168c: 2C0E0E90                                     v_lshrrev_b32 v7, 16, v7
+    001690: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    001694: E0302004 80000707                            buffer_load_dword v7, v7, s[0:3], 0 idxen offset:4
+    00169c: BF8C3F70                                     s_waitcnt vmcnt(0)
+    0016a0: 360E0EFF 00008004                            v_and_b32 v7, lit(0x00008004), v7
+    0016a8: 7DA40E84                                     v_cmpx_eq_u32 exec, 4, v7
+    0016ac: BF880027                                     s_cbranch_execz label_174C
+    0016b0: F40C0002 FA0002E0                            s_load_dwordx8 s[0:7], s[4:5], 0x0002e0
+    0016b8: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    0016bc: BF800000                                     s_nop 0x0000
+    0016c0: F0001108 00000303                            image_load v3, v[3:4], s[0:7] dim:SQ_RSRC_IMG_2D unorm
+    0016c8: D4C50000 00020C80                            v_cmp_ne_u32 s[0:1], 0, v6
+    0016d0: BF8C3F70                                     s_waitcnt vmcnt(0)
+    0016d4: 36060B03                                     v_and_b32 v3, v3, v5
+    0016d8: 7D8A0680                                     v_cmp_ne_u32 vcc, 0, v3
+    0016dc: 8980006A                                     s_xor_b64 s[0:1], vcc, s[0:1]
+    0016e0: 8980C100                                     s_xor_b64 s[0:1], s[0:1], -1
+    0016e4: BE802400                                     s_and_saveexec_b64 s[0:1], s[0:1]
+    0016e8: BF880018                                     s_cbranch_execz label_174C
+    0016ec: D5040003 0000140B                            v_sub_f32 v3, s11, s10
+    0016f4: 0A04040A                                     v_subrev_f32 v2, s10, v2
+    0016f8: D5030004 0001E609                            v_add_f32 v4, s9, -1.0
+    001700: 080A14F2                                     v_sub_f32 v5, 1.0, v10
+    001704: 080C2AF2                                     v_sub_f32 v6, 1.0, v21
+    001708: 200606FF 38D1B717                            v_max_f32 v3, lit(0x38d1b717), v3
+    001710: 7E065503                                     v_rcp_f32 v3, v3
+    001714: D5078002 00020702                            v_mul_legacy_f32 v2, v2, v3 clamp
+    00171c: D54B0002 03CA0504                            v_fma_f32 v2, v4, v2, 1.0
+    001724: 080812F2                                     v_sub_f32 v4, 1.0, v9
+    001728: D54B0003 23C81102                            v_fma_f32 v3, -v2, s8, 1.0
+    001730: 0E0E0408                                     v_mul_legacy_f32 v7, s8, v2
+    001734: 0E181903                                     v_mul_legacy_f32 v12, v3, v12
+    001738: 0E1A1B03                                     v_mul_legacy_f32 v13, v3, v13
+    00173c: 0E1C1D03                                     v_mul_legacy_f32 v14, v3, v14
+    001740: 56120907                                     v_fmac_f32 v9, v7, v4
+    001744: 56140B07                                     v_fmac_f32 v10, v7, v5
+    001748: 562A0D07                                     v_fmac_f32 v21, v7, v6
+    00174c: BEFE043E                                     s_mov_b64 exec, s[62:63]
+    001750: 87FE3C7E                                     s_and_b64 exec, exec, s[60:61]
+    001754: BF800000                                     s_nop 0x0000
+    001758: F0001F08 00030200                            image_load v[2:5], v[0:1], s[12:19] dmask:0xf dim:SQ_RSRC_IMG_2D unorm
+    001760: 0E1E1AFF 3F372474                            v_mul_legacy_f32 v15, lit(0x3f372474), v13
+    001768: D5540006 04561509                            v_max3_f32 v6, v9, v10, v21
+    001770: 561E18FF 3E59999A                            v_fmac_f32 v15, lit(0x3e59999a), v12
+    001778: 561E1CFF 3D93A92A                            v_fmac_f32 v15, lit(0x3d93a92a), v14
+    001780: BF8C3F70                                     s_waitcnt vmcnt(0)
+    001784: 56181302                                     v_fmac_f32 v12, v2, v9
+    001788: 561A1503                                     v_fmac_f32 v13, v3, v10
+    00178c: 561C2B04                                     v_fmac_f32 v14, v4, v21
+    001790: 561E0D05                                     v_fmac_f32 v15, v5, v6
+    001794: F0201F08 00030C00                            image_store v[12:15], v[0:1], s[12:19] dmask:0xf dim:SQ_RSRC_IMG_2D unorm
+    00179c: BF810000                                     s_endpgm
+containers found       1 (in 1 files)
+  with DXIL part       1
+  with LLVM bitcode    0
+  PC-standard layout   0
+  XDAT prefix          0
+  xbop trailer         0
+  with native code     1
+    Cs                 1
+  decoded programs     1 (1123 instructions)

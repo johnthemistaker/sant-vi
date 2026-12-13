@@ -1,0 +1,10 @@
+# Confirma na tela inicial depois que os pipelines terminam (o título só recebe entrada
+# quando todos estão prontos; na R1 isso foi aos 106 s), espera o mundo e gira a câmera.
+70s press A
+85s press A
+100s press A
+115s press A
+130s press A
+145s press A
+230s stick r 0.30 0
+262s stick r 0 0

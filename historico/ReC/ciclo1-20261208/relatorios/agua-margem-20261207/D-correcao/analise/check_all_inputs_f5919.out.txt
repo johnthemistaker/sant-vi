@@ -1,0 +1,269 @@
+=== f5919-e68024 entries in index.txt (36) ===
+    copy file f5919-e68024-in-vertex-t1-6-srv.prb role in place vertex t1+6 srv resource 0x1dff483bdf0 host 0x1e0944c4ff0 format 62 footprint 62 size 10x6x1 box 0,0,10,6 pitch 256 rows 6 state 0xe0
+    copy file f5919-e68024-in-vertex-t1-7-srv.prb role in place vertex t1+7 srv resource 0x1dff483ccd0 host 0x1e0944c46f0 format 42 footprint 42 size 10x6x1 box 0,0,10,6 pitch 256 rows 6 state 0xe0
+    copy file f5919-e68024-in-vertex-t1-8-srv.prb role in place vertex t1+8 srv resource 0x1dff483c250 host 0x1e0944c5470 format 61 footprint 61 size 10x6x1 box 0,0,10,6 pitch 256 rows 6 state 0xe0
+    copy file f5919-e68024-in-pixel-t0-54-srv.prb role in place pixel t0+54 srv resource 0x1df4a478450 host 0x1dff0f11840 format 19 footprint 39 size 1280x720x1 box 0,0,1280,720 pitch 5120 rows 720 state 0xe0
+    copy file f5919-e68024-in-pixel-t0-57-srv.prb role in place pixel t0+57 srv resource 0x1df75b6a0f0 host 0x1df7c3a7cc0 format 42 footprint 42 size 1280x720x1 box 320,216,704,288 pitch 2816 rows 288 state 0xe0
+    copy file f5919-e68024-in-pixel-t0-61-srv.prb role in place pixel t0+61 srv resource 0x1dfe291ef60 host 0x1e08f748c70 format 57 footprint 57 size 1280x45x1 box 0,0,1280,45 pitch 2560 rows 45 state 0xe0
+    copy file f5919-e68024-in-pixel-t0-72-srv.prb role in place pixel t0+72 srv resource 0x1dff409c770 host 0x1dff3cc1bd0 format 10 footprint 10 size 128x128x7 box 32,38,71,52 pitch 768 rows 52 state 0xe0
+    copy file f5919-e68024-in-pixel-t0-73-srv.prb role in place pixel t0+73 srv resource 0x1dff2d35670 host 0x1e0005a9680 format 27 footprint 27 size 1280x720x1 box 320,216,704,288 pitch 2816 rows 288 state 0xe0
+    copy file f5919-e68024-in-pixel-t0-94-srv.prb role in place pixel t0+94 srv resource 0x1dff2d34870 host 0x1e0005a9900 format 28 footprint 28 size 1280x720x1 box 320,216,704,288 pitch 2816 rows 288 state 0xe0
+    copy file f5919-e68024-in-pixel-t0-95-srv.prb role in place pixel t0+95 srv resource 0x1dff4b57720 host 0x1dff3cc40d0 format 61 footprint 61 size 1280x720x1 box 320,216,704,288 pitch 768 rows 288 state 0xe0
+    copy file f5919-e68024-in-pixel-t0-100-srv.prb role in place pixel t0+100 srv resource 0x1df4a478370 host 0x1e08f7458f0 format 35 footprint 35 size 127x128x1 box 31,38,70,52 pitch 512 rows 52 state 0xe0
+    copy file f5919-e68024-in-pixel-t0-101-srv.prb role in place pixel t0+101 srv resource 0x1dff4b58c20 host 0x1dff3cc3b50 format 28 footprint 28 size 1280x720x1 box 320,216,704,288 pitch 2816 rows 288 state 0xe0
+    copy file f5919-e68024-in-pixel-t0-116-srv.prb role in place pixel t0+116 srv resource 0x1df48323b40 host 0x1e08f746270 format 10 footprint 10 size 384x384x1 box 96,115,212,154 pitch 1792 rows 154 state 0xe0
+    copy file f5919-e68024-in-pixel-t0-117-srv.prb role in place pixel t0+117 srv resource 0x1dff2686e60 host 0x1dff3cc4c50 format 10 footprint 10 size 256x256x1 box 64,76,141,103 pitch 1280 rows 103 state 0xe0
+    copy file f5919-e68024-in-pixel-t0-121-srv.prb role in place pixel t0+121 srv resource 0x1dff4c117b0 host 0x1dff3cc51d0 format 42 footprint 42 size 7680x90x1 box 1920,27,4224,36 pitch 16896 rows 36 state 0xe0
+    copy file f5919-e68024-in-pixel-t0-124-srv.prb role in place pixel t0+124 srv resource 0x1dff481ca10 host 0x1dff3cc59d0 format 41 footprint 41 size 1280x720x1 box 320,216,704,288 pitch 2816 rows 288 state 0xe0
+    copy file f5919-e68024-in-pixel-t0-125-srv.prb role in place pixel t0+125 srv resource 0x1dff2d35050 host 0x1dff0f11f40 format 28 footprint 28 size 1280x720x1 box 320,216,704,288 pitch 2816 rows 288 state 0xe0
+    copy file f5919-e68024-in-pixel-t0-126-srv.prb role in place pixel t0+126 srv resource 0x1dfe369bf50 host 0x1df33537030 format 42 footprint 42 size 1280x720x1 box 320,216,704,288 pitch 2816 rows 288 state 0xe0
+    copy file f5919-e68024-in-pixel-t0-132-srv.prb role in place pixel t0+132 srv resource 0x1df4a4787d0 host 0x1e08f746370 format 10 footprint 10 size 256x256x1 box 64,76,141,103 pitch 1280 rows 103 state 0xe0
+    copy file f5919-e68024-in-pixel-t0-134-srv.prb role in place pixel t0+134 srv resource 0x1dff2d35910 host 0x1dff3cc41d0 format 24 footprint 24 size 1280x720x1 box 320,216,704,288 pitch 2816 rows 288 state 0xe0
+    copy file f5919-e68024-in-pixel-t0-145-srv.prb role in place pixel t0+145 srv resource 0x1dff483b6f0 host 0x1dff3cc4050 format 62 footprint 62 size 2048x1824x1 box 512,547,1127,730 pitch 1280 rows 730 state 0xe0
+    copy file f5919-e68024-in-pixel-t0-146-srv.prb role in place pixel t0+146 srv resource 0x1dff2d34950 host 0x1e0005a9880 format 28 footprint 28 size 1280x720x1 box 320,216,704,288 pitch 2816 rows 288 state 0xe0
+    copy file f5919-e68024-in-pixel-t0-153-srv.prb role in place pixel t0+153 srv resource 0x1dff2a304e0 host 0x1e094784880 format 24 footprint 24 size 16x1x1 box 0,0,16,1 pitch 256 rows 1 state 0xe0
+    copy file f5919-e68024-in-pixel-t0-156-srv.prb role in place pixel t0+156 srv resource 0x1df48323c20 host 0x1e08f745bf0 format 10 footprint 10 size 384x384x1 box 96,115,212,154 pitch 1792 rows 154 state 0xe0
+    copy file f5919-e68024-in-pixel-t0-160-srv.prb role in place pixel t0+160 srv resource 0x1dff3320a40 host 0x1e094785300 format 61 footprint 61 size 1280x720x1 box 320,216,704,288 pitch 768 rows 288 state 0xe0
+    copy file f5919-e68024-in-pixel-t0-164-srv.prb role in place pixel t0+164 srv resource 0x1dff46de930 host 0x1e094783b00 format 39 footprint 39 size 1280x720x1 box 0,0,1280,720 pitch 5120 rows 720 state 0xe0
+    copy file f5919-e68024-in-pixel-t1-9-srv.prb role in place pixel t1+9 srv resource 0x1dfe2d35dc0 host 0x1e0944c41f0 format 57 footprint 57 size 640x360x1 box 160,108,352,144 pitch 768 rows 144 state 0xe0
+    copy file f5919-e68024-in-pixel-t1-10-srv.prb role in place pixel t1+10 srv resource 0x1dff3320880 host 0x1e0944c5b70 format 42 footprint 42 size 160x90x13 box 40,27,88,36 pitch 512 rows 468 state 0xe0
+    copy file f5919-e68024-out-target-0.prb role out place target 0 resource 0x1df23ccb080 host 0x1dff0f11a40 format 10 footprint 10 size 1280x720x1 box 320,216,704,288 pitch 5632 rows 288 state 0x4
+    copy file f5919-e68024-out-target-1.prb role out place target 1 resource 0x1dff46dd5f0 host 0x1e094785000 format 42 footprint 42 size 1280x720x1 box 320,216,704,288 pitch 2816 rows 288 state 0x4
+    copy file f5919-e68024-out-depth.prb role out place depth resource 0x1dff483cf70 host 0x1e094784480 format 44 footprint 39 size 1280x720x1 box 0,0,1280,720 pitch 5120 rows 720 state 0x10
+    constants place vertex t0+178 cbv address 0x15ff5d2e0 bytes 544 view 544 bind f5919-e68024-c0-bind.bin submission f5919-e68024-c0-submit.bin card - not in the fed heap
+    constants place pixel t0+177 cbv address 0x182f3e280 bytes 3424 view 3424 bind f5919-e68024-c1-bind.bin submission f5919-e68024-c1-submit.bin card - not in the fed heap
+    constants place pixel t0+180 cbv address 0x17dbecc00 bytes 48 view 48 bind f5919-e68024-c2-bind.bin submission f5919-e68024-c2-submit.bin card - not in the fed heap
+    constants place pixel t1+11 cbv address 0x24117300 bytes 656 view 656 bind f5919-e68024-c3-bind.bin submission f5919-e68024-c3-submit.bin card f5919-e68024-c3-card.bin
+    constants place pixel t1+12 cbv address 0x24117100 bytes 480 view 480 bind f5919-e68024-c4-bind.bin submission f5919-e68024-c4-submit.bin card f5919-e68024-c4-card.bin
+
+=== Checking all f5919-e68024 blobs at VIO vs CLN vs DRY points ===
+
+[f5920-e68090-out-target-0.prb] w=704 h=288 fmt=10 pitch=5632 rows=288 box=(320, 216, 704, 288)
+  VIO1(663,425): f16=(8.3984, 14.1328, 20.9688, 20.9844)
+  CLN1(663,424): f16=(8.5234, 14.3516, 21.1094, 21.1406)
+  DRY1(663,426): f16=(8.4375, 14.0859, 25.2344, 25.3125)
+  VIO2(887,425): f16=(4.2109, 9.2266, 23.7344, 23.7344)
+  CLN2(888,425): f16=(4.5352, 9.8359, 20.7188, 20.6875)
+  DRY2(886,425): f16=(0.5254, 0.5576, 0.5747, 1.3516)
+  VIO3(538,501): f16=(0.1711, 0.7700, 14.9141, 14.9609)
+  CLN3(538,500): f16=(0.1541, 0.3567, 0.4858, 1.3252)
+  VIO4(986,377): f16=(5.6445, 10.6797, 40.2812, 40.5938)
+  CLN4(986,378): f16=(4.8633, 9.7500, 39.5312, 39.8125)
+
+[f5920-e68090-out-target-1.prb] w=704 h=288 fmt=42 pitch=2816 rows=288 box=(320, 216, 704, 288)
+  VIO1(663,425): u32=0x48590648
+  CLN1(663,424): u32=0x64a388dc
+  DRY1(663,426): u32=0x4f1a66b8
+  VIO2(887,425): u32=0x7da208d8
+  CLN2(888,425): u32=0x7f648954
+  DRY2(886,425): u32=0x759e77e4
+  VIO3(538,501): u32=0x72601890
+  CLN3(538,500): u32=0x715e6810
+  VIO4(986,377): u32=0x80621900
+  CLN4(986,378): u32=0x86644938
+
+[f5919-e68024-in-pixel-t0-100-srv.prb] w=70 h=52 fmt=35 pitch=512 rows=52 box=(31, 38, 70, 52)
+
+[f5919-e68024-in-pixel-t0-101-srv.prb] w=704 h=288 fmt=28 pitch=2816 rows=288 box=(320, 216, 704, 288)
+  VIO1(663,425): rgba8=(0,0,0,0)
+  CLN1(663,424): rgba8=(255,255,255,255)
+  DRY1(663,426): rgba8=(255,255,255,255)
+  VIO2(887,425): rgba8=(0,0,0,0)
+  CLN2(888,425): rgba8=(255,255,255,255)
+  DRY2(886,425): rgba8=(0,0,0,0)
+  VIO3(538,501): rgba8=(255,255,255,255)
+  CLN3(538,500): rgba8=(255,255,255,255)
+  VIO4(986,377): rgba8=(255,255,255,255)
+  CLN4(986,378): rgba8=(255,255,255,255)
+
+[f5919-e68024-in-pixel-t0-116-srv.prb] w=212 h=154 fmt=10 pitch=1792 rows=154 box=(96, 115, 212, 154)
+
+[f5919-e68024-in-pixel-t0-117-srv.prb] w=141 h=103 fmt=10 pitch=1280 rows=103 box=(64, 76, 141, 103)
+
+[f5919-e68024-in-pixel-t0-121-srv.prb] w=4224 h=36 fmt=42 pitch=16896 rows=36 box=(1920, 27, 4224, 36)
+
+[f5919-e68024-in-pixel-t0-124-srv.prb] w=704 h=288 fmt=41 pitch=2816 rows=288 box=(320, 216, 704, 288)
+  VIO1(663,425): f32=0.000362 raw=0x39bd886e
+  CLN1(663,424): f32=0.000356 raw=0x39ba68e8
+  DRY1(663,426): f32=0.000360 raw=0x39bcdf88
+  VIO2(887,425): f32=0.000313 raw=0x39a4096a
+  CLN2(888,425): f32=0.000313 raw=0x39a44da8
+  DRY2(886,425): f32=0.007041 raw=0x3be6bc1d
+  VIO3(538,501): f32=0.000744 raw=0x3a430711
+  CLN3(538,500): f32=-0.002692 raw=0xbb306c10
+  VIO4(986,377): f32=0.000254 raw=0x398523b8
+  CLN4(986,378): f32=0.000256 raw=0x39866548
+
+[f5919-e68024-in-pixel-t0-125-srv.prb] w=704 h=288 fmt=28 pitch=2816 rows=288 box=(320, 216, 704, 288)
+  VIO1(663,425): rgba8=(226,0,255,255)
+  CLN1(663,424): rgba8=(201,0,255,255)
+  DRY1(663,426): rgba8=(206,0,255,255)
+  VIO2(887,425): rgba8=(162,0,255,255)
+  CLN2(888,425): rgba8=(165,0,255,255)
+  DRY2(886,425): rgba8=(129,0,75,8)
+  VIO3(538,501): rgba8=(154,0,255,255)
+  CLN3(538,500): rgba8=(127,0,255,255)
+  VIO4(986,377): rgba8=(161,0,255,255)
+  CLN4(986,378): rgba8=(158,0,255,255)
+
+[f5919-e68024-in-pixel-t0-126-srv.prb] w=704 h=288 fmt=42 pitch=2816 rows=288 box=(320, 216, 704, 288)
+  VIO1(663,425): u32=0x6ff7ce2a
+  CLN1(663,424): u32=0x8d95a61b
+  DRY1(663,426): u32=0x7c39c016
+  VIO2(887,425): u32=0x9cf17e4f
+  CLN2(888,425): u32=0x9d11a85a
+  DRY2(886,425): u32=0x8c598c8e
+  VIO3(538,501): u32=0x97d5c246
+  CLN3(538,500): u32=0x8f89f27c
+  VIO4(986,377): u32=0x9cd9384e
+  CLN4(986,378): u32=0x9c611a45
+
+[f5919-e68024-in-pixel-t0-132-srv.prb] w=141 h=103 fmt=10 pitch=1280 rows=103 box=(64, 76, 141, 103)
+
+[f5919-e68024-in-pixel-t0-134-srv.prb] w=704 h=288 fmt=24 pitch=2816 rows=288 box=(320, 216, 704, 288)
+  VIO1(663,425): r10g10b10a2=(0.864,0.074,0.510,0) raw=0x20a13374
+  CLN1(663,424): r10g10b10a2=(0.796,0.311,0.480,0) raw=0x1eb4fb2e
+  DRY1(663,426): r10g10b10a2=(0.913,0.506,0.505,0) raw=0x20581ba6
+  VIO2(887,425): r10g10b10a2=(0.736,0.541,0.727,0) raw=0x2e88a6f1
+  CLN2(888,425): r10g10b10a2=(0.736,0.541,0.727,0) raw=0x2e88a6f1
+  DRY2(886,425): r10g10b10a2=(0.723,0.952,0.476,0) raw=0x1e7f3ae4
+  VIO3(538,501): r10g10b10a2=(0.352,0.928,0.327,0) raw=0x14fed568
+  CLN3(538,500): r10g10b10a2=(0.517,0.457,1.000,0) raw=0x3ff74e11
+  VIO4(986,377): r10g10b10a2=(0.636,0.474,1.000,0) raw=0x3ff7968b
+  CLN4(986,378): r10g10b10a2=(0.529,0.538,1.000,0) raw=0x3ff89a1d
+
+[f5919-e68024-in-pixel-t0-145-srv.prb] w=1127 h=730 fmt=62 pitch=1280 rows=730 box=(512, 547, 1127, 730)
+
+[f5919-e68024-in-pixel-t0-146-srv.prb] w=704 h=288 fmt=28 pitch=2816 rows=288 box=(320, 216, 704, 288)
+  VIO1(663,425): rgba8=(0,198,59,58)
+  CLN1(663,424): rgba8=(0,224,43,106)
+  DRY1(663,426): rgba8=(0,60,157,81)
+  VIO2(887,425): rgba8=(0,13,43,166)
+  CLN2(888,425): rgba8=(0,46,236,119)
+  DRY2(886,425): rgba8=(63,18,56,253)
+  VIO3(538,501): rgba8=(78,51,102,145)
+  CLN3(538,500): rgba8=(91,119,104,109)
+  VIO4(986,377): rgba8=(19,247,87,154)
+  CLN4(986,378): rgba8=(24,56,104,143)
+
+[f5919-e68024-in-pixel-t0-153-srv.prb] w=16 h=1 fmt=24 pitch=256 rows=1 box=(0, 0, 16, 1)
+
+[f5919-e68024-in-pixel-t0-156-srv.prb] w=212 h=154 fmt=10 pitch=1792 rows=154 box=(96, 115, 212, 154)
+
+[f5919-e68024-in-pixel-t0-160-srv.prb] w=704 h=288 fmt=61 pitch=768 rows=288 box=(320, 216, 704, 288)
+  VIO1(663,425): r8=0 (0x00)
+  CLN1(663,424): r8=0 (0x00)
+  DRY1(663,426): r8=0 (0x00)
+  VIO2(887,425): r8=0 (0x00)
+  CLN2(888,425): r8=0 (0x00)
+  DRY2(886,425): r8=0 (0x00)
+  VIO3(538,501): r8=0 (0x00)
+  CLN3(538,500): r8=0 (0x00)
+  VIO4(986,377): r8=0 (0x00)
+  CLN4(986,378): r8=0 (0x00)
+
+[f5919-e68024-in-pixel-t0-164-srv.prb] w=1280 h=720 fmt=39 pitch=5120 rows=720 box=(0, 0, 1280, 720)
+  unknown fmt 39, skip
+
+[f5919-e68024-in-pixel-t0-54-srv.prb] w=1280 h=720 fmt=39 pitch=5120 rows=720 box=(0, 0, 1280, 720)
+  unknown fmt 39, skip
+
+[f5919-e68024-in-pixel-t0-57-srv.prb] w=704 h=288 fmt=42 pitch=2816 rows=288 box=(320, 216, 704, 288)
+  VIO1(663,425): u32=0x7b225816
+  CLN1(663,424): u32=0x8dd1a017
+  DRY1(663,426): u32=0x7ab25805
+  VIO2(887,425): u32=0x9c411835
+  CLN2(888,425): u32=0x9f022873
+  DRY2(886,425): u32=0x8fc2c101
+  VIO3(538,501): u32=0x96a56c35
+  CLN3(538,500): u32=0x94250c42
+  VIO4(986,377): u32=0x9e4db471
+  CLN4(986,378): u32=0x9de19468
+
+[f5919-e68024-in-pixel-t0-61-srv.prb] w=1280 h=45 fmt=57 pitch=2560 rows=45 box=(0, 0, 1280, 45)
+  VIO1(663,425): u16=0xffff bit[9]=1
+  CLN1(663,424): u16=0xffff bit[8]=1
+  DRY1(663,426): u16=0xffff bit[10]=1
+  VIO2(887,425): u16=0x4e00 bit[9]=1
+  CLN2(888,425): u16=0x0200 bit[9]=1
+  DRY2(886,425): u16=0x0000 bit[9]=0
+  VIO3(538,501): u16=0x3821 bit[5]=1
+  CLN3(538,500): u16=0x3821 bit[4]=0
+  VIO4(986,377): u16=0x0780 bit[9]=1
+  CLN4(986,378): u16=0x0780 bit[10]=1
+
+[f5919-e68024-in-pixel-t0-72-srv.prb] w=71 h=52 fmt=10 pitch=768 rows=52 box=(32, 38, 71, 52)
+
+[f5919-e68024-in-pixel-t0-73-srv.prb] w=704 h=288 fmt=27 pitch=2816 rows=288 box=(320, 216, 704, 288)
+  unknown fmt 27, skip
+
+[f5919-e68024-in-pixel-t0-94-srv.prb] w=704 h=288 fmt=28 pitch=2816 rows=288 box=(320, 216, 704, 288)
+  VIO1(663,425): rgba8=(36,36,36,93)
+  CLN1(663,424): rgba8=(36,36,36,110)
+  DRY1(663,426): rgba8=(36,36,36,112)
+  VIO2(887,425): rgba8=(36,36,36,67)
+  CLN2(888,425): rgba8=(36,36,36,52)
+  DRY2(886,425): rgba8=(36,36,36,127)
+  VIO3(538,501): rgba8=(36,36,36,127)
+  CLN3(538,500): rgba8=(24,24,24,48)
+  VIO4(986,377): rgba8=(36,36,36,127)
+  CLN4(986,378): rgba8=(36,36,36,127)
+
+[f5919-e68024-in-pixel-t0-95-srv.prb] w=704 h=288 fmt=61 pitch=768 rows=288 box=(320, 216, 704, 288)
+  VIO1(663,425): r8=0 (0x00)
+  CLN1(663,424): r8=255 (0xff)
+  DRY1(663,426): r8=0 (0x00)
+  VIO2(887,425): r8=0 (0x00)
+  CLN2(888,425): r8=245 (0xf5)
+  DRY2(886,425): r8=0 (0x00)
+  VIO3(538,501): r8=13 (0x0d)
+  CLN3(538,500): r8=0 (0x00)
+  VIO4(986,377): r8=0 (0x00)
+  CLN4(986,378): r8=127 (0x7f)
+
+[f5919-e68024-in-pixel-t1-10-srv.prb] w=88 h=36 fmt=42 pitch=512 rows=468 box=(40, 27, 88, 36)
+
+[f5919-e68024-in-pixel-t1-9-srv.prb] w=352 h=144 fmt=57 pitch=768 rows=144 box=(160, 108, 352, 144)
+  VIO1(663,425): u16=0x002c
+  CLN1(663,424): u16=0x002c
+  DRY1(663,426): u16=0x002a
+  VIO2(887,425): u16=0x0020
+  CLN2(888,425): u16=0x001e
+  DRY2(886,425): u16=0x0020
+  VIO3(538,501): u16=0x0024
+  CLN3(538,500): u16=0x0024
+  VIO4(986,377): u16=0x0001
+  CLN4(986,378): u16=0x003a
+
+[f5919-e68024-in-vertex-t1-6-srv.prb] w=10 h=6 fmt=62 pitch=256 rows=6 box=(0, 0, 10, 6)
+
+[f5919-e68024-in-vertex-t1-7-srv.prb] w=10 h=6 fmt=42 pitch=256 rows=6 box=(0, 0, 10, 6)
+
+[f5919-e68024-in-vertex-t1-8-srv.prb] w=10 h=6 fmt=61 pitch=256 rows=6 box=(0, 0, 10, 6)
+
+[f5919-e68024-out-depth.prb] w=1280 h=720 fmt=39 pitch=5120 rows=720 box=(0, 0, 1280, 720)
+  unknown fmt 39, skip
+
+[f5919-e68024-out-target-0.prb] w=704 h=288 fmt=10 pitch=5632 rows=288 box=(320, 216, 704, 288)
+  VIO1(663,425): f16=(7.4844, 12.1875, 64.5000, 65.1250)
+  CLN1(663,424): f16=(7.8164, 14.0391, 21.1250, 21.1406)
+  DRY1(663,426): f16=(7.7852, 13.2500, 34.0000, 34.1875)
+  VIO2(887,425): f16=(0.1092, 0.7827, 16.4531, 16.3750)
+  CLN2(888,425): f16=(4.1602, 5.2930, 1.3652, 28.3594)
+  DRY2(886,425): f16=(0.5254, 0.5234, 0.4934, 1.2744)
+  VIO3(538,501): f16=(0.1617, 0.6777, 14.9141, 14.9609)
+  CLN3(538,500): f16=(0.1109, 0.1476, 0.1489, 1.5098)
+  VIO4(986,377): f16=(5.7812, 11.3047, 54.7188, 55.5000)
+  CLN4(986,378): f16=(1.8799, 2.5703, 0.8018, 17.8594)
+
+[f5919-e68024-out-target-1.prb] w=704 h=288 fmt=42 pitch=2816 rows=288 box=(320, 216, 704, 288)
+  VIO1(663,425): u32=0x5d1d67b4
+  CLN1(663,424): u32=0x645ef824
+  DRY1(663,426): u32=0x639ea81c
+  VIO2(887,425): u32=0x7b2188a0
+  CLN2(888,425): u32=0x9ea779bc
+  DRY2(886,425): u32=0x759e57d0
+  VIO3(538,501): u32=0x776108d8
+  CLN3(538,500): u32=0x76df1824
+  VIO4(986,377): u32=0x80e2390c
+  CLN4(986,378): u32=0x98a63984

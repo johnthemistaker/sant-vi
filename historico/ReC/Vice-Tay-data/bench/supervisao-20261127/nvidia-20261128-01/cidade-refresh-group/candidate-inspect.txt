@@ -1,0 +1,96 @@
+file           D:\ReC\gta-6\GTA6.Xbox.v1.0.2.1\game_scarlett_master.exe
+file size      120181760 bytes
+blake3         b99f876b74d4a77f03af5f878223b27bd647b5c35a79d5decd9f716504239e93
+pdb            X:/americas/src/sub_story/game/vs_project/Gaming.Xbox.Scarlett.x64/Build/master/game_scarlett_master.pdb  (key 2A6912BAEB4F427F4C4C44205044422E1)
+kind           exe
+subsystem      2 (windows-gui)
+image base     0x140000000  size 0xb06d000
+entry rva      0x56a1ec8
+stack          reserve 0x100000 commit 0x1000
+dll flags      0x8160  (high-entropy-va, dynamic-base, nx)
+relocations    yes   exception table yes   load config yes
+tls            2 callback(s)
+
+sections
+  .text    rva 0x00001000 vsize 0x05f3f966 raw 0x05f3fa00 flags 0x60000020
+  .rdata   rva 0x05f41000 vsize 0x008a0c0c raw 0x008a0e00 flags 0x40000040
+  .data    rva 0x067e2000 vsize 0x043ec398 raw 0x00622e00 flags 0xc0000040
+  .pdata   rva 0x0abcf000 vsize 0x0036cbac raw 0x0036cc00 flags 0x40000040
+  .retplne rva 0x0af3c000 vsize 0x000000e4 raw 0x00000200 flags 0x00000000
+  .tls     rva 0x0af3d000 vsize 0x00001481 raw 0x00001600 flags 0xc0000040
+  .voltbl  rva 0x0af3f000 vsize 0x00000724 raw 0x00000800 flags 0x00000000
+  .xbld    rva 0x0af40000 vsize 0x000006b9 raw 0x00000800 flags 0xc0000040
+  .reloc   rva 0x0af41000 vsize 0x0012a350 raw 0x0012a400 flags 0x42000040
+  .xbld    rva 0x0b06c000 vsize 0x000000dc raw 0x00000200 flags 0xc2000040
+
+imports        587 functions from 68 DLLs
+  api-ms-win-core-processthreads-l1-1-2.dll            1
+  api-ms-win-core-processthreads-l1-1-0.dll           12
+  api-ms-win-core-libraryloader-l1-2-0.dll             8
+  api-ms-win-core-profile-l1-1-0.dll                   2
+  MSVCP140.dll                                       113
+  api-ms-win-core-file-l1-1-0.dll                     22
+  api-ms-win-core-localization-l1-2-3.dll              1
+  api-ms-win-core-errorhandling-l1-1-0.dll             3
+  api-ms-win-core-handle-l1-1-0.dll                    1
+  api-ms-win-core-processenvironment-l1-1-0.dll        1
+  xmem.dll                                            12
+  api-ms-win-core-memory-l1-1-0.dll                    3
+  api-ms-win-core-localization-l1-2-0.dll              3
+  api-ms-win-core-synch-l1-1-0.dll                    17
+  api-ms-win-core-psm-appnotify-l1-1-0.dll             2
+  api-ms-win-core-psm-appnotify-l1-1-1.dll             2
+  api-ms-win-core-processthreads-l1-1-1.dll            2
+  api-ms-win-core-processtopology-l1-1-0.dll           2
+  api-ms-win-core-synch-l1-2-0.dll                     1
+  api-ms-win-core-sysinfo-l1-1-0.dll                   6
+  api-ms-win-core-debug-l1-1-0.dll                     2
+  api-ms-win-core-windowserrorreporting-l1-1-0.dll     1
+  d3d12_xs.dll                                         3
+  ADVAPI32.dll                                         3
+  ext-ms-win-rtcore-ntuser-window-ansi-l1-1-0.dll      3
+  ext-ms-win-rtcore-ntuser-window-l1-1-0.dll           1
+  ext-ms-win-rtcore-ntuser-message-ansi-l1-1-0.dll     2
+  ext-ms-win-rtcore-ntuser-message-l1-1-0.dll          1
+  WS2_32.dll                                          25
+  api-ms-win-core-string-l1-1-0.dll                    2
+  api-ms-win-core-file-l2-1-0.dll                      1
+  api-ms-win-core-timezone-l1-1-0.dll                  2
+  api-ms-win-core-sysinfo-l1-2-0.dll                   1
+  api-ms-win-core-com-l1-1-0.dll                       7
+  MFPlat.DLL                                           6
+  MFReadWrite.dll                                      1
+  WINHTTP.dll                                         15
+  api-ms-win-core-rtlsupport-l1-1-0.dll                3
+  api-ms-win-core-synch-l1-2-1.dll                     2
+  api-ms-win-core-libraryloader-l1-2-1.dll             1
+  GameInput.dll                                        1
+  api-ms-win-core-string-obsolete-l1-1-0.dll           1
+  chad.dll                                             5
+  xg_xs.dll                                            2
+  XboxBvhBuilder.dll                                   7
+  XCRDAPI.dll                                          1
+  amd_fidelityfx_loader_xbox.dll                       4
+  libHttpClient.GDK.dll                               38
+  api-ms-win-core-namedpipe-l1-1-0.dll                 2
+  xapu.dll                                             5
+  AcpHal.dll                                           9
+  Bink2Scarlett.dll                                   23
+  api-ms-win-core-datetime-l1-1-1.dll                  2
+  bcrypt.dll                                           3
+  api-ms-win-core-heap-l2-1-0.dll                      1
+  api-ms-win-core-interlocked-l1-1-0.dll               1
+  VCRUNTIME140.dll                                    23
+  VCRUNTIME140_1.dll                                   1
+  api-ms-win-crt-stdio-l1-1-0.dll                     29
+  api-ms-win-crt-runtime-l1-1-0.dll                   25
+  api-ms-win-crt-locale-l1-1-0.dll                     2
+  api-ms-win-crt-time-l1-1-0.dll                       9
+  api-ms-win-crt-math-l1-1-0.dll                      41
+  api-ms-win-crt-convert-l1-1-0.dll                   12
+  api-ms-win-crt-filesystem-l1-1-0.dll                 4
+  api-ms-win-crt-string-l1-1-0.dll                    31
+  api-ms-win-crt-utility-l1-1-0.dll                    4
+  api-ms-win-crt-heap-l1-1-0.dll                       5
+
+exports        1

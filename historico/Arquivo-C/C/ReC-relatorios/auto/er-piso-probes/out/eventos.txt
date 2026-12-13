@@ -1,0 +1,14 @@
+2026-11-28T10:14:39.2064541Z início: C:\Games\VIctory-NVIDIA\2026.11.28.01\custom-f0b9876\victory.exe play --series-s --dlss balanced --no-framegen-ready --set VICTORY_FRAMEGEN=0 --set VICTORY_FRAMEGEN_X=0 --set VICTORY_MFG_UNLOCKER=0 --set VICTORY_WARMUP_RESTART=0 --set VICTORY_LEAVE_OUT=02384a60fda6f2d0,731a39171b568298,34fb51b8a0312e82 D:\ReC\gta-6\GTA6.Xbox.v1.0.2.1\game_scarlett_master.exe
+2026-11-28T10:14:39.2115507Z binário SHA-256: EB59838E6657099A1380AD75F0C5239ACCBA7EC876B93AD02EC102817FEB00E5
+2026-11-28T10:14:46.7349936Z log: C:\ReC-relatorios\auto\er-piso-probes\home\logs\victory-nvidia-play-20261128-101445-30088.log
+2026-11-28T10:15:19.7499042Z captura titulo: PID=30088, HWND=166725480, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0
+2026-11-28T10:15:19.7584087Z tecla Enter 0.2
+2026-11-28T10:16:10.2042971Z cena 3D (draws 1298, fila 0)
+2026-11-28T10:16:10.2146296Z fila zerada (0): medição começa
+2026-11-28T10:16:10.2581220Z janela principal: handle=166725480 título='VIctory | VIctory-NVIDIA 3 fps 338.0 ms/frame 1298 draws/frame'
+2026-11-28T10:16:31.2480317Z captura parado-20: PID=30088, HWND=166725480, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0
+2026-11-28T10:16:46.3566848Z captura parado-35: PID=30088, HWND=166725480, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0
+2026-11-28T10:17:01.5412953Z captura medicao-fim: PID=30088, HWND=166725480, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0
+2026-11-28T10:17:05.3363002Z captura parado-55: PID=30088, HWND=166725480, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0
+2026-11-28T10:17:11.0282312Z fechando a janela
+2026-11-28T10:17:31.0344137Z encerrando o processo

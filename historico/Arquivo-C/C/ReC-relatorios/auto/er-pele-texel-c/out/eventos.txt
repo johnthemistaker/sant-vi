@@ -1,0 +1,23 @@
+2026-11-28T11:42:23.1484966Z início: C:\Games\VIctory-NVIDIA\2026.11.28.01\er-capture\victory.exe play --series-s --dlss balanced --no-framegen-ready --set VICTORY_FRAMEGEN=0 --set VICTORY_FRAMEGEN_X=0 --set VICTORY_MFG_UNLOCKER=0 --set VICTORY_WARMUP_RESTART=0 --set VICTORY_LEAVE_OUT=02384a60fda6f2d0,731a39171b568298 --set VICTORY_CAPTURE=C:\ReC-relatorios\auto\er-pele-texel-c\out\gpu --set VICTORY_DUMP_TARGETS=1 --set VICTORY_CAPTURE_REQUEST=C:\ReC-relatorios\auto\er-pele-texel-c\out\gpu\go D:\ReC\gta-6\GTA6.Xbox.v1.0.2.1\game_scarlett_master.exe
+2026-11-28T11:42:23.1537287Z binário SHA-256: 5607EC1723E138DDA6B9AF3D2ABF2D0FA9EB9A9B4ADA6CCFB67CA39A605D18E2
+2026-11-28T11:42:28.7388200Z log: C:\ReC-relatorios\auto\er-pele-texel-c\home\logs\victory-nvidia-play-20261128-114227-8020.log
+2026-11-28T11:43:04.1223240Z captura titulo: PID=8020, HWND=104333480, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T11:43:04.1309789Z tecla Enter 0.2
+2026-11-28T11:43:59.2593000Z cena 3D (draws 3675, fila 0)
+2026-11-28T11:43:59.2973735Z fila zerada (0): medição começa
+2026-11-28T11:43:59.4278499Z janela principal: handle=104333480 título='VIctory | VIctory-NVIDIA 6 fps 171.4 ms/frame 11219 draws/frame'
+2026-11-28T11:44:35.9231207Z captura orbita-inicio: PID=8020, HWND=104333480, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T11:44:39.7839983Z tecla L 1.5
+2026-11-28T11:44:44.4320376Z captura orbita-01: PID=8020, HWND=104333480, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=PrintWindow
+2026-11-28T11:44:46.4513182Z tecla L 1.5
+2026-11-28T11:44:49.1830026Z captura orbita-02: PID=8020, HWND=104333480, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=PrintWindow
+2026-11-28T11:44:51.1636787Z tecla L 1.5
+2026-11-28T11:44:55.9471275Z captura orbita-03: PID=8020, HWND=104333480, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=PrintWindow
+2026-11-28T11:44:55.9497495Z tecla L 1.5
+2026-11-28T11:45:00.4301497Z captura orbita-04: PID=8020, HWND=104333480, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=PrintWindow
+2026-11-28T11:45:00.4333252Z tecla L 1.5
+2026-11-28T11:45:05.0327447Z captura orbita-05: PID=8020, HWND=104333480, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=PrintWindow
+2026-11-28T11:45:05.0452305Z captura GPU solicitada; commit livre=5745 MiB, RAM livre=402 MiB, proc compartilhada=4609 MiB
+2026-11-28T11:45:21.8472665Z captura medicao-fim: PID=8020, HWND=104333480, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=PrintWindow
+2026-11-28T11:45:29.5081810Z fechando a janela
+2026-11-28T11:45:49.5151342Z encerrando o processo

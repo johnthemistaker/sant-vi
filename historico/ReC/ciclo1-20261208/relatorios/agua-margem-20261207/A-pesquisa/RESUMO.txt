@@ -1,0 +1,25 @@
+FRENTE A (Pesquisa Externa e Historico) — Contorno azul/roxo na borda da agua
+Relatorio: C:\ReC-relatorios\_work\agua-margem-20261207\A-pesquisa\RELATORIO.md
+1. CLASSIFICACAO DOS RELATOS (leitura integral + inspecao visual de prints):
+   - MESMO DEFEITO do print do Joao (v1.2.2, RTX 5060 Ti, 1280x720, HUD mostra FG 3x):
+     #1816 (OP noite + cxy12138python em v1.2.3), #1916 (OP JaoVl RTX 5060 + com. ka1qux RX 7800 XT),
+     #1269 (RTX 5060), #577 (OP + LunaBirb + YaBulochka RX 7600 XT Linux), #2011 (v1.2.2 RTX 3060 Ti).
+   - DEFEITOS DISTINTOS (nao misturar): #1417 e #1515 (halo branco/verde largo CONTRA O CEU, orla limpa);
+     #334/#817/#925/#1360 (mosaico de quadrados escuros na agua); #1087 (LARP_NO_LIVE_QUADS em RADV);
+     #1406/#1456 (distorcao de pocas/SSR); #1747 (blocos pretos perto de luzes).
+2. ACHADOS TECNICOS CHAVE (fatos verificados em relatos):
+   - Independe de FG, upscaler (DLSS/FSR/off), GPU (NVIDIA+AMD), RT (#2011) e water SSR (#2011).
+   - #577 (LunaBirb, LARP_RECORD): persiste com LARP_SHADER_REPLACE=0; nasce em MRT0 (R16G16B16A16_FLOAT)
+     no 1o draw de tiled lighting: VS_TiledLighting (25ebc92075b62822) + TL_PS_PBR_MATERIAL_STANDARD
+     (1cd9bc634417a981), no especular canal B (~80x alto) em pixels agua (0x4100)/arvores (0x500).
+   - #1816 (cxy12138python, v1.2.3): em 1080p Series S aparece SO em 1280x720 (incl. upscaler=off 2/3)
+     e some em 1248x704 (0.652), 1344x752, 1120x624 e 960x544. (Tensao: #1816 OP UQ noite / ka1qux 1440p.)
+   - #577 (YaBulochka, RADV): Volumetric full resolution=on removeu o contorno.
+3. HISTORICO DO CODIGO E FORKS:
+   - 9a42871 (v1.0.10), 101e63b (v1.1.1), e7267f5 (v1.2.0) e e6a5d54/#1691 (v1.2.1) ja estao em v1.2.2,
+     v1.2.3 e origin/main e tratam mosaico/reflexos, nao este contorno. Zero mudancas em larp-shader/
+     ou shaders/ entre v1.2.2, v1.2.3 e origin/main. pr/637 (Draft) foca quadrados pretos/NaNs volumetricos.
+   - Nenhum fork (Clancy v1.2.0 28b9b44, larp-amd 4.5.1, smoothlarp, KittyGasm, rdna2, Sant-VI NG) corrige.
+   - PR #2101 (quad_read_guarded em lower.rs, com bug de revisao) e a pista de tradutor mais proxima de H1;
+     PR #1418 (shaders/replace) e enfraquecido pelo teste LARP_SHADER_REPLACE=0 de LunaBirb.
+4. PROXIMOS PASSOS: A/B 0.667 vs 0.652 + Volumetric full res + LARP_SHADER_REPLACE=0; depois LARP_RECORD em 1cd9bc634417a981.

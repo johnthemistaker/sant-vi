@@ -1,0 +1,6 @@
+error: invalid value '1080' for '--res <RES>'
+  [possible values: 1440, 1080to1440, 4k]
+
+  tip: a similar value exists: '1080to1440'
+
+For more information, try '--help'.

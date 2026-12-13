@@ -1,0 +1,20 @@
+R3 — Fase 2 | runtime 30 FPS
+Base 60b8926, branch local/runtime-r3a, commit 62bafb3 (john <local@localhost>).
+Build Tracy 0.14.1 pelo script da fila, rc=0 (98 s).
+Exe e PDB em C:\Users\joaop\Projetos\CNF-v1.2.4\Larp-teste\bin-tracy3.
+SHA-256 do exe: AA706F4DC2463855493C8C5F45F402868EAECCF06C3124D562E106D21E4365FA.
+
+LARP_PHASE_TRACE=1 registra as duas publicações, pop, callback, espera por
+objeto/reserva, sinal do worker e entrega. Desligado, nenhum probe é instalado.
+Os 16 pontos conferem com o PE. Analisador conferido com dados sintéticos.
+
+Sem seletor nesta fase. Reservas entre slots e sincronização por objeto
+ainda impedem provar que antecipar P1 preserva o progresso e a semântica.
+O dado decisivo é a espera publicação→pop com fila à frente e workers ocupados.
+Com pouca fila, medir o intervalo lista do produtor→FIFO→callback para
+atribuir atraso à produção, às barreiras do render ou às esperas pós-pop.
+O jogo não foi iniciado. A primeira captura real é do coordenador.
+
+ANALISE.md §Fase 2 tem RVAs e veredito.
+PEDIDOS-DE-MEDICAO-2.md tem braços e janelas r7/r8.
+ANALISAR-FASES.py gera o TSV por quadro com estimativas explícitas.

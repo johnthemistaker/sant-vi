@@ -1,0 +1,536 @@
+﻿ISA lines: 3933, DXIL lines: 9913
+ISA disasm starts at line 283: 000000: D5800363 03FF671A 670B9453                   v_nop
+  L273:     UsedResource { kind: Cbv, root: Table, table_offset_dwords: 1416, lower_bound: 11, stride: 0, dwords: 4, user_data: 8, slot: 0 }
+  L274:     UsedResource { kind: Cbv, root: Table, table_offset_dwords: 1424, lower_bound: 5, stride: 0, dwords: 4, user_data: 8, slot: 0 }
+  L275:     UsedResource { kind: Cbv, root: Table, table_offset_dwords: 1440, lower_bound: 13, stride: 0, dwords: 4, user_data: 8, slot: 0 }
+  L276:     UsedResource { kind: Srv, root: Table, table_offset_dwords: 0, lower_bound: 10, stride: 340, dwords: 4, user_data: 9, slot: 1 }
+  L277:     UsedResource { kind: Srv, root: Table, table_offset_dwords: 24, lower_bound: 227, stride: 8, dwords: 4, user_data: 9, slot: 1 }
+  L278:     UsedResource { kind: Srv, root: Table, table_offset_dwords: 32, lower_bound: 16, stride: 288, dwords: 4, user_data: 9, slot: 1 }
+  L279:     UsedResource { kind: Srv, root: Table, table_offset_dwords: 72, lower_bound: 411, stride: 4, dwords: 8, user_data: 9, slot: 1 }
+  L280:     UsedResource { kind: Srv, root: Table, table_offset_dwords: 80, lower_bound: 83, stride: 4, dwords: 8, user_data: 9, slot: 1 }
+  L281:     UsedResource { kind: Cbv, root: Table, table_offset_dwords: 88, lower_bound: 18, stride: 0, dwords: 4, user_data: 9, slot: 1 }
+  L282:     UsedResource { kind: Cbv, root: Table, table_offset_dwords: 96, lower_bound: 0, stride: 0, dwords: 4, user_data: 9, slot: 1 }
+  L283:     000000: D5800363 03FF671A 670B9453                   v_nop
+  L284:     00000c: D58022DC 03FFF94E FC284B93                   v_nop
+  L285:     000018: BFA00003                                     s_inst_prefetch 0x0003
+  L286:     00001c: BE8A0309                                     s_mov_b32 s10, s9
+  L287:     000020: BE890380                                     s_mov_b32 s9, 0
+  L288:     000024: 7E680F03                                     v_cvt_u32_f32 v52, v3
+  L289:     000028: F40C0004 FA001240                            s_load_dwordx8 s[0:7], s[8:9], 0x001240
+  L290:     000030: 7E660F02                                     v_cvt_u32_f32 v51, v2
+  L291:     000034: BE8B0380                                     s_mov_b32 s11, 0
+  L292:     000038: F4081004 FA000300                            s_load_dwordx4 s[64:67], s[8:9], 0x000300
+  L293:     000040: 2C6C6884                                     v_lshrrev_b32 v54, 4, v52
+  L294:     000044: 7E580D34                                     v_cvt_f32_u32 v44, v52
+  L295:     000048: 7E560D33                                     v_cvt_f32_u32 v43, v51
+  L296:     00004c: 362A688F                                     v_and_b32 v21, 15, v52
+  L297:     000050: BE8F0380                                     s_mov_b32 s15, 0
+  L298:     000054: D51A0015 00010315                            v_lshlrev_b32 v21, v21, 1
+  L299:     00005c: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+  L300:     000060: F0001F0A 00000833 00000034                   image_load v[8:11], [v51,v52], s[0:7] dmask:0xf dim:SQ_RSRC_IMG_2D unorm
+  L301:     00006c: F4080F05 FA000080                            s_load_dwordx4 s[60:63], s[10:11], 0x000080
+  L302:     000074: 7E000000                                     v_nop
+
+=== ISA image_gather: 1 hits ===
+  L985: 001010: F11C010A 00E4402A 00000037                   image_gather4_lz v[64:67], [v42,v55], s[16:23], s[28:31] dim:SQ_RSRC_IMG_2D
+
+=== ISA image_sample: 42 hits ===
+  L547: 0005ec: F09C0F08 02361921                            image_sample_lz v[25:28], v[33:34], s[88:95], s[68:71] dmask:0xf dim:SQ_RSRC_IMG_2D
+  L551: 000600: F09C0F08 02321D25                            image_sample_lz v[29:32], v[37:38], s[72:79], s[68:71] dmask:0xf dim:SQ_RSRC_IMG_2D
+  L552: 000608: F09C0F08 022A2121                            image_sample_lz v[33:36], v[33:34], s[40:47], s[68:71] dmask:0xf dim:SQ_RSRC_IMG_2D
+  L553: 000610: F09C0F08 02262525                            image_sample_lz v[37:40], v[37:38], s[24:31], s[68:71] dmask:0xf dim:SQ_RSRC_IMG_2D
+  L639: 0007d8: F09C070A 00E02522 00000020                   image_sample_lz v[37:39], [v34,v32], s[0:7], s[28:31] dmask:0x7 dim:SQ_RSRC_IMG_2D
+  L642: 0007ec: F09C0708 00E0371F                            image_sample_lz v[55:57], v[31:32], s[0:7], s[28:31] dmask:0x7 dim:SQ_RSRC_IMG_2D
+  L946: 000f2c: F090070A 00E4392A 00003836                   image_sample_l v[57:59], [v42,v54,v56], s[16:23], s[28:31] dmask:0x7 dim:SQ_RSRC_IMG_2D
+  L1181: 0014cc: F09C060A 00E42B2C 0000002B                   image_sample_lz v[43:44], [v44,v43], s[16:23], s[28:31] dmask:0x6 dim:SQ_RSRC_IMG_2D
+  L1194: 001514: F090040A 00E42B2B 0000332C                   image_sample_l v43, [v43,v44,v51], s[16:23], s[28:31] dmask:0x4 dim:SQ_RSRC_IMG_2D
+  L1195: 001520: F090040A 00E42C31 00003334                   image_sample_l v44, [v49,v52,v51], s[16:23], s[28:31] dmask:0x4 dim:SQ_RSRC_IMG_2D
+  L1376: 00194c: F09C060A 00E42B2C 0000002B                   image_sample_lz v[43:44], [v44,v43], s[16:23], s[28:31] dmask:0x6 dim:SQ_RSRC_IMG_2D
+  L1389: 001994: F0900408 00E42B2B                            image_sample_l v43, v[43:45], s[16:23], s[28:31] dmask:0x4 dim:SQ_RSRC_IMG_2D
+  L1390: 00199c: F090040A 00E42C31 00002D2F                   image_sample_l v44, [v49,v47,v45], s[16:23], s[28:31] dmask:0x4 dim:SQ_RSRC_IMG_2D
+  L1444: 001aec: F09C0F2A 02C4382C 00002B2D                   image_sample_lz v[56:59], [v44,v45,v43], s[16:23], s[88:91] dmask:0xf dim:SQ_RSRC_IMG_2D_ARRAY
+  L1445: 001af8: F09C0F2A 02C43C2C 00002F2D                   image_sample_lz v[60:63], [v44,v45,v47], s[16:23], s[88:91] dmask:0xf dim:SQ_RSRC_IMG_2D_ARRAY
+  L1446: 001b04: F09C0F2A 02C4402C 0000312D                   image_sample_lz v[64:67], [v44,v45,v49], s[16:23], s[88:91] dmask:0xf dim:SQ_RSRC_IMG_2D_ARRAY
+  L1478: 001be8: F09C0700 02CA3833                            image_sample_lz v[56:58], v51, s[40:47], s[88:91] dmask:0x7 dim:SQ_RSRC_IMG_1D
+  L1483: 001c00: F09C0F2A 02C4442C 00003D2D                   image_sample_lz v[68:71], [v44,v45,v61], s[16:23], s[88:91] dmask:0xf dim:SQ_RSRC_IMG_2D_ARRAY
+  L1484: 001c0c: F09C0F2A 02C4482C 00002F2D                   image_sample_lz v[72:75], [v44,v45,v47], s[16:23], s[88:91] dmask:0xf dim:SQ_RSRC_IMG_2D_ARRAY
+  L1485: 001c18: F09C072A 02C4502C 00004C2D                   image_sample_lz v[80:82], [v44,v45,v76], s[16:23], s[88:91] dmask:0x7 dim:SQ_RSRC_IMG_2D_ARRAY
+  L1486: 001c24: F09C0F2A 02C44C2C 00004D2D                   image_sample_lz v[76:79], [v44,v45,v77], s[16:23], s[88:91] dmask:0xf dim:SQ_RSRC_IMG_2D_ARRAY
+  L1487: 001c30: F09C070A 01C63C55 00000054                   image_sample_lz v[60:62], [v85,v84], s[24:31], s[56:59] dmask:0x7 dim:SQ_RSRC_IMG_2D
+  L1488: 001c3c: F09C010A 02C82F59 00000031                   image_sample_lz v47, [v89,v49], s[32:39], s[88:91] dim:SQ_RSRC_IMG_2D
+  L1768: 002218: F09C0700 00C4342E                            image_sample_lz v[52:54], v46, s[16:23], s[24:27] dmask:0x7 dim:SQ_RSRC_IMG_1D
+  L2371: 002e00: F09C010A 01A65146 00000045                   image_sample_lz v81, [v70,v69], s[24:31], s[52:55] dim:SQ_RSRC_IMG_2D
+  L2480: 003040: F09C070A 00C44C3D 0000003C                   image_sample_lz v[76:78], [v61,v60], s[16:23], s[24:27] dmask:0x7 dim:SQ_RSRC_IMG_2D
+  L2511: 0030ec: F090070A 00C4573C 0000493D                   image_sample_l v[87:89], [v60,v61,v73], s[16:23], s[24:27] dmask:0x7 dim:SQ_RSRC_IMG_2D
+  L2520: 003120: F090070A 00C4503C 00003E3D                   image_sample_l v[80:82], [v60,v61,v62], s[16:23], s[24:27] dmask:0x7 dim:SQ_RSRC_IMG_2D
+  L2588: 003288: F09C010A 00E44C49 0000003D                   image_sample_lz v76, [v73,v61], s[16:23], s[28:31] dim:SQ_RSRC_IMG_2D
+  L2682: 00347c: F09C071A 00E44C4D 0000514E                   image_sample_lz v[76:78], [v77,v78,v81], s[16:23], s[28:31] dmask:0x7 dim:SQ_RSRC_IMG_CUBE
+  L2713: 003544: F090071A 00C45750 0056524B                   image_sample_l v[87:89], [v80,v75,v82,v86], s[16:23], s[24:27] dmask:0x7 dim:SQ_RSRC_IMG_CUBE
+  L2747: 0035ec: F090071A 00C4503D 003E3C5D                   image_sample_l v[80:82], [v61,v93,v60,v62], s[16:23], s[24:27] dmask:0x7 dim:SQ_RSRC_IMG_CUBE
+  L2773: 003688: F09C010A 00C44445 00000044                   image_sample_lz v68, [v69,v68], s[16:23], s[24:27] dim:SQ_RSRC_IMG_2D
+  L2829: 0037bc: F09C071A 00C44C4D 0000514E                   image_sample_lz v[76:78], [v77,v78,v81], s[16:23], s[24:27] dmask:0x7 dim:SQ_RSRC_IMG_CUBE
+  L2857: 003868: F090071A 00C45749 0055514B                   image_sample_l v[87:89], [v73,v75,v81,v85], s[16:23], s[24:27] dmask:0x7 dim:SQ_RSRC_IMG_CUBE
+  L2888: 00391c: F090071A 00C4504B 003E4152                   image_sample_l v[80:82], [v75,v82,v65,v62], s[16:23], s[24:27] dmask:0x7 dim:SQ_RSRC_IMG_CUBE
+  L3239: 0040a8: F09C070A 00C44C3F 00000040                   image_sample_lz v[76:78], [v63,v64], s[16:23], s[24:27] dmask:0x7 dim:SQ_RSRC_IMG_2D
+  L3268: 004148: F090070A 00C45749 0000403F                   image_sample_l v[87:89], [v73,v63,v64], s[16:23], s[24:27] dmask:0x7 dim:SQ_RSRC_IMG_2D
+  L3269: 004154: F090070A 00C4504B 00003E41                   image_sample_l v[80:82], [v75,v65,v62], s[16:23], s[24:27] dmask:0x7 dim:SQ_RSRC_IMG_2D
+  L3580: 004784: F09C070A 00231F1A 00000013                   image_sample_lz v[31:33], [v26,v19], s[12:19], s[4:7] dmask:0x7 dim:SQ_RSRC_IMG_2D
+  L3585: 0047a8: F09C070A 00E51C11 00000014                   image_sample_lz v[28:30], [v17,v20], s[20:27], s[28:31] dmask:0x7 dim:SQ_RSRC_IMG_2D
+  L3590: 0047c8: F09C070A 00652211 00000014                   image_sample_lz v[34:36], [v17,v20], s[20:27], s[12:15] dmask:0x7 dim:SQ_RSRC_IMG_2D
+
+=== ISA image_load: 48 hits ===
+  L300: 000060: F0001F0A 00000833 00000034                   image_load v[8:11], [v51,v52], s[0:7] dmask:0xf dim:SQ_RSRC_IMG_2D unorm
+  L315: 0000cc: F0001C0A 000C1133 00000034                   image_load v[17:18], [v51,v52], s[48:55] dmask:0xc dim:SQ_RSRC_IMG_2D unorm
+  L316: 0000d8: F000120A 00000733 00000034                   image_load v7, [v51,v52], s[0:7] dmask:0x2 dim:SQ_RSRC_IMG_2D unorm
+  L320: 0000f0: F000170A 00080E33 00000034                   image_load v[14:16], [v51,v52], s[32:39] dmask:0x7 dim:SQ_RSRC_IMG_2D unorm
+  L321: 0000fc: F0001108 00040602                            image_load v6, v[2:3], s[16:23] dim:SQ_RSRC_IMG_2D unorm
+  L322: 000104: F000110A 00061433 00000034                   image_load v20, [v51,v52], s[24:31] dim:SQ_RSRC_IMG_2D unorm
+  L323: 000110: F0001F0A 000A0233 00000034                   image_load v[2:5], [v51,v52], s[40:47] dmask:0xf dim:SQ_RSRC_IMG_2D unorm
+  L468: 000438: F000110A 00001D33 00000034                   image_load v29, [v51,v52], s[0:7] dim:SQ_RSRC_IMG_2D unorm
+  L469: 000444: F000110A 00041A33 00000034                   image_load v26, [v51,v52], s[16:23] dim:SQ_RSRC_IMG_2D unorm
+  L762: 000ab4: F000110A 00043633 00000034                   image_load v54, [v51,v52], s[16:23] dim:SQ_RSRC_IMG_2D unorm
+  L784: 000b1c: F000110A 00063836 00000037                   image_load v56, [v54,v55], s[24:31] dim:SQ_RSRC_IMG_2D unorm
+  L785: 000b28: F000110A 00063A39 00000037                   image_load v58, [v57,v55], s[24:31] dim:SQ_RSRC_IMG_2D unorm
+  L786: 000b34: F000110A 00043B36 00000037                   image_load v59, [v54,v55], s[16:23] dim:SQ_RSRC_IMG_2D unorm
+  L787: 000b40: F000110A 00063D36 0000003C                   image_load v61, [v54,v60], s[24:31] dim:SQ_RSRC_IMG_2D unorm
+  L788: 000b4c: F000110A 00043739 00000037                   image_load v55, [v57,v55], s[16:23] dim:SQ_RSRC_IMG_2D unorm
+  L789: 000b58: F000110A 00063E39 0000003C                   image_load v62, [v57,v60], s[24:31] dim:SQ_RSRC_IMG_2D unorm
+  L790: 000b64: F000110A 00043636 0000003C                   image_load v54, [v54,v60], s[16:23] dim:SQ_RSRC_IMG_2D unorm
+  L791: 000b70: F000110A 0006403F 00000034                   image_load v64, [v63,v52], s[24:31] dim:SQ_RSRC_IMG_2D unorm
+  L792: 000b7c: F000110A 00043939 0000003C                   image_load v57, [v57,v60], s[16:23] dim:SQ_RSRC_IMG_2D unorm
+  L794: 000b8c: F000110A 0006413C 00000034                   image_load v65, [v60,v52], s[24:31] dim:SQ_RSRC_IMG_2D unorm
+  L795: 000b98: F000110A 00043F3F 00000034                   image_load v63, [v63,v52], s[16:23] dim:SQ_RSRC_IMG_2D unorm
+  L796: 000ba4: F000110A 00064333 00000042                   image_load v67, [v51,v66], s[24:31] dim:SQ_RSRC_IMG_2D unorm
+  L797: 000bb0: F000110A 00043C3C 00000034                   image_load v60, [v60,v52], s[16:23] dim:SQ_RSRC_IMG_2D unorm
+  L798: 000bbc: F000110A 00064533 00000044                   image_load v69, [v51,v68], s[24:31] dim:SQ_RSRC_IMG_2D unorm
+  L799: 000bc8: F000110A 00044233 00000042                   image_load v66, [v51,v66], s[16:23] dim:SQ_RSRC_IMG_2D unorm
+  L800: 000bd4: F000110A 00064746 00000034                   image_load v71, [v70,v52], s[24:31] dim:SQ_RSRC_IMG_2D unorm
+  L801: 000be0: F000110A 00044433 00000044                   image_load v68, [v51,v68], s[16:23] dim:SQ_RSRC_IMG_2D unorm
+  L802: 000bec: F000110A 00064948 00000034                   image_load v73, [v72,v52], s[24:31] dim:SQ_RSRC_IMG_2D unorm
+  L803: 000bf8: F000110A 00044646 00000034                   image_load v70, [v70,v52], s[16:23] dim:SQ_RSRC_IMG_2D unorm
+  L804: 000c04: F000110A 00064B33 0000004A                   image_load v75, [v51,v74], s[24:31] dim:SQ_RSRC_IMG_2D unorm
+  L805: 000c10: F000110A 00044848 00000034                   image_load v72, [v72,v52], s[16:23] dim:SQ_RSRC_IMG_2D unorm
+  L806: 000c1c: F000110A 00064D33 0000004C                   image_load v77, [v51,v76], s[24:31] dim:SQ_RSRC_IMG_2D unorm
+  L807: 000c28: F000110A 00044A33 0000004A                   image_load v74, [v51,v74], s[16:23] dim:SQ_RSRC_IMG_2D unorm
+  L808: 000c34: F000110A 00044C33 0000004C                   image_load v76, [v51,v76], s[16:23] dim:SQ_RSRC_IMG_2D unorm
+  L959: 000f84: F000110A 00043C33 00000034                   image_load v60, [v51,v52], s[16:23] dim:SQ_RSRC_IMG_2D unorm
+  L1041: 001170: F000110A 00043445 00000044                   image_load v52, [v69,v68], s[16:23] dim:SQ_RSRC_IMG_2D unorm
+  L1042: 00117c: F000110A 00043733 0000002A                   image_load v55, [v51,v42], s[16:23] dim:SQ_RSRC_IMG_2D unorm
+  L1043: 001188: F000110A 00043333 00000044                   image_load v51, [v51,v68], s[16:23] dim:SQ_RSRC_IMG_2D unorm
+  L1044: 001194: F000110A 00042A45 0000002A                   image_load v42, [v69,v42], s[16:23] dim:SQ_RSRC_IMG_2D unorm
+  L1236: 0015f0: F000110A 00043445 00000044                   image_load v52, [v69,v68], s[16:23] dim:SQ_RSRC_IMG_2D unorm
+  L1237: 0015fc: F000110A 00043733 0000002A                   image_load v55, [v51,v42], s[16:23] dim:SQ_RSRC_IMG_2D unorm
+  L1238: 001608: F000110A 00043333 00000044                   image_load v51, [v51,v68], s[16:23] dim:SQ_RSRC_IMG_2D unorm
+  L1239: 001614: F000110A 00042A45 0000002A                   image_load v42, [v69,v42], s[16:23] dim:SQ_RSRC_IMG_2D unorm
+  L1806: 0022ec: F0001112 00043634 00002E35                   image_load v54, [v52,v53,v46], s[16:23] dim:SQ_RSRC_IMG_3D unorm
+  L1851: 0023f0: F0001112 00043634 00003635                   image_load v54, [v52,v53,v54], s[16:23] dim:SQ_RSRC_IMG_3D unorm
+  L2124: 002938: F000110A 00044747 00000048                   image_load v71, [v71,v72], s[16:23] dim:SQ_RSRC_IMG_2D unorm
+  L2195: 002a98: F000110A 00044447 00000044                   image_load v68, [v71,v68], s[16:23] dim:SQ_RSRC_IMG_2D unorm
+  L3724: 004a84: F0001708 00001A15                            image_load v[26:28], v[21:22], s[0:7] dmask:0x7 dim:SQ_RSRC_IMG_2D unorm
+
+=== ISA image_get_resinfo: 0 hits ===
+
+=== ISA wave_quad_dpp: 43 hits ===
+  L748: 000a70: 7E020535                                     v_readfirstlane_b32 s1, v53
+  L749: 000a74: 7E040537                                     v_readfirstlane_b32 s2, v55
+  L1447: 001b10: 7E180534                                     v_readfirstlane_b32 s12, v52
+  L1814: 00231c: 260000E9 DE54C100                            v_min_u32 v0, v0, v0 dpp8:[1,0,3,2,5,4,7,6]
+  L1815: 002324: 260000E9 93601200                            v_min_u32 v0, v0, v0 dpp8:[2,2,0,0,6,6,4,4]
+  L1816: 00232c: 260000E9 00092400                            v_min_u32 v0, v0, v0 dpp8:[4,4,4,4,0,0,0,0]
+  L1818: 00233c: D7780001 02010100                            v_permlanex16_b32 v1, v0, 0, 0
+  L1820: 002348: D7600001 00010100                            v_readlane_b32 s1, v0, 0
+  L1824: 002360: 280000E9 DE54C100                            v_max_u32 v0, v0, v0 dpp8:[1,0,3,2,5,4,7,6]
+  L1825: 002368: 280000E9 93601200                            v_max_u32 v0, v0, v0 dpp8:[2,2,0,0,6,6,4,4]
+  L1826: 002370: 280000E9 00092400                            v_max_u32 v0, v0, v0 dpp8:[4,4,4,4,0,0,0,0]
+  L1828: 002380: D7780001 02010100                            v_permlanex16_b32 v1, v0, 0, 0
+  L1830: 00238c: D760000D 00010100                            v_readlane_b32 s13, v0, 0
+  L1847: 0023e0: 7E720536                                     v_readfirstlane_b32 s57, v54
+  L1855: 00240c: 380000E9 DE54C100                            v_or_b32 v0, v0, v0 dpp8:[1,0,3,2,5,4,7,6]
+  L1856: 002414: 380000E9 93601200                            v_or_b32 v0, v0, v0 dpp8:[2,2,0,0,6,6,4,4]
+  L1857: 00241c: 380000E9 00092400                            v_or_b32 v0, v0, v0 dpp8:[4,4,4,4,0,0,0,0]
+  L1859: 00242c: D7780001 02010100                            v_permlanex16_b32 v1, v0, 0, 0
+  L1861: 002438: D7600002 00010100                            v_readlane_b32 s2, v0, 0
+  L1870: 002460: 7E740537                                     v_readfirstlane_b32 s58, v55
+  L1944: 0025c4: 7E8A053C                                     v_readfirstlane_b32 s69, v60
+  L1945: 0025c8: 7E84053D                                     v_readfirstlane_b32 s66, v61
+  L1949: 0025d8: 7E88053A                                     v_readfirstlane_b32 s68, v58
+  L1951: 0025e4: 7E8C0549                                     v_readfirstlane_b32 s70, v73
+  L1952: 0025e8: 7E98054B                                     v_readfirstlane_b32 s76, v75
+  L1960: 002608: 7E5A0546                                     v_readfirstlane_b32 s45, v70
+  L1961: 00260c: 7E7E0544                                     v_readfirstlane_b32 s63, v68
+  L1962: 002610: 7E5E0542                                     v_readfirstlane_b32 s47, v66
+  L1975: 00265c: 7E800548                                     v_readfirstlane_b32 s64, v72
+  L1977: 002664: 7E820542                                     v_readfirstlane_b32 s65, v66
+  L1978: 002668: 7E7C0544                                     v_readfirstlane_b32 s62, v68
+  L2154: 0029d4: 7E220548                                     v_readfirstlane_b32 s17, v72
+  L2161: 0029f4: 7E220548                                     v_readfirstlane_b32 s17, v72
+  L2252: 002bb0: 7E940544                                     v_readfirstlane_b32 s74, v68
+  L2253: 002bb4: 7E380546                                     v_readfirstlane_b32 s28, v70
+  L2279: 002c34: 7E660547                                     v_readfirstlane_b32 s51, v71
+  L2280: 002c38: 7E480544                                     v_readfirstlane_b32 s36, v68
+  L2281: 002c3c: 7E640542                                     v_readfirstlane_b32 s50, v66
+  L2282: 002c40: 7E920546                                     v_readfirstlane_b32 s73, v70
+  L2283: 002c44: 7E620548                                     v_readfirstlane_b32 s49, v72
+  L2931: 003a04: 7E220547                                     v_readfirstlane_b32 s17, v71
+  L2933: 003a0c: 7E20054A                                     v_readfirstlane_b32 s16, v74
+  L3773: 004b94: 7E040508                                     v_readfirstlane_b32 s2, v8
+
+=== ISA legacy: 754 hits ===
+  L332: 000148: 0E1212FF 437F0000                            v_mul_legacy_f32 v9, lit(0x437f0000), v9
+  L333: 000150: 0E1414FF 437F0000                            v_mul_legacy_f32 v10, lit(0x437f0000), v10
+  L334: 000158: 0E1616FF 437F0000                            v_mul_legacy_f32 v11, lit(0x437f0000), v11
+  L351: 0001cc: 0E2222FF 437F0000                            v_mul_legacy_f32 v17, lit(0x437f0000), v17
+  L354: 0001dc: 0E3424FF 437F0000                            v_mul_legacy_f32 v26, lit(0x437f0000), v18
+  L364: 000214: 0E1E1F0F                                     v_mul_legacy_f32 v15, v15, v15
+  L366: 00021c: 0E26150A                                     v_mul_legacy_f32 v19, v10, v10
+  L370: 00022c: 0E381D0E                                     v_mul_legacy_f32 v28, v14, v14
+  L380: 00025c: 0E1E3B0F                                     v_mul_legacy_f32 v15, v15, v29
+  L390: 0002a0: 0E202110                                     v_mul_legacy_f32 v16, v16, v16
+  L395: 0002b4: 0E1C1D10                                     v_mul_legacy_f32 v14, v16, v14
+  L396: 0002b8: 0E202D1C                                     v_mul_legacy_f32 v16, v28, v22
+  L399: 0002cc: 0E10451B                                     v_mul_legacy_f32 v8, v27, v34
+  L400: 0002d0: 0E14370A                                     v_mul_legacy_f32 v10, v10, v27
+  L401: 0002d4: 0E123709                                     v_mul_legacy_f32 v9, v9, v27
+  L410: 0002f8: 0E0A0AFF 437F0000                            v_mul_legacy_f32 v5, lit(0x437f0000), v5
+  L435: 000378: 0E220AFF 3B808081                            v_mul_legacy_f32 v17, lit(0x3b808081), v5
+  L442: 0003a4: D507002D 00002C17                            v_mul_legacy_f32 v45, s23, s22
+  L446: 0003bc: 0E0A172D                                     v_mul_legacy_f32 v5, v45, v11
+  L447: 0003c0: 0E282F05                                     v_mul_legacy_f32 v20, v5, v23
+  L448: 0003c4: 0E2A2505                                     v_mul_legacy_f32 v21, v5, v18
+  L449: 0003c8: 0E2C3105                                     v_mul_legacy_f32 v22, v5, v24
+  L492: 0004bc: 0E16172D                                     v_mul_legacy_f32 v11, v45, v11
+  L537: 0005b4: D507002E 0001E006                            v_mul_legacy_f32 v46, s6, 0.5
+  L538: 0005bc: D5070030 0001E007                            v_mul_legacy_f32 v48, s7, 0.5
+  L540: 0005c8: 0E423323                                     v_mul_legacy_f32 v33, v35, v25
+  L543: 0005d8: 0E4A371E                                     v_mul_legacy_f32 v37, v30, v27
+  L555: 00061c: D507812E 0002652E                            v_mul_legacy_f32 v46, abs(v46), v50 clamp
+  L556: 000624: D5078130 00026F30                            v_mul_legacy_f32 v48, abs(v48), v55 clamp
+  L559: 000638: D507802E 00025CFF 40A00001                   v_mul_legacy_f32 v46, lit(0x40a00001), v46 clamp
+  L561: 00064c: 0E5C5D2E                                     v_mul_legacy_f32 v46, v46, v46
+  L562: 000650: 0E5C612E                                     v_mul_legacy_f32 v46, v46, v48
+  L581: 0006b0: 0E363919                                     v_mul_legacy_f32 v27, v25, v28
+  L582: 0006b4: 0E32391D                                     v_mul_legacy_f32 v25, v29, v28
+  L583: 0006b8: 0E34391A                                     v_mul_legacy_f32 v26, v26, v28
+  L584: 0006bc: 0E38411E                                     v_mul_legacy_f32 v28, v30, v32
+  L585: 0006c0: 0E3A411F                                     v_mul_legacy_f32 v29, v31, v32
+  L586: 0006c4: 0E3C4121                                     v_mul_legacy_f32 v30, v33, v32
+  L590: 0006d4: 0E363640                                     v_mul_legacy_f32 v27, s64, v27
+  L591: 0006d8: 0E343441                                     v_mul_legacy_f32 v26, s65, v26
+  L592: 0006dc: 0E323242                                     v_mul_legacy_f32 v25, s66, v25
+  L593: 0006e0: 0E383834                                     v_mul_legacy_f32 v28, s52, v28
+  L594: 0006e4: 0E3A3A35                                     v_mul_legacy_f32 v29, s53, v29
+  L595: 0006e8: 0E3C3C36                                     v_mul_legacy_f32 v30, s54, v30
+  L616: 000744: 0E3608FF 41700000                            v_mul_legacy_f32 v27, lit(0x41700000), v4
+  L630: 0007a8: 0E462512                                     v_mul_legacy_f32 v35, v18, v18
+  L643: 0007f4: 0E361EFF 41840000                            v_mul_legacy_f32 v27, lit(0x41840000), v15
+  L649: 00081c: 0E3E2524                                     v_mul_legacy_f32 v31, v36, v18
+  L650: 000820: 0E402F24                                     v_mul_legacy_f32 v32, v36, v23
+  L653: 000830: 0E423124                                     v_mul_legacy_f32 v33, v36, v24
+  L654: 000834: 0E46151F                                     v_mul_legacy_f32 v35, v31, v10
+  L661: 000860: 0E462713                                     v_mul_legacy_f32 v35, v19, v19
+  L664: 000878: 0E601319                                     v_mul_legacy_f32 v48, v25, v9
+  L666: 000884: 0E761519                                     v_mul_legacy_f32 v59, v25, v10
+  L667: 000888: 0E781119                                     v_mul_legacy_f32 v60, v25, v8
+  L668: 00088c: 0E46351A                                     v_mul_legacy_f32 v35, v26, v26
+  L670: 000898: 0E604522                                     v_mul_legacy_f32 v48, v34, v34
+  L683: 0008e0: D5078028 000274FF 3F8B2164                   v_mul_legacy_f32 v40, lit(0x3f8b2164), v58 clamp
+  L684: 0008ec: 0E4A24FF 3EA2F983                            v_mul_legacy_f32 v37, lit(0x3ea2f983), v18
+  L685: 0008f4: 0E4C4CFF 3EA2F983                            v_mul_legacy_f32 v38, lit(0x3ea2f983), v38
+  ... (+694 more)
+
+=== ISA pkrtz_cvt: 3 hits ===
+  L3916: 004ec0: 5E04170E                                     v_cvt_pkrtz_f16_f32 v2, v14, v11
+  L3917: 004ec4: 5E061310                                     v_cvt_pkrtz_f16_f32 v3, v16, v9
+  L3921: 004ed8: 5E080D06                                     v_cvt_pkrtz_f16_f32 v4, v6, v6
+
+=== ISA exp: 2 hits ===
+  L3918: 004ec8: F800040F 00000302                            exp mrt0, v2, v2, v3, v3 compr
+  L3923: 004ee0: F8001C13 00000004                            exp mrt1, v4, v4, off, off done compr vm
+
+=== ISA interp: 0 hits ===
+
+=== ISA exec_ops: 45 hits ===
+  L414: 000310: 8A7E7E02                                     s_andn2_b32 exec_lo, s2, exec_lo
+  L422: 000334: BE813C01                                     s_and_saveexec_b32 s1, s1
+  L436: 000380: BEFE0302                                     s_mov_b32 exec_lo, s2
+  L450: 0003cc: BE8C3C00                                     s_and_saveexec_b32 s12, s0
+  L476: 00046c: BE903C00                                     s_and_saveexec_b32 s16, s0
+  L486: 00049c: 8A7E7E11                                     s_andn2_b32 exec_lo, s17, exec_lo
+  L494: 0004c8: BEFE0310                                     s_mov_b32 exec_lo, s16
+  L500: 0004ec: BEFE030C                                     s_mov_b32 exec_lo, s12
+  L709: 0009a0: BEFE0300                                     s_mov_b32 exec_lo, s0
+  L736: 000a30: BEFE0301                                     s_mov_b32 exec_lo, s1
+  L904: 000e4c: BEFE0302                                     s_mov_b32 exec_lo, s2
+  L937: 000efc: BE813C01                                     s_and_saveexec_b32 s1, s1
+  L950: 000f50: BEFE0301                                     s_mov_b32 exec_lo, s1
+  L1018: 001100: BEA03C01                                     s_and_saveexec_b32 s32, s1
+  L1130: 001390: BE833C01                                     s_and_saveexec_b32 s3, s1
+  L1201: 001544: BEFE0303                                     s_mov_b32 exec_lo, s3
+  L1202: 001548: 8A7E7E20                                     s_andn2_b32 exec_lo, s32, exec_lo
+  L1213: 001580: BEA13C01                                     s_and_saveexec_b32 s33, s1
+  L1325: 001810: BE833C01                                     s_and_saveexec_b32 s3, s1
+  L1396: 0019c0: BEFE0320                                     s_mov_b32 exec_lo, s32
+  L1605: 001eb0: BEFE0307                                     s_mov_b32 exec_lo, s7
+  L1651: 001f8c: BEFE0303                                     s_mov_b32 exec_lo, s3
+  L1749: 0021a4: BEFE0301                                     s_mov_b32 exec_lo, s1
+  L1795: 0022b4: BEFE0301                                     s_mov_b32 exec_lo, s1
+  L1812: 002310: BE823DC1                                     s_or_saveexec_b32 s2, -1
+  L1821: 002350: BEFE0302                                     s_mov_b32 exec_lo, s2
+  L1822: 002354: BE823DC1                                     s_or_saveexec_b32 s2, -1
+  L1831: 002394: BEFE0302                                     s_mov_b32 exec_lo, s2
+  L1852: 0023fc: BE813DC1                                     s_or_saveexec_b32 s1, -1
+  L1862: 002440: BEFE0301                                     s_mov_b32 exec_lo, s1
+  L1979: 00266c: BE823C01                                     s_and_saveexec_b32 s2, s1
+  L1991: 0026a8: BE833C01                                     s_and_saveexec_b32 s3, s1
+  L2069: 002838: BEFE0302                                     s_mov_b32 exec_lo, s2
+  L2209: 002ae8: BEFE0301                                     s_mov_b32 exec_lo, s1
+  L3270: 004160: BEFE0305                                     s_mov_b32 exec_lo, s5
+  L3438: 004498: BEFE032C                                     s_mov_b32 exec_lo, s44
+  L3548: 0046e0: BEFE033C                                     s_mov_b32 exec_lo, s60
+  L3558: 004708: BEFE030C                                     s_mov_b32 exec_lo, s12
+  L3642: 0048e0: BE843C0A                                     s_and_saveexec_b32 s4, s10
+  L3656: 00492c: BEFE0304                                     s_mov_b32 exec_lo, s4
+  L3691: 0049e8: BEFE0310                                     s_mov_b32 exec_lo, s16
+  L3711: 004a44: BE8F3C00                                     s_and_saveexec_b32 s15, s0
+  L3793: 004c10: BEFE030F                                     s_mov_b32 exec_lo, s15
+  L3797: 004c20: BE8A3C0A                                     s_and_saveexec_b32 s10, s10
+  L3870: 004db8: BEFE030A                                     s_mov_b32 exec_lo, s10
+
+=== DXIL quad_wave_helper: 44 hits ===
+  L1571: %1381 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %1379)  ; WaveReadLaneFirst(value)
+  L1572: %1382 = call i1 @dx.op.isHelperLane.i1(i32 221)  ; IsHelperLane()
+  L1574: %1384 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %1380)  ; WaveReadLaneFirst(value)
+  L3226: %2984 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %2952)  ; WaveReadLaneFirst(value)
+  L3227: %2985 = call i1 @dx.op.isHelperLane.i1(i32 221)  ; IsHelperLane()
+  L4286: %4026 = call i32 @dx.op.waveActiveOp.i32(i32 119, i32 %4024, i8 2, i8 1)  ; WaveActiveOp(value,op,sop)
+  L4287: %4027 = call i32 @dx.op.waveActiveOp.i32(i32 119, i32 %4025, i8 3, i8 1)  ; WaveActiveOp(value,op,sop)
+  L4306: %4042 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4041)  ; WaveReadLaneFirst(value)
+  L4307: %4043 = call i1 @dx.op.isHelperLane.i1(i32 221)  ; IsHelperLane()
+  L4312: %4048 = call i32 @dx.op.waveActiveBit.i32(i32 120, i32 %4047, i8 1)  ; WaveActiveBit(value,op)
+  L4331: %4063 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4062)  ; WaveReadLaneFirst(value)
+  L4332: %4064 = call i1 @dx.op.isHelperLane.i1(i32 221)  ; IsHelperLane()
+  L4595: %4317 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4307)  ; WaveReadLaneFirst(value)
+  L4596: %4318 = call i1 @dx.op.isHelperLane.i1(i32 221)  ; IsHelperLane()
+  L4598: %4320 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4312)  ; WaveReadLaneFirst(value)
+  L4604: %4326 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4302)  ; WaveReadLaneFirst(value)
+  L4607: %4329 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4290)  ; WaveReadLaneFirst(value)
+  L4609: %4331 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4293)  ; WaveReadLaneFirst(value)
+  L4629: %4351 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4339)  ; WaveReadLaneFirst(value)
+  L4631: %4353 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4344)  ; WaveReadLaneFirst(value)
+  L4633: %4355 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4349)  ; WaveReadLaneFirst(value)
+  L4687: %4409 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4394)  ; WaveReadLaneFirst(value)
+  L4689: %4411 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4401)  ; WaveReadLaneFirst(value)
+  L4691: %4413 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4408)  ; WaveReadLaneFirst(value)
+  L5047: %4729 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4728)  ; WaveReadLaneFirst(value)
+  L5048: %4730 = call i1 @dx.op.isHelperLane.i1(i32 221)  ; IsHelperLane()
+  L5064: %4746 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4732)  ; WaveReadLaneFirst(value)
+  L5210: %4878 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4872)  ; WaveReadLaneFirst(value)
+  L5211: %4879 = call i1 @dx.op.isHelperLane.i1(i32 221)  ; IsHelperLane()
+  L5213: %4881 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4875)  ; WaveReadLaneFirst(value)
+  L5295: %4963 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4950)  ; WaveReadLaneFirst(value)
+  L5297: %4965 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4953)  ; WaveReadLaneFirst(value)
+  L5299: %4967 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4956)  ; WaveReadLaneFirst(value)
+  L5301: %4969 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4959)  ; WaveReadLaneFirst(value)
+  L5303: %4971 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4962)  ; WaveReadLaneFirst(value)
+  L6430: %6058 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %6023)  ; WaveReadLaneFirst(value)
+  L6431: %6059 = call i1 @dx.op.isHelperLane.i1(i32 221)  ; IsHelperLane()
+  L6434: %6062 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %6026)  ; WaveReadLaneFirst(value)
+  L9209: %8734 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %8721)  ; WaveReadLaneFirst(value)
+  L9210: %8735 = call i1 @dx.op.isHelperLane.i1(i32 221)  ; IsHelperLane()
+  L9840: declare i32 @dx.op.waveReadLaneFirst.i32(i32, i32) #2
+  L9843: declare i1 @dx.op.isHelperLane.i1(i32) #1
+  L9852: declare i32 @dx.op.waveActiveOp.i32(i32, i32, i8, i8) #2
+  L9855: declare i32 @dx.op.waveActiveBit.i32(i32, i32, i8) #2
+
+=== DXIL gather: 2 hits ===
+  L2076: %1868 = call %dx.types.ResRet.f32 @dx.op.textureGather.f32(i32 73, %dx.types.Handle %1865, %dx.types.Handle %1867, float %1850, float %1855, float undef, float undef, i32 0, i32 0, i32 0)  ; TextureGather(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,channel)
+  L9849: declare %dx.types.ResRet.f32 @dx.op.textureGather.f32(i32, %dx.types.Handle, %dx.types.Handle, float, float, float, float, i32, i32, i32) #1
+
+=== DXIL sample: 43 hits ===
+  L941: %785 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %782, %dx.types.Handle %784, float %760, float %763, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L959: %803 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %802, %dx.types.Handle %784, float %768, float %772, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L974: %818 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %817, %dx.types.Handle %784, float %760, float %763, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L989: %833 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %832, %dx.types.Handle %784, float %768, float %772, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L1277: %1105 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %1102, %dx.types.Handle %1104, float %1054, float %1050, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L1285: %1113 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %1102, %dx.types.Handle %1104, float %1074, float %1050, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L1961: %1759 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %1756, %dx.types.Handle %1758, float %1732, float %1733, float undef, float undef, i32 0, i32 0, i32 undef, float 1.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L2540: %2328 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %2325, %dx.types.Handle %2327, float %2313, float %2310, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L2572: %2360 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %2359, %dx.types.Handle %2327, float %2349, float %2348, float undef, float undef, i32 0, i32 0, i32 undef, float %2342)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L2574: %2362 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %2359, %dx.types.Handle %2327, float %2346, float %2344, float undef, float undef, i32 0, i32 0, i32 undef, float %2342)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L3018: %2792 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %2789, %dx.types.Handle %2791, float %2778, float %2775, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L3047: %2821 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %2820, %dx.types.Handle %2791, float %2810, float %2809, float undef, float undef, i32 0, i32 0, i32 undef, float %2806)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L3049: %2823 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %2820, %dx.types.Handle %2791, float %2808, float %2807, float undef, float undef, i32 0, i32 0, i32 undef, float %2806)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L3211: %2969 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %2966, %dx.types.Handle %2968, float %2947, float %2948, float 0.000000e+00, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L3216: %2974 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %2966, %dx.types.Handle %2968, float %2947, float %2948, float 2.000000e+00, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L3221: %2979 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %2966, %dx.types.Handle %2968, float %2947, float %2948, float 1.000000e+00, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L3396: %3154 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %3153, %dx.types.Handle %2968, float %2946, float undef, float undef, float undef, i32 0, i32 undef, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L3403: %3161 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %2966, %dx.types.Handle %2968, float %2947, float %2948, float 3.000000e+00, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L3408: %3166 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %2966, %dx.types.Handle %2968, float %2947, float %2948, float 4.000000e+00, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L3413: %3171 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %2966, %dx.types.Handle %2968, float %2947, float %2948, float 6.000000e+00, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L3417: %3175 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %2966, %dx.types.Handle %2968, float %2947, float %2948, float 5.000000e+00, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L3432: %3190 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %3189, %dx.types.Handle %1104, float %2869, float %2864, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L3446: %3204 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %3203, %dx.types.Handle %2968, float %3132, float 1.000000e+00, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L4156: %3902 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %3899, %dx.types.Handle %3901, float %3824, float undef, float undef, float undef, i32 0, i32 undef, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L5406: %5064 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %5061, %dx.types.Handle %5063, float %5048, float %5051, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L5579: %5233 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %5206, %dx.types.Handle %5063, float %5223, float %5227, float %5232, float undef, i32 undef, i32 undef, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L5670: %5318 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %5289, %dx.types.Handle %5291, float %5308, float %5312, float %5317, float undef, i32 undef, i32 undef, i32 undef, float %5278)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L5773: %5421 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %5289, %dx.types.Handle %5291, float %5411, float %5415, float %5420, float undef, i32 undef, i32 undef, i32 undef, float %5013)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L5902: %5546 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %5543, %dx.types.Handle %5545, float %5533, float %5530, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L6155: %5795 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %5768, %dx.types.Handle %5545, float %5785, float %5789, float %5794, float undef, i32 undef, i32 undef, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L6259: %5893 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %5864, %dx.types.Handle %5866, float %5883, float %5887, float %5892, float undef, i32 undef, i32 undef, i32 undef, float %5843)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L6367: %6001 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %5864, %dx.types.Handle %5866, float %5991, float %5995, float %6000, float undef, i32 undef, i32 undef, i32 undef, float %5013)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L7120: %6744 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %6741, %dx.types.Handle %6743, float %6734, float %6736, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L7183: %6801 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %6800, %dx.types.Handle %1104, float %6793, float %6795, float undef, float undef, i32 0, i32 0, i32 undef, float %6792)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L7190: %6808 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %6800, %dx.types.Handle %1104, float %6778, float %6787, float undef, float undef, i32 0, i32 0, i32 undef, float %5013)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L7365: %6977 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %6974, %dx.types.Handle %6976, float %6901, float %6964, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L7627: %7235 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %7232, %dx.types.Handle %7234, float %7225, float %7227, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L7701: %7303 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %7302, %dx.types.Handle %1104, float %7294, float %7297, float undef, float undef, i32 0, i32 0, i32 undef, float %7280)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L7722: %7324 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %7302, %dx.types.Handle %1104, float %7321, float %7323, float undef, float undef, i32 0, i32 0, i32 undef, float %5013)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L8633: %8176 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %8175, %dx.types.Handle %1104, float %1164, float %1147, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L8649: %8192 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %8189, %dx.types.Handle %8191, float %8161, float %8165, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L8665: %8208 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %8205, %dx.types.Handle %8207, float %8161, float %8165, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L9837: declare %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32, %dx.types.Handle, %dx.types.Handle, float, float, float, float, i32, i32, i32, float) #1
+
+=== DXIL textureLoad: 50 hits ===
+  L134: %30 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %29, i32 0, i32 %8, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L239: %135 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %134, i32 0, i32 %8, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L252: %148 = call %dx.types.ResRet.i32 @dx.op.textureLoad.i32(i32 66, %dx.types.Handle %147, i32 0, i32 %8, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L269: %165 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %164, i32 0, i32 %8, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L283: %179 = call %dx.types.ResRet.i32 @dx.op.textureLoad.i32(i32 66, %dx.types.Handle %178, i32 0, i32 %152, i32 %154, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L295: %191 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %190, i32 0, i32 %8, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L308: %204 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %203, i32 0, i32 %8, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L718: %582 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %581, i32 0, i32 %8, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L730: %594 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %593, i32 0, i32 %8, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1610: %1420 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1419, i32 0, i32 %8, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1647: %1453 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1452, i32 0, i32 %1429, i32 %1430, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1649: %1455 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1452, i32 0, i32 %1431, i32 %1430, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1651: %1457 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1419, i32 0, i32 %1429, i32 %1430, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1653: %1459 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1452, i32 0, i32 %1429, i32 %1432, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1655: %1461 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1419, i32 0, i32 %1431, i32 %1430, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1657: %1463 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1452, i32 0, i32 %1431, i32 %1432, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1659: %1465 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1419, i32 0, i32 %1429, i32 %1432, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1661: %1467 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1452, i32 0, i32 %1433, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1663: %1469 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1419, i32 0, i32 %1431, i32 %1432, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1666: %1472 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1452, i32 0, i32 %1471, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1668: %1474 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1419, i32 0, i32 %1433, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1670: %1476 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1452, i32 0, i32 %8, i32 %1434, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1672: %1478 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1419, i32 0, i32 %1471, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1674: %1480 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1452, i32 0, i32 %8, i32 %1435, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1676: %1482 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1419, i32 0, i32 %8, i32 %1434, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1678: %1484 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1452, i32 0, i32 %1436, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1680: %1486 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1419, i32 0, i32 %8, i32 %1435, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1682: %1488 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1452, i32 0, i32 %1437, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1684: %1490 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1419, i32 0, i32 %1436, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1686: %1492 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1452, i32 0, i32 %8, i32 %1438, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1688: %1494 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1419, i32 0, i32 %1437, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1690: %1496 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1452, i32 0, i32 %8, i32 %1439, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1692: %1498 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1419, i32 0, i32 %8, i32 %1438, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1694: %1500 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1419, i32 0, i32 %8, i32 %1439, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L2023: %1817 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1816, i32 0, i32 %8, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L2206: %1996 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1995, i32 0, i32 %1978, i32 %1976, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L2208: %1998 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1995, i32 0, i32 %1974, i32 %1980, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L2210: %2000 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1995, i32 0, i32 %1974, i32 %1976, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L2212: %2002 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1995, i32 0, i32 %1978, i32 %1980, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L2691: %2467 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %2466, i32 0, i32 %2449, i32 %2447, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L2693: %2469 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %2466, i32 0, i32 %2445, i32 %2451, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L2695: %2471 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %2466, i32 0, i32 %2445, i32 %2447, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L2697: %2473 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %2466, i32 0, i32 %2449, i32 %2451, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L4275: %4019 = call %dx.types.ResRet.i32 @dx.op.textureLoad.i32(i32 66, %dx.types.Handle %4018, i32 0, i32 %4007, i32 %4008, i32 0, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L4310: %4046 = call %dx.types.ResRet.i32 @dx.op.textureLoad.i32(i32 66, %dx.types.Handle %4018, i32 0, i32 %4007, i32 %4008, i32 %4045, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L5002: %4688 = call %dx.types.ResRet.i32 @dx.op.textureLoad.i32(i32 66, %dx.types.Handle %4687, i32 0, i32 %4675, i32 %4674, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L5116: %4798 = call %dx.types.ResRet.i32 @dx.op.textureLoad.i32(i32 66, %dx.types.Handle %4797, i32 0, i32 %4787, i32 %4780, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L9107: %8636 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %8635, i32 0, i32 %8624, i32 %8625, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L9822: declare %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32, %dx.types.Handle, i32, i32, i32, i32, i32, i32, i32) #1
+  L9825: declare %dx.types.ResRet.i32 @dx.op.textureLoad.i32(i32, %dx.types.Handle, i32, i32, i32, i32, i32, i32, i32) #1
+
+=== DXIL storeOutput: 7 hits ===
+  L9792: call void @dx.op.storeOutput.f32(i32 5, i32 0, i32 0, i8 0, float %9137)  ; StoreOutput(outputSigId,rowIndex,colIndex,value)
+  L9793: call void @dx.op.storeOutput.f32(i32 5, i32 0, i32 0, i8 1, float %9183)  ; StoreOutput(outputSigId,rowIndex,colIndex,value)
+  L9794: call void @dx.op.storeOutput.f32(i32 5, i32 0, i32 0, i8 2, float %9136)  ; StoreOutput(outputSigId,rowIndex,colIndex,value)
+  L9795: call void @dx.op.storeOutput.f32(i32 5, i32 0, i32 0, i8 3, float %9300)  ; StoreOutput(outputSigId,rowIndex,colIndex,value)
+  L9796: call void @dx.op.storeOutput.i32(i32 5, i32 1, i32 0, i8 0, i32 %9302)  ; StoreOutput(outputSigId,rowIndex,colIndex,value)
+  L9867: declare void @dx.op.storeOutput.f32(i32, i32, i32, i8, float) #2
+  L9870: declare void @dx.op.storeOutput.i32(i32, i32, i32, i8, i32) #2
+
+=== DXIL res_bind: 101 hits ===
+  L107: %3 = call %dx.types.Handle @dx.op.createHandleFromBinding(i32 217, %dx.types.ResBind { i32 0, i32 0, i32 0, i8 2 }, i32 0, i1 false)  ; CreateHandleFromBinding(bind,index,nonUniformIndex)
+  L125: %21 = call %dx.types.Handle @dx.op.createHandleFromBinding(i32 217, %dx.types.ResBind { i32 252, i32 252, i32 1, i8 0 }, i32 252, i1 false)  ; CreateHandleFromBinding(bind,index,nonUniformIndex)
+  L132: %28 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %27, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L151: %47 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %46, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L155: %51 = call %dx.types.Handle @dx.op.createHandleFromBinding(i32 217, %dx.types.ResBind { i32 253, i32 253, i32 1, i8 0 }, i32 253, i1 false)  ; CreateHandleFromBinding(bind,index,nonUniformIndex)
+  L198: %94 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %93, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L237: %133 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %132, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L250: %146 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %145, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L267: %163 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %162, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L281: %177 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %176, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L293: %189 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %188, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L306: %202 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %201, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L557: %441 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %440, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L588: %472 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %471, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L664: %534 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %533, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L683: %553 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %552, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L716: %580 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %579, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L728: %592 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %591, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L819: %665 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %664, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L840: %686 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %685, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L884: %728 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %727, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L937: %781 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %780, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L939: %783 = call %dx.types.Handle @dx.op.createHandleFromBinding(i32 217, %dx.types.ResBind { i32 0, i32 0, i32 0, i8 3 }, i32 0, i1 false)  ; CreateHandleFromBinding(bind,index,nonUniformIndex)
+  L957: %801 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %800, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L972: %816 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %815, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L987: %831 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %830, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L1273: %1101 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %1100, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L1275: %1103 = call %dx.types.Handle @dx.op.createHandleFromBinding(i32 217, %dx.types.ResBind { i32 1, i32 1, i32 0, i8 3 }, i32 1, i1 false)  ; CreateHandleFromBinding(bind,index,nonUniformIndex)
+  L1475: %1293 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %1292, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L1506: %1324 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %1323, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L1534: %1348 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %1347, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L1558: %1370 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %1369, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L1594: %1404 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %1403, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L1608: %1418 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %1417, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L1645: %1451 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %1450, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L1857: %1657 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %1656, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L1905: %1705 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %1704, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L1957: %1755 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %1754, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L1959: %1757 = call %dx.types.Handle @dx.op.createHandleFromBinding(i32 217, %dx.types.ResBind { i32 0, i32 0, i32 0, i8 3 }, i32 0, i1 false)  ; CreateHandleFromBinding(bind,index,nonUniformIndex)
+  L2021: %1815 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %1814, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L2072: %1864 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %1863, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L2074: %1866 = call %dx.types.Handle @dx.op.createHandleFromBinding(i32 217, %dx.types.ResBind { i32 0, i32 0, i32 0, i8 3 }, i32 0, i1 false)  ; CreateHandleFromBinding(bind,index,nonUniformIndex)
+  L2204: %1994 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %1993, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L2536: %2324 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %2323, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L2538: %2326 = call %dx.types.Handle @dx.op.createHandleFromBinding(i32 217, %dx.types.ResBind { i32 2, i32 2, i32 0, i8 3 }, i32 2, i1 false)  ; CreateHandleFromBinding(bind,index,nonUniformIndex)
+  L2570: %2358 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %2357, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L2689: %2465 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %2464, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L3014: %2788 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %2787, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L3016: %2790 = call %dx.types.Handle @dx.op.createHandleFromBinding(i32 217, %dx.types.ResBind { i32 2, i32 2, i32 0, i8 3 }, i32 2, i1 false)  ; CreateHandleFromBinding(bind,index,nonUniformIndex)
+  L3045: %2819 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %2818, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L3207: %2965 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %2964, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L3209: %2967 = call %dx.types.Handle @dx.op.createHandleFromBinding(i32 217, %dx.types.ResBind { i32 0, i32 0, i32 0, i8 3 }, i32 0, i1 false)  ; CreateHandleFromBinding(bind,index,nonUniformIndex)
+  L3258: %3016 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %3015, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L3315: %3073 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %3072, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L3342: %3100 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %3099, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L3394: %3152 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %3151, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L3430: %3188 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %3187, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L3444: %3202 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %3201, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L4090: %3836 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %3835, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L4129: %3875 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %3874, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L4152: %3898 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %3897, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L4154: %3900 = call %dx.types.Handle @dx.op.createHandleFromBinding(i32 217, %dx.types.ResBind { i32 0, i32 0, i32 0, i8 3 }, i32 0, i1 false)  ; CreateHandleFromBinding(bind,index,nonUniformIndex)
+  L4273: %4017 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %4016, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L4362: %4090 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %4089, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L4951: %4637 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %4636, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L5000: %4686 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %4685, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L5114: %4796 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %4795, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L5402: %5060 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %5059, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L5404: %5062 = call %dx.types.Handle @dx.op.createHandleFromBinding(i32 217, %dx.types.ResBind { i32 0, i32 0, i32 0, i8 3 }, i32 0, i1 false)  ; CreateHandleFromBinding(bind,index,nonUniformIndex)
+  L5551: %5205 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %5204, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L5640: %5288 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %5287, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L5642: %5290 = call %dx.types.Handle @dx.op.createHandleFromBinding(i32 217, %dx.types.ResBind { i32 2, i32 2, i32 0, i8 3 }, i32 2, i1 false)  ; CreateHandleFromBinding(bind,index,nonUniformIndex)
+  L5898: %5542 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %5541, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L5900: %5544 = call %dx.types.Handle @dx.op.createHandleFromBinding(i32 217, %dx.types.ResBind { i32 0, i32 0, i32 0, i8 3 }, i32 0, i1 false)  ; CreateHandleFromBinding(bind,index,nonUniformIndex)
+  L6127: %5767 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %5766, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L6229: %5863 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %5862, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L6231: %5865 = call %dx.types.Handle @dx.op.createHandleFromBinding(i32 217, %dx.types.ResBind { i32 2, i32 2, i32 0, i8 3 }, i32 2, i1 false)  ; CreateHandleFromBinding(bind,index,nonUniformIndex)
+  L7116: %6740 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %6739, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L7118: %6742 = call %dx.types.Handle @dx.op.createHandleFromBinding(i32 217, %dx.types.ResBind { i32 0, i32 0, i32 0, i8 3 }, i32 0, i1 false)  ; CreateHandleFromBinding(bind,index,nonUniformIndex)
+  L7181: %6799 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %6798, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  ... (+21 more)

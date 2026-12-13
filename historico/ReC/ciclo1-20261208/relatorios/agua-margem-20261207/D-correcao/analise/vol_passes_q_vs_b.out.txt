@@ -1,0 +1,269 @@
+
+================ 577248728544d74b ================
+  [Q(1280x720)] 2 hits
+    L92512: 13865 list 0x21408e607e0 dispatch 160x90x1 [compute 577248728544d74b] | 577248728544d74b: u4=0xa16a00 [heap 330576: Placed(false, [1, 0, 0, 0, 14144, 0, 1, 65537, 0, 1, 0, 1, 0, 0], [0, 1, 5768, 0, 0, 0, 104, 136, 0, 0, 2087390208, 1, 0 title 0x17c6b0c00+0x3740 host Some(
+  [B(1120x624)] 2 hits
+    L54077: 10050 list 0x13288a7b000 dispatch 140x78x1 [compute 577248728544d74b] | 577248728544d74b: u4=0xa15d00 [heap 330472: null] u5=0x2335fe0 
+      577248728544d74b Sampler s2+0: ImmediateSampler
+      577248728544d74b Sampler s18+0: ImmediateSampler
+      577248728544d74b Srv s0+8: placed uav=false dim 1 448000x1 f0 layout 0x1 at 0x470aa740
+      577248728544d74b Srv s0+48: buffer Some((5809110976, 16))
+      577248728544d74b Srv s0+64: placed uav=false dim 1 2044x1 f0 layout 0x1 at 0x42aeee00
+      577248728544d74b Srv s0+72: placed uav=false dim 1 2048x1 f0 layout 0x1 at 0x1571dca00
+      577248728544d74b Srv s0+128: placed uav=false dim 1 960000x1 f0 layout 0x1 at 0x40f50000
+      577248728544d74b Srv s0+184: 1120x39 f57 flags 0x4 of 0x135fcbaa8a0
+      577248728544d74b Srv s0+304: 70x40 f24 flags 0x4 of 0x135fb3842b0
+      577248728544d74b Srv s0+552: 1120x624 f28 flags 0x5 of 0x135fd9a57a0
+      577248728544d74b Srv s0+568: 1120x39 f57 flags 0x4 of 0x135fcbadc40
+      577248728544d74b Srv s0+600: placed uav=false dim 3 64x64 f56 layout 0x105 at 0x400000000100008e
+      577248728544d74b Srv s0+624: 70x40 f26 flags 0x4 of 0x135fb383830
+      577248728544d74b Cbv s0+808: Constant(0x18152e700, 3424) [9e-44, 9e-44, 0.0, 0.0
+      577248728544d74b Srv s1+0: placed uav=false dim 1 288x1 f0 layout 0x1 at 0x3e2aa1a0
+      577248728544d74b Srv s1+8: 1120x624 f19 flags 0x2 of 0x1354c056dc0
+      577248728544d74b Srv s1+16: placed uav=false dim 3 420x236 f67 layout 0x102 at 0x183090000
+      577248728544d74b Srv s1+24: 420x236 f24 flags 0x4 of 0x135fb385cf0
+      577248728544d74b Srv s1+32: 420x236 f41 flags 0x4 of 0x135fb3857b0
+      577248728544d74b Srv s1+40: 1120x624 f39 flags 0x2 of 0x135798884e0
+      577248728544d74b Uav s1+48: uav texture 1120x624 f10 flags 0x5 of 0x13291b8f6d0
+      577248728544d74b Cbv s1+56: Constant(0x3e2a9f00, 480) [-0.47992218, -0.020664826, 0.8770677, 0.0]"] {mem fed,owned,uploaded,up}
+
+================ 4e65e4280be47b4b ================
+  [Q(1280x720)] 2 hits
+    L83029: 12135 list 0x21408e231d0 dispatch 60x34x1 [compute 4e65e4280be47b4b] | 4e65e4280be47b4b: u4=0xa16a00 [heap 330576: Placed(false, [1, 0, 0, 0, 14144, 0, 1, 65537, 0, 1, 0, 1, 0, 0], [0, 1, 5768, 0, 0, 0, 104, 136, 0, 0, 2087390208, 1, 0 title 0x17c6b0c00+0x3740 host Some(
+  [B(1120x624)] 2 hits
+    L53219: 9294 list 0x13288b7dd00 dispatch 53x30x1 [compute 4e65e4280be47b4b] | 4e65e4280be47b4b: u4=0xa15d00 [heap 330472: null] u5=0x1d5e960 
+      4e65e4280be47b4b Sampler s2+0: ImmediateSampler
+      4e65e4280be47b4b Cbv s0+808: Constant(0x18152e700, 3424) [9e-44, 9e-44, 0.0, 0.0
+      4e65e4280be47b4b Srv s1+0: placed uav=false dim 1 288x1 f0 layout 0x1 at 0x3e2ae840
+      4e65e4280be47b4b Srv s1+8: 1120x624 f41 flags 0x1 of 0x135fedfc570
+      4e65e4280be47b4b Srv s1+16: 1120x624 f10 flags 0x5 of 0x13291b8f6d0
+      4e65e4280be47b4b Srv s1+24: 1120x624 f17 flags 0x5 of 0x135ff3da4e0
+      4e65e4280be47b4b Srv s1+32: 1120x624 f19 flags 0x2 of 0x1354c056dc0
+      4e65e4280be47b4b Uav s1+40: uav texture 420x236 f41 flags 0x4 of 0x135ff3d9fa0
+      4e65e4280be47b4b Uav s1+48: uav texture 420x236 f54 flags 0x4 of 0x135ff3d9a60
+      4e65e4280be47b4b Uav s1+56: uav texture 420x236 f41 flags 0x4 of 0x135fb3857b0
+      4e65e4280be47b4b Cbv s1+64: Constant(0x3db00200, 480) [-0.47992218, -0.020664826, 0.8770677, 0.0]"] {mem up,fed}
+
+================ 022eb4531da1421b ================
+  [Q(1280x720)] 2 hits
+    L83120: 12155 list 0x21408e231d0 dispatch 30x17x1 [compute 022eb4531da1421b] | 022eb4531da1421b: u4=0xa16a00 [heap 330576: Placed(false, [1, 0, 0, 0, 14144, 0, 1, 65537, 0, 1, 0, 1, 0, 0], [0, 1, 5768, 0, 0, 0, 104, 136, 0, 0, 2087390208, 1, 0 title 0x17c6b0c00+0x3740 host Some(
+  [B(1120x624)] 2 hits
+    L53226: 9299 list 0x13288b7dd00 dispatch 27x15x1 [compute 022eb4531da1421b] | 022eb4531da1421b: u4=0xa15d00 [heap 330472: null] u5=0x1d5e6c0 
+      022eb4531da1421b Sampler s2+0: ImmediateSampler
+      022eb4531da1421b Sampler s18+0: ImmediateSampler
+      022eb4531da1421b Cbv s0+808: Constant(0x18152e700, 3424) [9e-44, 9e-44, 0.0, 0.0
+      022eb4531da1421b Srv s1+0: 420x236 f41 flags 0x4 of 0x135ff3d9fa0
+      022eb4531da1421b Srv s1+8: 420x236 f54 flags 0x4 of 0x135ff3d9a60
+      022eb4531da1421b Srv s1+16: 420x236 f41 flags 0x4 of 0x135fb3857b0
+      022eb4531da1421b Uav s1+24: uav resource 0x135fb386cb0 buffer Some((6484273200, 12720))
+      022eb4531da1421b Uav s1+32: uav resource 0x135fb386230 buffer Some((6464635536, 64))
+      022eb4531da1421b Uav s1+40: uav texture 210x118 f41 flags 0x4 of 0x135ff3d9440
+      022eb4531da1421b Uav s1+48: uav texture 27x15 f41 flags 0x4 of 0x135ff3d8d40
+      022eb4531da1421b Uav s1+56: uav texture 210x118 f54 flags 0x4 of 0x135ff3da6a0
+      022eb4531da1421b Uav s1+64: uav texture 210x118 f16 flags 0x4 of 0x135ff3d9de0"] {mem up,owned}
+
+================ d9978c76c746d809 ================
+  [Q(1280x720)] 2 hits
+    L88071: 13076 list 0x21408dda180 indirect kind 2 max 1 at 0x182f6fa00 [compute d9978c76c746d809] | d9978c76c746d809: u4=0xa16a00 [heap 330576: Placed(false, [1, 0, 0, 0, 14144, 0, 1, 65537, 0, 1, 0, 1, 0, 0], [0, 1, 5768, 0, 0, 0, 104, 136, 0, 0, 2087390208, 1, 0 title 0x17c6b0c00+0x3740 host Some(
+  [B(1120x624)] 2 hits
+    L53604: 9665 list 0x132889ba1e0 indirect kind 2 max 1 at 0x181528290 [compute d9978c76c746d809] | d9978c76c746d809: u4=0xa15d00 [heap 330472: null] u5=0x1d59620 u7=0x0 [heap 0: Shader(0, Some([42, 2, 5768, 0, 0, 0, 0, 0, 0, 0]))] 
+      d9978c76c746d809 Sampler s2+0: ImmediateSampler
+      d9978c76c746d809 Sampler s18+0: ImmediateSampler
+      d9978c76c746d809 Sampler s9+0: ImmediateSampler
+      d9978c76c746d809 Sampler s17+0: ImmediateSampler
+      d9978c76c746d809 Sampler s20+0: ImmediateSampler
+      d9978c76c746d809 Srv s0+48: buffer Some((5809110976, 16))
+      d9978c76c746d809 Srv s0+64: placed uav=false dim 1 2044x1 f0 layout 0x1 at 0x42aeee00
+      d9978c76c746d809 Srv s0+72: placed uav=false dim 1 2048x1 f0 layout 0x1 at 0x1571dca00
+      d9978c76c746d809 Srv s0+88: buffer Some((6464632816, 384))
+      d9978c76c746d809 Srv s0+104: buffer Some((5809110992, 16))
+      d9978c76c746d809 Srv s0+168: placed uav=false dim 3 512x1056 f95 layout 0x105 at 0x400000000200261c
+      d9978c76c746d809 Srv s0+216: placed uav=false dim 3 512x1056 f95 layout 0x105 at 0x400000000200261b
+      d9978c76c746d809 Srv s0+272: placed uav=false dim 3 8x256 f29 layout 0x105 at 0x40000000010000de
+      d9978c76c746d809 Srv s0+288: 128x128 f10 flags 0x4 of 0x135fb386af0
+      d9978c76c746d809 Srv s0+312: 128x128 f10 flags 0x5 of 0x135fd9a49a0
+      d9978c76c746d809 Srv s0+352: placed uav=false dim 3 2048x2048 f71 layout 0x105 at 0x40000000010000c4
+      d9978c76c746d809 Srv s0+408: 256x256 f26 flags 0x1 of 0x1329185fc60
+      d9978c76c746d809 Srv s0+504: 384x384 f10 flags 0x4 of 0x135fd1380f0
+      d9978c76c746d809 Srv s0+512: 256x256 f10 flags 0x4 of 0x135fb38a2f0
+      d9978c76c746d809 Srv s0+600: placed uav=false dim 3 64x64 f56 layout 0x105 at 0x400000000100008e
+      d9978c76c746d809 Srv s0+712: 16x1 f24 flags 0x4 of 0x13579b44e00
+      d9978c76c746d809 Srv s0+744: 384x384 f10 flags 0x4 of 0x135fd1382b0
+      d9978c76c746d809 Cbv s0+792: Constant(0x181527700, 240) [0.0, 0.0, 0.0, 0.0
+      d9978c76c746d809 Cbv s0+808: Constant(0x18152e700, 3424) [9e-44, 9e-44, 0.0, 0.0
+      d9978c76c746d809 Cbv s0+824: Constant(0x17c05fa00, 48) [-13312.0, -9216.0, 16384.0, 33792.0
+      d9978c76c746d809 Srv s1+0: placed uav=false dim 1 340x1 f0 layout 0x1 at 0x3e2ad2c0
+      d9978c76c746d809 Srv s1+8: buffer Some((6484273200, 12720))
+      d9978c76c746d809 Srv s1+16: placed uav=false dim 1 288x1 f0 layout 0x1 at 0x3e2aa1a0
+      d9978c76c746d809 Srv s1+24: 210x118 f24 flags 0x4 of 0x135ff3d97c0
+      d9978c76c746d809 Srv s1+32: 210x118 f24 flags 0x4 of 0x135ff3d96e0
+      d9978c76c746d809 Srv s1+40: 420x236 f24 flags 0x4 of 0x135fb385510
+      d9978c76c746d809 Srv s1+48: 420x236 f41 flags 0x4 of 0x135ff3d9fa0
+      d9978c76c746d809 Srv s1+56: placed uav=false dim 3 420x236 f67 layout 0x102 at 0x182e60000
+      d9978c76c746d809 Srv s1+64: placed uav=false dim 3 420x236 f67 layout 0x102 at 0x182f40000
+      d9978c76c746d809 Srv s1+72: 210x118 f10 flags 0x4 of 0x135ff3d9360
+      d9978c76c746d809 Srv s1+80: 210x118 f16 flags 0x4 of 0x135ff3d9de0
+      d9978c76c746d809 Srv s1+88: 420x236 f24 flags 0x4 of 0x135fb386a10
+      d9978c76c746d809 Srv s1+96: 210x118 f10 flags 0x5 of 0x135ff3da240
+      d9978c76c746d809 Srv s1+104: 420x236 f41 flags 0x4 of 0x135fb383e50
+      d9978c76c746d809 Srv s1+112: 210x118 f10 flags 0x5 of 0x135ff3d8e20
+      d9978c76c746d809 Srv s1+120: 420x236 f41 flags 0x4 of 0x135fb3857b0
+      d9978c76c746d809 Srv s1+128: 210x118 f41 flags 0x4 of 0x135ff3d9440
+      d9978c76c746d809 Uav s1+136: uav texture 420x236 f24 flags 0x4 of 0x135fb383d70
+      d9978c76c746d809 Uav s1+144: uav texture 420x236 f42 flags 0x4 of 0x135fb385270
+      d9978c76c746d809 Uav s1+152: uav texture 420x236 f42 flags 0x4 of 0x135fb385430
+      d9978c76c746d809 Uav s1+160: uav texture 420x236 f24 flags 0x4 of 0x135fb386bd0
+      d9978c76c746d809 Uav s1+168: uav texture 420x236 f42 flags 0x4 of 0x135fb385270
+      d9978c76c746d809 Uav s1+176: uav texture 420x236 f42 flags 0x4 of 0x135fb385430
+      d9978c76c746d809 Uav s1+184: uav texture 420x236 f42 flags 0x4 of 0x135fb385970
+      d9978c76c746d809 Uav s1+192: uav texture 420x236 f42 flags 0x4 of 0x135fb385970
+      d9978c76c746d809 Uav s1+200: uav texture 420x236 f24 flags 0x4 of 0x135fb385cf0
+      d9978c76c746d809 Cbv s1+208: Constant(0x3e2acd00, 656) [0.63625824, 0.4157867, -0.6498437, -0.031467013
+      d9978c76c746d809 Cbv s1+216: Constant(0x3e2a9f00, 480) [-0.47992218, -0.020664826, 0.8770677, 0.0]"] {mem owned,fed,uploaded,up}
+
+================ 0d95a0ceb34fc6f1 ================
+  [Q(1280x720)] 3 hits
+    L96239: 14396 list 0x21408c3d830 indirect kind 0 max 1 at 0x15f5e77e0 [vertex 72c739b61097456d, pixel 0d95a0ceb34fc6f1] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44") state [depth true write 0 func 3; stencil false read 0xff write 0x0 front [fai
+  [B(1120x624)] 2 hits
+    L54445: 10358 list 0x13288abb830 indirect kind 0 max 1 at 0x15f17d6e0 [vertex 72c739b61097456d, pixel 0d95a0ceb34fc6f1] targets ["0x13291b8f6d0 1120x624 f10", "0x13579887b40 1120x624 f42"] depth Some("0x135fb88e250 1120x624 f44") state [depth true write 0 func 3; stencil false read 0xff write 0x0 front [fail 1 depth-fail 1 pass 1 func 8] back [fail 1 depth-fail 1 pass 1 func 8]; cull 1 front-ccw true; blend false src 2 dst 1 op 1 mask 0xf] scissor [0 0 1120 624] viewport [0 0 1120 624 depth 0..1] | 72c739b61097456d: u8=0xa03200 [heap 328080: null] u9=0x14714c0 u10=0x41 [heap 65: null] u11=0x1 [heap 1: Shader(0, Some([42, 4, 5768, 0, 0, 0, 0, 0, 0, 0]))] | 0d95a0ceb34fc6f1: u8=0xa03200 [heap 328080: null] u9=0x14714c0 
+      72c739b61097456d Cbv s0+1424: Constant(0x15f17fd50, 544) [0.0, 0.0, 0.015835455, 4.5907e-41
+      72c739b61097456d Cbv s2+0: Constants
+      0d95a0ceb34fc6f1 Sampler s13+0: ImmediateSampler
+      0d95a0ceb34fc6f1 Sampler s5+0: ImmediateSampler
+      0d95a0ceb34fc6f1 Sampler s22+0: ImmediateSampler
+      0d95a0ceb34fc6f1 Sampler s11+0: ImmediateSampler
+      0d95a0ceb34fc6f1 Sampler s10+0: ImmediateSampler
+      0d95a0ceb34fc6f1 Sampler s20+0: ImmediateSampler
+      0d95a0ceb34fc6f1 Sampler s3+0: ImmediateSampler
+      0d95a0ceb34fc6f1 Sampler s19+0: ImmediateSampler
+      0d95a0ceb34fc6f1 Srv s0+8: placed uav=false dim 1 4096x1 f0 layout 0x1 at 0x17c051700
+      0d95a0ceb34fc6f1 Srv s0+32: buffer Some((6215253504, 44032))
+      0d95a0ceb34fc6f1 Srv s0+56: placed uav=false dim 1 448000x1 f0 layout 0x1 at 0x470aa740
+      0d95a0ceb34fc6f1 Srv s0+80: buffer Some((5890350976, 3072))
+      0d95a0ceb34fc6f1 Srv s0+168: buffer Some((5809110976, 16))
+      0d95a0ceb34fc6f1 Srv s0+176: placed uav=false dim 1 2044x1 f0 layout 0x1 at 0x42aebc00
+      0d95a0ceb34fc6f1 Srv s0+192: placed uav=false dim 1 2048x1 f0 layout 0x1 at 0x1571dca00
+      0d95a0ceb34fc6f1 Srv s0+216: placed uav=false dim 1 196608x1 f0 layout 0x1 at 0x15f630000
+      0d95a0ceb34fc6f1 Srv s0+232: buffer Some((6464632816, 384))
+      0d95a0ceb34fc6f1 Srv s0+240: buffer Some((5890338688, 6144))
+      0d95a0ceb34fc6f1 Srv s0+312: placed uav=false dim 1 361200x1 f0 layout 0x1 at 0x17bfe8300
+      0d95a0ceb34fc6f1 Srv s0+336: placed uav=false dim 1 960000x1 f0 layout 0x1 at 0x40f50000
+      0d95a0ceb34fc6f1 Srv s0+352: placed uav=false dim 1 540x1 f0 layout 0x1 at 0x1571dd780
+      0d95a0ceb34fc6f1 Srv s0+432: 1120x624 f19 flags 0x2 of 0x1354c056dc0
+      0d95a0ceb34fc6f1 Srv s0+440: placed uav=false dim 3 512x1056 f95 layout 0x105 at 0x400000000200261c
+      0d95a0ceb34fc6f1 Srv s0+456: placed uav=false dim 3 1120x624 f67 layout 0x0 at 0x16cec0000
+      0d95a0ceb34fc6f1 Srv s0+488: 1120x39 f57 flags 0x4 of 0x135fcbaa8a0
+      0d95a0ceb34fc6f1 Srv s0+536: placed uav=false dim 3 512x1056 f95 layout 0x105 at 0x400000000200261b
+      0d95a0ceb34fc6f1 Srv s0+552: placed uav=false dim 3 128x128 f98 layout 0x105 at 0x40000000010000ab
+      0d95a0ceb34fc6f1 Srv s0+576: 128x128 f10 flags 0x4 of 0x135fb386af0
+      0d95a0ceb34fc6f1 Srv s0+584: 1120x624 f27 flags 0x5 of 0x135fd9a5b20
+      0d95a0ceb34fc6f1 Srv s0+664: placed uav=false dim 3 1x1 f28 layout 0x105 at 0x157200000
+      0d95a0ceb34fc6f1 Srv s0+672: placed uav=false dim 3 512x512 f71 layout 0x105 at 0x400000000100007e
+      0d95a0ceb34fc6f1 Srv s0+744: placed uav=false dim 3 256x16 f87 layout 0x105 at 0x4000000001000098
+      0d95a0ceb34fc6f1 Srv s0+752: 1120x624 f28 flags 0x5 of 0x135fd9a56c0
+      0d95a0ceb34fc6f1 Srv s0+760: 1120x624 f61 flags 0x5 of 0x135fd383f20
+      0d95a0ceb34fc6f1 Srv s0+800: 127x128 f35 flags 0x1 of 0x1329c301180
+      0d95a0ceb34fc6f1 Srv s0+808: 1120x624 f28 flags 0x5 of 0x135fed5c110
+      0d95a0ceb34fc6f1 Srv s0+880: 1120x624 f19 flags 0x2 of 0x1354c056dc0
+      0d95a0ceb34fc6f1 Srv s0+920: 1120x624 f61 flags 0x1 of 0x135798885c0
+      0d95a0ceb34fc6f1 Srv s0+928: 384x384 f10 flags 0x4 of 0x135fd1380f0
+      0d95a0ceb34fc6f1 Srv s0+936: 256x256 f10 flags 0x4 of 0x135fb38a2f0
+      0d95a0ceb34fc6f1 Srv s0+968: 6720x78 f42 flags 0x5 of 0x135fde8bc20
+      0d95a0ceb34fc6f1 Srv s0+976: 256x256 f28 flags 0x5 of 0x135fb445f70
+      0d95a0ceb34fc6f1 Srv s0+992: 1120x624 f41 flags 0x4 of 0x135fd3840e0
+      0d95a0ceb34fc6f1 Srv s0+1000: 1120x624 f28 flags 0x5 of 0x135fd9a57a0
+      0d95a0ceb34fc6f1 Srv s0+1008: placed uav=false dim 3 1120x624 f67 layout 0x102 at 0x16bdb0000
+      0d95a0ceb34fc6f1 Srv s0+1016: 1120x39 f57 flags 0x4 of 0x135fcbadc40
+      0d95a0ceb34fc6f1 Srv s0+1056: 256x256 f10 flags 0x1 of 0x1329185fb80
+      0d95a0ceb34fc6f1 Srv s0+1064: 256x256 f49 flags 0x1 of 0x135fde8b600
+      0d95a0ceb34fc6f1 Srv s0+1072: 1120x624 f24 flags 0x4 of 0x135fda12120
+      0d95a0ceb34fc6f1 Srv s0+1160: 2048x1368 f62 flags 0x5 of 0x135fde8a1e0
+      0d95a0ceb34fc6f1 Srv s0+1168: 1120x624 f28 flags 0x5 of 0x135fd9a4c40
+      0d95a0ceb34fc6f1 Srv s0+1200: 1120x624 f57 flags 0x1 of 0x13579888cc0
+      0d95a0ceb34fc6f1 Srv s0+1224: 16x1 f24 flags 0x4 of 0x13579b44e00
+      0d95a0ceb34fc6f1 Srv s0+1240: placed uav=false dim 3 256x256 f28 layout 0x105 at 0x40000000010000e4
+      0d95a0ceb34fc6f1 Srv s0+1248: 384x384 f10 flags 0x4 of 0x135fd1382b0
+      0d95a0ceb34fc6f1 Srv s0+1280: 1120x624 f61 flags 0x1 of 0x135fb88cff0
+      0d95a0ceb34fc6f1 Srv s0+1312: 1120x624 f39 flags 0x2 of 0x135798884e0
+      0d95a0ceb34fc6f1 Cbv s0+1416: Constant(0x18152e700, 3424) [9e-44, 9e-44, 0.0, 0.0
+      0d95a0ceb34fc6f1 Cbv s0+1424: Constant(0x15f17fd50, 544) [0.0, 0.0, 0.015835455, 4.5907e-41
+      0d95a0ceb34fc6f1 Cbv s0+1440: Constant(0x17c05fa00, 48) [-13312.0, -9216.0, 16384.0, 33792.0
+      0d95a0ceb34fc6f1 Srv s1+0: placed uav=false dim 1 340x1 f0 layout 0x1 at 0x3d9c1360
+      0d95a0ceb34fc6f1 Srv s1+24: buffer Some((5890366032, 3072))
+      0d95a0ceb34fc6f1 Srv s1+32: placed uav=false dim 1 288x1 f0 layout 0x1 at 0x3d9c1240
+      0d95a0ceb34fc6f1 Srv s1+72: 560x312 f57 flags 0x4 of 0x135eda5c820
+      0d95a0ceb34fc6f1 Srv s1+80: 140x78 f42 flags 0x4 of 0x135fb88cd50
+      0d95a0ceb34fc6f1 Cbv s1+88: Constant(0x3d9c0f00, 656) [0.63625824, 0.4157867, -0.6498437, -0.031467013
+      0d95a0ceb34fc6f1 Cbv s1+96: Constant(0x3d9c0d00, 480) [-0.47992218, -0.020664826, 0.8770677, 0.0]"] {mem up,uploaded,owned,fed}
+
+================ 6118bc6caf96212f ================
+  [Q(1280x720)] 4 hits
+    L95183: 14276 list 0x21408c3d830 indirect kind 0 max 1 at 0x15f5e7790 [vertex 72c739b61097456d, pixel 6118bc6caf96212f] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44") state [depth true write 0 func 3; stencil false read 0xff write 0x0 front [fai
+  [B(1120x624)] 4 hits
+    L54391: 10328 list 0x13288abb830 indirect kind 0 max 1 at 0x15f17d690 [vertex 72c739b61097456d, pixel 6118bc6caf96212f] targets ["0x13291b8f6d0 1120x624 f10", "0x13579887b40 1120x624 f42"] depth Some("0x135fb88e250 1120x624 f44") state [depth true write 0 func 3; stencil false read 0xff write 0x0 front [fai
+
+================ 1cd9bc634417a981 ================
+  [Q(1280x720)] 3 hits
+    L95043: 14259 list 0x21408c3d830 indirect kind 0 max 1 at 0x15f5e73d0 [vertex 25ebc92075b62822, pixel 1cd9bc634417a981] targets ["0x217cb0e1ef0 1280x720 f10", "0x218135ed580 1280x720 f42"] depth Some("0x2180f312b80 1280x720 f44") state [depth true write 0 func 3; stencil false read 0xff write 0x0 front [fai
+  [B(1120x624)] 2 hits
+    L54383: 10324 list 0x13288abb830 indirect kind 0 max 1 at 0x15f17d2d0 [vertex 25ebc92075b62822, pixel 1cd9bc634417a981] targets ["0x13291b8f6d0 1120x624 f10", "0x13579887b40 1120x624 f42"] depth Some("0x135fb88e250 1120x624 f44") state [depth true write 0 func 3; stencil false read 0xff write 0x0 front [fail 1 depth-fail 1 pass 1 func 8] back [fail 1 depth-fail 1 pass 1 func 8]; cull 1 front-ccw true; blend false src 2 dst 1 op 1 mask 0xf] scissor [0 0 1120 624] viewport [0 0 1120 624 depth 0..1] | 25ebc92075b62822: u8=0xa03200 [heap 328080: null] u9=0x14714c0 u10=0x0 [heap 0: Shader(0, Some([42, 2, 5768, 0, 0, 0, 0, 0, 0, 0]))] u11=0x1 [heap 1: Shader(0, Some([42, 4, 5768, 0, 0, 0, 0, 0, 0, 0]))] | 1cd9bc634417a981: u8=0xa03200 [heap 328080: null] u9=0x14714c0 
+      25ebc92075b62822 Cbv s0+1424: Constant(0x15f17fd50, 544) [0.0, 0.0, 0.015835455, 4.5907e-41
+      25ebc92075b62822 Cbv s2+0: Constants
+      1cd9bc634417a981 Sampler s13+0: ImmediateSampler
+      1cd9bc634417a981 Sampler s10+0: ImmediateSampler
+      1cd9bc634417a981 Sampler s20+0: ImmediateSampler
+      1cd9bc634417a981 Sampler s3+0: ImmediateSampler
+      1cd9bc634417a981 Sampler s19+0: ImmediateSampler
+      1cd9bc634417a981 Sampler s5+0: ImmediateSampler
+      1cd9bc634417a981 Sampler s11+0: ImmediateSampler
+      1cd9bc634417a981 Srv s0+32: buffer Some((6215253504, 44032))
+      1cd9bc634417a981 Srv s0+56: placed uav=false dim 1 448000x1 f0 layout 0x1 at 0x470aa740
+      1cd9bc634417a981 Srv s0+80: buffer Some((5890350976, 3072))
+      1cd9bc634417a981 Srv s0+168: buffer Some((5809110976, 16))
+      1cd9bc634417a981 Srv s0+176: placed uav=false dim 1 2044x1 f0 layout 0x1 at 0x42aebc00
+      1cd9bc634417a981 Srv s0+192: placed uav=false dim 1 2048x1 f0 layout 0x1 at 0x1571dca00
+      1cd9bc634417a981 Srv s0+216: placed uav=false dim 1 196608x1 f0 layout 0x1 at 0x15f630000
+      1cd9bc634417a981 Srv s0+232: buffer Some((6464632816, 384))
+      1cd9bc634417a981 Srv s0+240: buffer Some((5890338688, 6144))
+      1cd9bc634417a981 Srv s0+336: placed uav=false dim 1 960000x1 f0 layout 0x1 at 0x40f50000
+      1cd9bc634417a981 Srv s0+352: placed uav=false dim 1 540x1 f0 layout 0x1 at 0x1571dd780
+      1cd9bc634417a981 Srv s0+432: 1120x624 f19 flags 0x2 of 0x1354c056dc0
+      1cd9bc634417a981 Srv s0+440: placed uav=false dim 3 512x1056 f95 layout 0x105 at 0x400000000200261c
+      1cd9bc634417a981 Srv s0+456: placed uav=false dim 3 1120x624 f67 layout 0x0 at 0x16cec0000
+      1cd9bc634417a981 Srv s0+488: 1120x39 f57 flags 0x4 of 0x135fcbaa8a0
+      1cd9bc634417a981 Srv s0+536: placed uav=false dim 3 512x1056 f95 layout 0x105 at 0x400000000200261b
+      1cd9bc634417a981 Srv s0+576: 128x128 f10 flags 0x4 of 0x135fb386af0
+      1cd9bc634417a981 Srv s0+584: 1120x624 f27 flags 0x5 of 0x135fd9a5b20
+      1cd9bc634417a981 Srv s0+664: placed uav=false dim 3 1x1 f28 layout 0x105 at 0x157200000
+      1cd9bc634417a981 Srv s0+672: placed uav=false dim 3 512x512 f71 layout 0x105 at 0x400000000100007e
+      1cd9bc634417a981 Srv s0+744: placed uav=false dim 3 256x16 f87 layout 0x105 at 0x4000000001000098
+      1cd9bc634417a981 Srv s0+752: 1120x624 f28 flags 0x5 of 0x135fd9a56c0
+      1cd9bc634417a981 Srv s0+760: 1120x624 f61 flags 0x5 of 0x135fd383f20
+      1cd9bc634417a981 Srv s0+800: 127x128 f35 flags 0x1 of 0x1329c301180
+      1cd9bc634417a981 Srv s0+808: 1120x624 f28 flags 0x5 of 0x135fed5c110
+      1cd9bc634417a981 Srv s0+880: 1120x624 f19 flags 0x2 of 0x1354c056dc0
+      1cd9bc634417a981 Srv s0+928: 384x384 f10 flags 0x4 of 0x135fd1380f0
+      1cd9bc634417a981 Srv s0+936: 256x256 f10 flags 0x4 of 0x135fb38a2f0
+      1cd9bc634417a981 Srv s0+968: 6720x78 f42 flags 0x5 of 0x135fde8bc20
+      1cd9bc634417a981 Srv s0+992: 1120x624 f41 flags 0x4 of 0x135fd3840e0
+      1cd9bc634417a981 Srv s0+1000: 1120x624 f28 flags 0x5 of 0x135fd9a57a0
+      1cd9bc634417a981 Srv s0+1008: placed uav=false dim 3 1120x624 f67 layout 0x102 at 0x16bdb0000
+      1cd9bc634417a981 Srv s0+1056: 256x256 f10 flags 0x1 of 0x1329185fb80
+      1cd9bc634417a981 Srv s0+1072: 1120x624 f24 flags 0x4 of 0x135fda12120
+      1cd9bc634417a981 Srv s0+1160: 2048x1368 f62 flags 0x5 of 0x135fde8a1e0
+      1cd9bc634417a981 Srv s0+1168: 1120x624 f28 flags 0x5 of 0x135fd9a4c40
+      1cd9bc634417a981 Srv s0+1224: 16x1 f24 flags 0x4 of 0x13579b44e00
+      1cd9bc634417a981 Srv s0+1240: placed uav=false dim 3 256x256 f28 layout 0x105 at 0x40000000010000e4
+      1cd9bc634417a981 Srv s0+1248: 384x384 f10 flags 0x4 of 0x135fd1382b0
+      1cd9bc634417a981 Srv s0+1280: 1120x624 f61 flags 0x1 of 0x135fb88cff0
+      1cd9bc634417a981 Srv s0+1312: 1120x624 f39 flags 0x2 of 0x135798884e0
+      1cd9bc634417a981 Cbv s0+1416: Constant(0x18152e700, 3424) [9e-44, 9e-44, 0.0, 0.0
+      1cd9bc634417a981 Cbv s0+1424: Constant(0x15f17fd50, 544) [0.0, 0.0, 0.015835455, 4.5907e-41
+      1cd9bc634417a981 Cbv s0+1440: Constant(0x17c05fa00, 48) [-13312.0, -9216.0, 16384.0, 33792.0
+      1cd9bc634417a981 Srv s1+0: placed uav=false dim 1 340x1 f0 layout 0x1 at 0x3d9c1360
+      1cd9bc634417a981 Srv s1+24: buffer Some((5890366032, 3072))
+      1cd9bc634417a981 Srv s1+32: placed uav=false dim 1 288x1 f0 layout 0x1 at 0x3d9c1240
+      1cd9bc634417a981 Srv s1+72: 560x312 f57 flags 0x4 of 0x135eda5c820
+      1cd9bc634417a981 Srv s1+80: 140x78 f42 flags 0x4 of 0x135fb88cd50
+      1cd9bc634417a981 Cbv s1+88: Constant(0x3d9c0f00, 656) [0.63625824, 0.4157867, -0.6498437, -0.031467013
+      1cd9bc634417a981 Cbv s1+96: Constant(0x3d9c0d00, 480) [-0.47992218, -0.020664826, 0.8770677, 0.0]"] {mem up,owned,fed,uploaded}

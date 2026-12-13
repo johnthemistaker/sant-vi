@@ -1,0 +1,19 @@
+P2 — CPU e quadro no Larp v1.2.3 (eb85fe3)
+- Partida manual 1440p: 21,8 FPS P50, 18,1 P10, 8,55 ms preparando, 97% busy do host.
+- São 54 linhas de mundo. Houve alternância de FG e Reflex, sem A/B ou ETW.
+- No recorte contínuo: NVML 94% P50/99% P95 e CPU do processo 78,6%/89,7% dos 12 lógicos.
+- Palafita 1080p Quality FG off: 28,95 FPS, 5,9 ms preparando, 74% busy.
+- Cena densa 1080p Quality FG off (171412): 22,1 FPS/8,0 ms/74% busy, em 15 amostras de 8–10 mil draws.
+- v1.2.2, 8–10 mil draws: 23,4 FPS/8,0 ms/80% busy. Opções variaram durante a sessão.
+- T1 corr1 chegou a 15,41 FPS app/14,66 exibidos em cidade densa. PSO coincide com todos os 57 frames >250 ms.
+- Fora de PSO, os hitches residuais da T1 concentram-se em draws altos e mais leituras de página.
+- O log v1.2.3 publica ~1 s de amostra a cada ~5 s. 0001 corrige e deve entrar em A e B.
+- Preparar mede parte do submit, sem capturar todo o tick/gravação. Late não desloca preparação comum para worker.
+- Oito recording threads são do título. 100 setters são pontos repetidos para os novos índices.
+- Diagnósticos mostram 39–45 ms de asks de memória somados nos workers e só 0,3–0,5 ms de espera de heap lock P50.
+- Priorizar Tracy coarse, depois fine breve para bind/shadow. A/B de cache TLS e memo separadamente.
+- Testar stripes se houver contenção medida, 8→6/7 mantendo async off, DS 12→6 só se workers disputarem a janela.
+- Use palafita e posto parado para triagem e ponto fixo de cidade para aceitar. O carro às cegas não serve.
+- Faça ABBA, mais PDH/NVML/ETW, 15 s de assentamento e 60 s de medição. Valide os passes e a imagem.
+- 0002 constantes; 0003/0004 capacidade; 0005/0006 copy planner; 0007 fence COPY antecipada.
+- Worktree wt / local/otim-p2 / ce09344. Replay verificado dos sete patches. Build e ganho ainda pendentes.

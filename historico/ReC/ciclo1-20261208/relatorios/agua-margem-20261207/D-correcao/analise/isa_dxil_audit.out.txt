@@ -1,0 +1,708 @@
+=== 1. ALL IMAGE / BUFFER / WAVE / QUAD / LEGACY / CVT / INTERP / WQM / BREV IN ISA ===
+
+-- image_*: 91 hits --
+  counts: {'image_load': 48, 'image_sample_lz': 29, 'image_sample_l': 13, 'image_gather4_lz': 1}
+  L300: 000060: F0001F0A 00000833 00000034                   image_load v[8:11], [v51,v52], s[0:7] dmask:0xf dim:SQ_RSRC_IMG_2D unorm
+  L315: 0000cc: F0001C0A 000C1133 00000034                   image_load v[17:18], [v51,v52], s[48:55] dmask:0xc dim:SQ_RSRC_IMG_2D unorm
+  L316: 0000d8: F000120A 00000733 00000034                   image_load v7, [v51,v52], s[0:7] dmask:0x2 dim:SQ_RSRC_IMG_2D unorm
+  L320: 0000f0: F000170A 00080E33 00000034                   image_load v[14:16], [v51,v52], s[32:39] dmask:0x7 dim:SQ_RSRC_IMG_2D unorm
+  L321: 0000fc: F0001108 00040602                            image_load v6, v[2:3], s[16:23] dim:SQ_RSRC_IMG_2D unorm
+  L322: 000104: F000110A 00061433 00000034                   image_load v20, [v51,v52], s[24:31] dim:SQ_RSRC_IMG_2D unorm
+  L323: 000110: F0001F0A 000A0233 00000034                   image_load v[2:5], [v51,v52], s[40:47] dmask:0xf dim:SQ_RSRC_IMG_2D unorm
+  L468: 000438: F000110A 00001D33 00000034                   image_load v29, [v51,v52], s[0:7] dim:SQ_RSRC_IMG_2D unorm
+  L469: 000444: F000110A 00041A33 00000034                   image_load v26, [v51,v52], s[16:23] dim:SQ_RSRC_IMG_2D unorm
+  L547: 0005ec: F09C0F08 02361921                            image_sample_lz v[25:28], v[33:34], s[88:95], s[68:71] dmask:0xf dim:SQ_RSRC_IMG_2D
+  L551: 000600: F09C0F08 02321D25                            image_sample_lz v[29:32], v[37:38], s[72:79], s[68:71] dmask:0xf dim:SQ_RSRC_IMG_2D
+  L552: 000608: F09C0F08 022A2121                            image_sample_lz v[33:36], v[33:34], s[40:47], s[68:71] dmask:0xf dim:SQ_RSRC_IMG_2D
+  L553: 000610: F09C0F08 02262525                            image_sample_lz v[37:40], v[37:38], s[24:31], s[68:71] dmask:0xf dim:SQ_RSRC_IMG_2D
+  L639: 0007d8: F09C070A 00E02522 00000020                   image_sample_lz v[37:39], [v34,v32], s[0:7], s[28:31] dmask:0x7 dim:SQ_RSRC_IMG_2D
+  L642: 0007ec: F09C0708 00E0371F                            image_sample_lz v[55:57], v[31:32], s[0:7], s[28:31] dmask:0x7 dim:SQ_RSRC_IMG_2D
+  ...
+  L3269: 004154: F090070A 00C4504B 00003E41                   image_sample_l v[80:82], [v75,v65,v62], s[16:23], s[24:27] dmask:0x7 dim:SQ_RSRC_IMG_2D
+  L3580: 004784: F09C070A 00231F1A 00000013                   image_sample_lz v[31:33], [v26,v19], s[12:19], s[4:7] dmask:0x7 dim:SQ_RSRC_IMG_2D
+  L3585: 0047a8: F09C070A 00E51C11 00000014                   image_sample_lz v[28:30], [v17,v20], s[20:27], s[28:31] dmask:0x7 dim:SQ_RSRC_IMG_2D
+  L3590: 0047c8: F09C070A 00652211 00000014                   image_sample_lz v[34:36], [v17,v20], s[20:27], s[12:15] dmask:0x7 dim:SQ_RSRC_IMG_2D
+  L3724: 004a84: F0001708 00001A15                            image_load v[26:28], v[21:22], s[0:7] dmask:0x7 dim:SQ_RSRC_IMG_2D unorm
+
+-- buffer_*: 11 hits --
+  L426: 000348: E030200C 80010506                            buffer_load_dword v5, v6, s[4:7], 0 idxen offset:12
+  L432: 000368: E0302018 80010505                            buffer_load_dword v5, v5, s[4:7], 0 idxen offset:24
+  L718: 0009d4: E030200C 80011206                            buffer_load_dword v18, v6, s[4:7], 0 idxen offset:12
+  L724: 0009f4: E0302004 80011212                            buffer_load_dword v18, v18, s[4:7], 0 idxen offset:4
+  L761: 000aac: E0002000 80013535                            buffer_load_format_x v53, v53, s[4:7], 0 idxen
+  L3646: 0048f4: E030200C 80000D06                            buffer_load_dword v13, v6, s[0:3], 0 idxen offset:12
+  L3652: 004914: E0302004 80000D0D                            buffer_load_dword v13, v13, s[0:3], 0 idxen offset:4
+  L3803: 004c44: E030200C 80010606                            buffer_load_dword v6, v6, s[4:7], 0 idxen offset:12
+  L3811: 004c70: E0302004 80000F0E                            buffer_load_dword v15, v14, s[0:3], 0 idxen offset:4
+  L3821: 004ca8: E0302014 8000110E                            buffer_load_dword v17, v14, s[0:3], 0 idxen offset:20
+  L3826: 004cc4: E03C2000 8001130E                            buffer_load_dwordx3 v[19:21], v14, s[4:7], 0 idxen
+
+-- s_load_*: 109 hits --
+  counts: {'s_load_dwordx8': 49, 's_load_dwordx4': 60}
+  L289: 000028: F40C0004 FA001240                            s_load_dwordx8 s[0:7], s[8:9], 0x001240
+  L292: 000038: F4081004 FA000300                            s_load_dwordx4 s[64:67], s[8:9], 0x000300
+  L301: 00006c: F4080F05 FA000080                            s_load_dwordx4 s[60:63], s[10:11], 0x000080
+  L303: 000078: F40C0004 FA0006C0                            s_load_dwordx8 s[0:7], s[8:9], 0x0006c0
+  L307: 000094: F40C0C04 FA000FA0                            s_load_dwordx8 s[48:55], s[8:9], 0x000fa0
+  L308: 00009c: F40C0404 FA0007A0                            s_load_dwordx8 s[16:23], s[8:9], 0x0007a0
+  L309: 0000a4: F40C0804 FA000BC0                            s_load_dwordx8 s[32:39], s[8:9], 0x000bc0
+  L310: 0000ac: F40C0604 FA000F80                            s_load_dwordx8 s[24:31], s[8:9], 0x000f80
+  L311: 0000b4: F40C0A04 FA000920                            s_load_dwordx8 s[40:47], s[8:9], 0x000920
+  L424: 00033c: F4080104 FA000540                            s_load_dwordx4 s[4:7], s[8:9], 0x000540
+  L428: 000354: F4080104 FA0000E0                            s_load_dwordx4 s[4:7], s[8:9], 0x0000e0
+  L437: 000384: F4080605 FA000180                            s_load_dwordx4 s[24:27], s[10:11], 0x000180
+  L452: 0003d4: F4080004 FA001620                            s_load_dwordx4 s[0:3], s[8:9], 0x001620
+  L461: 000408: F4080004 FA001620                            s_load_dwordx4 s[0:3], s[8:9], 0x001620
+  L464: 00041c: F40C0004 FA001480                            s_load_dwordx8 s[0:7], s[8:9], 0x001480
+  ...
+  L3801: 004c38: F4080304 FA001640                            s_load_dwordx4 s[12:15], s[8:9], 0x001640
+  L3818: 004c94: F4080004 FA0000E0                            s_load_dwordx4 s[0:3], s[8:9], 0x0000e0
+  L3819: 004c9c: F4080104 FA001640                            s_load_dwordx4 s[4:7], s[8:9], 0x001640
+  L3823: 004cb4: F4080004 FA000300                            s_load_dwordx4 s[0:3], s[8:9], 0x000300
+  L3871: 004dbc: F4080004 FA001640                            s_load_dwordx4 s[0:3], s[8:9], 0x001640
+
+-- v_mul_legacy: 751 hits --
+  counts: {'v_mul_legacy_f32': 751}
+  L332: 000148: 0E1212FF 437F0000                            v_mul_legacy_f32 v9, lit(0x437f0000), v9
+  L333: 000150: 0E1414FF 437F0000                            v_mul_legacy_f32 v10, lit(0x437f0000), v10
+  L334: 000158: 0E1616FF 437F0000                            v_mul_legacy_f32 v11, lit(0x437f0000), v11
+  L351: 0001cc: 0E2222FF 437F0000                            v_mul_legacy_f32 v17, lit(0x437f0000), v17
+  L354: 0001dc: 0E3424FF 437F0000                            v_mul_legacy_f32 v26, lit(0x437f0000), v18
+  L364: 000214: 0E1E1F0F                                     v_mul_legacy_f32 v15, v15, v15
+  L366: 00021c: 0E26150A                                     v_mul_legacy_f32 v19, v10, v10
+  L370: 00022c: 0E381D0E                                     v_mul_legacy_f32 v28, v14, v14
+  L380: 00025c: 0E1E3B0F                                     v_mul_legacy_f32 v15, v15, v29
+  L390: 0002a0: 0E202110                                     v_mul_legacy_f32 v16, v16, v16
+  L395: 0002b4: 0E1C1D10                                     v_mul_legacy_f32 v14, v16, v14
+  L396: 0002b8: 0E202D1C                                     v_mul_legacy_f32 v16, v28, v22
+  L399: 0002cc: 0E10451B                                     v_mul_legacy_f32 v8, v27, v34
+  L400: 0002d0: 0E14370A                                     v_mul_legacy_f32 v10, v10, v27
+  L401: 0002d4: 0E123709                                     v_mul_legacy_f32 v9, v9, v27
+  ...
+  L3875: 004dd4: 0E102E0B                                     v_mul_legacy_f32 v8, s11, v23
+  L3887: 004e10: 0E0A400B                                     v_mul_legacy_f32 v5, s11, v32
+  L3888: 004e14: 0E14180B                                     v_mul_legacy_f32 v10, s11, v12
+  L3889: 004e18: 0E0E0E0B                                     v_mul_legacy_f32 v7, s11, v7
+  L3905: 004e74: 0E1212FF 3F372474                            v_mul_legacy_f32 v9, lit(0x3f372474), v9
+
+-- v_mad_legacy: 3 hits --
+  L1113: 00132c: D5408037 23CA8541                            v_mad_legacy_f32 v55, -v65, v66, 1.0 clamp
+  L1308: 0017ac: D540802F 23CA6745                            v_mad_legacy_f32 v47, -v69, v51, 1.0 clamp
+  L3783: 004bd8: D5408008 23CA1508                            v_mad_legacy_f32 v8, -v8, v10, 1.0 clamp
+
+-- v_fma_legacy: 0 hits --
+
+-- v_cvt_pkrtz: 3 hits --
+  L3916: 004ec0: 5E04170E                                     v_cvt_pkrtz_f16_f32 v2, v14, v11
+  L3917: 004ec4: 5E061310                                     v_cvt_pkrtz_f16_f32 v3, v16, v9
+  L3921: 004ed8: 5E080D06                                     v_cvt_pkrtz_f16_f32 v4, v6, v6
+
+-- v_cvt_pk*: 3 hits --
+  L3916: 004ec0: 5E04170E                                     v_cvt_pkrtz_f16_f32 v2, v14, v11
+  L3917: 004ec4: 5E061310                                     v_cvt_pkrtz_f16_f32 v3, v16, v9
+  L3921: 004ed8: 5E080D06                                     v_cvt_pkrtz_f16_f32 v4, v6, v6
+
+-- s_wqm*: 0 hits --
+
+-- s_quadmask*: 0 hits --
+
+-- v_interp*: 0 hits --
+
+-- dpp/perm/swizzle/readlane/readfirstlane/mbcnt/ballot: 49 hits --
+  counts: {'v_readfirstlane_b32': 28, 'dpp8': 9, 'row_mirror': 3, 'v_permlanex16_b32': 3, 'v_readlane_b32': 3, 's_ff1_i32_b32': 1, 's_brev_b32': 1, 's_setreg_imm32_b32': 1}
+  L748: 000a70: 7E020535                                     v_readfirstlane_b32 s1, v53
+  L749: 000a74: 7E040537                                     v_readfirstlane_b32 s2, v55
+  L1447: 001b10: 7E180534                                     v_readfirstlane_b32 s12, v52
+  L1814: 00231c: 260000E9 DE54C100                            v_min_u32 v0, v0, v0 dpp8:[1,0,3,2,5,4,7,6]
+  L1815: 002324: 260000E9 93601200                            v_min_u32 v0, v0, v0 dpp8:[2,2,0,0,6,6,4,4]
+  L1816: 00232c: 260000E9 00092400                            v_min_u32 v0, v0, v0 dpp8:[4,4,4,4,0,0,0,0]
+  L1817: 002334: 260000FA FF094000                            v_min_u32 v0, v0, v0 row_mirror bound_ctrl:1
+  L1818: 00233c: D7780001 02010100                            v_permlanex16_b32 v1, v0, 0, 0
+  L1820: 002348: D7600001 00010100                            v_readlane_b32 s1, v0, 0
+  L1824: 002360: 280000E9 DE54C100                            v_max_u32 v0, v0, v0 dpp8:[1,0,3,2,5,4,7,6]
+  L1825: 002368: 280000E9 93601200                            v_max_u32 v0, v0, v0 dpp8:[2,2,0,0,6,6,4,4]
+  L1826: 002370: 280000E9 00092400                            v_max_u32 v0, v0, v0 dpp8:[4,4,4,4,0,0,0,0]
+  L1827: 002378: 280000FA FF094000                            v_max_u32 v0, v0, v0 row_mirror bound_ctrl:1
+  L1828: 002380: D7780001 02010100                            v_permlanex16_b32 v1, v0, 0, 0
+  L1830: 00238c: D760000D 00010100                            v_readlane_b32 s13, v0, 0
+  ...
+  L2931: 003a04: 7E220547                                     v_readfirstlane_b32 s17, v71
+  L2933: 003a0c: 7E20054A                                     v_readfirstlane_b32 s16, v74
+  L3563: 004728: BE9E0BA8                                     s_brev_b32 s30, 40
+  L3773: 004b94: 7E040508                                     v_readfirstlane_b32 s2, v8
+  L3894: 004e3c: BA800881 00000000                            s_setreg_imm32_b32 hwreg(HW_REG_MODE, 2, 2), lit(0x00000000)
+
+-- exec_ops: 39 hits --
+  L407: 0002ec: 7DA41682                                     v_cmpx_eq_u32 exec_lo, 2, v11
+  L414: 000310: 8A7E7E02                                     s_andn2_b32 exec_lo, s2, exec_lo
+  L422: 000334: BE813C01                                     s_and_saveexec_b32 s1, s1
+  L450: 0003cc: BE8C3C00                                     s_and_saveexec_b32 s12, s0
+  L476: 00046c: BE903C00                                     s_and_saveexec_b32 s16, s0
+  L479: 000478: 7C283B1A                                     v_cmpx_gt_f32 exec_lo, v26, v29
+  L486: 00049c: 8A7E7E11                                     s_andn2_b32 exec_lo, s17, exec_lo
+  L687: 000904: 7C226A80                                     v_cmpx_lt_f32 exec_lo, 0, v53
+  L713: 0009b8: 7DAA0CFF 0000FFFF                            v_cmpx_ne_u32 exec_lo, lit(0x0000ffff), v6
+  L729: 000a0c: 7DA46A81                                     v_cmpx_eq_u32 exec_lo, 1, v53
+  L768: 000ad4: 7DA46E81                                     v_cmpx_eq_u32 exec_lo, 1, v55
+  L937: 000efc: BE813C01                                     s_and_saveexec_b32 s1, s1
+  L1018: 001100: BEA03C01                                     s_and_saveexec_b32 s32, s1
+  L1130: 001390: BE833C01                                     s_and_saveexec_b32 s3, s1
+  L1202: 001548: 8A7E7E20                                     s_andn2_b32 exec_lo, s32, exec_lo
+  L1213: 001580: BEA13C01                                     s_and_saveexec_b32 s33, s1
+  L1325: 001810: BE833C01                                     s_and_saveexec_b32 s3, s1
+  L1404: 0019e0: 7C226A80                                     v_cmpx_lt_f32 exec_lo, 0, v53
+  L1583: 001e40: 7C287E03                                     v_cmpx_gt_f32 exec_lo, s3, v63
+  L1642: 001f58: 7C227080                                     v_cmpx_lt_f32 exec_lo, 0, v56
+  L1751: 0021ac: 7C226E80                                     v_cmpx_lt_f32 exec_lo, 0, v55
+  L1808: 0022fc: 7DAA6CC1                                     v_cmpx_ne_u32 exec_lo, -1, v54
+  L1812: 002310: BE823DC1                                     s_or_saveexec_b32 s2, -1
+  L1822: 002354: BE823DC1                                     s_or_saveexec_b32 s2, -1
+  L1852: 0023fc: BE813DC1                                     s_or_saveexec_b32 s1, -1
+  L1876: 002478: 7DAA6E80                                     v_cmpx_ne_u32 exec_lo, 0, v55
+  L1979: 00266c: BE823C01                                     s_and_saveexec_b32 s2, s1
+  L1991: 0026a8: BE833C01                                     s_and_saveexec_b32 s3, s1
+  L2087: 002880: 7C2A8C80                                     v_cmpx_lg_f32 exec_lo, 0, v70
+  L2132: 002964: 7DA28EFF 000000FF                            v_cmpx_lt_u32 exec_lo, lit(0x000000ff), v71
+  L2240: 002b78: 7C2A9680                                     v_cmpx_lg_f32 exec_lo, 0, v75
+  L2907: 003974: 7C2892FF 80000000                            v_cmpx_gt_f32 exec_lo, lit(0x80000000), v73
+  L3440: 0044a0: 7C229480                                     v_cmpx_lt_f32 exec_lo, 0, v74
+  L3642: 0048e0: BE843C0A                                     s_and_saveexec_b32 s4, s10
+  L3658: 004934: 7DAA1880                                     v_cmpx_ne_u32 exec_lo, 0, v12
+  L3711: 004a44: BE8F3C00                                     s_and_saveexec_b32 s15, s0
+  L3735: 004ac4: 7C2822F2                                     v_cmpx_gt_f32 exec_lo, 1.0, v17
+  L3797: 004c20: BE8A3C0A                                     s_and_saveexec_b32 s10, s10
+  L3816: 004c8c: 7DAA0C80                                     v_cmpx_ne_u32 exec_lo, 0, v6
+
+=== 2. ALL DXIL SRVs / UAVs / CBVs / SAMPLERS / RESOURCE PROPERTIES ===
+  L96: %dx.types.ResourceProperties = type { i32, i32 }
+  L108: %4 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %3, %dx.types.ResourceProperties { i32 13, i32 48 })  ; AnnotateHandle(res,props)  resource: CBuffer
+  L126: %22 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %21, %dx.types.ResourceProperties { i32 11, i32 0 })  ; AnnotateHandle(res,props)  resource: ByteAddressBuffer
+  L132: %28 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %27, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L133: %29 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %28, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L134: %30 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %29, i32 0, i32 %8, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L151: %47 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %46, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L152: %48 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %47, %dx.types.ResourceProperties { i32 11, i32 0 })  ; AnnotateHandle(res,props)  resource: ByteAddressBuffer
+  L156: %52 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %51, %dx.types.ResourceProperties { i32 11, i32 0 })  ; AnnotateHandle(res,props)  resource: ByteAddressBuffer
+  L198: %94 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %93, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L199: %95 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %94, %dx.types.ResourceProperties { i32 11, i32 0 })  ; AnnotateHandle(res,props)  resource: ByteAddressBuffer
+  L237: %133 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %132, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L238: %134 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %133, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L239: %135 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %134, i32 0, i32 %8, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L250: %146 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %145, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L251: %147 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %146, %dx.types.ResourceProperties { i32 2, i32 1029 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xU32>
+  L252: %148 = call %dx.types.ResRet.i32 @dx.op.textureLoad.i32(i32 66, %dx.types.Handle %147, i32 0, i32 %8, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L267: %163 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %162, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L268: %164 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %163, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L269: %165 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %164, i32 0, i32 %8, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L281: %177 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %176, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L282: %178 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %177, %dx.types.ResourceProperties { i32 2, i32 1029 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xU32>
+  L283: %179 = call %dx.types.ResRet.i32 @dx.op.textureLoad.i32(i32 66, %dx.types.Handle %178, i32 0, i32 %152, i32 %154, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L293: %189 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %188, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L294: %190 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %189, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L295: %191 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %190, i32 0, i32 %8, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L306: %202 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %201, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L307: %203 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %202, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L308: %204 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %203, i32 0, i32 %8, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L557: %441 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %440, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L558: %442 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %441, %dx.types.ResourceProperties { i32 11, i32 0 })  ; AnnotateHandle(res,props)  resource: ByteAddressBuffer
+  L588: %472 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %471, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L589: %473 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %472, %dx.types.ResourceProperties { i32 11, i32 0 })  ; AnnotateHandle(res,props)  resource: ByteAddressBuffer
+  L664: %534 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %533, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L665: %535 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %534, %dx.types.ResourceProperties { i32 11, i32 0 })  ; AnnotateHandle(res,props)  resource: ByteAddressBuffer
+  L683: %553 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %552, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L684: %554 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %553, %dx.types.ResourceProperties { i32 11, i32 0 })  ; AnnotateHandle(res,props)  resource: ByteAddressBuffer
+  L716: %580 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %579, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L717: %581 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %580, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L718: %582 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %581, i32 0, i32 %8, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L728: %592 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %591, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L729: %593 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %592, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L730: %594 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %593, i32 0, i32 %8, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L819: %665 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %664, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L820: %666 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %665, %dx.types.ResourceProperties { i32 11, i32 0 })  ; AnnotateHandle(res,props)  resource: ByteAddressBuffer
+  L840: %686 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %685, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L841: %687 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %686, %dx.types.ResourceProperties { i32 11, i32 0 })  ; AnnotateHandle(res,props)  resource: ByteAddressBuffer
+  L884: %728 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %727, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L885: %729 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %728, %dx.types.ResourceProperties { i32 11, i32 0 })  ; AnnotateHandle(res,props)  resource: ByteAddressBuffer
+  L937: %781 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %780, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L938: %782 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %781, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L940: %784 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %783, %dx.types.ResourceProperties { i32 14, i32 0 })  ; AnnotateHandle(res,props)  resource: SamplerState
+  L941: %785 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %782, %dx.types.Handle %784, float %760, float %763, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L957: %801 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %800, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L958: %802 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %801, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L959: %803 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %802, %dx.types.Handle %784, float %768, float %772, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L972: %816 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %815, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L973: %817 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %816, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L974: %818 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %817, %dx.types.Handle %784, float %760, float %763, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L987: %831 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %830, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L988: %832 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %831, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L989: %833 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %832, %dx.types.Handle %784, float %768, float %772, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L1273: %1101 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %1100, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L1274: %1102 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %1101, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L1276: %1104 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %1103, %dx.types.ResourceProperties { i32 14, i32 0 })  ; AnnotateHandle(res,props)  resource: SamplerState
+  L1277: %1105 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %1102, %dx.types.Handle %1104, float %1054, float %1050, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L1285: %1113 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %1102, %dx.types.Handle %1104, float %1074, float %1050, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L1475: %1293 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %1292, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L1476: %1294 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %1293, %dx.types.ResourceProperties { i32 11, i32 0 })  ; AnnotateHandle(res,props)  resource: ByteAddressBuffer
+  L1506: %1324 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %1323, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L1507: %1325 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %1324, %dx.types.ResourceProperties { i32 11, i32 0 })  ; AnnotateHandle(res,props)  resource: ByteAddressBuffer
+  L1534: %1348 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %1347, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L1535: %1349 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %1348, %dx.types.ResourceProperties { i32 11, i32 0 })  ; AnnotateHandle(res,props)  resource: ByteAddressBuffer
+  L1558: %1370 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %1369, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L1559: %1371 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %1370, %dx.types.ResourceProperties { i32 11, i32 0 })  ; AnnotateHandle(res,props)  resource: ByteAddressBuffer
+  L1571: %1381 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %1379)  ; WaveReadLaneFirst(value)
+  L1572: %1382 = call i1 @dx.op.isHelperLane.i1(i32 221)  ; IsHelperLane()
+  L1574: %1384 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %1380)  ; WaveReadLaneFirst(value)
+  L1594: %1404 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %1403, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L1595: %1405 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %1404, %dx.types.ResourceProperties { i32 10, i32 1033 })  ; AnnotateHandle(res,props)  resource: TypedBuffer<4xF32>
+  L1608: %1418 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %1417, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L1609: %1419 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %1418, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L1610: %1420 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1419, i32 0, i32 %8, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1645: %1451 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %1450, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L1646: %1452 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %1451, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L1647: %1453 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1452, i32 0, i32 %1429, i32 %1430, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1649: %1455 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1452, i32 0, i32 %1431, i32 %1430, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1651: %1457 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1419, i32 0, i32 %1429, i32 %1430, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1653: %1459 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1452, i32 0, i32 %1429, i32 %1432, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1655: %1461 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1419, i32 0, i32 %1431, i32 %1430, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1657: %1463 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1452, i32 0, i32 %1431, i32 %1432, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1659: %1465 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1419, i32 0, i32 %1429, i32 %1432, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1661: %1467 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1452, i32 0, i32 %1433, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1663: %1469 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1419, i32 0, i32 %1431, i32 %1432, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1666: %1472 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1452, i32 0, i32 %1471, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1668: %1474 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1419, i32 0, i32 %1433, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1670: %1476 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1452, i32 0, i32 %8, i32 %1434, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1672: %1478 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1419, i32 0, i32 %1471, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1674: %1480 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1452, i32 0, i32 %8, i32 %1435, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1676: %1482 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1419, i32 0, i32 %8, i32 %1434, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1678: %1484 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1452, i32 0, i32 %1436, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1680: %1486 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1419, i32 0, i32 %8, i32 %1435, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1682: %1488 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1452, i32 0, i32 %1437, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1684: %1490 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1419, i32 0, i32 %1436, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1686: %1492 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1452, i32 0, i32 %8, i32 %1438, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1688: %1494 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1419, i32 0, i32 %1437, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1690: %1496 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1452, i32 0, i32 %8, i32 %1439, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1692: %1498 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1419, i32 0, i32 %8, i32 %1438, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1694: %1500 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1419, i32 0, i32 %8, i32 %1439, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L1857: %1657 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %1656, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L1858: %1658 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %1657, %dx.types.ResourceProperties { i32 11, i32 0 })  ; AnnotateHandle(res,props)  resource: ByteAddressBuffer
+  L1905: %1705 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %1704, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L1906: %1706 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %1705, %dx.types.ResourceProperties { i32 11, i32 0 })  ; AnnotateHandle(res,props)  resource: ByteAddressBuffer
+  L1957: %1755 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %1754, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L1958: %1756 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %1755, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L1960: %1758 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %1757, %dx.types.ResourceProperties { i32 14, i32 0 })  ; AnnotateHandle(res,props)  resource: SamplerState
+  L1961: %1759 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %1756, %dx.types.Handle %1758, float %1732, float %1733, float undef, float undef, i32 0, i32 0, i32 undef, float 1.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L2021: %1815 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %1814, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L2022: %1816 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %1815, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L2023: %1817 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1816, i32 0, i32 %8, i32 %7, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L2072: %1864 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %1863, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L2073: %1865 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %1864, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L2075: %1867 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %1866, %dx.types.ResourceProperties { i32 14, i32 0 })  ; AnnotateHandle(res,props)  resource: SamplerState
+  L2076: %1868 = call %dx.types.ResRet.f32 @dx.op.textureGather.f32(i32 73, %dx.types.Handle %1865, %dx.types.Handle %1867, float %1850, float %1855, float undef, float undef, i32 0, i32 0, i32 0)  ; TextureGather(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,channel)
+  L2204: %1994 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %1993, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L2205: %1995 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %1994, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L2206: %1996 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1995, i32 0, i32 %1978, i32 %1976, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L2208: %1998 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1995, i32 0, i32 %1974, i32 %1980, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L2210: %2000 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1995, i32 0, i32 %1974, i32 %1976, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L2212: %2002 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %1995, i32 0, i32 %1978, i32 %1980, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L2536: %2324 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %2323, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L2537: %2325 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %2324, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L2539: %2327 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %2326, %dx.types.ResourceProperties { i32 14, i32 0 })  ; AnnotateHandle(res,props)  resource: SamplerState
+  L2540: %2328 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %2325, %dx.types.Handle %2327, float %2313, float %2310, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L2570: %2358 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %2357, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L2571: %2359 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %2358, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L2572: %2360 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %2359, %dx.types.Handle %2327, float %2349, float %2348, float undef, float undef, i32 0, i32 0, i32 undef, float %2342)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L2574: %2362 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %2359, %dx.types.Handle %2327, float %2346, float %2344, float undef, float undef, i32 0, i32 0, i32 undef, float %2342)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L2689: %2465 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %2464, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L2690: %2466 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %2465, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L2691: %2467 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %2466, i32 0, i32 %2449, i32 %2447, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L2693: %2469 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %2466, i32 0, i32 %2445, i32 %2451, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L2695: %2471 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %2466, i32 0, i32 %2445, i32 %2447, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L2697: %2473 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %2466, i32 0, i32 %2449, i32 %2451, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L3014: %2788 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %2787, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L3015: %2789 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %2788, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L3017: %2791 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %2790, %dx.types.ResourceProperties { i32 14, i32 0 })  ; AnnotateHandle(res,props)  resource: SamplerState
+  L3018: %2792 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %2789, %dx.types.Handle %2791, float %2778, float %2775, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L3045: %2819 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %2818, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L3046: %2820 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %2819, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L3047: %2821 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %2820, %dx.types.Handle %2791, float %2810, float %2809, float undef, float undef, i32 0, i32 0, i32 undef, float %2806)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L3049: %2823 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %2820, %dx.types.Handle %2791, float %2808, float %2807, float undef, float undef, i32 0, i32 0, i32 undef, float %2806)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L3207: %2965 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %2964, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L3208: %2966 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %2965, %dx.types.ResourceProperties { i32 7, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2DArray<4xF32>
+  L3210: %2968 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %2967, %dx.types.ResourceProperties { i32 14, i32 0 })  ; AnnotateHandle(res,props)  resource: SamplerState
+  L3226: %2984 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %2952)  ; WaveReadLaneFirst(value)
+  L3227: %2985 = call i1 @dx.op.isHelperLane.i1(i32 221)  ; IsHelperLane()
+  L3258: %3016 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %3015, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L3259: %3017 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %3016, %dx.types.ResourceProperties { i32 11, i32 0 })  ; AnnotateHandle(res,props)  resource: ByteAddressBuffer
+  L3315: %3073 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %3072, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L3316: %3074 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %3073, %dx.types.ResourceProperties { i32 11, i32 0 })  ; AnnotateHandle(res,props)  resource: ByteAddressBuffer
+  L3342: %3100 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %3099, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L3343: %3101 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %3100, %dx.types.ResourceProperties { i32 11, i32 0 })  ; AnnotateHandle(res,props)  resource: ByteAddressBuffer
+  L3394: %3152 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %3151, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L3395: %3153 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %3152, %dx.types.ResourceProperties { i32 1, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture1D<4xF32>
+  L3396: %3154 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %3153, %dx.types.Handle %2968, float %2946, float undef, float undef, float undef, i32 0, i32 undef, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L3430: %3188 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %3187, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L3431: %3189 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %3188, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L3432: %3190 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %3189, %dx.types.Handle %1104, float %2869, float %2864, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L3444: %3202 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %3201, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L3445: %3203 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %3202, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L4090: %3836 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %3835, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L4091: %3837 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %3836, %dx.types.ResourceProperties { i32 11, i32 0 })  ; AnnotateHandle(res,props)  resource: ByteAddressBuffer
+  L4129: %3875 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %3874, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L4130: %3876 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %3875, %dx.types.ResourceProperties { i32 11, i32 0 })  ; AnnotateHandle(res,props)  resource: ByteAddressBuffer
+  L4152: %3898 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %3897, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L4153: %3899 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %3898, %dx.types.ResourceProperties { i32 1, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture1D<4xF32>
+  L4155: %3901 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %3900, %dx.types.ResourceProperties { i32 14, i32 0 })  ; AnnotateHandle(res,props)  resource: SamplerState
+  L4156: %3902 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %3899, %dx.types.Handle %3901, float %3824, float undef, float undef, float undef, i32 0, i32 undef, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L4273: %4017 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %4016, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L4274: %4018 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %4017, %dx.types.ResourceProperties { i32 4, i32 1029 })  ; AnnotateHandle(res,props)  resource: Texture3D<4xU32>
+  L4275: %4019 = call %dx.types.ResRet.i32 @dx.op.textureLoad.i32(i32 66, %dx.types.Handle %4018, i32 0, i32 %4007, i32 %4008, i32 0, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L4286: %4026 = call i32 @dx.op.waveActiveOp.i32(i32 119, i32 %4024, i8 2, i8 1)  ; WaveActiveOp(value,op,sop)
+  L4287: %4027 = call i32 @dx.op.waveActiveOp.i32(i32 119, i32 %4025, i8 3, i8 1)  ; WaveActiveOp(value,op,sop)
+  L4306: %4042 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4041)  ; WaveReadLaneFirst(value)
+  L4307: %4043 = call i1 @dx.op.isHelperLane.i1(i32 221)  ; IsHelperLane()
+  L4310: %4046 = call %dx.types.ResRet.i32 @dx.op.textureLoad.i32(i32 66, %dx.types.Handle %4018, i32 0, i32 %4007, i32 %4008, i32 %4045, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L4312: %4048 = call i32 @dx.op.waveActiveBit.i32(i32 120, i32 %4047, i8 1)  ; WaveActiveBit(value,op)
+  L4331: %4063 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4062)  ; WaveReadLaneFirst(value)
+  L4332: %4064 = call i1 @dx.op.isHelperLane.i1(i32 221)  ; IsHelperLane()
+  L4362: %4090 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %4089, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L4363: %4091 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %4090, %dx.types.ResourceProperties { i32 11, i32 0 })  ; AnnotateHandle(res,props)  resource: ByteAddressBuffer
+  L4595: %4317 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4307)  ; WaveReadLaneFirst(value)
+  L4596: %4318 = call i1 @dx.op.isHelperLane.i1(i32 221)  ; IsHelperLane()
+  L4598: %4320 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4312)  ; WaveReadLaneFirst(value)
+  L4604: %4326 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4302)  ; WaveReadLaneFirst(value)
+  L4607: %4329 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4290)  ; WaveReadLaneFirst(value)
+  L4609: %4331 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4293)  ; WaveReadLaneFirst(value)
+  L4629: %4351 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4339)  ; WaveReadLaneFirst(value)
+  L4631: %4353 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4344)  ; WaveReadLaneFirst(value)
+  L4633: %4355 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4349)  ; WaveReadLaneFirst(value)
+  L4687: %4409 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4394)  ; WaveReadLaneFirst(value)
+  L4689: %4411 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4401)  ; WaveReadLaneFirst(value)
+  L4691: %4413 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4408)  ; WaveReadLaneFirst(value)
+  L4951: %4637 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %4636, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L4952: %4638 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %4637, %dx.types.ResourceProperties { i32 11, i32 0 })  ; AnnotateHandle(res,props)  resource: ByteAddressBuffer
+  L5000: %4686 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %4685, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L5001: %4687 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %4686, %dx.types.ResourceProperties { i32 2, i32 1029 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xU32>
+  L5002: %4688 = call %dx.types.ResRet.i32 @dx.op.textureLoad.i32(i32 66, %dx.types.Handle %4687, i32 0, i32 %4675, i32 %4674, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L5047: %4729 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4728)  ; WaveReadLaneFirst(value)
+  L5048: %4730 = call i1 @dx.op.isHelperLane.i1(i32 221)  ; IsHelperLane()
+  L5064: %4746 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4732)  ; WaveReadLaneFirst(value)
+  L5114: %4796 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %4795, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L5115: %4797 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %4796, %dx.types.ResourceProperties { i32 2, i32 1029 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xU32>
+  L5116: %4798 = call %dx.types.ResRet.i32 @dx.op.textureLoad.i32(i32 66, %dx.types.Handle %4797, i32 0, i32 %4787, i32 %4780, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L5210: %4878 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4872)  ; WaveReadLaneFirst(value)
+  L5211: %4879 = call i1 @dx.op.isHelperLane.i1(i32 221)  ; IsHelperLane()
+  L5213: %4881 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4875)  ; WaveReadLaneFirst(value)
+  L5295: %4963 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4950)  ; WaveReadLaneFirst(value)
+  L5297: %4965 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4953)  ; WaveReadLaneFirst(value)
+  L5299: %4967 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4956)  ; WaveReadLaneFirst(value)
+  L5301: %4969 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4959)  ; WaveReadLaneFirst(value)
+  L5303: %4971 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %4962)  ; WaveReadLaneFirst(value)
+  L5402: %5060 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %5059, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L5403: %5061 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %5060, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L5405: %5063 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %5062, %dx.types.ResourceProperties { i32 14, i32 0 })  ; AnnotateHandle(res,props)  resource: SamplerState
+  L5406: %5064 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %5061, %dx.types.Handle %5063, float %5048, float %5051, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L5551: %5205 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %5204, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L5552: %5206 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %5205, %dx.types.ResourceProperties { i32 5, i32 1033 })  ; AnnotateHandle(res,props)  resource: TextureCube<4xF32>
+  L5640: %5288 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %5287, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L5641: %5289 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %5288, %dx.types.ResourceProperties { i32 5, i32 1033 })  ; AnnotateHandle(res,props)  resource: TextureCube<4xF32>
+  L5643: %5291 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %5290, %dx.types.ResourceProperties { i32 14, i32 0 })  ; AnnotateHandle(res,props)  resource: SamplerState
+  L5670: %5318 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %5289, %dx.types.Handle %5291, float %5308, float %5312, float %5317, float undef, i32 undef, i32 undef, i32 undef, float %5278)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L5773: %5421 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %5289, %dx.types.Handle %5291, float %5411, float %5415, float %5420, float undef, i32 undef, i32 undef, i32 undef, float %5013)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L5898: %5542 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %5541, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L5899: %5543 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %5542, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L5901: %5545 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %5544, %dx.types.ResourceProperties { i32 14, i32 0 })  ; AnnotateHandle(res,props)  resource: SamplerState
+  L5902: %5546 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %5543, %dx.types.Handle %5545, float %5533, float %5530, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L6127: %5767 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %5766, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L6128: %5768 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %5767, %dx.types.ResourceProperties { i32 5, i32 1033 })  ; AnnotateHandle(res,props)  resource: TextureCube<4xF32>
+  L6229: %5863 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %5862, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L6230: %5864 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %5863, %dx.types.ResourceProperties { i32 5, i32 1033 })  ; AnnotateHandle(res,props)  resource: TextureCube<4xF32>
+  L6232: %5866 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %5865, %dx.types.ResourceProperties { i32 14, i32 0 })  ; AnnotateHandle(res,props)  resource: SamplerState
+  L6259: %5893 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %5864, %dx.types.Handle %5866, float %5883, float %5887, float %5892, float undef, i32 undef, i32 undef, i32 undef, float %5843)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L6367: %6001 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %5864, %dx.types.Handle %5866, float %5991, float %5995, float %6000, float undef, i32 undef, i32 undef, i32 undef, float %5013)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L6430: %6058 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %6023)  ; WaveReadLaneFirst(value)
+  L6431: %6059 = call i1 @dx.op.isHelperLane.i1(i32 221)  ; IsHelperLane()
+  L6434: %6062 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %6026)  ; WaveReadLaneFirst(value)
+  L7116: %6740 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %6739, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L7117: %6741 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %6740, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L7119: %6743 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %6742, %dx.types.ResourceProperties { i32 14, i32 0 })  ; AnnotateHandle(res,props)  resource: SamplerState
+  L7120: %6744 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %6741, %dx.types.Handle %6743, float %6734, float %6736, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L7181: %6799 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %6798, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L7182: %6800 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %6799, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L7183: %6801 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %6800, %dx.types.Handle %1104, float %6793, float %6795, float undef, float undef, i32 0, i32 0, i32 undef, float %6792)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L7190: %6808 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %6800, %dx.types.Handle %1104, float %6778, float %6787, float undef, float undef, i32 0, i32 0, i32 undef, float %5013)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L7316: %6928 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %6927, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L7317: %6929 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %6928, %dx.types.ResourceProperties { i32 11, i32 0 })  ; AnnotateHandle(res,props)  resource: ByteAddressBuffer
+  L7361: %6973 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %6972, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L7362: %6974 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %6973, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L7364: %6976 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %6975, %dx.types.ResourceProperties { i32 14, i32 0 })  ; AnnotateHandle(res,props)  resource: SamplerState
+  L7365: %6977 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %6974, %dx.types.Handle %6976, float %6901, float %6964, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L7623: %7231 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %7230, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L7624: %7232 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %7231, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L7626: %7234 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %7233, %dx.types.ResourceProperties { i32 14, i32 0 })  ; AnnotateHandle(res,props)  resource: SamplerState
+  L7627: %7235 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %7232, %dx.types.Handle %7234, float %7225, float %7227, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L7699: %7301 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %7300, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L7700: %7302 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %7301, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L7701: %7303 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %7302, %dx.types.Handle %1104, float %7294, float %7297, float undef, float undef, i32 0, i32 0, i32 undef, float %7280)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L7722: %7324 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %7302, %dx.types.Handle %1104, float %7321, float %7323, float undef, float undef, i32 0, i32 0, i32 undef, float %5013)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L7786: %7386 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %7385, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L7787: %7387 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %7386, %dx.types.ResourceProperties { i32 11, i32 0 })  ; AnnotateHandle(res,props)  resource: ByteAddressBuffer
+  L8597: %8140 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %8139, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L8598: %8141 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %8140, %dx.types.ResourceProperties { i32 11, i32 0 })  ; AnnotateHandle(res,props)  resource: ByteAddressBuffer
+  L8631: %8174 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %8173, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L8632: %8175 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %8174, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L8633: %8176 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %8175, %dx.types.Handle %1104, float %1164, float %1147, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L8645: %8188 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %8187, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L8646: %8189 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %8188, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L8648: %8191 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %8190, %dx.types.ResourceProperties { i32 14, i32 0 })  ; AnnotateHandle(res,props)  resource: SamplerState
+  L8649: %8192 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %8189, %dx.types.Handle %8191, float %8161, float %8165, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L8661: %8204 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %8203, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L8662: %8205 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %8204, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L8664: %8207 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %8206, %dx.types.ResourceProperties { i32 14, i32 0 })  ; AnnotateHandle(res,props)  resource: SamplerState
+  L8665: %8208 = call %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32 62, %dx.types.Handle %8205, %dx.types.Handle %8207, float %8161, float %8165, float undef, float undef, i32 0, i32 0, i32 undef, float 0.000000e+00)  ; SampleLevel(srv,sampler,coord0,coord1,coord2,coord3,offset0,offset1,offset2,LOD)
+  L8830: %8371 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %8370, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L8831: %8372 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %8371, %dx.types.ResourceProperties { i32 11, i32 0 })  ; AnnotateHandle(res,props)  resource: ByteAddressBuffer
+  L8861: %8402 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %8401, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L8862: %8403 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %8402, %dx.types.ResourceProperties { i32 11, i32 0 })  ; AnnotateHandle(res,props)  resource: ByteAddressBuffer
+  L8899: %8432 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %8431, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L8900: %8433 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %8432, %dx.types.ResourceProperties { i32 11, i32 0 })  ; AnnotateHandle(res,props)  resource: ByteAddressBuffer
+  L9105: %8634 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %8633, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L9106: %8635 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %8634, %dx.types.ResourceProperties { i32 2, i32 1033 })  ; AnnotateHandle(res,props)  resource: Texture2D<4xF32>
+  L9107: %8636 = call %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32 66, %dx.types.Handle %8635, i32 0, i32 %8624, i32 %8625, i32 undef, i32 undef, i32 undef, i32 undef)  ; TextureLoad(srv,mipLevelOrSampleCount,coord0,coord1,coord2,offset0,offset1,offset2)
+  L9209: %8734 = call i32 @dx.op.waveReadLaneFirst.i32(i32 118, i32 %8721)  ; WaveReadLaneFirst(value)
+  L9210: %8735 = call i1 @dx.op.isHelperLane.i1(i32 221)  ; IsHelperLane()
+  L9330: %8849 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %8848, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L9331: %8850 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %8849, %dx.types.ResourceProperties { i32 11, i32 0 })  ; AnnotateHandle(res,props)  resource: ByteAddressBuffer
+  L9366: %8885 = call %dx.types.Handle @dx.op.createHandleFromHeap(i32 218, i32 %8884, i1 false, i1 false)  ; CreateHandleFromHeap(index,samplerHeap,nonUniformIndex)
+  L9367: %8886 = call %dx.types.Handle @dx.op.annotateHandle(i32 216, %dx.types.Handle %8885, %dx.types.ResourceProperties { i32 11, i32 0 })  ; AnnotateHandle(res,props)  resource: ByteAddressBuffer
+  L9792: call void @dx.op.storeOutput.f32(i32 5, i32 0, i32 0, i8 0, float %9137)  ; StoreOutput(outputSigId,rowIndex,colIndex,value)
+  L9793: call void @dx.op.storeOutput.f32(i32 5, i32 0, i32 0, i8 1, float %9183)  ; StoreOutput(outputSigId,rowIndex,colIndex,value)
+  L9794: call void @dx.op.storeOutput.f32(i32 5, i32 0, i32 0, i8 2, float %9136)  ; StoreOutput(outputSigId,rowIndex,colIndex,value)
+  L9795: call void @dx.op.storeOutput.f32(i32 5, i32 0, i32 0, i8 3, float %9300)  ; StoreOutput(outputSigId,rowIndex,colIndex,value)
+  L9796: call void @dx.op.storeOutput.i32(i32 5, i32 1, i32 0, i8 0, i32 %9302)  ; StoreOutput(outputSigId,rowIndex,colIndex,value)
+  L9807: declare %dx.types.Handle @dx.op.annotateHandle(i32, %dx.types.Handle, %dx.types.ResourceProperties) #0
+  L9819: declare %dx.types.Handle @dx.op.createHandleFromHeap(i32, i32, i1, i1) #0
+  L9822: declare %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32, %dx.types.Handle, i32, i32, i32, i32, i32, i32, i32) #1
+  L9825: declare %dx.types.ResRet.i32 @dx.op.textureLoad.i32(i32, %dx.types.Handle, i32, i32, i32, i32, i32, i32, i32) #1
+  L9837: declare %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32, %dx.types.Handle, %dx.types.Handle, float, float, float, float, i32, i32, i32, float) #1
+  L9840: declare i32 @dx.op.waveReadLaneFirst.i32(i32, i32) #2
+  L9843: declare i1 @dx.op.isHelperLane.i1(i32) #1
+  L9849: declare %dx.types.ResRet.f32 @dx.op.textureGather.f32(i32, %dx.types.Handle, %dx.types.Handle, float, float, float, float, i32, i32, i32) #1
+  L9852: declare i32 @dx.op.waveActiveOp.i32(i32, i32, i8, i8) #2
+  L9855: declare i32 @dx.op.waveActiveBit.i32(i32, i32, i8) #2
+  L9867: declare void @dx.op.storeOutput.f32(i32, i32, i32, i8, float) #2
+  L9870: declare void @dx.op.storeOutput.i32(i32, i32, i32, i8, i32) #2
+  L9876: !dx.resources = !{!0}
+
+=== 3. DXIL RESOURCE METADATA TAIL (from !dx.resources) ===
+  L9702:   %9213 = sub i32 %9207, 1
+  L9703:   %9214 = lshr i32 %9211, %9213
+  L9704:   %9215 = and i32 %9214, 1
+  L9705:   %9216 = shl i32 1, %9213
+  L9706:   %9217 = sub i32 %9216, 1
+  L9707:   %9218 = and i32 %9211, %9217
+  L9708:   %9219 = icmp ne i32 %9218, 0
+  L9709:   %9220 = zext i1 %9219 to i32
+  L9710:   %9221 = and i32 %9212, 1
+  L9711:   %9222 = or i32 %9220, %9221
+  L9712:   %9223 = and i32 %9215, %9222
+  L9713:   %9224 = add i32 %9212, %9223
+  L9714:   %9225 = icmp ult i32 %9193, 947912704
+  L9715:   %9226 = select i1 %9225, i32 %9224, i32 %9203
+  L9716:   %9227 = icmp ugt i32 %9193, 2139095040
+  L9717:   %9228 = lshr i32 %9193, 13
+  L9718:   %9229 = and i32 %9228, 1023
+  L9719:   %9230 = or i32 %9229, 32256
+  L9720:   %9231 = select i1 %9227, i32 %9230, i32 %9226
+  L9721:   %9232 = or i32 %9231, %9192
+  L9722:   %9233 = and i32 %9232, 65535
+  L9723:   %9234 = and i32 %9135, -65536
+  L9724:   %9235 = or i32 %9234, %9233
+  L9725:   %9236 = call float @dx.op.tertiary.f32(i32 46, float %9103, float %9115, float %9089)  ; FMad(a,b,c)
+  L9726:   %9237 = call float @dx.op.tertiary.f32(i32 46, float %9103, float %9110, float %9094)  ; FMad(a,b,c)
+  L9727:   %9238 = shl i32 %9182, 17
+  L9728:   %9239 = lshr i32 %9190, 16
+  L9729:   %9240 = and i32 %9239, 32768
+  L9730:   %9241 = and i32 %9190, 2147483647
+  L9731:   %9242 = sub i32 %9241, 939524096
+  L9732:   %9243 = lshr i32 %9242, 13
+  L9733:   %9244 = and i32 %9243, 1
+  L9734:   %9245 = add i32 %9242, 4095
+  L9735:   %9246 = add i32 %9245, %9244
+  L9736:   %9247 = lshr i32 %9246, 13
+  L9737:   %9248 = icmp uge i32 %9247, 31744
+  L9738:   %9249 = select i1 %9248, i32 31744, i32 %9247
+  L9739:   %9250 = icmp eq i32 %9241, 2139095040
+  L9740:   %9251 = select i1 %9250, i32 31744, i32 %9249
+  L9741:   %9252 = lshr i32 %9241, 23
+  L9742:   %9253 = sub i32 126, %9252
+  L9743:   %9254 = icmp ugt i32 %9253, 31
+  L9744:   %9255 = select i1 %9254, i32 31, i32 %9253
+  L9745:   %9256 = and i32 %9241, 8388607
+  L9746:   %9257 = or i32 %9256, 8388608
+  L9747:   %9258 = icmp eq i32 %9252, 0
+  L9748:   %9259 = select i1 %9258, i32 0, i32 %9257
+  L9749:   %9260 = lshr i32 %9259, %9255
+  L9750:   %9261 = sub i32 %9255, 1
+  L9751:   %9262 = lshr i32 %9259, %9261
+  L9752:   %9263 = and i32 %9262, 1
+  L9753:   %9264 = shl i32 1, %9261
+  L9754:   %9265 = sub i32 %9264, 1
+  L9755:   %9266 = and i32 %9259, %9265
+  L9756:   %9267 = icmp ne i32 %9266, 0
+  L9757:   %9268 = zext i1 %9267 to i32
+  L9758:   %9269 = and i32 %9260, 1
+  L9759:   %9270 = or i32 %9268, %9269
+  L9760:   %9271 = and i32 %9263, %9270
+  L9761:   %9272 = add i32 %9260, %9271
+  L9762:   %9273 = icmp ult i32 %9241, 947912704
+  L9763:   %9274 = select i1 %9273, i32 %9272, i32 %9251
+  L9764:   %9275 = icmp ugt i32 %9241, 2139095040
+  L9765:   %9276 = lshr i32 %9241, 13
+  L9766:   %9277 = and i32 %9276, 1023
+  L9767:   %9278 = or i32 %9277, 32256
+  L9768:   %9279 = select i1 %9275, i32 %9278, i32 %9274
+  L9769:   %9280 = or i32 %9279, %9240
+  L9770:   %9281 = and i32 %9280, 65535
+  L9771:   %9282 = and i32 %9190, -65536
+  L9772:   %9283 = or i32 %9282, %9281
+  L9773:   %9284 = shl i32 %9235, 7
+  L9774:   %9285 = fmul float 0x3FE6E48E80000000, %9236
+  L9775:   %9286 = fcmp oeq float %9236, 0.000000e+00
+  L9776:   %9287 = select i1 %9286, float 0.000000e+00, float %9285
+  L9777:   %9288 = call float @dx.op.tertiary.f32(i32 46, float %9103, float %9120, float %9084)  ; FMad(a,b,c)
+  L9778:   %9289 = and i32 -4194304, %9238
+  L9779:   %9290 = and i32 %9283, 65535
+  L9780:   %9291 = lshr i32 %9290, 3
+  L9781:   %9292 = and i32 %9291, 65535
+  L9782:   %9293 = and i32 %9283, -65536
+  L9783:   %9294 = or i32 %9293, %9292
+  L9784:   %9295 = and i32 4190208, %9284
+  L9785:   %9296 = call float @dx.op.tertiary.f32(i32 46, float 0x3FCB333340000000, float %9237, float %9287)  ; FMad(a,b,c)
+  L9786:   %9297 = shl i32 %9294, 16
+  L9787:   %9298 = lshr i32 %9297, 16
+  L9788:   %9299 = and i32 4092, %9298
+  L9789:   %9300 = call float @dx.op.tertiary.f32(i32 46, float 0x3FB2752540000000, float %9288, float %9296)  ; FMad(a,b,c)
+  L9790:   %9301 = or i32 %9295, %9289
+  L9791:   %9302 = or i32 %9301, %9299
+  L9792:   call void @dx.op.storeOutput.f32(i32 5, i32 0, i32 0, i8 0, float %9137)  ; StoreOutput(outputSigId,rowIndex,colIndex,value)
+  L9793:   call void @dx.op.storeOutput.f32(i32 5, i32 0, i32 0, i8 1, float %9183)  ; StoreOutput(outputSigId,rowIndex,colIndex,value)
+  L9794:   call void @dx.op.storeOutput.f32(i32 5, i32 0, i32 0, i8 2, float %9136)  ; StoreOutput(outputSigId,rowIndex,colIndex,value)
+  L9795:   call void @dx.op.storeOutput.f32(i32 5, i32 0, i32 0, i8 3, float %9300)  ; StoreOutput(outputSigId,rowIndex,colIndex,value)
+  L9796:   call void @dx.op.storeOutput.i32(i32 5, i32 1, i32 0, i8 0, i32 %9302)  ; StoreOutput(outputSigId,rowIndex,colIndex,value)
+  L9797:   ret void
+  L9798: }
+  L9799: 
+  L9800: ; Function Attrs: nounwind readnone
+  L9801: declare float @dx.op.loadInput.f32(i32, i32, i32, i8, i32) #0
+  L9802: 
+  L9803: ; Function Attrs: nounwind readnone
+  L9804: declare %dx.types.Handle @dx.op.createHandleFromBinding(i32, %dx.types.ResBind, i32, i1) #0
+  L9805: 
+  L9806: ; Function Attrs: nounwind readnone
+  L9807: declare %dx.types.Handle @dx.op.annotateHandle(i32, %dx.types.Handle, %dx.types.ResourceProperties) #0
+  L9808: 
+  L9809: ; Function Attrs: nounwind readonly
+  L9810: declare %dx.types.CBufRet.i32 @dx.op.cbufferLoadLegacy.i32(i32, %dx.types.Handle, i32) #1
+  L9811: 
+  L9812: ; Function Attrs: nounwind readnone
+  L9813: declare i32 @dx.op.binary.i32(i32, i32, i32) #0
+  L9814: 
+  L9815: ; Function Attrs: nounwind readonly
+  L9816: declare %dx.types.ResRet.f32 @dx.op.rawBufferLoad.f32(i32, %dx.types.Handle, i32, i32, i8, i32) #1
+  L9817: 
+  L9818: ; Function Attrs: nounwind readnone
+  L9819: declare %dx.types.Handle @dx.op.createHandleFromHeap(i32, i32, i1, i1) #0
+  L9820: 
+  L9821: ; Function Attrs: nounwind readonly
+  L9822: declare %dx.types.ResRet.f32 @dx.op.textureLoad.f32(i32, %dx.types.Handle, i32, i32, i32, i32, i32, i32, i32) #1
+  L9823: 
+  L9824: ; Function Attrs: nounwind readonly
+  L9825: declare %dx.types.ResRet.i32 @dx.op.textureLoad.i32(i32, %dx.types.Handle, i32, i32, i32, i32, i32, i32, i32) #1
+  L9826: 
+  L9827: ; Function Attrs: nounwind readnone
+  L9828: declare float @dx.op.tertiary.f32(i32, float, float, float) #0
+  L9829: 
+  L9830: ; Function Attrs: nounwind readnone
+  L9831: declare float @dx.op.unary.f32(i32, float) #0
+  L9832: 
+  L9833: ; Function Attrs: nounwind readnone
+  L9834: declare float @dx.op.binary.f32(i32, float, float) #0
+  L9835: 
+  L9836: ; Function Attrs: nounwind readonly
+  L9837: declare %dx.types.ResRet.f32 @dx.op.sampleLevel.f32(i32, %dx.types.Handle, %dx.types.Handle, float, float, float, float, i32, i32, i32, float) #1
+  L9838: 
+  L9839: ; Function Attrs: nounwind
+  L9840: declare i32 @dx.op.waveReadLaneFirst.i32(i32, i32) #2
+  L9841: 
+  L9842: ; Function Attrs: nounwind readonly
+  L9843: declare i1 @dx.op.isHelperLane.i1(i32) #1
+  L9844: 
+  L9845: ; Function Attrs: nounwind readonly
+  L9846: declare %dx.types.ResRet.f32 @dx.op.bufferLoad.f32(i32, %dx.types.Handle, i32, i32) #1
+  L9847: 
+  L9848: ; Function Attrs: nounwind readonly
+  L9849: declare %dx.types.ResRet.f32 @dx.op.textureGather.f32(i32, %dx.types.Handle, %dx.types.Handle, float, float, float, float, i32, i32, i32) #1
+  L9850: 
+  L9851: ; Function Attrs: nounwind
+  L9852: declare i32 @dx.op.waveActiveOp.i32(i32, i32, i8, i8) #2
+  L9853: 
+  L9854: ; Function Attrs: nounwind
+  L9855: declare i32 @dx.op.waveActiveBit.i32(i32, i32, i8) #2
+  L9856: 
+  L9857: ; Function Attrs: nounwind readnone
+  L9858: declare i32 @dx.op.unaryBits.i32(i32, i32) #0
+  L9859: 
+  L9860: ; Function Attrs: nounwind readnone
+  L9861: declare float @dx.op.legacyF16ToF32(i32, i32) #0
+  L9862: 
+  L9863: ; Function Attrs: nounwind
+  L9864: declare void @dx.op.discard(i32, i1) #2
+  L9865: 
+  L9866: ; Function Attrs: nounwind
+  L9867: declare void @dx.op.storeOutput.f32(i32, i32, i32, i8, float) #2
+  L9868: 
+  L9869: ; Function Attrs: nounwind
+  L9870: declare void @dx.op.storeOutput.i32(i32, i32, i32, i8, i32) #2
+  L9871: 
+  L9872: attributes #0 = { nounwind readnone }
+  L9873: attributes #1 = { nounwind readonly }
+  L9874: attributes #2 = { nounwind }
+  L9875: 
+  L9876: !dx.resources = !{!0}
+  L9877: !dx.viewIdState = !{!12}
+  L9878: !llvm.ident = !{!13}
+  L9879: !dx.version = !{!14}
+  L9880: !dx.valver = !{!14}
+  L9881: !dx.shaderModel = !{!15}
+  L9882: !dx.entryPoints = !{!16}
+  L9883: 
+  L9884: !0 = !{!1, null, !4, !6}
+  L9885: !1 = !{!2, !3}
+  L9886: !2 = !{i32 0, %struct.ByteAddressBuffer* undef, !"", i32 1, i32 252, i32 1, i32 11, i32 0, null}
+  L9887: !3 = !{i32 1, %struct.ByteAddressBuffer* undef, !"", i32 1, i32 253, i32 1, i32 11, i32 0, null}
+  L9888: !4 = !{!5}
+  L9889: !5 = !{i32 0, %UserData* undef, !"", i32 0, i32 0, i32 1, i32 48, null}
+  L9890: !6 = !{!7, !8, !9, !10, !11}
+  L9891: !7 = !{i32 0, %struct.SamplerState* undef, !"", i32 0, i32 0, i32 1, i32 0, null}
+  L9892: !8 = !{i32 1, %struct.SamplerState* undef, !"", i32 0, i32 1, i32 1, i32 0, null}
+  L9893: !9 = !{i32 2, %struct.SamplerState* undef, !"", i32 0, i32 2, i32 1, i32 0, null}
+  L9894: !10 = !{i32 3, %struct.SamplerState* undef, !"", i32 0, i32 3, i32 1, i32 0, null}
+  L9895: !11 = !{i32 4, %struct.SamplerState* undef, !"", i32 0, i32 4, i32 1, i32 0, null}
+  L9896: !12 = !{[6 x i32] [i32 4, i32 5, i32 31, i32 31, i32 31, i32 31]}
+  L9897: !13 = !{!"larp"}
+  L9898: !14 = !{i32 1, i32 6}
+  L9899: !15 = !{!"ps", i32 6, i32 6}
+  L9900: !16 = !{void ()* @main, !"main", !17, !0, !28}
+  L9901: !17 = !{!18, !22, null}
+  L9902: !18 = !{!19}
+  L9903: !19 = !{i32 0, !"SV_Position", i8 9, i8 3, !20, i8 4, i32 1, i8 4, i32 0, i8 0, !21}
+  L9904: !20 = !{i32 0}
+  L9905: !21 = !{i32 3, i32 3}
+  L9906: !22 = !{!23, !25}
+  L9907: !23 = !{i32 0, !"SV_Target", i8 9, i8 16, !20, i8 0, i32 1, i8 4, i32 0, i8 0, !24}
+  L9908: !24 = !{i32 3, i32 15}
+  L9909: !25 = !{i32 1, !"SV_Target", i8 5, i8 16, !26, i8 0, i32 1, i8 1, i32 1, i8 0, !27}
+  L9910: !26 = !{i32 1}
+  L9911: !27 = !{i32 3, i32 1}
+  L9912: !28 = !{i32 0, i64 1075314712}
+  L9913: 

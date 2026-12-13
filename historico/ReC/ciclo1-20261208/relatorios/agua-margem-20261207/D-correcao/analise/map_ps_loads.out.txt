@@ -1,0 +1,102 @@
+﻿=== All s_load_dword* from table 0 (s[8:9]) and table 1 (s[10:11]) in PS 1cd9bc634417a981 ===
+  L 289: s[0:7]     <- Srv s0+1168 (0x1240): 1280x720 f28 flags 0x5 of 0x218112ec7f0
+  L 292: s[64:67]   <- Srv s0+192 (0x300): placed uav=false dim 1 2048x1 f0 layout 0x1 at 0x1571dca00
+  L 301: s[60:63]   <- Srv s1+32 (0x80): placed uav=false dim 1 288x1 f0 layout 0x1 at 0x31b9de40
+  L 303: s[0:7]     <- Srv s0+432 (0x6c0): 1280x720 f19 flags 0x2 of 0x217ca8f9230
+  L 307: s[48:55]   <- Srv s0+1000 (0xfa0): 1280x720 f28 flags 0x5 of 0x218112ec010
+  L 308: s[16:23]   <- Srv s0+488 (0x7a0): 1280x45 f57 flags 0x4 of 0x21812effae0
+  L 309: s[32:39]   <- Srv s0+752 (0xbc0): 1280x720 f28 flags 0x5 of 0x218112ec470
+  L 310: s[24:31]   <- Srv s0+992 (0xf80): 1280x720 f41 flags 0x4 of 0x217b1879650
+  L 311: s[40:47]   <- Srv s0+584 (0x920): 1280x720 f27 flags 0x5 of 0x218112ec9b0
+  L 424: s[4:7]     <- Srv s0+336 (0x540): placed uav=false dim 1 960000x1 f0 layout 0x1 at 0x35900000
+  L 428: s[4:7]     <- Srv s0+56 (0xe0): placed uav=false dim 1 448000x1 f0 layout 0x1 at 0x3ba5a740
+  L 437: s[24:27]   <- Cbv s1+96 (0x180): Constant(0x31b9d900, 480) [-0.64189583, 0.05807179, -0.76458997, 0.0]
+  L 452: s[0:3]     <- Cbv s0+1416 (0x1620): Constant(0x182f3e280, 3424) [0.0, 0.0, 0.0, 0.0]
+  L 461: s[0:3]     <- Cbv s0+1416 (0x1620): Constant(0x182f3e280, 3424) [0.0, 0.0, 0.0, 0.0]
+  L 464: s[0:7]     <- Srv s0+1312 (0x1480): 1280x720 f39 flags 0x2 of 0x218135ed200
+  L 465: s[16:23]   <- Srv s0+664 (0xa60): placed uav=false dim 3 1x1 f28 layout 0x105 at 0x157200000
+  L 481: s[0:3]     <- Srv s0+192 (0x300): placed uav=false dim 1 2048x1 f0 layout 0x1 at 0x1571dca00
+  L 501: s[0:3]     <- Cbv s0+1416 (0x1620): Constant(0x182f3e280, 3424) [0.0, 0.0, 0.0, 0.0]
+  L 519: s[0:3]     <- Cbv s0+1440 (0x1680): Constant(0x17dbecc80, 48) [-13312.0, -9216.0, 16384.0, 33792.0]
+  L 526: s[72:79]   <- Srv s0+536 (0x860): placed uav=false dim 3 512x1056 f95 layout 0x105 at 0x4000000002002654
+  L 527: s[88:95]   <- Srv s0+928 (0xe80): 384x384 f10 flags 0x4 of 0x21894af2ea0
+  L 528: s[24:31]   <- Srv s0+440 (0x6e0): placed uav=false dim 3 512x1056 f95 layout 0x105 at 0x4000000002002656
+  L 529: s[40:47]   <- Srv s0+1248 (0x1380): 384x384 f10 flags 0x4 of 0x21894aefa20
+  L 599: s[0:3]     <- Cbv s0+1416 (0x1620): Constant(0x182f3e280, 3424) [0.0, 0.0, 0.0, 0.0]
+  L 617: s[16:19]   <- Srv s0+192 (0x300): placed uav=false dim 1 2048x1 f0 layout 0x1 at 0x1571dca00
+  L 618: s[0:7]     <- Srv s0+744 (0xba0): placed uav=false dim 3 256x16 f87 layout 0x105 at 0x400000000100009d
+  L 715: s[4:7]     <- Srv s0+336 (0x540): placed uav=false dim 1 960000x1 f0 layout 0x1 at 0x35900000
+  L 720: s[4:7]     <- Srv s0+56 (0xe0): placed uav=false dim 1 448000x1 f0 layout 0x1 at 0x3ba5a740
+  L 731: s[4:7]     <- Cbv s0+1424 (0x1640): Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]
+  L 737: s[4:7]     <- Cbv s0+1424 (0x1640): Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]
+  L 746: s[4:7]     <- Srv s0+32 (0x80): buffer Some((6237191680, 58368))
+  L 747: s[16:23]   <- Srv s0+760 (0xbe0): 1280x720 f61 flags 0x5 of 0x217b1879ab0
+  L 770: s[24:31]   <- Srv s0+880 (0xdc0): 1280x720 f19 flags 0x2 of 0x217ca8f9230
+  L 905: s[4:7]     <- Cbv s1+88 (0x160): Constant(0x31b9db00, 656) [0.61476326, 0.4080739, -0.6749384, -0.031467013]
+  L 912: s[24:27]   <- Srv s0+176 (0x2c0): placed uav=false dim 1 2044x1 f0 layout 0x1 at 0x384f3580
+  L 939: s[16:23]   <- Srv s0+936 (0xea0): 256x256 f10 flags 0x4 of 0x21812ddc7f0
+  L 951: s[16:23]   <- Srv s0+1280 (0x1400): 1280x720 f61 flags 0x1 of 0x2181adbb290
+  L 952: s[4:7]     <- Cbv s0+1424 (0x1640): Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]
+  L 975: s[16:23]   <- Srv s1+72 (0x120): 640x360 f57 flags 0x4 of 0x2181abcdb60
+  L1020: s[16:23]   <- Srv s0+880 (0xdc0): 1280x720 f19 flags 0x2 of 0x217ca8f9230
+  L1060: s[4:7]     <- Cbv s0+1424 (0x1640): Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]
+  L1132: s[4:7]     <- Srv s0+192 (0x300): placed uav=false dim 1 2048x1 f0 layout 0x1 at 0x1571dca00
+  L1133: s[16:23]   <- Srv s0+672 (0xa80): placed uav=false dim 3 512x512 f71 layout 0x105 at 0x4000000001000083
+  L1148: s[4:7]     <- Cbv s0+1416 (0x1620): Constant(0x182f3e280, 3424) [0.0, 0.0, 0.0, 0.0]
+  L1183: s[16:23]   <- Srv s0+1240 (0x1360): placed uav=false dim 3 256x256 f28 layout 0x105 at 0x40000000010000e9
+  L1215: s[16:23]   <- Srv s0+880 (0xdc0): 1280x720 f19 flags 0x2 of 0x217ca8f9230
+  L1246: s[4:7]     <- Cbv s0+1424 (0x1640): Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]
+  L1327: s[4:7]     <- Srv s0+192 (0x300): placed uav=false dim 1 2048x1 f0 layout 0x1 at 0x1571dca00
+  L1328: s[16:23]   <- Srv s0+672 (0xa80): placed uav=false dim 3 512x512 f71 layout 0x105 at 0x4000000001000083
+  L1343: s[4:7]     <- Cbv s0+1416 (0x1620): Constant(0x182f3e280, 3424) [0.0, 0.0, 0.0, 0.0]
+  L1378: s[16:23]   <- Srv s0+1240 (0x1360): placed uav=false dim 3 256x256 f28 layout 0x105 at 0x40000000010000e9
+  L1406: s[68:71]   <- Srv s0+168 (0x2a0): buffer Some((5861146608, 16))
+  L1407: s[24:27]   <- Srv s0+176 (0x2c0): placed uav=false dim 1 2044x1 f0 layout 0x1 at 0x384f3580
+  L1425: s[32:39]   <- Srv s0+800 (0xc80): 127x128 f35 flags 0x1 of 0x217d0f8df50
+  L1430: s[72:75]   <- Srv s0+232 (0x3a0): buffer Some((6491960176, 384))
+  L1431: s[16:23]   <- Srv s0+576 (0x900): 128x128 f10 flags 0x4 of 0x217af2a9860
+  L1433: s[40:47]   <- Srv s0+1224 (0x1320): 16x1 f24 flags 0x4 of 0x217fcb28b50
+  L1435: s[24:31]   <- Srv s0+808 (0xca0): 1280x720 f28 flags 0x5 of 0x217cf4c9650
+  L1440: s[60:63]   <- Srv s1+0 (0x0): placed uav=false dim 1 340x1 f0 layout 0x1 at 0x31b9df60
+  L1754: s[28:31]   <- Srv s0+232 (0x3a0): buffer Some((6491960176, 384))
+  L1755: s[16:23]   <- Srv s0+1224 (0x1320): 16x1 f24 flags 0x4 of 0x217fcb28b50
+  L1761: s[4:7]     <- Srv s1+0 (0x0): placed uav=false dim 1 340x1 f0 layout 0x1 at 0x31b9df60
+  L1796: s[16:23]   <- Srv s1+80 (0x140): 160x90 f42 flags 0x4 of 0x218173ee3f0
+  L1846: s[16:23]   <- Srv s1+80 (0x140): 160x90 f42 flags 0x4 of 0x218173ee3f0
+  L1878: s[32:35]   <- Srv s0+216 (0x360): placed uav=false dim 1 196608x1 f0 layout 0x1 at 0x15faa0000
+  L1906: s[24:27]   <- Srv s0+216 (0x360): placed uav=false dim 1 196608x1 f0 layout 0x1 at 0x15faa0000
+  L2030: s[16:19]   <- Srv s0+216 (0x360): placed uav=false dim 1 196608x1 f0 layout 0x1 at 0x15faa0000
+  L2041: s[16:19]   <- Srv s0+216 (0x360): placed uav=false dim 1 196608x1 f0 layout 0x1 at 0x15faa0000
+  L2089: s[16:19]   <- Srv s0+216 (0x360): placed uav=false dim 1 196608x1 f0 layout 0x1 at 0x15faa0000
+  L2100: s[24:27]   <- Cbv s0+1424 (0x1640): Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]
+  L2101: s[16:19]   <- Srv s1+24 (0x60): buffer Some((5894994768, 3072))
+  L2108: s[16:23]   <- Srv s0+968 (0xf20): 7680x90 f42 flags 0x5 of 0x217b021a7d0
+  L2134: s[16:19]   <- Cbv s0+1424 (0x1640): Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]
+  L2185: s[16:23]   <- Srv s0+1160 (0x1220): 2048x1824 f62 flags 0x5 of 0x218182ee180
+  L2213: s[16:19]   <- Srv s0+216 (0x360): placed uav=false dim 1 196608x1 f0 layout 0x1 at 0x15faa0000
+  L2242: s[16:19]   <- Srv s0+216 (0x360): placed uav=false dim 1 196608x1 f0 layout 0x1 at 0x15faa0000
+  L2287: s[16:19]   <- Srv s0+192 (0x300): placed uav=false dim 1 2048x1 f0 layout 0x1 at 0x1571dca00
+  L2336: s[16:19]   <- Srv s0+80 (0x140): buffer Some((5868678016, 3072))
+  L2337: s[24:31]   <- Srv s0+800 (0xc80): 127x128 f35 flags 0x1 of 0x217d0f8df50
+  L2538: s[16:23]   <- Srv s0+800 (0xc80): 127x128 f35 flags 0x1 of 0x217d0f8df50
+  L2750: s[16:23]   <- Srv s0+800 (0xc80): 127x128 f35 flags 0x1 of 0x217d0f8df50
+  L3280: s[16:19]   <- Srv s0+240 (0x3c0): buffer Some((5894972480, 6144))
+  L3559: s[4:7]     <- Srv s1+32 (0x80): placed uav=false dim 1 288x1 f0 layout 0x1 at 0x31b9de40
+  L3560: s[12:15]   <- Srv s0+168 (0x2a0): buffer Some((5861146608, 16))
+  L3561: s[20:27]   <- Srv s0+456 (0x720): placed uav=false dim 3 1280x720 f67 layout 0x0 at 0x16e0e0000
+  L3572: s[12:19]   <- Srv s0+1056 (0x1080): 256x256 f10 flags 0x1 of 0x217d0f8d850
+  L3587: s[20:27]   <- Srv s0+1008 (0xfc0): placed uav=false dim 3 1280x720 f67 layout 0x102 at 0x16b910000
+  L3644: s[0:3]     <- Srv s0+336 (0x540): placed uav=false dim 1 960000x1 f0 layout 0x1 at 0x35900000
+  L3648: s[0:3]     <- Srv s0+56 (0xe0): placed uav=false dim 1 448000x1 f0 layout 0x1 at 0x3ba5a740
+  L3660: s[12:15]   <- Srv s0+352 (0x580): placed uav=false dim 1 540x1 f0 layout 0x1 at 0x1571dd780
+  L3692: s[0:3]     <- Srv s0+176 (0x2c0): placed uav=false dim 1 2044x1 f0 layout 0x1 at 0x384f3580
+  L3713: s[0:3]     <- Cbv s0+1424 (0x1640): Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]
+  L3716: s[0:7]     <- Srv s0+1072 (0x10c0): 1280x720 f24 flags 0x4 of 0x2180d346b10
+  L3737: s[0:3]     <- Cbv s0+1424 (0x1640): Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]
+  L3799: s[0:3]     <- Srv s0+56 (0xe0): placed uav=false dim 1 448000x1 f0 layout 0x1 at 0x3ba5a740
+  L3800: s[4:7]     <- Srv s0+336 (0x540): placed uav=false dim 1 960000x1 f0 layout 0x1 at 0x35900000
+  L3801: s[12:15]   <- Cbv s0+1424 (0x1640): Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]
+  L3818: s[0:3]     <- Srv s0+56 (0xe0): placed uav=false dim 1 448000x1 f0 layout 0x1 at 0x3ba5a740
+  L3819: s[4:7]     <- Cbv s0+1424 (0x1640): Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]
+  L3823: s[0:3]     <- Srv s0+192 (0x300): placed uav=false dim 1 2048x1 f0 layout 0x1 at 0x1571dca00
+  L3871: s[0:3]     <- Cbv s0+1424 (0x1640): Constant(0x15ff5d2e0, 544) [0.0, 0.0, 0.015835455, 4.5907e-41]

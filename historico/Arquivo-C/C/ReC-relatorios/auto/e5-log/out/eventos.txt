@@ -1,0 +1,30 @@
+2026-11-28T08:30:36.9197160Z início: C:\Games\VIctory-NVIDIA\2026.11.28.01\custom-f0b9876\victory.exe play --series-s --dlss balanced --no-framegen-ready --set VICTORY_FRAMEGEN=0 --set VICTORY_FRAMEGEN_X=0 --set VICTORY_MFG_UNLOCKER=0 --set VICTORY_WARMUP_RESTART=0 --set VICTORY_LOG=warn,victory_gpu::host=info,victory_gpu::frame_times=info,victory_gpu::present_stats=info,victory_gpu::queue::behind=info D:\ReC\gta-6\GTA6.Xbox.v1.0.2.1\game_scarlett_master.exe
+2026-11-28T08:30:42.5068905Z log: C:\ReC-relatorios\auto\e5-log\home\logs\victory-nvidia-play-20261128-083041-22828.log
+2026-11-28T08:31:19.0273020Z tecla Enter 0.2
+2026-11-28T08:32:13.8471734Z cena 3D (draws 1191, fila 0)
+2026-11-28T08:32:13.8930073Z fila zerada (0): medição começa
+2026-11-28T08:32:13.9549033Z janela principal: handle=1508186 título='VIctory | VIctory-NVIDIA 6 fps 168.0 ms/frame 11078 draws/frame'
+2026-11-28T08:33:15.4679028Z tecla L 1.5
+2026-11-28T08:33:24.9815906Z tecla L 1.5
+2026-11-28T08:33:34.4136816Z tecla L 1.5
+2026-11-28T08:33:43.9767630Z tecla L 1.5
+2026-11-28T08:33:55.3304663Z tecla L 1.5
+2026-11-28T08:34:04.9193326Z tecla L 1.5
+2026-11-28T08:34:14.5198162Z tecla W 2
+2026-11-28T08:34:20.2166128Z tecla S 2
+2026-11-28T08:34:25.9058374Z tecla W 2
+2026-11-28T08:34:33.4253669Z tecla S 2
+2026-11-28T08:34:39.1741885Z tecla W 2
+2026-11-28T08:34:44.7458693Z tecla S 2
+2026-11-28T08:34:50.4860410Z tecla W 2
+2026-11-28T08:34:56.1899478Z tecla S 2
+2026-11-28T08:35:01.8563104Z tecla W 2
+2026-11-28T08:35:09.3914234Z tecla S 2
+2026-11-28T08:35:15.0224611Z tecla J 1.5
+2026-11-28T08:35:24.5000229Z tecla J 1.5
+2026-11-28T08:35:33.9080242Z tecla J 1.5
+2026-11-28T08:35:45.2586368Z tecla J 1.5
+2026-11-28T08:35:54.6662944Z tecla J 1.5
+2026-11-28T08:36:04.2003645Z tecla J 1.5
+2026-11-28T08:37:14.5139011Z fechando a janela
+2026-11-28T08:37:34.5302951Z encerrando o processo

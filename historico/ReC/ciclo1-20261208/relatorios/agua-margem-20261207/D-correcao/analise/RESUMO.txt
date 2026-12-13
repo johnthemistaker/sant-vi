@@ -1,0 +1,24 @@
+FRENTE D | contorno violeta na água | rec4 v1.2.3, próximo alvo v1.2.4
+
+O contorno já existe no MRT0 na entrada de 577248728544d74b.
+Em 10 quadros Quality, 589–728 pixels já excediam o limiar HDR antes desse CS.
+Antes dele, todos esses pixels tinham A=max(R,G,B). Balanced teve 0–3.
+Nos mesmos 10 quadros Q, 577248728544d74b e 731a39171b568298
+reduziram a contagem e não criaram positivos no limiar utilizado.
+Quadro 5663, (652,437): B=57,8125→57,1875 no primeiro CS.
+Água vizinha (652,435): B=20,9531, com profundidade e máscara similares.
+982f3cccd5c04294 escreve auxiliares, sem tocar diretamente o MRT0.
+Sua saída RGB9E5 consumida por 5772… tem B máximo Q=36,125 e B=36,375 no Balanced.
+
+0d95a0ceb34fc6f1 é o candidato a escritor direto ainda aberto entre os quatro.
+O recorder recusou o RTV0 pós-draw por limite de cópias e não registrou o pré-draw.
+Há outros escritores no pipeline, incluindo 348e1e8c414c7eca e os PS de água.
+O DXIL candidato de 2de553a08b3f5873 também produz a assinatura A=max(R,G,B).
+O primeiro escritor, a causa dos 1280×720 e a instrução causal seguem em aberto.
+
+O patch de tipos foi refutado na mesma cena e revertido em 2b62de6.
+O fix #2257 de v_mbcnt na v1.2.4 não é acionado pelos quatro ISAs.
+O campo c3+0x150..0x178 é igual em Q e B. A hipótese da grade 480×272 segue aberta.
+O patch de diagnóstico v1.2.4 grava o RTV0 antes/depois, sem alterar o shader.
+Diff conferido com git apply --check. Nenhum build ou jogo executado.
+Primeira coleta: Q/B na v1.2.4 com 0d95… isolado e o mesmo enquadramento.

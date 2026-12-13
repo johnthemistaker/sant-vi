@@ -1,0 +1,19 @@
+R1 Fase 5 — local/runtime-r1d, base 60b8926
+LARP_SAMPLER é opt-in em release, sem ETW. Três knobs fora do manifesto.
+LARP_SAMPLER aponta para pasta de saída, sem sobrescrever outra coleta.
+Janela desde a criação do processo. Frequência solicitada padrão de 1000 Hz.
+Prioriza gravadoras e captura também título, storage, PSO e relay.
+Cada suspensão faz contexto, leitura atômica da fase e cópia de pilha limitada.
+Retoma o alvo antes de consultar o unwind e produzir até 32 frames.
+O carregador mantém a .pdata do título e o sampler testa uma entrada nominal.
+TSV por TID/fase com módulo+RVA, folded e métricas em sampler.tsv.
+DbgHelp consulta o PDB local do executável depois da captura.
+Amostras medem estado da pilha no instante da suspensão, inclusive waits.
+CPU da coleta, taxa efetiva e efeito de FPS têm leituras separadas.
+Nenhuma captura nova de jogo foi executada nesta tarefa.
+Os dados disponíveis ainda não atribuem os 4,11 ms exclusivos de bind na P1.
+O corte por revisão da raiz fica condicionado às zonas LARP_BIND_DETAIL.
+PEDIDOS-DE-MEDICAO-5.md traz A/B do sampler e captura curta com detalhe do bind.
+DESENHO.md §8 descreve a implementação e o candidato estrutural.
+Build release 96713f5, rc=0 em 43 s via build-larp.ps1. EXE e PDB em bin-r1d.
+Testes do loader: 2/2 em release, incluindo captura de P1 em thread sintética.

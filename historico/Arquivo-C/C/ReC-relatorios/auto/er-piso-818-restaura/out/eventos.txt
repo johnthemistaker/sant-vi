@@ -1,0 +1,14 @@
+2026-11-28T10:45:18.4002651Z início: C:\Games\VIctory-NVIDIA\2026.11.28.01\pr818\victory.exe play --series-s --dlss balanced --no-framegen-ready --set VICTORY_FRAMEGEN=0 --set VICTORY_FRAMEGEN_X=0 --set VICTORY_MFG_UNLOCKER=0 --set VICTORY_WARMUP_RESTART=0 --set VICTORY_LEAVE_OUT=02384a60fda6f2d0,731a39171b568298 --set VICTORY_AMBIENT_REFLECT_IN=CS_TemporalResolve2_Opaque,CS_TemporalResolve1_Alpha --set VICTORY_AMBIENT_REFLECT=0 D:\ReC\gta-6\GTA6.Xbox.v1.0.2.1\game_scarlett_master.exe
+2026-11-28T10:45:18.4052392Z binário SHA-256: B534671243C698572D4BD71E5E94E2A54D6CFA3AADA679E3A2480FAB709B428C
+2026-11-28T10:45:27.7118524Z log: C:\ReC-relatorios\auto\er-piso-818-restaura\home\logs\victory-nvidia-play-20261128-104527-16192.log
+2026-11-28T10:45:59.2418586Z captura titulo: PID=16192, HWND=7210518, cliente={X=0,Y=23,Width=1920,Height=1009}, recorte={X=0,Y=23,Width=1920,Height=1009}, fila=0
+2026-11-28T10:45:59.2509577Z tecla Enter 0.2
+2026-11-28T10:46:58.2543072Z cena 3D (draws 10675, fila 0)
+2026-11-28T10:46:58.3451994Z fila zerada (0): medição começa
+2026-11-28T10:46:58.6595703Z janela principal: handle=7210518 título='VIctory | VIctory-NVIDIA 9 fps 106.3 ms/frame 10675 draws/frame'
+2026-11-28T10:47:20.6586492Z captura parado-20 falhou: o Windows não trouxe o jogo ao primeiro plano
+2026-11-28T10:47:35.2572768Z captura parado-35 falhou: o Windows não trouxe o jogo ao primeiro plano
+2026-11-28T10:47:49.5853465Z captura medicao-fim: PID=16192, HWND=7210518, cliente={X=0,Y=23,Width=1920,Height=1009}, recorte={X=0,Y=23,Width=1920,Height=1009}, fila=0
+2026-11-28T10:47:53.5343207Z captura parado-55: PID=16192, HWND=7210518, cliente={X=0,Y=23,Width=1920,Height=1009}, recorte={X=0,Y=23,Width=1920,Height=1009}, fila=0
+2026-11-28T10:47:59.7356887Z fechando a janela
+2026-11-28T10:48:19.7999482Z encerrando o processo

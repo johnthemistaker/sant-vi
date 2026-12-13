@@ -1,0 +1,23 @@
+# Save do posto (Jason ao lado da caminhonete, objetivo "Entre em um veículo").
+# Confirma na tela inicial, entra no veículo (Y), dá ré, sai e dirige com curvas leves.
+70s press A
+85s press A
+100s press A
+115s press A
+130s press A
+145s press A
+158s press Y 400
+166s trigger l 0.8
+169s trigger l 0
+169s stick l -0.6 0
+170s trigger r 0.7
+172s stick l 0 0
+182s stick l 0.35 0
+185s stick l 0 0
+198s stick l -0.35 0
+201s stick l 0 0
+214s stick l 0.35 0
+217s stick l 0 0
+230s stick l -0.35 0
+233s stick l 0 0
+248s trigger r 0

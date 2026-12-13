@@ -1,0 +1,24 @@
+Frente P5 concluida (analise + 6 patches isolados em local/otim-p5 + pedidos de medicao).
+
+Diagnostico central (codigo v1.2.4 + logs 1080p/1440p):
+- Gargalo duplo: ~43-45 ms CPU (1080p FG off, GPU ~74%) E ~42-45 ms GPU (1440p FG 3x, GPU 97-100%).
+- Bloco ~1,2 GiB VRAM "nao nomeada": ~308 MiB = delta 1440p+FG; ~892 MiB = 6.364 PSOs residentes
+  (3.682 graficos de LARP_KEEP_DRAWN_PIPELINES=1 + ~2.682 compute), view heap 1M, command lists, NGX SR e driver.
+- Pool::Bind retem 156 MiB em VRAM LOCAL (128 MiB de SPARE_MOST ocioso em GPU_UPLOAD, fora da P4).
+- PCIe RX (~2 GB/s): soma de HostList::scratch (BAR1), copy_queue e leituras GPU sobre shared_buffer (857 MiB).
+
+Patches em local/otim-p5 (todos OFF por padrao, independentes, aplicados limpos em local/otim-v124 E v1.2.4):
+- d436f9e (0001) LARP_P5_DIAG=1             : marcos INFO de VRAM nao nomeada + scratch BAR1 MB/quadro.
+- ccff640 (0002) LARP_FAST_SUBRENDER_TRACK=1: cache L1 TLS lock-free + 64 shards em subrender.rs (CPU workers 5-7).
+- 57f5235 (0003) LARP_OVERLAP_COPY_SEND=1   : dispara copy_queue + signal_copies antes de texture_send (preparing/WAIT_COPY).
+- d9da68b (0004) LARP_SPLIT_TABLE_COUNTS=1  : separa Lasts::Buffers vs Lasts::Textures no campo 2-bit de draw.rs (CPU).
+- d0f53c3 (0005) LARP_SCRATCH_SPARE_MB=32   : teto em SPARE_MOST para recuperar ate ~96 MiB de VRAM LOCAL.
+- 703a343 (0006) LARP_VEC_SMEM=1            : vetoriza s_buffer_load_dwordx2/4/8/16 em rawBufferLoad (GPU; invalida cache).
+
+Verificacao estatica: git diff --check OK; git apply --check isolado e empilhado OK em 3171927 e 00af3db;
+rustfmt --edition 2024 OK nos 7 arquivos .rs. Nao compilado nem executado (regra operacional).
+
+Ordem recomendada (PEDIDOS-DE-MEDICAO.md):
+1) Build em d0f53c3 (preserva cache quente): LARP_P5_DIAG=1 + LARP_CARD_TIMES=1 + Tracy 0.14.1.
+2) A/B chaves ja existentes (LARP_KEEP_DRAWN_PIPELINES=0, LARP_SUBRENDER_WORKERS=5, flags v1.2.4).
+3) A/B isolado de 0002-0005 no mesmo build quente; 4) A/B de 0006 (703a343) em cache de shaders isolado.

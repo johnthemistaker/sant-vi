@@ -1,0 +1,7 @@
+# Confirma na tela inicial depois dos pipelines e deixa a câmera parada (enquadramento do save).
+70s press A
+85s press A
+100s press A
+115s press A
+130s press A
+145s press A

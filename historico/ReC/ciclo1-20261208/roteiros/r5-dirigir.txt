@@ -1,0 +1,23 @@
+# Save do posto: entra na caminhonete (Y), dá ré reto para sair da vaga em direção à rua,
+# vira à esquerda andando para frente e segue com curvas leves.
+70s press A
+85s press A
+100s press A
+115s press A
+130s press A
+145s press A
+158s press Y 400
+165s trigger l 0.6
+167.5s trigger l 0
+168s stick l -1 0
+168s trigger r 0.6
+170.5s stick l 0 0
+185s stick l 0.3 0
+187s stick l 0 0
+200s stick l -0.3 0
+202s stick l 0 0
+215s stick l 0.3 0
+217s stick l 0 0
+232s stick l -0.3 0
+234s stick l 0 0
+250s trigger r 0

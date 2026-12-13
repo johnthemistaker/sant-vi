@@ -1,0 +1,8 @@
+# Saved by the F1 menu; applied over the play settings at every start (an empty value: unset).
+VICTORY_MENU_CONSOLE=series-s
+VICTORY_MENU_S_RES=626
+VICTORY_MENU_DLSS=balanced
+VICTORY_MENU_FG_TYPE=dlss
+VICTORY_PRESENT_TIMING=1
+VICTORY_MENU_FRAMEGEN=0
+VICTORY_KEYS_FILE=D:\ReC\Vice-Tay-data\bench\supervisao-20261127\nvidia-20261128-01\cidade-refresh-group\baseline-visible\input.keys

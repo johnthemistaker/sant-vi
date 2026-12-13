@@ -1,0 +1,11 @@
+Branch local/runtime-v126-sh, commit aa18f07 (john <local@localhost>).
+Build release v126sh concluído pelo script, alvo v126.
+Chaves opt-in LARP_COMPACT_F16_ROUND=1 e LARP_SKIP_REDUNDANT_FMINMAX_ZERO=1.
+Ambas entram na chave de tradução e na identidade do manifesto.
+69 testes passaram, com paridade bit a bit nos dois testes novos em GPU e WARP.
+9/9 shaders DXIL validados em cada um dos seis braços offline.
+Os oito shaders traduzidos foram de 93.693 para 92.127 instruções DXIL estáticas (−1,67%).
+As chaves novas não mudaram a contagem de loads. VEC_SMEM herdado reduziu 2.342 para 2.000.
+O arquivo de replacement DXR de 6d7fe7745ab9c6d8 tem os mesmos bytes no pacote.
+FPS, tempo por PSO, ocupação, registradores NVIDIA e paridade visual em jogo seguem sem medição.
+RELATORIO.md contém os resultados por shader. PEDIDOS-DE-MEDICAO.md contém o A/B em 1440p.

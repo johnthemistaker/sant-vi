@@ -1,0 +1,14 @@
+2026-11-28T10:57:05.7749890Z início: C:\Games\VIctory-NVIDIA\2026.11.28.01\pr818\victory.exe play --series-s --dlss balanced --no-framegen-ready --set VICTORY_FRAMEGEN=0 --set VICTORY_FRAMEGEN_X=0 --set VICTORY_MFG_UNLOCKER=0 --set VICTORY_WARMUP_RESTART=0 --set VICTORY_LEAVE_OUT=02384a60fda6f2d0,731a39171b568298 --set VICTORY_AMBIENT_REFLECT_IN=CS_TemporalResolve2_Opaque,CS_TemporalResolve1_Alpha --set VICTORY_AMBIENT_REFLECT=1 D:\ReC\gta-6\GTA6.Xbox.v1.0.2.1\game_scarlett_master.exe
+2026-11-28T10:57:05.7816368Z binário SHA-256: B534671243C698572D4BD71E5E94E2A54D6CFA3AADA679E3A2480FAB709B428C
+2026-11-28T10:57:11.3628732Z log: C:\ReC-relatorios\auto\er-piso-818-on-b\home\logs\victory-nvidia-play-20261128-105709-32916.log
+2026-11-28T10:57:46.2791110Z captura titulo: PID=32916, HWND=138676346, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T10:57:46.2882181Z tecla Enter 0.2
+2026-11-28T10:58:39.8590145Z cena 3D (draws 1117, fila 0)
+2026-11-28T10:58:39.8644252Z fila zerada (0): medição começa
+2026-11-28T10:58:39.8947040Z janela principal: handle=138676346 título='VIctory | VIctory-NVIDIA 4 fps 265.9 ms/frame 1117 draws/frame'
+2026-11-28T10:59:00.3345465Z captura parado-20: PID=32916, HWND=138676346, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T10:59:15.5435229Z captura parado-35: PID=32916, HWND=138676346, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T10:59:30.8799355Z captura medicao-fim: PID=32916, HWND=138676346, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T10:59:36.6345416Z captura parado-55: PID=32916, HWND=138676346, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T10:59:40.4478542Z fechando a janela
+2026-11-28T11:00:00.4549100Z encerrando o processo

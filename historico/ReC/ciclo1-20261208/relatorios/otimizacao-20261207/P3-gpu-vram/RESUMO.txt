@@ -1,0 +1,19 @@
+P3 · GPU, VRAM de 8 GB e streaming | base oficial v1.2.3 eb85fe362f24
+Primeiro A/B: --stream-budget 2374 nos dois braços, LARP_STREAM_CATEGORIES=scale/keep.
+Medir mapa, telefone e a cutscene do problema antes da rota de cidade. Manter 1440p, DLSS Quality, FG 3×, Full e DXR.
+O log confirma 3977 → 2374 MiB e redução proporcional das dez categorias.
+Foram 23–37 milhões de recusas do teto em várias janelas de 60 s, com zero por espaço de arena.
+O PR #2689 reporta mapa aberto 10/10 a 2000 MiB com categorias preservadas, contra 1/4 com escala.
+A política keep mantém o teto comum. A causa da T-pose/cutscene e o efeito local de keep ainda precisam de validação.
+Mundo inferido: 21,8 FPS p50, 18,1 p10 de janelas e 97% de GPU pelo log interno.
+O agregado inclui FG 2×, volta a 3× e Reflex boost → on. A coleta ficou sem marcadores e PresentMon.
+No 3× final: NVML p50 7,75/8,55 GB. PDH p50 6721 MiB dedicados e 1047 MiB compartilhados.
+DXGI teve folga mínima 304 MiB. RX PCIe 1,99 GB/s p50 no 3× final e 1,65 GB/s no menu.
+RX e memória compartilhada pedem ETW/VidMm para separar staging, leitura de RAM e migração.
+Na v1.2.3, o alias já compartilha nesta placa. O teto do pager é distinto do orçamento local DXGI.
+Async compute foi desligado pela expansão a 8 workers. A sonda válida exige 5 workers e confirmação da fila.
+Patches: 0001 categorias keep (37d95b716) e 0002 heap de textura 32 MiB (bd1d745e9).
+Patches: 0003 fence de cópias antecipado (c3926dcab) e 0004 tiles em pool separado (98bc17c36).
+Os quatro experimentos começam desativados. A série reaplicou sobre a tag e recompôs a árvore do HEAD.
+Worktree local/otim-p3 dentro da entrega. Rustfmt analisou os módulos, sem compilação e sem execução do jogo.
+Métricas da fila: FPS real, p95/p99, stalls, folga DXGI, VRAM PDH/NVML, PCIe RX/TX e imagem comparável.

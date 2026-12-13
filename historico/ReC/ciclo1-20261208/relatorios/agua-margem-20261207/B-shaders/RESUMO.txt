@@ -1,0 +1,21 @@
+FRENTE B — tradução de shaders e contorno na margem
+Causa e hash de origem ainda indeterminados. Auditoria estática, sem build ou jogo.
+O tradutor e as fontes de replacement são idênticos em v1.2.2, v1.2.3 e origin/main.
+O #1691 já está na v1.2.2 do print. Corrige Wave32 em reflexos/probes/sombras e LDS de TV_Tiled.
+Clancy inclui #1691. NG corr1 tem um patch Wave32 opcional direcionado a 1aa247ed3653b616.
+Pacote v1.2.2: 155 arquivos na raiz, 86 DXIL (84 compute, 2 pixel), mais 2 pastas.
+7c649c422f6208e4 é o PS fullscreen final. c3f65a5eb6b8cbb3 classifica itens por fatias de profundidade.
+Oito replaces compute têm função explícita de água. Outros ajustes são regras internas por hash.
+Prioridade 1 — profundidade/LOD/offset/máscara: localizar o primeiro tap que cruza a silhueta.
+Prioridade 2 — WQM/kill/quad/centroid: medir gradientes e posição em quads de cobertura mista.
+Prioridade 3 — recíproco/NaN/MODE: registrar Δz, sinais e não finitos antes do clamp.
+A guarda legacy preserva zero × Inf/NaN. O opcode 0x006 perde a garantia de fusão no caminho emitido.
+Prioridade 4 — LDS/Wave32: exigir primeiro buffer ruim e padrão ou contadores de tile.
+Prioridade 5 — FP16/RTV: RTZ limita overflow finito, Inf/NaN podem já vir da aritmética.
+O corpo de #1916 é RTX 5060. O caso RX 7800 XT é um comentário, com FG desligado.
+Primeiro A/B: mesma cena e render, FG on/off. Depois 1 frame F7/now com diagnostics.
+Ligue alvo e hash pelas operações. Use F8/LARP_RECORD com uma ROI antes/depois do passe.
+LEAVE_OUT/SKIP_PIPELINES localizam dependências. O recorder aponta a primeira escrita errada.
+LARP_SHADER_SAVE: CDXIL e DXIL antes do replacement. LARP_EMIT_DUMP é do CLI translate --list.
+LARP_SHADER_REPLACE aceita PS .dxil mantendo ABI. Preserve os outros replaces e o heap.
+O relatório traz o build diagnóstico isolado para a fila e o roteiro dos testes de refutação.

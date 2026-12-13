@@ -1,0 +1,420 @@
+C:\Users\joaop\Projetos\CNF-v1.2.3-agua\medicoes\shader-save\25ebc92075b62822.vertex.cdxil@0x0: no parsable DXIL program, native Vs 1088 B
+    code 1088 B, FNV-1a 0xd33ead65721d08cc
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 21, user_data: 0, slot: 23 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 17, user_data: 0, slot: 0 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 6, user_data: 0, slot: 1 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 23, user_data: 0, slot: 2 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 0, user_data: 0, slot: 3 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 16, user_data: 0, slot: 4 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 8, user_data: 0, slot: 5 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 20, user_data: 0, slot: 6 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 11, user_data: 0, slot: 7 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 5, user_data: 0, slot: 8 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 14, user_data: 0, slot: 9 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 2, user_data: 0, slot: 10 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 3, user_data: 0, slot: 11 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 12, user_data: 0, slot: 12 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 13, user_data: 0, slot: 13 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 15, user_data: 0, slot: 14 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 19, user_data: 0, slot: 15 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 9, user_data: 0, slot: 16 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 10, user_data: 0, slot: 17 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 22, user_data: 0, slot: 18 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 4, user_data: 0, slot: 19 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 1, user_data: 0, slot: 20 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 18, user_data: 0, slot: 21 }
+    RootParam { root: ImmediateSampler, table_offset_dwords: 0, sgprs: 0, base_register: 7, user_data: 0, slot: 22 }
+    RootParam { root: Table, table_offset_dwords: 192, sgprs: 1, base_register: 13, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 200, sgprs: 1, base_register: 92, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 208, sgprs: 1, base_register: 186, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 216, sgprs: 1, base_register: 47, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 224, sgprs: 1, base_register: 164, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 232, sgprs: 1, base_register: 23, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 240, sgprs: 1, base_register: 55, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 248, sgprs: 1, base_register: 125, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 256, sgprs: 1, base_register: 348, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 264, sgprs: 1, base_register: 126, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 272, sgprs: 1, base_register: 114, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 280, sgprs: 1, base_register: 44, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 288, sgprs: 1, base_register: 171, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 296, sgprs: 1, base_register: 151, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 304, sgprs: 1, base_register: 156, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 312, sgprs: 1, base_register: 386, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 320, sgprs: 1, base_register: 20, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 328, sgprs: 1, base_register: 37, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 336, sgprs: 1, base_register: 7, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 344, sgprs: 1, base_register: 138, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 352, sgprs: 1, base_register: 15, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 360, sgprs: 1, base_register: 93, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 368, sgprs: 1, base_register: 128, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 376, sgprs: 1, base_register: 182, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 384, sgprs: 1, base_register: 194, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 392, sgprs: 1, base_register: 212, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 400, sgprs: 1, base_register: 41, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 408, sgprs: 1, base_register: 36, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 416, sgprs: 1, base_register: 161, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 424, sgprs: 1, base_register: 134, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 432, sgprs: 1, base_register: 120, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 440, sgprs: 1, base_register: 110, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 448, sgprs: 1, base_register: 213, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 456, sgprs: 1, base_register: 40, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 464, sgprs: 1, base_register: 198, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 472, sgprs: 1, base_register: 80, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 480, sgprs: 1, base_register: 415, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 488, sgprs: 1, base_register: 95, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 496, sgprs: 1, base_register: 291, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 504, sgprs: 1, base_register: 278, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 512, sgprs: 1, base_register: 180, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 520, sgprs: 1, base_register: 416, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 528, sgprs: 1, base_register: 288, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 536, sgprs: 1, base_register: 108, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 544, sgprs: 1, base_register: 35, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 552, sgprs: 1, base_register: 100, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 560, sgprs: 1, base_register: 282, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 568, sgprs: 1, base_register: 264, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 576, sgprs: 1, base_register: 34, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 584, sgprs: 1, base_register: 115, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 592, sgprs: 1, base_register: 27, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 600, sgprs: 1, base_register: 81, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 608, sgprs: 1, base_register: 284, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 616, sgprs: 1, base_register: 214, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 624, sgprs: 1, base_register: 82, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 632, sgprs: 1, base_register: 176, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 640, sgprs: 1, base_register: 246, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 648, sgprs: 1, base_register: 179, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 656, sgprs: 1, base_register: 211, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 664, sgprs: 1, base_register: 103, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 672, sgprs: 1, base_register: 51, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 680, sgprs: 1, base_register: 63, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 688, sgprs: 1, base_register: 97, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 696, sgprs: 1, base_register: 89, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 704, sgprs: 1, base_register: 193, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 712, sgprs: 1, base_register: 417, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 720, sgprs: 1, base_register: 192, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 728, sgprs: 1, base_register: 215, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 736, sgprs: 1, base_register: 177, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 744, sgprs: 1, base_register: 78, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 752, sgprs: 1, base_register: 117, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 760, sgprs: 1, base_register: 71, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 768, sgprs: 1, base_register: 45, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 776, sgprs: 1, base_register: 162, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 784, sgprs: 1, base_register: 65, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 792, sgprs: 1, base_register: 163, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 800, sgprs: 1, base_register: 77, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 808, sgprs: 1, base_register: 228, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 816, sgprs: 1, base_register: 233, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 824, sgprs: 1, base_register: 130, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 832, sgprs: 1, base_register: 152, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 840, sgprs: 1, base_register: 247, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 848, sgprs: 1, base_register: 39, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 856, sgprs: 1, base_register: 79, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 864, sgprs: 1, base_register: 99, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 872, sgprs: 1, base_register: 122, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 880, sgprs: 1, base_register: 59, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 888, sgprs: 1, base_register: 76, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 896, sgprs: 1, base_register: 199, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 904, sgprs: 1, base_register: 201, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 912, sgprs: 1, base_register: 142, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 920, sgprs: 1, base_register: 104, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 928, sgprs: 1, base_register: 109, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 936, sgprs: 1, base_register: 33, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 944, sgprs: 1, base_register: 397, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 952, sgprs: 1, base_register: 258, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 960, sgprs: 1, base_register: 153, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 968, sgprs: 1, base_register: 231, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 976, sgprs: 1, base_register: 107, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 984, sgprs: 1, base_register: 172, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 992, sgprs: 1, base_register: 60, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1000, sgprs: 1, base_register: 118, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1008, sgprs: 1, base_register: 38, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1016, sgprs: 1, base_register: 96, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1024, sgprs: 1, base_register: 200, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1032, sgprs: 1, base_register: 260, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1040, sgprs: 1, base_register: 234, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1048, sgprs: 1, base_register: 173, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1056, sgprs: 1, base_register: 72, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1064, sgprs: 1, base_register: 98, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1072, sgprs: 1, base_register: 43, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1080, sgprs: 1, base_register: 94, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1088, sgprs: 1, base_register: 181, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1096, sgprs: 1, base_register: 50, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1104, sgprs: 1, base_register: 62, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1112, sgprs: 1, base_register: 75, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1120, sgprs: 1, base_register: 135, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1128, sgprs: 1, base_register: 209, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1136, sgprs: 1, base_register: 61, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1144, sgprs: 1, base_register: 208, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1152, sgprs: 1, base_register: 25, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1160, sgprs: 1, base_register: 232, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1168, sgprs: 1, base_register: 116, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1176, sgprs: 1, base_register: 183, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1184, sgprs: 1, base_register: 197, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1192, sgprs: 1, base_register: 187, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1200, sgprs: 1, base_register: 385, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1208, sgprs: 1, base_register: 261, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1216, sgprs: 1, base_register: 74, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1224, sgprs: 1, base_register: 24, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1232, sgprs: 1, base_register: 154, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1240, sgprs: 1, base_register: 101, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1248, sgprs: 1, base_register: 111, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1256, sgprs: 1, base_register: 123, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1264, sgprs: 1, base_register: 119, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1272, sgprs: 1, base_register: 184, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1280, sgprs: 1, base_register: 49, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1288, sgprs: 1, base_register: 418, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1296, sgprs: 1, base_register: 175, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1304, sgprs: 1, base_register: 131, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1312, sgprs: 1, base_register: 102, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1320, sgprs: 1, base_register: 174, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1328, sgprs: 1, base_register: 178, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 0, sgprs: 1, base_register: 22, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1344, sgprs: 1, base_register: 1, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1352, sgprs: 1, base_register: 10, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1360, sgprs: 1, base_register: 9, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1368, sgprs: 1, base_register: 10, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1376, sgprs: 1, base_register: 15, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1384, sgprs: 1, base_register: 12, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1392, sgprs: 1, base_register: 6, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1400, sgprs: 1, base_register: 8, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1408, sgprs: 1, base_register: 41, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1416, sgprs: 1, base_register: 11, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1424, sgprs: 1, base_register: 5, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1432, sgprs: 1, base_register: 33, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1440, sgprs: 1, base_register: 13, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1448, sgprs: 1, base_register: 9, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1456, sgprs: 1, base_register: 29, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 1336, sgprs: 1, base_register: 259, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 8, sgprs: 1, base_register: 112, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 16, sgprs: 1, base_register: 113, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 24, sgprs: 1, base_register: 158, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 32, sgprs: 1, base_register: 380, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 40, sgprs: 1, base_register: 4, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 48, sgprs: 1, base_register: 343, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 56, sgprs: 1, base_register: 64, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 64, sgprs: 1, base_register: 414, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 72, sgprs: 1, base_register: 127, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 80, sgprs: 1, base_register: 48, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 88, sgprs: 1, base_register: 140, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 96, sgprs: 1, base_register: 46, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 104, sgprs: 1, base_register: 124, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 112, sgprs: 1, base_register: 357, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 120, sgprs: 1, base_register: 129, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 128, sgprs: 1, base_register: 170, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 136, sgprs: 1, base_register: 139, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 144, sgprs: 1, base_register: 185, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 152, sgprs: 1, base_register: 248, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 160, sgprs: 1, base_register: 338, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 168, sgprs: 1, base_register: 90, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 176, sgprs: 1, base_register: 12, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 184, sgprs: 1, base_register: 157, user_data: 8, slot: 0 }
+    RootParam { root: Table, table_offset_dwords: 80, sgprs: 1, base_register: 83, user_data: 9, slot: 1 }
+    RootParam { root: Table, table_offset_dwords: 0, sgprs: 1, base_register: 10, user_data: 9, slot: 1 }
+    RootParam { root: Table, table_offset_dwords: 96, sgprs: 1, base_register: 0, user_data: 9, slot: 1 }
+    RootParam { root: Table, table_offset_dwords: 8, sgprs: 1, base_register: 9, user_data: 9, slot: 1 }
+    RootParam { root: Table, table_offset_dwords: 16, sgprs: 1, base_register: 412, user_data: 9, slot: 1 }
+    RootParam { root: Table, table_offset_dwords: 24, sgprs: 1, base_register: 227, user_data: 9, slot: 1 }
+    RootParam { root: Table, table_offset_dwords: 32, sgprs: 1, base_register: 16, user_data: 9, slot: 1 }
+    RootParam { root: Table, table_offset_dwords: 40, sgprs: 1, base_register: 413, user_data: 9, slot: 1 }
+    RootParam { root: Table, table_offset_dwords: 48, sgprs: 1, base_register: 86, user_data: 9, slot: 1 }
+    RootParam { root: Table, table_offset_dwords: 56, sgprs: 1, base_register: 85, user_data: 9, slot: 1 }
+    RootParam { root: Table, table_offset_dwords: 64, sgprs: 1, base_register: 87, user_data: 9, slot: 1 }
+    RootParam { root: Table, table_offset_dwords: 72, sgprs: 1, base_register: 411, user_data: 9, slot: 1 }
+    RootParam { root: Table, table_offset_dwords: 88, sgprs: 1, base_register: 18, user_data: 9, slot: 1 }
+    RootParam { root: Constants, table_offset_dwords: 0, sgprs: 4, base_register: 500, user_data: 10, slot: 2 }
+    RootParam { root: ResourceHeap, table_offset_dwords: 0, sgprs: 1, base_register: 0, user_data: 14, slot: 0 }
+    UsedResource { kind: Cbv, root: Table, table_offset_dwords: 1424, lower_bound: 5, stride: 0, dwords: 4, user_data: 8, slot: 0 }
+    UsedResource { kind: Srv, root: Table, table_offset_dwords: 48, lower_bound: 86, stride: 4, dwords: 8, user_data: 9, slot: 1 }
+    UsedResource { kind: Srv, root: Table, table_offset_dwords: 56, lower_bound: 85, stride: 4, dwords: 8, user_data: 9, slot: 1 }
+    UsedResource { kind: Srv, root: Table, table_offset_dwords: 64, lower_bound: 87, stride: 4, dwords: 8, user_data: 9, slot: 1 }
+    UsedResource { kind: Cbv, root: Constants, table_offset_dwords: 0, lower_bound: 500, stride: 0, dwords: 4, user_data: 10, slot: 2 }
+    000000: D580757C 03FE3564 417DFFF7                   v_nop
+    00000c: D580361D 03FE9D6E EC29B61D                   v_nop
+    000018: BFA00003                                     s_inst_prefetch 0x0003
+    00001c: BE9C0309                                     s_mov_b32 s28, s9
+    000020: BE890380                                     s_mov_b32 s9, 0
+    000024: BE9D0380                                     s_mov_b32 s29, 0
+    000028: F4080604 FA001640                            s_load_dwordx4 s[24:27], s[8:9], 0x001640
+    000030: F40C030E FA0000E0                            s_load_dwordx8 s[12:19], s[28:29], 0x0000e0
+    000038: 7E1402C1                                     v_mov_b32 v10, -1
+    00003c: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    000040: F428050C FA000000                            s_buffer_load_dwordx4 s[20:23], s[24:27], null
+    000048: F420008C FA000010                            s_buffer_load_dword s2, s[24:27], 0x000010
+    000050: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    000054: 9A97FF0A 88888889                            s_mul_hi_u32 s23, s10, lit(0x88888889)
+    00005c: BE88047E                                     s_mov_b64 s[8:9], exec
+    000060: 7E020C16                                     v_cvt_f32_u32 v1, s22
+    000064: 81811680                                     s_sub_i32 s1, 0, s22
+    000068: 7E025701                                     v_rcp_iflag_f32 v1, v1
+    00006c: 0E0202FF 4F7FFFFE                            v_mul_legacy_f32 v1, lit(0x4f7ffffe), v1
+    000074: 7E020F01                                     v_cvt_u32_f32 v1, v1
+    000078: 7E000501                                     v_readfirstlane_b32 s0, v1
+    00007c: 7E020C02                                     v_cvt_f32_u32 v1, s2
+    000080: 93010001                                     s_mul_i32 s1, s1, s0
+    000084: 7E025701                                     v_rcp_iflag_f32 v1, v1
+    000088: 9A810100                                     s_mul_hi_u32 s1, s0, s1
+    00008c: 81000100                                     s_add_i32 s0, s0, s1
+    000090: 81810280                                     s_sub_i32 s1, 0, s2
+    000094: D56A0002 00000100                            v_mul_hi_u32 v2, v0, s0
+    00009c: 0E0202FF 4F7FFFFE                            v_mul_legacy_f32 v1, lit(0x4f7ffffe), v1
+    0000a4: D5690003 00002D02                            v_mul_lo_u32 v3, v2, s22
+    0000ac: 4A080481                                     v_add_nc_u32 v4, 1, v2
+    0000b0: 7E0A0F01                                     v_cvt_u32_f32 v5, v1
+    0000b4: 7E000505                                     v_readfirstlane_b32 s0, v5
+    0000b8: 4C000700                                     v_sub_nc_u32 v0, v0, v3
+    0000bc: 93010001                                     s_mul_i32 s1, s1, s0
+    0000c0: 7D860016                                     v_cmp_le_u32 vcc, s22, v0
+    0000c4: 4E060016                                     v_subrev_nc_u32 v3, s22, v0
+    0000c8: 9A810100                                     s_mul_hi_u32 s1, s0, s1
+    0000cc: 81000100                                     s_add_i32 s0, s0, s1
+    0000d0: 02020700                                     v_cndmask_b32 v1, v0, v3, vcc
+    0000d4: 02000902                                     v_cndmask_b32 v0, v2, v4, vcc
+    0000d8: 7D860216                                     v_cmp_le_u32 vcc, s22, v1
+    0000dc: 4A040081                                     v_add_nc_u32 v2, 1, v0
+    0000e0: 02000500                                     v_cndmask_b32 v0, v0, v2, vcc
+    0000e4: D56A0002 00000100                            v_mul_hi_u32 v2, v0, s0
+    0000ec: D5690003 00000502                            v_mul_lo_u32 v3, v2, s2
+    0000f4: 4A080481                                     v_add_nc_u32 v4, 1, v2
+    0000f8: 4C000700                                     v_sub_nc_u32 v0, v0, v3
+    0000fc: D4C30000 00020002                            v_cmp_le_u32 s[0:1], s2, v0
+    000104: 4E060002                                     v_subrev_nc_u32 v3, s2, v0
+    000108: D5010002 00020902                            v_cndmask_b32 v2, v2, v4, s[0:1]
+    000110: D5010000 00020700                            v_cndmask_b32 v0, v0, v3, s[0:1]
+    000118: 4A080481                                     v_add_nc_u32 v4, 1, v2
+    00011c: D4C30000 00020002                            v_cmp_le_u32 s[0:1], s2, v0
+    000124: 4E060002                                     v_subrev_nc_u32 v3, s2, v0
+    000128: D5010008 00020902                            v_cndmask_b32 v8, v2, v4, s[0:1]
+    000130: D5010007 00020700                            v_cndmask_b32 v7, v0, v3, s[0:1]
+    000138: 90008417                                     s_lshr_b32 s0, s23, 4
+    00013c: 7E000C0A                                     v_cvt_f32_u32 v0, s10
+    000140: 93009E00                                     s_mul_i32 s0, s0, 30
+    000144: F0001108 00030507                            image_load v5, v[7:8], s[12:19] dim:SQ_RSRC_IMG_2D unorm
+    00014c: 8180000A                                     s_sub_i32 s0, s10, s0
+    000150: 0E0000FF 37800080                            v_mul_legacy_f32 v0, lit(0x37800080), v0
+    000158: 8F000081                                     s_lshl_b32 s0, 1, s0
+    00015c: BF8C3F70                                     s_waitcnt vmcnt(0)
+    000160: 360C0A00                                     v_and_b32 v6, s0, v5
+    000164: 7E0A030A                                     v_mov_b32 v5, v10
+    000168: 7DAA0C80                                     v_cmpx_ne_u32 exec, 0, v6
+    00016c: BF880087                                     s_cbranch_execz label_038C
+    000170: F40C000E FA0000C0                            s_load_dwordx8 s[0:7], s[28:29], 0x0000c0
+    000178: F40C030E FA000100                            s_load_dwordx8 s[12:19], s[28:29], 0x000100
+    000180: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    000184: F0001108 00000407                            image_load v4, v[7:8], s[0:7] dim:SQ_RSRC_IMG_2D unorm
+    00018c: 7E000000                                     v_nop
+    000190: 9380FF17 00050004                            s_bfe_u32 s0, s23, lit(0x00050004)
+    000198: BE82047E                                     s_mov_b64 s[2:3], exec
+    00019c: 8F000081                                     s_lshl_b32 s0, 1, s0
+    0001a0: BF8C3F70                                     s_waitcnt vmcnt(0)
+    0001a4: 36080800                                     v_and_b32 v4, s0, v4
+    0001a8: 7DA40880                                     v_cmpx_eq_u32 exec, 0, v4
+    0001ac: BF880040                                     s_cbranch_execz label_02B0
+    0001b0: F420000C FA00003C                            s_buffer_load_dword s0, s[24:27], 0x00003c
+    0001b8: 7E1402C1                                     v_mov_b32 v10, -1
+    0001bc: 7E0A030A                                     v_mov_b32 v5, v10
+    0001c0: BF8CC07F                                     s_waitcnt lgkmcnt(0)
+    0001c4: 87008200                                     s_and_b32 s0, s0, 2
+    0001c8: BF078000                                     s_cmp_lg_u32 s0, 0
+    0001cc: BF850038                                     s_cbranch_scc1 label_02B0
+    0001d0: F0001108 00030407                            image_load v4, v[7:8], s[12:19] dim:SQ_RSRC_IMG_2D unorm
+    0001d8: BF06800B                                     s_cmp_eq_u32 s11, 0
+    0001dc: 8584807E                                     s_cselect_b64 s[4:5], exec, 0
+    0001e0: BF06820B                                     s_cmp_eq_u32 s11, 2
+    0001e4: BF840007                                     s_cbranch_scc0 label_0204
+    0001e8: BF8C3F70                                     s_waitcnt vmcnt(0)
+    0001ec: D4020000 00020880                            v_cmp_eq_f32 s[0:1], 0, v4
+    0001f4: 88800004                                     s_or_b64 s[0:1], s[4:5], s[0:1]
+    0001f8: D5010006 00010280                            v_cndmask_b32 v6, 0, 1, s[0:1]
+    000200: BF82000D                                     s_branch label_0238
+    000204: BF8C3F70                                     s_waitcnt vmcnt(0)
+    000208: D4010000 00020880                            v_cmp_lt_f32 s[0:1], 0, v4
+    000210: BF06810B                                     s_cmp_eq_u32 s11, 1
+    000214: D5010004 00110280                            v_cndmask_b32 v4, 0, 1, s[4:5]
+    00021c: 8586807E                                     s_cselect_b64 s[6:7], exec, 0
+    000220: 88800004                                     s_or_b64 s[0:1], s[4:5], s[0:1]
+    000224: D5010005 00010280                            v_cndmask_b32 v5, 0, 1, s[0:1]
+    00022c: D5010006 001A0B04                            v_cndmask_b32 v6, v4, v5, s[6:7]
+    000234: BF800000                                     s_nop 0x0000
+    000238: 7E1402C1                                     v_mov_b32 v10, -1
+    00023c: BE84047E                                     s_mov_b64 s[4:5], exec
+    000240: 7E0A030A                                     v_mov_b32 v5, v10
+    000244: 7DAA0C80                                     v_cmpx_ne_u32 exec, 0, v6
+    000248: BF880018                                     s_cbranch_execz label_02AC
+    00024c: 4E080216                                     v_subrev_nc_u32 v4, s22, v1
+    000250: 7E060B07                                     v_cvt_f32_i32 v3, v7
+    000254: 7E040B08                                     v_cvt_f32_i32 v2, v8
+    000258: D5030005 00002814                            v_add_f32 v5, s20, s20
+    000260: 02020901                                     v_cndmask_b32 v1, v1, v4, vcc
+    000264: 4A080282                                     v_add_nc_u32 v4, 2, v1
+    000268: D4C10000 00020282                            v_cmp_lt_u32 s[0:1], 2, v1
+    000270: D5010001 00020901                            v_cndmask_b32 v1, v1, v4, s[0:1]
+    000278: 34080281                                     v_lshlrev_b32 v4, 1, v1
+    00027c: 36020282                                     v_and_b32 v1, 2, v1
+    000280: 36080882                                     v_and_b32 v4, 2, v4
+    000284: 7E022301                                     v_cvt_f32_ubyte0 v1, v1
+    000288: 7E082304                                     v_cvt_f32_ubyte0 v4, v4
+    00028c: 560602F0                                     v_fmac_f32 v3, 0.5, v1
+    000290: D5030001 00002A15                            v_add_f32 v1, s21, s21
+    000298: 560408F0                                     v_fmac_f32 v2, 0.5, v4
+    00029c: D54B000A 03CE0705                            v_fma_f32 v10, v5, v3, -1.0
+    0002a4: D54B0005 23CA0501                            v_fma_f32 v5, -v1, v2, 1.0
+    0002ac: BEFE0404                                     s_mov_b64 exec, s[4:5]
+    0002b0: 8AFE7E02                                     s_andn2_b64 exec, s[2:3], exec
+    0002b4: BF880035                                     s_cbranch_execz label_038C
+    0002b8: F0001108 00030407                            image_load v4, v[7:8], s[12:19] dim:SQ_RSRC_IMG_2D unorm
+    0002c0: BF06800B                                     s_cmp_eq_u32 s11, 0
+    0002c4: 8584807E                                     s_cselect_b64 s[4:5], exec, 0
+    0002c8: BF06820B                                     s_cmp_eq_u32 s11, 2
+    0002cc: BF840007                                     s_cbranch_scc0 label_02EC
+    0002d0: BF8C3F70                                     s_waitcnt vmcnt(0)
+    0002d4: D4020000 00020880                            v_cmp_eq_f32 s[0:1], 0, v4
+    0002dc: 88800004                                     s_or_b64 s[0:1], s[4:5], s[0:1]
+    0002e0: D5010006 00010280                            v_cndmask_b32 v6, 0, 1, s[0:1]
+    0002e8: BF82000D                                     s_branch label_0320
+    0002ec: BF8C3F70                                     s_waitcnt vmcnt(0)
+    0002f0: D4010000 00020880                            v_cmp_lt_f32 s[0:1], 0, v4
+    0002f8: BF06810B                                     s_cmp_eq_u32 s11, 1
+    0002fc: D5010004 00110280                            v_cndmask_b32 v4, 0, 1, s[4:5]
+    000304: 8586807E                                     s_cselect_b64 s[6:7], exec, 0
+    000308: 88800004                                     s_or_b64 s[0:1], s[4:5], s[0:1]
+    00030c: D5010005 00010280                            v_cndmask_b32 v5, 0, 1, s[0:1]
+    000314: D5010006 001A0B04                            v_cndmask_b32 v6, v4, v5, s[6:7]
+    00031c: BF800000                                     s_nop 0x0000
+    000320: 7E1402C1                                     v_mov_b32 v10, -1
+    000324: BE80047E                                     s_mov_b64 s[0:1], exec
+    000328: 7E0A030A                                     v_mov_b32 v5, v10
+    00032c: 7DAA0C80                                     v_cmpx_ne_u32 exec, 0, v6
+    000330: BF880016                                     s_cbranch_execz label_038C
+    000334: 4E080216                                     v_subrev_nc_u32 v4, s22, v1
+    000338: 7E060B07                                     v_cvt_f32_i32 v3, v7
+    00033c: 7E040B08                                     v_cvt_f32_i32 v2, v8
+    000340: D5030005 00002814                            v_add_f32 v5, s20, s20
+    000348: 02020901                                     v_cndmask_b32 v1, v1, v4, vcc
+    00034c: 4A080282                                     v_add_nc_u32 v4, 2, v1
+    000350: 7D820282                                     v_cmp_lt_u32 vcc, 2, v1
+    000354: 02020901                                     v_cndmask_b32 v1, v1, v4, vcc
+    000358: 34080281                                     v_lshlrev_b32 v4, 1, v1
+    00035c: 36020282                                     v_and_b32 v1, 2, v1
+    000360: 36080882                                     v_and_b32 v4, 2, v4
+    000364: 7E022301                                     v_cvt_f32_ubyte0 v1, v1
+    000368: 7E082304                                     v_cvt_f32_ubyte0 v4, v4
+    00036c: 560602F0                                     v_fmac_f32 v3, 0.5, v1
+    000370: D5030001 00002A15                            v_add_f32 v1, s21, s21
+    000378: 560408F0                                     v_fmac_f32 v2, 0.5, v4
+    00037c: D54B000A 03CE0705                            v_fma_f32 v10, v5, v3, -1.0
+    000384: D54B0005 23CA0501                            v_fma_f32 v5, -v1, v2, 1.0
+    00038c: BEFE0408                                     s_mov_b64 exec, s[8:9]
+    000390: 7E0602F2                                     v_mov_b32 v3, 1.0
+    000394: F80008CF 0300050A                            exp pos0, v10, v5, v0, v3 done
+    00039c: BF8CFF0F                                     s_waitcnt expcnt(0)
+    0003a0: 7E000280                                     v_mov_b32 v0, 0
+    0003a4: F800020F 03000000                            exp param0, v0, v0, v0, v3
+    0003ac: BF810000                                     s_endpgm
+containers found       1 (in 1 files)
+  with DXIL part       1
+  with LLVM bitcode    0
+  PC-standard layout   0
+  XDAT prefix          0
+  xbop trailer         0
+  with native code     1
+    Vs                 1
+  decoded programs     1 (182 instructions)

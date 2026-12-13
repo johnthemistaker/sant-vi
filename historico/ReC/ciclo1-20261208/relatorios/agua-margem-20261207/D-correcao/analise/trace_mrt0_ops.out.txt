@@ -1,0 +1,952 @@
+﻿=== All ops mentioning 0x217cb0e1ef0 (MRT0) or 0x2180f312b80 (mat-depth) after L86000 ===
+L 86377 [MRT0     ] CS=348e1e8c414c7eca Uav(s1+72)=MRT0 | 12767 list 0x21408dda180 dispatch 160x90x1 [compute 348e1e8c414c7eca] | 348e1e8c414c7eca:
+L 86432 [MRT0     ] 12776 list 0x21408dda180 title barriers: texture 0x217cb0e1ef0 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>RENDER_TARGET access UNORDERED_ACCESS>RENDER_TARG
+L 86473 [MRT0     ] TGT SRV  vertex=d91fdb5004fdadf1 PS=3ae25b11290cadde u10=- u11=-
+L 86497 [MRT0     ] TGT SRV  vertex=67af147c69986fd1 PS=758649b5598455c8 u10=- u11=-
+L 86521 [MRT0     ] TGT SRV  vertex=6e750a37b1da6949 PS=d7b97830ede61511 u10=- u11=-
+L 88155 [MRT0     ] 13090 list 0x21408dda180 title barriers: texture 0x217b076daa0 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>ALL_SHADING access UNORDERED_ACCESS>SHADER_RESOUR
+L 88171 [MRT0     ] )] u5=0x1c94ee0 tables ["e6d8226a6870f577 Srv s0+168: buffer Some((5861146608, 16))", "e6d8226a6870f577 Srv s0+784: 1x1 f2 flags 0x1 of 0x2181a244fc0", "e6d8226
+L 88192 [MRT0     ] 13096 list 0x21408dda180 title barriers: texture 0x217cb0e1ef0 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>ALL_SHADING access SHADER_RESOURCE>UNORDERED_ACCE
+L 92514 [MRT0     ] )] u5=0x10b8ae0 [heap 547927: null] tables ["577248728544d74b Sampler s2+0: ImmediateSampler", "577248728544d74b Sampler s18+0: ImmediateSampler", "577248728544
+L 93975 [MDEP     ] CS=2dc364df5d3278b8 Srv(s1+64)=MDEP | 14084 list 0x21408c541e0 indirect kind 2 max 1 at 0x165b2ffc0 [compute 2dc364df5d3278b8] |
+L 94013 [MDEP     ] CS=940c2635dc1312f4 Srv(s1+64)=MDEP | 14090 list 0x21408c541e0 indirect kind 2 max 1 at 0x165b2ffe0 [compute 940c2635dc1312f4] |
+L 94116 [MDEP     ] CS=34fb51b8a0312e82 Srv(s1+64)=MDEP | 14107 list 0x21408c541e0 dispatch 160x180x1 [compute 34fb51b8a0312e82] | 34fb51b8a0312e82:
+L 94184 [MDEP     ] CS=63381c3250b287fa Srv(s1+40)=MDEP | 14118 list 0x21408d64270 indirect kind 2 max 1 at 0x16b90fec0 [compute 63381c3250b287fa] |
+L 94214 [MDEP     ] CS=ff6fdf23ce0b9048 Srv(s1+40)=MDEP | 14123 list 0x21408d64270 indirect kind 2 max 1 at 0x16b90fee0 [compute ff6fdf23ce0b9048] |
+L 94285 [MDEP     ] CS=71883e40620a567a Srv(s1+56)=MDEP | 14135 list 0x21408d64270 indirect kind 2 max 1 at 0x1686aff20 [compute 71883e40620a567a] |
+L 94339 [MDEP     ] CS=dce085c07b9414b6 Srv(s1+24)=MDEP | 14144 list 0x21408d64270 indirect kind 2 max 1 at 0x16b90ffe0 [compute dce085c07b9414b6] |
+L 94372 [MDEP     ] CS=6fad2980c2774c90 Srv(s1+24)=MDEP | 14150 list 0x21408d64270 indirect kind 2 max 1 at 0x16b90ffe0 [compute 6fad2980c2774c90] |
+L 94510 [MDEP     ] )] u9=0xc9fba0 [heap 413661: null] tables ["81749e9de9a48b7b Srv s0+48: placed uav=false dim 1 260x1 f0 layout 0x1 at 0x37659fd0", "81749e9de9a48b7b Srv s1+0: p
+L 94961 [MRT0+MDEP] 14249 list 0x21408c3d830 title barriers: texture 0x21817479a50 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>ALL_SHADING access UNORDERED_ACCESS>SHADER_RESOUR
+L 95043 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=1cd9bc634417a981 u10=- u11=-
+L 95074 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=48e74d16cbfa45e3 u10=- u11=-
+L 95107 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=a2f4056b21115d43 u10=- u11=-
+L 95140 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=d36c1d9b2c71eb0e u10=- u11=-
+L 95183 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=6118bc6caf96212f u10=- u11=-
+L 95208 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=318677e7a4d285a0 u10=- u11=-
+L 95243 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=d45b2b89640bf050 u10=- u11=-
+L 95288 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=64952657564ac80b u10=- u11=-
+L 95323 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=aad45a3abf2dd14e u10=- u11=-
+L 95360 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=f9ee29866711515f u10=- u11=-
+L 95387 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=92b0b849091e5555 u10=- u11=-
+L 95424 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=aad19532d7780c6c u10=- u11=-
+L 95461 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=e9dc7a3acfe9caae u10=- u11=-
+L 95516 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=b9bc79bfd0277e66 u10=- u11=-
+L 95567 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=ba7e8d0c6d4fe972 u10=- u11=-
+L 95600 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=2b4c23611363ca49 u10=- u11=-
+L 95635 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=a243de59b2d011e6 u10=- u11=-
+L 95672 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=19a0f73f65b212da u10=- u11=-
+L 95709 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=c486b5b0998694d8 u10=- u11=-
+L 95744 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=5681f3efec027bb3 u10=- u11=-
+L 95779 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=c8c9598f8c4da0f7 u10=- u11=-
+L 95814 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=657fde7e6b7c5022 u10=- u11=-
+L 95859 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=995ba081f7e2b0cd u10=- u11=-
+L 95896 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=ea9a83af99e236cf u10=- u11=-
+L 95933 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=1b14318ca02eeada u10=- u11=-
+L 95966 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=612df2975f0911b8 u10=- u11=-
+L 95987 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=9f4fb3cfc4b1ade5 u10=- u11=-
+L 96014 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=926aa2a378c45939 u10=- u11=-
+L 96049 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=3e7b4f542f8df12c u10=- u11=-
+L 96084 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=300260edd2874f2d u10=- u11=-
+L 96129 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=a9a0b814cd938ec0 u10=- u11=-
+L 96154 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=1702071f810bed34 u10=- u11=-
+L 96179 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=05a8a301c0003780 u10=- u11=-
+L 96214 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=3be5dacd1837226a u10=- u11=-
+L 96239 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=0d95a0ceb34fc6f1 u10=- u11=-
+L 96264 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=ab5a4fcfd3397eff u10=- u11=-
+L 96289 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=e5a6ec7657990b89 u10=- u11=-
+L 96314 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=a944b2f732760372 u10=- u11=-
+L 96349 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=8be3f98f633e3561 u10=- u11=-
+L 96366 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=6714207ed48b0464 u10=- u11=-
+L 96392 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=6992feba843e3b84 u10=- u11=-
+L 96410 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=a526d35fb055216b u10=- u11=-
+L 96426 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=78a7a69c077ecfdc u10=- u11=-
+L 96451 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=21e71a8255a23fba u10=- u11=-
+L 96476 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=2891d4c723a11554 u10=- u11=-
+L 96501 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=04fd420176be05c1 u10=- u11=-
+L 96536 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=960a7c706257ea0b u10=- u11=-
+L 96561 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=b3cee404a0434d80 u10=- u11=-
+L 96586 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=a4d6fe2c1450281b u10=- u11=-
+L 96611 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=8dc057ff021fc7f1 u10=- u11=-
+L 96646 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=fd940a43c740ed46 u10=- u11=-
+L 96671 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=c01891759d6c4f2f u10=- u11=-
+L 96686 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=c3b4b08090e25acf u10=- u11=-
+L 96711 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=05e66d0be49e027a u10=- u11=-
+L 96736 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=017e20bf5d2a2258 u10=- u11=-
+L 96771 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=6779f6d8f122374e u10=- u11=-
+L 96796 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=d75041520a656dbf u10=- u11=-
+L 96811 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=5911a3b7090199fb u10=- u11=-
+L 96836 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=fccd4ff79c0c664d u10=- u11=-
+L 96851 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=3e8ad5988701d3f6 u10=- u11=-
+L 96866 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=be640574342f9145 u10=- u11=-
+L 96891 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=c78c88091754e7c2 u10=- u11=-
+L 96906 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=ebc77e1cefd43d5f u10=- u11=-
+L 96931 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=9d611ede930e5962 u10=- u11=-
+L 96956 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=839a71b2ae1ed3cc u10=- u11=-
+L 96981 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=edb2f543cc59a381 u10=- u11=-
+L 97006 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=47072c7c53d05ebc u10=- u11=-
+L 97033 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=98c5128c42d140fe u10=- u11=-
+L 97060 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=0ee1af2a410b17d8 u10=- u11=-
+L 97085 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=a054e7d60e882066 u10=- u11=-
+L 97120 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=15a5b58a3a22df2a u10=- u11=-
+L 97145 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=5c328c66aebf35c2 u10=- u11=-
+L 97170 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=823fb4575dcee101 u10=- u11=-
+L 97197 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=2b12548ea9a26733 u10=- u11=-
+L 97224 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=fd7e2d86959f135e u10=- u11=-
+L 97249 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=23833b143a9df9a1 u10=- u11=-
+L 97284 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=3406fa59069f6845 u10=- u11=-
+L 97309 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=c9fd5909b862647c u10=- u11=-
+L 97344 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=01999631eaafe981 u10=- u11=-
+L 97369 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=e3bcc5316b65b7b0 u10=- u11=-
+L 97404 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=2c062bc42807dc97 u10=- u11=-
+L 97441 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=7fb750dd116507fe u10=- u11=-
+L 97468 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=a836ba3bd6a5b237 u10=- u11=-
+L 97493 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=60b227610d3c32bc u10=- u11=-
+L 97518 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=509c6f5687ee4a8a u10=- u11=-
+L 97543 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=611b6752059e35b4 u10=- u11=-
+L 97578 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=f58238fa543d5ce3 u10=- u11=-
+L 97613 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=0add77586f25189d u10=- u11=-
+L 97658 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=eb4f145a7e0568ee u10=- u11=-
+L 97693 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=56547b837d9925bd u10=- u11=-
+L 97718 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=801757b6b310456b u10=- u11=-
+L 97745 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=bd8c9aae0855b150 u10=- u11=-
+L 97772 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=ecdb5b426197607e u10=- u11=-
+L 97797 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=c0a91bf2b86b59ba u10=- u11=-
+L 97822 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=56f461b68c70d514 u10=- u11=-
+L 97847 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=652059bbff01b947 u10=- u11=-
+L 97872 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=b83c0eb36755cd84 u10=- u11=-
+L 97887 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=92ef2381790a1276 u10=- u11=-
+L 97912 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=80879448645a5770 u10=- u11=-
+L 97927 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=71fd409891c40b7a u10=- u11=-
+L 97942 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=28c70aed49666625 u10=- u11=-
+L 97967 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=9ea0bbe23e1d1aad u10=- u11=-
+L 97992 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=f7856b17a664eb79 u10=- u11=-
+L 98027 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=4208aa08680e120d u10=- u11=-
+L 98052 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=20ff9e83842556e7 u10=- u11=-
+L 98087 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=78f880b15bdf527c u10=- u11=-
+L 98112 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=c268a62e75a6e6cd u10=- u11=-
+L 98147 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=af2eb4e9bca12fb6 u10=- u11=-
+L 98172 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=b2b24814c181f319 u10=- u11=-
+L 98197 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=7b53bfb908e600dc u10=- u11=-
+L 98232 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=bc2a04b36a530fb6 u10=- u11=-
+L 98257 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=5c0525c0cfb49a4c u10=- u11=-
+L 98282 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=8efefcb585ea794b u10=- u11=-
+L 98307 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=d1bab293b9855d7a u10=- u11=-
+L 98332 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=eb85ee57dc64978f u10=- u11=-
+L 98357 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=e719b4c6e4da60b5 u10=- u11=-
+L 98392 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=0296ce709dc01870 u10=- u11=-
+L 98417 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=9c51ec9ad7c1e018 u10=- u11=-
+L 98452 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=e3c5c6e1a15f4cd2 u10=- u11=-
+L 98477 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=5af770c45604f8ce u10=- u11=-
+L 98502 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=677ea27c05f1a634 u10=- u11=-
+L 98527 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=5a53c4e2b9144bea u10=- u11=-
+L 98552 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=a9dca1630af9a7e2 u10=- u11=-
+L 98567 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=1dfc591be994933e u10=- u11=-
+L 98592 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=bb126ca8a9cffa15 u10=- u11=-
+L 98617 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=c54460b5beb4c89e u10=- u11=-
+L 98652 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=95088e9dd85295fd u10=- u11=-
+L 98689 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=9ae1a9dbf3fb93b7 u10=- u11=-
+L 98726 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=40bb538794d42890 u10=- u11=-
+L 98751 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=e96f7139032f8f5d u10=- u11=-
+L 98776 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=7359cd38fb6f4e5f u10=- u11=-
+L 98801 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=bf18e2718c0d440e u10=- u11=-
+L 98826 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=c18de7d104e56b65 u10=- u11=-
+L 98853 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=4f09104daf5ba5ca u10=- u11=-
+L 98890 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=a9e081652a1aef19 u10=- u11=-
+L 98915 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=7f1732ffa6159eb1 u10=- u11=-
+L 98940 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=de68993bba6ad983 u10=- u11=-
+L 98965 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=5d6f22410f5949b7 u10=- u11=-
+L 98990 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=f51f10b884794568 u10=- u11=-
+L 99015 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=54d209e7e321ba05 u10=- u11=-
+L 99040 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=dc17f8b88d0e48a4 u10=- u11=-
+L 99075 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=e6f7b6d9e22cd324 u10=- u11=-
+L 99100 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=1cfc0a2558857e87 u10=- u11=-
+L 99125 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=1fa497691eb7c266 u10=- u11=-
+L 99150 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=785ec243988600c6 u10=- u11=-
+L 99175 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=2c8d50980febb198 u10=- u11=-
+L 99200 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=112608299bba6140 u10=- u11=-
+L 99225 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=84b8a5a6f75d51ab u10=- u11=-
+L 99250 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=c37f4bac82b9a6a2 u10=- u11=-
+L 99275 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=a85222eff5bb9244 u10=- u11=-
+L 99300 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=ebe3cfbb7f589b5a u10=- u11=-
+L 99315 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=2df9f97cd6586068 u10=- u11=-
+L 99350 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=19fa793c58887164 u10=- u11=-
+L 99375 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=76c4122122312996 u10=- u11=-
+L 99410 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=dbbaadd28af3826d u10=- u11=-
+L 99435 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=0d17116cce6cd5e3 u10=- u11=-
+L 99460 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=68f05ab862676b0d u10=- u11=-
+L 99475 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=81e89c94c362212c u10=- u11=-
+L 99490 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=252d7d1918382b30 u10=- u11=-
+L 99505 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=91c9a0113a71a427 u10=- u11=-
+L 99520 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=911d7fc4b8c8a0f2 u10=- u11=-
+L 99545 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=e976a8bdc0d7f6a6 u10=- u11=-
+L 99570 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=60aa3af524b8e3d4 u10=- u11=-
+L 99585 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=7e39ed4b99383eeb u10=- u11=-
+L 99610 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=ae6cafce2e785964 u10=- u11=-
+L 99635 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=6f6b8d4baad18e0c u10=- u11=-
+L 99660 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=2374acfc10e2856d u10=- u11=-
+L 99685 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=fd9018fe65219125 u10=- u11=-
+L 99710 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=a36c8b6617d1f517 u10=- u11=-
+L 99725 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=8e7bd6d0b2ecdc6f u10=- u11=-
+L 99750 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=49e779574d6106dd u10=- u11=-
+L 99775 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=c27a93c925d7e8ae u10=- u11=-
+L 99810 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=ea322c5300aa2796 u10=- u11=-
+L 99835 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=2e51149d58cc6777 u10=- u11=-
+L 99850 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=0e44bcc54eaebe5f u10=- u11=-
+L 99875 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=cfa481f13ee33032 u10=- u11=-
+L 99890 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=0aabf9978d6c1976 u10=- u11=-
+L 99917 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=5257b845b0f23ebc u10=- u11=-
+L 99944 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=cf56badd6a32cc9d u10=- u11=-
+L 99971 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=70f21bca39f8ad66 u10=- u11=-
+L 99998 [MRT0     ] 14849 list 0x21408c3d830 title barriers: texture 0x217cb0e1ef0 sub 4294967295+0 0+0 plane 0+0 sync RENDER_TARGET>ALL_SHADING access RENDER_TARGET>UNORDERED_ACCE
+L100215 [MRT0+MDEP] 14884 list 0x21408be0f80 title barriers: texture 0x21819759380 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>ALL_SHADING access UNORDERED_ACCESS>SHADER_RESOUR
+L100257 [MRT0+MDEP] TGT      vertex=1d2c970773ce2183 PS=e070816c3b889df0 u10=- u11=-
+L100284 [MRT0+MDEP] TGT      vertex=1d2c970773ce2183 PS=e070816c3b889df0 u10=- u11=-
+L100299 [MRT0+MDEP] TGT      vertex=1d2c970773ce2183 PS=e070816c3b889df0 u10=- u11=-
+L100324 [MRT0+MDEP] TGT      vertex=1d2c970773ce2183 PS=e070816c3b889df0 u10=- u11=-
+L100339 [MRT0+MDEP] TGT      vertex=1d2c970773ce2183 PS=e070816c3b889df0 u10=- u11=-
+L100364 [MRT0+MDEP] TGT      vertex=1d2c970773ce2183 PS=e070816c3b889df0 u10=- u11=-
+L100379 [MRT0+MDEP] TGT      vertex=1d2c970773ce2183 PS=e070816c3b889df0 u10=- u11=-
+L100404 [MRT0+MDEP] TGT      vertex=1d2c970773ce2183 PS=e070816c3b889df0 u10=- u11=-
+L100421 [MRT0+MDEP] TGT      vertex=1d2c970773ce2183 PS=e070816c3b889df0 u10=- u11=-
+L100446 [MRT0+MDEP] TGT      vertex=1d2c970773ce2183 PS=e070816c3b889df0 u10=- u11=-
+L100461 [MRT0+MDEP] TGT      vertex=1d2c970773ce2183 PS=e070816c3b889df0 u10=- u11=-
+L100486 [MRT0+MDEP] TGT      vertex=1d2c970773ce2183 PS=e070816c3b889df0 u10=- u11=-
+L100534 [MRT0     ] TGT      vertex=5d3a25d932263bb7 PS=c94c4c7b5775cc2b u10=- u11=-
+L100567 [MRT0     ] TGT      vertex=531722868851e35a PS=55e52a40b5d79b20 u10=- u11=-
+L100600 [MRT0     ] TGT      vertex=ea44aeafa5b7e1aa PS=a885ba5d98ce46bf u10=- u11=-
+L100623 [MRT0     ] TGT      vertex=39936c25c221af47 PS=1407289e381df336 u10=- u11=-
+L100646 [MRT0     ] TGT      vertex=531722868851e35a PS=55e52a40b5d79b20 u10=- u11=-
+L100669 [MRT0     ] TGT      vertex=5d3a25d932263bb7 PS=c94c4c7b5775cc2b u10=- u11=-
+L100682 [MRT0     ] TGT      vertex=531722868851e35a PS=55e52a40b5d79b20 u10=- u11=-
+L100705 [MRT0     ] TGT      vertex=ea44aeafa5b7e1aa PS=a885ba5d98ce46bf u10=- u11=-
+L100718 [MDEP     ] 14950 list 0x21408be0f80 title barriers: texture 0x2180f312b80 sub 4294967295+0 0+0 plane 0+0 sync DEPTH_STENCIL>ALL_SHADING access DEPTH_STENCIL_WRITE>SHADER_R
+L100729 [MRT0     ] TGT      vertex=5661fc67ffeefd94 PS=b611cae927f41d36 u10=- u11=-
+L100733 [MDEP     ] )] u9=0xc9bea0 [heap 413173: null] tables ["5661fc67ffeefd94 Srv s0+48: placed uav=false dim 1 260x1 f0 layout 0x1 at 0x37659fd0", "5661fc67ffeefd94 Srv s1+0: p
+L100744 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L100745 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L100754 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L100765 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L100774 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L100775 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L100784 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L100795 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L100804 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L100805 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L100816 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L100825 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L100826 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L100845 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L100846 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L100865 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L100866 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L100875 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L100886 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L100895 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L100896 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L100915 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L100916 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L100935 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L100944 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L100955 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L100964 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L100965 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L100976 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L102071 [MRT0+MDEP] 15182 list 0x21408d6bfc0 title barriers: texture 0x2181adb7f50 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>NONE access SHADER_RESOURCE>NO_ACCESS layout 6>UN
+L102085 [MRT0     ] 15196 list 0x21408e620f0 title barriers: texture 0x217ae9b66e0 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>ALL_SHADING access UNORDERED_ACCESS>SHADER_RESOUR
+L102087 [MDEP     ] 15198 list 0x21408c65590 title barriers: buffer 0x2180fbccbd0 sync EXECUTE_INDIRECT>ALL_SHADING access INDIRECT_ARGUMENT>UNORDERED_ACCESS; texture 0x2180fbcd650
+L102089 [MRT0     ] 15200 list 0x21408d28d80 title barriers: texture 0x217ca8f9230 sub 4294967295+0 0+0 plane 0+0 sync DEPTH_STENCIL|ALL_SHADING>ALL_SHADING access DEPTH_STENCIL_RE
+L102091 [MRT0     ] 15202 list 0x21408dd6f60 title barriers: texture 0x217ca8f9230 sub 4294967295+0 0+0 plane 0+0 sync DEPTH_STENCIL|ALL_SHADING>ALL_SHADING access DEPTH_STENCIL_RE
+L102095 [MRT0     ] 15206 list 0x21408e2e140 title barriers: texture 0x2181a2450a0 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>ALL_SHADING access SHADER_RESOURCE>UNORDERED_ACCE
+L154001 [MRT0     ] TGT      vertex=8157a974717876a9 PS=3ded230430ee2590 u10=- u11=-
+L154420 [MRT0     ] TGT      mesh=c5ffa556ab926155 PS=c4a269f4eeba3cac u10=0xe3eae0 u11=-
+L154464 [MRT0     ] TGT      mesh=c5ffa556ab926155 PS=c4a269f4eeba3cac u10=0xe3e900 u11=-
+L154597 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe3e680 u11=-
+L154678 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe3e400 u11=-
+L154755 [MRT0     ] TGT      mesh=8678d3f43fd2b498 PS=b37565055f2f7d3b u10=0xe3e180 u11=-
+L154924 [MRT0     ] TGT      mesh=a56a584996afb040 PS=5630e9f88a7bf24d u10=0xe3dee0 u11=-
+L155006 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe3dc60 u11=-
+L155093 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe3d9e0 u11=-
+L155201 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe3d760 u11=-
+L155306 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe3d4e0 u11=-
+L155416 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe3d3c0 u11=-
+L155508 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe3d2a0 u11=-
+L155611 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe3d020 u11=-
+L155726 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe3cda0 u11=-
+L155807 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe3cb20 u11=-
+L155895 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe3c8a0 u11=-
+L155976 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe3c620 u11=-
+L156080 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe3c3a0 u11=-
+L156170 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe3c120 u11=-
+L156321 [MRT0     ] TGT      mesh=a26422c01dcf5612 PS=6a3a8d3fe52b4eab u10=0xe3bd00 u11=-
+L156399 [MRT0     ] TGT SRV  vertex=ed734c953c0eac78 PS=08b139450415cc8f u10=- u11=-
+L156478 [MRT0     ] TGT SRV  vertex=ed734c953c0eac78 PS=08b139450415cc8f u10=- u11=-
+L156521 [MRT0     ] TGT SRV  vertex=ed734c953c0eac78 PS=08b139450415cc8f u10=- u11=-
+L156652 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe3a8a0 u11=-
+L156780 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe3a5a0 u11=-
+L156938 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0xe39fc0 u11=-
+L157084 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0xe399c0 u11=-
+L157298 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0xe39440 u11=-
+L157383 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe38e60 u11=-
+L157489 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0xe38c60 u11=-
+L157608 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe38900 u11=-
+L157723 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe384a0 u11=-
+L157850 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0xe37f60 u11=-
+L157997 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe37c00 u11=-
+L158114 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0xe376c0 u11=-
+L158224 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe37360 u11=-
+L158271 [MRT0     ] TGT SRV  vertex=ed734c953c0eac78 PS=443721b0c4395ab2 u10=- u11=-
+L158404 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe366e0 u11=-
+L158580 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe364e0 u11=-
+L158653 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0xe362e0 u11=-
+L158819 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe35be0 u11=-
+L159073 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe359e0 u11=-
+L159242 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0xe357e0 u11=-
+L159368 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe350e0 u11=-
+L159484 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe34ee0 u11=-
+L159613 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0xe34ce0 u11=-
+L159732 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe345e0 u11=-
+L159817 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe343e0 u11=-
+L159951 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0xe341e0 u11=-
+L160065 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe33da0 u11=-
+L160187 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe33b20 u11=-
+L160287 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe33920 u11=-
+L160467 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe336a0 u11=-
+L160575 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe334a0 u11=-
+L160704 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0xe33040 u11=-
+L160942 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe32d40 u11=-
+L161031 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe32ac0 u11=-
+L161065 [MRT0     ] CS=cad2edef5ecea3ba Srv(s1+32)=MRT0 | 23705 list 0x21408d2a690 indirect kind 2 max 1 at 0x16b6ff700 [compute cad2edef5ecea3ba] |
+L161159 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0xe32480 u11=-
+L161269 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0xe31c80 u11=-
+L161387 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0xe317c0 u11=-
+L161489 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0xe31160 u11=-
+L161577 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe30e00 u11=-
+L161692 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0xe30780 u11=-
+L161762 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0xe30060 u11=-
+L161839 [MRT0     ] TGT SRV  vertex=ed734c953c0eac78 PS=443721b0c4395ab2 u10=- u11=-
+L161968 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe2f740 u11=-
+L162016 [MRT0     ] TGT SRV  vertex=ed734c953c0eac78 PS=443721b0c4395ab2 u10=- u11=-
+L162094 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe2ee40 u11=-
+L162112 [MRT0     ] TGT      mesh=c5ffa556ab926155 PS=c4a269f4eeba3cac u10=0xe2eb00 u11=-
+L162209 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe2e880 u11=-
+L162332 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe2e600 u11=-
+L162423 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe2e400 u11=-
+L162544 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe2dde0 u11=-
+L162686 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0xe2dbe0 u11=-
+L162796 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe2d800 u11=-
+L162896 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe2d500 u11=-
+L163002 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe2d280 u11=-
+L163064 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe2d000 u11=-
+L163080 [MRT0+MDEP] CS=f0c91b4d2578f5bf Uav(s1+16)=MDEP Uav(s1+48)=MDEP Uav(s1+56)=MRT0 | 24028 list 0x21408dcbff0 dispatch 160x90x1 [compute f0c91b4d2578f5bf] | f0c91b4d2578f5bf:
+L163112 [MDEP     ] 24033 list 0x21408dcbff0 title barriers: texture 0x2180f312b80 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>DEPTH_STENCIL access UNORDERED_ACCESS>DEPTH_STENC
+L163155 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe2cd80 u11=-
+L163255 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe2c9a0 u11=-
+L163368 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe2c720 u11=-
+L163455 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe2c4a0 u11=-
+L163502 [MRT0     ] TGT      mesh=c5ffa556ab926155 PS=c4a269f4eeba3cac u10=0xe2c160 u11=-
+L163613 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe2bee0 u11=-
+L163729 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0xe2b960 u11=-
+L163830 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe2b660 u11=-
+L163907 [MDEP     ] 24156 list 0x21408dcbff0 title barriers: texture 0x2180f312b80 sub 4294967295+0 0+0 plane 0+0 sync DEPTH_STENCIL>ALL_SHADING access DEPTH_STENCIL_WRITE>SHADER_R
+L163921 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe2b3e0 u11=-
+L163978 [MDEP     ] CS=2cc4c197ee29e291 Srv(s1+8)=MDEP | 24166 list 0x21408dcbff0 dispatch 80x45x1 [compute 2cc4c197ee29e291] | 2cc4c197ee29e291: u
+L164050 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0xe2ad80 u11=-
+L164141 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe2a940 u11=-
+L164148 [MDEP     ] CS=7168dd781ca7efb9 Srv(s1+48)=MDEP | 24193 list 0x21408dcbff0 indirect kind 2 max 1 at 0x1686aff60 [compute 7168dd781ca7efb9] |
+L164233 [MDEP     ] CS=03e3e26783a5799b Srv(s1+40)=MDEP | 24208 list 0x21408dcbff0 indirect kind 2 max 1 at 0x1686aff60 [compute 03e3e26783a5799b] |
+L164234 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe2a640 u11=-
+L164344 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe2a2a0 u11=-
+L164430 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe2a0a0 u11=-
+L164518 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe29ca0 u11=-
+L164587 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe29a20 u11=-
+L164696 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe297a0 u11=-
+L164835 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe293a0 u11=-
+L164914 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe291a0 u11=-
+L165046 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe28be0 u11=-
+L165116 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe289e0 u11=-
+L165214 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0xe287e0 u11=-
+L165323 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe28400 u11=-
+L165451 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe28200 u11=-
+L165611 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe27f00 u11=-
+L165688 [MRT0     ] TGT SRV  vertex=ed734c953c0eac78 PS=443721b0c4395ab2 u10=- u11=-
+L165780 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe27640 u11=-
+L165888 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe273c0 u11=-
+L165985 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe27140 u11=-
+L166098 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe26da0 u11=-
+L166213 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe26ba0 u11=-
+L166313 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe268a0 u11=-
+L166402 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe26620 u11=-
+L166493 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe262a0 u11=-
+L166594 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe260a0 u11=-
+L166653 [MRT0     ] TGT      mesh=c5ffa556ab926155 PS=c4a269f4eeba3cac u10=0xe25ce0 u11=-
+L166709 [MRT0     ] TGT      mesh=c5ffa556ab926155 PS=c4a269f4eeba3cac u10=0xe25b00 u11=-
+L166716 [MDEP     ] 24587 list 0x21408dcbff0 title barriers: texture 0x2180f312b80 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>ALL_SHADING access SHADER_RESOURCE>UNORDERED_ACCE
+L166768 [MDEP     ] CS=bad01f53f53248e5 Uav(s1+40)=MDEP | 24594 list 0x21408dcbff0 dispatch 80x45x1 [compute bad01f53f53248e5] | bad01f53f53248e5: u
+L166769 [MRT0     ] TGT      mesh=87836f07b3b98e3d PS=cc6def9058a4bc0a u10=0xe258e0 u11=-
+L166813 [MDEP     ] 24600 list 0x21408dcbff0 title barriers: texture 0x2180f312b80 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>DEPTH_STENCIL access UNORDERED_ACCESS>DEPTH_STENC
+L166958 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe25660 u11=-
+L167006 [MRT0     ] TGT      mesh=38d7a05a71b688dd PS=5277115a95efdb8d u10=0xe25360 u11=-
+L167085 [MRT0     ] TGT      mesh=38d7a05a71b688dd PS=5277115a95efdb8d u10=0xe251c0 u11=-
+L167201 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe24f40 u11=-
+L167314 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe24cc0 u11=-
+L167393 [MRT0     ] TGT      mesh=c5ffa556ab926155 PS=c4a269f4eeba3cac u10=0xe24980 u11=-
+L167504 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe24700 u11=-
+L167606 [MRT0     ] TGT      mesh=649aa1b64998a5f2 PS=5630e9f88a7bf24d u10=0xe24460 u11=-
+L167735 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe241e0 u11=-
+L167907 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe23f60 u11=-
+L168035 [MRT0     ] TGT      mesh=87836f07b3b98e3d PS=cc6def9058a4bc0a u10=0xe23cc0 u11=-
+L168153 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe23a40 u11=-
+L168224 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe237c0 u11=-
+L168281 [MRT0     ] TGT      mesh=c5ffa556ab926155 PS=c4a269f4eeba3cac u10=0xe23480 u11=-
+L168340 [MRT0     ] TGT      mesh=c5ffa556ab926155 PS=c4a269f4eeba3cac u10=0xe232a0 u11=-
+L168387 [MRT0     ] TGT      mesh=38d7a05a71b688dd PS=5277115a95efdb8d u10=0xe230a0 u11=-
+L168424 [MRT0     ] TGT      mesh=38d7a05a71b688dd PS=5277115a95efdb8d u10=0xe22e20 u11=-
+L168556 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe229c0 u11=-
+L168657 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe227c0 u11=-
+L168770 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe225c0 u11=-
+L168901 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0xe223c0 u11=-
+L169034 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe21ca0 u11=-
+L169121 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0xe21aa0 u11=-
+L169234 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe217a0 u11=-
+L169378 [MRT0     ] TGT      mesh=04b9be3756e8f41c PS=1af4a50c7fb40c97 u10=0xe21520 u11=-
+L169457 [MRT0     ] CS=130d3d04172e5456 Srv(s1+96)=MRT0 | 25014 list 0x21408d2a690 indirect kind 2 max 1 at 0x16b6ff6c0 [compute 130d3d04172e5456] |
+L169525 [MRT0     ] TGT      mesh=04b9be3756e8f41c PS=1af4a50c7fb40c97 u10=0xe21320 u11=-
+L169660 [MRT0     ] TGT      mesh=649aa1b64998a5f2 PS=5630e9f88a7bf24d u10=0xe21080 u11=-
+L169718 [MRT0     ] TGT      mesh=c5ffa556ab926155 PS=c4a269f4eeba3cac u10=0xe20d40 u11=-
+L169832 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe20ac0 u11=-
+L169955 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe20840 u11=-
+L170026 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe20720 u11=-
+L170129 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0xe204a0 u11=-
+L170246 [MRT0     ] TGT      mesh=04b9be3756e8f41c PS=1af4a50c7fb40c97 u10=0xe20220 u11=-
+L170332 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x25bff40 u11=-
+L170451 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x25bfe20 u11=-
+L170552 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x25bfba0 u11=-
+L170637 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x25bfa80 u11=-
+L170735 [MRT0     ] TGT      mesh=8678d3f43fd2b498 PS=b37565055f2f7d3b u10=0x25bf800 u11=-
+L170836 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x25bf580 u11=-
+L170863 [MRT0     ] 25225 list 0x21408d2a690 title barriers: texture 0x218145e7240 sub 4294967295+0 0+0 plane 0+0 sync RENDER_TARGET>ALL_SHADING access RENDER_TARGET>SHADER_RESOURC
+L170944 [MRT0     ] TGT SRV  vertex=24abbd85477b8da6 PS=2de553a08b3f5873 u10=0x1 u11=0x0
+L170955 [MRT0     ] TGT      mesh=8678d3f43fd2b498 PS=b37565055f2f7d3b u10=0x25bf300 u11=-
+L170991 [MRT0     ] TGT SRV  vertex=24abbd85477b8da6 PS=c706ecc8ef573459 u10=0x1 u11=0x1
+L171020 [MRT0     ] TGT SRV  vertex=24abbd85477b8da6 PS=49adec105943fef3 u10=0x1 u11=0x0
+L171041 [MRT0     ] TGT      mesh=8678d3f43fd2b498 PS=b37565055f2f7d3b u10=0x25bf1e0 u11=-
+L171057 [MRT0     ] TGT SRV  vertex=24abbd85477b8da6 PS=4536a8bd77616602 u10=0x1 u11=0x1
+L171129 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x25bef60 u11=-
+L171215 [MRT0     ] TGT      mesh=7f5b9f2086a43c01 PS=913193ef9fec8415 u10=0x25bece0 u11=-
+L171335 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x25bea60 u11=-
+L171426 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x25be7e0 u11=-
+L171508 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x25be560 u11=-
+L171597 [MRT0     ] TGT      mesh=649aa1b64998a5f2 PS=5630e9f88a7bf24d u10=0x25be2c0 u11=-
+L171682 [MRT0     ] TGT SRV  vertex=ed734c953c0eac78 PS=1fc275e1f758fde5 u10=- u11=-
+L171798 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x25bda40 u11=-
+L171908 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x25bd7c0 u11=-
+L172060 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x25bd540 u11=-
+L172173 [MRT0     ] TGT      mesh=674baed2c9ef9873 PS=86077023d6c1ec62 u10=0x25bd300 u11=-
+L172308 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x25bd080 u11=-
+L172391 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x25bce00 u11=-
+L172473 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x25bcb80 u11=-
+L172598 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x25bc900 u11=-
+L172720 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x25bc680 u11=-
+L172834 [MRT0     ] TGT      mesh=8678d3f43fd2b498 PS=b37565055f2f7d3b u10=0x25bc400 u11=-
+L172899 [MRT0     ] TGT      mesh=c5ffa556ab926155 PS=c4a269f4eeba3cac u10=0x25bc0c0 u11=-
+L173056 [MRT0     ] TGT      mesh=649aa1b64998a5f2 PS=5630e9f88a7bf24d u10=0x25bbe20 u11=-
+L173189 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x25bbba0 u11=-
+L173343 [MRT0     ] TGT      mesh=a56a584996afb040 PS=5630e9f88a7bf24d u10=0x25bb900 u11=-
+L173467 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x25bb680 u11=-
+L173541 [MRT0     ] TGT SRV  vertex=ed734c953c0eac78 PS=443721b0c4395ab2 u10=- u11=-
+L173666 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x25bae40 u11=-
+L173810 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x25babc0 u11=-
+L173904 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x25ba9c0 u11=-
+L173949 [MRT0     ] TGT SRV  vertex=ed734c953c0eac78 PS=f1406e86aae17e7e u10=- u11=-
+L174021 [MRT0     ] TGT      mesh=87836f07b3b98e3d PS=cc6def9058a4bc0a u10=0x25ba1a0 u11=-
+L174068 [MRT0     ] TGT SRV  vertex=ed734c953c0eac78 PS=443721b0c4395ab2 u10=- u11=-
+L174190 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x25b99c0 u11=-
+L174224 [MRT0     ] TGT      mesh=c5ffa556ab926155 PS=c4a269f4eeba3cac u10=0x25b9680 u11=-
+L174271 [MRT0     ] TGT SRV  vertex=ed734c953c0eac78 PS=f1406e86aae17e7e u10=- u11=-
+L174342 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x25b8ec0 u11=-
+L174348 [MRT0     ] CS=2da4beb386509b77 Srv(s1+8)=MRT0 | 25727 list 0x21408d64270 dispatch 40x23x1 [compute 2da4beb386509b77] | 2da4beb386509b77: u
+L174859 [MRT0     ] 25837 list 0x21408cc4220 title barriers: texture 0x217cb0e1ef0 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>RENDER_TARGET access SHADER_RESOURCE>RENDER_TARGE
+L174954 [MRT0     ] )] u5=0x101f420 [heap 528289: null] tables ["c89f7bd38af4f529 Sampler s1+0: ImmediateSampler", "c89f7bd38af4f529 Sampler s6+0: ImmediateSampler", "c89f7bd38af4f
+L174955 [MRT0     ] TGT      mesh=97356b4fcf9fbb3f PS=139ebdf08050bc7c u10=0x187e7e0 u11=-
+L175096 [MRT0     ] TGT      mesh=8883852463c3c70d PS=9ff3db5ab8609686 u10=0x187dda0 u11=-
+L175255 [MRT0     ] TGT      mesh=8883852463c3c70d PS=9ff3db5ab8609686 u10=0x187dba0 u11=-
+L175374 [MRT0     ] TGT      mesh=8883852463c3c70d PS=9ff3db5ab8609686 u10=0x187d7a0 u11=-
+L175460 [MRT0     ] TGT      mesh=8883852463c3c70d PS=9ff3db5ab8609686 u10=0x187d5a0 u11=-
+L175545 [MRT0     ] TGT      mesh=8883852463c3c70d PS=9ff3db5ab8609686 u10=0x187cda0 u11=-
+L175613 [MRT0     ] TGT      mesh=8883852463c3c70d PS=9ff3db5ab8609686 u10=0x187cba0 u11=-
+L175688 [MRT0     ] TGT      mesh=43c92378a1d4222d PS=c720c39d47924869 u10=0x187c8a0 u11=-
+L175809 [MRT0     ] TGT      mesh=43c92378a1d4222d PS=c720c39d47924869 u10=0x187c6a0 u11=-
+L175860 [MRT0     ] 26024 list 0x21408c541e0 title barriers: texture 0x217fc40ee90 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>ALL_SHADING access UNORDERED_ACCESS>SHADER_RESOUR
+L175903 [MRT0     ] )] u5=0x101de00 [heap 528112: null] u6=0x0 [heap 0: Shader(0, Some([42, 2, 5768, 0, 0, 0, 0, 0, 0, 0]))] tables ["731a39171b568298 Sampler s2+0: ImmediateSample
+L175915 [MRT0     ] TGT      mesh=97356b4fcf9fbb3f PS=139ebdf08050bc7c u10=0x187c420 u11=-
+L175944 [MRT0     ] 26042 list 0x21408ddd3a0 title barriers: texture 0x217cb0e1ef0 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>ALL_SHADING access UNORDERED_ACCESS>SHADER_RESOUR
+L176036 [MRT0     ] TGT      mesh=97356b4fcf9fbb3f PS=139ebdf08050bc7c u10=0x187c1a0 u11=-
+L176043 [MRT0     ] SRV      vertex=96c9731667f957ab PS=6800ca4531a415e8 u10=- u11=-
+L176308 [MRT0     ] TGT      mesh=43c92378a1d4222d PS=c720c39d47924869 u10=0x187bf20 u11=-
+L176418 [MRT0     ] TGT      mesh=eaf10cec1f79b330 PS=27f6a504dd2c1b36 u10=0x187bca0 u11=-
+L176530 [MRT0     ] 26149 list 0x21408ddd3a0 title barriers: texture 0x217fc40f830 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>ALL_SHADING access UNORDERED_ACCESS>SHADER_RESOUR
+L176542 [MRT0     ] TGT      mesh=97356b4fcf9fbb3f PS=139ebdf08050bc7c u10=0x187ba20 u11=-
+L176605 [MRT0     ] TGT      vertex=e732a8b4bea4c0dd PS=456f02b52910aabc u10=- u11=-
+L176638 [MRT0     ] 26166 list 0x21408ddd3a0 title barriers: texture 0x217cb0e1ef0 sub 4294967295+0 0+0 plane 0+0 sync RENDER_TARGET>ALL_SHADING access RENDER_TARGET>SHADER_RESOURC
+L176692 [MRT0     ] TGT      mesh=97356b4fcf9fbb3f PS=139ebdf08050bc7c u10=0x187b820 u11=-
+L176789 [MRT0     ] TGT      mesh=97356b4fcf9fbb3f PS=139ebdf08050bc7c u10=0x187b620 u11=-
+L176930 [MRT0     ] TGT      mesh=97356b4fcf9fbb3f PS=139ebdf08050bc7c u10=0x187b3a0 u11=-
+L177020 [MRT0     ] TGT      mesh=97356b4fcf9fbb3f PS=139ebdf08050bc7c u10=0x187b1a0 u11=-
+L177164 [MDEP     ] 26270 list 0x21408c687b0 title barriers: buffer 0x2180d346bf0 sync ALL_SHADING>ALL_SHADING access UNORDERED_ACCESS>SHADER_RESOURCE; buffer 0x218118b09a0 sync AL
+L177271 [MRT0     ] TGT      mesh=c5ffa556ab926155 PS=c4a269f4eeba3cac u10=0x187a7e0 u11=-
+L177304 [MRT0     ] TGT      mesh=c5ffa556ab926155 PS=c4a269f4eeba3cac u10=0x187a600 u11=-
+L177402 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x187a380 u11=-
+L177526 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x187a100 u11=-
+L177586 [MRT0     ] TGT      mesh=8678d3f43fd2b498 PS=b37565055f2f7d3b u10=0x1879e80 u11=-
+L177693 [MRT0     ] TGT      mesh=a56a584996afb040 PS=5630e9f88a7bf24d u10=0x1879be0 u11=-
+L177805 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x1879960 u11=-
+L177950 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x18796e0 u11=-
+L178050 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x1879460 u11=-
+L178122 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x18791e0 u11=-
+L178188 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x18790c0 u11=-
+L178247 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x1878fa0 u11=-
+L178350 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x1878d20 u11=-
+L178413 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x1878aa0 u11=-
+L178480 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x1878820 u11=-
+L178623 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x18785a0 u11=-
+L178676 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x1878320 u11=-
+L178776 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x18780a0 u11=-
+L178874 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x1877e20 u11=-
+L178978 [MRT0     ] TGT      mesh=a26422c01dcf5612 PS=6a3a8d3fe52b4eab u10=0x1877a00 u11=-
+L179012 [MRT0     ] TGT SRV  vertex=ed734c953c0eac78 PS=08b139450415cc8f u10=- u11=-
+L179026 [MRT0     ] TGT SRV  vertex=ed734c953c0eac78 PS=08b139450415cc8f u10=- u11=-
+L179058 [MRT0     ] TGT SRV  vertex=ed734c953c0eac78 PS=08b139450415cc8f u10=- u11=-
+L179135 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x18765a0 u11=-
+L179212 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x18762a0 u11=-
+L179312 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0x1875cc0 u11=-
+L179399 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0x18756c0 u11=-
+L179495 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0x1875140 u11=-
+L179604 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x1874b60 u11=-
+L179694 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0x1874960 u11=-
+L179771 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x1874600 u11=-
+L179863 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x18741a0 u11=-
+L179944 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0x1873c60 u11=-
+L180015 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x1873900 u11=-
+L180088 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0x18733c0 u11=-
+L180166 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x1873060 u11=-
+L180191 [MRT0     ] TGT SRV  vertex=ed734c953c0eac78 PS=443721b0c4395ab2 u10=- u11=-
+L180280 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x18723e0 u11=-
+L180347 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x18721e0 u11=-
+L180428 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0x1871fe0 u11=-
+L180520 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x18718e0 u11=-
+L180596 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x18716e0 u11=-
+L180661 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0x18714e0 u11=-
+L180771 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x1870de0 u11=-
+L180876 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x1870be0 u11=-
+L180982 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0x18709e0 u11=-
+L181074 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x18702e0 u11=-
+L181173 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x18700e0 u11=-
+L181265 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0x186fee0 u11=-
+L181352 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x186faa0 u11=-
+L181493 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x186f820 u11=-
+L181563 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x186f620 u11=-
+L181651 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x186f3a0 u11=-
+L181756 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x186f1a0 u11=-
+L181820 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0x186ed40 u11=-
+L181894 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x186ea40 u11=-
+L182002 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x186e7c0 u11=-
+L182086 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0x186e180 u11=-
+L182162 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0x186d980 u11=-
+L182252 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0x186d4c0 u11=-
+L182320 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0x186ce60 u11=-
+L182408 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x186cb00 u11=-
+L182497 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0x186c480 u11=-
+L182562 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0x186bd60 u11=-
+L182579 [MRT0     ] TGT SRV  vertex=ed734c953c0eac78 PS=443721b0c4395ab2 u10=- u11=-
+L182619 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x186b440 u11=-
+L182632 [MRT0     ] TGT SRV  vertex=ed734c953c0eac78 PS=443721b0c4395ab2 u10=- u11=-
+L182683 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x186ab40 u11=-
+L182700 [MRT0     ] TGT      mesh=c5ffa556ab926155 PS=c4a269f4eeba3cac u10=0x186a800 u11=-
+L182782 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x186a580 u11=-
+L182886 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x186a300 u11=-
+L182987 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x186a100 u11=-
+L183070 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x1869ae0 u11=-
+L183143 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0x18698e0 u11=-
+L183237 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x1869500 u11=-
+L183319 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x1869200 u11=-
+L183383 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x1868f80 u11=-
+L183475 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x1868d00 u11=-
+L183538 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x1868a80 u11=-
+L183622 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x18686a0 u11=-
+L183690 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x1868420 u11=-
+L183811 [MDEP     ] CS=2dc364df5d3278b8 Srv(s1+64)=MDEP | 27510 list 0x21408d6f1e0 indirect kind 2 max 1 at 0x165b2ffc0 [compute 2dc364df5d3278b8] |
+L183812 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x18681a0 u11=-
+L183843 [MDEP     ] CS=940c2635dc1312f4 Srv(s1+64)=MDEP | 27516 list 0x21408d6f1e0 indirect kind 2 max 1 at 0x165b2ffe0 [compute 940c2635dc1312f4] |
+L183844 [MRT0     ] TGT      mesh=c5ffa556ab926155 PS=c4a269f4eeba3cac u10=0x1867e60 u11=-
+L183910 [MDEP     ] CS=34fb51b8a0312e82 Srv(s1+64)=MDEP | 27530 list 0x21408d6f1e0 dispatch 160x180x1 [compute 34fb51b8a0312e82] | 34fb51b8a0312e82:
+L183944 [MDEP     ] CS=63381c3250b287fa Srv(s1+40)=MDEP | 27537 list 0x21408cc5b30 indirect kind 2 max 1 at 0x16b90fec0 [compute 63381c3250b287fa] |
+L183946 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x1867be0 u11=-
+L183962 [MDEP     ] CS=ff6fdf23ce0b9048 Srv(s1+40)=MDEP | 27541 list 0x21408cc5b30 indirect kind 2 max 1 at 0x16b90fee0 [compute ff6fdf23ce0b9048] |
+L183991 [MDEP     ] CS=71883e40620a567a Srv(s1+56)=MDEP | 27549 list 0x21408cc5b30 indirect kind 2 max 1 at 0x1686aff20 [compute 71883e40620a567a] |
+L183992 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0x1867660 u11=-
+L184035 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x1867360 u11=-
+L184049 [MDEP     ] CS=dce085c07b9414b6 Srv(s1+24)=MDEP | 27560 list 0x21408cc5b30 indirect kind 2 max 1 at 0x16b90ffe0 [compute dce085c07b9414b6] |
+L184062 [MDEP     ] CS=6fad2980c2774c90 Srv(s1+24)=MDEP | 27564 list 0x21408cc5b30 indirect kind 2 max 1 at 0x16b90ffe0 [compute 6fad2980c2774c90] |
+L184092 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x18670e0 u11=-
+L184124 [MDEP     ]          vertex=81749e9de9a48b7b PS=a09dcf112c9345a7 u10=0x1 u11=-
+L184143 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0x1866a80 u11=-
+L184238 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x1866640 u11=-
+L184300 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x1866340 u11=-
+L184366 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x1865fa0 u11=-
+L184457 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x1865da0 u11=-
+L184530 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x18659a0 u11=-
+L184536 [MRT0+MDEP] 27651 list 0x21408d7ba60 title barriers: texture 0x2181abcd620 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>ALL_SHADING access UNORDERED_ACCESS>SHADER_RESOUR
+L184592 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=1cd9bc634417a981 u10=0x0 u11=0x1
+L184603 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x1865720 u11=-
+L184617 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=48e74d16cbfa45e3 u10=0x0 u11=0x2
+L184638 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=a2f4056b21115d43 u10=0x1e u11=-
+L184665 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=d36c1d9b2c71eb0e u10=0x1e u11=-
+L184678 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x18654a0 u11=-
+L184684 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=6118bc6caf96212f u10=0x3c u11=-
+L184713 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=318677e7a4d285a0 u10=0x3c u11=-
+L184734 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=d45b2b89640bf050 u10=0x1 u11=0x1
+L184745 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=64952657564ac80b u10=0x1 u11=0x2
+L184746 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x18650a0 u11=-
+L184768 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=aad45a3abf2dd14e u10=0x1f u11=-
+L184791 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=f9ee29866711515f u10=0x1f u11=-
+L184804 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x1864ea0 u11=-
+L184810 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=92b0b849091e5555 u10=0x3d u11=-
+L184831 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=aad19532d7780c6c u10=0x3d u11=-
+L184850 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=e9dc7a3acfe9caae u10=0x2 u11=0x1
+L184869 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=b9bc79bfd0277e66 u10=0x2 u11=0x2
+L184870 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=ba7e8d0c6d4fe972 u10=0x20 u11=0x1
+L184891 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x18648e0 u11=-
+L184897 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=2b4c23611363ca49 u10=0x20 u11=0x2
+L184922 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=a243de59b2d011e6 u10=0x3e u11=-
+L184946 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=19a0f73f65b212da u10=0x3e u11=-
+L184949 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x18646e0 u11=-
+L184973 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=c486b5b0998694d8 u10=0x3 u11=0x1
+L184984 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=5681f3efec027bb3 u10=0x3 u11=0x2
+L185001 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=c8c9598f8c4da0f7 u10=0x21 u11=0x1
+L185022 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=657fde7e6b7c5022 u10=0x21 u11=0x2
+L185041 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0x18644e0 u11=-
+L185047 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=995ba081f7e2b0cd u10=0x3f u11=-
+L185066 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=ea9a83af99e236cf u10=0x3f u11=-
+L185089 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=1b14318ca02eeada u10=0x4 u11=0x1
+L185090 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x1864100 u11=-
+L185114 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=612df2975f0911b8 u10=0x4 u11=0x2
+L185121 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=9f4fb3cfc4b1ade5 u10=0x22 u11=-
+L185134 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=926aa2a378c45939 u10=0x22 u11=-
+L185137 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=3e7b4f542f8df12c u10=0x40 u11=0x1
+L185138 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x1863f00 u11=-
+L185152 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=300260edd2874f2d u10=0x40 u11=0x2
+L185153 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=a9a0b814cd938ec0 u10=0x5 u11=0x1
+L185154 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=1702071f810bed34 u10=0x5 u11=0x2
+L185165 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=05a8a301c0003780 u10=0x23 u11=0x1
+L185166 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=3be5dacd1837226a u10=0x23 u11=0x2
+L185173 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=0d95a0ceb34fc6f1 u10=0x41 u11=0x1
+L185192 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=ab5a4fcfd3397eff u10=0x41 u11=0x2
+L185193 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=e5a6ec7657990b89 u10=0x6 u11=0x1
+L185194 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x1863c00 u11=-
+L185200 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=a944b2f732760372 u10=0x6 u11=0x2
+L185211 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=8be3f98f633e3561 u10=0x24 u11=0x1
+L185228 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=6714207ed48b0464 u10=0x24 u11=0x2
+L185237 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=6992feba843e3b84 u10=0x42 u11=0x1
+L185238 [MRT0     ] TGT SRV  vertex=ed734c953c0eac78 PS=443721b0c4395ab2 u10=- u11=-
+L185249 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=a526d35fb055216b u10=0x42 u11=0x2
+L185256 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=78a7a69c077ecfdc u10=0x7 u11=0x1
+L185267 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=21e71a8255a23fba u10=0x7 u11=0x2
+L185276 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=2891d4c723a11554 u10=0x25 u11=0x1
+L185277 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=04fd420176be05c1 u10=0x25 u11=0x2
+L185278 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x1863340 u11=-
+L185294 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=960a7c706257ea0b u10=0x43 u11=0x1
+L185311 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=b3cee404a0434d80 u10=0x43 u11=0x2
+L185340 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=a4d6fe2c1450281b u10=0x8 u11=0x1
+L185361 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=8dc057ff021fc7f1 u10=0x8 u11=0x2
+L185362 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x18630c0 u11=-
+L185384 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=fd940a43c740ed46 u10=0x26 u11=0x1
+L185405 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=c01891759d6c4f2f u10=0x26 u11=0x2
+L185424 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=c3b4b08090e25acf u10=0x44 u11=0x1
+L185435 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=05e66d0be49e027a u10=0x44 u11=0x2
+L185446 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x1862e40 u11=-
+L185462 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=017e20bf5d2a2258 u10=0x9 u11=0x1
+L185479 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=6779f6d8f122374e u10=0x9 u11=0x2
+L185514 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=d75041520a656dbf u10=0x27 u11=0x1
+L185525 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=5911a3b7090199fb u10=0x27 u11=0x2
+L185534 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x1862aa0 u11=-
+L185550 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=fccd4ff79c0c664d u10=0x45 u11=0x1
+L185561 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=3e8ad5988701d3f6 u10=0x45 u11=0x2
+L185578 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=be640574342f9145 u10=0xa u11=0x1
+L185597 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=c78c88091754e7c2 u10=0xa u11=0x2
+L185608 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x18628a0 u11=-
+L185622 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=ebc77e1cefd43d5f u10=0x28 u11=0x1
+L185639 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=9d611ede930e5962 u10=0x28 u11=0x2
+L185660 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=839a71b2ae1ed3cc u10=0x46 u11=0x1
+L185679 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=edb2f543cc59a381 u10=0x46 u11=0x2
+L185690 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x18625a0 u11=-
+L185704 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=47072c7c53d05ebc u10=0xb u11=-
+L185727 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=98c5128c42d140fe u10=0xb u11=-
+L185746 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=0ee1af2a410b17d8 u10=0x29 u11=0x1
+L185765 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=a054e7d60e882066 u10=0x29 u11=0x2
+L185766 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x1862320 u11=-
+L185782 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=15a5b58a3a22df2a u10=0x47 u11=0x1
+L185803 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=5c328c66aebf35c2 u10=0x47 u11=0x2
+L185828 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=823fb4575dcee101 u10=0xc u11=0x1
+L185839 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=2b12548ea9a26733 u10=0xc u11=0x2
+L185840 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=fd7e2d86959f135e u10=0x2a u11=0x1
+L185851 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x1861fa0 u11=-
+L185867 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=23833b143a9df9a1 u10=0x2a u11=0x2
+L185886 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=3406fa59069f6845 u10=0x48 u11=0x1
+L185888 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=c9fd5909b862647c u10=0x48 u11=0x2
+L185917 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=01999631eaafe981 u10=0x1d u11=0x1
+L185928 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x1861da0 u11=-
+L185940 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=e3bcc5316b65b7b0 u10=0x1d u11=0x2
+L185969 [MRT0     ] TGT      mesh=c5ffa556ab926155 PS=c4a269f4eeba3cac u10=0x18619e0 u11=-
+L185975 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=2c062bc42807dc97 u10=0x3b u11=-
+L186002 [MRT0     ] TGT      mesh=c5ffa556ab926155 PS=c4a269f4eeba3cac u10=0x1861800 u11=-
+L186018 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=7fb750dd116507fe u10=0x3b u11=-
+L186039 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=a836ba3bd6a5b237 u10=0x59 u11=0x1
+L186056 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=60b227610d3c32bc u10=0x59 u11=0x2
+L186078 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=509c6f5687ee4a8a u10=0xd u11=0x1
+L186079 [MRT0     ] TGT      mesh=87836f07b3b98e3d PS=cc6def9058a4bc0a u10=0x18615e0 u11=-
+L186103 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=611b6752059e35b4 u10=0xd u11=0x2
+L186104 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=f58238fa543d5ce3 u10=0x2b u11=0x1
+L186115 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=0add77586f25189d u10=0x2b u11=0x2
+L186126 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=eb4f145a7e0568ee u10=0x49 u11=0x1
+L186137 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=56547b837d9925bd u10=0x49 u11=0x2
+L186138 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=801757b6b310456b u10=0xe u11=-
+L186155 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=bd8c9aae0855b150 u10=0xe u11=-
+L186159 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x1861360 u11=-
+L186165 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=ecdb5b426197607e u10=0x2c u11=0x1
+L186176 [MRT0     ] TGT      mesh=38d7a05a71b688dd PS=5277115a95efdb8d u10=0x1861060 u11=-
+L186182 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=c0a91bf2b86b59ba u10=0x2c u11=0x2
+L186183 [MRT0     ] TGT      mesh=38d7a05a71b688dd PS=5277115a95efdb8d u10=0x1860ec0 u11=-
+L186199 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=56f461b68c70d514 u10=0x4a u11=0x1
+L186208 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=652059bbff01b947 u10=0x4a u11=0x2
+L186215 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=b83c0eb36755cd84 u10=0xf u11=0x1
+L186222 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=92ef2381790a1276 u10=0xf u11=0x2
+L186234 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=80879448645a5770 u10=0x2d u11=0x1
+L186235 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x1860c40 u11=-
+L186241 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=71fd409891c40b7a u10=0x2d u11=0x2
+L186260 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=28c70aed49666625 u10=0x4b u11=0x1
+L186261 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=9ea0bbe23e1d1aad u10=0x4b u11=0x2
+L186272 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=f7856b17a664eb79 u10=0x10 u11=-
+L186281 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=4208aa08680e120d u10=0x10 u11=-
+L186284 [MRT0     ] 27950 list 0x21408be2890 title barriers: texture 0x217af2a7230 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>ALL_SHADING access UNORDERED_ACCESS>SHADER_RESOUR
+L186285 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x18609c0 u11=-
+L186293 [MRT0     ] )] u5=0x131a1a0 tables ["4e65e4280be47b4b Sampler s2+0: ImmediateSampler", "4e65e4280be47b4b Cbv s0+808: Constant(0x182f3e280, 3424) [0.0, 0.0, 0.0, 0.0]", "4e6
+L186294 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=20ff9e83842556e7 u10=0x2e u11=0x1
+L186303 [MRT0     ] TGT      mesh=c5ffa556ab926155 PS=c4a269f4eeba3cac u10=0x1860680 u11=-
+L186310 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=78f880b15bdf527c u10=0x2e u11=0x2
+L186335 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=c268a62e75a6e6cd u10=0x4c u11=0x1
+L186356 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=af2eb4e9bca12fb6 u10=0x4c u11=0x2
+L186360 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x1860400 u11=-
+L186395 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=b2b24814c181f319 u10=0x11 u11=0x1
+L186409 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=7b53bfb908e600dc u10=0x11 u11=0x2
+L186423 [MRT0     ] TGT      mesh=649aa1b64998a5f2 PS=5630e9f88a7bf24d u10=0x1860160 u11=-
+L186438 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=bc2a04b36a530fb6 u10=0x2f u11=0x1
+L186462 [MRT0     ] 27987 list 0x21408be2890 title barriers: texture 0x218145e7160 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>ALL_SHADING access UNORDERED_ACCESS>SHADER_RESOUR
+L186463 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=5c0525c0cfb49a4c u10=0x2f u11=0x2
+L186482 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23bfe60 u11=-
+L186488 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=8efefcb585ea794b u10=0x4d u11=0x1
+L186511 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=d1bab293b9855d7a u10=0x4d u11=0x2
+L186531 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=eb85ee57dc64978f u10=0x12 u11=0x1
+L186543 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23bfbe0 u11=-
+L186569 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=e719b4c6e4da60b5 u10=0x12 u11=0x2
+L186590 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=0296ce709dc01870 u10=0x30 u11=0x1
+L186604 [MRT0     ] TGT      mesh=87836f07b3b98e3d PS=cc6def9058a4bc0a u10=0x23bf940 u11=-
+L186621 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=9c51ec9ad7c1e018 u10=0x30 u11=0x2
+L186632 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=e3c5c6e1a15f4cd2 u10=0x4e u11=0x1
+L186645 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=5af770c45604f8ce u10=0x4e u11=0x2
+L186647 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23bf6c0 u11=-
+L186654 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=677ea27c05f1a634 u10=0x13 u11=-
+L186676 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=5a53c4e2b9144bea u10=0x13 u11=-
+L186682 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=a9dca1630af9a7e2 u10=0x31 u11=0x1
+L186686 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=1dfc591be994933e u10=0x31 u11=0x2
+L186691 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=bb126ca8a9cffa15 u10=0x4f u11=0x1
+L186703 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=c54460b5beb4c89e u10=0x4f u11=0x2
+L186715 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23bf440 u11=-
+L186721 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=95088e9dd85295fd u10=0x14 u11=-
+L186735 [MRT0     ] TGT      mesh=c5ffa556ab926155 PS=c4a269f4eeba3cac u10=0x23bf100 u11=-
+L186741 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=9ae1a9dbf3fb93b7 u10=0x14 u11=-
+L186755 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=40bb538794d42890 u10=0x32 u11=0x1
+L186756 [MRT0     ] TGT      mesh=c5ffa556ab926155 PS=c4a269f4eeba3cac u10=0x23bef20 u11=-
+L186783 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=e96f7139032f8f5d u10=0x32 u11=0x2
+L186795 [MRT0     ] TGT      mesh=38d7a05a71b688dd PS=5277115a95efdb8d u10=0x23bed20 u11=-
+L186811 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=7359cd38fb6f4e5f u10=0x50 u11=0x1
+L186823 [MRT0     ] TGT      mesh=38d7a05a71b688dd PS=5277115a95efdb8d u10=0x23beaa0 u11=-
+L186840 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=bf18e2718c0d440e u10=0x50 u11=0x2
+L186864 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=c18de7d104e56b65 u10=0x15 u11=-
+L186886 [MRT0+MDEP] TGT      vertex=25ebc92075b62822 PS=4f09104daf5ba5ca u10=0x15 u11=-
+L186903 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=a9e081652a1aef19 u10=0x33 u11=0x1
+L186904 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x23be5c0 u11=-
+L186923 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=7f1732ffa6159eb1 u10=0x33 u11=0x2
+L186944 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=de68993bba6ad983 u10=0x51 u11=0x1
+L186949 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=5d6f22410f5949b7 u10=0x51 u11=0x2
+L186950 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x23be3c0 u11=-
+L186970 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=f51f10b884794568 u10=0x16 u11=0x1
+L186982 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=54d209e7e321ba05 u10=0x16 u11=0x2
+L186985 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=dc17f8b88d0e48a4 u10=0x34 u11=0x1
+L187000 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=e6f7b6d9e22cd324 u10=0x34 u11=0x2
+L187014 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x23be1c0 u11=-
+L187029 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=1cfc0a2558857e87 u10=0x52 u11=0x1
+L187053 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=1fa497691eb7c266 u10=0x52 u11=0x2
+L187077 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=785ec243988600c6 u10=0x17 u11=0x1
+L187092 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0x23bdfc0 u11=-
+L187108 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=2c8d50980febb198 u10=0x17 u11=0x2
+L187130 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=112608299bba6140 u10=0x35 u11=0x1
+L187132 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=84b8a5a6f75d51ab u10=0x35 u11=0x2
+L187145 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=c37f4bac82b9a6a2 u10=0x53 u11=0x1
+L187160 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=a85222eff5bb9244 u10=0x53 u11=0x2
+L187165 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x23bd8a0 u11=-
+L187171 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=ebe3cfbb7f589b5a u10=0x18 u11=0x1
+L187194 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=2df9f97cd6586068 u10=0x18 u11=0x2
+L187209 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=19fa793c58887164 u10=0x36 u11=0x1
+L187214 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=76c4122122312996 u10=0x36 u11=0x2
+L187219 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x23bd6a0 u11=-
+L187236 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=dbbaadd28af3826d u10=0x54 u11=0x1
+L187261 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=0d17116cce6cd5e3 u10=0x54 u11=0x2
+L187281 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=68f05ab862676b0d u10=0x19 u11=0x1
+L187296 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=81e89c94c362212c u10=0x19 u11=0x2
+L187297 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23bd3a0 u11=-
+L187348 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=252d7d1918382b30 u10=0x37 u11=0x1
+L187350 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=91c9a0113a71a427 u10=0x37 u11=0x2
+L187365 [MRT0     ] TGT      mesh=04b9be3756e8f41c PS=1af4a50c7fb40c97 u10=0x23bd120 u11=-
+L187371 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=911d7fc4b8c8a0f2 u10=0x55 u11=0x1
+L187396 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=e976a8bdc0d7f6a6 u10=0x55 u11=0x2
+L187408 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=60aa3af524b8e3d4 u10=0x1a u11=0x1
+L187420 [MRT0     ] TGT      mesh=04b9be3756e8f41c PS=1af4a50c7fb40c97 u10=0x23bcf20 u11=-
+L187446 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=7e39ed4b99383eeb u10=0x1a u11=0x2
+L187479 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=ae6cafce2e785964 u10=0x38 u11=0x1
+L187511 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=6f6b8d4baad18e0c u10=0x38 u11=0x2
+L187523 [MRT0     ] TGT      mesh=649aa1b64998a5f2 PS=5630e9f88a7bf24d u10=0x23bcc80 u11=-
+L187542 [MRT0     ] TGT      mesh=c5ffa556ab926155 PS=c4a269f4eeba3cac u10=0x23bc940 u11=-
+L187549 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=2374acfc10e2856d u10=0x56 u11=0x1
+L187571 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=fd9018fe65219125 u10=0x56 u11=0x2
+L187595 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=a36c8b6617d1f517 u10=0x1b u11=0x1
+L187609 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23bc6c0 u11=-
+L187615 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=8e7bd6d0b2ecdc6f u10=0x1b u11=0x2
+L187624 [MRT0     ] CS=348e1e8c414c7eca Uav(s1+72)=MRT0 | 28250 list 0x21408c60a60 dispatch 160x90x1 [compute 348e1e8c414c7eca] | 348e1e8c414c7eca:
+L187646 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=49e779574d6106dd u10=0x39 u11=0x1
+L187647 [MRT0     ] 28255 list 0x21408c60a60 title barriers: texture 0x217cb0e1ef0 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>RENDER_TARGET access UNORDERED_ACCESS>RENDER_TARG
+L187659 [MRT0+MDEP] TGT SRV  vertex=1d7b30217b395cd8 PS=c27a93c925d7e8ae u10=0x39 u11=0x2
+L187660 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23bc440 u11=-
+L187684 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=ea322c5300aa2796 u10=0x57 u11=0x1
+L187695 [MRT0+MDEP] TGT SRV  vertex=72c739b61097456d PS=2e51149d58cc6777 u10=0x57 u11=0x2
+L187716 [MRT0     ] TGT SRV  vertex=d91fdb5004fdadf1 PS=3ae25b11290cadde u10=- u11=-
+L187717 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=0e44bcc54eaebe5f u10=0x1c u11=0x1
+L187736 [MRT0+MDEP] TGT SRV  vertex=25ebc92075b62822 PS=cfa481f13ee33032 u10=0x1c u11=0x2
+L187747 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23bc320 u11=-
+L187763 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=0aabf9978d6c1976 u10=0x3a u11=-
+L187766 [MRT0     ] TGT SRV  vertex=67af147c69986fd1 PS=758649b5598455c8 u10=- u11=-
+L187767 [MRT0+MDEP] TGT      vertex=1d7b30217b395cd8 PS=5257b845b0f23ebc u10=0x3a u11=-
+L187778 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=cf56badd6a32cc9d u10=0x58 u11=-
+L187791 [MRT0+MDEP] TGT      vertex=72c739b61097456d PS=70f21bca39f8ad66 u10=0x58 u11=-
+L187794 [MRT0     ] 28282 list 0x21408d7ba60 title barriers: texture 0x217cb0e1ef0 sub 4294967295+0 0+0 plane 0+0 sync RENDER_TARGET>ALL_SHADING access RENDER_TARGET>UNORDERED_ACCE
+L187811 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23bc0a0 u11=-
+L187817 [MRT0     ] TGT SRV  vertex=6e750a37b1da6949 PS=d7b97830ede61511 u10=- u11=-
+L187873 [MRT0     ] TGT      mesh=04b9be3756e8f41c PS=1af4a50c7fb40c97 u10=0x23bbe20 u11=-
+L187923 [MRT0+MDEP] 28318 list 0x21408d76f30 title barriers: texture 0x21819759380 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>ALL_SHADING access UNORDERED_ACCESS>SHADER_RESOUR
+L187927 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23bbba0 u11=-
+L187953 [MRT0+MDEP] TGT      vertex=1d2c970773ce2183 PS=e070816c3b889df0 u10=0x15 u11=-
+L187979 [MRT0+MDEP] TGT SRV  vertex=1d2c970773ce2183 PS=e070816c3b889df0 u10=0x33 u11=0x0
+L187982 [MRT0+MDEP] TGT SRV  vertex=1d2c970773ce2183 PS=e070816c3b889df0 u10=0x51 u11=0x0
+L187983 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23bba80 u11=-
+L188007 [MRT0+MDEP] TGT SRV  vertex=1d2c970773ce2183 PS=e070816c3b889df0 u10=0x16 u11=0x0
+L188032 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23bb800 u11=-
+L188059 [MRT0+MDEP] TGT SRV  vertex=1d2c970773ce2183 PS=e070816c3b889df0 u10=0x34 u11=0x0
+L188081 [MRT0+MDEP] TGT SRV  vertex=1d2c970773ce2183 PS=e070816c3b889df0 u10=0x52 u11=0x0
+L188104 [MRT0+MDEP] TGT SRV  vertex=1d2c970773ce2183 PS=e070816c3b889df0 u10=0x1d u11=0x0
+L188105 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23bb6e0 u11=-
+L188124 [MRT0+MDEP] TGT      vertex=1d2c970773ce2183 PS=e070816c3b889df0 u10=0x3b u11=-
+L188138 [MRT0+MDEP] TGT SRV  vertex=1d2c970773ce2183 PS=e070816c3b889df0 u10=0x59 u11=0x0
+L188160 [MRT0+MDEP] TGT      vertex=1d2c970773ce2183 PS=e070816c3b889df0 u10=0x13 u11=-
+L188174 [MRT0     ] TGT      mesh=8678d3f43fd2b498 PS=b37565055f2f7d3b u10=0x23bb460 u11=-
+L188180 [MRT0+MDEP] TGT SRV  vertex=1d2c970773ce2183 PS=e070816c3b889df0 u10=0x31 u11=0x0
+L188204 [MRT0+MDEP] TGT SRV  vertex=1d2c970773ce2183 PS=e070816c3b889df0 u10=0x4f u11=0x0
+L188230 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23bb1e0 u11=-
+L188282 [MRT0     ] TGT SRV  vertex=5d3a25d932263bb7 PS=c94c4c7b5775cc2b u10=- u11=-
+L188294 [MRT0     ] TGT      mesh=8678d3f43fd2b498 PS=b37565055f2f7d3b u10=0x23baf60 u11=-
+L188356 [MRT0     ] TGT SRV  vertex=531722868851e35a PS=55e52a40b5d79b20 u10=- u11=-
+L188385 [MRT0     ] TGT      mesh=8678d3f43fd2b498 PS=b37565055f2f7d3b u10=0x23bae40 u11=-
+L188451 [MRT0     ] TGT SRV  vertex=ea44aeafa5b7e1aa PS=a885ba5d98ce46bf u10=- u11=-
+L188484 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23babc0 u11=-
+L188536 [MRT0     ] TGT SRV  vertex=39936c25c221af47 PS=1407289e381df336 u10=- u11=-
+L188568 [MRT0     ] TGT      mesh=7f5b9f2086a43c01 PS=913193ef9fec8415 u10=0x23ba940 u11=-
+L188649 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23ba6c0 u11=-
+L188655 [MRT0     ] TGT SRV  vertex=531722868851e35a PS=55e52a40b5d79b20 u10=- u11=-
+L188714 [MRT0     ] TGT SRV  vertex=5d3a25d932263bb7 PS=c94c4c7b5775cc2b u10=- u11=-
+L188726 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23ba440 u11=-
+L188786 [MRT0     ] TGT SRV  vertex=531722868851e35a PS=55e52a40b5d79b20 u10=- u11=-
+L188799 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23ba1c0 u11=-
+L188839 [MRT0     ] TGT SRV  vertex=ea44aeafa5b7e1aa PS=a885ba5d98ce46bf u10=- u11=-
+L188851 [MDEP     ] 28505 list 0x21408d76f30 title barriers: texture 0x2180f312b80 sub 4294967295+0 0+0 plane 0+0 sync DEPTH_STENCIL>ALL_SHADING access DEPTH_STENCIL_WRITE>SHADER_R
+L188862 [MRT0+MDEP] TGT SRV  vertex=5661fc67ffeefd94 PS=b611cae927f41d36 u10=0x1 u11=-
+L188863 [MRT0     ] TGT      mesh=649aa1b64998a5f2 PS=5630e9f88a7bf24d u10=0x23b9f20 u11=-
+L188900 [MRT0     ] TGT SRV  vertex=ed734c953c0eac78 PS=1fc275e1f758fde5 u10=- u11=-
+L188967 [MRT0     ] 28526 list 0x21408c60a60 title barriers: texture 0x217ca1379a0 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>ALL_SHADING access UNORDERED_ACCESS>SHADER_RESOUR
+L188976 [MRT0     ] CS=e6d8226a6870f577 Srv(s1+8)=MRT0 | 28528 list 0x21408c60a60 dispatch 80x45x1 [compute e6d8226a6870f577] | e6d8226a6870f577: u
+L188987 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23b9640 u11=-
+L189003 [MRT0     ] 28532 list 0x21408c60a60 title barriers: texture 0x217cb0e1ef0 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>ALL_SHADING access SHADER_RESOURCE>UNORDERED_ACCE
+L189061 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23b93c0 u11=-
+L189079 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L189120 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L189131 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23b9140 u11=-
+L189177 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L189189 [MRT0     ] TGT      mesh=674baed2c9ef9873 PS=86077023d6c1ec62 u10=0x23b8f00 u11=-
+L189195 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L189239 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L189253 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23b8c80 u11=-
+L189309 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L189323 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23b8a00 u11=-
+L189370 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L189382 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23b8780 u11=-
+L189447 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23b8500 u11=-
+L189474 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L189505 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23b8280 u11=-
+L189511 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L189564 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L189587 [MRT0     ] TGT      mesh=8678d3f43fd2b498 PS=b37565055f2f7d3b u10=0x23b8000 u11=-
+L189614 [MRT0     ] TGT      mesh=c5ffa556ab926155 PS=c4a269f4eeba3cac u10=0x23b7cc0 u11=-
+L189640 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L189667 [MRT0     ] TGT      mesh=649aa1b64998a5f2 PS=5630e9f88a7bf24d u10=0x23b7a20 u11=-
+L189695 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L189707 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23b77a0 u11=-
+L189722 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L189765 [MRT0     ] TGT      mesh=a56a584996afb040 PS=5630e9f88a7bf24d u10=0x23b7500 u11=-
+L189800 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L189812 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23b7280 u11=-
+L189837 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L189849 [MRT0     ] TGT SRV  vertex=ed734c953c0eac78 PS=443721b0c4395ab2 u10=- u11=-
+L189894 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L189946 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23b6a40 u11=-
+L189984 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L190024 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23b67c0 u11=-
+L190051 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L190062 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23b65c0 u11=-
+L190069 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L190080 [MRT0     ] TGT SRV  vertex=ed734c953c0eac78 PS=f1406e86aae17e7e u10=- u11=-
+L190101 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L190115 [MRT0     ] TGT      mesh=87836f07b3b98e3d PS=cc6def9058a4bc0a u10=0x23b5da0 u11=-
+L190130 [MRT0     ] TGT SRV  vertex=ed734c953c0eac78 PS=443721b0c4395ab2 u10=- u11=-
+L190142 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L190174 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23b55c0 u11=-
+L190181 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L190182 [MRT0     ] TGT      mesh=c5ffa556ab926155 PS=c4a269f4eeba3cac u10=0x23b5280 u11=-
+L190207 [MRT0     ] TGT SRV  vertex=ed734c953c0eac78 PS=f1406e86aae17e7e u10=- u11=-
+L190248 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L190260 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23b4ac0 u11=-
+L190306 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L190361 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L190382 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x23b40e0 u11=-
+L190388 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L190429 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L190489 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L190511 [MRT0     ] TGT      mesh=8c8f0165ddd5199d PS=4cde906781d9b043 u10=0x23b3de0 u11=-
+L190556 [MRT0     ] TGT SRV  vertex=861bd1a467a31f9b PS=e63bdd53a9b47da8 u10=- u11=-
+L190588 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0x23b37c0 u11=-
+L190648 [MRT0     ] TGT      mesh=3b408d7e675fddc5 PS=c5d4ff74b695d1f2 u10=0x23b31c0 u11=-
+L190711 [MRT0     ] TGT      mesh=ba8d52f4ea1a1bac PS=b37565055f2f7d3b u10=0x23b2e60 u11=-
+L192642 [MRT0     ] )] u5=0x1a383e0 tables ["577248728544d74b Sampler s2+0: ImmediateSampler", "577248728544d74b Sampler s18+0: ImmediateSampler", "577248728544d74b Srv s0+8: place
+L203033 [MRT0+MDEP] 30411 list 0x21408c373f0 title barriers: texture 0x2181adb7f50 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>NONE access SHADER_RESOURCE>NO_ACCESS layout 6>UN
+L203047 [MRT0     ] 30425 list 0x21408c4a0b0 title barriers: texture 0x217ae9b66e0 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>ALL_SHADING access UNORDERED_ACCESS>SHADER_RESOUR
+L203049 [MDEP     ] 30427 list 0x21408d323e0 title barriers: buffer 0x2180fbccbd0 sync EXECUTE_INDIRECT>ALL_SHADING access INDIRECT_ARGUMENT>UNORDERED_ACCESS; texture 0x2180fbcd810
+L203051 [MRT0     ] 30429 list 0x21408e74db0 title barriers: texture 0x217ca8f9230 sub 4294967295+0 0+0 plane 0+0 sync DEPTH_STENCIL|ALL_SHADING>ALL_SHADING access DEPTH_STENCIL_RE
+L203053 [MRT0     ] 30431 list 0x21408d28d80 title barriers: texture 0x217ca8f9230 sub 4294967295+0 0+0 plane 0+0 sync DEPTH_STENCIL|ALL_SHADING>ALL_SHADING access DEPTH_STENCIL_RE
+L203057 [MRT0     ] 30435 list 0x21408dd5650 title barriers: texture 0x2181a2450a0 sub 4294967295+0 0+0 plane 0+0 sync ALL_SHADING>ALL_SHADING access SHADER_RESOURCE>UNORDERED_ACCE

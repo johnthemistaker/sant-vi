@@ -1,0 +1,1094 @@
+v1.2.2 2240 eventos 2260
+ banda 0 200
+ n 441 linhas 141 10121 UTC 07:56:58 11:02:14
+   fps=60.0 | ms=16.7 | draws=101.0 | prep=1.4 | gpu_pct=25.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.2 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 59.6 0.9 p90: 60.1 draws descartados (>0): 0
+   r FPS ~ draws 0.395
+   r FPS ~ prep 0.237
+   r FPS ~ gpu_pct 0.202
+ banda 200 2000
+ n 213 linhas 282 10360 UTC 07:59:20 11:06:58
+   fps=40.4 | ms=24.8 | draws=1475.0 | prep=3.0 | gpu_pct=78.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.2 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 31.0 2.4 p90: 55.74 draws descartados (>0): 0
+   r FPS ~ draws -0.413
+   r FPS ~ prep -0.715
+   r FPS ~ gpu_pct -0.056
+ banda 2000 4000
+ n 426 linhas 290 10282 UTC 07:59:30 11:05:27
+   fps=32.8 | ms=30.5 | draws=3037.5 | prep=4.15 | gpu_pct=82.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 26.6 0.1 p90: 37.7 draws descartados (>0): 0
+   r FPS ~ draws -0.427
+   r FPS ~ prep -0.65
+   r FPS ~ gpu_pct 0.402
+ banda 4000 6000
+ n 448 linhas 310 10412 UTC 07:59:57 11:07:56
+   fps=27.4 | ms=36.5 | draws=5132.5 | prep=5.9 | gpu_pct=82.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 20.4 0.3 p90: 30.73 draws descartados (>0): 0
+   r FPS ~ draws -0.027
+   r FPS ~ prep -0.581
+   r FPS ~ gpu_pct -0.042
+ banda 6000 8000
+ n 516 linhas 345 10393 UTC 08:00:33 11:07:35
+   fps=25.4 | ms=39.3 | draws=6882.0 | prep=7.2 | gpu_pct=80.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 20.55 0.6 p90: 28.8 draws descartados (>0): 0
+   r FPS ~ draws -0.226
+   r FPS ~ prep -0.733
+   r FPS ~ gpu_pct 0.391
+ banda 8000 10000
+ n 185 linhas 941 9968 UTC 08:07:46 10:59:27
+   fps=23.4 | ms=42.6 | draws=8634.0 | prep=8.0 | gpu_pct=80.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 19.54 14.9 p90: 25.46 draws descartados (>0): 0
+   r FPS ~ draws -0.206
+   r FPS ~ prep -0.819
+   r FPS ~ gpu_pct 0.718
+ banda 10000 1000000
+ n 11 linhas 480 9980 UTC 08:02:41 10:59:42
+   fps=21.4 | ms=46.7 | draws=10754.0 | prep=9.7 | gpu_pct=80.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 18.5 0.4 p90: 23.6 draws descartados (>0): 0
+   r FPS ~ draws -0.936
+   r FPS ~ prep -0.451
+   r FPS ~ gpu_pct 0.979
+ lacunas emissão >7 s 9 [(699, '08:04:24', 19.1, 64.0, 1), (7441, '10:10:00', 14.41, 36.8, 1), (1386, '08:12:48', 13.11, 27.0, 1), (1160, '08:12:01', 11.77, 0.1, 2355), (1157, '08:11:49', 7.72, 0.7, 5730)]
+v1.2.3-manual 182 eventos 195
+ banda 0 200
+ n 126 linhas 123 1004 UTC 19:11:35 19:26:55
+   fps=60.0 | ms=16.7 | draws=102.0 | prep=0.7 | gpu_pct=31.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.2 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 60.0 6.8 p90: 66.85 draws descartados (>0): 0
+   r FPS ~ draws -0.206
+   r FPS ~ prep -0.138
+   r FPS ~ gpu_pct -0.112
+ banda 200 2000
+ n 2 linhas 317 326 UTC 19:13:49 19:13:59
+   fps=17.4 | ms=96.9 | draws=774.0 | prep=5.3 | gpu_pct=9.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.2 | back_ms=0.0
+   fps p10/min: 8.52 6.3 p90: 26.28 draws descartados (>0): 0
+ banda 4000 6000
+ n 17 linhas 334 525 UTC 19:14:09 19:17:44
+   fps=22.2 | ms=45.1 | draws=5466.0 | prep=8.9 | gpu_pct=99.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.9 | back_ms=0.1
+   fps p10/min: 19.24 13.6 p90: 26.4 draws descartados (>0): 0
+   r FPS ~ draws -0.329
+   r FPS ~ prep -0.506
+   r FPS ~ gpu_pct 0.41
+ banda 6000 8000
+ n 36 linhas 330 578 UTC 19:14:04 19:18:46
+   fps=22.15 | ms=45.3 | draws=6253.0 | prep=8.35 | gpu_pct=95.5 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 18.05 12.9 p90: 27.05 draws descartados (>0): 0
+   r FPS ~ draws -0.723
+   r FPS ~ prep -0.758
+   r FPS ~ gpu_pct 0.285
+ banda 10000 1000000
+ n 1 linhas 322 322 UTC 19:13:54 19:13:54
+   fps=19.6 | ms=50.9 | draws=10081.0 | prep=9.6 | gpu_pct=98.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 19.6 19.6 p90: 19.6 draws descartados (>0): 0
+ mundo conjunto
+ n 54 linhas 322 578 UTC 19:13:54 19:18:46
+   fps=21.8 | ms=45.95 | draws=6167.5 | prep=8.55 | gpu_pct=97.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.15 | back_ms=0.1
+   fps p10/min: 18.1 12.9 p90: 26.91 draws descartados (>0): 0
+   r FPS ~ draws -0.406
+   r FPS ~ prep -0.688
+   r FPS ~ gpu_pct 0.309
+ lacunas emissão >7 s 0 []
+NG-T1 213 eventos 9
+ banda 0 200
+ n 21 linhas 60 290 UTC 16:07:59 16:09:40
+   fps=60.0 | ms=16.7 | draws=11.0 | prep=0.2 | gpu_pct=None | dropped=0.0 | making=1784.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 59.9 52.8 p90: 62.0 draws descartados (>0): 0
+   r FPS ~ draws 0.612
+   r FPS ~ prep -0.56
+ banda 200 2000
+ n 14 linhas 299 1658 UTC 16:09:46 16:23:28
+   fps=60.0 | ms=16.7 | draws=724.5 | prep=0.75 | gpu_pct=None | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.2 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 36.49 27.9 p90: 60.07 draws descartados (>0): 0
+   r FPS ~ draws -0.801
+   r FPS ~ prep -0.948
+ banda 2000 4000
+ n 7 linhas 380 1846 UTC 16:10:42 16:25:16
+   fps=28.4 | ms=35.2 | draws=3866.0 | prep=7.4 | gpu_pct=None | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 27.32 26.6 p90: 35.94 draws descartados (>0): 0
+   r FPS ~ draws -0.808
+   r FPS ~ prep -0.938
+ banda 4000 6000
+ n 37 linhas 311 1937 UTC 16:09:56 16:26:17
+   fps=25.4 | ms=39.3 | draws=5568.0 | prep=10.5 | gpu_pct=None | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 18.84 7.9 p90: 29.4 draws descartados (>0): 0
+   r FPS ~ draws -0.223
+   r FPS ~ prep -0.649
+ banda 6000 8000
+ n 77 linhas 330 1965 UTC 16:10:11 16:26:32
+   fps=22.9 | ms=43.7 | draws=6754.0 | prep=12.4 | gpu_pct=None | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 9.02 0.2 p90: 25.4 draws descartados (>0): 0
+   r FPS ~ draws -0.076
+   r FPS ~ prep -0.414
+ banda 8000 10000
+ n 47 linhas 354 1810 UTC 16:10:27 16:24:56
+   fps=18.0 | ms=55.7 | draws=8919.0 | prep=18.5 | gpu_pct=None | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 6.94 1.9 p90: 21.62 draws descartados (>0): 0
+   r FPS ~ draws -0.204
+   r FPS ~ prep -0.632
+ banda 10000 1000000
+ n 10 linhas 610 1120 UTC 16:13:06 16:18:16
+   fps=16.25 | ms=61.45 | draws=10328.5 | prep=22.55 | gpu_pct=None | dropped=0.0 | making=0.0 | copy_ms=0.05 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.15
+   fps p10/min: 10.81 3.7 p90: 18.02 draws descartados (>0): 0
+   r FPS ~ draws -0.076
+   r FPS ~ prep -0.032
+ lacunas emissão >7 s 4 [(1891, '16:25:49', 12.38, 0.2, 6449), (1150, '16:18:36', 8.97, 2.2, 6204), (821, '16:15:24', 7.52, 4.2, 9573), (1404, '16:21:03', 7.13, 7.9, 4349)]
+agua-20261207-140124-r1-q-base 28 eventos 13
+ banda 0 200
+ n 28 linhas 80 238 UTC 17:01:40 17:03:56
+   fps=60.0 | ms=16.7 | draws=11.0 | prep=0.2 | gpu_pct=3.0 | dropped=0.0 | making=14865.5 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 36.9 15.7 p90: 60.0 draws descartados (>0): 0
+   r FPS ~ draws 0.759
+   r FPS ~ prep -0.597
+   r FPS ~ gpu_pct -0.261
+ lacunas emissão >7 s 0 []
+agua-20261207-140435-r1b-q-base 55 eventos 61
+ banda 0 200
+ n 16 linhas 141 205 UTC 17:04:47 17:06:04
+   fps=32.3 | ms=31.0 | draws=11.0 | prep=0.1 | gpu_pct=1.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 30.0 30.0 p90: 52.3 draws descartados (>0): 0
+   r FPS ~ draws -0.169
+   r FPS ~ prep 0.59
+   r FPS ~ gpu_pct 0.732
+ banda 200 2000
+ n 2 linhas 216 224 UTC 17:06:09 17:06:20
+   fps=25.1 | ms=113.85 | draws=678.5 | prep=7.5 | gpu_pct=9.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 8.94 4.9 p90: 41.26 draws descartados (>0): 0
+ banda 2000 4000
+ n 3 linhas 321 329 UTC 17:08:12 17:08:22
+   fps=30.2 | ms=33.1 | draws=3532.0 | prep=5.2 | gpu_pct=70.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.2 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 29.64 29.5 p90: 31.0 draws descartados (>0): 0
+   r FPS ~ draws -0.579
+   r FPS ~ prep -0.141
+   r FPS ~ gpu_pct 0.859
+ banda 4000 6000
+ n 2 linhas 229 233 UTC 17:06:25 17:06:30
+   fps=26.95 | ms=37.1 | draws=5644.0 | prep=6.05 | gpu_pct=82.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.2 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 26.59 26.5 p90: 27.31 draws descartados (>0): 0
+ banda 6000 8000
+ n 29 linhas 237 381 UTC 17:06:35 17:09:23
+   fps=26.3 | ms=38.0 | draws=6403.0 | prep=6.7 | gpu_pct=74.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 24.66 23.5 p90: 28.38 draws descartados (>0): 0
+   r FPS ~ draws -0.18
+   r FPS ~ prep -0.68
+   r FPS ~ gpu_pct 0.729
+ banda 8000 10000
+ n 2 linhas 345 349 UTC 17:08:42 17:08:47
+   fps=26.8 | ms=37.35 | draws=8293.5 | prep=7.1 | gpu_pct=79.5 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.3 | gpu_field=0.3 | back_ms=0.15
+   fps p10/min: 26.72 26.7 p90: 26.88 draws descartados (>0): 0
+ banda 10000 1000000
+ n 1 linhas 220 220 UTC 17:06:15 17:06:15
+   fps=22.2 | ms=45.0 | draws=10371.0 | prep=9.5 | gpu_pct=80.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 22.2 22.2 p90: 22.2 draws descartados (>0): 0
+ últimas 10 observações de mundo
+ n 10 linhas 341 381 UTC 17:08:37 17:09:23
+   fps=26.95 | ms=37.15 | draws=7720.0 | prep=6.9 | gpu_pct=81.5 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 24.06 23.7 p90: 27.73 draws descartados (>0): 0
+   r FPS ~ draws 0.181
+   r FPS ~ prep -0.796
+   r FPS ~ gpu_pct 0.954
+ lacunas emissão >7 s 0 []
+agua-20261207-141014-r1c-q-sarc0000 54 eventos 60
+ banda 0 200
+ n 16 linhas 141 205 UTC 17:10:26 17:11:42
+   fps=30.0 | ms=33.3 | draws=11.0 | prep=0.1 | gpu_pct=1.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 25.0 18.4 p90: 51.1 draws descartados (>0): 0
+   r FPS ~ draws 0.283
+   r FPS ~ prep 0.527
+   r FPS ~ gpu_pct 0.733
+ banda 200 2000
+ n 2 linhas 217 226 UTC 17:11:48 17:11:58
+   fps=30.1 | ms=41.3 | draws=498.5 | prep=3.9 | gpu_pct=13.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 19.46 16.8 p90: 40.74 draws descartados (>0): 0
+ banda 4000 6000
+ n 21 linhas 230 354 UTC 17:12:03 17:14:31
+   fps=27.7 | ms=36.2 | draws=5862.0 | prep=6.6 | gpu_pct=68.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 25.5 24.4 p90: 28.9 draws descartados (>0): 0
+   r FPS ~ draws -0.056
+   r FPS ~ prep -0.753
+   r FPS ~ gpu_pct 0.86
+ banda 6000 8000
+ n 10 linhas 238 378 UTC 17:12:13 17:14:56
+   fps=26.95 | ms=37.2 | draws=6197.5 | prep=6.2 | gpu_pct=65.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 25.37 24.2 p90: 27.9 draws descartados (>0): 0
+   r FPS ~ draws 0.377
+   r FPS ~ prep -0.837
+   r FPS ~ gpu_pct 0.88
+ banda 8000 10000
+ n 4 linhas 302 334 UTC 17:13:30 17:14:05
+   fps=24.3 | ms=41.1 | draws=9876.0 | prep=8.05 | gpu_pct=70.5 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 23.99 23.9 p90: 24.68 draws descartados (>0): 0
+   r FPS ~ draws -0.867
+   r FPS ~ prep 0.682
+   r FPS ~ gpu_pct 0.749
+ banda 10000 1000000
+ n 1 linhas 221 221 UTC 17:11:53 17:11:53
+   fps=19.5 | ms=51.3 | draws=11042.0 | prep=17.2 | gpu_pct=77.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.2 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 19.5 19.5 p90: 19.5 draws descartados (>0): 0
+ últimas 10 observações de mundo
+ n 10 linhas 338 378 UTC 17:14:10 17:14:56
+   fps=27.45 | ms=36.5 | draws=5830.0 | prep=6.15 | gpu_pct=65.5 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 26.41 25.6 p90: 28.54 draws descartados (>0): 0
+   r FPS ~ draws -0.119
+   r FPS ~ prep -0.732
+   r FPS ~ gpu_pct 0.872
+ lacunas emissão >7 s 0 []
+agua-20261207-141647-esc-b058 37 eventos 41
+ banda 0 200
+ n 16 linhas 117 205 UTC 17:16:59 17:18:15
+   fps=39.3 | ms=25.5 | draws=11.0 | prep=0.1 | gpu_pct=2.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 30.05 30.0 p90: 60.0 draws descartados (>0): 0
+   r FPS ~ draws 0.012
+   r FPS ~ prep 0.076
+   r FPS ~ gpu_pct 0.386
+ banda 200 2000
+ n 2 linhas 216 224 UTC 17:18:22 17:18:32
+   fps=29.05 | ms=41.35 | draws=589.0 | prep=5.45 | gpu_pct=14.5 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 19.57 17.2 p90: 38.53 draws descartados (>0): 0
+ banda 4000 6000
+ n 12 linhas 228 293 UTC 17:18:37 17:19:53
+   fps=27.6 | ms=36.2 | draws=5856.0 | prep=6.25 | gpu_pct=68.5 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 24.87 23.2 p90: 28.49 draws descartados (>0): 0
+   r FPS ~ draws -0.387
+   r FPS ~ prep -0.898
+   r FPS ~ gpu_pct 0.934
+ banda 6000 8000
+ n 5 linhas 255 297 UTC 17:19:08 17:19:59
+   fps=27.4 | ms=36.5 | draws=6096.0 | prep=5.9 | gpu_pct=69.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.4 | back_ms=0.1
+   fps p10/min: 24.1 22.9 p90: 28.86 draws descartados (>0): 0
+   r FPS ~ draws -0.756
+   r FPS ~ prep -0.962
+   r FPS ~ gpu_pct 0.994
+ banda 10000 1000000
+ n 2 linhas 220 301 UTC 17:18:27 17:20:04
+   fps=22.8 | ms=43.9 | draws=11413.0 | prep=10.15 | gpu_pct=75.5 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.25 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 22.56 22.5 p90: 23.04 draws descartados (>0): 0
+ últimas 10 observações de mundo
+ n 10 linhas 263 301 UTC 17:19:18 17:20:04
+   fps=27.5 | ms=36.35 | draws=6002.5 | prep=6.1 | gpu_pct=69.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.2 | back_ms=0.1
+   fps p10/min: 23.08 22.9 p90: 28.81 draws descartados (>0): 0
+   r FPS ~ draws -0.632
+   r FPS ~ prep -0.93
+   r FPS ~ gpu_pct 0.763
+ lacunas emissão >7 s 0 []
+agua-20261207-142011-esc-e0652 37 eventos 41
+ banda 0 200
+ n 17 linhas 141 210 UTC 17:20:21 17:21:42
+   fps=30.0 | ms=33.3 | draws=11.0 | prep=0.1 | gpu_pct=1.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 26.6 20.3 p90: 59.94 draws descartados (>0): 0
+   r FPS ~ draws 0.277
+   r FPS ~ prep 0.529
+   r FPS ~ gpu_pct 0.365
+ banda 4000 6000
+ n 5 linhas 232 272 UTC 17:22:03 17:22:49
+   fps=28.5 | ms=35.1 | draws=5817.0 | prep=5.5 | gpu_pct=71.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 26.54 26.3 p90: 29.6 draws descartados (>0): 0
+   r FPS ~ draws -0.029
+   r FPS ~ prep -0.937
+   r FPS ~ gpu_pct 0.979
+ banda 6000 8000
+ n 12 linhas 228 297 UTC 17:21:58 17:23:19
+   fps=27.65 | ms=36.2 | draws=6159.5 | prep=6.0 | gpu_pct=71.5 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 22.52 21.3 p90: 28.29 draws descartados (>0): 0
+   r FPS ~ draws -0.318
+   r FPS ~ prep -0.897
+   r FPS ~ gpu_pct 0.983
+ banda 10000 1000000
+ n 3 linhas 220 301 UTC 17:21:48 17:23:24
+   fps=24.4 | ms=41.1 | draws=11006.0 | prep=8.6 | gpu_pct=84.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 23.52 23.3 p90: 24.56 draws descartados (>0): 0
+   r FPS ~ draws -1.0
+   r FPS ~ prep 0.047
+   r FPS ~ gpu_pct 0.996
+ últimas 10 observações de mundo
+ n 10 linhas 263 301 UTC 17:22:38 17:23:24
+   fps=27.8 | ms=36.0 | draws=6082.0 | prep=5.85 | gpu_pct=71.5 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 22.29 21.3 p90: 29.48 draws descartados (>0): 0
+   r FPS ~ draws -0.419
+   r FPS ~ prep -0.961
+   r FPS ~ gpu_pct 0.89
+ lacunas emissão >7 s 0 []
+agua-20261207-142334-esc-uq077 37 eventos 41
+ banda 0 200
+ n 16 linhas 141 205 UTC 17:23:44 17:25:02
+   fps=31.65 | ms=31.6 | draws=11.0 | prep=0.1 | gpu_pct=1.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 30.0 30.0 p90: 59.5 draws descartados (>0): 0
+   r FPS ~ draws -0.061
+   r FPS ~ prep 0.404
+   r FPS ~ gpu_pct 0.629
+ banda 4000 6000
+ n 12 linhas 225 297 UTC 17:25:18 17:26:44
+   fps=26.45 | ms=37.75 | draws=5906.5 | prep=6.95 | gpu_pct=75.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 25.2 24.8 p90: 28.46 draws descartados (>0): 0
+   r FPS ~ draws 0.269
+   r FPS ~ prep -0.722
+   r FPS ~ gpu_pct 0.967
+ banda 6000 8000
+ n 7 linhas 241 301 UTC 17:25:38 17:26:49
+   fps=26.4 | ms=37.9 | draws=6097.0 | prep=6.4 | gpu_pct=76.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 25.78 25.0 p90: 28.22 draws descartados (>0): 0
+   r FPS ~ draws 0.422
+   r FPS ~ prep -0.346
+   r FPS ~ gpu_pct 0.903
+ banda 10000 1000000
+ n 2 linhas 216 221 UTC 17:25:07 17:25:13
+   fps=21.8 | ms=46.35 | draws=11185.0 | prep=10.7 | gpu_pct=83.5 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.25 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 20.28 19.9 p90: 23.32 draws descartados (>0): 0
+ últimas 10 observações de mundo
+ n 10 linhas 265 301 UTC 17:26:04 17:26:49
+   fps=26.35 | ms=37.95 | draws=5971.0 | prep=6.55 | gpu_pct=74.5 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 25.18 25.0 p90: 27.43 draws descartados (>0): 0
+   r FPS ~ draws 0.58
+   r FPS ~ prep -0.625
+   r FPS ~ gpu_pct 0.959
+ lacunas emissão >7 s 0 []
+agua-20261207-142657-esc-q-rep 37 eventos 40
+ banda 0 200
+ n 16 linhas 144 205 UTC 17:27:07 17:28:24
+   fps=30.55 | ms=32.7 | draws=11.0 | prep=0.1 | gpu_pct=1.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 30.0 19.5 p90: 55.25 draws descartados (>0): 0
+   r FPS ~ draws -0.003
+   r FPS ~ prep 0.534
+   r FPS ~ gpu_pct 0.626
+ banda 200 2000
+ n 2 linhas 216 224 UTC 17:28:30 17:28:40
+   fps=26.45 | ms=56.4 | draws=681.0 | prep=4.7 | gpu_pct=14.5 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 14.33 11.3 p90: 38.57 draws descartados (>0): 0
+ banda 4000 6000
+ n 13 linhas 228 300 UTC 17:28:45 17:30:12
+   fps=29.1 | ms=34.4 | draws=5834.0 | prep=5.8 | gpu_pct=73.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 25.5 11.9 p90: 30.14 draws descartados (>0): 0
+   r FPS ~ draws 0.144
+   r FPS ~ prep -0.968
+   r FPS ~ gpu_pct 0.793
+ banda 6000 8000
+ n 5 linhas 240 284 UTC 17:29:01 17:29:52
+   fps=26.9 | ms=37.2 | draws=6052.0 | prep=6.3 | gpu_pct=70.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 26.18 26.1 p90: 28.38 draws descartados (>0): 0
+   r FPS ~ draws -0.145
+   r FPS ~ prep 0.069
+   r FPS ~ gpu_pct 0.958
+ banda 10000 1000000
+ n 1 linhas 220 220 UTC 17:28:35 17:28:35
+   fps=23.4 | ms=42.7 | draws=10878.0 | prep=10.4 | gpu_pct=84.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 23.4 23.4 p90: 23.4 draws descartados (>0): 0
+ últimas 10 observações de mundo
+ n 10 linhas 264 300 UTC 17:29:26 17:30:12
+   fps=28.95 | ms=34.55 | draws=5870.0 | prep=5.9 | gpu_pct=74.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 26.35 25.9 p90: 29.99 draws descartados (>0): 0
+   r FPS ~ draws -0.68
+   r FPS ~ prep -0.914
+   r FPS ~ gpu_pct 0.789
+ lacunas emissão >7 s 0 []
+agua-20261207-143118-esc-q-semrepl 37 eventos 102
+ banda 0 200
+ n 17 linhas 60 129 UTC 17:31:29 17:32:50
+   fps=31.6 | ms=31.6 | draws=11.0 | prep=0.2 | gpu_pct=1.0 | dropped=0.0 | making=3.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 30.0 30.0 p90: 59.94 draws descartados (>0): 0
+   r FPS ~ draws 0.052
+   r FPS ~ prep 0.687
+   r FPS ~ gpu_pct 0.588
+ banda 4000 6000
+ n 10 linhas 207 272 UTC 17:33:11 17:34:27
+   fps=28.6 | ms=35.0 | draws=5878.5 | prep=5.55 | gpu_pct=71.5 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 25.99 25.9 p90: 29.82 draws descartados (>0): 0
+   r FPS ~ draws -0.094
+   r FPS ~ prep -0.649
+   r FPS ~ gpu_pct 0.946
+ banda 6000 8000
+ n 8 linhas 199 268 UTC 17:33:01 17:34:22
+   fps=28.75 | ms=34.75 | draws=6106.0 | prep=5.6 | gpu_pct=73.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 25.47 22.6 p90: 29.62 draws descartados (>0): 0
+   r FPS ~ draws -0.916
+   r FPS ~ prep -0.969
+   r FPS ~ gpu_pct 0.976
+ banda 10000 1000000
+ n 2 linhas 195 276 UTC 17:32:56 17:34:32
+   fps=23.45 | ms=42.6 | draws=11465.0 | prep=9.55 | gpu_pct=76.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.2
+   fps p10/min: 23.01 22.9 p90: 23.89 draws descartados (>0): 0
+ últimas 10 observações de mundo
+ n 10 linhas 239 276 UTC 17:33:47 17:34:32
+   fps=29.0 | ms=34.5 | draws=6011.0 | prep=5.25 | gpu_pct=73.5 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 25.8 24.0 p90: 29.63 draws descartados (>0): 0
+   r FPS ~ draws -0.799
+   r FPS ~ prep -0.882
+   r FPS ~ gpu_pct 0.618
+ lacunas emissão >7 s 0 []
+agua-20261207-143442-esc-q-volfull 37 eventos 42
+ banda 0 200
+ n 17 linhas 141 210 UTC 17:34:52 17:36:14
+   fps=30.8 | ms=32.5 | draws=11.0 | prep=0.1 | gpu_pct=1.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 30.0 14.6 p90: 59.28 draws descartados (>0): 0
+   r FPS ~ draws 0.08
+   r FPS ~ prep 0.522
+   r FPS ~ gpu_pct 0.606
+ banda 4000 6000
+ n 4 linhas 232 305 UTC 17:36:35 17:37:56
+   fps=26.05 | ms=38.4 | draws=5877.0 | prep=7.75 | gpu_pct=68.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 25.7 25.7 p90: 26.47 draws descartados (>0): 0
+   r FPS ~ draws -0.286
+   r FPS ~ prep -0.836
+   r FPS ~ gpu_pct 0.861
+ banda 6000 8000
+ n 15 linhas 224 297 UTC 17:36:25 17:37:46
+   fps=25.5 | ms=39.2 | draws=6268.0 | prep=7.5 | gpu_pct=69.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 23.18 21.0 p90: 27.96 draws descartados (>0): 0
+   r FPS ~ draws 0.125
+   r FPS ~ prep -0.641
+   r FPS ~ gpu_pct 0.881
+ banda 10000 1000000
+ n 1 linhas 220 220 UTC 17:36:20 17:36:20
+   fps=23.4 | ms=42.7 | draws=10879.0 | prep=8.4 | gpu_pct=84.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 23.4 23.4 p90: 23.4 draws descartados (>0): 0
+ últimas 10 observações de mundo
+ n 10 linhas 267 305 UTC 17:37:11 17:37:56
+   fps=26.15 | ms=38.25 | draws=6069.0 | prep=7.5 | gpu_pct=71.5 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 23.84 23.3 p90: 27.66 draws descartados (>0): 0
+   r FPS ~ draws 0.056
+   r FPS ~ prep -0.96
+   r FPS ~ gpu_pct 0.905
+ lacunas emissão >7 s 0 []
+agua-20261207-144716-esc-q-volfull2 37 eventos 42
+ banda 0 200
+ n 16 linhas 165 227 UTC 17:47:27 17:48:44
+   fps=31.65 | ms=31.6 | draws=11.0 | prep=0.1 | gpu_pct=1.5 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 30.0 30.0 p90: 60.2 draws descartados (>0): 0
+   r FPS ~ draws -0.067
+   r FPS ~ prep 0.334
+   r FPS ~ gpu_pct 0.145
+ banda 200 2000
+ n 2 linhas 234 247 UTC 17:48:50 17:49:00
+   fps=22.45 | ms=161.0 | draws=1305.5 | prep=7.7 | gpu_pct=16.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 7.21 3.4 p90: 37.69 draws descartados (>0): 0
+ banda 6000 8000
+ n 18 linhas 251 325 UTC 17:49:05 17:50:32
+   fps=26.6 | ms=37.6 | draws=6712.5 | prep=6.6 | gpu_pct=76.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 24.57 22.2 p90: 28.19 draws descartados (>0): 0
+   r FPS ~ draws 0.124
+   r FPS ~ prep -0.605
+   r FPS ~ gpu_pct 0.962
+ banda 10000 1000000
+ n 1 linhas 243 243 UTC 17:48:55 17:48:55
+   fps=24.6 | ms=40.7 | draws=11056.0 | prep=8.4 | gpu_pct=89.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 24.6 24.6 p90: 24.6 draws descartados (>0): 0
+ últimas 10 observações de mundo
+ n 10 linhas 289 325 UTC 17:49:46 17:50:32
+   fps=26.8 | ms=37.35 | draws=6705.5 | prep=6.3 | gpu_pct=77.5 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 26.34 25.8 p90: 28.22 draws descartados (>0): 0
+   r FPS ~ draws -0.318
+   r FPS ~ prep -0.746
+   r FPS ~ gpu_pct 0.909
+ lacunas emissão >7 s 0 []
+agua-20261207-145124-esc-q-volfull3 37 eventos 41
+ banda 0 200
+ n 16 linhas 163 229 UTC 17:51:35 17:52:52
+   fps=31.0 | ms=32.25 | draws=11.0 | prep=0.1 | gpu_pct=1.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 30.0 23.2 p90: 60.25 draws descartados (>0): 0
+   r FPS ~ draws 0.033
+   r FPS ~ prep 0.381
+   r FPS ~ gpu_pct 0.622
+ banda 200 2000
+ n 2 linhas 240 248 UTC 17:52:58 17:53:08
+   fps=26.5 | ms=56.95 | draws=707.5 | prep=4.85 | gpu_pct=15.5 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 14.18 11.1 p90: 38.82 draws descartados (>0): 0
+ banda 4000 6000
+ n 2 linhas 260 279 UTC 17:53:23 17:53:44
+   fps=29.95 | ms=33.4 | draws=5576.5 | prep=5.35 | gpu_pct=78.5 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.2 | back_ms=0.1
+   fps p10/min: 29.83 29.8 p90: 30.07 draws descartados (>0): 0
+ banda 6000 8000
+ n 16 linhas 252 324 UTC 17:53:13 17:54:40
+   fps=26.95 | ms=37.15 | draws=6656.0 | prep=6.5 | gpu_pct=74.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 24.5 24.2 p90: 28.5 draws descartados (>0): 0
+   r FPS ~ draws 0.174
+   r FPS ~ prep -0.691
+   r FPS ~ gpu_pct 0.925
+ banda 10000 1000000
+ n 1 linhas 244 244 UTC 17:53:03 17:53:03
+   fps=23.7 | ms=42.2 | draws=11144.0 | prep=10.0 | gpu_pct=86.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 23.7 23.7 p90: 23.7 draws descartados (>0): 0
+ últimas 10 observações de mundo
+ n 10 linhas 288 324 UTC 17:53:54 17:54:40
+   fps=27.45 | ms=36.45 | draws=6758.0 | prep=6.05 | gpu_pct=74.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 26.13 24.6 p90: 28.94 draws descartados (>0): 0
+   r FPS ~ draws -0.721
+   r FPS ~ prep -0.788
+   r FPS ~ gpu_pct 0.891
+ lacunas emissão >7 s 0 []
+agua-20261207-150003-diag-q-cap 43 eventos 620
+ banda 0 200
+ n 29 linhas 2706 18857 UTC 18:00:16 18:02:38
+   fps=71.9 | ms=13.9 | draws=11.0 | prep=7.2 | gpu_pct=4.0 | dropped=0.0 | making=17375.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 51.54 30.9 p90: 76.7 draws descartados (>0): 0
+   r FPS ~ draws 0.817
+   r FPS ~ prep 0.244
+   r FPS ~ gpu_pct 0.021
+ banda 200 2000
+ n 1 linhas 32565 32565 UTC 18:03:03 18:03:03
+   fps=33.6 | ms=29.7 | draws=758.0 | prep=14.2 | gpu_pct=17.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 33.6 33.6 p90: 33.6 draws descartados (>0): 0
+ banda 4000 6000
+ n 3 linhas 43478 71287 UTC 18:03:19 18:03:44
+   fps=15.1 | ms=66.4 | draws=5920.0 | prep=19.4 | gpu_pct=40.0 | dropped=0.0 | making=0.0 | copy_ms=1.0 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 13.42 13.0 p90: 17.1 draws descartados (>0): 0
+   r FPS ~ draws 0.752
+   r FPS ~ prep -0.857
+   r FPS ~ gpu_pct 0.999
+ banda 6000 8000
+ n 7 linhas 37637 80681 UTC 18:03:08 18:03:55
+   fps=13.3 | ms=75.4 | draws=6084.0 | prep=20.7 | gpu_pct=36.0 | dropped=0.0 | making=0.0 | copy_ms=1.0 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 12.54 12.3 p90: 16.46 draws descartados (>0): 0
+   r FPS ~ draws 0.455
+   r FPS ~ prep -0.576
+   r FPS ~ gpu_pct 0.948
+ banda 10000 1000000
+ n 3 linhas 20944 29993 UTC 18:02:43 18:02:58
+   fps=11.8 | ms=85.0 | draws=11154.0 | prep=24.9 | gpu_pct=48.0 | dropped=0.0 | making=0.0 | copy_ms=0.6 | copy_mb=0.2 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 2.44 0.1 p90: 12.84 draws descartados (>0): 0
+   r FPS ~ draws -0.993
+   r FPS ~ prep -1.0
+   r FPS ~ gpu_pct 1.0
+ últimas 10 observações de mundo
+ n 10 linhas 37637 80681 UTC 18:03:08 18:03:55
+   fps=13.6 | ms=73.55 | draws=6043.5 | prep=20.35 | gpu_pct=36.5 | dropped=0.0 | making=0.0 | copy_ms=1.0 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 12.66 12.3 p90: 16.79 draws descartados (>0): 0
+   r FPS ~ draws 0.15
+   r FPS ~ prep -0.649
+   r FPS ~ gpu_pct 0.951
+ lacunas emissão >7 s 1 [(27675, '18:02:53', 9.92, 0.1, 21901)]
+agua-20261207-150406-diag-b-cap 43 eventos 682
+ banda 0 200
+ n 18 linhas 2668 25546 UTC 18:04:16 18:05:57
+   fps=59.5 | ms=16.8 | draws=10.0 | prep=5.5 | gpu_pct=4.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 41.62 35.5 p90: 68.99 draws descartados (>0): 0
+   r FPS ~ draws 0.83
+   r FPS ~ prep 0.391
+   r FPS ~ gpu_pct 0.32
+ banda 4000 6000
+ n 7 linhas 46427 191116 UTC 18:06:17 18:07:35
+   fps=15.5 | ms=64.5 | draws=5632.0 | prep=19.2 | gpu_pct=39.0 | dropped=0.0 | making=0.0 | copy_ms=0.9 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 12.06 11.4 p90: 16.84 draws descartados (>0): 0
+   r FPS ~ draws 0.446
+   r FPS ~ prep 0.391
+   r FPS ~ gpu_pct 0.986
+ banda 6000 8000
+ n 11 linhas 31616 203294 UTC 18:06:02 18:07:40
+   fps=14.7 | ms=68.2 | draws=6188.0 | prep=19.0 | gpu_pct=38.0 | dropped=0.0 | making=0.0 | copy_ms=0.9 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 10.9 7.2 p90: 15.6 draws descartados (>0): 0
+   r FPS ~ draws 0.21
+   r FPS ~ prep -0.035
+   r FPS ~ gpu_pct 0.988
+ banda 10000 1000000
+ n 7 linhas 15544 237461 UTC 18:05:46 18:08:01
+   fps=12.2 | ms=82.1 | draws=11623.0 | prep=24.0 | gpu_pct=40.0 | dropped=0.0 | making=0.0 | copy_ms=0.8 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.2
+   fps p10/min: 6.22 0.1 p90: 13.08 draws descartados (>0): 0
+   r FPS ~ draws 0.097
+   r FPS ~ prep -0.989
+   r FPS ~ gpu_pct 0.96
+ últimas 10 observações de mundo
+ n 10 linhas 136971 237461 UTC 18:07:14 18:08:01
+   fps=15.1 | ms=66.35 | draws=6528.5 | prep=20.85 | gpu_pct=39.5 | dropped=0.0 | making=0.0 | copy_ms=0.85 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 12.1 11.2 p90: 16.26 draws descartados (>0): 0
+   r FPS ~ draws -0.947
+   r FPS ~ prep -0.932
+   r FPS ~ gpu_pct 0.513
+ lacunas emissão >7 s 1 [(88140, '18:06:54', 9.57, 0.1, 11549)]
+agua-20261207-151209-diag-q-rec 40 eventos 662
+ banda 0 200
+ n 16 linhas 2659 12933 UTC 18:12:20 18:13:37
+   fps=60.0 | ms=16.7 | draws=11.0 | prep=5.55 | gpu_pct=4.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 50.95 36.8 p90: 68.9 draws descartados (>0): 0
+   r FPS ~ draws 0.643
+   r FPS ~ prep 0.439
+   r FPS ~ gpu_pct -0.115
+ banda 200 2000
+ n 2 linhas 14344 18483 UTC 18:13:44 18:13:55
+   fps=25.65 | ms=64.75 | draws=476.0 | prep=17.35 | gpu_pct=11.5 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 12.73 9.5 p90: 38.57 draws descartados (>0): 0
+ banda 4000 6000
+ n 10 linhas 31580 112721 UTC 18:14:10 18:15:12
+   fps=14.8 | ms=67.7 | draws=5800.0 | prep=24.1 | gpu_pct=43.0 | dropped=0.0 | making=0.0 | copy_ms=0.85 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 13.05 11.7 p90: 16.01 draws descartados (>0): 0
+   r FPS ~ draws -0.232
+   r FPS ~ prep -0.574
+   r FPS ~ gpu_pct 0.727
+ banda 6000 8000
+ n 8 linhas 22866 140206 UTC 18:14:00 18:15:44
+   fps=15.4 | ms=65.15 | draws=6193.5 | prep=21.3 | gpu_pct=44.5 | dropped=0.0 | making=0.0 | copy_ms=0.8 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 11.06 8.4 p90: 16.56 draws descartados (>0): 0
+   r FPS ~ draws -0.946
+   r FPS ~ prep -0.966
+   r FPS ~ gpu_pct 0.869
+ banda 10000 1000000
+ n 4 linhas 16223 138957 UTC 18:13:49 18:15:39
+   fps=11.25 | ms=88.7 | draws=11853.5 | prep=26.9 | gpu_pct=41.5 | dropped=0.0 | making=0.0 | copy_ms=0.8 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 9.98 9.5 p90: 12.8 draws descartados (>0): 0
+   r FPS ~ draws -0.97
+   r FPS ~ prep -0.816
+   r FPS ~ gpu_pct 0.881
+ últimas 10 observações de mundo
+ n 10 linhas 93807 140206 UTC 18:14:57 18:15:44
+   fps=14.3 | ms=70.1 | draws=6208.5 | prep=24.35 | gpu_pct=43.0 | dropped=0.0 | making=0.0 | copy_ms=0.8 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 10.94 9.5 p90: 16.52 draws descartados (>0): 0
+   r FPS ~ draws -0.858
+   r FPS ~ prep -0.787
+   r FPS ~ gpu_pct 0.624
+ lacunas emissão >7 s 1 [(14344, '18:13:44', 7.01, 9.5, 567)]
+agua-20261207-151635-fps-1440q-fgoff 48 eventos 54
+ banda 0 200
+ n 16 linhas 169 231 UTC 18:16:47 18:18:04
+   fps=34.9 | ms=28.85 | draws=11.0 | prep=0.1 | gpu_pct=8.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 30.0 30.0 p90: 59.45 draws descartados (>0): 0
+   r FPS ~ draws -0.219
+   r FPS ~ prep 0.398
+   r FPS ~ gpu_pct -0.051
+ banda 4000 6000
+ n 9 linhas 254 318 UTC 18:18:25 18:19:42
+   fps=27.0 | ms=37.1 | draws=5858.0 | prep=6.2 | gpu_pct=83.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 24.76 23.4 p90: 29.3 draws descartados (>0): 0
+   r FPS ~ draws -0.374
+   r FPS ~ prep -0.621
+   r FPS ~ gpu_pct 0.981
+ banda 6000 8000
+ n 17 linhas 250 370 UTC 18:18:20 18:20:43
+   fps=25.4 | ms=39.4 | draws=6150.0 | prep=6.9 | gpu_pct=81.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 23.42 21.6 p90: 28.2 draws descartados (>0): 0
+   r FPS ~ draws -0.03
+   r FPS ~ prep -0.645
+   r FPS ~ gpu_pct 0.923
+ banda 10000 1000000
+ n 6 linhas 241 374 UTC 18:18:10 18:20:48
+   fps=21.2 | ms=47.3 | draws=11316.5 | prep=10.3 | gpu_pct=78.5 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 18.55 17.3 p90: 22.85 draws descartados (>0): 0
+   r FPS ~ draws 0.507
+   r FPS ~ prep -0.828
+   r FPS ~ gpu_pct 0.071
+ últimas 10 observações de mundo
+ n 10 linhas 337 374 UTC 18:20:02 18:20:48
+   fps=24.9 | ms=40.15 | draws=6208.0 | prep=7.65 | gpu_pct=78.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 21.45 20.1 p90: 26.15 draws descartados (>0): 0
+   r FPS ~ draws -0.671
+   r FPS ~ prep -0.635
+   r FPS ~ gpu_pct 0.732
+ lacunas emissão >7 s 0 []
+agua-20261207-152058-fps-1440q-fg3x 48 eventos 56
+ banda 0 200
+ n 17 linhas 170 253 UTC 18:21:08 18:22:42
+   fps=31.5 | ms=31.8 | draws=11.0 | prep=0.1 | gpu_pct=9.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 30.0 28.2 p90: 59.64 draws descartados (>0): 0
+   r FPS ~ draws -0.226
+   r FPS ~ prep 0.238
+   r FPS ~ gpu_pct 0.169
+ banda 2000 4000
+ n 1 linhas 244 244 UTC 18:22:32 18:22:32
+   fps=4.6 | ms=215.5 | draws=2152.0 | prep=6.1 | gpu_pct=4.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 4.6 4.6 p90: 4.6 draws descartados (>0): 0
+ banda 4000 6000
+ n 22 linhas 261 377 UTC 18:22:52 18:25:10
+   fps=28.75 | ms=34.75 | draws=5584.0 | prep=6.1 | gpu_pct=97.5 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 24.36 21.4 p90: 30.59 draws descartados (>0): 0
+   r FPS ~ draws -0.757
+   r FPS ~ prep -0.917
+   r FPS ~ gpu_pct 0.96
+ banda 6000 8000
+ n 7 linhas 257 309 UTC 18:22:47 18:23:48
+   fps=25.8 | ms=38.8 | draws=6061.0 | prep=6.3 | gpu_pct=92.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 24.18 23.7 p90: 27.52 draws descartados (>0): 0
+   r FPS ~ draws -0.378
+   r FPS ~ prep -0.78
+   r FPS ~ gpu_pct 0.966
+ banda 10000 1000000
+ n 1 linhas 249 249 UTC 18:22:37 18:22:37
+   fps=20.3 | ms=49.3 | draws=10977.0 | prep=10.8 | gpu_pct=94.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 20.3 20.3 p90: 20.3 draws descartados (>0): 0
+ últimas 10 observações de mundo
+ n 10 linhas 340 377 UTC 18:24:24 18:25:10
+   fps=29.6 | ms=33.75 | draws=5558.5 | prep=6.0 | gpu_pct=99.5 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 28.76 28.4 p90: 30.81 draws descartados (>0): 0
+   r FPS ~ draws -0.769
+   r FPS ~ prep -0.901
+   r FPS ~ gpu_pct 0.646
+ lacunas emissão >7 s 0 []
+agua-20261207-152520-fps-1080q-fg3x 48 eventos 56
+ banda 0 200
+ n 16 linhas 144 230 UTC 18:25:31 18:26:47
+   fps=30.0 | ms=33.3 | draws=11.0 | prep=0.1 | gpu_pct=1.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 25.85 16.8 p90: 52.85 draws descartados (>0): 0
+   r FPS ~ draws 0.274
+   r FPS ~ prep 0.505
+   r FPS ~ gpu_pct 0.623
+ banda 200 2000
+ n 1 linhas 251 251 UTC 18:27:03 18:27:03
+   fps=44.7 | ms=22.4 | draws=412.0 | prep=3.7 | gpu_pct=16.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 44.7 44.7 p90: 44.7 draws descartados (>0): 0
+ banda 4000 6000
+ n 18 linhas 243 355 UTC 18:26:53 18:29:06
+   fps=29.55 | ms=33.8 | draws=5857.5 | prep=5.95 | gpu_pct=84.0 | dropped=0.0 | making=0.0 | copy_ms=0.05 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 26.55 1.9 p90: 30.33 draws descartados (>0): 0
+   r FPS ~ draws -0.285
+   r FPS ~ prep -0.926
+   r FPS ~ gpu_pct 0.996
+ banda 6000 8000
+ n 8 linhas 263 375 UTC 18:27:19 18:29:31
+   fps=27.8 | ms=35.95 | draws=6371.5 | prep=6.2 | gpu_pct=83.5 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 24.36 22.4 p90: 30.09 draws descartados (>0): 0
+   r FPS ~ draws 0.222
+   r FPS ~ prep -0.869
+   r FPS ~ gpu_pct 0.898
+ banda 8000 10000
+ n 3 linhas 363 371 UTC 18:29:16 18:29:26
+   fps=27.7 | ms=36.1 | draws=8095.0 | prep=7.4 | gpu_pct=86.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.2 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 26.02 25.6 p90: 27.78 draws descartados (>0): 0
+   r FPS ~ draws -0.998
+   r FPS ~ prep -0.967
+   r FPS ~ gpu_pct 0.729
+ banda 10000 1000000
+ n 2 linhas 247 327 UTC 18:26:58 18:28:35
+   fps=21.75 | ms=45.95 | draws=11415.5 | prep=10.35 | gpu_pct=79.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.25 | gpu_field=0.0 | back_ms=0.2
+   fps p10/min: 21.63 21.6 p90: 21.87 draws descartados (>0): 0
+ últimas 10 observações de mundo
+ n 10 linhas 338 375 UTC 18:28:45 18:29:31
+   fps=28.1 | ms=35.6 | draws=6562.5 | prep=6.2 | gpu_pct=84.5 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 27.04 25.6 p90: 30.3 draws descartados (>0): 0
+   r FPS ~ draws -0.562
+   r FPS ~ prep -0.805
+   r FPS ~ gpu_pct 0.16
+ lacunas emissão >7 s 0 []
+agua-20261207-155334-dirigir-1080q-fg3x 49 eventos 57
+ banda 0 200
+ n 17 linhas 162 235 UTC 18:53:45 18:55:07
+   fps=31.7 | ms=31.5 | draws=11.0 | prep=0.1 | gpu_pct=1.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 28.24 12.5 p90: 60.22 draws descartados (>0): 0
+   r FPS ~ draws 0.227
+   r FPS ~ prep 0.332
+   r FPS ~ gpu_pct 0.316
+ banda 4000 6000
+ n 21 linhas 256 386 UTC 18:55:23 18:57:53
+   fps=28.8 | ms=34.7 | draws=5355.0 | prep=5.8 | gpu_pct=88.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 24.8 2.5 p90: 31.9 draws descartados (>0): 0
+   r FPS ~ draws 0.155
+   r FPS ~ prep -0.759
+   r FPS ~ gpu_pct 0.989
+ banda 6000 8000
+ n 10 linhas 252 312 UTC 18:55:17 18:56:24
+   fps=27.85 | ms=35.9 | draws=6294.5 | prep=6.55 | gpu_pct=86.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 26.71 25.9 p90: 29.54 draws descartados (>0): 0
+   r FPS ~ draws -0.486
+   r FPS ~ prep -0.683
+   r FPS ~ gpu_pct 0.864
+ banda 10000 1000000
+ n 1 linhas 247 247 UTC 18:55:12 18:55:12
+   fps=20.4 | ms=49.1 | draws=10550.0 | prep=9.2 | gpu_pct=77.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 20.4 20.4 p90: 20.4 draws descartados (>0): 0
+ últimas 10 observações de mundo
+ n 10 linhas 350 386 UTC 18:57:07 18:57:53
+   fps=30.3 | ms=33.0 | draws=5361.0 | prep=5.25 | gpu_pct=91.5 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 28.72 28.0 p90: 32.96 draws descartados (>0): 0
+   r FPS ~ draws -0.076
+   r FPS ~ prep -0.952
+   r FPS ~ gpu_pct 0.975
+ lacunas emissão >7 s 1 [(318, '18:56:31', 7.74, 2.5, 5192)]
+agua-20261207-155804-dirigir-1440q-fg3x 50 eventos 58
+ banda 0 200
+ n 17 linhas 165 253 UTC 18:58:14 18:59:48
+   fps=30.9 | ms=32.4 | draws=11.0 | prep=0.1 | gpu_pct=9.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 30.0 23.4 p90: 59.04 draws descartados (>0): 0
+   r FPS ~ draws -0.062
+   r FPS ~ prep 0.166
+   r FPS ~ gpu_pct 0.272
+ banda 200 2000
+ n 1 linhas 244 244 UTC 18:59:37 18:59:37
+   fps=16.3 | ms=61.5 | draws=349.0 | prep=3.9 | gpu_pct=6.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 16.3 16.3 p90: 16.3 draws descartados (>0): 0
+ banda 4000 6000
+ n 22 linhas 257 393 UTC 18:59:53 19:02:25
+   fps=27.85 | ms=35.9 | draws=4234.5 | prep=5.4 | gpu_pct=100.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.05 | back_ms=0.1
+   fps p10/min: 24.73 23.8 p90: 29.08 draws descartados (>0): 0
+   r FPS ~ draws -0.908
+   r FPS ~ prep -0.931
+   r FPS ~ gpu_pct 0.755
+ banda 6000 8000
+ n 9 linhas 277 318 UTC 19:00:18 19:00:59
+   fps=24.9 | ms=40.1 | draws=6251.0 | prep=7.9 | gpu_pct=97.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 23.48 21.4 p90: 25.86 draws descartados (>0): 0
+   r FPS ~ draws 0.047
+   r FPS ~ prep -0.931
+   r FPS ~ gpu_pct 0.895
+ banda 10000 1000000
+ n 1 linhas 248 248 UTC 18:59:42 18:59:42
+   fps=20.7 | ms=48.2 | draws=10321.0 | prep=10.5 | gpu_pct=98.0 | dropped=0.0 | making=2.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 20.7 20.7 p90: 20.7 draws descartados (>0): 0
+ últimas 10 observações de mundo
+ n 10 linhas 354 393 UTC 19:01:40 19:02:25
+   fps=28.4 | ms=35.2 | draws=4141.5 | prep=5.15 | gpu_pct=100.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.4 | back_ms=0.1
+   fps p10/min: 27.39 27.3 p90: 29.44 draws descartados (>0): 0
+   r FPS ~ draws -0.137
+   r FPS ~ prep -0.667
+   r FPS ~ gpu_pct 0.424
+ lacunas emissão >7 s 0 []
+agua-20261207-160308-dirigir2-1080q-fg3x 49 eventos 57
+ banda 0 200
+ n 16 linhas 168 230 UTC 19:03:19 19:04:35
+   fps=30.65 | ms=32.65 | draws=11.0 | prep=0.1 | gpu_pct=1.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 30.0 20.4 p90: 58.4 draws descartados (>0): 0
+   r FPS ~ draws 0.024
+   r FPS ~ prep 0.474
+   r FPS ~ gpu_pct 0.2
+ banda 200 2000
+ n 1 linhas 252 252 UTC 19:04:52 19:04:52
+   fps=37.2 | ms=26.9 | draws=609.0 | prep=3.4 | gpu_pct=19.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.2 | back_ms=0.0
+   fps p10/min: 37.2 37.2 p90: 37.2 draws descartados (>0): 0
+ banda 2000 4000
+ n 1 linhas 239 239 UTC 19:04:41 19:04:41
+   fps=2.5 | ms=404.7 | draws=2916.0 | prep=6.1 | gpu_pct=3.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 2.5 2.5 p90: 2.5 draws descartados (>0): 0
+ banda 4000 6000
+ n 2 linhas 256 260 UTC 19:04:57 19:05:02
+   fps=26.5 | ms=37.75 | draws=5795.0 | prep=7.0 | gpu_pct=87.5 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 26.42 26.4 p90: 26.58 draws descartados (>0): 0
+ banda 6000 8000
+ n 28 linhas 264 384 UTC 19:05:07 19:07:24
+   fps=27.0 | ms=37.0 | draws=7358.5 | prep=7.3 | gpu_pct=93.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 25.37 23.5 p90: 29.12 draws descartados (>0): 0
+   r FPS ~ draws -0.494
+   r FPS ~ prep -0.809
+   r FPS ~ gpu_pct 0.296
+ banda 10000 1000000
+ n 1 linhas 248 248 UTC 19:04:46 19:04:46
+   fps=21.3 | ms=46.9 | draws=10508.0 | prep=10.3 | gpu_pct=79.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 21.3 21.3 p90: 21.3 draws descartados (>0): 0
+ últimas 10 observações de mundo
+ n 10 linhas 348 384 UTC 19:06:39 19:07:24
+   fps=26.05 | ms=38.4 | draws=7426.5 | prep=7.55 | gpu_pct=93.5 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 25.12 23.5 p90: 27.72 draws descartados (>0): 0
+   r FPS ~ draws 0.409
+   r FPS ~ prep -0.622
+   r FPS ~ gpu_pct 0.938
+ lacunas emissão >7 s 0 []
+agua-20261207-163016-patch1-aquecer 349 eventos 3874
+ banda 0 200
+ n 349 linhas 2457 164754 UTC 19:30:30 19:59:47
+   fps=77.6 | ms=12.9 | draws=11.0 | prep=7.1 | gpu_pct=4.0 | dropped=0.0 | making=82843.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 73.2 4.3 p90: 81.5 draws descartados (>0): 0
+   r FPS ~ draws 0.513
+   r FPS ~ prep 0.597
+   r FPS ~ gpu_pct 0.34
+ lacunas emissão >7 s 0 []
+agua-20261207-170041-patch1-q 37 eventos 607
+ banda 0 200
+ n 17 linhas 2681 13299 UTC 20:00:52 20:02:14
+   fps=60.0 | ms=16.7 | draws=11.0 | prep=5.8 | gpu_pct=3.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 36.44 34.6 p90: 62.08 draws descartados (>0): 0
+   r FPS ~ draws 0.809
+   r FPS ~ prep 0.547
+   r FPS ~ gpu_pct 0.522
+ banda 200 2000
+ n 1 linhas 18324 18324 UTC 20:02:30 20:02:30
+   fps=25.8 | ms=38.8 | draws=1395.0 | prep=14.8 | gpu_pct=21.0 | dropped=0.0 | making=0.0 | copy_ms=0.2 | copy_mb=0.1 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 25.8 25.8 p90: 25.8 draws descartados (>0): 0
+ banda 4000 6000
+ n 14 linhas 22854 115167 UTC 20:02:41 20:03:58
+   fps=16.75 | ms=59.55 | draws=5477.0 | prep=18.7 | gpu_pct=43.5 | dropped=0.0 | making=0.0 | copy_ms=0.85 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 14.38 13.4 p90: 19.84 draws descartados (>0): 0
+   r FPS ~ draws -0.624
+   r FPS ~ prep -0.877
+   r FPS ~ gpu_pct 0.956
+ banda 6000 8000
+ n 3 linhas 20117 104102 UTC 20:02:36 20:03:27
+   fps=16.1 | ms=62.0 | draws=6039.0 | prep=19.0 | gpu_pct=42.0 | dropped=0.0 | making=0.0 | copy_ms=0.8 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 13.94 13.4 p90: 16.34 draws descartados (>0): 0
+   r FPS ~ draws 0.684
+   r FPS ~ prep -0.825
+   r FPS ~ gpu_pct 0.971
+ banda 10000 1000000
+ n 2 linhas 15280 16988 UTC 20:02:20 20:02:25
+   fps=12.5 | ms=80.45 | draws=11057.0 | prep=28.2 | gpu_pct=49.0 | dropped=0.0 | making=0.0 | copy_ms=0.7 | copy_mb=0.25 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 12.02 11.9 p90: 12.98 draws descartados (>0): 0
+ últimas 10 observações de mundo
+ n 10 linhas 80606 115167 UTC 20:03:12 20:03:58
+   fps=17.7 | ms=56.4 | draws=5524.5 | prep=18.25 | gpu_pct=44.0 | dropped=0.0 | making=0.0 | copy_ms=0.8 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 14.74 14.2 p90: 19.96 draws descartados (>0): 0
+   r FPS ~ draws -0.573
+   r FPS ~ prep -0.912
+   r FPS ~ gpu_pct 0.942
+ lacunas emissão >7 s 0 []
+agua-20261207-170624-rec4-quality 36 eventos 610
+ banda 0 200
+ n 19 linhas 2780 23229 UTC 20:06:36 20:08:34
+   fps=59.9 | ms=16.7 | draws=11.0 | prep=6.8 | gpu_pct=3.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 6.78 0.6 p90: 65.1 draws descartados (>0): 0
+   r FPS ~ draws -0.053
+   r FPS ~ prep -0.438
+   r FPS ~ gpu_pct 0.386
+ banda 200 2000
+ n 1 linhas 16499 16499 UTC 20:08:11 20:08:11
+   fps=13.1 | ms=76.3 | draws=338.0 | prep=17.5 | gpu_pct=5.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 13.1 13.1 p90: 13.1 draws descartados (>0): 0
+ banda 4000 6000
+ n 10 linhas 36152 99512 UTC 20:08:51 20:09:43
+   fps=14.45 | ms=69.2 | draws=5674.5 | prep=19.45 | gpu_pct=40.0 | dropped=0.0 | making=0.0 | copy_ms=0.8 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 11.57 7.7 p90: 15.52 draws descartados (>0): 0
+   r FPS ~ draws -0.158
+   r FPS ~ prep 0.224
+   r FPS ~ gpu_pct 0.984
+ banda 6000 8000
+ n 3 linhas 27868 79646 UTC 20:08:39 20:09:22
+   fps=11.4 | ms=87.6 | draws=6034.0 | prep=22.8 | gpu_pct=34.0 | dropped=0.0 | making=0.0 | copy_ms=0.8 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 7.08 6.0 p90: 12.12 draws descartados (>0): 0
+   r FPS ~ draws 0.629
+   r FPS ~ prep 0.275
+   r FPS ~ gpu_pct 0.963
+ banda 10000 1000000
+ n 3 linhas 18827 21055 UTC 20:08:17 20:08:29
+   fps=7.7 | ms=129.3 | draws=11195.0 | prep=33.9 | gpu_pct=28.0 | dropped=0.0 | making=0.0 | copy_ms=0.8 | copy_mb=0.2 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 1.94 0.5 p90: 9.06 draws descartados (>0): 0
+   r FPS ~ draws -0.982
+   r FPS ~ prep -0.626
+   r FPS ~ gpu_pct 1.0
+ últimas 10 observações de mundo
+ n 10 linhas 40302 99512 UTC 20:08:56 20:09:43
+   fps=14.45 | ms=69.2 | draws=5674.5 | prep=20.25 | gpu_pct=40.0 | dropped=0.0 | making=0.0 | copy_ms=0.8 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 11.94 11.4 p90: 15.52 draws descartados (>0): 0
+   r FPS ~ draws -0.016
+   r FPS ~ prep -0.442
+   r FPS ~ gpu_pct 0.885
+ lacunas emissão >7 s 1 [(16499, '20:08:11', 7.22, 13.1, 338)]
+agua-20261207-170953-rec4-balanced 37 eventos 631
+ banda 0 200
+ n 17 linhas 2711 13728 UTC 20:10:04 20:11:26
+   fps=60.0 | ms=16.7 | draws=11.0 | prep=5.7 | gpu_pct=3.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 58.28 57.1 p90: 70.08 draws descartados (>0): 0
+   r FPS ~ draws 0.14
+   r FPS ~ prep 0.099
+   r FPS ~ gpu_pct -0.247
+ banda 200 2000
+ n 1 linhas 15143 15143 UTC 20:11:31 20:11:31
+   fps=10.6 | ms=94.1 | draws=576.0 | prep=13.7 | gpu_pct=4.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 10.6 10.6 p90: 10.6 draws descartados (>0): 0
+ banda 4000 6000
+ n 10 linhas 29307 126131 UTC 20:11:47 20:13:00
+   fps=13.2 | ms=76.05 | draws=5853.5 | prep=23.95 | gpu_pct=35.0 | dropped=0.0 | making=0.0 | copy_ms=0.85 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 10.61 9.8 p90: 16.29 draws descartados (>0): 0
+   r FPS ~ draws -0.731
+   r FPS ~ prep -0.899
+   r FPS ~ gpu_pct 0.992
+ banda 6000 8000
+ n 7 linhas 36055 147175 UTC 20:11:52 20:13:10
+   fps=13.8 | ms=72.6 | draws=6095.0 | prep=23.3 | gpu_pct=37.0 | dropped=0.0 | making=0.0 | copy_ms=0.8 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 12.2 11.6 p90: 16.32 draws descartados (>0): 0
+   r FPS ~ draws -0.042
+   r FPS ~ prep -0.771
+   r FPS ~ gpu_pct 0.97
+ banda 10000 1000000
+ n 2 linhas 20761 24958 UTC 20:11:36 20:11:42
+   fps=11.1 | ms=89.75 | draws=10928.5 | prep=29.2 | gpu_pct=40.5 | dropped=0.0 | making=0.0 | copy_ms=0.85 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.15
+   fps p10/min: 11.1 11.1 p90: 11.1 draws descartados (>0): 0
+ últimas 10 observações de mundo
+ n 10 linhas 68194 147175 UTC 20:12:23 20:13:10
+   fps=13.6 | ms=73.75 | draws=5937.5 | prep=23.95 | gpu_pct=36.0 | dropped=0.0 | making=0.0 | copy_ms=0.8 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 12.32 11.6 p90: 16.29 draws descartados (>0): 0
+   r FPS ~ draws -0.516
+   r FPS ~ prep -0.723
+   r FPS ~ gpu_pct 0.977
+ lacunas emissão >7 s 0 []
+agua-20261207-171412-cena70-q-70pct 36 eventos 41
+ banda 0 200
+ n 17 linhas 143 237 UTC 20:14:25 20:15:46
+   fps=30.9 | ms=32.4 | draws=11.0 | prep=0.1 | gpu_pct=1.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.0 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 30.0 8.9 p90: 60.08 draws descartados (>0): 0
+   r FPS ~ draws 0.177
+   r FPS ~ prep 0.412
+   r FPS ~ gpu_pct 0.694
+ banda 2000 4000
+ n 1 linhas 243 243 UTC 20:15:52 20:15:52
+   fps=1.5 | ms=666.4 | draws=2639.0 | prep=9.4 | gpu_pct=3.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.1 | gpu_field=0.0 | back_ms=0.0
+   fps p10/min: 1.5 1.5 p90: 1.5 draws descartados (>0): 0
+ banda 6000 8000
+ n 3 linhas 252 261 UTC 20:15:57 20:16:07
+   fps=23.4 | ms=42.7 | draws=7464.0 | prep=7.9 | gpu_pct=74.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.2 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 23.24 23.2 p90: 24.6 draws descartados (>0): 0
+   r FPS ~ draws -0.978
+   r FPS ~ prep 0.919
+   r FPS ~ gpu_pct -0.96
+ banda 8000 10000
+ n 15 linhas 265 325 UTC 20:16:13 20:17:24
+   fps=22.1 | ms=45.3 | draws=8522.0 | prep=8.0 | gpu_pct=74.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.2 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 16.82 15.5 p90: 24.12 draws descartados (>0): 0
+   r FPS ~ draws -0.362
+   r FPS ~ prep -0.673
+   r FPS ~ gpu_pct 0.922
+ últimas 10 observações de mundo
+ n 10 linhas 288 325 UTC 20:16:38 20:17:24
+   fps=22.05 | ms=45.4 | draws=8550.5 | prep=7.75 | gpu_pct=75.5 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.2 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 18.87 15.9 p90: 24.16 draws descartados (>0): 0
+   r FPS ~ draws -0.605
+   r FPS ~ prep -0.448
+   r FPS ~ gpu_pct 0.913
+ lacunas emissão >7 s 0 []
+PDH/NVML UTC 2026-12-07 19:13:54.255003+00:00 2026-12-07 19:18:46.250997+00:00
+ nvml gpu_pct 292 [1.0, 64.0, 94.0, 99.0, 99.0]
+ nvml vram_used_bytes 292 [6908850176.0, 7062761472.0, 7447107584.0, 7761554636.8, 7839277056.0]
+ nvml pcie_rx_kb_s 292 [1853.0, 756218.4, 1956335.0, 3225608.65, 4607642.0]
+ nvml pcie_tx_kb_s 292 [371.0, 37635.1, 96642.0, 352071.3, 966458.0]
+ nvml graphics_mhz 292 [2197.0, 2970.0, 2992.0, 3007.0, 3045.0]
+ nvml power_mw 292 [31710.0, 83534.8, 108226.0, 123061.15, 126542.0]
+ nvml memory_util_pct 292 [1.0, 15.0, 23.0, 31.0, 33.0]
+ pdh available_mib 292 [7552.0, 7729.5, 7934.5, 8728.75, 9107.0]
+ pdh commit_limit_bytes 292 [50777690112.0, 50777690112.0, 50777690112.0, 50777690112.0, 50777690112.0]
+ pdh committed_bytes 292 [29958864896.0, 30871881318.4, 31884322816.0, 32152006041.6, 32279633920.0]
+ pdh committed_in_use_pct 292 [59.0, 60.798, 62.792, 63.319, 63.571]
+ pdh disk_c_read_bytes_sec 292 [0.0, 891128.985, 11316172.124, 58190372.693, 134352132.762]
+ pdh disk_c_read_sec 292 [0.0, 0.0, 0.0, 0.0, 0.001]
+ pdh gpu_dedicated_bytes 292 [6199996416.0, 6366589337.6, 6746767360.0, 7067206860.8, 7099359232.0]
+ pdh gpu_engine_3d_pct 292 [1.397, 67.461, 90.111, 105.765, 135.766]
+ pdh gpu_engine_copy_sum_pct 292 [3.386, 5.058, 6.539, 9.488, 13.65]
+ pdh gpu_shared_bytes 292 [947372032.0, 1081651200.0, 1087602688.0, 1102363852.8, 1190363136.0]
+ pdh page_reads_sec 292 [0.0, 9.086, 239.687, 1059.125, 2116.74]
+ pdh pagefile_usage_pct 292 [1.117, 1.117, 1.206, 1.207, 1.207]
+ pdh pages_input_sec 292 [0.0, 38.362, 2696.378, 14206.634, 32769.665]
+ pdh proc_cpu_pct 292 [386.401, 837.34, 943.157, 1076.97, 1125.637]
+ pdh proc_io_read_bytes_sec 292 [15950.002, 8084802.585, 47130542.071, 170825602.688, 342432444.168]
+ pdh proc_io_write_bytes_sec 292 [0.0, 0.0, 199364.049, 3517673.019, 5544841.776]
+ pdh proc_page_faults_sec 292 [1.991, 13882.285, 36670.883, 82011.081, 130451.969]
+ pdh proc_private_bytes 292 [17862451200.0, 18537096806.4, 19056101376.0, 20136922931.2, 20300013568.0]
+ pdh proc_threads 292 [136.0, 136.0, 138.0, 140.0, 140.0]
+ pdh proc_working_set_bytes 292 [13952040960.0, 14511581593.6, 14958755840.0, 15231543500.8, 15359062016.0]
+ pdh proc_working_set_priv_bytes 292 [9776128000.0, 10334699520.0, 10782515200.0, 11043145932.8, 11169071104.0]
+ PDH inválidas Counter({'gpu_engine_compute_pct': 292})
+Estados manual (descarta primeiros 5 s depois das mudanças)
+FG3x Reflex boost
+ n 15 linhas 322 391 UTC 19:13:54 19:15:11
+   fps=20.6 | ms=48.6 | draws=6019.0 | prep=8.9 | gpu_pct=100.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=1.8 | back_ms=0.1
+   fps p10/min: 18.7 18.4 p90: 23.46 draws descartados (>0): 0
+   r FPS ~ draws -0.64
+   r FPS ~ prep -0.741
+   r FPS ~ gpu_pct -0.085
+FG2x Reflex misto
+ n 3 linhas 400 412 UTC 19:15:21 19:15:36
+   fps=19.3 | ms=51.8 | draws=7203.0 | prep=11.2 | gpu_pct=100.0 | dropped=0.0 | making=0.0 | copy_ms=0.0 | copy_mb=0.3 | gpu_field=3.5 | back_ms=0.1
+   fps p10/min: 14.74 13.6 p90: 19.7 draws descartados (>0): 0
+   r FPS ~ draws 0.968
+   r FPS ~ prep -0.313
+   r FPS ~ gpu_pct 0.997
+FG off Reflex on
+ n 7 linhas 434 458 UTC 19:15:57 19:16:28
+   fps=18.0 | ms=55.6 | draws=6991.0 | prep=11.8 | gpu_pct=88.0 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 14.46 12.9 p90: 21.46 draws descartados (>0): 0
+   r FPS ~ draws -0.885
+   r FPS ~ prep -0.641
+   r FPS ~ gpu_pct 0.914
+FG3x Reflex on
+ n 26 linhas 469 578 UTC 19:16:38 19:18:46
+   fps=25.7 | ms=38.9 | draws=6167.5 | prep=7.75 | gpu_pct=94.5 | dropped=0.0 | making=0.0 | copy_ms=0.1 | copy_mb=0.3 | gpu_field=0.0 | back_ms=0.1
+   fps p10/min: 19.65 18.1 p90: 27.45 draws descartados (>0): 0
+   r FPS ~ draws -0.305
+   r FPS ~ prep -0.914
+   r FPS ~ gpu_pct -0.327
+Reflex v1.2.2 2170 [(147.0, 305), (1.0, 40.1), (7.5, 61.8)] [(532, 33, 33.3, 61.8), (1222, 142, 25.2, 48.4), (546, 99, 40.1, 45.3)]
+Reflex v1.2.3-manual 159 [(302.0, 305), (0.0, 15.2), (0.0, 33.0)] [(428, 206, 0.5, 33.0), (410, 193, 6.6, 24.0), (467, 94, 2.9, 15.4)]
+Reflex NG-T1 0 [] []
+Diagnóstico de descritores, estatística por linha com >=1000 binds de tabela
+colunas p50: binds, ms tables, views refeitas, ms refeitas, waits lock, ms lock, asks memória, ms memória
+agua-20261207-150003-diag-q-cap 65 [12800.0, 87.1, 379.0, 1.6, 5.0, 0.4, 45659.0, 43.9]
+agua-20261207-150406-diag-b-cap 124 [13184.0, 88.75, 364.0, 1.65, 4.0, 0.3, 46907.0, 44.95]
+agua-20261207-151209-diag-q-rec 114 [12816.0, 89.44999999999999, 410.5, 3.9, 5.0, 0.4, 46261.5, 45.05]
+agua-20261207-170041-patch1-q 99 [12240.0, 92.8, 352.0, 1.5, 4.0, 0.3, 45176.0, 38.9]
+agua-20261207-170624-rec4-quality 83 [12761.0, 99.2, 380.0, 2.7, 4.0, 0.4, 46092.0, 44.5]
+agua-20261207-170953-rec4-balanced 97 [12664.0, 89.8, 442.0, 3.9, 5.0, 0.5, 45764.0, 45.4]

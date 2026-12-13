@@ -1,0 +1,51 @@
+﻿=== preflight default (exit=0) ===
+{
+    "commit":  "f9dfb76f284a59738c62b9b1a98461c2eeabeeaa",
+    "binario_sha256":  "6C2E592DC09B9BB398F0CEA4DC01256B9DC624F281162FF1CDA52B86841DF85B",
+    "executavel":  "C:\\Games\\VIctory-NVIDIA\\upstream-f9dfb76f\\victory.exe",
+    "args":  "play \"D:\\ReC\\gta-6\\GTA6.Xbox.v1.0.2.1\\game_scarlett_master.exe\" --series-s --dlss balanced",
+    "cwd":  "C:\\Games\\VIctory-NVIDIA\\upstream-f9dfb76f\\runs\\20261128-215208-e79b0b60",
+    "ambiente":  {
+                     "VICTORY_HOME":  "C:\\Games\\VIctory-NVIDIA\\upstream-f9dfb76f\\runs\\20261128-215208-e79b0b60\\home",
+                     "VICTORY_DATA_DIR":  "C:\\Games\\VIctory-NVIDIA\\upstream-f9dfb76f\\runs\\20261128-215208-e79b0b60\\home\\data",
+                     "VICTORY_CACHE_DIR":  "C:\\Games\\VIctory-NVIDIA\\upstream-f9dfb76f\\runs\\20261128-215208-e79b0b60\\cache",
+                     "VICTORY_STREAMLINE_DIR":  "C:\\Games\\VIctory-NVIDIA\\upstream-f9dfb76f\\streamline",
+                     "TEMP":  "C:\\Games\\VIctory-NVIDIA\\upstream-f9dfb76f\\runs\\20261128-215208-e79b0b60\\temp",
+                     "TMP":  "C:\\Games\\VIctory-NVIDIA\\upstream-f9dfb76f\\runs\\20261128-215208-e79b0b60\\temp"
+                 },
+    "saves":  "C:\\Games\\VIctory-NVIDIA\\upstream-f9dfb76f\\runs\\20261128-215208-e79b0b60\\home\\data\\7952987A\\saves",
+    "settings_xml":  "C:\\Games\\VIctory-NVIDIA\\upstream-f9dfb76f\\runs\\20261128-215208-e79b0b60\\home\\data\\7952987A\\storage\\settings\\settings.xml",
+    "F1":  "C:\\Games\\VIctory-NVIDIA\\upstream-f9dfb76f\\runs\\20261128-215208-e79b0b60\\home\\victory-settings.txt",
+    "logs":  "C:\\Games\\VIctory-NVIDIA\\upstream-f9dfb76f\\runs\\20261128-215208-e79b0b60\\home\\logs",
+    "cache_inicial":  "vazio",
+    "perfil":  "Series S, DLSS Balanced, FG OFF, RT OFF",
+    "res_1080":  false,
+    "seed_arquivos":  19,
+    "janela_segundos":  25
+}
+
+=== preflight -Res1080 (exit=0) ===
+{
+    "commit":  "f9dfb76f284a59738c62b9b1a98461c2eeabeeaa",
+    "binario_sha256":  "6C2E592DC09B9BB398F0CEA4DC01256B9DC624F281162FF1CDA52B86841DF85B",
+    "executavel":  "C:\\Games\\VIctory-NVIDIA\\upstream-f9dfb76f\\victory.exe",
+    "args":  "play \"D:\\ReC\\gta-6\\GTA6.Xbox.v1.0.2.1\\game_scarlett_master.exe\" --series-s --dlss balanced --res 1080",
+    "cwd":  "C:\\Games\\VIctory-NVIDIA\\upstream-f9dfb76f\\runs\\20261128-215208-31162247",
+    "ambiente":  {
+                     "VICTORY_HOME":  "C:\\Games\\VIctory-NVIDIA\\upstream-f9dfb76f\\runs\\20261128-215208-31162247\\home",
+                     "VICTORY_DATA_DIR":  "C:\\Games\\VIctory-NVIDIA\\upstream-f9dfb76f\\runs\\20261128-215208-31162247\\home\\data",
+                     "VICTORY_CACHE_DIR":  "C:\\Games\\VIctory-NVIDIA\\upstream-f9dfb76f\\runs\\20261128-215208-31162247\\cache",
+                     "VICTORY_STREAMLINE_DIR":  "C:\\Games\\VIctory-NVIDIA\\upstream-f9dfb76f\\streamline",
+                     "TEMP":  "C:\\Games\\VIctory-NVIDIA\\upstream-f9dfb76f\\runs\\20261128-215208-31162247\\temp",
+                     "TMP":  "C:\\Games\\VIctory-NVIDIA\\upstream-f9dfb76f\\runs\\20261128-215208-31162247\\temp"
+                 },
+    "saves":  "C:\\Games\\VIctory-NVIDIA\\upstream-f9dfb76f\\runs\\20261128-215208-31162247\\home\\data\\7952987A\\saves",
+    "settings_xml":  "C:\\Games\\VIctory-NVIDIA\\upstream-f9dfb76f\\runs\\20261128-215208-31162247\\home\\data\\7952987A\\storage\\settings\\settings.xml",
+    "F1":  "C:\\Games\\VIctory-NVIDIA\\upstream-f9dfb76f\\runs\\20261128-215208-31162247\\home\\victory-settings.txt",
+    "logs":  "C:\\Games\\VIctory-NVIDIA\\upstream-f9dfb76f\\runs\\20261128-215208-31162247\\home\\logs",
+    "cache_inicial":  "vazio",
+    "perfil":  "Series S, DLSS Balanced, FG OFF, RT OFF",
+    "res_1080":  true,
+    "seed_arquivos":  19,
+    "janela_segundos":  25
+}

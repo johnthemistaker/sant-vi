@@ -1,0 +1,152 @@
+=== All water_vio (B>22 & B>2.2*G, d20!=0): 739 pixels ===
+  Distance (L-inf) to nearest non-water (t0+61==0): [(0, 11), (1, 483), (2, 185), (3, 41), (4, 14), (5, 5)]
+
+=== Open-water vio pixels (dist >= 5): 5 ===
+  ( 601,423) dist= 5 cls=0x4100 z1=0.000333 z2=0.000528 RGB=(  7.77, 13.62, 33.00) A= 33.19
+  ( 692,439) dist= 5 cls=0x4100 z1=0.000399 z2=0.000617 RGB=(  6.43, 12.48, 27.88) A= 28.02
+  ( 601,446) dist= 5 cls=0x4100 z1=0.000483 z2=0.000660 RGB=(  6.59, 12.36, 31.61) A= 31.80
+  ( 649,449) dist= 5 cls=0x4100 z1=0.000470 z2=0.000677 RGB=(  6.86, 12.52, 31.75) A= 31.89
+  ( 673,491) dist= 5 cls=0x3c00 z1=0.000701 z2=0.000918 RGB=(  4.88, 10.02, 25.86) A= 25.97
+
+=== Check f5919 ALL inputs at open-water vio (676,454) vs clean (675,454) ===
+  f5919-e68024-in-pixel-t0-100-srv.prb: 70x52 fmt=35 pitch=512 rows=52
+  f5919-e68024-in-pixel-t0-101-srv.prb: 704x288 fmt=28 pitch=2816 rows=288
+  f5919-e68024-in-pixel-t0-116-srv.prb: 212x154 fmt=10 pitch=1792 rows=154
+  f5919-e68024-in-pixel-t0-117-srv.prb: 141x103 fmt=10 pitch=1280 rows=103
+  f5919-e68024-in-pixel-t0-121-srv.prb: 4224x36 fmt=42 pitch=16896 rows=36
+  f5919-e68024-in-pixel-t0-124-srv.prb: 704x288 fmt=41 pitch=2816 rows=288
+  f5919-e68024-in-pixel-t0-125-srv.prb: 704x288 fmt=28 pitch=2816 rows=288
+  f5919-e68024-in-pixel-t0-126-srv.prb: 704x288 fmt=42 pitch=2816 rows=288
+  f5919-e68024-in-pixel-t0-132-srv.prb: 141x103 fmt=10 pitch=1280 rows=103
+  f5919-e68024-in-pixel-t0-134-srv.prb: 704x288 fmt=24 pitch=2816 rows=288
+  f5919-e68024-in-pixel-t0-145-srv.prb: 1127x730 fmt=62 pitch=1280 rows=730
+  f5919-e68024-in-pixel-t0-146-srv.prb: 704x288 fmt=28 pitch=2816 rows=288
+  f5919-e68024-in-pixel-t0-153-srv.prb: 16x1 fmt=24 pitch=256 rows=1
+  f5919-e68024-in-pixel-t0-156-srv.prb: 212x154 fmt=10 pitch=1792 rows=154
+  f5919-e68024-in-pixel-t0-160-srv.prb: 704x288 fmt=61 pitch=768 rows=288
+  f5919-e68024-in-pixel-t0-164-srv.prb: 1280x720 fmt=39 pitch=5120 rows=720
+  f5919-e68024-in-pixel-t0-54-srv.prb: 1280x720 fmt=39 pitch=5120 rows=720
+  f5919-e68024-in-pixel-t0-57-srv.prb: 704x288 fmt=42 pitch=2816 rows=288
+  f5919-e68024-in-pixel-t0-61-srv.prb: 1280x45 fmt=57 pitch=2560 rows=45
+  f5919-e68024-in-pixel-t0-72-srv.prb: 71x52 fmt=10 pitch=768 rows=52
+  f5919-e68024-in-pixel-t0-73-srv.prb: 704x288 fmt=27 pitch=2816 rows=288
+  f5919-e68024-in-pixel-t0-94-srv.prb: 704x288 fmt=28 pitch=2816 rows=288
+  f5919-e68024-in-pixel-t0-95-srv.prb: 704x288 fmt=61 pitch=768 rows=288
+  f5919-e68024-in-pixel-t1-10-srv.prb: 88x36 fmt=42 pitch=512 rows=468
+  f5919-e68024-in-pixel-t1-9-srv.prb: 352x144 fmt=57 pitch=768 rows=144
+
+-- Comparing (676,454) [VIO] vs (675,454) [CLEAN] in f5919 inputs --
+  f5919-e68024-in-pixel-t0-101-srv.prb  : VIO=(255, 255, 255, 255) | CLN=(255, 255, 255, 255)
+  f5919-e68024-in-pixel-t0-116-srv.prb  : VIO=(0.0002, 0.0001, 0.0002, 1.0) | CLN=(0.0002, 0.0001, 0.0002, 1.0)
+  f5919-e68024-in-pixel-t0-117-srv.prb  : VIO=(0.0, 0.0, 0.0, 0.0) | CLN=(0.0, 0.0, 0.0, 0.0)
+  f5919-e68024-in-pixel-t0-124-srv.prb  : VIO=0.00049 | CLN=0.00049
+  f5919-e68024-in-pixel-t0-125-srv.prb  : VIO=(161, 0, 255, 255) | CLN=(159, 0, 255, 255) DIFF!
+  f5919-e68024-in-pixel-t0-126-srv.prb  : VIO=0x9c991e14 | CLN=0x9c791a14 DIFF!
+  f5919-e68024-in-pixel-t0-132-srv.prb  : VIO=(0.0146, 0.8267, 0.8687, 0.1898) | CLN=(0.0146, 0.8267, 0.8687, 0.1898)
+  f5919-e68024-in-pixel-t0-134-srv.prb  : VIO=(529, 479, 1023, 0) | CLN=(494, 541, 1018, 0) DIFF!
+  f5919-e68024-in-pixel-t0-145-srv.prb  : VIO=fmt=62 | CLN=fmt=62
+  f5919-e68024-in-pixel-t0-146-srv.prb  : VIO=(62, 227, 151, 129) | CLN=(58, 217, 215, 129) DIFF!
+  f5919-e68024-in-pixel-t0-156-srv.prb  : VIO=(0.0824, 0.0604, 0.072, 1.0) | CLN=(0.0824, 0.0604, 0.072, 1.0)
+  f5919-e68024-in-pixel-t0-160-srv.prb  : VIO=fmt=61 | CLN=fmt=61
+  f5919-e68024-in-pixel-t0-164-srv.prb  : VIO=fmt=39 | CLN=fmt=39
+  f5919-e68024-in-pixel-t0-54-srv.prb   : VIO=fmt=39 | CLN=fmt=39
+  f5919-e68024-in-pixel-t0-57-srv.prb   : VIO=0x8f29ae1a | CLN=0x9410fe0e DIFF!
+  f5919-e68024-in-pixel-t0-61-srv.prb   : VIO=0xffff | CLN=0xffff
+  f5919-e68024-in-pixel-t0-73-srv.prb   : VIO=(117, 106, 89, 133) | CLN=(120, 110, 92, 133) DIFF!
+  f5919-e68024-in-pixel-t0-94-srv.prb   : VIO=(36, 36, 36, 14) | CLN=(36, 36, 36, 13) DIFF!
+  f5919-e68024-in-pixel-t0-95-srv.prb   : VIO=fmt=61 | CLN=fmt=61
+  f5919-e68024-in-pixel-t1-9-srv.prb    : VIO=0x4 | CLN=0x4
+
+-- Comparing (663,496) [VIO] vs (665,496) [CLEAN] in f5919 inputs --
+  f5919-e68024-in-pixel-t0-101-srv.prb  : VIO=(255, 255, 255, 255) | CLN=(255, 255, 255, 255)
+  f5919-e68024-in-pixel-t0-116-srv.prb  : VIO=(0.0003, 0.0003, 0.0004, 1.0) | CLN=(0.0003, 0.0003, 0.0004, 1.0)
+  f5919-e68024-in-pixel-t0-117-srv.prb  : VIO=(0.0, 0.0, 0.0, 0.0) | CLN=(0.0, 0.0, 0.0, 0.0)
+  f5919-e68024-in-pixel-t0-124-srv.prb  : VIO=0.000716 | CLN=0.000715 DIFF!
+  f5919-e68024-in-pixel-t0-125-srv.prb  : VIO=(120, 0, 255, 255) | CLN=(120, 0, 255, 255)
+  f5919-e68024-in-pixel-t0-126-srv.prb  : VIO=0x9cdd202a | CLN=0x9ced282a DIFF!
+  f5919-e68024-in-pixel-t0-132-srv.prb  : VIO=(0.0138, 0.8066, 0.8623, 0.2025) | CLN=(0.0138, 0.8066, 0.8623, 0.2025)
+  f5919-e68024-in-pixel-t0-134-srv.prb  : VIO=(522, 535, 1023, 0) | CLN=(518, 485, 1023, 0) DIFF!
+  f5919-e68024-in-pixel-t0-145-srv.prb  : VIO=fmt=62 | CLN=fmt=62
+  f5919-e68024-in-pixel-t0-146-srv.prb  : VIO=(7, 171, 215, 118) | CLN=(4, 26, 55, 118) DIFF!
+  f5919-e68024-in-pixel-t0-156-srv.prb  : VIO=(0.0793, 0.0584, 0.0671, 1.0) | CLN=(0.0793, 0.0584, 0.0671, 1.0)
+  f5919-e68024-in-pixel-t0-160-srv.prb  : VIO=fmt=61 | CLN=fmt=61
+  f5919-e68024-in-pixel-t0-164-srv.prb  : VIO=fmt=39 | CLN=fmt=39
+  f5919-e68024-in-pixel-t0-54-srv.prb   : VIO=fmt=39 | CLN=fmt=39
+  f5919-e68024-in-pixel-t0-57-srv.prb   : VIO=0x96196031 | CLN=0x96416231 DIFF!
+  f5919-e68024-in-pixel-t0-61-srv.prb   : VIO=0xffff | CLN=0xffff
+  f5919-e68024-in-pixel-t0-73-srv.prb   : VIO=(122, 114, 98, 26) | CLN=(120, 113, 97, 26) DIFF!
+  f5919-e68024-in-pixel-t0-94-srv.prb   : VIO=(36, 36, 36, 5) | CLN=(36, 36, 36, 5)
+  f5919-e68024-in-pixel-t0-95-srv.prb   : VIO=fmt=61 | CLN=fmt=61
+  f5919-e68024-in-pixel-t1-9-srv.prb    : VIO=0x2b | CLN=0x2b
+
+=== Decoding f5919-e68024 c0..c4 (bind.bin) ===
+
+-- f5919-e68024-c0-bind.bin (544 bytes, 136 dwords) --
+  +0x130 (dw  76): u32=1920 (0x780)
+  +0x138 (dw  78): u32=1080 (0x438)
+  Changed dwords f5919->f5920: 0
+
+-- f5919-e68024-c1-bind.bin (3424 bytes, 856 dwords) --
+  Changed dwords f5919->f5920: 0
+
+-- f5919-e68024-c2-bind.bin (48 bytes, 12 dwords) --
+  +0x000 (dw  0): u32=0xc6500000 (3327131648) f32=-13312
+  +0x004 (dw  1): u32=0xc6100000 (3322937344) f32=-9216
+  +0x008 (dw  2): u32=0x46800000 (1182793728) f32=16384
+  +0x00c (dw  3): u32=0x47040000 (1191444480) f32=33792
+  +0x010 (dw  4): u32=0xc5400000 (3309305856) f32=-3072
+  +0x014 (dw  5): u32=0xc5c00000 (3317694464) f32=-6144
+  +0x018 (dw  6): u32=0x44c00000 (1153433600) f32=1536
+  +0x01c (dw  7): u32=0x44c00000 (1153433600) f32=1536
+  +0x020 (dw  8): u32=0x387fffff (947912703) f32=6.10352e-05
+  +0x024 (dw  9): u32=0xb7f83e0f (3086499343) f32=-2.95928e-05
+  +0x028 (dw 10): u32=0x3f4fffff (1062207487) f32=0.8125
+  +0x02c (dw 11): u32=0x3f3a2e8c (1060777612) f32=0.727273
+
+-- f5919-e68024-c3-bind.bin (656 bytes, 164 dwords) --
+  +0x150 (dw  84): f32=640 (~640)
+  +0x154 (dw  85): f32=640 (~640)
+  +0x158 (dw  86): f32=0.0015625 (~0.0015625)
+  +0x15c (dw  87): f32=0.0015625 (~0.0015625)
+  +0x170 (dw  92): f32=640 (~640)
+  +0x178 (dw  94): f32=0.0015625 (~0.0015625)
+  Changed dwords f5919->f5920: 34
+    +0x060 (dw  24): f19=16.7574 (0x41860f3c) -> f20=16.759 (0x41861266)
+    +0x070 (dw  28): f19=15343.8 (0x466fbf46) -> f20=15345.2 (0x466fc4e0)
+    +0x090 (dw  36): f19=0.188704 (0x3e413b83) -> f20=0.188721 (0x3e414012)
+    +0x098 (dw  38): f19=0.00787094 (0x3c00f51f) -> f20=0.00787095 (0x3c00f526)
+    +0x09c (dw  39): f19=127.05 (0x42fe1966) -> f20=127.049 (0x42fe1958)
+    +0x0d0 (dw  52): f19=0.948471 (0x3f72cefd) -> f20=0.948529 (0x3f72d2c8)
+    +0x0d4 (dw  53): f19=0.221009 (0x3e62503d) -> f20=0.221013 (0x3e625141)
+    +0x0d8 (dw  54): f19=0.556472 (0x3f0e74f7) -> f20=0.556475 (0x3f0e751e)
+    +0x110 (dw  68): f19=5.29932e-05 (0x385e44fa) -> f20=5.29883e-05 (0x385e3fbb)
+    +0x190 (dw 100): f19=-2353.67 (0xc5131aa4) -> f20=-2354.31 (0xc5132505)
+    +0x194 (dw 101): f19=-5528.72 (0xc5acc5cc) -> f20=-5533.79 (0xc5acee4f)
+    +0x198 (dw 102): f19=6.85563 (0x40db6156) -> f20=7.33149 (0x40ea9b8e)
+    +0x19c (dw 103): f19=0.4 (0x3ecccccd) -> f20=0.25 (0x3e800000)
+    +0x1b0 (dw 108): f19=0.00828018 (0x3c07a99a) -> f20=0.00827942 (0x3c07a667)
+    +0x1d0 (dw 116): f19=-1 (0xbf800000) -> f20=2e-05 (0x37a7c5ac)
+    +0x1d4 (dw 117): f19=0 (0x00000000) -> f20=-1 (0xbf7fffff)
+    +0x1d8 (dw 118): f19=0 (0x00000000) -> f20=8.02005e-06 (0x37068dd9)
+    +0x1dc (dw 119): f19=0 (0x00000000) -> f20=8e-06 (0x370637bc)
+    +0x1e4 (dw 121): f19=1 (0x3f800000) -> f20=8e-06 (0x370637bc)
+    +0x1e8 (dw 122): f19=0 (0x00000000) -> f20=1.00251 (0x3f80521f)
+
+-- f5919-e68024-c4-bind.bin (480 bytes, 120 dwords) --
+  Changed dwords f5919->f5920: 16
+    +0x060 (dw  24): f19=-0.000735522 (0xba40d00d) -> f20=0.000443974 (0x39e8c533)
+    +0x064 (dw  25): f19=-0.001164 (0xba989183) -> f20=3.08845e-05 (0x380189f5)
+    +0x140 (dw  80): f19=-0.000735522 (0xba40d00d) -> f20=0.000443974 (0x39e8c533)
+    +0x144 (dw  81): f19=-0.001164 (0xba989183) -> f20=3.08845e-05 (0x380189f5)
+    +0x160 (dw  88): f19=-0.918218 (0xbf6b105e) -> f20=-0.917184 (0xbf6acc92)
+    +0x164 (dw  89): f19=-0.0712599 (0xbd91f0b9) -> f20=-0.0702119 (0xbd8fcb45)
+    +0x170 (dw  92): f19=1.67699 (0x3fd6a7b6) -> f20=1.67756 (0x3fd6ba41)
+    +0x174 (dw  93): f19=-0.0389819 (0xbd1fab89) -> f20=-0.0384087 (0xbd1d5264)
+    +0x180 (dw  96): f19=-1.73258e-05 (0xb79156f3) -> f20=1.04569e-05 (0x372f6ffe)
+    +0x184 (dw  97): f19=3.39799 (0x405978bf) -> f20=3.39802 (0x40597935)
+    +0x1a0 (dw 104): f19=-0.918218 (0xbf6b105e) -> f20=-0.917184 (0xbf6acc92)
+    +0x1a4 (dw 105): f19=-0.0712599 (0xbd91f0b9) -> f20=-0.0702119 (0xbd8fcb45)
+    +0x1b0 (dw 108): f19=1.67699 (0x3fd6a7b6) -> f20=1.67756 (0x3fd6ba41)
+    +0x1b4 (dw 109): f19=-0.0389819 (0xbd1fab89) -> f20=-0.0384087 (0xbd1d5264)
+    +0x1c0 (dw 112): f19=-1.73258e-05 (0xb79156f3) -> f20=1.04569e-05 (0x372f6ffe)
+    +0x1c4 (dw 113): f19=3.39799 (0x405978bf) -> f20=3.39802 (0x40597935)

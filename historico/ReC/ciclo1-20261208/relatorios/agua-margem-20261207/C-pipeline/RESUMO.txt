@@ -1,0 +1,22 @@
+FRENTE C — Pipeline e recursos | revisão estática v1.2.3, comparação v1.2.2
+A causa do halo continua em aberto. O print aponta para silhuetas e contatos contra a água.
+1. Priorizar composição/refração/SSR e máscara ou profundidade de margem antes do SR.
+2. Em seguida, histórico/desoclusão e visibilidade de reflexo/probes via DXR.
+3. Barreira, cópia de cena, alias de heap/LDS, sampler e formato têm testes dedicados.
+#1269: 1280x720 com DLSS M e FSR Quality reproduziu. FG on/off preservou o halo em DLSS Q.
+Balanced 1120x624 e Performance 960x544 ficaram limpos no A/B DLSS daquele relato.
+O “Native” de #1269 era upscaler off, caminho TAA2 do título, sem tamanho interno medido.
+Preset M igual ainda muda PerfQualityValue, jitter, layout de buffers e histórico.
+#1916 inclui comentário AMD/FG off. Em Performance houve faixas azuis em outro ponto.
+A própria v1.2.2 já inclui #1858 e #1691; #637 mira mosaico/LDS/NaN e segue pista separada.
+Border custom imediato cai em preto transparente; o dinâmico aceita quatro floats.
+DXR: reflexos VBuffer, sombras e probes, com teste alfa inline onde o shader pede.
+A presença da água/mangues na BVH daquela cena depende de captura.
+A coleta de 04:38, antes do print, registrou FG 3x, DLSS Quality M, DXR 1.2 e overrides.
+Seu vínculo com o print de 04:48:31 precisa ser confirmado.
+No perfil da coleta, valores antes do override: água 4 Custom e iluminação 1 Medium.
+water_lighting_quality vem do título e seu número de referência não apareceu no log.
+Teste prioritário: FG off → comparação de backends/escala → capturar antes/depois do primeiro passe.
+Se o halo já estiver na cor pré-SR, seguir depth, máscara, cópia e VBuffer até o produtor.
+Se estiver só na saída, investigar SR, pós-processamento ou FG conforme o primeiro desvio.
+Detalhes e referências em C:/ReC-relatorios/_work/agua-margem-20261207/C-pipeline/RELATORIO.md

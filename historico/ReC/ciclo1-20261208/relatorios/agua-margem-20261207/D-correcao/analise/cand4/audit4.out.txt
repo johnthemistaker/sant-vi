@@ -1,0 +1,96 @@
+
+==================== 577248728544d74b.compute (ISA=1290, DXIL=4030) ====================
+  DXIL_HDR: ; Note: shader requires additional functionality:
+  DXIL_HDR: ;       Typed UAV Load Additional Formats
+  DXIL_HDR: ;       Wave level operations
+  DXIL_HDR: ;       64-Bit integer
+  DXIL_HDR: ; NumThreads=(64,1,1)
+  DXIL_HDR: ; WaveSize=32
+  DXIL_HDR: ; cbuffer
+  DXIL_HDR: ;                                   cbuffer      NA          NA     CB0            cb0     1
+  DXIL_HDR: ;                                   sampler      NA          NA      S0             s0     1
+  DXIL_HDR: ;                                   sampler      NA          NA      S1             s1     1
+  DXIL_HDR: ;                                   texture    byte         r/o      T0    t252,space1     1
+  DXIL_HDR: ;                                   texture    byte         r/o      T1    t253,space1     1
+  ISA image_sample/gather/load/store: 61 -> {'image_load': 12, 'image_gather4_lz': 2, 'image_sample': 42, 'image_sample_lz': 4, 'image_store': 1}
+  ISA buffer_*: 4 -> {'buffer_load_dword': 4}
+  ISA v_rcp/v_rsq/v_div: 26 -> {'v_rcp_f32': 26}
+  ISA v_mul_legacy/mad_legacy: 99 -> {'v_mul_legacy_f32': 99}
+  ISA v_cmp_class: 0 -> {}
+  ISA wqm/quad/wave: 21 -> {'s_wqm_b64': 1, 's_brev_b32': 18, 's_getpc_b64': 2}
+  ISA div_modifiers: 0 -> {}
+  ISA d16/a16/unorm: 0 -> {}
+  DXIL texture/sample/gather/buffer: {'@dx.op.rawBufferLoad': 117, '@dx.op.textureLoad': 14, '@dx.op.textureGather': 3, '@dx.op.sampleGrad': 43, '@dx.op.sampleLevel': 5, '@dx.op.textureStore': 2}
+  DXIL wave/quad/barrier: {'@dx.op.waveGetLaneIndex': 26, '@dx.op.barrier': 2, '@dx.op.waveReadLaneFirst': 2, '@dx.op.waveReadLaneAt': 145}
+  DXIL fdiv/rcp/sqrt/rsqrt: {'fdiv float': 26, '@dx.op.unary.f32(i32 24,': 2}
+  DXIL ResourceProperties: {'ResourceProperties { i32 13, i32 32 }': 1, 'ResourceProperties { i32 11, i32 0 }': 17, 'ResourceProperties { i32 2, i32 1033 }': 23, 'ResourceProperties { i32 2, i32 1029 }': 2, 'ResourceProperties { i32 14, i32 0 }': 4, 'ResourceProperties { i32 7, i32 1033 }': 2, 'ResourceProperties { i32 4, i32 1033 }': 4, 'ResourceProperties { i32 4098, i32 1033 }': 1}
+
+==================== 731a39171b568298.compute (ISA=773, DXIL=2018) ====================
+  DXIL_HDR: ; Note: shader requires additional functionality:
+  DXIL_HDR: ;       Typed UAV Load Additional Formats
+  DXIL_HDR: ;       Wave level operations
+  DXIL_HDR: ; NumThreads=(64,1,1)
+  DXIL_HDR: ; WaveSize=32
+  DXIL_HDR: ; cbuffer
+  DXIL_HDR: ;                                   cbuffer      NA          NA     CB0            cb0     1
+  DXIL_HDR: ;                                   sampler      NA          NA      S0             s0     1
+  DXIL_HDR: ;                                   sampler      NA          NA      S1             s1     1
+  DXIL_HDR: ;                                   sampler      NA          NA      S2             s2     1
+  DXIL_HDR: ;                                   texture    byte         r/o      T0    t252,space1     1
+  DXIL_HDR: ;                                   texture    byte         r/o      T1    t253,space1     1
+  ISA image_sample/gather/load/store: 29 -> {'image_load': 7, 'image_sample': 7, 'image_store': 3, 'image_sample_lz': 8, 'image_gather4_lz': 4}
+  ISA buffer_*: 2 -> {'buffer_load_format_x': 2}
+  ISA v_rcp/v_rsq/v_div: 13 -> {'v_rcp_f32': 12, 'v_rsq_f32': 1}
+  ISA v_mul_legacy/mad_legacy: 65 -> {'v_mul_legacy_f32': 65}
+  ISA v_cmp_class: 3 -> {'v_cmp_class_f32': 3}
+  ISA wqm/quad/wave: 5 -> {'s_wqm_b64': 1, 'v_readfirstlane_b32': 3, 's_brev_b32': 1}
+  ISA div_modifiers: 3 -> {'div:2': 3}
+  ISA d16/a16/unorm: 0 -> {}
+  DXIL texture/sample/gather/buffer: {'@dx.op.rawBufferLoad': 57, '@dx.op.bufferLoad': 3, '@dx.op.textureLoad': 9, '@dx.op.sampleGrad': 8, '@dx.op.textureStore': 4, '@dx.op.sampleLevel': 9, '@dx.op.textureGather': 5}
+  DXIL wave/quad/barrier: {'@dx.op.waveGetLaneIndex': 5, '@dx.op.barrier': 2, '@dx.op.waveReadLaneFirst': 5, '@dx.op.waveReadLaneAt': 43}
+  DXIL fdiv/rcp/sqrt/rsqrt: {'fdiv float': 12, '@dx.op.unary.f32(i32 25,': 1, '@dx.op.unary.f32(i32 24,': 1}
+  DXIL ResourceProperties: {'ResourceProperties { i32 13, i32 32 }': 1, 'ResourceProperties { i32 11, i32 0 }': 7, 'ResourceProperties { i32 10, i32 1029 }': 2, 'ResourceProperties { i32 2, i32 1033 }': 10, 'ResourceProperties { i32 2, i32 1029 }': 1, 'ResourceProperties { i32 4098, i32 1033 }': 3, 'ResourceProperties { i32 14, i32 0 }': 4}
+
+==================== 982f3cccd5c04294.compute (ISA=3042, DXIL=7843) ====================
+  DXIL_HDR: ; Note: shader requires additional functionality:
+  DXIL_HDR: ;       Wave level operations
+  DXIL_HDR: ;       64-Bit integer
+  DXIL_HDR: ; NumThreads=(8,8,1)
+  DXIL_HDR: ; cbuffer
+  DXIL_HDR: ;                                   cbuffer      NA          NA     CB0            cb0     1
+  DXIL_HDR: ;                                   sampler      NA          NA      S0             s0     1
+  DXIL_HDR: ;                                   sampler      NA          NA      S1             s1     1
+  DXIL_HDR: ;                                   sampler      NA          NA      S2             s2     1
+  DXIL_HDR: ;                                   sampler      NA          NA      S3             s3     1
+  DXIL_HDR: ;                                   texture    byte         r/o      T0    t252,space1     1
+  DXIL_HDR: ;                                   texture    byte         r/o      T1    t253,space1     1
+  ISA image_sample/gather/load/store: 81 -> {'image_load': 9, 'image_gather4_lz': 40, 'image_sample_l': 3, 'image_sample_lz': 21, 'image_store': 8}
+  ISA buffer_*: 1 -> {'buffer_load_format_x': 1}
+  ISA v_rcp/v_rsq/v_div: 65 -> {'v_rsq_f32': 5, 'v_rcp_f32': 59, 'v_rcp_iflag_f32': 1}
+  ISA v_mul_legacy/mad_legacy: 506 -> {'v_mul_legacy_f32': 504, 'v_mad_legacy_f32': 2}
+  ISA v_cmp_class: 2 -> {'v_cmp_class_f32': 2}
+  ISA wqm/quad/wave: 22 -> {'v_readfirstlane_b32': 6, 's_getpc_b64': 3, 's_brev_b32': 13}
+  ISA div_modifiers: 2 -> {'div:2': 2}
+  ISA d16/a16/unorm: 0 -> {}
+  DXIL texture/sample/gather/buffer: {'@dx.op.rawBufferLoad': 159, '@dx.op.bufferLoad': 2, '@dx.op.textureLoad': 10, '@dx.op.textureGather': 41, '@dx.op.sampleLevel': 25, '@dx.op.textureStore': 9}
+  DXIL wave/quad/barrier: {'@dx.op.waveReadLaneFirst': 5, '@dx.op.barrier': 2}
+  DXIL fdiv/rcp/sqrt/rsqrt: {'@dx.op.unary.f32(i32 25,': 5, 'fdiv float': 54, '@dx.op.unary.f32(i32 24,': 10}
+  DXIL ResourceProperties: {'ResourceProperties { i32 13, i32 32 }': 1, 'ResourceProperties { i32 11, i32 0 }': 21, 'ResourceProperties { i32 10, i32 1029 }': 1, 'ResourceProperties { i32 2, i32 1033 }': 22, 'ResourceProperties { i32 14, i32 0 }': 8, 'ResourceProperties { i32 7, i32 1033 }': 2, 'ResourceProperties { i32 1, i32 1033 }': 2, 'ResourceProperties { i32 4098, i32 1033 }': 8}
+
+==================== 0d95a0ceb34fc6f1.pixel (ISA=5253, DXIL=13232) ====================
+  DXIL_HDR: ; Note: shader requires additional functionality:
+  DXIL_HDR: ;       Wave level operations
+  DXIL_HDR: ;       64-Bit integer
+  DXIL_HDR: ; cbuffer
+  ISA image_sample/gather/load/store: 118 -> {'image_load': 61, 'image_sample_lz': 36, 'image_sample_l': 19, 'image_gather4_lz': 2}
+  ISA buffer_*: 15 -> {'buffer_load_dword': 11, 'buffer_load_dwordx3': 3, 'buffer_load_format_x': 1}
+  ISA v_rcp/v_rsq/v_div: 125 -> {'v_rsq_f32': 42, 'v_rcp_f32': 83}
+  ISA v_mul_legacy/mad_legacy: 990 -> {'v_mul_legacy_f32': 985, 'v_mad_legacy_f32': 5}
+  ISA v_cmp_class: 1 -> {'v_cmp_class_f32': 1}
+  ISA wqm/quad/wave: 40 -> {'v_readfirstlane_b32': 21, 'dpp8': 9, 'row_mirror': 3, 'v_permlanex16_b32': 3, 'v_readlane_b32': 3, 's_brev_b32': 1}
+  ISA div_modifiers: 17 -> {'mul:2': 11, 'div:2': 6}
+  ISA d16/a16/unorm: 0 -> {}
+  DXIL texture/sample/gather/buffer: {'@dx.op.rawBufferLoad': 314, '@dx.op.textureLoad': 63, '@dx.op.sampleLevel': 56, '@dx.op.bufferLoad': 2, '@dx.op.textureGather': 3}
+  DXIL wave/quad/barrier: {'@dx.op.waveReadLaneFirst': 22, '@dx.op.isHelperLane': 10, '@dx.op.waveActiveOp': 3, '@dx.op.waveActiveBit': 2}
+  DXIL fdiv/rcp/sqrt/rsqrt: {'@dx.op.unary.f32(i32 25,': 42, 'fdiv float': 83, '@dx.op.unary.f32(i32 24,': 29}
+  DXIL ResourceProperties: {'ResourceProperties { i32 13, i32 48 }': 1, 'ResourceProperties { i32 11, i32 0 }': 36, 'ResourceProperties { i32 2, i32 1033 }': 51, 'ResourceProperties { i32 2, i32 1029 }': 7, 'ResourceProperties { i32 14, i32 0 }': 22, 'ResourceProperties { i32 10, i32 1029 }': 1, 'ResourceProperties { i32 7, i32 1033 }': 1, 'ResourceProperties { i32 1, i32 1033 }': 2, 'ResourceProperties { i32 4, i32 1029 }': 1, 'ResourceProperties { i32 5, i32 1033 }': 4}

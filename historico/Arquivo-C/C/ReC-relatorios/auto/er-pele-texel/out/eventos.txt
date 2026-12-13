@@ -1,0 +1,27 @@
+2026-11-28T11:33:38.7179977Z início: C:\Games\VIctory-NVIDIA\2026.11.28.01\er-capture\victory.exe play --series-s --dlss balanced --no-framegen-ready --set VICTORY_FRAMEGEN=0 --set VICTORY_FRAMEGEN_X=0 --set VICTORY_MFG_UNLOCKER=0 --set VICTORY_WARMUP_RESTART=0 --set VICTORY_LEAVE_OUT=02384a60fda6f2d0,731a39171b568298 --set VICTORY_CAPTURE=C:\ReC-relatorios\auto\er-pele-texel\out\gpu --set VICTORY_DUMP_TARGETS=1 --set VICTORY_CAPTURE_REQUEST=C:\ReC-relatorios\auto\er-pele-texel\out\gpu\go D:\ReC\gta-6\GTA6.Xbox.v1.0.2.1\game_scarlett_master.exe
+2026-11-28T11:33:38.7235906Z binário SHA-256: 5607EC1723E138DDA6B9AF3D2ABF2D0FA9EB9A9B4ADA6CCFB67CA39A605D18E2
+2026-11-28T11:33:46.3795288Z log: C:\ReC-relatorios\auto\er-pele-texel\home\logs\victory-nvidia-play-20261128-113344-3696.log
+2026-11-28T11:34:19.6445065Z captura titulo: PID=3696, HWND=5834706, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T11:34:19.6538984Z tecla Enter 0.2
+2026-11-28T11:35:14.1324478Z cena 3D (draws 25558, fila 0)
+2026-11-28T11:35:14.1367017Z fila zerada (0): medição começa
+2026-11-28T11:35:14.1664509Z janela principal: handle=5834706 título='VIctory | VIctory-NVIDIA 30 fps 33.3 ms/frame 8 draws/frame'
+2026-11-28T11:35:49.3685554Z captura orbita-inicio: PID=3696, HWND=5834706, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T11:35:55.4637760Z tecla L 1.5
+2026-11-28T11:35:59.3075756Z captura orbita-01: PID=3696, HWND=5834706, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T11:35:59.3123721Z tecla L 1.5
+2026-11-28T11:36:05.0419367Z captura orbita-02: PID=3696, HWND=5834706, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T11:36:05.0452055Z tecla L 1.5
+2026-11-28T11:36:08.9297456Z captura orbita-03: PID=3696, HWND=5834706, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T11:36:08.9395936Z captura GPU solicitada em orbita-03; commit livre=5844 MiB, RAM livre=613 MiB, proc compartilhada=4579 MiB
+2026-11-28T11:36:10.8423566Z tecla L 1.5
+2026-11-28T11:36:14.6109076Z captura orbita-04: PID=3696, HWND=5834706, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T11:36:14.6157121Z tecla L 1.5
+2026-11-28T11:36:18.5397040Z captura orbita-05: PID=3696, HWND=5834706, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T11:36:20.4568754Z tecla L 1.5
+2026-11-28T11:36:24.4005900Z captura orbita-06: PID=3696, HWND=5834706, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T11:36:24.4063692Z tecla L 1.5
+2026-11-28T11:36:28.2692335Z captura orbita-07: PID=3696, HWND=5834706, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T11:36:30.2218776Z captura medicao-fim: PID=3696, HWND=5834706, cliente={X=8,Y=31,Width=1920,Height=1061}, recorte={X=8,Y=31,Width=1912,Height=1001}, fila=0, método=primeiro plano
+2026-11-28T11:36:39.7358533Z fechando a janela
+2026-11-28T11:36:59.7426168Z encerrando o processo

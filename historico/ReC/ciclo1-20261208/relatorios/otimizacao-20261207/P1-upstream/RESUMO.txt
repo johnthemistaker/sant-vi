@@ -1,0 +1,23 @@
+P1 — upstream e forks | 07/12/2026
+Primeiro A/B: v1.2.3 oficial contra main puro 9f10b05d13ef5087498035d00c253812afdf7fd1.
+Segundo A/B: local/otim-p1 em 5bf5974a2ea811affb924e44a9c2ed123b73d383.
+Base do backport: eb85fe362f24b4c7379e20e68ad657e33910d0b6 (v1.2.3).
+Picks: #1450 residência WDDM, #1065 root constants, #1161 copy fence e #1716 detile/tile.
+Aplicação sem conflitos. O patch reproduziu a árvore do commit. Worktree wt limpo.
+Main: #2233 força retradução do DXIL; os blobs podem bater após tradução se entradas idênticas.
+Main: #2007 acrescenta manifesto sem trocar os nomes dos blobs; manifesto quente ≠ PSO vivo.
+Backport: chaves de tradução e PSO preservadas com mesmas opções, driver e pacote de sidecars.
+Inventário: 82 commits, 48 avaliados individualmente, 34 classificados à parte.
+PRs: triagem de 620 títulos e checagem estática de 81 candidatos; 79 patches coincidiram com o head HTML.
+#2689 aplica inteiro no main e o pager aplica na tag; na tag conflita só a documentação.
+#2411 aplica nos dois; mantém pool nativo e escala categorias. #2689 faz o inverso.
+Medir #2689 e #2411 em braços separados, com mapa/telefone, recusas, VRAM e mips.
+Clancy: primeiro experimento de VRAM é 32 MiB por heap de textura; medir pools de tile à parte.
+NG corr1: journal exato + materialização no menu + guarda VRAM para hitches de PSOs conhecidos.
+NG corr1 teve 57 intervalos >250 ms coincidentes com espera de PSO na primeira rota.
+Opt-ins CPU em ordem: TEXTURE_AT_CACHE=1, DESCRIPTOR_STRIPES=1, COPY_MEMO=1.
+Para primeira entrada: KEEP_WORLD_LOAD=1 no main. Para streaming: DSTORAGE_WORKERS=6 isolado.
+Na tag/backport, deixar LARP_GPU_TIMING ausente; =0 também serializa por presença.
+28→30 FPS requer ~2,4 ms por quadro; mediana 21,8→30 a 1440p requer ~12,5 ms.
+Medir aplicação e FG separadamente, com cache frio/quente, rota pareada e conferência visual.
+Nenhuma compilação, teste executável ou partida realizada nesta frente.
