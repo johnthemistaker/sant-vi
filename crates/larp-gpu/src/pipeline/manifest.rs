@@ -52,7 +52,7 @@ const RECORD: usize = 32;
 /// Variables of these names change nothing a blob's name follows from:
 /// runtime knobs, logging, UI/presentation toggles, stall and crash
 /// diagnostics, and this switch itself.
-const RUNTIME_ONLY: [&str; 54] = [
+const RUNTIME_ONLY: [&str; 55] = [
     "LARP_UPLOAD_ARENA_SHARED",
     "LARP_UPLOAD_ARENA_AHEAD",
     "LARP_HEAP_GROW_ONE",
@@ -107,6 +107,7 @@ const RUNTIME_ONLY: [&str; 54] = [
     "LARP_LATEWARP_PATH",
     "LARP_PSO_BIND_TRACE_US",
     "LARP_S02_BOOST_MAKER",
+    "LARP_S02_PREWARM",
 ];
 /// Nor do those with these prefixes.
 const RUNTIME_ONLY_PREFIXES: [&str; 3] = ["LARP_PRELOAD_", "LARP_LOG_", "LARP_FRAME_WARP"];
@@ -788,5 +789,13 @@ mod tests {
         for bogus in ["2", "disabled", "verify-all", "\"0\""] {
             assert_eq!(mode(Some(bogus)), Mode::On, "{bogus:?}");
         }
+    }
+
+    #[test]
+    fn s02_runtime_only_vars_do_not_affect_blob_identity() {
+        for var in ["LARP_PSO_BIND_TRACE_US", "LARP_S02_BOOST_MAKER", "LARP_S02_PREWARM"] {
+            assert!(!affects_blobs(OsStr::new(var)), "{var} must not invalidate warm-manifest identity");
+        }
+        assert!(affects_blobs(OsStr::new("LARP_SOME_TRANSLATION_FLAG")));
     }
 }
