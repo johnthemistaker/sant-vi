@@ -37,6 +37,9 @@
 //! the title's present after the present drain, so no detached list can race
 //! it.
 //!
+//! With LARP_FLOW=1 a closed thin batch instead transfers owned recording generations.
+//! Joining translation and detaching then happen on this same ordered lane.
+//!
 //! Disabled automatically when `LARP_GPU_TIMING` is enabled (no late flights).
 //! Logs a periodic summary line alongside the frame line ([`line`]).
 
@@ -191,6 +194,14 @@ pub(crate) fn push_lists(ahead: crate::queue::Ahead, began: Instant) {
     add(TAKE_US, began.elapsed().as_micros() as u64);
 }
 
+/// Like push_lists, but the worker owns the translation join as well.
+pub(crate) fn push_recordings(count: usize, began: Instant, run: impl FnOnce() + Send + 'static) {
+    add(CALLS, 1);
+    add(LISTS, count as u64);
+    push(Work::Call(Box::new(run)));
+    add(TAKE_US, began.elapsed().as_micros() as u64);
+}
+
 /// Enqueues a queue `Signal` or `Wait` behind pending calls ([`busy`]).
 pub(crate) fn push_call(call: impl FnOnce() + Send + 'static) {
     add(OTHER, 1);
@@ -275,6 +286,7 @@ pub(crate) fn line(frames: f64) {
     if !on() || frames <= 0.0 {
         return;
     }
+    crate::list::flow::line(frames);
     let s: [u64; N] = std::array::from_fn(|i| STATS[i].swap(0, Relaxed));
     let per = |v: u64| v as f64 / frames;
     let ms = |us: u64| us as f64 / 1e3 / frames;

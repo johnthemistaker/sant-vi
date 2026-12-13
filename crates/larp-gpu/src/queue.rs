@@ -802,6 +802,25 @@ extern "system" fn execute(this: This, count: u32, lists: *const This) {
         // Lists whose calls are written down: the lists of ours made from them.
         let made;
         let lists = if crate::list::thin_on() {
+            if crate::list::flow::enabled() {
+                let began = std::time::Instant::now();
+                if !this.is_null() && let Some(batch) = crate::list::flow::capture(lists) {
+                    let queue = this as usize;
+                    let origin = crate::timeline::context();
+                    // Queue release drains this FIFO. Never move a title list pointer to it.
+                    crate::submitahead::push_recordings(lists.len(), began, move || {
+                        let _origin = crate::timeline::install(origin);
+                        batch.finish(|backs| {
+                            let ahead = Ahead::take(queue as This, backs);
+                            crate::dlssfg::submitted(backs);
+                            ahead.run();
+                        });
+                    });
+                    return;
+                }
+                // A mixed batch or repeated submission can name a back being detached.
+                crate::submitahead::drain(crate::submitahead::Drain::Other);
+            }
             made = crate::list::thin_submitted(lists);
             &made[..]
         } else {

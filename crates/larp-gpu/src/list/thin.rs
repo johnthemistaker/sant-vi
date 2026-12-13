@@ -96,6 +96,7 @@ pub(crate) fn on() -> bool {
 }
 
 mod adapt;
+pub(crate) mod flow;
 
 /// `LARP_DEFER_LISTS=auto` ([`adapt`]).
 static AUTO: OnceLock<bool> = OnceLock::new();
@@ -837,6 +838,7 @@ pub(crate) fn for_external(this: This) -> This {
         return this;
     }
     let front = front(this);
+    flow::before_external(front);
     front.hand_over();
     let Some(recording) = front.recording.clone() else {
         return std::ptr::null();
@@ -853,7 +855,9 @@ pub(crate) fn submitted_as(this: This) -> This {
     if !is_front(this) {
         return this;
     }
-    match &front(this).recording {
+    let front = front(this);
+    flow::before_external(front);
+    match &front.recording {
         Some(recording) => recording.back(),
         None => this,
     }
@@ -895,6 +899,26 @@ pub(crate) fn submitted(lists: &[This]) -> Vec<This> {
             slots.push(Some(recording));
         }
     }
+    join_batch(&mut pending);
+    let mut final_out = Vec::with_capacity(out.len());
+    for (i, slot) in slots.into_iter().enumerate() {
+        match slot {
+            None => final_out.push(out[i]),
+            Some(recording) => {
+                let back = recording.back();
+                if !back.is_null() {
+                    crate::timeline::event("thin_back",0,[back as u64,i as u64,0,0,0,0]);
+                    final_out.push(back);
+                }
+            }
+        }
+    }
+    crate::host::note_hitch_us(crate::host::HITCH_THIN_WAIT, thin_t0.elapsed().as_micros() as u64);
+    final_out
+}
+
+/// The same stealing and wake-up policy on either side of the handoff.
+fn join_batch(pending: &mut Vec<Arc<Recording>>) {
     if !pending.is_empty() {
         let _pending = crate::timeline::span("thin_pending",pending.len() as u64,0);
         // Promote every queued recording in this blocking submission to the
@@ -905,7 +929,7 @@ pub(crate) fn submitted(lists: &[This]) -> Vec<This> {
             let mut ready = held(&READY);
             if !ready.is_empty() {
                 let mut promoted: Vec<Arc<Recording>> = Vec::new();
-                for rec in &pending {
+                for rec in pending.iter() {
                     if !rec.done()
                         && let Some(pos) = ready.iter().position(|r| Arc::ptr_eq(r, rec))
                         && let Some(r) = ready.remove(pos)
@@ -934,7 +958,7 @@ pub(crate) fn submitted(lists: &[This]) -> Vec<This> {
             let claimed = {
                 let mut ready = held(&READY);
                 let mut found = None;
-                for rec in &pending {
+                for rec in pending.iter() {
                     if let Some(pos) = ready.iter().position(|r| Arc::ptr_eq(r, rec)) {
                         found = ready.remove(pos);
                         break;
@@ -959,21 +983,6 @@ pub(crate) fn submitted(lists: &[This]) -> Vec<This> {
             }
         }
     }
-    let mut final_out = Vec::with_capacity(out.len());
-    for (i, slot) in slots.into_iter().enumerate() {
-        match slot {
-            None => final_out.push(out[i]),
-            Some(recording) => {
-                let back = recording.back();
-                if !back.is_null() {
-                    crate::timeline::event("thin_back",0,[back as u64,i as u64,0,0,0,0]);
-                    final_out.push(back);
-                }
-            }
-        }
-    }
-    crate::host::note_hitch_us(crate::host::HITCH_THIN_WAIT, thin_t0.elapsed().as_micros() as u64);
-    final_out
 }
 
 /// Before the title rewrites a global block's table (once a frame): while the
