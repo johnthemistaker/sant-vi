@@ -306,18 +306,7 @@ fn submit_cut(this: This, lists: &[This]) {
                 "queues: a submission is given to its queue part by part (its lists wait for memory values)"
             );
         }
-        {
-            let mut held = lock(&queue(this).held);
-            for (waits, taken, order) in parts {
-                held.extend(waits.into_iter().map(Held::Value));
-                held.push_back(Held::Run(taken, order, [0; 2], crate::timeline::context()));
-            }
-        }
-        let mut waiting = lock(&WAITING);
-        if !waiting.contains(&(this as usize)) {
-            waiting.push(this as usize);
-            WAITING_LEN.store(waiting.len(), Ordering::Release);
-        }
+        hold_parts(this, parts);
     }
     // What ran may be what another queue waits for, and what was just
     // given to the queue may be free to run already.
@@ -362,16 +351,17 @@ impl Ahead {
     pub(crate) fn run(self) {
         let _origin = crate::timeline::install(self.origin);
         let this = self.queue as This;
-        let Some(host) = crate::host::host() else {
+        let host = crate::host::host();
+        if host.is_none() && !cfg!(test) {
             return;
-        };
+        }
         let (now, behind) = if lock(&queue(this).held).is_empty() {
             (self.head, Vec::new())
         } else {
             (Vec::new(), self.head)
         };
         for (taken, order) in now {
-            host.execute_late(taken, order, self.to, [0; 2]);
+            host.expect("ahead needs a host for an unblocked run").execute_late(taken, order, self.to, [0; 2]);
         }
         let mut pushed = false;
         {
@@ -542,6 +532,8 @@ fn drain_held(all: bool) {
                         }
                     }
                     Held::Run(lists, order, after, context) => {
+                        #[cfg(test)]
+                        progress::observe(q, 0);
                         let _origin = crate::timeline::install(context);
                         // Diagnostics: the fed heap's check names the
                         // lists a released part (`crate::heapfeed::Released`).
@@ -608,6 +600,8 @@ fn drain_held(all: bool) {
                     // Behind what was sent to the card and not waited
                     // for, if anything was.
                     Held::Signal(fence, value) => {
+                        #[cfg(test)]
+                        progress::observe(q, value);
                         if !crate::host::late_signal(fence.addr(), value) {
                             crate::fence::set(fence.as_this(), value);
                         }
@@ -1321,3 +1315,21 @@ const fn queue_table(newer: bool) -> [*const (); 38] {
 
 static FUNCTIONS: Table<38> = Table(queue_table(false));
 static NEWER_FUNCTIONS: Table<38> = Table(queue_table(true));
+
+#[cfg(test)]
+mod progress;
+
+fn hold_parts(this: This, parts: crate::list::Parts) {
+    {
+        let mut held = lock(&queue(this).held);
+        for (waits, taken, order) in parts {
+            held.extend(waits.into_iter().map(Held::Value));
+            held.push_back(Held::Run(taken, order, [0; 2], crate::timeline::context()));
+        }
+    }
+    let mut waiting = lock(&WAITING);
+    if !waiting.contains(&(this as usize)) {
+        waiting.push(this as usize);
+        WAITING_LEN.store(waiting.len(), Ordering::Release);
+    }
+}
