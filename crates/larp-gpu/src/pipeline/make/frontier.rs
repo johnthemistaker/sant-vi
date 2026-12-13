@@ -1,7 +1,7 @@
 //! Bounded look-ahead across unseen shader families. The signature is
 //! fixed-function state, never an alternate identity for a pipeline.
 use super::{avail_memory_headroom, resident::Plan};
-use crate::pipeline::created::Listed;
+use crate::pipeline::created::{Listed, StoredShader};
 use std::{
     collections::{HashMap, HashSet},
     sync::{
@@ -104,7 +104,7 @@ pub(super) fn select(
     plan: &Plan,
     drawn: &HashSet<String>,
     quad: &HashSet<String>,
-    containers: &HashMap<String, Vec<u8>>,
+    containers: &HashMap<String, StoredShader>,
     limit: usize,
 ) -> Vec<usize> {
     if limit == 0 {
@@ -121,7 +121,7 @@ pub(super) fn select(
         {
             continue;
         }
-        let Some(graphics) = row.graphics() else {
+        let Some(described) = row.described() else {
             continue;
         };
         let mut hash = blake3::Hasher::new();
@@ -129,7 +129,7 @@ pub(super) fn select(
             hash.update(stage.as_bytes());
             hash.update(&[0]);
         }
-        hash.update(graphics.describe().as_bytes());
+        hash.update(described.as_bytes());
         entries.push(Entry {
             index,
             key,
