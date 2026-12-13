@@ -1,0 +1,1 @@
+Experimento sem validação de gameplay. Não usar com a partida privada, saves ou caches de referência. Sem atalhos de execução. Ver RELATORIO.md.

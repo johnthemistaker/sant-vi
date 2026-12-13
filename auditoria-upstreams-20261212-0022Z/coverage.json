@@ -1,0 +1,526 @@
+[
+  {
+    "session": 1,
+    "pool": 1093,
+    "targets": [
+      {
+        "blob": "127a478129edbc7770776d4e62ce3711",
+        "ms": 1062,
+        "frame": 3208,
+        "candidates": [
+          {
+            "rank": 359,
+            "sh": "c06aa62112ffba4c",
+            "k": "5036af21a4e19ac9419dccc4bc35f4f8",
+            "sz": 85628,
+            "seed": 2083,
+            "inHist": 1979
+          }
+        ]
+      },
+      {
+        "blob": "243847707b0855b0c0ceeb5840932cd4",
+        "ms": 6390,
+        "frame": 3215,
+        "candidates": [
+          {
+            "rank": 122,
+            "sh": "019bbbc14964fa81",
+            "k": "342f51f11206cc2aca81d670d979808c",
+            "sz": 260892,
+            "seed": 2032,
+            "inHist": 2735
+          }
+        ]
+      },
+      {
+        "blob": "d67f55c9d2b72b627fc4345697365d00",
+        "ms": 6050,
+        "frame": 5774,
+        "candidates": [
+          {
+            "rank": 14,
+            "sh": "6ea325014572ed8d",
+            "k": "cf25edc887d7dbd12b87989c7ef54c6c",
+            "sz": 325124,
+            "seed": 0,
+            "inHist": 2838
+          }
+        ]
+      },
+      {
+        "blob": "b83829008e06f967f1c510a8a0f5709e",
+        "ms": 7568,
+        "frame": 5774,
+        "candidates": [
+          {
+            "rank": 8,
+            "sh": "7d3d547e81d1d118",
+            "k": "d199170fcddef6daf2671d49c5a8a1e0",
+            "sz": 337020,
+            "seed": 0,
+            "inHist": 2839
+          }
+        ]
+      }
+    ],
+    "32": [
+      2,
+      4,
+      7,
+      32
+    ],
+    "64": [
+      2,
+      4,
+      20,
+      64
+    ],
+    "128": [
+      3,
+      4,
+      38,
+      128
+    ],
+    "256": [
+      3,
+      4,
+      75,
+      256
+    ],
+    "512": [
+      4,
+      4,
+      133,
+      512
+    ],
+    "1093": [
+      4,
+      4,
+      191,
+      1093
+    ]
+  },
+  {
+    "session": 2,
+    "pool": 1015,
+    "targets": [
+      {
+        "blob": "3ab0a9745e766455e0f27b6dba896c65",
+        "ms": 6358,
+        "frame": 5110,
+        "candidates": [
+          {
+            "rank": 184,
+            "sh": "88d648c905124388",
+            "k": "1dfb15098f8505caaa957685b79e059b",
+            "sz": 251548,
+            "seed": 0,
+            "inHist": 2750
+          }
+        ]
+      },
+      {
+        "blob": "b79a0d001fb7120154fdab99c6eff720",
+        "ms": 5942,
+        "frame": 5110,
+        "candidates": [
+          {
+            "rank": 143,
+            "sh": "6741171642c93081",
+            "k": "8cf6999b2e8b0d9562c48de4bee797b7",
+            "sz": 256636,
+            "seed": 0,
+            "inHist": 2752
+          }
+        ]
+      },
+      {
+        "blob": "57350e1a710ff704ad741ccdc637774e",
+        "ms": 4907,
+        "frame": 5119,
+        "candidates": [
+          {
+            "rank": 217,
+            "sh": "aa221f469520e809",
+            "k": "ca913c4a9a7585c0cce700469d96b775",
+            "sz": 247124,
+            "seed": 0,
+            "inHist": 1715
+          }
+        ]
+      },
+      {
+        "blob": "ae62227d738021d3bcb2a639f36a10c6",
+        "ms": 6735,
+        "frame": 5119,
+        "candidates": [
+          {
+            "rank": 32,
+            "sh": "a7aef9e157ccc7fb",
+            "k": "d2e8dec836c5155a0525cc3ffb24ca23",
+            "sz": 291076,
+            "seed": 0,
+            "inHist": 2253
+          }
+        ]
+      },
+      {
+        "blob": "4ced1ac8103ac8a0b9eec00dd6b4bab7",
+        "ms": 5854,
+        "frame": 5119,
+        "candidates": [
+          {
+            "rank": 115,
+            "sh": "503cf21ee3992b39",
+            "k": "682b75e61b515a71e431f8e78eadf3f5",
+            "sz": 259856,
+            "seed": 0,
+            "inHist": 1735
+          }
+        ]
+      },
+      {
+        "blob": "4f5ea07a2132024f94ae4cff7f3dcda9",
+        "ms": 3868,
+        "frame": 8611,
+        "candidates": [
+          {
+            "rank": 301,
+            "sh": "154b14f2e16015a1",
+            "k": "eb6b1f35a62bf0874767ec377e0f8009",
+            "sz": 202084,
+            "seed": 2222,
+            "inHist": 2689
+          }
+        ]
+      },
+      {
+        "blob": "92a63ed6476bd75a84e5486ff7b86806",
+        "ms": 3949,
+        "frame": 8611,
+        "candidates": [
+          {
+            "rank": 293,
+            "sh": "2b7f74908db2fd5e",
+            "k": "30aedfd3a714ca39d2cad6402a6e0137",
+            "sz": 221364,
+            "seed": 2224,
+            "inHist": 2690
+          }
+        ]
+      },
+      {
+        "blob": "c66f19f28e9fa1158f4e994db0468ea0",
+        "ms": 4171,
+        "frame": 8689,
+        "candidates": [
+          {
+            "rank": 284,
+            "sh": "5e92d32fd0c115f1",
+            "k": "377f73ec94a157b352d9cdc188ec2230",
+            "sz": 228556,
+            "seed": 0,
+            "inHist": 2799
+          }
+        ]
+      },
+      {
+        "blob": "9f69d6a28bec98053ae8556fedda43ee",
+        "ms": 4136,
+        "frame": 8690,
+        "candidates": [
+          {
+            "rank": 271,
+            "sh": "1c7d12f61284dde9",
+            "k": "26b8e92d216004ee3a78353228aae9bc",
+            "sz": 231576,
+            "seed": 0,
+            "inHist": 2801
+          },
+          {
+            "rank": 272,
+            "sh": "775d94fa817efe16",
+            "k": "e128d10e7b935d91ae39085b160ee690",
+            "sz": 231576,
+            "seed": 0,
+            "inHist": 1871
+          }
+        ]
+      },
+      {
+        "blob": "86ba24d47f96ff89410db3da4b5f8db8",
+        "ms": 6116,
+        "frame": 8735,
+        "candidates": [
+          {
+            "rank": 91,
+            "sh": "c4023b5da8f2ce0d",
+            "k": "154403447f61476b1c4bccf7a7995d74",
+            "sz": 266472,
+            "seed": 0,
+            "inHist": 2297
+          }
+        ]
+      },
+      {
+        "blob": "bd16563b61d5bec6366f9c0ca61e7d59",
+        "ms": 6094,
+        "frame": 8735,
+        "candidates": [
+          {
+            "rank": 54,
+            "sh": "9eeba5c4a5cc1bff",
+            "k": "b56affdc820c5c52f66f7d5022d98594",
+            "sz": 278488,
+            "seed": 0,
+            "inHist": 2298
+          }
+        ]
+      }
+    ],
+    "32": [
+      1,
+      11,
+      4,
+      32
+    ],
+    "64": [
+      2,
+      11,
+      14,
+      64
+    ],
+    "128": [
+      4,
+      11,
+      27,
+      128
+    ],
+    "256": [
+      7,
+      11,
+      56,
+      256
+    ],
+    "512": [
+      11,
+      11,
+      89,
+      512
+    ],
+    "1015": [
+      11,
+      11,
+      120,
+      1015
+    ]
+  },
+  {
+    "session": 3,
+    "pool": 928,
+    "targets": [
+      {
+        "blob": "08b150f20e8733dac848e394f6d4b4e8",
+        "ms": 4658,
+        "frame": 2100,
+        "candidates": [
+          {
+            "rank": 149,
+            "sh": "1ff05fa9d6793947",
+            "k": "56dd4498f8425a686613ff2c71e36a79",
+            "sz": 252348,
+            "seed": 0,
+            "inHist": 796
+          }
+        ]
+      },
+      {
+        "blob": "5aca9338fd15daa59ee7469e0168556b",
+        "ms": 5496,
+        "frame": 2100,
+        "candidates": [
+          {
+            "rank": 97,
+            "sh": "353b2ff8b1040ce4",
+            "k": "ab4243c7954bb0cde27b7e8db7db926e",
+            "sz": 260184,
+            "seed": 0,
+            "inHist": 1408
+          }
+        ]
+      },
+      {
+        "blob": "0543cbd781bda20caa5299a79b3aab7d",
+        "ms": 3841,
+        "frame": 2358,
+        "candidates": [
+          {
+            "rank": 159,
+            "sh": "f32e9279590aa073",
+            "k": "052312e9dfcbf320ef8c1a521f48aac2",
+            "sz": 250480,
+            "seed": 0,
+            "inHist": 1817
+          }
+        ]
+      },
+      {
+        "blob": "940bb63493ee2e85c8f5ccc8c4652b41",
+        "ms": 3336,
+        "frame": 2358,
+        "candidates": [
+          {
+            "rank": 155,
+            "sh": "57a3fad03cac36af",
+            "k": "6cc109e2683c8ee07908f8018b128bcb",
+            "sz": 251748,
+            "seed": 0,
+            "inHist": 1857
+          }
+        ]
+      },
+      {
+        "blob": "5a99610db253220a55ee555c9772082f",
+        "ms": 3716,
+        "frame": 2358,
+        "candidates": [
+          {
+            "rank": 121,
+            "sh": "1f7d589e25ac7ae7",
+            "k": "c49d56951a55418ad6c2ee1840b87b36",
+            "sz": 257252,
+            "seed": 0,
+            "inHist": 1862
+          }
+        ]
+      },
+      {
+        "blob": "12709ea05d807408fb16b1fe9b048223",
+        "ms": 3516,
+        "frame": 2358,
+        "candidates": [
+          {
+            "rank": 150,
+            "sh": "d5b9c94a30d7cf28",
+            "k": "323ec1b2d03fcc157723d641d5c295c5",
+            "sz": 252288,
+            "seed": 0,
+            "inHist": 1870
+          }
+        ]
+      },
+      {
+        "blob": "dbe99f9ae5bc27b60a0d64ea4d05f505",
+        "ms": 6645,
+        "frame": 10016,
+        "candidates": [
+          {
+            "rank": 89,
+            "sh": "5bb4f587ecce90c4",
+            "k": "2de793b6aa89ae29e48b879a10a6c7c9",
+            "sz": 261832,
+            "seed": 0,
+            "inHist": 2584
+          }
+        ]
+      },
+      {
+        "blob": "b1fd19e1c4302cfece076fb63863ef3b",
+        "ms": 5676,
+        "frame": 10016,
+        "candidates": [
+          {
+            "rank": 48,
+            "sh": "b2610b50166271d1",
+            "k": "b3f41b505d661ddf247d70c85180d412",
+            "sz": 278608,
+            "seed": 0,
+            "inHist": 2585
+          }
+        ]
+      },
+      {
+        "blob": "5d63863f4355348d203a7f54c4a00313",
+        "ms": 1183,
+        "frame": 10268,
+        "candidates": [
+          {
+            "rank": 280,
+            "sh": "72f84d6cdf836fe5",
+            "k": "4e70d12752da209b9a3d28c13bd67cfc",
+            "sz": 82756,
+            "seed": 0,
+            "inHist": 2664
+          }
+        ]
+      },
+      {
+        "blob": "ba2943368abf8f92dcd5265ecd2e9d3f",
+        "ms": 4714,
+        "frame": 10268,
+        "candidates": [
+          {
+            "rank": 45,
+            "sh": "7477b30d3a90be1a",
+            "k": "11b7c31d5a7758618a370d14a47afe66",
+            "sz": 281140,
+            "seed": 0,
+            "inHist": 2663
+          }
+        ]
+      },
+      {
+        "blob": "7bdcc602636ff189f7976c9168072b55",
+        "ms": 4490,
+        "frame": 10268,
+        "candidates": [
+          {
+            "rank": 44,
+            "sh": "2a227f58578215a1",
+            "k": "a7e5a7c79bfcd296de5a9f72fc22e46b",
+            "sz": 282148,
+            "seed": 0,
+            "inHist": 2668
+          }
+        ]
+      }
+    ],
+    "32": [
+      0,
+      11,
+      1,
+      32
+    ],
+    "64": [
+      3,
+      11,
+      7,
+      64
+    ],
+    "128": [
+      6,
+      11,
+      12,
+      128
+    ],
+    "256": [
+      10,
+      11,
+      20,
+      256
+    ],
+    "512": [
+      11,
+      11,
+      34,
+      512
+    ],
+    "928": [
+      11,
+      11,
+      37,
+      928
+    ]
+  }
+]

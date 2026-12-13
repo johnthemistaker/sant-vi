@@ -1,0 +1,218 @@
+{
+  "bind1": {
+    "pairs": 12,
+    "a_us": 41.2,
+    "b_us": 71.6,
+    "delta_us": -30.39999999999999,
+    "wins": 0,
+    "digest_equal": true
+  },
+  "bind16": {
+    "pairs": 12,
+    "a_us": 741.55,
+    "b_us": 1258.65,
+    "delta_us": -518.35,
+    "wins": 0,
+    "digest_equal": true
+  },
+  "bind2": {
+    "pairs": 12,
+    "a_us": 90.0,
+    "b_us": 204.4,
+    "delta_us": -114.7,
+    "wins": 0,
+    "digest_equal": true
+  },
+  "bind6": {
+    "pairs": 12,
+    "a_us": 278.9,
+    "b_us": 511.0,
+    "delta_us": -231.75000000000003,
+    "wins": 0,
+    "digest_equal": true
+  },
+  "copy0": {
+    "pairs": 10,
+    "a_us": 5901.7,
+    "b_us": 5831.15,
+    "delta_us": 30.000000000000455,
+    "wins": 6,
+    "digest_equal": true
+  },
+  "copy1": {
+    "pairs": 10,
+    "a_us": 97588.2,
+    "b_us": 81647.70000000001,
+    "delta_us": 15920.400000000001,
+    "wins": 10,
+    "digest_equal": true
+  },
+  "copy2": {
+    "pairs": 10,
+    "a_us": 117331.15,
+    "b_us": 115310.85,
+    "delta_us": 1373.75,
+    "wins": 8,
+    "digest_equal": true
+  },
+  "pin1": {
+    "pairs": 10,
+    "a_us": 545.25,
+    "b_us": 508.05,
+    "delta_us": 35.400000000000006,
+    "wins": 9,
+    "digest_equal": true
+  },
+  "pin128": {
+    "pairs": 10,
+    "a_us": 1963.9,
+    "b_us": 1416.8,
+    "delta_us": 550.4,
+    "wins": 10,
+    "digest_equal": true
+  },
+  "pin16": {
+    "pairs": 10,
+    "a_us": 1954.55,
+    "b_us": 1405.3000000000002,
+    "delta_us": 552.2,
+    "wins": 10,
+    "digest_equal": true
+  },
+  "pin4": {
+    "pairs": 10,
+    "a_us": 1983.95,
+    "b_us": 585.4,
+    "delta_us": 1383.1499999999999,
+    "wins": 10,
+    "digest_equal": true
+  },
+  "watch0-128": {
+    "pairs": 12,
+    "a_us": 3446.05,
+    "b_us": 146.75,
+    "delta_us": 3291.0,
+    "wins": 12,
+    "digest_equal": true
+  },
+  "watch0-32": {
+    "pairs": 12,
+    "a_us": 1299.35,
+    "b_us": 234.85000000000002,
+    "delta_us": 1063.6999999999998,
+    "wins": 12,
+    "digest_equal": true
+  },
+  "watch0-512": {
+    "pairs": 12,
+    "a_us": 13480.05,
+    "b_us": 132.0,
+    "delta_us": 13320.5,
+    "wins": 12,
+    "digest_equal": true
+  },
+  "watch0-8": {
+    "pairs": 12,
+    "a_us": 617.95,
+    "b_us": 355.0,
+    "delta_us": 263.9,
+    "wins": 12,
+    "digest_equal": true
+  },
+  "watch1-128": {
+    "pairs": 12,
+    "a_us": 33.7,
+    "b_us": 19.7,
+    "delta_us": 14.0,
+    "wins": 12,
+    "digest_equal": true
+  },
+  "watch1-32": {
+    "pairs": 12,
+    "a_us": 52.5,
+    "b_us": 38.1,
+    "delta_us": 14.399999999999999,
+    "wins": 12,
+    "digest_equal": true
+  },
+  "watch1-512": {
+    "pairs": 12,
+    "a_us": 29.9,
+    "b_us": 15.8,
+    "delta_us": 14.049999999999999,
+    "wins": 11,
+    "digest_equal": true
+  },
+  "watch1-8": {
+    "pairs": 12,
+    "a_us": 127.85,
+    "b_us": 114.9,
+    "delta_us": 12.950000000000003,
+    "wins": 12,
+    "digest_equal": true
+  },
+  "watch2-128": {
+    "pairs": 12,
+    "a_us": 10756.0,
+    "b_us": 399.79999999999995,
+    "delta_us": 10259.7,
+    "wins": 12,
+    "digest_equal": true
+  },
+  "watch2-32": {
+    "pairs": 12,
+    "a_us": 1514.35,
+    "b_us": 312.20000000000005,
+    "delta_us": 1203.0500000000002,
+    "wins": 12,
+    "digest_equal": true
+  },
+  "watch2-512": {
+    "pairs": 12,
+    "a_us": 51830.2,
+    "b_us": 497.20000000000005,
+    "delta_us": 51303.1,
+    "wins": 12,
+    "digest_equal": true
+  },
+  "watch2-8": {
+    "pairs": 12,
+    "a_us": 713.55,
+    "b_us": 516.05,
+    "delta_us": 195.74999999999994,
+    "wins": 12,
+    "digest_equal": true
+  },
+  "watch3-128": {
+    "pairs": 12,
+    "a_us": 73.35,
+    "b_us": 70.7,
+    "delta_us": 1.4000000000000021,
+    "wins": 6,
+    "digest_equal": true
+  },
+  "watch3-32": {
+    "pairs": 12,
+    "a_us": 48.4,
+    "b_us": 58.5,
+    "delta_us": -10.150000000000002,
+    "wins": 0,
+    "digest_equal": true
+  },
+  "watch3-512": {
+    "pairs": 12,
+    "a_us": 35.5,
+    "b_us": 56.5,
+    "delta_us": -21.0,
+    "wins": 0,
+    "digest_equal": true
+  },
+  "watch3-8": {
+    "pairs": 12,
+    "a_us": 50.9,
+    "b_us": 66.6,
+    "delta_us": -15.699999999999996,
+    "wins": 0,
+    "digest_equal": true
+  }
+}

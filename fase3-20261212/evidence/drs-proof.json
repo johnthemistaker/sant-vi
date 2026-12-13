@@ -1,0 +1,31 @@
+{
+  "sha256": [
+    "4016e878529fe92d28f9919c1d0862341db22e8762ba8a6d15c74168e9345917",
+    "ba2a5a7cd871f9a03d5c12c190b375501af7eacf5d9568021beb6cf6f83098d9"
+  ],
+  "bytes": 1946052,
+  "different_bytes": 30227,
+  "word60": [
+    88,
+    87
+  ],
+  "record_sets": [
+    {
+      "groups": 12278,
+      "records": 13067,
+      "permuted": 204,
+      "canonical": "361cd65c948f248e1f19456006ab3691f98a96d5ecf140c8249a478ae1c93b29"
+    },
+    {
+      "groups": 34,
+      "records": 57,
+      "permuted": 2,
+      "canonical": "1c60ebde9f1c188c00eb594809d5fde2ab2ef2ef0d0852281fd8bfcf434b11a0"
+    }
+  ],
+  "mtimes": [
+    "2026-12-12T11:51:22.471842+00:00",
+    "2026-12-12T02:10:38.775374+00:00"
+  ],
+  "selector": "00"
+}

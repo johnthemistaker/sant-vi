@@ -1,0 +1,727 @@
+{
+  "file_list": "e62ebf3f4dcf763b363dd13f3173f3fc4590c821fe30e477ad9487f23676b64c",
+  "manifest": "524b86f2bd41968e82f4e94a8949b70ea72b375cd4f4eaf61afcdbb8c88aef6d",
+  "readers": {
+    "08e50a381bf0a55d.compute.dxil": {
+      "bindings": [
+        [
+          "UAV",
+          "byte",
+          "r/w",
+          "U0",
+          "u254,space1",
+          "1"
+        ],
+        [
+          "UAV",
+          "byte",
+          "r/w",
+          "U1",
+          "u248,space1",
+          "1"
+        ],
+        [
+          "cbuffer",
+          "NA",
+          "NA",
+          "CB0",
+          "cb0",
+          "1"
+        ],
+        [
+          "sampler",
+          "NA",
+          "NA",
+          "S0",
+          "s0",
+          "1"
+        ],
+        [
+          "sampler",
+          "NA",
+          "NA",
+          "S1",
+          "s1",
+          "1"
+        ],
+        [
+          "texture",
+          "byte",
+          "r/o",
+          "T0",
+          "t252,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "byte",
+          "r/o",
+          "T1",
+          "t253,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "i32",
+          "ras",
+          "T2",
+          "t248,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "i32",
+          "ras",
+          "T3",
+          "t249,space1",
+          "1"
+        ]
+      ],
+      "dxbc": "54dd3b0005b944114c49d9b0672c5cc4",
+      "sha256": "df0a1a505d9510775ebfad987428bca9fee565b740bf61985ec99718df82db66",
+      "threads": "NumThreads=(32,1,1)"
+    },
+    "0fa0a1fcb90a8d21.compute.dxil": {
+      "bindings": [
+        [
+          "UAV",
+          "byte",
+          "r/w",
+          "U0",
+          "u254,space1",
+          "1"
+        ],
+        [
+          "UAV",
+          "byte",
+          "r/w",
+          "U1",
+          "u248,space1",
+          "1"
+        ],
+        [
+          "cbuffer",
+          "NA",
+          "NA",
+          "CB0",
+          "cb0",
+          "1"
+        ],
+        [
+          "sampler",
+          "NA",
+          "NA",
+          "S0",
+          "s0",
+          "1"
+        ],
+        [
+          "sampler",
+          "NA",
+          "NA",
+          "S1",
+          "s1",
+          "1"
+        ],
+        [
+          "texture",
+          "byte",
+          "r/o",
+          "T0",
+          "t252,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "byte",
+          "r/o",
+          "T1",
+          "t253,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "i32",
+          "ras",
+          "T2",
+          "t248,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "i32",
+          "ras",
+          "T3",
+          "t249,space1",
+          "1"
+        ]
+      ],
+      "dxbc": "137350c4e0d936551ef63dc701a7d32c",
+      "sha256": "678de7b4ef184f8a4a1e3cc787e07ea00bf6bcf2fc67881e1155cc5df5f9098f",
+      "threads": "NumThreads=(32,1,1)"
+    },
+    "381ef16494cc782d.compute.dxil": {
+      "bindings": [
+        [
+          "UAV",
+          "byte",
+          "r/w",
+          "U0",
+          "u254,space1",
+          "1"
+        ],
+        [
+          "UAV",
+          "byte",
+          "r/w",
+          "U1",
+          "u248,space1",
+          "1"
+        ],
+        [
+          "UAV",
+          "byte",
+          "r/w",
+          "U2",
+          "u249,space1",
+          "1"
+        ],
+        [
+          "cbuffer",
+          "NA",
+          "NA",
+          "CB0",
+          "cb0",
+          "1"
+        ],
+        [
+          "sampler",
+          "NA",
+          "NA",
+          "S0",
+          "s0",
+          "1"
+        ],
+        [
+          "sampler",
+          "NA",
+          "NA",
+          "S1",
+          "s1",
+          "1"
+        ],
+        [
+          "texture",
+          "byte",
+          "r/o",
+          "T0",
+          "t252,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "byte",
+          "r/o",
+          "T1",
+          "t253,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "i32",
+          "ras",
+          "T2",
+          "t248,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "i32",
+          "ras",
+          "T3",
+          "t249,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "i32",
+          "ras",
+          "T4",
+          "t250,space1",
+          "1"
+        ]
+      ],
+      "dxbc": "c91ee48a07a9b1e3dea17a5e906ecb42",
+      "sha256": "14a0baa398110c27aa0998c51d1fa746fa3e1f8d1ade1e8d74b5fa4fe8bcdad4",
+      "threads": "NumThreads=(32,1,1)"
+    },
+    "41d9434155880e8a.compute.dxil": {
+      "bindings": [
+        [
+          "UAV",
+          "byte",
+          "r/w",
+          "U0",
+          "u254,space1",
+          "1"
+        ],
+        [
+          "UAV",
+          "byte",
+          "r/w",
+          "U1",
+          "u248,space1",
+          "1"
+        ],
+        [
+          "cbuffer",
+          "NA",
+          "NA",
+          "CB0",
+          "cb0",
+          "1"
+        ],
+        [
+          "sampler",
+          "NA",
+          "NA",
+          "S0",
+          "s0",
+          "1"
+        ],
+        [
+          "sampler",
+          "NA",
+          "NA",
+          "S1",
+          "s1",
+          "1"
+        ],
+        [
+          "texture",
+          "byte",
+          "r/o",
+          "T0",
+          "t252,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "byte",
+          "r/o",
+          "T1",
+          "t253,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "i32",
+          "ras",
+          "T2",
+          "t248,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "i32",
+          "ras",
+          "T3",
+          "t249,space1",
+          "1"
+        ]
+      ],
+      "dxbc": "5e8c87692019d3bb96bc6558d18afa2b",
+      "sha256": "bec2e8a55635eadc7135268d5836d515428d344de7452f78bb4d9df4088d49f9",
+      "threads": "NumThreads=(32,1,1)"
+    },
+    "6d7fe7745ab9c6d8.compute.dxil": {
+      "bindings": [
+        [
+          "UAV",
+          "byte",
+          "r/w",
+          "U0",
+          "u254,space1",
+          "1"
+        ],
+        [
+          "UAV",
+          "byte",
+          "r/w",
+          "U1",
+          "u248,space1",
+          "1"
+        ],
+        [
+          "UAV",
+          "byte",
+          "r/w",
+          "U2",
+          "u249,space1",
+          "1"
+        ],
+        [
+          "cbuffer",
+          "NA",
+          "NA",
+          "CB0",
+          "cb0",
+          "1"
+        ],
+        [
+          "sampler",
+          "NA",
+          "NA",
+          "S0",
+          "s0",
+          "1"
+        ],
+        [
+          "sampler",
+          "NA",
+          "NA",
+          "S1",
+          "s1",
+          "1"
+        ],
+        [
+          "texture",
+          "byte",
+          "r/o",
+          "T0",
+          "t252,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "byte",
+          "r/o",
+          "T4",
+          "t253,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "i32",
+          "ras",
+          "T1",
+          "t248,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "i32",
+          "ras",
+          "T2",
+          "t249,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "i32",
+          "ras",
+          "T3",
+          "t250,space1",
+          "1"
+        ]
+      ],
+      "dxbc": "a6eba38e93e606c460a7e289ffd07c89",
+      "sha256": "174086b9d159613d0b66f518c53ad7719456816c38c0406deda96874e506fc44",
+      "threads": "NumThreads=(32,1,1)"
+    },
+    "8e5d070d8d4793ea.compute.dxil": {
+      "bindings": [
+        [
+          "UAV",
+          "byte",
+          "r/w",
+          "U0",
+          "u254,space1",
+          "1"
+        ],
+        [
+          "UAV",
+          "byte",
+          "r/w",
+          "U1",
+          "u248,space1",
+          "1"
+        ],
+        [
+          "UAV",
+          "byte",
+          "r/w",
+          "U2",
+          "u249,space1",
+          "1"
+        ],
+        [
+          "cbuffer",
+          "NA",
+          "NA",
+          "CB0",
+          "cb0",
+          "1"
+        ],
+        [
+          "sampler",
+          "NA",
+          "NA",
+          "S0",
+          "s0",
+          "1"
+        ],
+        [
+          "sampler",
+          "NA",
+          "NA",
+          "S1",
+          "s1",
+          "1"
+        ],
+        [
+          "texture",
+          "byte",
+          "r/o",
+          "T0",
+          "t252,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "byte",
+          "r/o",
+          "T1",
+          "t253,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "i32",
+          "ras",
+          "T2",
+          "t248,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "i32",
+          "ras",
+          "T3",
+          "t249,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "i32",
+          "ras",
+          "T4",
+          "t250,space1",
+          "1"
+        ]
+      ],
+      "dxbc": "307c8486ede92d6e3782b84845ea3245",
+      "sha256": "7b49ba5f41e52d9cdc1294d2a54a39b1f931551786f9b405c8171fd59d3c52df",
+      "threads": "NumThreads=(32,1,1)"
+    }
+  },
+  "reference": {
+    "base_sha256": "12e39879877923884be573a0f061a646eb6c7d2664b45a6872220747363acee0",
+    "blobs": 3736,
+    "drs": [
+      {
+        "Hash": "FEA00170C6F3CA7C12CACDFFA8AE911B4934FA88C58781F8C5F6F6B853749CA0",
+        "Path": "C:\\ProgramData\\NVIDIA Corporation\\Drs\\nvdrsdb0.bin"
+      },
+      {
+        "Hash": "BA2A5A7CD871F9A03D5C12C190B375501AF7EACF5D9568021BEB6CF6F83098D9",
+        "Path": "C:\\ProgramData\\NVIDIA Corporation\\Drs\\nvdrsdb1.bin"
+      }
+    ],
+    "f2_images": 415,
+    "total": 29712,
+    "translations": 25946
+  },
+  "release": {
+    "bytes": 28047872,
+    "deps": "a7be3276cbbdeb6c3e74f804f01381943327e256817bcfb73783d22545244ec8",
+    "excluded": [
+      "SANT_FIXTURE",
+      "SANT_TRACE_TEST",
+      "SANT_READER_DIR",
+      "SANT_STOCK_READERS",
+      "SANT_HINT_MS",
+      "synthetic_timeline",
+      "indexed_package",
+      "validate_index",
+      "HEAPROW",
+      "RTROW",
+      "COMBROW",
+      "RESROW",
+      "d3d_window_boundaries",
+      "texture_compaction_d3d12_replay",
+      "d3d_relocate",
+      "deferred_front_order",
+      "d3d_scratch_growth",
+      "d3d_packed_working_set",
+      "d3d_tile_spare_ab",
+      "fase25_submit_prep_ab"
+    ],
+    "exe": "01aeac7fd9c03f8f7db258f1d45cc44ec7d57c5eb87ba55afcef05ba64cb4cdd",
+    "markers": {
+      "LARP_ALIAS_INIT": 13133987,
+      "LARP_CARD_HEAPS": 15775328,
+      "LARP_CARD_TIMES": 13167857,
+      "LARP_COPY_POOL": 15775024,
+      "LARP_CPU_SUBMIT_TRACE": 13199440,
+      "LARP_DLSS_PATH": 15797734,
+      "LARP_DLSS_PRESET": 15800306,
+      "LARP_EVENT_CAP": 15775269,
+      "LARP_F2_TRACE": 15773922,
+      "LARP_FEED_SWEEP": 15778821,
+      "LARP_FRAME_GENERATION": 16114496,
+      "LARP_FRAME_RATE": 15775283,
+      "LARP_GEOMETRY_MIB": 15775629,
+      "LARP_GEOMETRY_MOVE": 15778772,
+      "LARP_HEAP_SPARE": 15775298,
+      "LARP_HELD_FIT": 15775646,
+      "LARP_LAZY_PIPELINES": 15778982,
+      "LARP_LOG": 12961013,
+      "LARP_MEM_LOG": 15776343,
+      "LARP_NVPROFILE_READONLY": 15834013,
+      "LARP_PSO_ADAPTIVE": 15779946,
+      "LARP_PSO_AHEAD": 15836252,
+      "LARP_PSO_BIND_HINT": 15779896,
+      "LARP_PSO_CATALOG": 15836682,
+      "LARP_PSO_DISK_CREATE": 15836312,
+      "LARP_PSO_EPOCH": 15836719,
+      "LARP_PSO_HOLD_MIB": 15836295,
+      "LARP_PSO_OBSERVATIONS": 15836698,
+      "LARP_PSO_READ_AHEAD": 15779963,
+      "LARP_PSO_SEED": 15836282,
+      "LARP_QUAD_VARIANT_WAIT": 15779020,
+      "LARP_RESOLUTION": 16111616,
+      "LARP_RETIRE_OUTSIDE": 15776154,
+      "LARP_RR": 15773935,
+      "LARP_RT_GUARDS": 15894904,
+      "LARP_RT_INDEXED": 15906928,
+      "LARP_SCRATCH_FIT": 15778176,
+      "LARP_SHADER_REPLACE": 15855502,
+      "LARP_STREAMLINE_DIR": 15798031,
+      "LARP_SUBMIT_AHEAD": 13199055,
+      "LARP_SUBMIT_FLIGHT_RANGES": 15778289,
+      "LARP_SUBMIT_RANGE_INDEX": 15778266,
+      "LARP_TABLE_PAGES": 15778124,
+      "LARP_TEX_BLOCK_MB": 15916841,
+      "LARP_TEX_COMPACT": 15778805,
+      "LARP_THIN_BATCH": 15779793,
+      "LARP_THIN_DEMAND": 15779808,
+      "LARP_TILE_HEAPS": 15775313,
+      "LARP_TIMELINE_PATH": 15833391,
+      "LARP_TIMELINE_V2": 15833409,
+      "LARP_TITLE_PRESENT_RAW": 13198784,
+      "LARP_TWIN_SCRATCH": 15777005,
+      "LARP_UPSCALER": 15774682,
+      "LARP_UPSCALER_SCALE": 16113240,
+      "LARP_WAIT_PIPELINES": 15779001,
+      "LARP_WINDOW_GAP": 15776139,
+      "LARP_XESS_FG": 15775144,
+      "LARP_XESS_PATH": 15802420,
+      "SANTCAT1": 3638412,
+      "SANTCOST1": 15828268,
+      "Sant-VI RT: indexed FP32": 15910441,
+      "VODKA-BUILD-ID:sant-f25-c04efd1af7bb841fb01ae1cfa37367b2b8f096a6;": 16918199
+    },
+    "test": "b378a23442e9f557359104f770548df89435940d1dc19d3c1fdd5497065f0eac"
+  },
+  "shortcuts": [
+    "A30",
+    "B30",
+    "B40",
+    "B-trace",
+    "B60",
+    "B-train",
+    "B-tex",
+    "B-move",
+    "B-nohint",
+    "B-pack",
+    "B-scratch",
+    "B-cpu",
+    "B-thin",
+    "B-first"
+  ],
+  "source": {
+    "commit": "c04efd1af7bb841fb01ae1cfa37367b2b8f096a6",
+    "patches": {
+      "commits.txt": "f4fbbc7da977b91b1e456ee5e5b7cdfdd1c177f6f5ca7b5908814adb2c09492f",
+      "fase25.patch": "3512b9bd9438729c0ecde9bf071f3f9134228ab7689b1b3e525fbddbb113db79",
+      "fonte-c04efd1.zip": "820ca020dbf08a960477981fec3f24e6e8ada9423c34f25701e028f4f5f4504f",
+      "serie.mbox": "32b698f5c2f15b455d4f4566b5b97f3c0be60bd484473066e1240d30565bdd36"
+    },
+    "translator": {
+      "Cargo.toml": "246427ed78e58455baf781863cb46911c988dd324a3d3b3835a22becbc32bf9a",
+      "src/bvh.rs": "c58359434495a18e7cbac9d7fb1c52535d0b31fe3e0617cb5ee6f6124ea5cd46",
+      "src/dxbc.rs": "1e102055549c809539f1fcebca6854d7accaee9c3bea84e5949c205767194adf",
+      "src/dxil.rs": "b1ff71af899444100f04b46bee7b6b8d1497c7d7169703996a503672eddce544",
+      "src/emit/alike.rs": "c8e1b7ff447efd5a9ef964602fdd54236b93750542327506e0e22e7978a17d5e",
+      "src/emit/bitcode.rs": "82537ccbf289fbe0c30a9883e54bbc5df605637656213e118d8b04a773be5b83",
+      "src/emit/bitcode/opt.rs": "e1268229d39fcfc5a81ea8d653b69873f585db02d730f797934aa4331195711f",
+      "src/emit/bitcode/pairs.rs": "4e4b6094aec59c155586adde7025e9c0ec42c4525041a17c287f98700cba7878",
+      "src/emit/by_hash.rs": "300dfe7260d1cf725747f83069ba0d819341b7382c8d84e26d1e72f447790626",
+      "src/emit/by_hash/alike.rs": "b1bfb848b73aff487af4c8f2f151112cf317cc1ff5c7994b5ada88e137c37df2",
+      "src/emit/by_hash/batched_lane_reads.rs": "72f03c77cdd448aa210afca30736f899febc30777ceec9dc8ee19fe9ea75e718",
+      "src/emit/by_hash/chosen_samplers.rs": "ddb117830f7672a6515497fa77533c3ca83076bac067d6cf3fb311be75dcfc97",
+      "src/emit/by_hash/code.rs": "c78fcc1019efa1507bfee7dde30cd500252cd4e3127b1cb078185d753fc1dc5f",
+      "src/emit/by_hash/counted_views.rs": "33b5e4c3cde163a87ad6dc2aa1bbc30b451a7141a09f1bed1601ad47d8340301",
+      "src/emit/by_hash/defrag_scan.rs": "e4e6b0d0c856123570d0cc0cdfb7704c80438c94959b839595c0b4761e665533",
+      "src/emit/by_hash/exchanged_adds.rs": "430f34876fb48d78a62c053013b99b1059b179da38a06e417d2067210eaaa1ef",
+      "src/emit/by_hash/half_wave_lds.rs": "8e7dd0769339028088037b9b048571af7cbd2ba828d089b1d6210b40e67f0522",
+      "src/emit/by_hash/idle_lds_reads.rs": "b9895a39ccfd6cbd92ec2bd8a5fd3cc335ef6bd56c7ec00999a902208fa31a34",
+      "src/emit/by_hash/ordered_views.rs": "4026a72b44fef042dc98d28143a782844d442956f96473047cae04d445ada0e9",
+      "src/emit/by_hash/own_barriers.rs": "784c773acff622a8bbb19d36e5dbdab6cd42d63db37168fe96db7cf5f3617346",
+      "src/emit/by_hash/rules.rs": "ea772fc98d09ec414b0266218a8de38f1b82ef3ce6daf6f881a139ea74460b23",
+      "src/emit/by_hash/stripped_gone.rs": "c1de2bbf9eb70ebd6e4f25c63c0ef78039cb47f8739e65ff707f7add2186d8f1",
+      "src/emit/by_hash/whole.rs": "9b2fe7966e322212ad9ef68a7b3d8d3bcd43ab0f70fb197c1680c4799f873f6a",
+      "src/emit/container.rs": "d3595a4293e67a0bcdc48564b6286bdc15e681e37f7e30f31c2486bfca7809ea",
+      "src/emit/counted.rs": "d595850a8652627863af36fab0731e620909ec4679ec67131cb514701e0c3103",
+      "src/emit/f16native.rs": "bda3f85ada5f9ba42d15683f6f6622ad5564c39c5d52f593293d50b436572e53",
+      "src/emit/halves.rs": "a681d991e9e92f7908a13e005cbdd31cf11ff663de3b93408cd4d9c255b573de",
+      "src/emit/host.rs": "918398895fe1e2184a9d16da49f44ca13c2646e9882f241790e6550701be292e",
+      "src/emit/interphigh.rs": "63ff668aa36c91cbb4a47a3689ff85e1118f31401bc51221aa06d54e51d17df5",
+      "src/emit/intersect.rs": "ee2dddc2c81f8e8803fb049838368464e31e32dc15a165ea9e622289c5fe2149",
+      "src/emit/lower.rs": "aebec89722c6e866a000a178bd3b7fee058a5588980636501418900391e6aecf",
+      "src/emit/made.rs": "9a8f608f1dc3531cb9795ffdf8b57f543a9aa5fad12cdf367e3a1dd74ba6aac6",
+      "src/emit/meshcounts.rs": "115094407674afc6288c3480ce5ddf5189a40df37079970fa491854f52c637e1",
+      "src/emit/meshexact.rs": "67cb24ca52702bc467749c1fba0516dbb61a9e6d81b1c5a72300b6181b966e23",
+      "src/emit/mod.rs": "51dacf0d76c4d8a9c571905735a96e2eb1df74f16b97c8bb337a5f08e0a733e3",
+      "src/emit/own_bits.rs": "15bc3793710e8d9ee3d73ed6523eada65f26f22059691f0a018f017e4d7d5a8c",
+      "src/emit/postfx.rs": "4f16f9ac7446abe0250a294caebeab4deeb332736dca55e349560444b4273066",
+      "src/emit/rayquery.rs": "448aa05ce672b0a78712e59a076a20443e6745375732b7b3450b0f1201784a62",
+      "src/emit/rect.rs": "3b20e007afb3f73a3e43d5e3541b3c9505d15a4eb17b0069c89654d4d6a84d20",
+      "src/emit/sampler.rs": "02d64671e2166cf1768b90c4ba4c7d4b6dd4b4c5afde922a64f7f38fbfa3daf1",
+      "src/emit/shader.rs": "be63fcd173df1d5179411387ec8c104f85494271d6611c4b37a5d67f5b3b9703",
+      "src/emit/sites.rs": "26938a7ec29a10d06183f80eda61839491397c1c9929f9e555988dab8ad61a9d",
+      "src/emit/sites/table.rs": "4a3cd147290dfdfbe4f8fa2aa7b706d2c20df2bdd68529b8f95ccdcaba5a38b6",
+      "src/emit/threading.rs": "340eea7d49d22e93e36607e10d81138d774efd4e2f201188af8fe988349acb73",
+      "src/emit/validator.rs": "caea00f2a52d0ca27c2af901cf8e26cfb961676b23abd7b7064104027c44b9c8",
+      "src/emit/wave.rs": "7ec6c3f07dabd72b0276c14f94d1bd211d705f0a2561d6693dfa0ff8685e4018",
+      "src/emit/widen_tests.rs": "1b47b78a807618f7e91fd1ae73df380e80948717871d61e3d4be16a295212aca",
+      "src/gfx10/fields.rs": "47d3032a7a8bd71fc975b14ff243db39448a7e9127a3ab82a7d45583c815ed3e",
+      "src/gfx10/mod.rs": "d470f332d16cea7248347025728805642d88b8767a6d872f971519c9f490e604",
+      "src/gfx10/opcodes.rs": "6b24f07c28d83d5d8e3309992021e4d33c44af1cbf400fd4badd1e221a82a873",
+      "src/gfx10/sp3.rs": "6278070f095bc2bef0f560e89435f8debcbef84c9193f5d307af55a90fad15fc",
+      "src/io.rs": "f46aca7eaf6820e1741a72decaf903ecf83ecf4fc9cc8b5e399775cf8ab205d2",
+      "src/ir.rs": "80468314c88d25d02a316ac4347ebd324d207c3078cc7ca95aed8999202b2f9a",
+      "src/ir/tests.rs": "e143e041693fabe00ca5399b4a19c0c6d6b4b779ad23fc14e5b313f8332c5d72",
+      "src/lib.rs": "db9cd092d632349c3455e491f19b83b348b4d778585412d6c05fa2e995d82e8a",
+      "src/native.rs": "a6ff706d98a63bade8151dbcfaf0493bac6c3dcb75d15fa5610f9a66f6474e27",
+      "src/resource.rs": "05b9decb570138def7bb0ea9c0a353057f0cbbd6c44d86f1ca192bb44cfc41e6",
+      "src/spill.rs": "4a194e05f12e7e8708810dc4b3d8120fbcbcb628336a11a95f53f5b6ad2430de",
+      "src/structure.rs": "90bd2581e056139869160a4310b934d3db49d0085bb587ee0c1e64a9d1404f36",
+      "tests/scalar_scc.rs": "a6a226b25ba9ac26eaa73d16af8c2d91092f116c1faadedf98e4c053430c2f57",
+      "tests/shadow_atlas.rs": "2aab64a5601544cf05916611602efd1018bd8ee7d554fa734405cb69b873aa12",
+      "tests/sources.rs": "9042af749c2cf39fc40fe125b18081702a71c6fd87711757a983d3b000a53c0c"
+    }
+  },
+  "total": 408
+}

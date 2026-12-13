@@ -1,0 +1,80 @@
+{
+  "runs": [
+    {
+      "session": "s3-diag",
+      "n": 2,
+      "train": 0,
+      "legacy": 0,
+      "refill": 0
+    },
+    {
+      "session": "s3-rua",
+      "n": 12,
+      "train": 2,
+      "legacy": 0,
+      "refill": 0
+    },
+    {
+      "session": "s3-rua2",
+      "n": 6,
+      "train": 14,
+      "legacy": 0,
+      "refill": 0
+    },
+    {
+      "session": "s3-confirm40",
+      "n": 0,
+      "train": 20,
+      "legacy": 0,
+      "refill": 0
+    },
+    {
+      "session": "s3-replay04",
+      "n": 1,
+      "train": 20,
+      "legacy": 0,
+      "refill": 0
+    },
+    {
+      "session": "s3-replay07",
+      "n": 1,
+      "train": 21,
+      "legacy": 0,
+      "refill": 0
+    },
+    {
+      "session": "s3-replay08",
+      "n": 0,
+      "train": 22,
+      "legacy": 0,
+      "refill": 0
+    },
+    {
+      "session": "opt04",
+      "n": 15,
+      "train": 22,
+      "legacy": 0,
+      "refill": 0
+    }
+  ],
+  "rolling": [
+    {
+      "prefix": 11,
+      "past": 0,
+      "future": 14,
+      "seen": 0
+    },
+    {
+      "prefix": 22,
+      "past": 4,
+      "future": 11,
+      "seen": 0
+    },
+    {
+      "prefix": 33,
+      "past": 9,
+      "future": 6,
+      "seen": 0
+    }
+  ]
+}

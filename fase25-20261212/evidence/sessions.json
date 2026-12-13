@@ -1,0 +1,70 @@
+{
+ "A": {
+  "sha256": "39524f0794e6fb7eb4031f843200bf7b7593efafec28727f673f006d08e7ba2e",
+  "profile": "A30",
+  "intervals": 2356,
+  "fps": 19.264660705251753,
+  "p99_ms": 365.247,
+  "over1s": 5,
+  "over100": 65,
+  "asks": 0,
+  "interval_requests": [
+   " asked by the title interval=33.333ms",
+   " asked by the title interval=33.333ms",
+   " asked by the title interval=33.333ms",
+   " asked by the title interval=33.333ms",
+   " asked by the title interval=33.333ms"
+  ]
+ },
+ "B30": {
+  "sha256": "e09597543993ff9199ccd24eddce41b5026ce986cd639b233d83783a2b52e829",
+  "profile": "B30",
+  "intervals": 4271,
+  "fps": 19.48548154836445,
+  "p99_ms": 245.681,
+  "over1s": 6,
+  "over100": 126,
+  "asks": 2724,
+  "interval_requests": [
+   " asked by the title interval=33.333ms asked_us=33333 frame=0",
+   " asked by the title interval=33.333ms asked_us=33333 frame=1",
+   " asked by the title interval=33.333ms asked_us=33333 frame=2",
+   " asked by the title interval=33.333ms asked_us=33333 frame=47",
+   " asked by the title interval=33.333ms asked_us=33333 frame=48"
+  ]
+ },
+ "B40": {
+  "sha256": "0c1d0d3b4402fca613ea3d77391949f1dbd8d98d56d4b144c10066be475f3b95",
+  "profile": "B40",
+  "intervals": 5005,
+  "fps": 20.877967114219228,
+  "p99_ms": 128.461,
+  "over1s": 4,
+  "over100": 72,
+  "asks": 2795,
+  "interval_requests": [
+   " asked by the title interval=16.667ms asked_us=16667 frame=0",
+   " asked by the title interval=16.667ms asked_us=16667 frame=1",
+   " asked by the title interval=16.667ms asked_us=16667 frame=2",
+   " asked by the title interval=16.667ms asked_us=16667 frame=77",
+   " asked by the title interval=16.667ms asked_us=16667 frame=78"
+  ]
+ },
+ "09": {
+  "sha256": "3cf7611e2ab4b4b7b818b6d57102c88cf1d0c809898b53c34f29cb8490efc4ce",
+  "profile": "B-timeline",
+  "intervals": 5238,
+  "fps": 21.696980132868944,
+  "p99_ms": 135.933,
+  "over1s": 8,
+  "over100": 103,
+  "asks": 2866,
+  "interval_requests": [
+   " asked by the title interval=33.333ms asked_us=33333 frame=0",
+   " asked by the title interval=33.333ms asked_us=33333 frame=1",
+   " asked by the title interval=33.333ms asked_us=33333 frame=2",
+   " asked by the title interval=33.333ms asked_us=33333 frame=129",
+   " asked by the title interval=33.333ms asked_us=33333 frame=130"
+  ]
+ }
+}

@@ -1,0 +1,38 @@
+
+running 12 tests
+test fixture::menu::tests::localized_defaults_and_help ... ok
+test fixture::menu::tests::the_screen_effects_keep_their_experimental_warning ... ok
+test fixture::preview_and_interaction ... f10-imagem-1080p CPU | mediana de 16 redesenhos com cache (sem upload) = 204 us
+f10-imagem-1080p: 608x562 dentro de 1920x1080; escala 1.000
+f10-imagem-450p: 467x432 dentro de 800x450; escala 0.768
+f10-bloqueio-720p: 608x562 dentro de 1280x720; escala 1.000
+settings       menu: frame_rate 60 -> title, at once; written to settings.ini
+f10-edicao-1080p CPU | mediana de 16 redesenhos com cache (sem upload) = 287 us
+f10-edicao-1080p: 608x562 dentro de 1920x1080; escala 1.000
+f10-em-teste-540p: 560x518 dentro de 960x540; escala 0.922
+f10-vinculo-720p: 608x562 dentro de 1280x720; escala 1.000
+Aba 0 | 28 seleções x 4 resoluções, rasterização completa
+f10-ajuda-450p: 467x432 dentro de 800x450; escala 0.768
+Aba 1 | 81 seleções x 4 resoluções, rasterização completa
+Aba 2 | 45 seleções x 4 resoluções, rasterização completa
+ok
+test overlay::perf::frame_lows_match_the_sorted_tail_across_cutoffs_and_ties ... ok
+test overlay::perf::sampler::preview_sizes_and_modes ... f9-compacto-1080p CPU | mediana de 16 redesenhos com cache (sem upload) = 26 us
+f9-compacto-1080p: 536x34 dentro de 1920x1080; escala 1.000
+f9-completo-1080p CPU | mediana de 16 redesenhos com cache (sem upload) = 196 us
+f9-completo-1080p: 300x664 dentro de 1920x1080; escala 1.000
+f9-completo-720p: 516x490 dentro de 1280x720; escala 0.860
+f9-completo-450p: 449x426 dentro de 800x450; escala 0.748
+f9-completo-540p: 516x366 dentro de 960x540; escala 0.860
+f9-inicio: 300x664 dentro de 1280x720; escala 1.000
+ok
+test overlay::perf::sampler::tests::framewarp_overlay_rows_fit_columns ... ok
+test overlay::portuguese_glyphs_have_distinct_shapes ... ok
+test overlay::sant::typeface::tests::system_face_has_grayscale_coverage_and_proportional_advances ... ok
+test overlay::theme_tests::overlay_palette_parses_presets_and_token_overrides ... ok
+test settings::tests::every_key_is_in_the_table_once ... ok
+test settings::tests::resolution_offers_the_titles_sizes_and_16_10_ones ... ok
+test settings::tests::the_screen_effects_keep_the_titles_look_unless_asked ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+

@@ -1,0 +1,115 @@
+{
+  "capture_root": "C:\\Sant-VI-dev\\vodka-20261210\\capturas",
+  "arm": "profunda-ref",
+  "profile": "controle-K-FG-off",
+  "started": "2026-12-10T16:02:29.4499396-03:00",
+  "binary": "C:\\Sant-VI-dev\\vodka-20261210\\instancias\\profunda-ref\\bin\\vodka.exe",
+  "executable_sha256": "36E8390CA0147E46C1190759D6BFF35C2A580379A9F6BE6E343AEFD071ED0559",
+  "title_sha256": "E95020B2FA4A721DB3DF59FDECF75621730AC559D8835252F6C3B658D5A08993",
+  "args": [
+    "run",
+    "C:\\Users\\joaop\\Projetos\\Sant-VI\\gta-6\\GTA6.Xbox.v1.0.2.1\\game_scarlett_master.exe",
+    "--execute",
+    "--console",
+    "series-x",
+    "--stream-budget",
+    "2800"
+  ],
+  "environment": {
+    "LARP_GAME_DIR": "C:\\Users\\joaop\\Projetos\\Sant-VI\\gta-6\\GTA6.Xbox.v1.0.2.1",
+    "LARP_DATA_DIR": "C:\\Sant-VI-dev\\vodka-20261210\\profunda-capturas\\20261210-160230-063-r11-ref-check\\data",
+    "LARP_CACHE_DIR": "C:\\Sant-VI-dev\\vodka-20261210\\instancias\\B-sonda\\cache",
+    "LARP_RESOLUTION": "1920x1080",
+    "LARP_UPSCALER": "dlss",
+    "LARP_UPSCALER_SCALE": "0.6666666666666666",
+    "LARP_DLSS_PRESET": "K",
+    "LARP_FRAME_GENERATION": "off",
+    "LARP_RR": "off",
+    "LARP_SHADER_REPLACE": "C:\\Sant-VI-dev\\vodka-20261210\\instancias\\profunda-ref\\bin\\shader-replace",
+    "LARP_DLSS_PATH": "C:\\Sant-VI-dev\\vodka-20261210\\instancias\\profunda-ref\\bin\\dlss",
+    "LARP_FSR_PATH": "C:\\Sant-VI-dev\\vodka-20261210\\instancias\\profunda-ref\\bin\\fsr",
+    "LARP_STREAMLINE_DIR": "C:\\Sant-VI-dev\\vodka-20261210\\instancias\\profunda-ref\\bin\\streamline",
+    "LARP_LOG": "info",
+    "TEMP": "C:\\Sant-VI-dev\\vodka-20261210\\profunda-capturas\\20261210-160230-063-r11-ref-check\\temp",
+    "TMP": "C:\\Sant-VI-dev\\vodka-20261210\\profunda-capturas\\20261210-160230-063-r11-ref-check\\temp",
+    "LARP_TITLE_PRESENT_RAW": "1"
+  },
+  "replay": "Enter após fila de pipelines; câmera parada por 30 s após dois resumos de pelo menos 5000 draws",
+  "cache_before": {
+    "files": 117143,
+    "inventory_sha256": "F3600538B37283535008F06A18BFC85604939D8D98049291053A461C7094C60C"
+  },
+  "source_commit": "5d1357bbe3873c4c08b56d0541db6cd237c9490d",
+  "data_seed": "C:\\Users\\joaop\\Projetos\\Sant-VI\\laboratorio\\Larp-agua\\data-modelo-70pct\\7952987A",
+  "data_hashes": [
+    {
+      "Path": "C:\\Sant-VI-dev\\vodka-20261210\\profunda-capturas\\20261210-160230-063-r11-ref-check\\data\\7952987A\\settings.ini",
+      "Hash": "71B7F6B46FE46E85EA6E6BFD67E35033F0DD41DE44959377A1544B172EA74461"
+    },
+    {
+      "Path": "C:\\Sant-VI-dev\\vodka-20261210\\profunda-capturas\\20261210-160230-063-r11-ref-check\\data\\7952987A\\saves\\0009000000000001\\00000000-0000-0000-0000-00007952987a\\Player~333dc56ddffd8ea0\\v20\\0",
+      "Hash": "3EF5DE82C3EB97B73B372DDF1190A13E656974EF98FDE953C5C0DEAE6F403868"
+    },
+    {
+      "Path": "C:\\Sant-VI-dev\\vodka-20261210\\profunda-capturas\\20261210-160230-063-r11-ref-check\\data\\7952987A\\saves\\0009000000000001\\00000000-0000-0000-0000-00007952987a\\Player~333dc56ddffd8ea0\\v20\\1",
+      "Hash": "F6DF672C87DFBF4E82B001D40441DBE790A229B19FCB38D74D0139B31DCE327E"
+    },
+    {
+      "Path": "C:\\Sant-VI-dev\\vodka-20261210\\profunda-capturas\\20261210-160230-063-r11-ref-check\\data\\7952987A\\saves\\0009000000000001\\00000000-0000-0000-0000-00007952987a\\Player~333dc56ddffd8ea0\\v20\\manifest",
+      "Hash": "2F5CDC29CEEB2A1C87503EEF5969A59F4440EAA919FAE0D15DAEFC5E3145B0CC"
+    },
+    {
+      "Path": "C:\\Sant-VI-dev\\vodka-20261210\\profunda-capturas\\20261210-160230-063-r11-ref-check\\data\\7952987A\\saves\\0009000000000001\\00000000-0000-0000-0000-00007952987a\\SARC0000~f3a9b4e1a0576c96\\v1\\0",
+      "Hash": "89F07E81C9DC3C8A086D1BA48D041ABD46A794D79B3A160772B2407BA9E58D73"
+    },
+    {
+      "Path": "C:\\Sant-VI-dev\\vodka-20261210\\profunda-capturas\\20261210-160230-063-r11-ref-check\\data\\7952987A\\saves\\0009000000000001\\00000000-0000-0000-0000-00007952987a\\SARC0000~f3a9b4e1a0576c96\\v1\\1",
+      "Hash": "72BB7150BB8C52037B30CE3DDA3D487C46D0FBE3AE5F3652B173C65658EA2533"
+    },
+    {
+      "Path": "C:\\Sant-VI-dev\\vodka-20261210\\profunda-capturas\\20261210-160230-063-r11-ref-check\\data\\7952987A\\saves\\0009000000000001\\00000000-0000-0000-0000-00007952987a\\SARC0000~f3a9b4e1a0576c96\\v1\\manifest",
+      "Hash": "05728AA92E5F19D8C70F6E00DB235B7EF5C5E41CC6D4F67288723B68A495C783"
+    },
+    {
+      "Path": "C:\\Sant-VI-dev\\vodka-20261210\\profunda-capturas\\20261210-160230-063-r11-ref-check\\data\\7952987A\\saves\\0009000000000001\\00000000-0000-0000-0000-00007952987a\\SARC0001~f3a9b5e1a0576e49\\v2\\0",
+      "Hash": "31E09CCE123FF7A4BE163EC0367D551D4F396ABC465A16C7B8CB2749C162971B"
+    },
+    {
+      "Path": "C:\\Sant-VI-dev\\vodka-20261210\\profunda-capturas\\20261210-160230-063-r11-ref-check\\data\\7952987A\\saves\\0009000000000001\\00000000-0000-0000-0000-00007952987a\\SARC0001~f3a9b5e1a0576e49\\v2\\1",
+      "Hash": "0E2AFC9D4F52942F149244FE4C0F83731ED6C8EB1470B553148009C0E0609DF7"
+    },
+    {
+      "Path": "C:\\Sant-VI-dev\\vodka-20261210\\profunda-capturas\\20261210-160230-063-r11-ref-check\\data\\7952987A\\saves\\0009000000000001\\00000000-0000-0000-0000-00007952987a\\SARC0001~f3a9b5e1a0576e49\\v2\\manifest",
+      "Hash": "33C9B415AE1D80FB407BC6A3FF255FC88BBB6B28061956173DE7C74F91603216"
+    },
+    {
+      "Path": "C:\\Sant-VI-dev\\vodka-20261210\\profunda-capturas\\20261210-160230-063-r11-ref-check\\data\\7952987A\\saves\\0009000000000001\\00000000-0000-0000-0000-00007952987a\\SARC0015~f3ad35e1a05a7da0\\v20\\0",
+      "Hash": "F2CA12CBEE559C95EB40B930C9E8D67D22F84B64E4A085C2E515BFDAE2B1CDA8"
+    },
+    {
+      "Path": "C:\\Sant-VI-dev\\vodka-20261210\\profunda-capturas\\20261210-160230-063-r11-ref-check\\data\\7952987A\\saves\\0009000000000001\\00000000-0000-0000-0000-00007952987a\\SARC0015~f3ad35e1a05a7da0\\v20\\1",
+      "Hash": "CD43D09B6F9313C6A4D09655D38BC5823A9BF192DA65BE80A8840D5A3A7BFB75"
+    },
+    {
+      "Path": "C:\\Sant-VI-dev\\vodka-20261210\\profunda-capturas\\20261210-160230-063-r11-ref-check\\data\\7952987A\\saves\\0009000000000001\\00000000-0000-0000-0000-00007952987a\\SARC0015~f3ad35e1a05a7da0\\v20\\manifest",
+      "Hash": "523658B4BEA6B6B94F8D5051D284DA6C95C242652C0A160D850DB7EFABD362BE"
+    },
+    {
+      "Path": "C:\\Sant-VI-dev\\vodka-20261210\\profunda-capturas\\20261210-160230-063-r11-ref-check\\data\\7952987A\\saves\\0009000000000001\\00000000-0000-0000-0000-00007952987a\\SettingsProfileSettings~0b4e25fca06268d0\\v4\\0",
+      "Hash": "6C117990851A7D659E8D4A01F7DE745D3A3ED00F1E80455EDB5EDEA6C85A42D0"
+    },
+    {
+      "Path": "C:\\Sant-VI-dev\\vodka-20261210\\profunda-capturas\\20261210-160230-063-r11-ref-check\\data\\7952987A\\saves\\0009000000000001\\00000000-0000-0000-0000-00007952987a\\SettingsProfileSettings~0b4e25fca06268d0\\v4\\1",
+      "Hash": "E89FA26A228B6B41EC1E945E5EE5088F88F6BFC5AAA34DD2016459A6753002DD"
+    },
+    {
+      "Path": "C:\\Sant-VI-dev\\vodka-20261210\\profunda-capturas\\20261210-160230-063-r11-ref-check\\data\\7952987A\\saves\\0009000000000001\\00000000-0000-0000-0000-00007952987a\\SettingsProfileSettings~0b4e25fca06268d0\\v4\\manifest",
+      "Hash": "43CAA1D7F0113BB39DBE858AF4B1CB01AFF0B9E3560E7E4AABD0BB3C6A820F0A"
+    },
+    {
+      "Path": "C:\\Sant-VI-dev\\vodka-20261210\\profunda-capturas\\20261210-160230-063-r11-ref-check\\data\\7952987A\\storage\\settings\\settings.xml",
+      "Hash": "BEFBB34EF13B056195505925D676EDE33549C8E0093FDDDBA8EAB54E6433F63D"
+    }
+  ],
+  "presentmon_sha256": "809C339627136CB618B1C702A330045614D90BED42A9A4C74F0D817D8142845A"
+}

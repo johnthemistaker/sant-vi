@@ -1,0 +1,48 @@
+{
+ "revision": "97d2813b38e83783ab881efd0e60b31ac5276c5d",
+ "exe": "2f94a2c06eb90a36412cdcb3f456aed33a37422616878de39f5f403b1ae0d8ad",
+ "old_revision": "eab701c519f6dc429ec7e5ef2e75bb7615fa4dd9",
+ "checks": {
+  "data": 33,
+  "other_cache": 13,
+  "previous_manifest": 1,
+  "blobs": 5472,
+  "vsh1": 26042,
+  "original": 210
+ },
+ "profiles": {
+  "B": {
+   "epoch": "4a7ab863f4d6d72a1b6dff2663cbdbecc9ec865d57979ed003277e10635b5cf5",
+   "readings": 8,
+   "matched": "7",
+   "driver": "621.40"
+  },
+  "CPU": {
+   "epoch": "9981f0cc34e1edc27803371cac07705bcbeb622353f3d0fab59504e613289e8e",
+   "readings": 8,
+   "matched": "7",
+   "driver": "621.40"
+  }
+ },
+ "selector": {
+  "control": {
+   "resolved": 3963,
+   "with_history": 6243,
+   "slow_selected": 8,
+   "slow_with_history": 15
+  },
+  "refill": {
+   "resolved": 4022,
+   "with_history": 6243,
+   "slow_selected": 15,
+   "slow_with_history": 15
+  }
+ },
+ "previous_files": 31771,
+ "new_files": 196,
+ "drs": [
+  "4016e878529fe92d28f9919c1d0862341db22e8762ba8a6d15c74168e9345917",
+  "ba2a5a7cd871f9a03d5c12c190b375501af7eacf5d9568021beb6cf6f83098d9"
+ ],
+ "free": 50377154560
+}

@@ -1,0 +1,44 @@
+{
+  "a": "C:\\Sant-VI-dev\\vodka-20261210\\instancias\\A-original\\cache",
+  "b": "C:\\Sant-VI-dev\\vodka-20261210\\instancias\\B-sonda\\cache",
+  "files_a": 117136,
+  "files_b": 117141,
+  "a_bytes": 7478932118,
+  "b_bytes": 7606511599,
+  "equal_bytes": 4804455707,
+  "rollback_bytes": 2923698735,
+  "rollback_members": {
+    "dstorage/data.bin": {
+      "sha256": "1fc7592e82b2e5d9dd1a060b03982a0623dcd2c332f5e46c3ace3148b31c7757",
+      "bytes": 2673045855,
+      "exists_in_B": true,
+      "equal_before_consolidation": false
+    },
+    "dstorage/index.bin": {
+      "sha256": "89f95adedd4d8c03b5f8fc78ddfc87f48fd38830c41ed305709c8b1babf73a82",
+      "bytes": 1414056,
+      "exists_in_B": true,
+      "equal_before_consolidation": false
+    },
+    "pipelines/created-pipelines.bin": {
+      "sha256": "c5ab24616242064508ee8c6b2cb957eb4acd6bf83fcaa8f17be816cc57ef627e",
+      "bytes": 51887616,
+      "exists_in_B": true,
+      "equal_before_consolidation": true
+    },
+    "pipelines/created-shaders.bin": {
+      "sha256": "c1eec3678d79b1e34dd02bc827669bd3564c0e5b3776ca86025b6471625be702",
+      "bytes": 197334708,
+      "exists_in_B": true,
+      "equal_before_consolidation": true
+    },
+    "pipelines/quad-pipelines.txt": {
+      "sha256": "55fb8616648b05b0f0a2c1d92070e4efdbbbb6e8121a270680b3aa82c964bdd1",
+      "bytes": 16500,
+      "exists_in_B": true,
+      "equal_before_consolidation": false
+    }
+  },
+  "b_only_count": 5,
+  "b_only_bytes": 122310640
+}

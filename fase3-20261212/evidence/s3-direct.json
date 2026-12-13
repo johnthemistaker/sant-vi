@@ -1,0 +1,681 @@
+{
+  "name": "s3-direct",
+  "start": 1797079154.418432,
+  "world_s": 62.21798396110535,
+  "sample_s": 85.31016802787781,
+  "actions": [
+    "0 ok=True",
+    "1 ok=True",
+    "2 ok=True",
+    "3 ok=True"
+  ],
+  "exit": {
+    "start": "2026-12-12T09:39:14.411976-03:00",
+    "end": "2026-12-12T09:41:42.238651-03:00",
+    "exit": 1,
+    "reason": "close",
+    "free_min": 11714400256,
+    "before": [
+      "4016e878529fe92d28f9919c1d0862341db22e8762ba8a6d15c74168e9345917",
+      "ba2a5a7cd871f9a03d5c12c190b375501af7eacf5d9568021beb6cf6f83098d9"
+    ],
+    "after": [
+      "4016e878529fe92d28f9919c1d0862341db22e8762ba8a6d15c74168e9345917",
+      "ba2a5a7cd871f9a03d5c12c190b375501af7eacf5d9568021beb6cf6f83098d9"
+    ]
+  },
+  "errors": [
+    [
+      1069,
+      "2026-12-12T12:41:40.402149Z ERROR larp_gpu::host: present: game window handle is no longer valid; exiting hwnd=HWND(0x4d08e6)"
+    ]
+  ],
+  "clock": [
+    "2026-12-12T12:39:21.778012Z  INFO larp_gpu::frame: frame interval: asked by the title interval=33.333ms asked_us=33333 clock_us=33333 profile=30 frame=0",
+    "2026-12-12T12:39:22.114352Z  INFO larp_gpu::frame: frame interval: asked by the title interval=33.333ms asked_us=33333 clock_us=33333 profile=30 frame=1",
+    "2026-12-12T12:39:22.368291Z  INFO larp_gpu::frame: frame interval: asked by the title interval=33.333ms asked_us=33333 clock_us=33333 profile=30 frame=2",
+    "2026-12-12T12:39:25.969953Z  INFO larp_gpu::frame: frame interval: asked by the title interval=33.333ms asked_us=33333 clock_us=33333 profile=30 frame=98",
+    "2026-12-12T12:39:26.004717Z  INFO larp_gpu::frame: frame interval: asked by the title interval=33.333ms asked_us=33333 clock_us=33333 profile=30 frame=99"
+  ],
+  "creates": 221,
+  "complete": true,
+  "world": {
+    "frames": 2184,
+    "seconds": 77.436891,
+    "fps": 28.20361163518303,
+    "p50": 34.884,
+    "p95": 41.968,
+    "p99": 50.403,
+    "worst": 300.26,
+    "gt100": 2,
+    "gt500": 0,
+    "gt1000": 0,
+    "pso50_s": 0,
+    "pso_longest": 0,
+    "memory": [
+      [
+        6433,
+        7037,
+        958
+      ],
+      [
+        6589,
+        7037,
+        896
+      ],
+      [
+        6590,
+        7037,
+        896
+      ],
+      [
+        6536,
+        7037,
+        1025
+      ],
+      [
+        6545,
+        7037,
+        900
+      ],
+      [
+        6517,
+        7036,
+        901
+      ],
+      [
+        6517,
+        7037,
+        901
+      ],
+      [
+        6519,
+        7036,
+        965
+      ]
+    ],
+    "blocks": [
+      [
+        11.8,
+        9318,
+        0,
+        0
+      ],
+      [
+        8.0,
+        9146,
+        0,
+        0
+      ],
+      [
+        8.2,
+        5082,
+        0,
+        0
+      ],
+      [
+        7.9,
+        6064,
+        0,
+        0
+      ],
+      [
+        7.7,
+        6187,
+        0,
+        0
+      ],
+      [
+        8.0,
+        6123,
+        0,
+        0
+      ],
+      [
+        7.7,
+        6247,
+        0,
+        0
+      ],
+      [
+        7.4,
+        6132,
+        0,
+        0
+      ],
+      [
+        7.8,
+        6269,
+        0,
+        0
+      ],
+      [
+        8.3,
+        6194,
+        0,
+        0
+      ],
+      [
+        8.4,
+        6421,
+        0,
+        0
+      ],
+      [
+        8.0,
+        6301,
+        0,
+        0
+      ],
+      [
+        7.6,
+        6297,
+        0,
+        0
+      ],
+      [
+        7.8,
+        6273,
+        0,
+        0
+      ],
+      [
+        7.6,
+        6451,
+        0,
+        0
+      ],
+      [
+        7.3,
+        6392,
+        0,
+        0
+      ]
+    ],
+    "zones": [
+      [
+        5.99,
+        44.319
+      ],
+      [
+        25.24,
+        12.532
+      ],
+      [
+        12.08,
+        24.17
+      ],
+      [
+        22.14,
+        10.846
+      ],
+      [
+        22.0,
+        9.845
+      ],
+      [
+        21.95,
+        10.105
+      ],
+      [
+        21.91,
+        10.041
+      ],
+      [
+        22.01,
+        10.016
+      ],
+      [
+        22.12,
+        9.683
+      ],
+      [
+        22.25,
+        10.116
+      ],
+      [
+        22.76,
+        9.403
+      ],
+      [
+        22.45,
+        9.963
+      ],
+      [
+        22.85,
+        9.267
+      ],
+      [
+        22.66,
+        9.564
+      ],
+      [
+        22.96,
+        9.546
+      ],
+      [
+        23.32,
+        9.886
+      ]
+    ],
+    "local_peak": [
+      6590,
+      7037,
+      896
+    ],
+    "over": 0,
+    "local_median": 6527.5,
+    "shared_peak": 1025,
+    "draws": 6271.0,
+    "prepare": 7.85,
+    "drops": 0,
+    "graphics": 22.195,
+    "notSent": 9.9895,
+    "nlogged": 0,
+    "slow100": 0,
+    "rejected": 0,
+    "psowaits2": 0,
+    "worst_create": [],
+    "samples": 8
+  },
+  "sample": {
+    "frames": 1609,
+    "seconds": 55.753145,
+    "fps": 28.85935851690519,
+    "p50": 34.508,
+    "p95": 39.998,
+    "p99": 44.773,
+    "worst": 77.959,
+    "gt100": 0,
+    "gt500": 0,
+    "gt1000": 0,
+    "pso50_s": 0,
+    "pso_longest": 0,
+    "memory": [
+      [
+        6590,
+        7037,
+        896
+      ],
+      [
+        6536,
+        7037,
+        1025
+      ],
+      [
+        6545,
+        7037,
+        900
+      ],
+      [
+        6517,
+        7036,
+        901
+      ],
+      [
+        6517,
+        7037,
+        901
+      ],
+      [
+        6519,
+        7036,
+        965
+      ]
+    ],
+    "blocks": [
+      [
+        8.0,
+        6123,
+        0,
+        0
+      ],
+      [
+        7.7,
+        6247,
+        0,
+        0
+      ],
+      [
+        7.4,
+        6132,
+        0,
+        0
+      ],
+      [
+        7.8,
+        6269,
+        0,
+        0
+      ],
+      [
+        8.3,
+        6194,
+        0,
+        0
+      ],
+      [
+        8.4,
+        6421,
+        0,
+        0
+      ],
+      [
+        8.0,
+        6301,
+        0,
+        0
+      ],
+      [
+        7.6,
+        6297,
+        0,
+        0
+      ],
+      [
+        7.8,
+        6273,
+        0,
+        0
+      ],
+      [
+        7.6,
+        6451,
+        0,
+        0
+      ],
+      [
+        7.3,
+        6392,
+        0,
+        0
+      ]
+    ],
+    "zones": [
+      [
+        21.95,
+        10.105
+      ],
+      [
+        21.91,
+        10.041
+      ],
+      [
+        22.01,
+        10.016
+      ],
+      [
+        22.12,
+        9.683
+      ],
+      [
+        22.25,
+        10.116
+      ],
+      [
+        22.76,
+        9.403
+      ],
+      [
+        22.45,
+        9.963
+      ],
+      [
+        22.85,
+        9.267
+      ],
+      [
+        22.66,
+        9.564
+      ],
+      [
+        22.96,
+        9.546
+      ],
+      [
+        23.32,
+        9.886
+      ]
+    ],
+    "local_peak": [
+      6590,
+      7037,
+      896
+    ],
+    "over": 0,
+    "local_median": 6527.5,
+    "shared_peak": 1025,
+    "draws": 6273,
+    "prepare": 7.8,
+    "drops": 0,
+    "graphics": 22.45,
+    "notSent": 9.886,
+    "nlogged": 0,
+    "slow100": 0,
+    "rejected": 0,
+    "psowaits2": 0,
+    "worst_create": [],
+    "samples": 6
+  },
+  "startup": {
+    "nlogged": 221,
+    "slow100": 54,
+    "rejected": 0,
+    "psowaits2": 0,
+    "worst_create": [
+      {
+        "key": "ca629767793927644dd1e53a1d32dad1",
+        "base": "ca629767793927644dd1e53a1d32dad1",
+        "quad": "false",
+        "compute": "true",
+        "ahead": "true",
+        "us": "1022628",
+        "cached_us": "202275",
+        "cold_us": "0",
+        "rejected": "0",
+        "ready": "true",
+        "frame": "119"
+      },
+      {
+        "key": "e76faf61f1df952ecc26a554db5b8c45",
+        "base": "e76faf61f1df952ecc26a554db5b8c45",
+        "quad": "false",
+        "compute": "false",
+        "ahead": "true",
+        "us": "855662",
+        "cached_us": "6967",
+        "cold_us": "0",
+        "rejected": "0",
+        "ready": "true",
+        "frame": "253"
+      },
+      {
+        "key": "e4288b67050839c078843f7bcf4da85c",
+        "base": "e4288b67050839c078843f7bcf4da85c",
+        "quad": "false",
+        "compute": "true",
+        "ahead": "true",
+        "us": "849967",
+        "cached_us": "900",
+        "cold_us": "0",
+        "rejected": "0",
+        "ready": "true",
+        "frame": "110"
+      }
+    ]
+  },
+  "initial": {
+    "nlogged": 0,
+    "slow100": 0,
+    "rejected": 0,
+    "psowaits2": 0,
+    "worst_create": []
+  },
+  "status": [
+    "2026-12-12T12:39:23.324566Z  INFO larp_gpu::pipeline::make::resident: Sant-VI 3: resident work issued before menu release listed=83515 matched=3743 missing=0 compute=2682 graphics=2284 quad=322 ms=1133",
+    "2026-12-12T12:39:34.869168Z  INFO larp_gpu::pipeline::make: pipelines: every queued one is made, the title gets its input made=5292 skipped_with_blob=0 manifest_skipped=0 kept_compute=2682 kept_preloaded=2610 preload_ram_skipped=0"
+  ],
+  "ready": 20.450736045837402,
+  "details": [
+    "2026-12-12T12:39:21.366355Z  INFO larp_gpu::host: host device: wave lanes min=32 max=32",
+    "2026-12-12T12:39:21.448609Z  INFO larp_gpu::host: host device: D3D12 device made",
+    "2026-12-12T12:39:21.778012Z  INFO larp_gpu::frame: frame interval: asked by the title interval=33.333ms asked_us=33333 clock_us=33333 profile=30 frame=0",
+    "2026-12-12T12:39:21.837946Z  INFO larp_gpu::host: host device: mesh shaders supported=true",
+    "2026-12-12T12:39:22.114352Z  INFO larp_gpu::frame: frame interval: asked by the title interval=33.333ms asked_us=33333 clock_us=33333 profile=30 frame=1",
+    "2026-12-12T12:39:22.368291Z  INFO larp_gpu::frame: frame interval: asked by the title interval=33.333ms asked_us=33333 clock_us=33333 profile=30 frame=2",
+    "2026-12-12T12:39:22.374163Z  INFO larp_gpu::host: host device: depth bounds test supported=true",
+    "2026-12-12T12:39:22.516068Z  INFO larp_gpu::heapfeed: the fed graphics heap in card memory the CPU maps (LARP_HEAP_DIRECT=1): announcements written in place, no copy queue, once the first fill has run",
+    "2026-12-12T12:39:23.236503Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 0 ranges (0.06 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.5 (0.068 MB); 48.00 % in place",
+    "2026-12-12T12:39:24.244602Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.09 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.3 (0.039 MB); 68.42 % in place",
+    "2026-12-12T12:39:25.269576Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.12 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.1 (0.017 MB); 87.50 % in place",
+    "2026-12-12T12:39:25.969953Z  INFO larp_gpu::frame: frame interval: asked by the title interval=33.333ms asked_us=33333 clock_us=33333 profile=30 frame=98",
+    "2026-12-12T12:39:26.004717Z  INFO larp_gpu::frame: frame interval: asked by the title interval=33.333ms asked_us=33333 clock_us=33333 profile=30 frame=99",
+    "2026-12-12T12:39:26.049111Z  INFO larp_gpu::sparse: tiled resources on the host device: ray tracing's structure memory and positions' pool are reserved buffers, mapped where they are used; the buffers of streamed geometry too from tier 2 tier=4",
+    "2026-12-12T12:39:26.273905Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.45 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.1 (0.009 MB); 93.75 % in place",
+    "2026-12-12T12:39:27.306228Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.13 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.0 (0.004 MB); 96.77 % in place",
+    "2026-12-12T12:39:28.664946Z  INFO larp_gpu::poolheap: alias pool: heaps at HIGH residency priority (LARP_RESIDENCY_ALIAS_POOL) on=true",
+    "2026-12-12T12:39:28.665074Z  INFO larp_gpu::poolheap: alias pool: 0x2700000000+0x7a500000 laid out on the host: 639 members of 639 with pages under them, 1985 MB with memory of its own each, 388 MB in 1 heap(s) of tiles (the title's pages: 341 MB), members overlapping only where the title has them share a page",
+    "2026-12-12T12:39:28.675319Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 2 ranges (0.12 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.1 (0.007 MB); 97.67 % in place",
+    "2026-12-12T12:39:29.706112Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.13 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.0 (0.000 MB); 100.00 % in place",
+    "2026-12-12T12:39:30.706264Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.13 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.0 (0.000 MB); 100.00 % in place",
+    "2026-12-12T12:39:31.739450Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.13 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.0 (0.000 MB); 100.00 % in place",
+    "2026-12-12T12:39:32.772536Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.13 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.0 (0.000 MB); 100.00 % in place",
+    "2026-12-12T12:39:33.805832Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 988: alias pool, shared 388, texture objects 175, fed graphics heap 174, streamed textures 122 (kept mip textures 0), bind scratch, tables 16, geometry pieces 4, title memory copies 1, ray tracing 0; free in the layer's heaps there 105 (of it in the streamed textures' heaps 45); in the PC's memory 349: upload, staging 160, diagnostics 78, read-backs 14, ray tracing 0; free in the layer's heaps there 95; the system's count: the card's own memory in use 1379 of a budget of 7123, the PC's shared with the card in use 407 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 391; the title's write-combined heap: 1103 of 3840 handed out, its largest allocation 229, committed for it 1112 (at most 1155), 0 pages committed for an access outside an allocation, 0 commits refused, 17.5 commits (0.024 ms) and 0.0 decommits (0.001 ms) a frame; the card's budget: target 6677 of a budget of 7123, the use under it by 5298; by class: cache 105, placeable 18, the title's streaming 126, required 1129 (what no pool names is with the required); the streamed textures' heaps: 10 blocks (168 MB pooled, 122 MB of them taken), 0 MB in heaps of one texture; compacted since the start: 0 textures moved (0 MB), 0 kept ones dropped from sparse heaps, 0 moves with no room; since the last line: 0 of 28 looks over the target, 0 kept textures dropped for it (0 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 469 streamed textures placed 186 on 4 KiB, 9 MB less than at 64 KiB",
+    "2026-12-12T12:39:33.805882Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.13 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.0 (0.000 MB); 100.00 % in place",
+    "2026-12-12T12:39:34.839071Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.13 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.0 (0.000 MB); 100.00 % in place",
+    "2026-12-12T12:39:35.872269Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.13 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.0 (0.000 MB); 100.00 % in place",
+    "2026-12-12T12:39:36.872889Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.13 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.0 (0.000 MB); 100.00 % in place",
+    "2026-12-12T12:39:37.905661Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 3 ranges (0.13 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.0 (0.000 MB); 100.00 % in place",
+    "2026-12-12T12:39:38.938906Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.13 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.0 (0.000 MB); 100.00 % in place",
+    "2026-12-12T12:39:39.972146Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.13 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.0 (0.000 MB); 100.00 % in place",
+    "2026-12-12T12:39:40.972221Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.13 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.0 (0.000 MB); 100.00 % in place",
+    "2026-12-12T12:39:41.975761Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.13 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.0 (0.000 MB); 100.00 % in place",
+    "2026-12-12T12:39:43.005428Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.13 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.0 (0.000 MB); 100.00 % in place",
+    "2026-12-12T12:39:44.005452Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 1088: alias pool, shared 388, texture objects 243, fed graphics heap 174, streamed textures 159 (kept mip textures 0), title memory copies 17, bind scratch, tables 16, geometry pieces 4, ray tracing 0; free in the layer's heaps there 84 (of it in the streamed textures' heaps 24); in the PC's memory 413: upload, staging 160, diagnostics 79, read-backs 14, ray tracing 0; free in the layer's heaps there 159; the system's count: the card's own memory in use 1479 of a budget of 7123, the PC's shared with the card in use 471 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 391; the title's write-combined heap: 1111 of 3840 handed out, its largest allocation 229, committed for it 1120 (at most 1155), 0 pages committed for an access outside an allocation, 0 commits refused, 0.6 commits (0.001 ms) and 0.0 decommits (0.000 ms) a frame; the card's budget: target 6677 of a budget of 7123, the use under it by 5198; by class: cache 84, placeable 34, the title's streaming 163, required 1197 (what no pool names is with the required); the streamed textures' heaps: 11 blocks (184 MB pooled, 159 MB of them taken), 0 MB in heaps of one texture; compacted since the start: 0 textures moved (0 MB), 0 kept ones dropped from sparse heaps, 0 moves with no room; since the last line: 0 of 16 looks over the target, 0 kept textures dropped for it (0 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 71 streamed textures placed 60 on 4 KiB, 3 MB less than at 64 KiB",
+    "2026-12-12T12:39:44.005492Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.13 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.0 (0.000 MB); 100.00 % in place",
+    "2026-12-12T12:39:45.005711Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.13 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.0 (0.000 MB); 100.00 % in place",
+    "2026-12-12T12:39:46.038758Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.13 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.0 (0.000 MB); 100.00 % in place",
+    "2026-12-12T12:39:47.038836Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.13 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.0 (0.000 MB); 100.00 % in place",
+    "2026-12-12T12:39:48.071974Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.13 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.0 (0.000 MB); 100.00 % in place",
+    "2026-12-12T12:39:49.105236Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.13 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.0 (0.000 MB); 100.00 % in place",
+    "2026-12-12T12:39:50.105424Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.13 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.0 (0.000 MB); 100.00 % in place",
+    "2026-12-12T12:39:51.129340Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.08 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.3 (0.044 MB); 65.52 % in place",
+    "2026-12-12T12:39:52.153209Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 28 ranges (0.05 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.7 (0.094 MB); 97.51 % in place",
+    "2026-12-12T12:39:53.171943Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.11 MB); queued instead, a copy into the stripe still pending 0.8 (0.000 MB), the stripe seen by a submission in flight 0.5 (0.021 MB); 43.24 % in place",
+    "2026-12-12T12:39:54.171963Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 1160: alias pool, shared 388, texture objects 243, streamed textures 205 (kept mip textures 0), fed graphics heap 174, title memory copies 17, bind scratch, tables 16, geometry pieces 8, ray tracing 0; free in the layer's heaps there 106 (of it in the streamed textures' heaps 50); in the PC's memory 413: upload, staging 160, diagnostics 79, read-backs 14, ray tracing 0; free in the layer's heaps there 159; the system's count: the card's own memory in use 1551 of a budget of 7123, the PC's shared with the card in use 472 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 391; the title's write-combined heap: 1111 of 3840 handed out, its largest allocation 229, committed for it 1121 (at most 1155), 0 pages committed for an access outside an allocation, 0 commits refused, 0.7 commits (0.001 ms) and 0.0 decommits (0.000 ms) a frame; the card's budget: target 6677 of a budget of 7123, the use under it by 5126; by class: cache 106, placeable 34, the title's streaming 213, required 1197 (what no pool names is with the required); the streamed textures' heaps: 19 blocks (256 MB pooled, 205 MB of them taken), 0 MB in heaps of one texture; compacted since the start: 0 textures moved (0 MB), 0 kept ones dropped from sparse heaps, 0 moves with no room; since the last line: 0 of 22 looks over the target, 0 kept textures dropped for it (0 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 15160 streamed textures placed 15152 on 4 KiB, 885 MB less than at 64 KiB",
+    "2026-12-12T12:39:54.172004Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.08 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.4 (0.048 MB); 63.33 % in place",
+    "2026-12-12T12:39:55.205289Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.08 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.4 (0.051 MB); 61.29 % in place",
+    "2026-12-12T12:39:56.205319Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.07 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.4 (0.057 MB); 56.67 % in place",
+    "2026-12-12T12:39:57.238601Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.08 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.4 (0.047 MB); 64.52 % in place",
+    "2026-12-12T12:39:58.238613Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.09 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.3 (0.044 MB); 66.67 % in place",
+    "2026-12-12T12:39:59.238645Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.08 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.4 (0.052 MB); 60.00 % in place",
+    "2026-12-12T12:40:00.271874Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.09 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.3 (0.038 MB); 70.97 % in place",
+    "2026-12-12T12:40:01.271882Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.08 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.4 (0.052 MB); 60.00 % in place",
+    "2026-12-12T12:40:02.271911Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.10 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.2 (0.026 MB); 80.00 % in place",
+    "2026-12-12T12:40:03.271924Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.11 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.2 (0.022 MB); 83.33 % in place",
+    "2026-12-12T12:40:04.272369Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 1175: alias pool, shared 388, texture objects 243, streamed textures 224 (kept mip textures 0), fed graphics heap 174, title memory copies 24, bind scratch, tables 16, geometry pieces 12, ray tracing 0; free in the layer's heaps there 90 (of it in the streamed textures' heaps 39); in the PC's memory 413: upload, staging 160, diagnostics 79, read-backs 14, ray tracing 0; free in the layer's heaps there 159; the system's count: the card's own memory in use 1567 of a budget of 7123, the PC's shared with the card in use 472 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 392; the title's write-combined heap: 1112 of 3840 handed out, its largest allocation 229, committed for it 1121 (at most 1155), 0 pages committed for an access outside an allocation, 0 commits refused, 0.0 commits (0.000 ms) and 0.1 decommits (0.000 ms) a frame; the card's budget: target 6677 of a budget of 7123, the use under it by 5110; by class: cache 90, placeable 41, the title's streaming 236, required 1198 (what no pool names is with the required); the streamed textures' heaps: 20 blocks (264 MB pooled, 224 MB of them taken), 0 MB in heaps of one texture; compacted since the start: 0 textures moved (0 MB), 0 kept ones dropped from sparse heaps, 0 moves with no room; since the last line: 0 of 15 looks over the target, 0 kept textures dropped for it (0 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 275 streamed textures placed 240 on 4 KiB, 11 MB less than at 64 KiB",
+    "2026-12-12T12:40:04.272414Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 8 ranges (1.95 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.1 (0.013 MB); 98.80 % in place",
+    "2026-12-12T12:40:05.305108Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 6 ranges (12.58 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.1 (0.017 MB); 97.98 % in place",
+    "2026-12-12T12:40:06.305192Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1 ranges (0.58 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.2 (0.022 MB); 85.71 % in place",
+    "2026-12-12T12:40:07.305225Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 3 ranges (4.57 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.2 (0.031 MB); 92.13 % in place",
+    "2026-12-12T12:40:08.306075Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 86 ranges (12.37 MB); queued instead, a copy into the stripe still pending 0.2 (0.000 MB), the stripe seen by a submission in flight 0.1 (0.009 MB); 99.61 % in place",
+    "2026-12-12T12:40:09.340559Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 1767 ranges (13.19 MB); queued instead, a copy into the stripe still pending 201.6 (0.034 MB), the stripe seen by a submission in flight 21.5 (0.007 MB); 88.79 % in place",
+    "2026-12-12T12:40:10.343369Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 3220 ranges (11.64 MB); queued instead, a copy into the stripe still pending 231.8 (0.034 MB), the stripe seen by a submission in flight 16.6 (0.010 MB); 92.84 % in place",
+    "2026-12-12T12:40:11.372779Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 3899 ranges (16.02 MB); queued instead, a copy into the stripe still pending 89.7 (0.016 MB), the stripe seen by a submission in flight 8.0 (0.002 MB); 97.55 % in place",
+    "2026-12-12T12:40:12.405356Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 4070 ranges (16.63 MB); queued instead, a copy into the stripe still pending 0.0 (0.000 MB), the stripe seen by a submission in flight 0.0 (0.000 MB); 100.00 % in place",
+    "2026-12-12T12:40:13.406663Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 4881 ranges (16.07 MB); queued instead, a copy into the stripe still pending 157.1 (0.029 MB), the stripe seen by a submission in flight 10.7 (0.007 MB); 96.68 % in place",
+    "2026-12-12T12:40:14.415957Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 3382: streamed textures 1345 (kept mip textures 273), geometry pieces 1000, alias pool, shared 388, texture objects 195, fed graphics heap 174, title memory copies 111, bind scratch, tables 16, ray tracing 0; free in the layer's heaps there 150 (of it in the streamed textures' heaps 126); in the PC's memory 541: upload, staging 192, diagnostics 79, read-backs 14, ray tracing 0; free in the layer's heaps there 255; the system's count: the card's own memory in use 3774 of a budget of 7123, the PC's shared with the card in use 602 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 392; the title's write-combined heap: 1137 of 3840 handed out, its largest allocation 229, committed for it 1151 (at most 1155), 0 pages committed for an access outside an allocation, 0 commits refused, 5.4 commits (0.011 ms) and 0.2 decommits (0.001 ms) a frame; the card's budget: target 6677 of a budget of 7123, the use under it by 2903; by class: cache 423, placeable 127, the title's streaming 2072, required 1150 (what no pool names is with the required); the streamed textures' heaps: 117 blocks (1472 MB pooled, 1345 MB of them taken), 0 MB in heaps of one texture; compacted since the start: 0 textures moved (0 MB), 0 kept ones dropped from sparse heaps, 0 moves with no room; since the last line: 0 of 305 looks over the target, 7578 kept textures dropped for it (397 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 39334 streamed textures placed 37216 on 4 KiB, 1885 MB less than at 64 KiB",
+    "2026-12-12T12:40:14.416000Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 7588 ranges (17.27 MB); queued instead, a copy into the stripe still pending 249.9 (0.037 MB), the stripe seen by a submission in flight 34.5 (0.009 MB); 96.39 % in place",
+    "2026-12-12T12:40:15.438762Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 9182 ranges (19.87 MB); queued instead, a copy into the stripe still pending 219.8 (0.035 MB), the stripe seen by a submission in flight 47.0 (6.621 MB); 97.18 % in place",
+    "2026-12-12T12:40:16.566243Z  INFO larp_gpu::dlss: DLSS: feature made render=1280x720 output=1920x1080 perf_quality=2 preset=\"K\" flags=0x4b ray_reconstruction=false",
+    "2026-12-12T12:40:18.050855Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 9887 ranges (22.36 MB); queued instead, a copy into the stripe still pending 16.4 (0.002 MB), the stripe seen by a submission in flight 94.9 (0.099 MB); 98.89 % in place",
+    "2026-12-12T12:40:19.079190Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 9701 ranges (30.97 MB); queued instead, a copy into the stripe still pending 1650.9 (0.260 MB), the stripe seen by a submission in flight 393.4 (2.651 MB); 82.59 % in place",
+    "2026-12-12T12:40:20.118135Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 9138 ranges (32.99 MB); queued instead, a copy into the stripe still pending 2976.8 (0.477 MB), the stripe seen by a submission in flight 506.2 (1.351 MB); 72.40 % in place",
+    "2026-12-12T12:40:21.153192Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 9201 ranges (33.29 MB); queued instead, a copy into the stripe still pending 2490.3 (0.380 MB), the stripe seen by a submission in flight 485.1 (19.963 MB); 75.56 % in place",
+    "2026-12-12T12:40:22.166016Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 8932 ranges (32.44 MB); queued instead, a copy into the stripe still pending 2821.6 (0.397 MB), the stripe seen by a submission in flight 459.5 (1.114 MB); 73.14 % in place",
+    "2026-12-12T12:40:23.193677Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 9371 ranges (32.36 MB); queued instead, a copy into the stripe still pending 2216.6 (0.315 MB), the stripe seen by a submission in flight 336.8 (1.895 MB); 78.59 % in place",
+    "2026-12-12T12:40:24.212817Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 8559 ranges (32.74 MB); queued instead, a copy into the stripe still pending 2676.2 (0.348 MB), the stripe seen by a submission in flight 442.8 (0.769 MB); 73.29 % in place",
+    "2026-12-12T12:40:25.222158Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 5699: geometry pieces 1244, streamed textures 1243 (kept mip textures 212), texture objects 1070, title memory copies 733, alias pool, shared 388, ray tracing 349, fed graphics heap 174, bind scratch, tables 108, sharpening 16; free in the layer's heaps there 369 (of it in the streamed textures' heaps 276); in the PC's memory 785: upload, staging 208, diagnostics 99, read-backs 26, bind scratch, tables 23, ray tracing 1; free in the layer's heaps there 426; the system's count: the card's own memory in use 6433 of a budget of 7037, the PC's shared with the card in use 958 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 733; the title's write-combined heap: 1146 of 3840 handed out, its largest allocation 229, committed for it 1159 (at most 1159), 0 pages committed for an access outside an allocation, 0 commits refused, 2.2 commits (0.070 ms) and 1.7 decommits (0.021 ms) a frame; the card's budget: target 6597 of a budget of 7036, the use under it by 163; by class: cache 582, placeable 841, the title's streaming 2274, required 2734 (what no pool names is with the required); the streamed textures' heaps: 120 blocks (1520 MB pooled, 1243 MB of them taken), 0 MB in heaps of one texture; compacted since the start: 0 textures moved (0 MB), 0 kept ones dropped from sparse heaps, 0 moves with no room; since the last line: 8 of 242 looks over the target, 2625 kept textures dropped for it (829 MB), 13 textures placed in a heap made past it, 0 given a heap of their own; of 7304 streamed textures placed 6708 on 4 KiB, 352 MB less than at 64 KiB",
+    "2026-12-12T12:40:25.222237Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 8788 ranges (32.69 MB); queued instead, a copy into the stripe still pending 2572.1 (0.363 MB), the stripe seen by a submission in flight 450.3 (7.629 MB); 74.41 % in place",
+    "2026-12-12T12:40:26.239678Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 7307 ranges (28.17 MB); queued instead, a copy into the stripe still pending 1745.5 (0.239 MB), the stripe seen by a submission in flight 307.6 (0.336 MB); 78.07 % in place",
+    "2026-12-12T12:40:27.239697Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 3856 ranges (13.10 MB); queued instead, a copy into the stripe still pending 113.8 (0.020 MB), the stripe seen by a submission in flight 16.8 (0.014 MB); 96.72 % in place",
+    "2026-12-12T12:40:28.272228Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5344 ranges (17.68 MB); queued instead, a copy into the stripe still pending 141.5 (0.023 MB), the stripe seen by a submission in flight 14.9 (0.010 MB); 97.16 % in place",
+    "2026-12-12T12:40:29.297259Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 4683 ranges (26.46 MB); queued instead, a copy into the stripe still pending 2109.7 (0.301 MB), the stripe seen by a submission in flight 301.0 (0.487 MB); 66.02 % in place",
+    "2026-12-12T12:40:30.325400Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5210 ranges (27.65 MB); queued instead, a copy into the stripe still pending 1990.8 (0.289 MB), the stripe seen by a submission in flight 342.6 (3.282 MB); 69.07 % in place",
+    "2026-12-12T12:40:31.348088Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5755 ranges (29.21 MB); queued instead, a copy into the stripe still pending 1947.5 (0.293 MB), the stripe seen by a submission in flight 319.6 (1.232 MB); 71.74 % in place",
+    "2026-12-12T12:40:32.336530Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 4535 ranges (27.65 MB); queued instead, a copy into the stripe still pending 2829.2 (0.429 MB), the stripe seen by a submission in flight 560.6 (1.328 MB); 57.23 % in place",
+    "2026-12-12T12:40:33.371810Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5060 ranges (29.51 MB); queued instead, a copy into the stripe still pending 2685.2 (0.388 MB), the stripe seen by a submission in flight 514.4 (4.936 MB); 61.26 % in place",
+    "2026-12-12T12:40:34.387292Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5056 ranges (27.18 MB); queued instead, a copy into the stripe still pending 2392.0 (0.357 MB), the stripe seen by a submission in flight 451.2 (3.122 MB); 64.00 % in place",
+    "2026-12-12T12:40:35.392683Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 5804: geometry pieces 1148, texture objects 1075, streamed textures 1067 (kept mip textures 57), title memory copies 727, ray tracing 396, alias pool, shared 388, fed graphics heap 174, bind scratch, tables 114, sharpening 16; free in the layer's heaps there 695 (of it in the streamed textures' heaps 452); in the PC's memory 732: upload, staging 208, diagnostics 100, read-backs 35, bind scratch, tables 26, ray tracing 2; free in the layer's heaps there 361; the system's count: the card's own memory in use 6589 of a budget of 7037, the PC's shared with the card in use 896 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 784; the title's write-combined heap: 1146 of 3840 handed out, its largest allocation 229, committed for it 1159 (at most 1159), 0 pages committed for an access outside an allocation, 0 commits refused, 3.6 commits (0.025 ms) and 2.3 decommits (0.023 ms) a frame; the card's budget: target 6597 of a budget of 7037, the use under it by 8; by class: cache 753, placeable 842, the title's streaming 2158, required 2835 (what no pool names is with the required); the streamed textures' heaps: 121 blocks (1520 MB pooled, 1067 MB of them taken), 0 MB in heaps of one texture; compacted since the start: 0 textures moved (0 MB), 0 kept ones dropped from sparse heaps, 0 moves with no room; since the last line: 2 of 279 looks over the target, 15808 kept textures dropped for it (860 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 9063 streamed textures placed 7912 on 4 KiB, 383 MB less than at 64 KiB",
+    "2026-12-12T12:40:35.392775Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5482 ranges (29.34 MB); queued instead, a copy into the stripe still pending 2332.6 (0.328 MB), the stripe seen by a submission in flight 441.7 (1.080 MB); 66.40 % in place",
+    "2026-12-12T12:40:36.423240Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 4900 ranges (28.75 MB); queued instead, a copy into the stripe still pending 2751.7 (0.402 MB), the stripe seen by a submission in flight 484.0 (1.323 MB); 60.23 % in place",
+    "2026-12-12T12:40:37.437966Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5281 ranges (27.58 MB); queued instead, a copy into the stripe still pending 2392.7 (0.354 MB), the stripe seen by a submission in flight 449.7 (3.143 MB); 65.01 % in place",
+    "2026-12-12T12:40:38.467068Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5534 ranges (28.85 MB); queued instead, a copy into the stripe still pending 2267.7 (0.325 MB), the stripe seen by a submission in flight 361.0 (2.187 MB); 67.79 % in place",
+    "2026-12-12T12:40:39.492659Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5212 ranges (28.54 MB); queued instead, a copy into the stripe still pending 2431.0 (0.345 MB), the stripe seen by a submission in flight 381.7 (0.621 MB); 64.95 % in place",
+    "2026-12-12T12:40:40.498654Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5568 ranges (28.90 MB); queued instead, a copy into the stripe still pending 2211.7 (0.316 MB), the stripe seen by a submission in flight 399.5 (0.363 MB); 68.08 % in place",
+    "2026-12-12T12:40:41.517913Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 4845 ranges (27.80 MB); queued instead, a copy into the stripe still pending 2633.9 (0.390 MB), the stripe seen by a submission in flight 446.0 (1.647 MB); 61.14 % in place",
+    "2026-12-12T12:40:42.522787Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 4931 ranges (28.24 MB); queued instead, a copy into the stripe still pending 2620.6 (0.391 MB), the stripe seen by a submission in flight 456.3 (1.380 MB); 61.58 % in place",
+    "2026-12-12T12:40:43.525736Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5334 ranges (28.83 MB); queued instead, a copy into the stripe still pending 2362.3 (0.345 MB), the stripe seen by a submission in flight 423.4 (0.458 MB); 65.69 % in place",
+    "2026-12-12T12:40:44.556981Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 4984 ranges (28.80 MB); queued instead, a copy into the stripe still pending 2606.9 (0.369 MB), the stripe seen by a submission in flight 415.7 (0.349 MB); 62.25 % in place",
+    "2026-12-12T12:40:45.583675Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 5805: geometry pieces 1148, streamed textures 1086 (kept mip textures 53), texture objects 1074, title memory copies 728, ray tracing 399, alias pool, shared 388, fed graphics heap 174, bind scratch, tables 114, sharpening 16; free in the layer's heaps there 672 (of it in the streamed textures' heaps 433); in the PC's memory 737: upload, staging 208, diagnostics 100, read-backs 39, bind scratch, tables 26, ray tracing 2; free in the layer's heaps there 361; the system's count: the card's own memory in use 6590 of a budget of 7037, the PC's shared with the card in use 896 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 785; the title's write-combined heap: 1146 of 3840 handed out, its largest allocation 229, committed for it 1159 (at most 1159), 0 pages committed for an access outside an allocation, 0 commits refused, 2.2 commits (0.039 ms) and 2.1 decommits (0.021 ms) a frame; the card's budget: target 6597 of a budget of 7037, the use under it by 7; by class: cache 725, placeable 842, the title's streaming 2181, required 2839 (what no pool names is with the required); the streamed textures' heaps: 121 blocks (1520 MB pooled, 1086 MB of them taken), 0 MB in heaps of one texture; compacted since the start: 0 textures moved (0 MB), 0 kept ones dropped from sparse heaps, 0 moves with no room; since the last line: 0 of 295 looks over the target, 268 kept textures dropped for it (14 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 329 streamed textures placed 282 on 4 KiB, 14 MB less than at 64 KiB",
+    "2026-12-12T12:40:45.583753Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5431 ranges (28.27 MB); queued instead, a copy into the stripe still pending 2288.0 (0.348 MB), the stripe seen by a submission in flight 399.5 (2.553 MB); 66.90 % in place",
+    "2026-12-12T12:40:46.605290Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5015 ranges (28.39 MB); queued instead, a copy into the stripe still pending 2602.7 (0.396 MB), the stripe seen by a submission in flight 469.0 (9.458 MB); 62.02 % in place",
+    "2026-12-12T12:40:47.630999Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5140 ranges (28.73 MB); queued instead, a copy into the stripe still pending 2522.2 (0.357 MB), the stripe seen by a submission in flight 446.9 (0.772 MB); 63.38 % in place",
+    "2026-12-12T12:40:48.644076Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5068 ranges (28.77 MB); queued instead, a copy into the stripe still pending 2512.3 (0.367 MB), the stripe seen by a submission in flight 382.0 (0.304 MB); 63.65 % in place",
+    "2026-12-12T12:40:49.651546Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5145 ranges (28.26 MB); queued instead, a copy into the stripe still pending 2476.1 (0.361 MB), the stripe seen by a submission in flight 422.3 (8.481 MB); 63.96 % in place",
+    "2026-12-12T12:40:50.671832Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5006 ranges (27.06 MB); queued instead, a copy into the stripe still pending 2624.4 (0.392 MB), the stripe seen by a submission in flight 436.7 (4.379 MB); 62.05 % in place",
+    "2026-12-12T12:40:51.682260Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 4733 ranges (28.35 MB); queued instead, a copy into the stripe still pending 2720.1 (0.395 MB), the stripe seen by a submission in flight 429.6 (8.256 MB); 60.04 % in place",
+    "2026-12-12T12:40:52.704715Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5543 ranges (28.99 MB); queued instead, a copy into the stripe still pending 2284.1 (0.327 MB), the stripe seen by a submission in flight 318.9 (0.252 MB); 68.04 % in place",
+    "2026-12-12T12:40:53.707553Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5378 ranges (28.35 MB); queued instead, a copy into the stripe still pending 2124.6 (0.312 MB), the stripe seen by a submission in flight 445.2 (13.442 MB); 67.67 % in place",
+    "2026-12-12T12:40:54.725276Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 4887 ranges (27.84 MB); queued instead, a copy into the stripe still pending 2475.5 (0.358 MB), the stripe seen by a submission in flight 387.4 (6.194 MB); 63.06 % in place",
+    "2026-12-12T12:40:55.741838Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 5742: geometry pieces 1148, streamed textures 1089 (kept mip textures 72), texture objects 1076, title memory copies 728, ray tracing 395, alias pool, shared 388, fed graphics heap 174, bind scratch, tables 114, sharpening 16; free in the layer's heaps there 610 (of it in the streamed textures' heaps 430); in the PC's memory 867: upload, staging 208, diagnostics 100, read-backs 41, bind scratch, tables 26, ray tracing 2; free in the layer's heaps there 489; the system's count: the card's own memory in use 6536 of a budget of 7037, the PC's shared with the card in use 1025 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 794; the title's write-combined heap: 1146 of 3840 handed out, its largest allocation 229, committed for it 1159 (at most 1159), 0 pages committed for an access outside an allocation, 0 commits refused, 2.2 commits (0.056 ms) and 2.1 decommits (0.027 ms) a frame; the card's budget: target 6597 of a budget of 7037, the use under it by 60; by class: cache 683, placeable 842, the title's streaming 2165, required 2846 (what no pool names is with the required); the streamed textures' heaps: 121 blocks (1520 MB pooled, 1089 MB of them taken), 0 MB in heaps of one texture; compacted since the start: 0 textures moved (0 MB), 0 kept ones dropped from sparse heaps, 0 moves with no room; since the last line: 22 of 297 looks over the target, 333 kept textures dropped for it (14 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 322 streamed textures placed 289 on 4 KiB, 14 MB less than at 64 KiB",
+    "2026-12-12T12:40:55.741910Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5054 ranges (28.13 MB); queued instead, a copy into the stripe still pending 2512.0 (0.374 MB), the stripe seen by a submission in flight 394.7 (5.856 MB); 63.49 % in place",
+    "2026-12-12T12:40:56.751713Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5148 ranges (28.11 MB); queued instead, a copy into the stripe still pending 2141.1 (0.307 MB), the stripe seen by a submission in flight 303.8 (0.333 MB); 67.80 % in place",
+    "2026-12-12T12:40:57.753785Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5130 ranges (28.41 MB); queued instead, a copy into the stripe still pending 2322.6 (0.347 MB), the stripe seen by a submission in flight 351.0 (1.573 MB); 65.74 % in place",
+    "2026-12-12T12:40:58.784671Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 4914 ranges (28.95 MB); queued instead, a copy into the stripe still pending 2562.6 (0.395 MB), the stripe seen by a submission in flight 471.5 (1.295 MB); 61.83 % in place",
+    "2026-12-12T12:40:59.794739Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 4771 ranges (27.58 MB); queued instead, a copy into the stripe still pending 2464.8 (0.376 MB), the stripe seen by a submission in flight 440.8 (5.437 MB); 62.15 % in place",
+    "2026-12-12T12:41:00.815144Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5449 ranges (28.98 MB); queued instead, a copy into the stripe still pending 2013.9 (0.297 MB), the stripe seen by a submission in flight 338.9 (1.185 MB); 69.84 % in place",
+    "2026-12-12T12:41:01.826913Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5105 ranges (28.40 MB); queued instead, a copy into the stripe still pending 2260.6 (0.336 MB), the stripe seen by a submission in flight 394.6 (1.316 MB); 65.79 % in place",
+    "2026-12-12T12:41:02.830857Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 4886 ranges (28.65 MB); queued instead, a copy into the stripe still pending 2550.4 (0.382 MB), the stripe seen by a submission in flight 435.6 (1.889 MB); 62.07 % in place",
+    "2026-12-12T12:41:03.840612Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 4748 ranges (26.84 MB); queued instead, a copy into the stripe still pending 2475.7 (0.402 MB), the stripe seen by a submission in flight 485.0 (2.385 MB); 61.59 % in place",
+    "2026-12-12T12:41:04.841371Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 4591 ranges (27.90 MB); queued instead, a copy into the stripe still pending 2513.1 (0.386 MB), the stripe seen by a submission in flight 534.1 (2.424 MB); 60.10 % in place",
+    "2026-12-12T12:41:05.844209Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 5747: geometry pieces 1148, streamed textures 1094 (kept mip textures 68), texture objects 1078, title memory copies 728, ray tracing 396, alias pool, shared 388, fed graphics heap 174, bind scratch, tables 120, sharpening 16; free in the layer's heaps there 601 (of it in the streamed textures' heaps 425); in the PC's memory 750: upload, staging 208, diagnostics 105, read-backs 44, bind scratch, tables 29, ray tracing 2; free in the layer's heaps there 361; the system's count: the card's own memory in use 6545 of a budget of 7037, the PC's shared with the card in use 900 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 797; the title's write-combined heap: 1146 of 3840 handed out, its largest allocation 229, committed for it 1159 (at most 1159), 0 pages committed for an access outside an allocation, 0 commits refused, 2.2 commits (0.030 ms) and 2.1 decommits (0.028 ms) a frame; the card's budget: target 6597 of a budget of 7037, the use under it by 52; by class: cache 670, placeable 848, the title's streaming 2174, required 2852 (what no pool names is with the required); the streamed textures' heaps: 121 blocks (1520 MB pooled, 1094 MB of them taken), 0 MB in heaps of one texture; compacted since the start: 0 textures moved (0 MB), 0 kept ones dropped from sparse heaps, 0 moves with no room; since the last line: 0 of 292 looks over the target, 0 kept textures dropped for it (0 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 95 streamed textures placed 83 on 4 KiB, 4 MB less than at 64 KiB",
+    "2026-12-12T12:41:05.844305Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 4828 ranges (28.68 MB); queued instead, a copy into the stripe still pending 2461.7 (0.399 MB), the stripe seen by a submission in flight 537.9 (4.680 MB); 61.68 % in place",
+    "2026-12-12T12:41:06.869532Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 4418 ranges (26.81 MB); queued instead, a copy into the stripe still pending 2729.6 (0.455 MB), the stripe seen by a submission in flight 575.0 (3.619 MB); 57.21 % in place",
+    "2026-12-12T12:41:07.887954Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 4510 ranges (28.06 MB); queued instead, a copy into the stripe still pending 2699.2 (0.413 MB), the stripe seen by a submission in flight 476.3 (4.711 MB); 58.68 % in place",
+    "2026-12-12T12:41:08.889597Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 4783 ranges (28.72 MB); queued instead, a copy into the stripe still pending 2687.1 (0.416 MB), the stripe seen by a submission in flight 434.0 (3.697 MB); 60.51 % in place",
+    "2026-12-12T12:41:09.913807Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5180 ranges (28.24 MB); queued instead, a copy into the stripe still pending 2224.6 (0.345 MB), the stripe seen by a submission in flight 437.2 (2.724 MB); 66.06 % in place",
+    "2026-12-12T12:41:10.942011Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5255 ranges (28.74 MB); queued instead, a copy into the stripe still pending 2513.3 (0.362 MB), the stripe seen by a submission in flight 405.0 (1.439 MB); 64.29 % in place",
+    "2026-12-12T12:41:11.955655Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5273 ranges (28.24 MB); queued instead, a copy into the stripe still pending 2410.7 (0.356 MB), the stripe seen by a submission in flight 414.3 (0.470 MB); 65.11 % in place",
+    "2026-12-12T12:41:12.982524Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5495 ranges (27.70 MB); queued instead, a copy into the stripe still pending 2418.4 (0.348 MB), the stripe seen by a submission in flight 416.3 (2.800 MB); 65.97 % in place",
+    "2026-12-12T12:41:14.009182Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5293 ranges (27.49 MB); queued instead, a copy into the stripe still pending 2405.3 (0.385 MB), the stripe seen by a submission in flight 375.6 (8.368 MB); 65.56 % in place",
+    "2026-12-12T12:41:15.023626Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5056 ranges (28.56 MB); queued instead, a copy into the stripe still pending 2547.6 (0.386 MB), the stripe seen by a submission in flight 432.0 (0.877 MB); 62.92 % in place",
+    "2026-12-12T12:41:16.039393Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 5715: geometry pieces 1148, streamed textures 1127 (kept mip textures 93), texture objects 1077, title memory copies 728, ray tracing 394, alias pool, shared 388, fed graphics heap 174, bind scratch, tables 120, sharpening 16; free in the layer's heaps there 538 (of it in the streamed textures' heaps 360); in the PC's memory 752: upload, staging 208, diagnostics 105, read-backs 46, bind scratch, tables 29, ray tracing 2; free in the layer's heaps there 361; the system's count: the card's own memory in use 6517 of a budget of 7036, the PC's shared with the card in use 901 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 802; the title's write-combined heap: 1146 of 3840 handed out, its largest allocation 229, committed for it 1159 (at most 1159), 0 pages committed for an access outside an allocation, 0 commits refused, 2.4 commits (0.049 ms) and 2.2 decommits (0.028 ms) a frame; the card's budget: target 6597 of a budget of 7037, the use under it by 79; by class: cache 632, placeable 849, the title's streaming 2181, required 2854 (what no pool names is with the required); the streamed textures' heaps: 119 blocks (1488 MB pooled, 1127 MB of them taken), 0 MB in heaps of one texture; compacted since the start: 0 textures moved (0 MB), 0 kept ones dropped from sparse heaps, 0 moves with no room; since the last line: 0 of 292 looks over the target, 585 kept textures dropped for it (45 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 1271 streamed textures placed 1142 on 4 KiB, 54 MB less than at 64 KiB",
+    "2026-12-12T12:41:16.039537Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5267 ranges (28.37 MB); queued instead, a copy into the stripe still pending 2575.8 (0.373 MB), the stripe seen by a submission in flight 447.8 (1.527 MB); 63.53 % in place",
+    "2026-12-12T12:41:17.070366Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5044 ranges (28.26 MB); queued instead, a copy into the stripe still pending 2639.2 (0.395 MB), the stripe seen by a submission in flight 452.5 (2.094 MB); 62.00 % in place",
+    "2026-12-12T12:41:18.089073Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5427 ranges (27.86 MB); queued instead, a copy into the stripe still pending 2059.5 (0.307 MB), the stripe seen by a submission in flight 375.1 (2.004 MB); 69.03 % in place",
+    "2026-12-12T12:41:19.109396Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5084 ranges (27.76 MB); queued instead, a copy into the stripe still pending 2401.8 (0.357 MB), the stripe seen by a submission in flight 376.9 (3.591 MB); 64.66 % in place",
+    "2026-12-12T12:41:20.140961Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5586 ranges (28.51 MB); queued instead, a copy into the stripe still pending 2078.6 (0.337 MB), the stripe seen by a submission in flight 375.0 (0.531 MB); 69.48 % in place",
+    "2026-12-12T12:41:21.153368Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5260 ranges (28.51 MB); queued instead, a copy into the stripe still pending 2264.4 (0.337 MB), the stripe seen by a submission in flight 351.1 (0.953 MB); 66.79 % in place",
+    "2026-12-12T12:41:22.187138Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5367 ranges (28.12 MB); queued instead, a copy into the stripe still pending 2326.7 (0.355 MB), the stripe seen by a submission in flight 351.9 (5.765 MB); 66.71 % in place",
+    "2026-12-12T12:41:23.189547Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 4776 ranges (28.02 MB); queued instead, a copy into the stripe still pending 2861.3 (0.447 MB), the stripe seen by a submission in flight 506.1 (1.437 MB); 58.65 % in place",
+    "2026-12-12T12:41:24.214529Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 4965 ranges (27.94 MB); queued instead, a copy into the stripe still pending 2566.2 (0.377 MB), the stripe seen by a submission in flight 450.3 (2.039 MB); 62.21 % in place",
+    "2026-12-12T12:41:25.246885Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5136 ranges (28.26 MB); queued instead, a copy into the stripe still pending 2677.2 (0.389 MB), the stripe seen by a submission in flight 386.9 (1.647 MB); 62.63 % in place",
+    "2026-12-12T12:41:26.271791Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 5715: geometry pieces 1148, streamed textures 1126 (kept mip textures 82), texture objects 1077, title memory copies 728, ray tracing 395, alias pool, shared 388, fed graphics heap 174, bind scratch, tables 120, sharpening 16; free in the layer's heaps there 537 (of it in the streamed textures' heaps 361); in the PC's memory 752: upload, staging 208, diagnostics 105, read-backs 46, bind scratch, tables 29, ray tracing 2; free in the layer's heaps there 361; the system's count: the card's own memory in use 6517 of a budget of 7037, the PC's shared with the card in use 901 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 802; the title's write-combined heap: 1146 of 3840 handed out, its largest allocation 229, committed for it 1159 (at most 1159), 0 pages committed for an access outside an allocation, 0 commits refused, 2.3 commits (0.039 ms) and 2.2 decommits (0.023 ms) a frame; the card's budget: target 6597 of a budget of 7037, the use under it by 79; by class: cache 620, placeable 848, the title's streaming 2192, required 2856 (what no pool names is with the required); the streamed textures' heaps: 119 blocks (1488 MB pooled, 1126 MB of them taken), 0 MB in heaps of one texture; compacted since the start: 0 textures moved (0 MB), 0 kept ones dropped from sparse heaps, 0 moves with no room; since the last line: 0 of 297 looks over the target, 170 kept textures dropped for it (18 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 211 streamed textures placed 177 on 4 KiB, 8 MB less than at 64 KiB",
+    "2026-12-12T12:41:26.271866Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5148 ranges (27.85 MB); queued instead, a copy into the stripe still pending 2450.8 (0.366 MB), the stripe seen by a submission in flight 367.1 (5.421 MB); 64.63 % in place",
+    "2026-12-12T12:41:27.279859Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 5712 ranges (28.87 MB); queued instead, a copy into the stripe still pending 2138.1 (0.313 MB), the stripe seen by a submission in flight 406.9 (1.899 MB); 69.18 % in place",
+    "2026-12-12T12:41:28.291914Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 6531 ranges (29.13 MB); queued instead, a copy into the stripe still pending 2577.3 (0.390 MB), the stripe seen by a submission in flight 401.9 (8.818 MB); 68.67 % in place",
+    "2026-12-12T12:41:29.310409Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 6763 ranges (30.20 MB); queued instead, a copy into the stripe still pending 2810.4 (0.400 MB), the stripe seen by a submission in flight 481.9 (0.676 MB); 67.26 % in place",
+    "2026-12-12T12:41:30.328980Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 7379 ranges (30.56 MB); queued instead, a copy into the stripe still pending 2406.0 (0.345 MB), the stripe seen by a submission in flight 376.2 (0.386 MB); 72.62 % in place",
+    "2026-12-12T12:41:31.363225Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 7616 ranges (30.64 MB); queued instead, a copy into the stripe still pending 2279.9 (0.331 MB), the stripe seen by a submission in flight 407.1 (0.384 MB); 73.92 % in place",
+    "2026-12-12T12:41:32.394109Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 7335 ranges (30.45 MB); queued instead, a copy into the stripe still pending 2558.5 (0.361 MB), the stripe seen by a submission in flight 385.6 (0.520 MB); 71.36 % in place",
+    "2026-12-12T12:41:33.424617Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 7581 ranges (30.43 MB); queued instead, a copy into the stripe still pending 2392.0 (0.334 MB), the stripe seen by a submission in flight 371.8 (0.556 MB); 73.28 % in place",
+    "2026-12-12T12:41:34.453676Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 7481 ranges (30.39 MB); queued instead, a copy into the stripe still pending 2410.7 (0.344 MB), the stripe seen by a submission in flight 397.5 (0.480 MB); 72.71 % in place",
+    "2026-12-12T12:41:35.488726Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 7994 ranges (30.33 MB); queued instead, a copy into the stripe still pending 2028.1 (0.290 MB), the stripe seen by a submission in flight 294.9 (0.700 MB); 77.48 % in place",
+    "2026-12-12T12:41:36.512698Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 5715: geometry pieces 1148, streamed textures 1125 (kept mip textures 76), texture objects 1078, title memory copies 728, ray tracing 398, alias pool, shared 388, fed graphics heap 174, bind scratch, tables 120, sharpening 16; free in the layer's heaps there 536 (of it in the streamed textures' heaps 362); in the PC's memory 817: upload, staging 240, diagnostics 105, read-backs 47, bind scratch, tables 29, ray tracing 1; free in the layer's heaps there 393; the system's count: the card's own memory in use 6519 of a budget of 7036, the PC's shared with the card in use 965 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 803; the title's write-combined heap: 1146 of 3840 handed out, its largest allocation 229, committed for it 1159 (at most 1159), 0 pages committed for an access outside an allocation, 0 commits refused, 2.2 commits (0.037 ms) and 2.1 decommits (0.042 ms) a frame; the card's budget: target 6597 of a budget of 7036, the use under it by 78; by class: cache 612, placeable 848, the title's streaming 2197, required 2860 (what no pool names is with the required); the streamed textures' heaps: 119 blocks (1488 MB pooled, 1125 MB of them taken), 0 MB in heaps of one texture; compacted since the start: 0 textures moved (0 MB), 0 kept ones dropped from sparse heaps, 0 moves with no room; since the last line: 0 of 290 looks over the target, 80 kept textures dropped for it (5 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 109 streamed textures placed 103 on 4 KiB, 5 MB less than at 64 KiB",
+    "2026-12-12T12:41:36.512768Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 7288 ranges (30.47 MB); queued instead, a copy into the stripe still pending 2608.4 (0.370 MB), the stripe seen by a submission in flight 360.4 (0.485 MB); 71.05 % in place",
+    "2026-12-12T12:41:37.520077Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 7226 ranges (30.51 MB); queued instead, a copy into the stripe still pending 2695.5 (0.383 MB), the stripe seen by a submission in flight 383.8 (0.465 MB); 70.12 % in place",
+    "2026-12-12T12:41:38.543759Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 7472 ranges (30.37 MB); queued instead, a copy into the stripe still pending 2402.7 (0.347 MB), the stripe seen by a submission in flight 369.7 (0.981 MB); 72.94 % in place",
+    "2026-12-12T12:41:39.569430Z  INFO larp_gpu::heapfeed::direct: the fed graphics heap written in place (LARP_HEAP_DIRECT=1) per frame: 7061 ranges (30.32 MB); queued instead, a copy into the stripe still pending 2897.8 (0.417 MB), the stripe seen by a submission in flight 427.5 (0.496 MB); 67.98 % in place"
+  ]
+}

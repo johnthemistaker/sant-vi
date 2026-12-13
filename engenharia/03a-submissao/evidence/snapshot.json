@@ -1,0 +1,133 @@
+{
+  "time": "2026-12-13T10:03:34.3226701-03:00",
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "cpu": "AMD Ryzen 5 8400F 6-Core Processor             ",
+  "git": "git version 2.55.0.windows.5",
+  "rustc": [
+    "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "binary: rustc",
+    "commit-hash: 48a229ceaefd4985c50990b14116b6d856af0985",
+    "commit-date: 2026-09-01",
+    "host: x86_64-pc-windows-msvc",
+    "release: 1.98.1",
+    "LLVM version: 22.1.8"
+  ],
+  "cargo": "cargo 1.98.1 (797e8a9bc 2026-08-05)",
+  "python": "Python 3.12.10",
+  "powershell": "7.7.1",
+  "entry": "56af84187a818d7c148da0d73bf6ad839ad669a9 b54a4eaa94cf799139cfedc96d911a052ee872e0 HEAD -> sant/02-base-r2",
+  "baseline": "0175fa27aa00da84991a54cf769c4db64be707a0 db53b8fe28f923718b2b059567ffb86a0123dddf",
+  "head": "f8ebe4b10568ef4ad8cfb099609ac57785c6717d ae59bc10e7d1d1b88fd0c23a5e9fb59e40bd221e HEAD -> sant/03a-submissao",
+  "shallow": "05788f5ee312a4262c2dbdf27cdefb12c097ef73",
+  "shader_eol": "i/lf    w/crlf  attr/                 \tcrates/larp-shader/src/lib.rs",
+  "upstream_local": [
+    "9ce1d887eb00ee79cb7f100540f69634b7e74a04",
+    "d2a26a91865ef12fc07b3ac385df554165f9cf22"
+  ],
+  "inputs": [
+    {
+      "Path": "S:\\Sant-VI-dev\\engenharia\\PLANO-DESEMPENHO.md",
+      "Hash": "E250618808A48EF73CC9451D87D3532C92DD1DF39410818DB4ECE482168EEFB8"
+    },
+    {
+      "Path": "S:\\Sant-VI-dev\\engenharia\\PROMPT-03A-SUBMISSAO.md",
+      "Hash": "634DC0219D1655B865C99C605AFE5D642B42827AB8F8FB42772F6A90C1B9B2E8"
+    },
+    {
+      "Path": "S:\\Sant-VI-dev\\engenharia\\02-pso-r2\\SHA256SUMS.txt",
+      "Hash": "559165889D854A5586365C250EFAE4A0A1E31EBC159130D96BCF87EDA2B3C936"
+    },
+    {
+      "Path": "S:\\Sant-VI-dev\\engenharia\\02-pso-r2\\SUITE.md",
+      "Hash": "45ABC85CD5C78AA2E9E7CC8ADCCEF8458280E75B7E4430762FEFB7415683D8CA"
+    },
+    {
+      "Path": "S:\\Sant-VI-dev\\engenharia\\02-pso-r2\\PARECER-COORDENACAO.md",
+      "Hash": "0EE373AE75A7AD1DF3D9AE675D3F86943878592BE12EA401D4960522B3740FC3"
+    },
+    {
+      "Path": "S:\\Sant-VI-dev\\engenharia\\baseline-0175fa2\\BASELINE.json",
+      "Hash": "EAED5B10D950B7215E6EFB9E7310EE016D5E99998486AB31C87CC1E36B9A580C"
+    },
+    {
+      "Path": "S:\\Sant-VI-dev\\engenharia\\01-cpu\\evidence\\population.csv",
+      "Hash": "6399F473CB8F44B68FD78EAC571A1AE10F67A31B55F1A9DCB1AB06271BD4B4D4"
+    },
+    {
+      "Path": "S:\\Sant-VI-dev\\engenharia\\investigacao-30\\CONSOLIDADO-30.md",
+      "Hash": "50E6007917E56DBA9BFDE59C50952DF84A1757BE4CFED45D419B928A212F6F73"
+    },
+    {
+      "Path": "S:\\Sant-VI-dev\\engenharia\\investigacao-30\\sdk-privado\\DECISAO-GDKX.md",
+      "Hash": "065C34E38A56E01C149C5DDC8B68749E6AAFC2E4AE44A3115E8E6648C2CAFF34"
+    },
+    {
+      "Path": "S:\\Sant-VI-dev\\engenharia\\investigacao-30\\sdk-privado\\INTERVALO.md",
+      "Hash": "2D8831CF2017C3A0F2FD584A05A876656EC277E7A8EF868323D6234991782985"
+    },
+    {
+      "Path": "S:\\Sant-VI-dev\\engenharia\\investigacao-30\\astra-cadencia.md",
+      "Hash": "C7EAD7E6EFE8EECE9E3CFE1E85B45C0FB2F0F7732A32DF36A644AE3C94FE17AE"
+    },
+    {
+      "Path": "S:\\Sant-VI-dev\\engenharia\\investigacao-30\\astra-cpu.md",
+      "Hash": "80414FA61A49DD2F66802D5DFBF1A03FCCBD4F4B5797DC0A20E0C1E2EC189D5D"
+    },
+    {
+      "Path": "S:\\Sant-VI-dev\\engenharia\\investigacao-30\\astra-filas.md",
+      "Hash": "949DD86BE719A6EFCA62E3A715BB3F825FFA718CECDEB365C8ACA1FCD1364706"
+    },
+    {
+      "Path": "S:\\Sant-VI-dev\\engenharia\\investigacao-30\\astra-gpu.md",
+      "Hash": "DDD9D67596A17CEF6C55B428565727BBA7AC5B16C650CF640E5F2386762781AD"
+    },
+    {
+      "Path": "S:\\Sant-VI-dev\\engenharia\\investigacao-30\\astra-streaming.md",
+      "Hash": "871FA145E1BBD53B03732C4221D9A73C06CB81B03A1F2181E919C7164A349705"
+    },
+    {
+      "Path": "S:\\Sant-VI-dev\\engenharia\\investigacao-30\\astra-xbox.md",
+      "Hash": "F6C0609FF4CE192CDC98320299FFED78866D4ED3CDBD61ECF596C7785D904E58"
+    },
+    {
+      "Path": "S:\\Sant-VI-dev\\engenharia\\investigacao-30\\sdk-privado\\01-envio.md",
+      "Hash": "8A8ACD92AE2074276A9EF3D37E0764F26030CAE7504928FAAFF2B54AB0A664B7"
+    },
+    {
+      "Path": "S:\\Sant-VI-dev\\engenharia\\investigacao-30\\sdk-privado\\02-segmentos.md",
+      "Hash": "B2671AB60A6E01D2F895CC82F756E6968DC4C65C5191F2580895BED9A6AB8A0B"
+    },
+    {
+      "Path": "S:\\Sant-VI-dev\\engenharia\\investigacao-30\\sdk-privado\\03-fences.md",
+      "Hash": "E7AB4FB2E1DB41A3AC67643CE7A4E1CCC15DEC26402F51FE5D9DC8F232B273C3"
+    },
+    {
+      "Path": "S:\\Sant-VI-dev\\engenharia\\investigacao-30\\sdk-privado\\04-produtor.md",
+      "Hash": "D686FE7D4C13307C2E3143B1E2A6A4D05AB19B567667B4BCA31C5DF64A9BE465"
+    },
+    {
+      "Path": "S:\\Sant-VI-dev\\engenharia\\investigacao-30\\sdk-privado\\05-token.md",
+      "Hash": "7814E050E5D505050385873746E47A26F80A0D769532DD7A557066018645A649"
+    },
+    {
+      "Path": "S:\\Sant-VI-dev\\engenharia\\investigacao-30\\sdk-privado\\06-host.md",
+      "Hash": "84C316028C525043D0B1CF5F3F54B472F9C7EFA5AF4D5951EA531EFBF19C44E8"
+    },
+    {
+      "Path": "S:\\Sant-VI-dev\\engenharia\\01-cpu\\evidence\\s3-diag-calls.csv",
+      "Hash": "4D540A156B3CE67B14F286BB772232103C7D3297F29952D59DAD6055663E5E39"
+    },
+    {
+      "Path": "S:\\Sant-VI-dev\\engenharia\\01-cpu\\evidence\\s3-rua-calls.csv",
+      "Hash": "42607B553F695FFA4DFD290D5871EE4239385371B15DC51ADAB9479D27C2B181"
+    },
+    {
+      "Path": "S:\\Sant-VI-dev\\engenharia\\01-cpu-r2\\evidence\\s3-diag-pre.csv",
+      "Hash": "4970E4929F21C9BE4B19ABABE8A771B8AAF497528DE725BF6A7E39C0D7726A29"
+    },
+    {
+      "Path": "S:\\Sant-VI-dev\\engenharia\\01-cpu-r2\\evidence\\s3-rua-pre.csv",
+      "Hash": "52F82FE9ACD7CFF98DA8A31C40F78204D94A9AF948E1AD171C09193157BB1963"
+    }
+  ]
+}

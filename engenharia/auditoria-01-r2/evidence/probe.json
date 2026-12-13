@@ -1,0 +1,104 @@
+{
+  "blocks": 2,
+  "totals": {
+    "frames": 2,
+    "attempts_approx": 0,
+    "made_ns": 200,
+    "contended": 1,
+    "heaps": 4,
+    "omitted": 0
+  },
+  "cohorts": {
+    "zero": {
+      "hits": 1,
+      "pre": 2,
+      "drain": 0,
+      "tail": 0,
+      "prep": 0,
+      "error": 498,
+      "pending": 1,
+      "promoted": 0,
+      "stolen": 0,
+      "slept": 0,
+      "thin": 0,
+      "before_last_close": 0,
+      "closed_to_enter": 0,
+      "unplaced": 2,
+      "missing_us": 120,
+      "misses": 1,
+      "frames": 2
+    },
+    "named": {
+      "hits": 1,
+      "pre": 2,
+      "drain": 0,
+      "tail": 0,
+      "prep": 0,
+      "error": 298,
+      "pending": 1,
+      "promoted": 0,
+      "stolen": 0,
+      "slept": 0,
+      "thin": 0,
+      "before_last_close": 0,
+      "closed_to_enter": 0,
+      "unplaced": 2,
+      "missing_us": 120,
+      "misses": 2,
+      "frames": 2
+    }
+  },
+  "ms_frame": {
+    "zero": {
+      "pre": 0.001,
+      "drain": 0.0,
+      "tail": 0.0,
+      "prep": 0.0,
+      "error": 0.249,
+      "before_last_close": 0.0,
+      "closed_to_enter": 0.0,
+      "unplaced": 0.001,
+      "missing_us": 0.06
+    },
+    "named": {
+      "pre": 0.001,
+      "drain": 0.0,
+      "tail": 0.0,
+      "prep": 0.0,
+      "error": 0.149,
+      "before_last_close": 0.0,
+      "closed_to_enter": 0.0,
+      "unplaced": 0.001,
+      "missing_us": 0.06
+    }
+  },
+  "unlinked_ms_frame": 0.12,
+  "heaps": {
+    "1": {
+      "marks": 7,
+      "drains": 3,
+      "distinct_sum": 5,
+      "frame_sum": 4
+    },
+    "2": {
+      "marks": 1,
+      "drains": 2,
+      "distinct_sum": 1,
+      "frame_sum": 1
+    }
+  },
+  "heap_frame": {
+    "1": {
+      "marks": 3.5,
+      "drains": 1.5,
+      "distinct_sum": 2.5,
+      "frame_sum": 2.0
+    },
+    "2": {
+      "marks": 0.5,
+      "drains": 1.0,
+      "distinct_sum": 0.5,
+      "frame_sum": 0.5
+    }
+  }
+}

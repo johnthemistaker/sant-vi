@@ -1,0 +1,36 @@
+{
+  "arm": "A-original",
+  "profile": "desempenho",
+  "started": "2026-12-10T12:43:47.6888555-03:00",
+  "binary": "S:\\Sant-VI-dev\\vodka-20261210\\instancias\\A-original\\bin\\vodka.exe",
+  "executable_sha256": "5D7F415B2933959000E3BB770FF28A224E29A722F0960BCFF1AC74A4D5738ED0",
+  "title_sha256": "E95020B2FA4A721DB3DF59FDECF75621730AC559D8835252F6C3B658D5A08993",
+  "args": [
+    "run",
+    "C:\\Users\\joaop\\Projetos\\Sant-VI\\gta-6\\GTA6.Xbox.v1.0.2.1\\game_scarlett_master.exe",
+    "--execute",
+    "--console",
+    "series-x",
+    "--stream-budget",
+    "2800"
+  ],
+  "environment": {
+    "LARP_GAME_DIR": "C:\\Users\\joaop\\Projetos\\Sant-VI\\gta-6\\GTA6.Xbox.v1.0.2.1",
+    "LARP_DATA_DIR": "S:\\Sant-VI-dev\\vodka-20261210\\instancias\\A-original\\data",
+    "LARP_CACHE_DIR": "S:\\Sant-VI-dev\\vodka-20261210\\instancias\\A-original\\cache",
+    "LARP_RESOLUTION": "1920x1080",
+    "LARP_UPSCALER": "dlss",
+    "LARP_UPSCALER_SCALE": "quality",
+    "LARP_DLSS_PRESET": "M",
+    "LARP_FRAME_GENERATION": "off",
+    "LARP_RR": "off",
+    "LARP_WAIT_PIPELINES": "1",
+    "LARP_SHADER_REPLACE": "S:\\Sant-VI-dev\\vodka-20261210\\instancias\\A-original\\bin\\shader-replace",
+    "LARP_DLSS_PATH": "S:\\Sant-VI-dev\\vodka-20261210\\instancias\\A-original\\bin\\dlss",
+    "LARP_FSR_PATH": "S:\\Sant-VI-dev\\vodka-20261210\\instancias\\A-original\\bin\\fsr",
+    "LARP_STREAMLINE_DIR": "S:\\Sant-VI-dev\\vodka-20261210\\instancias\\A-original\\bin\\streamline",
+    "LARP_LOG": "info",
+    "TEMP": "S:\\Sant-VI-dev\\vodka-20261210\\instancias\\A-original\\temp",
+    "TMP": "S:\\Sant-VI-dev\\vodka-20261210\\instancias\\A-original\\temp"
+  }
+}

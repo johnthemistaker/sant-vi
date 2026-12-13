@@ -1,0 +1,36 @@
+{
+  "arm": "clancy-1.7.5",
+  "binary": "C:/Sant-VI-dev/comparativo-20261210/clancy-1.7.5/bin/clancy.exe",
+  "source_commit": "fa05f2fd4d6a73352b525dcd40aa8b2179fa9c86",
+  "executable_sha256": "757D428BA4E3797A811463D82B133C3B56A263052915584B77A315B21E76F0C2",
+  "seed": "70",
+  "environment": {
+    "CLANCY_GAME_DIR": "C:\\Users\\joaop\\Projetos\\Sant-VI\\gta-6\\GTA6.Xbox.v1.0.2.1",
+    "CLANCY_DATA_DIR": "C:/Sant-VI-dev/comparativo-20261210/clancy-1.7.5/data-70",
+    "CLANCY_CACHE_DIR": "C:/Sant-VI-dev/comparativo-20261210/clancy-1.7.5/cache",
+    "CLANCY_RESOLUTION": "1920x1080",
+    "CLANCY_UPSCALER": "dlss",
+    "CLANCY_UPSCALER_SCALE": "0.6666666666666666",
+    "CLANCY_DLSS_PRESET": "K",
+    "CLANCY_FRAME_GENERATION": "2x",
+    "CLANCY_RR": "off",
+    "CLANCY_WAIT_PIPELINES": "1",
+    "CLANCY_SHADER_REPLACE": "C:\\Sant-VI-dev\\comparativo-20261210\\clancy-1.7.5\\bin/shader-replace",
+    "CLANCY_DLSS_PATH": "C:\\Sant-VI-dev\\comparativo-20261210\\clancy-1.7.5\\bin/dlss",
+    "CLANCY_STREAMLINE_DIR": "C:\\Sant-VI-dev\\comparativo-20261210\\clancy-1.7.5\\bin/streamline",
+    "CLANCY_CARD_TIMES": "1",
+    "CLANCY_LOG": "info,clancy_gpu::hostmem=debug",
+    "TEMP": "C:/Sant-VI-dev/comparativo-20261210/clancy-1.7.5/temp",
+    "TMP": "C:/Sant-VI-dev/comparativo-20261210/clancy-1.7.5/temp"
+  },
+  "args": [
+    "run",
+    "C:\\Users\\joaop\\Projetos\\Sant-VI\\gta-6\\GTA6.Xbox.v1.0.2.1\\game_scarlett_master.exe",
+    "--execute",
+    "--console",
+    "series-x",
+    "--stream-budget",
+    "2800"
+  ],
+  "warmup_args": null
+}

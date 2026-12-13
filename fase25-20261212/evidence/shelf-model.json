@@ -1,0 +1,5373 @@
+{
+ "anchor": 1797047504471519,
+ "pre_dlss_sec": 94.031367,
+ "unknown": 0,
+ "runs": [
+  {
+   "speed_factor": 1,
+   "trim_interval": 1,
+   "mib": 48,
+   "policy": "no_trim",
+   "peak_charge": 17807390,
+   "worker_finish_s": 40.805353,
+   "ready": {
+    "100": 39,
+    "500": 19,
+    "1000": 7
+   },
+   "counts": {
+    "ready": 80,
+    "unused": 8
+   },
+   "covered_us": 21868225,
+   "detail": {
+    "1b1a66a9f74087d3e80be848d64cb94e": {
+     "cost_us": 1233000,
+     "first_us": 6782326,
+     "charge": 67816,
+     "blob_candidates": 1,
+     "finish_us": 1233000,
+     "result": "ready"
+    },
+    "c3a81f115847014a15ad078cba0bdd21": {
+     "cost_us": 862000,
+     "first_us": 94618603,
+     "charge": 69532,
+     "blob_candidates": 1,
+     "finish_us": 862000,
+     "result": "ready"
+    },
+    "1d041f675dc331287ba34e3b122bd6b7": {
+     "cost_us": 369000,
+     "first_us": 93953026,
+     "charge": 78120,
+     "blob_candidates": 1,
+     "finish_us": 1231000,
+     "result": "ready"
+    },
+    "b7ccb1849d9d080e5071358212708cb1": {
+     "cost_us": 260000,
+     "first_us": 94804806,
+     "charge": 102774,
+     "blob_candidates": 1,
+     "finish_us": 1491000,
+     "result": "ready"
+    },
+    "33558f4d48c8f3fc889b444bd2827bae": {
+     "cost_us": 218000,
+     "first_us": 95185245,
+     "charge": 100922,
+     "blob_candidates": 1,
+     "finish_us": 1451000,
+     "result": "ready"
+    },
+    "47118dfb824a6e0672550378067aa5cf": {
+     "cost_us": 138000,
+     "first_us": 94475368,
+     "charge": 161238,
+     "blob_candidates": 1,
+     "finish_us": 1589000,
+     "result": "ready"
+    },
+    "d880800f6f9d84ce705397ce6d950208": {
+     "cost_us": 95000,
+     "first_us": 94993542,
+     "charge": 124838,
+     "blob_candidates": 1,
+     "finish_us": 1586000,
+     "result": "ready"
+    },
+    "9019ad9d902192d0ef01df0aa4c09c92": {
+     "cost_us": 88000,
+     "first_us": 94883429,
+     "charge": 135930,
+     "blob_candidates": 1,
+     "finish_us": 1674000,
+     "result": "ready"
+    },
+    "d1691cc0c4740cc134fb524dda370f89": {
+     "cost_us": 80000,
+     "first_us": 94644118,
+     "charge": 130046,
+     "blob_candidates": 1,
+     "finish_us": 1669000,
+     "result": "ready"
+    },
+    "db420f8c38972560b68919ced089fdbf": {
+     "cost_us": 80000,
+     "first_us": 94637690,
+     "charge": 519754,
+     "blob_candidates": 1,
+     "finish_us": 1749000,
+     "result": "ready"
+    },
+    "9a9abf421021fa7e1357b208b380e4d2": {
+     "cost_us": 78000,
+     "first_us": 94638551,
+     "charge": 66660,
+     "blob_candidates": 1,
+     "finish_us": 1752000,
+     "result": "ready"
+    },
+    "4cb6add108d16861be59755a103be250": {
+     "cost_us": 73000,
+     "first_us": 95318663,
+     "charge": 91062,
+     "blob_candidates": 1,
+     "finish_us": 1822000,
+     "result": "ready"
+    },
+    "3d8fb572dd89bc09c26801c4b8120902": {
+     "cost_us": 71000,
+     "first_us": 94745311,
+     "charge": 90310,
+     "blob_candidates": 1,
+     "finish_us": 1823000,
+     "result": "ready"
+    },
+    "1ebad450b55fc4fcf4b600f9d456faaf": {
+     "cost_us": 70000,
+     "first_us": 94647710,
+     "charge": 182722,
+     "blob_candidates": 1,
+     "finish_us": 1892000,
+     "result": "ready"
+    },
+    "4e9c1e3a2cd5f3e5a8fc1d7a42c36ec6": {
+     "cost_us": 5353000,
+     "first_us": 177092897,
+     "charge": 375942,
+     "blob_candidates": 1,
+     "finish_us": 7176000,
+     "result": "ready"
+    },
+    "881e8773bc9cecc72796a0a226bd3306": {
+     "cost_us": 4036991,
+     "first_us": 115476006,
+     "charge": 79400,
+     "blob_candidates": 1,
+     "finish_us": 5928991,
+     "result": "ready"
+    },
+    "17e385993bdb96b278540d33a390d604": {
+     "cost_us": 3865992,
+     "first_us": 115534266,
+     "charge": 240218,
+     "blob_candidates": 1,
+     "finish_us": 9794983,
+     "result": "ready"
+    },
+    "bbc4af277d1b4adc575c78f2d040699e": {
+     "cost_us": 6951000,
+     "first_us": 233070687,
+     "charge": 618478,
+     "blob_candidates": 1,
+     "finish_us": 14127000,
+     "result": "ready"
+    },
+    "6b695e6e9bf661b09ea530d43f009e9f": {
+     "cost_us": 6758000,
+     "first_us": 233053457,
+     "charge": 599634,
+     "blob_candidates": 1,
+     "finish_us": 16552983,
+     "result": "ready"
+    },
+    "571afc1633efbd4ee99c86a14594bd8f": {
+     "cost_us": 1772397,
+     "first_us": 168531911,
+     "charge": 331602,
+     "blob_candidates": 1,
+     "finish_us": 15899397,
+     "result": "ready"
+    },
+    "991410535ae3e30e4558a1180922f4f0": {
+     "cost_us": 4230000,
+     "first_us": 198552281,
+     "charge": 493338,
+     "blob_candidates": 1,
+     "finish_us": 20129397,
+     "result": "ready"
+    },
+    "ba70488142a9be01693fb77240bfd64a": {
+     "cost_us": 2312064,
+     "first_us": 334691208,
+     "charge": 317438,
+     "blob_candidates": 1,
+     "finish_us": 18865047,
+     "result": "ready"
+    },
+    "61f46b4cf1a4eb961b4ed9899a9c40c5": {
+     "cost_us": 3967000,
+     "first_us": 198533465,
+     "charge": 477550,
+     "blob_candidates": 1,
+     "finish_us": 22832047,
+     "result": "ready"
+    },
+    "afe1bfe108e2e2f0708425181db8282b": {
+     "cost_us": 3499000,
+     "first_us": null,
+     "charge": 355910,
+     "blob_candidates": 1,
+     "finish_us": 23628397,
+     "result": "unused"
+    },
+    "0094aaa5f93ab77a4530978fc6193664": {
+     "cost_us": 3433000,
+     "first_us": null,
+     "charge": 331058,
+     "blob_candidates": 1,
+     "finish_us": 26265047,
+     "result": "unused"
+    },
+    "c7495ed5f65f0cb31f0048d4bc79193d": {
+     "cost_us": 1463535,
+     "first_us": 241171508,
+     "charge": 184438,
+     "blob_candidates": 1,
+     "finish_us": 25091932,
+     "result": "ready"
+    },
+    "047b5f69190073a3cc98f8e903b5d077": {
+     "cost_us": 1359387,
+     "first_us": 242635689,
+     "charge": 177810,
+     "blob_candidates": 1,
+     "finish_us": 26451319,
+     "result": "ready"
+    },
+    "e62aceef55820e66bf62bb929f524d7e": {
+     "cost_us": 2887000,
+     "first_us": null,
+     "charge": 321422,
+     "blob_candidates": 1,
+     "finish_us": 29152047,
+     "result": "unused"
+    },
+    "1a980e41dbe4d02794129b6b825770a1": {
+     "cost_us": 1138622,
+     "first_us": 174923980,
+     "charge": 205590,
+     "blob_candidates": 1,
+     "finish_us": 27589941,
+     "result": "ready"
+    },
+    "37bf9b0f40599d120cfb1e3028812c2d": {
+     "cost_us": 2151000,
+     "first_us": null,
+     "charge": 260266,
+     "blob_candidates": 1,
+     "finish_us": 29740941,
+     "result": "unused"
+    },
+    "75e318643b7a07cc5e85806849e477a5": {
+     "cost_us": 1845000,
+     "first_us": null,
+     "charge": 209390,
+     "blob_candidates": 1,
+     "finish_us": 30997047,
+     "result": "unused"
+    },
+    "7e90f399ec57d186f9afb71a15108587": {
+     "cost_us": 1434000,
+     "first_us": null,
+     "charge": 154122,
+     "blob_candidates": 1,
+     "finish_us": 31174941,
+     "result": "unused"
+    },
+    "5c629c2ebc3e09a4b4bf0b17e183f8a3": {
+     "cost_us": 1041000,
+     "first_us": 223572300,
+     "charge": 194422,
+     "blob_candidates": 1,
+     "finish_us": 32038047,
+     "result": "ready"
+    },
+    "9b6aebb1dd2e1e635b420cf9a0677677": {
+     "cost_us": 1036000,
+     "first_us": 108756193,
+     "charge": 296690,
+     "blob_candidates": 1,
+     "finish_us": 32210941,
+     "result": "ready"
+    },
+    "be175d39aceb6b142ae3151632bd9806": {
+     "cost_us": 1023000,
+     "first_us": null,
+     "charge": 211450,
+     "blob_candidates": 1,
+     "finish_us": 33061047,
+     "result": "unused"
+    },
+    "f6463c3d42e4d51121fd0507fbbd669e": {
+     "cost_us": 1214000,
+     "first_us": null,
+     "charge": 218330,
+     "blob_candidates": 1,
+     "finish_us": 33424941,
+     "result": "unused"
+    },
+    "595c687cc9cc724b66616f7206709417": {
+     "cost_us": 328000,
+     "first_us": 161436873,
+     "charge": 329806,
+     "blob_candidates": 1,
+     "finish_us": 33389047,
+     "result": "ready"
+    },
+    "57070b3a3e64aa7b2a986dffdb108eb6": {
+     "cost_us": 303000,
+     "first_us": 195518233,
+     "charge": 263430,
+     "blob_candidates": 1,
+     "finish_us": 33692047,
+     "result": "ready"
+    },
+    "27598939aa835dc9b885a74275407759": {
+     "cost_us": 335000,
+     "first_us": 183908641,
+     "charge": 414046,
+     "blob_candidates": 1,
+     "finish_us": 33759941,
+     "result": "ready"
+    },
+    "d5c1cb544fb17d29761e6a395a4186ee": {
+     "cost_us": 329000,
+     "first_us": 150917563,
+     "charge": 153110,
+     "blob_candidates": 1,
+     "finish_us": 34021047,
+     "result": "ready"
+    },
+    "c3219aa7a1a2ba1706b9cdb809683a44": {
+     "cost_us": 298000,
+     "first_us": 334230393,
+     "charge": 250082,
+     "blob_candidates": 1,
+     "finish_us": 34057941,
+     "result": "ready"
+    },
+    "f612a9f0502d51dc5d58d33045124c33": {
+     "cost_us": 179692,
+     "first_us": 114304568,
+     "charge": 66824,
+     "blob_candidates": 1,
+     "finish_us": 34200739,
+     "result": "ready"
+    },
+    "46c6b6722b1ebb157d792d31e272e4af": {
+     "cost_us": 205811,
+     "first_us": 120039710,
+     "charge": 120134,
+     "blob_candidates": 1,
+     "finish_us": 34263752,
+     "result": "ready"
+    },
+    "6a72c689f44a72b8f13691204cc2644f": {
+     "cost_us": 80508,
+     "first_us": 114121646,
+     "charge": 219990,
+     "blob_candidates": 1,
+     "finish_us": 34281247,
+     "result": "ready"
+    },
+    "182f7b6b8d87d16842da503847eda3c1": {
+     "cost_us": 76811,
+     "first_us": 119861228,
+     "charge": 200514,
+     "blob_candidates": 1,
+     "finish_us": 34340563,
+     "result": "ready"
+    },
+    "ace514e2202bdf2ba956c9748bbafd97": {
+     "cost_us": 75493,
+     "first_us": 138127314,
+     "charge": 221646,
+     "blob_candidates": 1,
+     "finish_us": 34356740,
+     "result": "ready"
+    },
+    "3ff93c5ef641d71fbd122579ccbe430f": {
+     "cost_us": 917936,
+     "first_us": 168533651,
+     "charge": 206682,
+     "blob_candidates": 1,
+     "finish_us": 35258499,
+     "result": "ready"
+    },
+    "bb3c3d8f861a250ce48e5767da81105f": {
+     "cost_us": 928178,
+     "first_us": 176062699,
+     "charge": 205670,
+     "blob_candidates": 1,
+     "finish_us": 35284918,
+     "result": "ready"
+    },
+    "8e7697a2d266da47cccd04c250bcb50c": {
+     "cost_us": 841532,
+     "first_us": 171618246,
+     "charge": 219142,
+     "blob_candidates": 1,
+     "finish_us": 36100031,
+     "result": "ready"
+    },
+    "d7727f730b1b88bc798160d0f4082146": {
+     "cost_us": 836179,
+     "first_us": 173916306,
+     "charge": 190802,
+     "blob_candidates": 1,
+     "finish_us": 36121097,
+     "result": "ready"
+    },
+    "1acc3a33218b197815d0dc7dafef6068": {
+     "cost_us": 783095,
+     "first_us": 239141757,
+     "charge": 191058,
+     "blob_candidates": 1,
+     "finish_us": 36883126,
+     "result": "ready"
+    },
+    "d00da124d6011e755404d20d998767c8": {
+     "cost_us": 734925,
+     "first_us": 172471874,
+     "charge": 222458,
+     "blob_candidates": 1,
+     "finish_us": 36856022,
+     "result": "ready"
+    },
+    "c60575b77cefcd02505e31d82a5c2b14": {
+     "cost_us": 690893,
+     "first_us": 236975225,
+     "charge": 191006,
+     "blob_candidates": 1,
+     "finish_us": 37546915,
+     "result": "ready"
+    },
+    "fe0061d372e529a29b27ca545ffbc71c": {
+     "cost_us": 671263,
+     "first_us": 276000907,
+     "charge": 141790,
+     "blob_candidates": 1,
+     "finish_us": 37554389,
+     "result": "ready"
+    },
+    "2e0f64555d985e898882f4985f136898": {
+     "cost_us": 599952,
+     "first_us": 221192106,
+     "charge": 228866,
+     "blob_candidates": 1,
+     "finish_us": 38146867,
+     "result": "ready"
+    },
+    "9db879e98b2f97ab76dfacbea9d55edd": {
+     "cost_us": 562029,
+     "first_us": 221192248,
+     "charge": 349070,
+     "blob_candidates": 1,
+     "finish_us": 38116418,
+     "result": "ready"
+    },
+    "56477066bcc3be6e6239bc19190458ba": {
+     "cost_us": 541108,
+     "first_us": 230160942,
+     "charge": 134446,
+     "blob_candidates": 1,
+     "finish_us": 38657526,
+     "result": "ready"
+    },
+    "d75afe976fc747be6d0f0291d5d1aa71": {
+     "cost_us": 518856,
+     "first_us": 174925990,
+     "charge": 82256,
+     "blob_candidates": 1,
+     "finish_us": 38665723,
+     "result": "ready"
+    },
+    "c789f2a76ab88ad5ce55462eee5fb7fb": {
+     "cost_us": 263191,
+     "first_us": 232955258,
+     "charge": 144138,
+     "blob_candidates": 1,
+     "finish_us": 38920717,
+     "result": "ready"
+    },
+    "0b8165cb15e7acf45ca1815a12f5bf2a": {
+     "cost_us": 298208,
+     "first_us": 174960782,
+     "charge": 92946,
+     "blob_candidates": 1,
+     "finish_us": 38963931,
+     "result": "ready"
+    },
+    "523d2cba049008930d4e8b557abf65fb": {
+     "cost_us": 280937,
+     "first_us": 161571952,
+     "charge": 74320,
+     "blob_candidates": 1,
+     "finish_us": 39201654,
+     "result": "ready"
+    },
+    "9411e7c8d624cef368fc0d4e7db3d97d": {
+     "cost_us": 245211,
+     "first_us": 208239565,
+     "charge": 74932,
+     "blob_candidates": 1,
+     "finish_us": 39209142,
+     "result": "ready"
+    },
+    "373284f9766e7ca3364d9ff1b9490d83": {
+     "cost_us": 122699,
+     "first_us": 204386674,
+     "charge": 130346,
+     "blob_candidates": 1,
+     "finish_us": 39324353,
+     "result": "ready"
+    },
+    "dfe1cc8360db77cb1721bf4d7803d3dd": {
+     "cost_us": 121478,
+     "first_us": 221186168,
+     "charge": 193678,
+     "blob_candidates": 1,
+     "finish_us": 39330620,
+     "result": "ready"
+    },
+    "ef32bc59ee49b297bb4bb585d94168f8": {
+     "cost_us": 223451,
+     "first_us": 246134892,
+     "charge": 510662,
+     "blob_candidates": 1,
+     "finish_us": 39547804,
+     "result": "ready"
+    },
+    "5d5f280b1ed1c8b105e3c94ec3f9ae3c": {
+     "cost_us": 160914,
+     "first_us": 163219065,
+     "charge": 88914,
+     "blob_candidates": 1,
+     "finish_us": 39491534,
+     "result": "ready"
+    },
+    "00ed8c034c987e03618ed0f62902b166": {
+     "cost_us": 110001,
+     "first_us": 226236607,
+     "charge": 189418,
+     "blob_candidates": 1,
+     "finish_us": 39601535,
+     "result": "ready"
+    },
+    "f4f877b89e4596c7514ef0ca9d679378": {
+     "cost_us": 105691,
+     "first_us": 232946943,
+     "charge": 213482,
+     "blob_candidates": 1,
+     "finish_us": 39653495,
+     "result": "ready"
+    },
+    "f9f69d94701fb18c944853a3741951e9": {
+     "cost_us": 186546,
+     "first_us": 175444947,
+     "charge": 82256,
+     "blob_candidates": 1,
+     "finish_us": 39788081,
+     "result": "ready"
+    },
+    "c8b2eb7e8bc0d609f84fe975e2aa6ace": {
+     "cost_us": 118907,
+     "first_us": 229277897,
+     "charge": 72784,
+     "blob_candidates": 1,
+     "finish_us": 39772402,
+     "result": "ready"
+    },
+    "d1d9b4a424537c79d29101df0b52b967": {
+     "cost_us": 157238,
+     "first_us": 203333603,
+     "charge": 97222,
+     "blob_candidates": 1,
+     "finish_us": 39929640,
+     "result": "ready"
+    },
+    "413d6415f95e1e8ca2a4aa2250eaabb9": {
+     "cost_us": 143592,
+     "first_us": 216629327,
+     "charge": 70156,
+     "blob_candidates": 1,
+     "finish_us": 39931673,
+     "result": "ready"
+    },
+    "57e651b4f78b9494dc265300bf042647": {
+     "cost_us": 128539,
+     "first_us": 147712690,
+     "charge": 69596,
+     "blob_candidates": 1,
+     "finish_us": 40058179,
+     "result": "ready"
+    },
+    "fb6230be7333defd472b6468c62b06db": {
+     "cost_us": 120539,
+     "first_us": 216773339,
+     "charge": 70892,
+     "blob_candidates": 1,
+     "finish_us": 40052212,
+     "result": "ready"
+    },
+    "73792e0f1295f8a3dd936917e981e51b": {
+     "cost_us": 118156,
+     "first_us": 246359637,
+     "charge": 530694,
+     "blob_candidates": 1,
+     "finish_us": 40170368,
+     "result": "ready"
+    },
+    "2969a8a756d839cbe55916e1ecc9d607": {
+     "cost_us": 85845,
+     "first_us": 224852195,
+     "charge": 72060,
+     "blob_candidates": 1,
+     "finish_us": 40144024,
+     "result": "ready"
+    },
+    "246aa418d1ae9613c520df59eeb8d4d7": {
+     "cost_us": 85082,
+     "first_us": 144024818,
+     "charge": 244706,
+     "blob_candidates": 1,
+     "finish_us": 40229106,
+     "result": "ready"
+    },
+    "59caf1e7fb38e1d75131c4a66f0e97dc": {
+     "cost_us": 84159,
+     "first_us": 221203683,
+     "charge": 600662,
+     "blob_candidates": 1,
+     "finish_us": 40254527,
+     "result": "ready"
+    },
+    "2f908f1f72e429960ef1a0a99e1f4806": {
+     "cost_us": 82730,
+     "first_us": 225678171,
+     "charge": 68584,
+     "blob_candidates": 1,
+     "finish_us": 40311836,
+     "result": "ready"
+    },
+    "feb7fa2b4be9247bcc3d22713b837d87": {
+     "cost_us": 81913,
+     "first_us": 225939100,
+     "charge": 81714,
+     "blob_candidates": 1,
+     "finish_us": 40336440,
+     "result": "ready"
+    },
+    "c8d976c4efe58cb32942472fcacfa915": {
+     "cost_us": 74755,
+     "first_us": 163021645,
+     "charge": 81100,
+     "blob_candidates": 1,
+     "finish_us": 40386591,
+     "result": "ready"
+    },
+    "22231af78f01de9fefebe0334c380e4f": {
+     "cost_us": 74132,
+     "first_us": 146282434,
+     "charge": 84718,
+     "blob_candidates": 1,
+     "finish_us": 40410572,
+     "result": "ready"
+    },
+    "a2d9d3e1372ef706fa89eec1bdd94261": {
+     "cost_us": 72829,
+     "first_us": 201407643,
+     "charge": 281370,
+     "blob_candidates": 1,
+     "finish_us": 40459420,
+     "result": "ready"
+    },
+    "70fd79197e288168899aeff42bf55626": {
+     "cost_us": 71529,
+     "first_us": 147707462,
+     "charge": 71164,
+     "blob_candidates": 1,
+     "finish_us": 40482101,
+     "result": "ready"
+    },
+    "f84ebae801a64b46bedcb5a8b520f8e8": {
+     "cost_us": 71891,
+     "first_us": 202642186,
+     "charge": 167886,
+     "blob_candidates": 1,
+     "finish_us": 40531311,
+     "result": "ready"
+    },
+    "3021c9413ac7dea338e259e420e404c3": {
+     "cost_us": 70486,
+     "first_us": 148698492,
+     "charge": 76796,
+     "blob_candidates": 1,
+     "finish_us": 40552587,
+     "result": "ready"
+    },
+    "4d6079e7d559887c3a24ab3e79f24425": {
+     "cost_us": 70503,
+     "first_us": 150634004,
+     "charge": 78968,
+     "blob_candidates": 1,
+     "finish_us": 40601814,
+     "result": "ready"
+    },
+    "f59bdefb93b610d9739a1202e895dc56": {
+     "cost_us": 252766,
+     "first_us": 289528519,
+     "charge": 79992,
+     "blob_candidates": 1,
+     "finish_us": 40805353,
+     "result": "ready"
+    }
+   }
+  },
+  {
+   "speed_factor": 1,
+   "trim_interval": 1,
+   "mib": 48,
+   "policy": "selective",
+   "peak_charge": 17807390,
+   "worker_finish_s": 40.805353,
+   "ready": {
+    "100": 5,
+    "500": 5,
+    "1000": 5
+   },
+   "counts": {
+    "ready": 24,
+    "evicted": 64
+   },
+   "covered_us": 8595015,
+   "detail": {
+    "1b1a66a9f74087d3e80be848d64cb94e": {
+     "cost_us": 1233000,
+     "first_us": 6782326,
+     "charge": 67816,
+     "blob_candidates": 1,
+     "finish_us": 1233000,
+     "result": "ready"
+    },
+    "c3a81f115847014a15ad078cba0bdd21": {
+     "cost_us": 862000,
+     "first_us": 94618603,
+     "charge": 69532,
+     "blob_candidates": 1,
+     "finish_us": 862000,
+     "result": "ready"
+    },
+    "1d041f675dc331287ba34e3b122bd6b7": {
+     "cost_us": 369000,
+     "first_us": 93953026,
+     "charge": 78120,
+     "blob_candidates": 1,
+     "finish_us": 1231000,
+     "result": "ready"
+    },
+    "b7ccb1849d9d080e5071358212708cb1": {
+     "cost_us": 260000,
+     "first_us": 94804806,
+     "charge": 102774,
+     "blob_candidates": 1,
+     "finish_us": 1491000,
+     "result": "ready"
+    },
+    "33558f4d48c8f3fc889b444bd2827bae": {
+     "cost_us": 218000,
+     "first_us": 95185245,
+     "charge": 100922,
+     "blob_candidates": 1,
+     "finish_us": 1451000,
+     "result": "ready"
+    },
+    "47118dfb824a6e0672550378067aa5cf": {
+     "cost_us": 138000,
+     "first_us": 94475368,
+     "charge": 161238,
+     "blob_candidates": 1,
+     "finish_us": 1589000,
+     "result": "ready"
+    },
+    "d880800f6f9d84ce705397ce6d950208": {
+     "cost_us": 95000,
+     "first_us": 94993542,
+     "charge": 124838,
+     "blob_candidates": 1,
+     "finish_us": 1586000,
+     "result": "ready"
+    },
+    "9019ad9d902192d0ef01df0aa4c09c92": {
+     "cost_us": 88000,
+     "first_us": 94883429,
+     "charge": 135930,
+     "blob_candidates": 1,
+     "finish_us": 1674000,
+     "result": "ready"
+    },
+    "d1691cc0c4740cc134fb524dda370f89": {
+     "cost_us": 80000,
+     "first_us": 94644118,
+     "charge": 130046,
+     "blob_candidates": 1,
+     "finish_us": 1669000,
+     "result": "ready"
+    },
+    "db420f8c38972560b68919ced089fdbf": {
+     "cost_us": 80000,
+     "first_us": 94637690,
+     "charge": 519754,
+     "blob_candidates": 1,
+     "finish_us": 1749000,
+     "result": "ready"
+    },
+    "9a9abf421021fa7e1357b208b380e4d2": {
+     "cost_us": 78000,
+     "first_us": 94638551,
+     "charge": 66660,
+     "blob_candidates": 1,
+     "finish_us": 1752000,
+     "result": "ready"
+    },
+    "4cb6add108d16861be59755a103be250": {
+     "cost_us": 73000,
+     "first_us": 95318663,
+     "charge": 91062,
+     "blob_candidates": 1,
+     "finish_us": 1822000,
+     "result": "ready"
+    },
+    "3d8fb572dd89bc09c26801c4b8120902": {
+     "cost_us": 71000,
+     "first_us": 94745311,
+     "charge": 90310,
+     "blob_candidates": 1,
+     "finish_us": 1823000,
+     "result": "ready"
+    },
+    "1ebad450b55fc4fcf4b600f9d456faaf": {
+     "cost_us": 70000,
+     "first_us": 94647710,
+     "charge": 182722,
+     "blob_candidates": 1,
+     "finish_us": 1892000,
+     "result": "ready"
+    },
+    "4e9c1e3a2cd5f3e5a8fc1d7a42c36ec6": {
+     "cost_us": 5353000,
+     "first_us": 177092897,
+     "charge": 375942,
+     "blob_candidates": 1,
+     "finish_us": 7176000,
+     "result": "ready"
+    },
+    "881e8773bc9cecc72796a0a226bd3306": {
+     "cost_us": 4036991,
+     "first_us": 115476006,
+     "charge": 79400,
+     "blob_candidates": 1,
+     "finish_us": 5928991,
+     "result": "ready"
+    },
+    "17e385993bdb96b278540d33a390d604": {
+     "cost_us": 3865992,
+     "first_us": 115534266,
+     "charge": 240218,
+     "blob_candidates": 1,
+     "finish_us": 9794983,
+     "result": "ready"
+    },
+    "bbc4af277d1b4adc575c78f2d040699e": {
+     "cost_us": 6951000,
+     "first_us": 233070687,
+     "charge": 618478,
+     "blob_candidates": 1,
+     "finish_us": 14127000,
+     "result": "ready"
+    },
+    "6b695e6e9bf661b09ea530d43f009e9f": {
+     "cost_us": 6758000,
+     "first_us": 233053457,
+     "charge": 599634,
+     "blob_candidates": 1,
+     "finish_us": 16552983,
+     "result": "ready"
+    },
+    "571afc1633efbd4ee99c86a14594bd8f": {
+     "cost_us": 1772397,
+     "first_us": 168531911,
+     "charge": 331602,
+     "blob_candidates": 1,
+     "finish_us": 15899397,
+     "result": "ready"
+    },
+    "991410535ae3e30e4558a1180922f4f0": {
+     "cost_us": 4230000,
+     "first_us": 198552281,
+     "charge": 493338,
+     "blob_candidates": 1,
+     "finish_us": 20129397,
+     "result": "ready"
+    },
+    "ba70488142a9be01693fb77240bfd64a": {
+     "cost_us": 2312064,
+     "first_us": 334691208,
+     "charge": 317438,
+     "blob_candidates": 1,
+     "finish_us": 18865047,
+     "result": "ready"
+    },
+    "61f46b4cf1a4eb961b4ed9899a9c40c5": {
+     "cost_us": 3967000,
+     "first_us": 198533465,
+     "charge": 477550,
+     "blob_candidates": 1,
+     "finish_us": 22832047,
+     "result": "ready"
+    },
+    "afe1bfe108e2e2f0708425181db8282b": {
+     "cost_us": 3499000,
+     "first_us": null,
+     "charge": 355910,
+     "blob_candidates": 1,
+     "finish_us": 23628397,
+     "result": "evicted",
+     "evicted_us": 155000000
+    },
+    "0094aaa5f93ab77a4530978fc6193664": {
+     "cost_us": 3433000,
+     "first_us": null,
+     "charge": 331058,
+     "blob_candidates": 1,
+     "finish_us": 26265047,
+     "result": "evicted",
+     "evicted_us": 154000000
+    },
+    "c7495ed5f65f0cb31f0048d4bc79193d": {
+     "cost_us": 1463535,
+     "first_us": 241171508,
+     "charge": 184438,
+     "blob_candidates": 1,
+     "finish_us": 25091932,
+     "result": "ready"
+    },
+    "047b5f69190073a3cc98f8e903b5d077": {
+     "cost_us": 1359387,
+     "first_us": 242635689,
+     "charge": 177810,
+     "blob_candidates": 1,
+     "finish_us": 26451319,
+     "result": "evicted",
+     "evicted_us": 156000000
+    },
+    "e62aceef55820e66bf62bb929f524d7e": {
+     "cost_us": 2887000,
+     "first_us": null,
+     "charge": 321422,
+     "blob_candidates": 1,
+     "finish_us": 29152047,
+     "result": "evicted",
+     "evicted_us": 153000000
+    },
+    "1a980e41dbe4d02794129b6b825770a1": {
+     "cost_us": 1138622,
+     "first_us": 174923980,
+     "charge": 205590,
+     "blob_candidates": 1,
+     "finish_us": 27589941,
+     "result": "evicted",
+     "evicted_us": 153000000
+    },
+    "37bf9b0f40599d120cfb1e3028812c2d": {
+     "cost_us": 2151000,
+     "first_us": null,
+     "charge": 260266,
+     "blob_candidates": 1,
+     "finish_us": 29740941,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "75e318643b7a07cc5e85806849e477a5": {
+     "cost_us": 1845000,
+     "first_us": null,
+     "charge": 209390,
+     "blob_candidates": 1,
+     "finish_us": 30997047,
+     "result": "evicted",
+     "evicted_us": 151000000
+    },
+    "7e90f399ec57d186f9afb71a15108587": {
+     "cost_us": 1434000,
+     "first_us": null,
+     "charge": 154122,
+     "blob_candidates": 1,
+     "finish_us": 31174941,
+     "result": "evicted",
+     "evicted_us": 151000000
+    },
+    "5c629c2ebc3e09a4b4bf0b17e183f8a3": {
+     "cost_us": 1041000,
+     "first_us": 223572300,
+     "charge": 194422,
+     "blob_candidates": 1,
+     "finish_us": 32038047,
+     "result": "evicted",
+     "evicted_us": 110000000
+    },
+    "9b6aebb1dd2e1e635b420cf9a0677677": {
+     "cost_us": 1036000,
+     "first_us": 108756193,
+     "charge": 296690,
+     "blob_candidates": 1,
+     "finish_us": 32210941,
+     "result": "evicted",
+     "evicted_us": 107000000
+    },
+    "be175d39aceb6b142ae3151632bd9806": {
+     "cost_us": 1023000,
+     "first_us": null,
+     "charge": 211450,
+     "blob_candidates": 1,
+     "finish_us": 33061047,
+     "result": "evicted",
+     "evicted_us": 109000000
+    },
+    "f6463c3d42e4d51121fd0507fbbd669e": {
+     "cost_us": 1214000,
+     "first_us": null,
+     "charge": 218330,
+     "blob_candidates": 1,
+     "finish_us": 33424941,
+     "result": "evicted",
+     "evicted_us": 108000000
+    },
+    "595c687cc9cc724b66616f7206709417": {
+     "cost_us": 328000,
+     "first_us": 161436873,
+     "charge": 329806,
+     "blob_candidates": 1,
+     "finish_us": 33389047,
+     "result": "evicted",
+     "evicted_us": 106000000
+    },
+    "57070b3a3e64aa7b2a986dffdb108eb6": {
+     "cost_us": 303000,
+     "first_us": 195518233,
+     "charge": 263430,
+     "blob_candidates": 1,
+     "finish_us": 33692047,
+     "result": "evicted",
+     "evicted_us": 106000000
+    },
+    "27598939aa835dc9b885a74275407759": {
+     "cost_us": 335000,
+     "first_us": 183908641,
+     "charge": 414046,
+     "blob_candidates": 1,
+     "finish_us": 33759941,
+     "result": "evicted",
+     "evicted_us": 105000000
+    },
+    "d5c1cb544fb17d29761e6a395a4186ee": {
+     "cost_us": 329000,
+     "first_us": 150917563,
+     "charge": 153110,
+     "blob_candidates": 1,
+     "finish_us": 34021047,
+     "result": "evicted",
+     "evicted_us": 106000000
+    },
+    "c3219aa7a1a2ba1706b9cdb809683a44": {
+     "cost_us": 298000,
+     "first_us": 334230393,
+     "charge": 250082,
+     "blob_candidates": 1,
+     "finish_us": 34057941,
+     "result": "evicted",
+     "evicted_us": 105000000
+    },
+    "f612a9f0502d51dc5d58d33045124c33": {
+     "cost_us": 179692,
+     "first_us": 114304568,
+     "charge": 66824,
+     "blob_candidates": 1,
+     "finish_us": 34200739,
+     "result": "evicted",
+     "evicted_us": 105000000
+    },
+    "46c6b6722b1ebb157d792d31e272e4af": {
+     "cost_us": 205811,
+     "first_us": 120039710,
+     "charge": 120134,
+     "blob_candidates": 1,
+     "finish_us": 34263752,
+     "result": "evicted",
+     "evicted_us": 104000000
+    },
+    "6a72c689f44a72b8f13691204cc2644f": {
+     "cost_us": 80508,
+     "first_us": 114121646,
+     "charge": 219990,
+     "blob_candidates": 1,
+     "finish_us": 34281247,
+     "result": "evicted",
+     "evicted_us": 101000000
+    },
+    "182f7b6b8d87d16842da503847eda3c1": {
+     "cost_us": 76811,
+     "first_us": 119861228,
+     "charge": 200514,
+     "blob_candidates": 1,
+     "finish_us": 34340563,
+     "result": "evicted",
+     "evicted_us": 101000000
+    },
+    "ace514e2202bdf2ba956c9748bbafd97": {
+     "cost_us": 75493,
+     "first_us": 138127314,
+     "charge": 221646,
+     "blob_candidates": 1,
+     "finish_us": 34356740,
+     "result": "evicted",
+     "evicted_us": 101000000
+    },
+    "3ff93c5ef641d71fbd122579ccbe430f": {
+     "cost_us": 917936,
+     "first_us": 168533651,
+     "charge": 206682,
+     "blob_candidates": 1,
+     "finish_us": 35258499,
+     "result": "evicted",
+     "evicted_us": 154000000
+    },
+    "bb3c3d8f861a250ce48e5767da81105f": {
+     "cost_us": 928178,
+     "first_us": 176062699,
+     "charge": 205670,
+     "blob_candidates": 1,
+     "finish_us": 35284918,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "8e7697a2d266da47cccd04c250bcb50c": {
+     "cost_us": 841532,
+     "first_us": 171618246,
+     "charge": 219142,
+     "blob_candidates": 1,
+     "finish_us": 36100031,
+     "result": "evicted",
+     "evicted_us": 151000000
+    },
+    "d7727f730b1b88bc798160d0f4082146": {
+     "cost_us": 836179,
+     "first_us": 173916306,
+     "charge": 190802,
+     "blob_candidates": 1,
+     "finish_us": 36121097,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "1acc3a33218b197815d0dc7dafef6068": {
+     "cost_us": 783095,
+     "first_us": 239141757,
+     "charge": 191058,
+     "blob_candidates": 1,
+     "finish_us": 36883126,
+     "result": "evicted",
+     "evicted_us": 151000000
+    },
+    "d00da124d6011e755404d20d998767c8": {
+     "cost_us": 734925,
+     "first_us": 172471874,
+     "charge": 222458,
+     "blob_candidates": 1,
+     "finish_us": 36856022,
+     "result": "evicted",
+     "evicted_us": 112000000
+    },
+    "c60575b77cefcd02505e31d82a5c2b14": {
+     "cost_us": 690893,
+     "first_us": 236975225,
+     "charge": 191006,
+     "blob_candidates": 1,
+     "finish_us": 37546915,
+     "result": "evicted",
+     "evicted_us": 151000000
+    },
+    "fe0061d372e529a29b27ca545ffbc71c": {
+     "cost_us": 671263,
+     "first_us": 276000907,
+     "charge": 141790,
+     "blob_candidates": 1,
+     "finish_us": 37554389,
+     "result": "evicted",
+     "evicted_us": 111000000
+    },
+    "2e0f64555d985e898882f4985f136898": {
+     "cost_us": 599952,
+     "first_us": 221192106,
+     "charge": 228866,
+     "blob_candidates": 1,
+     "finish_us": 38146867,
+     "result": "evicted",
+     "evicted_us": 109000000
+    },
+    "9db879e98b2f97ab76dfacbea9d55edd": {
+     "cost_us": 562029,
+     "first_us": 221192248,
+     "charge": 349070,
+     "blob_candidates": 1,
+     "finish_us": 38116418,
+     "result": "evicted",
+     "evicted_us": 107000000
+    },
+    "56477066bcc3be6e6239bc19190458ba": {
+     "cost_us": 541108,
+     "first_us": 230160942,
+     "charge": 134446,
+     "blob_candidates": 1,
+     "finish_us": 38657526,
+     "result": "evicted",
+     "evicted_us": 108000000
+    },
+    "d75afe976fc747be6d0f0291d5d1aa71": {
+     "cost_us": 518856,
+     "first_us": 174925990,
+     "charge": 82256,
+     "blob_candidates": 1,
+     "finish_us": 38665723,
+     "result": "evicted",
+     "evicted_us": 107000000
+    },
+    "c789f2a76ab88ad5ce55462eee5fb7fb": {
+     "cost_us": 263191,
+     "first_us": 232955258,
+     "charge": 144138,
+     "blob_candidates": 1,
+     "finish_us": 38920717,
+     "result": "evicted",
+     "evicted_us": 106000000
+    },
+    "0b8165cb15e7acf45ca1815a12f5bf2a": {
+     "cost_us": 298208,
+     "first_us": 174960782,
+     "charge": 92946,
+     "blob_candidates": 1,
+     "finish_us": 38963931,
+     "result": "evicted",
+     "evicted_us": 105000000
+    },
+    "523d2cba049008930d4e8b557abf65fb": {
+     "cost_us": 280937,
+     "first_us": 161571952,
+     "charge": 74320,
+     "blob_candidates": 1,
+     "finish_us": 39201654,
+     "result": "evicted",
+     "evicted_us": 105000000
+    },
+    "9411e7c8d624cef368fc0d4e7db3d97d": {
+     "cost_us": 245211,
+     "first_us": 208239565,
+     "charge": 74932,
+     "blob_candidates": 1,
+     "finish_us": 39209142,
+     "result": "evicted",
+     "evicted_us": 104000000
+    },
+    "373284f9766e7ca3364d9ff1b9490d83": {
+     "cost_us": 122699,
+     "first_us": 204386674,
+     "charge": 130346,
+     "blob_candidates": 1,
+     "finish_us": 39324353,
+     "result": "evicted",
+     "evicted_us": 104000000
+    },
+    "dfe1cc8360db77cb1721bf4d7803d3dd": {
+     "cost_us": 121478,
+     "first_us": 221186168,
+     "charge": 193678,
+     "blob_candidates": 1,
+     "finish_us": 39330620,
+     "result": "evicted",
+     "evicted_us": 104000000
+    },
+    "ef32bc59ee49b297bb4bb585d94168f8": {
+     "cost_us": 223451,
+     "first_us": 246134892,
+     "charge": 510662,
+     "blob_candidates": 1,
+     "finish_us": 39547804,
+     "result": "evicted",
+     "evicted_us": 103000000
+    },
+    "5d5f280b1ed1c8b105e3c94ec3f9ae3c": {
+     "cost_us": 160914,
+     "first_us": 163219065,
+     "charge": 88914,
+     "blob_candidates": 1,
+     "finish_us": 39491534,
+     "result": "evicted",
+     "evicted_us": 104000000
+    },
+    "00ed8c034c987e03618ed0f62902b166": {
+     "cost_us": 110001,
+     "first_us": 226236607,
+     "charge": 189418,
+     "blob_candidates": 1,
+     "finish_us": 39601535,
+     "result": "evicted",
+     "evicted_us": 104000000
+    },
+    "f4f877b89e4596c7514ef0ca9d679378": {
+     "cost_us": 105691,
+     "first_us": 232946943,
+     "charge": 213482,
+     "blob_candidates": 1,
+     "finish_us": 39653495,
+     "result": "evicted",
+     "evicted_us": 103000000
+    },
+    "f9f69d94701fb18c944853a3741951e9": {
+     "cost_us": 186546,
+     "first_us": 175444947,
+     "charge": 82256,
+     "blob_candidates": 1,
+     "finish_us": 39788081,
+     "result": "evicted",
+     "evicted_us": 103000000
+    },
+    "c8b2eb7e8bc0d609f84fe975e2aa6ace": {
+     "cost_us": 118907,
+     "first_us": 229277897,
+     "charge": 72784,
+     "blob_candidates": 1,
+     "finish_us": 39772402,
+     "result": "evicted",
+     "evicted_us": 103000000
+    },
+    "d1d9b4a424537c79d29101df0b52b967": {
+     "cost_us": 157238,
+     "first_us": 203333603,
+     "charge": 97222,
+     "blob_candidates": 1,
+     "finish_us": 39929640,
+     "result": "evicted",
+     "evicted_us": 103000000
+    },
+    "413d6415f95e1e8ca2a4aa2250eaabb9": {
+     "cost_us": 143592,
+     "first_us": 216629327,
+     "charge": 70156,
+     "blob_candidates": 1,
+     "finish_us": 39931673,
+     "result": "evicted",
+     "evicted_us": 103000000
+    },
+    "57e651b4f78b9494dc265300bf042647": {
+     "cost_us": 128539,
+     "first_us": 147712690,
+     "charge": 69596,
+     "blob_candidates": 1,
+     "finish_us": 40058179,
+     "result": "evicted",
+     "evicted_us": 103000000
+    },
+    "fb6230be7333defd472b6468c62b06db": {
+     "cost_us": 120539,
+     "first_us": 216773339,
+     "charge": 70892,
+     "blob_candidates": 1,
+     "finish_us": 40052212,
+     "result": "evicted",
+     "evicted_us": 103000000
+    },
+    "73792e0f1295f8a3dd936917e981e51b": {
+     "cost_us": 118156,
+     "first_us": 246359637,
+     "charge": 530694,
+     "blob_candidates": 1,
+     "finish_us": 40170368,
+     "result": "evicted",
+     "evicted_us": 102000000
+    },
+    "2969a8a756d839cbe55916e1ecc9d607": {
+     "cost_us": 85845,
+     "first_us": 224852195,
+     "charge": 72060,
+     "blob_candidates": 1,
+     "finish_us": 40144024,
+     "result": "evicted",
+     "evicted_us": 102000000
+    },
+    "246aa418d1ae9613c520df59eeb8d4d7": {
+     "cost_us": 85082,
+     "first_us": 144024818,
+     "charge": 244706,
+     "blob_candidates": 1,
+     "finish_us": 40229106,
+     "result": "evicted",
+     "evicted_us": 101000000
+    },
+    "59caf1e7fb38e1d75131c4a66f0e97dc": {
+     "cost_us": 84159,
+     "first_us": 221203683,
+     "charge": 600662,
+     "blob_candidates": 1,
+     "finish_us": 40254527,
+     "result": "evicted",
+     "evicted_us": 101000000
+    },
+    "2f908f1f72e429960ef1a0a99e1f4806": {
+     "cost_us": 82730,
+     "first_us": 225678171,
+     "charge": 68584,
+     "blob_candidates": 1,
+     "finish_us": 40311836,
+     "result": "evicted",
+     "evicted_us": 102000000
+    },
+    "feb7fa2b4be9247bcc3d22713b837d87": {
+     "cost_us": 81913,
+     "first_us": 225939100,
+     "charge": 81714,
+     "blob_candidates": 1,
+     "finish_us": 40336440,
+     "result": "evicted",
+     "evicted_us": 102000000
+    },
+    "c8d976c4efe58cb32942472fcacfa915": {
+     "cost_us": 74755,
+     "first_us": 163021645,
+     "charge": 81100,
+     "blob_candidates": 1,
+     "finish_us": 40386591,
+     "result": "evicted",
+     "evicted_us": 102000000
+    },
+    "22231af78f01de9fefebe0334c380e4f": {
+     "cost_us": 74132,
+     "first_us": 146282434,
+     "charge": 84718,
+     "blob_candidates": 1,
+     "finish_us": 40410572,
+     "result": "evicted",
+     "evicted_us": 102000000
+    },
+    "a2d9d3e1372ef706fa89eec1bdd94261": {
+     "cost_us": 72829,
+     "first_us": 201407643,
+     "charge": 281370,
+     "blob_candidates": 1,
+     "finish_us": 40459420,
+     "result": "evicted",
+     "evicted_us": 101000000
+    },
+    "70fd79197e288168899aeff42bf55626": {
+     "cost_us": 71529,
+     "first_us": 147707462,
+     "charge": 71164,
+     "blob_candidates": 1,
+     "finish_us": 40482101,
+     "result": "evicted",
+     "evicted_us": 102000000
+    },
+    "f84ebae801a64b46bedcb5a8b520f8e8": {
+     "cost_us": 71891,
+     "first_us": 202642186,
+     "charge": 167886,
+     "blob_candidates": 1,
+     "finish_us": 40531311,
+     "result": "evicted",
+     "evicted_us": 101000000
+    },
+    "3021c9413ac7dea338e259e420e404c3": {
+     "cost_us": 70486,
+     "first_us": 148698492,
+     "charge": 76796,
+     "blob_candidates": 1,
+     "finish_us": 40552587,
+     "result": "evicted",
+     "evicted_us": 101000000
+    },
+    "4d6079e7d559887c3a24ab3e79f24425": {
+     "cost_us": 70503,
+     "first_us": 150634004,
+     "charge": 78968,
+     "blob_candidates": 1,
+     "finish_us": 40601814,
+     "result": "evicted",
+     "evicted_us": 102000000
+    },
+    "f59bdefb93b610d9739a1202e895dc56": {
+     "cost_us": 252766,
+     "first_us": 289528519,
+     "charge": 79992,
+     "blob_candidates": 1,
+     "finish_us": 40805353,
+     "result": "evicted",
+     "evicted_us": 104000000
+    }
+   }
+  },
+  {
+   "speed_factor": 2,
+   "trim_interval": 1,
+   "mib": 48,
+   "policy": "selective",
+   "peak_charge": 17807390,
+   "worker_finish_s": 81.610706,
+   "ready": {
+    "100": 5,
+    "500": 5,
+    "1000": 5
+   },
+   "counts": {
+    "ready": 24,
+    "evicted": 64
+   },
+   "covered_us": 8595015,
+   "detail": {
+    "1b1a66a9f74087d3e80be848d64cb94e": {
+     "cost_us": 1233000,
+     "first_us": 6782326,
+     "charge": 67816,
+     "blob_candidates": 1,
+     "finish_us": 2466000,
+     "result": "ready"
+    },
+    "c3a81f115847014a15ad078cba0bdd21": {
+     "cost_us": 862000,
+     "first_us": 94618603,
+     "charge": 69532,
+     "blob_candidates": 1,
+     "finish_us": 1724000,
+     "result": "ready"
+    },
+    "1d041f675dc331287ba34e3b122bd6b7": {
+     "cost_us": 369000,
+     "first_us": 93953026,
+     "charge": 78120,
+     "blob_candidates": 1,
+     "finish_us": 2462000,
+     "result": "ready"
+    },
+    "b7ccb1849d9d080e5071358212708cb1": {
+     "cost_us": 260000,
+     "first_us": 94804806,
+     "charge": 102774,
+     "blob_candidates": 1,
+     "finish_us": 2982000,
+     "result": "ready"
+    },
+    "33558f4d48c8f3fc889b444bd2827bae": {
+     "cost_us": 218000,
+     "first_us": 95185245,
+     "charge": 100922,
+     "blob_candidates": 1,
+     "finish_us": 2902000,
+     "result": "ready"
+    },
+    "47118dfb824a6e0672550378067aa5cf": {
+     "cost_us": 138000,
+     "first_us": 94475368,
+     "charge": 161238,
+     "blob_candidates": 1,
+     "finish_us": 3178000,
+     "result": "ready"
+    },
+    "d880800f6f9d84ce705397ce6d950208": {
+     "cost_us": 95000,
+     "first_us": 94993542,
+     "charge": 124838,
+     "blob_candidates": 1,
+     "finish_us": 3172000,
+     "result": "ready"
+    },
+    "9019ad9d902192d0ef01df0aa4c09c92": {
+     "cost_us": 88000,
+     "first_us": 94883429,
+     "charge": 135930,
+     "blob_candidates": 1,
+     "finish_us": 3348000,
+     "result": "ready"
+    },
+    "d1691cc0c4740cc134fb524dda370f89": {
+     "cost_us": 80000,
+     "first_us": 94644118,
+     "charge": 130046,
+     "blob_candidates": 1,
+     "finish_us": 3338000,
+     "result": "ready"
+    },
+    "db420f8c38972560b68919ced089fdbf": {
+     "cost_us": 80000,
+     "first_us": 94637690,
+     "charge": 519754,
+     "blob_candidates": 1,
+     "finish_us": 3498000,
+     "result": "ready"
+    },
+    "9a9abf421021fa7e1357b208b380e4d2": {
+     "cost_us": 78000,
+     "first_us": 94638551,
+     "charge": 66660,
+     "blob_candidates": 1,
+     "finish_us": 3504000,
+     "result": "ready"
+    },
+    "4cb6add108d16861be59755a103be250": {
+     "cost_us": 73000,
+     "first_us": 95318663,
+     "charge": 91062,
+     "blob_candidates": 1,
+     "finish_us": 3644000,
+     "result": "ready"
+    },
+    "3d8fb572dd89bc09c26801c4b8120902": {
+     "cost_us": 71000,
+     "first_us": 94745311,
+     "charge": 90310,
+     "blob_candidates": 1,
+     "finish_us": 3646000,
+     "result": "ready"
+    },
+    "1ebad450b55fc4fcf4b600f9d456faaf": {
+     "cost_us": 70000,
+     "first_us": 94647710,
+     "charge": 182722,
+     "blob_candidates": 1,
+     "finish_us": 3784000,
+     "result": "ready"
+    },
+    "4e9c1e3a2cd5f3e5a8fc1d7a42c36ec6": {
+     "cost_us": 5353000,
+     "first_us": 177092897,
+     "charge": 375942,
+     "blob_candidates": 1,
+     "finish_us": 14352000,
+     "result": "ready"
+    },
+    "881e8773bc9cecc72796a0a226bd3306": {
+     "cost_us": 4036991,
+     "first_us": 115476006,
+     "charge": 79400,
+     "blob_candidates": 1,
+     "finish_us": 11857982,
+     "result": "ready"
+    },
+    "17e385993bdb96b278540d33a390d604": {
+     "cost_us": 3865992,
+     "first_us": 115534266,
+     "charge": 240218,
+     "blob_candidates": 1,
+     "finish_us": 19589966,
+     "result": "ready"
+    },
+    "bbc4af277d1b4adc575c78f2d040699e": {
+     "cost_us": 6951000,
+     "first_us": 233070687,
+     "charge": 618478,
+     "blob_candidates": 1,
+     "finish_us": 28254000,
+     "result": "ready"
+    },
+    "6b695e6e9bf661b09ea530d43f009e9f": {
+     "cost_us": 6758000,
+     "first_us": 233053457,
+     "charge": 599634,
+     "blob_candidates": 1,
+     "finish_us": 33105966,
+     "result": "ready"
+    },
+    "571afc1633efbd4ee99c86a14594bd8f": {
+     "cost_us": 1772397,
+     "first_us": 168531911,
+     "charge": 331602,
+     "blob_candidates": 1,
+     "finish_us": 31798794,
+     "result": "ready"
+    },
+    "991410535ae3e30e4558a1180922f4f0": {
+     "cost_us": 4230000,
+     "first_us": 198552281,
+     "charge": 493338,
+     "blob_candidates": 1,
+     "finish_us": 40258794,
+     "result": "ready"
+    },
+    "ba70488142a9be01693fb77240bfd64a": {
+     "cost_us": 2312064,
+     "first_us": 334691208,
+     "charge": 317438,
+     "blob_candidates": 1,
+     "finish_us": 37730094,
+     "result": "ready"
+    },
+    "61f46b4cf1a4eb961b4ed9899a9c40c5": {
+     "cost_us": 3967000,
+     "first_us": 198533465,
+     "charge": 477550,
+     "blob_candidates": 1,
+     "finish_us": 45664094,
+     "result": "ready"
+    },
+    "afe1bfe108e2e2f0708425181db8282b": {
+     "cost_us": 3499000,
+     "first_us": null,
+     "charge": 355910,
+     "blob_candidates": 1,
+     "finish_us": 47256794,
+     "result": "evicted",
+     "evicted_us": 155000000
+    },
+    "0094aaa5f93ab77a4530978fc6193664": {
+     "cost_us": 3433000,
+     "first_us": null,
+     "charge": 331058,
+     "blob_candidates": 1,
+     "finish_us": 52530094,
+     "result": "evicted",
+     "evicted_us": 154000000
+    },
+    "c7495ed5f65f0cb31f0048d4bc79193d": {
+     "cost_us": 1463535,
+     "first_us": 241171508,
+     "charge": 184438,
+     "blob_candidates": 1,
+     "finish_us": 50183864,
+     "result": "ready"
+    },
+    "047b5f69190073a3cc98f8e903b5d077": {
+     "cost_us": 1359387,
+     "first_us": 242635689,
+     "charge": 177810,
+     "blob_candidates": 1,
+     "finish_us": 52902638,
+     "result": "evicted",
+     "evicted_us": 156000000
+    },
+    "e62aceef55820e66bf62bb929f524d7e": {
+     "cost_us": 2887000,
+     "first_us": null,
+     "charge": 321422,
+     "blob_candidates": 1,
+     "finish_us": 58304094,
+     "result": "evicted",
+     "evicted_us": 153000000
+    },
+    "1a980e41dbe4d02794129b6b825770a1": {
+     "cost_us": 1138622,
+     "first_us": 174923980,
+     "charge": 205590,
+     "blob_candidates": 1,
+     "finish_us": 55179882,
+     "result": "evicted",
+     "evicted_us": 153000000
+    },
+    "37bf9b0f40599d120cfb1e3028812c2d": {
+     "cost_us": 2151000,
+     "first_us": null,
+     "charge": 260266,
+     "blob_candidates": 1,
+     "finish_us": 59481882,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "75e318643b7a07cc5e85806849e477a5": {
+     "cost_us": 1845000,
+     "first_us": null,
+     "charge": 209390,
+     "blob_candidates": 1,
+     "finish_us": 61994094,
+     "result": "evicted",
+     "evicted_us": 151000000
+    },
+    "7e90f399ec57d186f9afb71a15108587": {
+     "cost_us": 1434000,
+     "first_us": null,
+     "charge": 154122,
+     "blob_candidates": 1,
+     "finish_us": 62349882,
+     "result": "evicted",
+     "evicted_us": 151000000
+    },
+    "5c629c2ebc3e09a4b4bf0b17e183f8a3": {
+     "cost_us": 1041000,
+     "first_us": 223572300,
+     "charge": 194422,
+     "blob_candidates": 1,
+     "finish_us": 64076094,
+     "result": "evicted",
+     "evicted_us": 110000000
+    },
+    "9b6aebb1dd2e1e635b420cf9a0677677": {
+     "cost_us": 1036000,
+     "first_us": 108756193,
+     "charge": 296690,
+     "blob_candidates": 1,
+     "finish_us": 64421882,
+     "result": "evicted",
+     "evicted_us": 107000000
+    },
+    "be175d39aceb6b142ae3151632bd9806": {
+     "cost_us": 1023000,
+     "first_us": null,
+     "charge": 211450,
+     "blob_candidates": 1,
+     "finish_us": 66122094,
+     "result": "evicted",
+     "evicted_us": 109000000
+    },
+    "f6463c3d42e4d51121fd0507fbbd669e": {
+     "cost_us": 1214000,
+     "first_us": null,
+     "charge": 218330,
+     "blob_candidates": 1,
+     "finish_us": 66849882,
+     "result": "evicted",
+     "evicted_us": 108000000
+    },
+    "595c687cc9cc724b66616f7206709417": {
+     "cost_us": 328000,
+     "first_us": 161436873,
+     "charge": 329806,
+     "blob_candidates": 1,
+     "finish_us": 66778094,
+     "result": "evicted",
+     "evicted_us": 106000000
+    },
+    "57070b3a3e64aa7b2a986dffdb108eb6": {
+     "cost_us": 303000,
+     "first_us": 195518233,
+     "charge": 263430,
+     "blob_candidates": 1,
+     "finish_us": 67384094,
+     "result": "evicted",
+     "evicted_us": 106000000
+    },
+    "27598939aa835dc9b885a74275407759": {
+     "cost_us": 335000,
+     "first_us": 183908641,
+     "charge": 414046,
+     "blob_candidates": 1,
+     "finish_us": 67519882,
+     "result": "evicted",
+     "evicted_us": 105000000
+    },
+    "d5c1cb544fb17d29761e6a395a4186ee": {
+     "cost_us": 329000,
+     "first_us": 150917563,
+     "charge": 153110,
+     "blob_candidates": 1,
+     "finish_us": 68042094,
+     "result": "evicted",
+     "evicted_us": 106000000
+    },
+    "c3219aa7a1a2ba1706b9cdb809683a44": {
+     "cost_us": 298000,
+     "first_us": 334230393,
+     "charge": 250082,
+     "blob_candidates": 1,
+     "finish_us": 68115882,
+     "result": "evicted",
+     "evicted_us": 105000000
+    },
+    "f612a9f0502d51dc5d58d33045124c33": {
+     "cost_us": 179692,
+     "first_us": 114304568,
+     "charge": 66824,
+     "blob_candidates": 1,
+     "finish_us": 68401478,
+     "result": "evicted",
+     "evicted_us": 105000000
+    },
+    "46c6b6722b1ebb157d792d31e272e4af": {
+     "cost_us": 205811,
+     "first_us": 120039710,
+     "charge": 120134,
+     "blob_candidates": 1,
+     "finish_us": 68527504,
+     "result": "evicted",
+     "evicted_us": 104000000
+    },
+    "6a72c689f44a72b8f13691204cc2644f": {
+     "cost_us": 80508,
+     "first_us": 114121646,
+     "charge": 219990,
+     "blob_candidates": 1,
+     "finish_us": 68562494,
+     "result": "evicted",
+     "evicted_us": 101000000
+    },
+    "182f7b6b8d87d16842da503847eda3c1": {
+     "cost_us": 76811,
+     "first_us": 119861228,
+     "charge": 200514,
+     "blob_candidates": 1,
+     "finish_us": 68681126,
+     "result": "evicted",
+     "evicted_us": 101000000
+    },
+    "ace514e2202bdf2ba956c9748bbafd97": {
+     "cost_us": 75493,
+     "first_us": 138127314,
+     "charge": 221646,
+     "blob_candidates": 1,
+     "finish_us": 68713480,
+     "result": "evicted",
+     "evicted_us": 101000000
+    },
+    "3ff93c5ef641d71fbd122579ccbe430f": {
+     "cost_us": 917936,
+     "first_us": 168533651,
+     "charge": 206682,
+     "blob_candidates": 1,
+     "finish_us": 70516998,
+     "result": "evicted",
+     "evicted_us": 154000000
+    },
+    "bb3c3d8f861a250ce48e5767da81105f": {
+     "cost_us": 928178,
+     "first_us": 176062699,
+     "charge": 205670,
+     "blob_candidates": 1,
+     "finish_us": 70569836,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "8e7697a2d266da47cccd04c250bcb50c": {
+     "cost_us": 841532,
+     "first_us": 171618246,
+     "charge": 219142,
+     "blob_candidates": 1,
+     "finish_us": 72200062,
+     "result": "evicted",
+     "evicted_us": 151000000
+    },
+    "d7727f730b1b88bc798160d0f4082146": {
+     "cost_us": 836179,
+     "first_us": 173916306,
+     "charge": 190802,
+     "blob_candidates": 1,
+     "finish_us": 72242194,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "1acc3a33218b197815d0dc7dafef6068": {
+     "cost_us": 783095,
+     "first_us": 239141757,
+     "charge": 191058,
+     "blob_candidates": 1,
+     "finish_us": 73766252,
+     "result": "evicted",
+     "evicted_us": 151000000
+    },
+    "d00da124d6011e755404d20d998767c8": {
+     "cost_us": 734925,
+     "first_us": 172471874,
+     "charge": 222458,
+     "blob_candidates": 1,
+     "finish_us": 73712044,
+     "result": "evicted",
+     "evicted_us": 112000000
+    },
+    "c60575b77cefcd02505e31d82a5c2b14": {
+     "cost_us": 690893,
+     "first_us": 236975225,
+     "charge": 191006,
+     "blob_candidates": 1,
+     "finish_us": 75093830,
+     "result": "evicted",
+     "evicted_us": 151000000
+    },
+    "fe0061d372e529a29b27ca545ffbc71c": {
+     "cost_us": 671263,
+     "first_us": 276000907,
+     "charge": 141790,
+     "blob_candidates": 1,
+     "finish_us": 75108778,
+     "result": "evicted",
+     "evicted_us": 111000000
+    },
+    "2e0f64555d985e898882f4985f136898": {
+     "cost_us": 599952,
+     "first_us": 221192106,
+     "charge": 228866,
+     "blob_candidates": 1,
+     "finish_us": 76293734,
+     "result": "evicted",
+     "evicted_us": 109000000
+    },
+    "9db879e98b2f97ab76dfacbea9d55edd": {
+     "cost_us": 562029,
+     "first_us": 221192248,
+     "charge": 349070,
+     "blob_candidates": 1,
+     "finish_us": 76232836,
+     "result": "evicted",
+     "evicted_us": 107000000
+    },
+    "56477066bcc3be6e6239bc19190458ba": {
+     "cost_us": 541108,
+     "first_us": 230160942,
+     "charge": 134446,
+     "blob_candidates": 1,
+     "finish_us": 77315052,
+     "result": "evicted",
+     "evicted_us": 108000000
+    },
+    "d75afe976fc747be6d0f0291d5d1aa71": {
+     "cost_us": 518856,
+     "first_us": 174925990,
+     "charge": 82256,
+     "blob_candidates": 1,
+     "finish_us": 77331446,
+     "result": "evicted",
+     "evicted_us": 107000000
+    },
+    "c789f2a76ab88ad5ce55462eee5fb7fb": {
+     "cost_us": 263191,
+     "first_us": 232955258,
+     "charge": 144138,
+     "blob_candidates": 1,
+     "finish_us": 77841434,
+     "result": "evicted",
+     "evicted_us": 106000000
+    },
+    "0b8165cb15e7acf45ca1815a12f5bf2a": {
+     "cost_us": 298208,
+     "first_us": 174960782,
+     "charge": 92946,
+     "blob_candidates": 1,
+     "finish_us": 77927862,
+     "result": "evicted",
+     "evicted_us": 105000000
+    },
+    "523d2cba049008930d4e8b557abf65fb": {
+     "cost_us": 280937,
+     "first_us": 161571952,
+     "charge": 74320,
+     "blob_candidates": 1,
+     "finish_us": 78403308,
+     "result": "evicted",
+     "evicted_us": 105000000
+    },
+    "9411e7c8d624cef368fc0d4e7db3d97d": {
+     "cost_us": 245211,
+     "first_us": 208239565,
+     "charge": 74932,
+     "blob_candidates": 1,
+     "finish_us": 78418284,
+     "result": "evicted",
+     "evicted_us": 104000000
+    },
+    "373284f9766e7ca3364d9ff1b9490d83": {
+     "cost_us": 122699,
+     "first_us": 204386674,
+     "charge": 130346,
+     "blob_candidates": 1,
+     "finish_us": 78648706,
+     "result": "evicted",
+     "evicted_us": 104000000
+    },
+    "dfe1cc8360db77cb1721bf4d7803d3dd": {
+     "cost_us": 121478,
+     "first_us": 221186168,
+     "charge": 193678,
+     "blob_candidates": 1,
+     "finish_us": 78661240,
+     "result": "evicted",
+     "evicted_us": 104000000
+    },
+    "ef32bc59ee49b297bb4bb585d94168f8": {
+     "cost_us": 223451,
+     "first_us": 246134892,
+     "charge": 510662,
+     "blob_candidates": 1,
+     "finish_us": 79095608,
+     "result": "evicted",
+     "evicted_us": 103000000
+    },
+    "5d5f280b1ed1c8b105e3c94ec3f9ae3c": {
+     "cost_us": 160914,
+     "first_us": 163219065,
+     "charge": 88914,
+     "blob_candidates": 1,
+     "finish_us": 78983068,
+     "result": "evicted",
+     "evicted_us": 104000000
+    },
+    "00ed8c034c987e03618ed0f62902b166": {
+     "cost_us": 110001,
+     "first_us": 226236607,
+     "charge": 189418,
+     "blob_candidates": 1,
+     "finish_us": 79203070,
+     "result": "evicted",
+     "evicted_us": 104000000
+    },
+    "f4f877b89e4596c7514ef0ca9d679378": {
+     "cost_us": 105691,
+     "first_us": 232946943,
+     "charge": 213482,
+     "blob_candidates": 1,
+     "finish_us": 79306990,
+     "result": "evicted",
+     "evicted_us": 103000000
+    },
+    "f9f69d94701fb18c944853a3741951e9": {
+     "cost_us": 186546,
+     "first_us": 175444947,
+     "charge": 82256,
+     "blob_candidates": 1,
+     "finish_us": 79576162,
+     "result": "evicted",
+     "evicted_us": 103000000
+    },
+    "c8b2eb7e8bc0d609f84fe975e2aa6ace": {
+     "cost_us": 118907,
+     "first_us": 229277897,
+     "charge": 72784,
+     "blob_candidates": 1,
+     "finish_us": 79544804,
+     "result": "evicted",
+     "evicted_us": 103000000
+    },
+    "d1d9b4a424537c79d29101df0b52b967": {
+     "cost_us": 157238,
+     "first_us": 203333603,
+     "charge": 97222,
+     "blob_candidates": 1,
+     "finish_us": 79859280,
+     "result": "evicted",
+     "evicted_us": 103000000
+    },
+    "413d6415f95e1e8ca2a4aa2250eaabb9": {
+     "cost_us": 143592,
+     "first_us": 216629327,
+     "charge": 70156,
+     "blob_candidates": 1,
+     "finish_us": 79863346,
+     "result": "evicted",
+     "evicted_us": 103000000
+    },
+    "57e651b4f78b9494dc265300bf042647": {
+     "cost_us": 128539,
+     "first_us": 147712690,
+     "charge": 69596,
+     "blob_candidates": 1,
+     "finish_us": 80116358,
+     "result": "evicted",
+     "evicted_us": 103000000
+    },
+    "fb6230be7333defd472b6468c62b06db": {
+     "cost_us": 120539,
+     "first_us": 216773339,
+     "charge": 70892,
+     "blob_candidates": 1,
+     "finish_us": 80104424,
+     "result": "evicted",
+     "evicted_us": 103000000
+    },
+    "73792e0f1295f8a3dd936917e981e51b": {
+     "cost_us": 118156,
+     "first_us": 246359637,
+     "charge": 530694,
+     "blob_candidates": 1,
+     "finish_us": 80340736,
+     "result": "evicted",
+     "evicted_us": 102000000
+    },
+    "2969a8a756d839cbe55916e1ecc9d607": {
+     "cost_us": 85845,
+     "first_us": 224852195,
+     "charge": 72060,
+     "blob_candidates": 1,
+     "finish_us": 80288048,
+     "result": "evicted",
+     "evicted_us": 102000000
+    },
+    "246aa418d1ae9613c520df59eeb8d4d7": {
+     "cost_us": 85082,
+     "first_us": 144024818,
+     "charge": 244706,
+     "blob_candidates": 1,
+     "finish_us": 80458212,
+     "result": "evicted",
+     "evicted_us": 101000000
+    },
+    "59caf1e7fb38e1d75131c4a66f0e97dc": {
+     "cost_us": 84159,
+     "first_us": 221203683,
+     "charge": 600662,
+     "blob_candidates": 1,
+     "finish_us": 80509054,
+     "result": "evicted",
+     "evicted_us": 101000000
+    },
+    "2f908f1f72e429960ef1a0a99e1f4806": {
+     "cost_us": 82730,
+     "first_us": 225678171,
+     "charge": 68584,
+     "blob_candidates": 1,
+     "finish_us": 80623672,
+     "result": "evicted",
+     "evicted_us": 102000000
+    },
+    "feb7fa2b4be9247bcc3d22713b837d87": {
+     "cost_us": 81913,
+     "first_us": 225939100,
+     "charge": 81714,
+     "blob_candidates": 1,
+     "finish_us": 80672880,
+     "result": "evicted",
+     "evicted_us": 102000000
+    },
+    "c8d976c4efe58cb32942472fcacfa915": {
+     "cost_us": 74755,
+     "first_us": 163021645,
+     "charge": 81100,
+     "blob_candidates": 1,
+     "finish_us": 80773182,
+     "result": "evicted",
+     "evicted_us": 102000000
+    },
+    "22231af78f01de9fefebe0334c380e4f": {
+     "cost_us": 74132,
+     "first_us": 146282434,
+     "charge": 84718,
+     "blob_candidates": 1,
+     "finish_us": 80821144,
+     "result": "evicted",
+     "evicted_us": 102000000
+    },
+    "a2d9d3e1372ef706fa89eec1bdd94261": {
+     "cost_us": 72829,
+     "first_us": 201407643,
+     "charge": 281370,
+     "blob_candidates": 1,
+     "finish_us": 80918840,
+     "result": "evicted",
+     "evicted_us": 101000000
+    },
+    "70fd79197e288168899aeff42bf55626": {
+     "cost_us": 71529,
+     "first_us": 147707462,
+     "charge": 71164,
+     "blob_candidates": 1,
+     "finish_us": 80964202,
+     "result": "evicted",
+     "evicted_us": 102000000
+    },
+    "f84ebae801a64b46bedcb5a8b520f8e8": {
+     "cost_us": 71891,
+     "first_us": 202642186,
+     "charge": 167886,
+     "blob_candidates": 1,
+     "finish_us": 81062622,
+     "result": "evicted",
+     "evicted_us": 101000000
+    },
+    "3021c9413ac7dea338e259e420e404c3": {
+     "cost_us": 70486,
+     "first_us": 148698492,
+     "charge": 76796,
+     "blob_candidates": 1,
+     "finish_us": 81105174,
+     "result": "evicted",
+     "evicted_us": 101000000
+    },
+    "4d6079e7d559887c3a24ab3e79f24425": {
+     "cost_us": 70503,
+     "first_us": 150634004,
+     "charge": 78968,
+     "blob_candidates": 1,
+     "finish_us": 81203628,
+     "result": "evicted",
+     "evicted_us": 102000000
+    },
+    "f59bdefb93b610d9739a1202e895dc56": {
+     "cost_us": 252766,
+     "first_us": 289528519,
+     "charge": 79992,
+     "blob_candidates": 1,
+     "finish_us": 81610706,
+     "result": "evicted",
+     "evicted_us": 104000000
+    }
+   }
+  },
+  {
+   "speed_factor": 1,
+   "trim_interval": 2,
+   "mib": 48,
+   "policy": "selective",
+   "peak_charge": 17807390,
+   "worker_finish_s": 40.805353,
+   "ready": {
+    "100": 6,
+    "500": 6,
+    "1000": 6
+   },
+   "counts": {
+    "ready": 26,
+    "evicted": 62
+   },
+   "covered_us": 9970383,
+   "detail": {
+    "1b1a66a9f74087d3e80be848d64cb94e": {
+     "cost_us": 1233000,
+     "first_us": 6782326,
+     "charge": 67816,
+     "blob_candidates": 1,
+     "finish_us": 1233000,
+     "result": "ready"
+    },
+    "c3a81f115847014a15ad078cba0bdd21": {
+     "cost_us": 862000,
+     "first_us": 94618603,
+     "charge": 69532,
+     "blob_candidates": 1,
+     "finish_us": 862000,
+     "result": "ready"
+    },
+    "1d041f675dc331287ba34e3b122bd6b7": {
+     "cost_us": 369000,
+     "first_us": 93953026,
+     "charge": 78120,
+     "blob_candidates": 1,
+     "finish_us": 1231000,
+     "result": "ready"
+    },
+    "b7ccb1849d9d080e5071358212708cb1": {
+     "cost_us": 260000,
+     "first_us": 94804806,
+     "charge": 102774,
+     "blob_candidates": 1,
+     "finish_us": 1491000,
+     "result": "ready"
+    },
+    "33558f4d48c8f3fc889b444bd2827bae": {
+     "cost_us": 218000,
+     "first_us": 95185245,
+     "charge": 100922,
+     "blob_candidates": 1,
+     "finish_us": 1451000,
+     "result": "ready"
+    },
+    "47118dfb824a6e0672550378067aa5cf": {
+     "cost_us": 138000,
+     "first_us": 94475368,
+     "charge": 161238,
+     "blob_candidates": 1,
+     "finish_us": 1589000,
+     "result": "ready"
+    },
+    "d880800f6f9d84ce705397ce6d950208": {
+     "cost_us": 95000,
+     "first_us": 94993542,
+     "charge": 124838,
+     "blob_candidates": 1,
+     "finish_us": 1586000,
+     "result": "ready"
+    },
+    "9019ad9d902192d0ef01df0aa4c09c92": {
+     "cost_us": 88000,
+     "first_us": 94883429,
+     "charge": 135930,
+     "blob_candidates": 1,
+     "finish_us": 1674000,
+     "result": "ready"
+    },
+    "d1691cc0c4740cc134fb524dda370f89": {
+     "cost_us": 80000,
+     "first_us": 94644118,
+     "charge": 130046,
+     "blob_candidates": 1,
+     "finish_us": 1669000,
+     "result": "ready"
+    },
+    "db420f8c38972560b68919ced089fdbf": {
+     "cost_us": 80000,
+     "first_us": 94637690,
+     "charge": 519754,
+     "blob_candidates": 1,
+     "finish_us": 1749000,
+     "result": "ready"
+    },
+    "9a9abf421021fa7e1357b208b380e4d2": {
+     "cost_us": 78000,
+     "first_us": 94638551,
+     "charge": 66660,
+     "blob_candidates": 1,
+     "finish_us": 1752000,
+     "result": "ready"
+    },
+    "4cb6add108d16861be59755a103be250": {
+     "cost_us": 73000,
+     "first_us": 95318663,
+     "charge": 91062,
+     "blob_candidates": 1,
+     "finish_us": 1822000,
+     "result": "ready"
+    },
+    "3d8fb572dd89bc09c26801c4b8120902": {
+     "cost_us": 71000,
+     "first_us": 94745311,
+     "charge": 90310,
+     "blob_candidates": 1,
+     "finish_us": 1823000,
+     "result": "ready"
+    },
+    "1ebad450b55fc4fcf4b600f9d456faaf": {
+     "cost_us": 70000,
+     "first_us": 94647710,
+     "charge": 182722,
+     "blob_candidates": 1,
+     "finish_us": 1892000,
+     "result": "ready"
+    },
+    "4e9c1e3a2cd5f3e5a8fc1d7a42c36ec6": {
+     "cost_us": 5353000,
+     "first_us": 177092897,
+     "charge": 375942,
+     "blob_candidates": 1,
+     "finish_us": 7176000,
+     "result": "ready"
+    },
+    "881e8773bc9cecc72796a0a226bd3306": {
+     "cost_us": 4036991,
+     "first_us": 115476006,
+     "charge": 79400,
+     "blob_candidates": 1,
+     "finish_us": 5928991,
+     "result": "ready"
+    },
+    "17e385993bdb96b278540d33a390d604": {
+     "cost_us": 3865992,
+     "first_us": 115534266,
+     "charge": 240218,
+     "blob_candidates": 1,
+     "finish_us": 9794983,
+     "result": "ready"
+    },
+    "bbc4af277d1b4adc575c78f2d040699e": {
+     "cost_us": 6951000,
+     "first_us": 233070687,
+     "charge": 618478,
+     "blob_candidates": 1,
+     "finish_us": 14127000,
+     "result": "ready"
+    },
+    "6b695e6e9bf661b09ea530d43f009e9f": {
+     "cost_us": 6758000,
+     "first_us": 233053457,
+     "charge": 599634,
+     "blob_candidates": 1,
+     "finish_us": 16552983,
+     "result": "ready"
+    },
+    "571afc1633efbd4ee99c86a14594bd8f": {
+     "cost_us": 1772397,
+     "first_us": 168531911,
+     "charge": 331602,
+     "blob_candidates": 1,
+     "finish_us": 15899397,
+     "result": "ready"
+    },
+    "991410535ae3e30e4558a1180922f4f0": {
+     "cost_us": 4230000,
+     "first_us": 198552281,
+     "charge": 493338,
+     "blob_candidates": 1,
+     "finish_us": 20129397,
+     "result": "ready"
+    },
+    "ba70488142a9be01693fb77240bfd64a": {
+     "cost_us": 2312064,
+     "first_us": 334691208,
+     "charge": 317438,
+     "blob_candidates": 1,
+     "finish_us": 18865047,
+     "result": "ready"
+    },
+    "61f46b4cf1a4eb961b4ed9899a9c40c5": {
+     "cost_us": 3967000,
+     "first_us": 198533465,
+     "charge": 477550,
+     "blob_candidates": 1,
+     "finish_us": 22832047,
+     "result": "ready"
+    },
+    "afe1bfe108e2e2f0708425181db8282b": {
+     "cost_us": 3499000,
+     "first_us": null,
+     "charge": 355910,
+     "blob_candidates": 1,
+     "finish_us": 23628397,
+     "result": "evicted",
+     "evicted_us": 160000000
+    },
+    "0094aaa5f93ab77a4530978fc6193664": {
+     "cost_us": 3433000,
+     "first_us": null,
+     "charge": 331058,
+     "blob_candidates": 1,
+     "finish_us": 26265047,
+     "result": "evicted",
+     "evicted_us": 158000000
+    },
+    "c7495ed5f65f0cb31f0048d4bc79193d": {
+     "cost_us": 1463535,
+     "first_us": 241171508,
+     "charge": 184438,
+     "blob_candidates": 1,
+     "finish_us": 25091932,
+     "result": "ready"
+    },
+    "047b5f69190073a3cc98f8e903b5d077": {
+     "cost_us": 1359387,
+     "first_us": 242635689,
+     "charge": 177810,
+     "blob_candidates": 1,
+     "finish_us": 26451319,
+     "result": "ready"
+    },
+    "e62aceef55820e66bf62bb929f524d7e": {
+     "cost_us": 2887000,
+     "first_us": null,
+     "charge": 321422,
+     "blob_candidates": 1,
+     "finish_us": 29152047,
+     "result": "evicted",
+     "evicted_us": 156000000
+    },
+    "1a980e41dbe4d02794129b6b825770a1": {
+     "cost_us": 1138622,
+     "first_us": 174923980,
+     "charge": 205590,
+     "blob_candidates": 1,
+     "finish_us": 27589941,
+     "result": "evicted",
+     "evicted_us": 156000000
+    },
+    "37bf9b0f40599d120cfb1e3028812c2d": {
+     "cost_us": 2151000,
+     "first_us": null,
+     "charge": 260266,
+     "blob_candidates": 1,
+     "finish_us": 29740941,
+     "result": "evicted",
+     "evicted_us": 154000000
+    },
+    "75e318643b7a07cc5e85806849e477a5": {
+     "cost_us": 1845000,
+     "first_us": null,
+     "charge": 209390,
+     "blob_candidates": 1,
+     "finish_us": 30997047,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "7e90f399ec57d186f9afb71a15108587": {
+     "cost_us": 1434000,
+     "first_us": null,
+     "charge": 154122,
+     "blob_candidates": 1,
+     "finish_us": 31174941,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "5c629c2ebc3e09a4b4bf0b17e183f8a3": {
+     "cost_us": 1041000,
+     "first_us": 223572300,
+     "charge": 194422,
+     "blob_candidates": 1,
+     "finish_us": 32038047,
+     "result": "evicted",
+     "evicted_us": 122000000
+    },
+    "9b6aebb1dd2e1e635b420cf9a0677677": {
+     "cost_us": 1036000,
+     "first_us": 108756193,
+     "charge": 296690,
+     "blob_candidates": 1,
+     "finish_us": 32210941,
+     "result": "ready"
+    },
+    "be175d39aceb6b142ae3151632bd9806": {
+     "cost_us": 1023000,
+     "first_us": null,
+     "charge": 211450,
+     "blob_candidates": 1,
+     "finish_us": 33061047,
+     "result": "evicted",
+     "evicted_us": 120000000
+    },
+    "f6463c3d42e4d51121fd0507fbbd669e": {
+     "cost_us": 1214000,
+     "first_us": null,
+     "charge": 218330,
+     "blob_candidates": 1,
+     "finish_us": 33424941,
+     "result": "evicted",
+     "evicted_us": 116000000
+    },
+    "595c687cc9cc724b66616f7206709417": {
+     "cost_us": 328000,
+     "first_us": 161436873,
+     "charge": 329806,
+     "blob_candidates": 1,
+     "finish_us": 33389047,
+     "result": "evicted",
+     "evicted_us": 112000000
+    },
+    "57070b3a3e64aa7b2a986dffdb108eb6": {
+     "cost_us": 303000,
+     "first_us": 195518233,
+     "charge": 263430,
+     "blob_candidates": 1,
+     "finish_us": 33692047,
+     "result": "evicted",
+     "evicted_us": 112000000
+    },
+    "27598939aa835dc9b885a74275407759": {
+     "cost_us": 335000,
+     "first_us": 183908641,
+     "charge": 414046,
+     "blob_candidates": 1,
+     "finish_us": 33759941,
+     "result": "evicted",
+     "evicted_us": 110000000
+    },
+    "d5c1cb544fb17d29761e6a395a4186ee": {
+     "cost_us": 329000,
+     "first_us": 150917563,
+     "charge": 153110,
+     "blob_candidates": 1,
+     "finish_us": 34021047,
+     "result": "evicted",
+     "evicted_us": 112000000
+    },
+    "c3219aa7a1a2ba1706b9cdb809683a44": {
+     "cost_us": 298000,
+     "first_us": 334230393,
+     "charge": 250082,
+     "blob_candidates": 1,
+     "finish_us": 34057941,
+     "result": "evicted",
+     "evicted_us": 110000000
+    },
+    "f612a9f0502d51dc5d58d33045124c33": {
+     "cost_us": 179692,
+     "first_us": 114304568,
+     "charge": 66824,
+     "blob_candidates": 1,
+     "finish_us": 34200739,
+     "result": "evicted",
+     "evicted_us": 110000000
+    },
+    "46c6b6722b1ebb157d792d31e272e4af": {
+     "cost_us": 205811,
+     "first_us": 120039710,
+     "charge": 120134,
+     "blob_candidates": 1,
+     "finish_us": 34263752,
+     "result": "evicted",
+     "evicted_us": 108000000
+    },
+    "6a72c689f44a72b8f13691204cc2644f": {
+     "cost_us": 80508,
+     "first_us": 114121646,
+     "charge": 219990,
+     "blob_candidates": 1,
+     "finish_us": 34281247,
+     "result": "evicted",
+     "evicted_us": 102000000
+    },
+    "182f7b6b8d87d16842da503847eda3c1": {
+     "cost_us": 76811,
+     "first_us": 119861228,
+     "charge": 200514,
+     "blob_candidates": 1,
+     "finish_us": 34340563,
+     "result": "evicted",
+     "evicted_us": 102000000
+    },
+    "ace514e2202bdf2ba956c9748bbafd97": {
+     "cost_us": 75493,
+     "first_us": 138127314,
+     "charge": 221646,
+     "blob_candidates": 1,
+     "finish_us": 34356740,
+     "result": "evicted",
+     "evicted_us": 102000000
+    },
+    "3ff93c5ef641d71fbd122579ccbe430f": {
+     "cost_us": 917936,
+     "first_us": 168533651,
+     "charge": 206682,
+     "blob_candidates": 1,
+     "finish_us": 35258499,
+     "result": "evicted",
+     "evicted_us": 158000000
+    },
+    "bb3c3d8f861a250ce48e5767da81105f": {
+     "cost_us": 928178,
+     "first_us": 176062699,
+     "charge": 205670,
+     "blob_candidates": 1,
+     "finish_us": 35284918,
+     "result": "evicted",
+     "evicted_us": 154000000
+    },
+    "8e7697a2d266da47cccd04c250bcb50c": {
+     "cost_us": 841532,
+     "first_us": 171618246,
+     "charge": 219142,
+     "blob_candidates": 1,
+     "finish_us": 36100031,
+     "result": "evicted",
+     "evicted_us": 154000000
+    },
+    "d7727f730b1b88bc798160d0f4082146": {
+     "cost_us": 836179,
+     "first_us": 173916306,
+     "charge": 190802,
+     "blob_candidates": 1,
+     "finish_us": 36121097,
+     "result": "evicted",
+     "evicted_us": 154000000
+    },
+    "1acc3a33218b197815d0dc7dafef6068": {
+     "cost_us": 783095,
+     "first_us": 239141757,
+     "charge": 191058,
+     "blob_candidates": 1,
+     "finish_us": 36883126,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "d00da124d6011e755404d20d998767c8": {
+     "cost_us": 734925,
+     "first_us": 172471874,
+     "charge": 222458,
+     "blob_candidates": 1,
+     "finish_us": 36856022,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "c60575b77cefcd02505e31d82a5c2b14": {
+     "cost_us": 690893,
+     "first_us": 236975225,
+     "charge": 191006,
+     "blob_candidates": 1,
+     "finish_us": 37546915,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "fe0061d372e529a29b27ca545ffbc71c": {
+     "cost_us": 671263,
+     "first_us": 276000907,
+     "charge": 141790,
+     "blob_candidates": 1,
+     "finish_us": 37554389,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "2e0f64555d985e898882f4985f136898": {
+     "cost_us": 599952,
+     "first_us": 221192106,
+     "charge": 228866,
+     "blob_candidates": 1,
+     "finish_us": 38146867,
+     "result": "evicted",
+     "evicted_us": 118000000
+    },
+    "9db879e98b2f97ab76dfacbea9d55edd": {
+     "cost_us": 562029,
+     "first_us": 221192248,
+     "charge": 349070,
+     "blob_candidates": 1,
+     "finish_us": 38116418,
+     "result": "evicted",
+     "evicted_us": 114000000
+    },
+    "56477066bcc3be6e6239bc19190458ba": {
+     "cost_us": 541108,
+     "first_us": 230160942,
+     "charge": 134446,
+     "blob_candidates": 1,
+     "finish_us": 38657526,
+     "result": "evicted",
+     "evicted_us": 114000000
+    },
+    "d75afe976fc747be6d0f0291d5d1aa71": {
+     "cost_us": 518856,
+     "first_us": 174925990,
+     "charge": 82256,
+     "blob_candidates": 1,
+     "finish_us": 38665723,
+     "result": "evicted",
+     "evicted_us": 114000000
+    },
+    "c789f2a76ab88ad5ce55462eee5fb7fb": {
+     "cost_us": 263191,
+     "first_us": 232955258,
+     "charge": 144138,
+     "blob_candidates": 1,
+     "finish_us": 38920717,
+     "result": "evicted",
+     "evicted_us": 112000000
+    },
+    "0b8165cb15e7acf45ca1815a12f5bf2a": {
+     "cost_us": 298208,
+     "first_us": 174960782,
+     "charge": 92946,
+     "blob_candidates": 1,
+     "finish_us": 38963931,
+     "result": "evicted",
+     "evicted_us": 110000000
+    },
+    "523d2cba049008930d4e8b557abf65fb": {
+     "cost_us": 280937,
+     "first_us": 161571952,
+     "charge": 74320,
+     "blob_candidates": 1,
+     "finish_us": 39201654,
+     "result": "evicted",
+     "evicted_us": 110000000
+    },
+    "9411e7c8d624cef368fc0d4e7db3d97d": {
+     "cost_us": 245211,
+     "first_us": 208239565,
+     "charge": 74932,
+     "blob_candidates": 1,
+     "finish_us": 39209142,
+     "result": "evicted",
+     "evicted_us": 108000000
+    },
+    "373284f9766e7ca3364d9ff1b9490d83": {
+     "cost_us": 122699,
+     "first_us": 204386674,
+     "charge": 130346,
+     "blob_candidates": 1,
+     "finish_us": 39324353,
+     "result": "evicted",
+     "evicted_us": 108000000
+    },
+    "dfe1cc8360db77cb1721bf4d7803d3dd": {
+     "cost_us": 121478,
+     "first_us": 221186168,
+     "charge": 193678,
+     "blob_candidates": 1,
+     "finish_us": 39330620,
+     "result": "evicted",
+     "evicted_us": 108000000
+    },
+    "ef32bc59ee49b297bb4bb585d94168f8": {
+     "cost_us": 223451,
+     "first_us": 246134892,
+     "charge": 510662,
+     "blob_candidates": 1,
+     "finish_us": 39547804,
+     "result": "evicted",
+     "evicted_us": 106000000
+    },
+    "5d5f280b1ed1c8b105e3c94ec3f9ae3c": {
+     "cost_us": 160914,
+     "first_us": 163219065,
+     "charge": 88914,
+     "blob_candidates": 1,
+     "finish_us": 39491534,
+     "result": "evicted",
+     "evicted_us": 108000000
+    },
+    "00ed8c034c987e03618ed0f62902b166": {
+     "cost_us": 110001,
+     "first_us": 226236607,
+     "charge": 189418,
+     "blob_candidates": 1,
+     "finish_us": 39601535,
+     "result": "evicted",
+     "evicted_us": 108000000
+    },
+    "f4f877b89e4596c7514ef0ca9d679378": {
+     "cost_us": 105691,
+     "first_us": 232946943,
+     "charge": 213482,
+     "blob_candidates": 1,
+     "finish_us": 39653495,
+     "result": "evicted",
+     "evicted_us": 106000000
+    },
+    "f9f69d94701fb18c944853a3741951e9": {
+     "cost_us": 186546,
+     "first_us": 175444947,
+     "charge": 82256,
+     "blob_candidates": 1,
+     "finish_us": 39788081,
+     "result": "evicted",
+     "evicted_us": 106000000
+    },
+    "c8b2eb7e8bc0d609f84fe975e2aa6ace": {
+     "cost_us": 118907,
+     "first_us": 229277897,
+     "charge": 72784,
+     "blob_candidates": 1,
+     "finish_us": 39772402,
+     "result": "evicted",
+     "evicted_us": 106000000
+    },
+    "d1d9b4a424537c79d29101df0b52b967": {
+     "cost_us": 157238,
+     "first_us": 203333603,
+     "charge": 97222,
+     "blob_candidates": 1,
+     "finish_us": 39929640,
+     "result": "evicted",
+     "evicted_us": 106000000
+    },
+    "413d6415f95e1e8ca2a4aa2250eaabb9": {
+     "cost_us": 143592,
+     "first_us": 216629327,
+     "charge": 70156,
+     "blob_candidates": 1,
+     "finish_us": 39931673,
+     "result": "evicted",
+     "evicted_us": 106000000
+    },
+    "57e651b4f78b9494dc265300bf042647": {
+     "cost_us": 128539,
+     "first_us": 147712690,
+     "charge": 69596,
+     "blob_candidates": 1,
+     "finish_us": 40058179,
+     "result": "evicted",
+     "evicted_us": 106000000
+    },
+    "fb6230be7333defd472b6468c62b06db": {
+     "cost_us": 120539,
+     "first_us": 216773339,
+     "charge": 70892,
+     "blob_candidates": 1,
+     "finish_us": 40052212,
+     "result": "evicted",
+     "evicted_us": 106000000
+    },
+    "73792e0f1295f8a3dd936917e981e51b": {
+     "cost_us": 118156,
+     "first_us": 246359637,
+     "charge": 530694,
+     "blob_candidates": 1,
+     "finish_us": 40170368,
+     "result": "evicted",
+     "evicted_us": 104000000
+    },
+    "2969a8a756d839cbe55916e1ecc9d607": {
+     "cost_us": 85845,
+     "first_us": 224852195,
+     "charge": 72060,
+     "blob_candidates": 1,
+     "finish_us": 40144024,
+     "result": "evicted",
+     "evicted_us": 104000000
+    },
+    "246aa418d1ae9613c520df59eeb8d4d7": {
+     "cost_us": 85082,
+     "first_us": 144024818,
+     "charge": 244706,
+     "blob_candidates": 1,
+     "finish_us": 40229106,
+     "result": "evicted",
+     "evicted_us": 102000000
+    },
+    "59caf1e7fb38e1d75131c4a66f0e97dc": {
+     "cost_us": 84159,
+     "first_us": 221203683,
+     "charge": 600662,
+     "blob_candidates": 1,
+     "finish_us": 40254527,
+     "result": "evicted",
+     "evicted_us": 102000000
+    },
+    "2f908f1f72e429960ef1a0a99e1f4806": {
+     "cost_us": 82730,
+     "first_us": 225678171,
+     "charge": 68584,
+     "blob_candidates": 1,
+     "finish_us": 40311836,
+     "result": "evicted",
+     "evicted_us": 104000000
+    },
+    "feb7fa2b4be9247bcc3d22713b837d87": {
+     "cost_us": 81913,
+     "first_us": 225939100,
+     "charge": 81714,
+     "blob_candidates": 1,
+     "finish_us": 40336440,
+     "result": "evicted",
+     "evicted_us": 104000000
+    },
+    "c8d976c4efe58cb32942472fcacfa915": {
+     "cost_us": 74755,
+     "first_us": 163021645,
+     "charge": 81100,
+     "blob_candidates": 1,
+     "finish_us": 40386591,
+     "result": "evicted",
+     "evicted_us": 104000000
+    },
+    "22231af78f01de9fefebe0334c380e4f": {
+     "cost_us": 74132,
+     "first_us": 146282434,
+     "charge": 84718,
+     "blob_candidates": 1,
+     "finish_us": 40410572,
+     "result": "evicted",
+     "evicted_us": 104000000
+    },
+    "a2d9d3e1372ef706fa89eec1bdd94261": {
+     "cost_us": 72829,
+     "first_us": 201407643,
+     "charge": 281370,
+     "blob_candidates": 1,
+     "finish_us": 40459420,
+     "result": "evicted",
+     "evicted_us": 102000000
+    },
+    "70fd79197e288168899aeff42bf55626": {
+     "cost_us": 71529,
+     "first_us": 147707462,
+     "charge": 71164,
+     "blob_candidates": 1,
+     "finish_us": 40482101,
+     "result": "evicted",
+     "evicted_us": 104000000
+    },
+    "f84ebae801a64b46bedcb5a8b520f8e8": {
+     "cost_us": 71891,
+     "first_us": 202642186,
+     "charge": 167886,
+     "blob_candidates": 1,
+     "finish_us": 40531311,
+     "result": "evicted",
+     "evicted_us": 102000000
+    },
+    "3021c9413ac7dea338e259e420e404c3": {
+     "cost_us": 70486,
+     "first_us": 148698492,
+     "charge": 76796,
+     "blob_candidates": 1,
+     "finish_us": 40552587,
+     "result": "evicted",
+     "evicted_us": 102000000
+    },
+    "4d6079e7d559887c3a24ab3e79f24425": {
+     "cost_us": 70503,
+     "first_us": 150634004,
+     "charge": 78968,
+     "blob_candidates": 1,
+     "finish_us": 40601814,
+     "result": "evicted",
+     "evicted_us": 104000000
+    },
+    "f59bdefb93b610d9739a1202e895dc56": {
+     "cost_us": 252766,
+     "first_us": 289528519,
+     "charge": 79992,
+     "blob_candidates": 1,
+     "finish_us": 40805353,
+     "result": "evicted",
+     "evicted_us": 108000000
+    }
+   }
+  },
+  {
+   "speed_factor": 1,
+   "trim_interval": 1,
+   "mib": 48,
+   "policy": "bytes",
+   "peak_charge": 17807390,
+   "worker_finish_s": 40.805353,
+   "ready": {
+    "100": 21,
+    "500": 18,
+    "1000": 7
+   },
+   "counts": {
+    "ready": 44,
+    "unused": 8,
+    "evicted": 36
+   },
+   "covered_us": 17873228,
+   "detail": {
+    "1b1a66a9f74087d3e80be848d64cb94e": {
+     "cost_us": 1233000,
+     "first_us": 6782326,
+     "charge": 67816,
+     "blob_candidates": 1,
+     "finish_us": 1233000,
+     "result": "ready"
+    },
+    "c3a81f115847014a15ad078cba0bdd21": {
+     "cost_us": 862000,
+     "first_us": 94618603,
+     "charge": 69532,
+     "blob_candidates": 1,
+     "finish_us": 862000,
+     "result": "ready"
+    },
+    "1d041f675dc331287ba34e3b122bd6b7": {
+     "cost_us": 369000,
+     "first_us": 93953026,
+     "charge": 78120,
+     "blob_candidates": 1,
+     "finish_us": 1231000,
+     "result": "ready"
+    },
+    "b7ccb1849d9d080e5071358212708cb1": {
+     "cost_us": 260000,
+     "first_us": 94804806,
+     "charge": 102774,
+     "blob_candidates": 1,
+     "finish_us": 1491000,
+     "result": "ready"
+    },
+    "33558f4d48c8f3fc889b444bd2827bae": {
+     "cost_us": 218000,
+     "first_us": 95185245,
+     "charge": 100922,
+     "blob_candidates": 1,
+     "finish_us": 1451000,
+     "result": "ready"
+    },
+    "47118dfb824a6e0672550378067aa5cf": {
+     "cost_us": 138000,
+     "first_us": 94475368,
+     "charge": 161238,
+     "blob_candidates": 1,
+     "finish_us": 1589000,
+     "result": "ready"
+    },
+    "d880800f6f9d84ce705397ce6d950208": {
+     "cost_us": 95000,
+     "first_us": 94993542,
+     "charge": 124838,
+     "blob_candidates": 1,
+     "finish_us": 1586000,
+     "result": "ready"
+    },
+    "9019ad9d902192d0ef01df0aa4c09c92": {
+     "cost_us": 88000,
+     "first_us": 94883429,
+     "charge": 135930,
+     "blob_candidates": 1,
+     "finish_us": 1674000,
+     "result": "ready"
+    },
+    "d1691cc0c4740cc134fb524dda370f89": {
+     "cost_us": 80000,
+     "first_us": 94644118,
+     "charge": 130046,
+     "blob_candidates": 1,
+     "finish_us": 1669000,
+     "result": "ready"
+    },
+    "db420f8c38972560b68919ced089fdbf": {
+     "cost_us": 80000,
+     "first_us": 94637690,
+     "charge": 519754,
+     "blob_candidates": 1,
+     "finish_us": 1749000,
+     "result": "ready"
+    },
+    "9a9abf421021fa7e1357b208b380e4d2": {
+     "cost_us": 78000,
+     "first_us": 94638551,
+     "charge": 66660,
+     "blob_candidates": 1,
+     "finish_us": 1752000,
+     "result": "ready"
+    },
+    "4cb6add108d16861be59755a103be250": {
+     "cost_us": 73000,
+     "first_us": 95318663,
+     "charge": 91062,
+     "blob_candidates": 1,
+     "finish_us": 1822000,
+     "result": "ready"
+    },
+    "3d8fb572dd89bc09c26801c4b8120902": {
+     "cost_us": 71000,
+     "first_us": 94745311,
+     "charge": 90310,
+     "blob_candidates": 1,
+     "finish_us": 1823000,
+     "result": "ready"
+    },
+    "1ebad450b55fc4fcf4b600f9d456faaf": {
+     "cost_us": 70000,
+     "first_us": 94647710,
+     "charge": 182722,
+     "blob_candidates": 1,
+     "finish_us": 1892000,
+     "result": "ready"
+    },
+    "4e9c1e3a2cd5f3e5a8fc1d7a42c36ec6": {
+     "cost_us": 5353000,
+     "first_us": 177092897,
+     "charge": 375942,
+     "blob_candidates": 1,
+     "finish_us": 7176000,
+     "result": "ready"
+    },
+    "881e8773bc9cecc72796a0a226bd3306": {
+     "cost_us": 4036991,
+     "first_us": 115476006,
+     "charge": 79400,
+     "blob_candidates": 1,
+     "finish_us": 5928991,
+     "result": "ready"
+    },
+    "17e385993bdb96b278540d33a390d604": {
+     "cost_us": 3865992,
+     "first_us": 115534266,
+     "charge": 240218,
+     "blob_candidates": 1,
+     "finish_us": 9794983,
+     "result": "ready"
+    },
+    "bbc4af277d1b4adc575c78f2d040699e": {
+     "cost_us": 6951000,
+     "first_us": 233070687,
+     "charge": 618478,
+     "blob_candidates": 1,
+     "finish_us": 14127000,
+     "result": "ready"
+    },
+    "6b695e6e9bf661b09ea530d43f009e9f": {
+     "cost_us": 6758000,
+     "first_us": 233053457,
+     "charge": 599634,
+     "blob_candidates": 1,
+     "finish_us": 16552983,
+     "result": "ready"
+    },
+    "571afc1633efbd4ee99c86a14594bd8f": {
+     "cost_us": 1772397,
+     "first_us": 168531911,
+     "charge": 331602,
+     "blob_candidates": 1,
+     "finish_us": 15899397,
+     "result": "ready"
+    },
+    "991410535ae3e30e4558a1180922f4f0": {
+     "cost_us": 4230000,
+     "first_us": 198552281,
+     "charge": 493338,
+     "blob_candidates": 1,
+     "finish_us": 20129397,
+     "result": "ready"
+    },
+    "ba70488142a9be01693fb77240bfd64a": {
+     "cost_us": 2312064,
+     "first_us": 334691208,
+     "charge": 317438,
+     "blob_candidates": 1,
+     "finish_us": 18865047,
+     "result": "ready"
+    },
+    "61f46b4cf1a4eb961b4ed9899a9c40c5": {
+     "cost_us": 3967000,
+     "first_us": 198533465,
+     "charge": 477550,
+     "blob_candidates": 1,
+     "finish_us": 22832047,
+     "result": "ready"
+    },
+    "afe1bfe108e2e2f0708425181db8282b": {
+     "cost_us": 3499000,
+     "first_us": null,
+     "charge": 355910,
+     "blob_candidates": 1,
+     "finish_us": 23628397,
+     "result": "unused"
+    },
+    "0094aaa5f93ab77a4530978fc6193664": {
+     "cost_us": 3433000,
+     "first_us": null,
+     "charge": 331058,
+     "blob_candidates": 1,
+     "finish_us": 26265047,
+     "result": "unused"
+    },
+    "c7495ed5f65f0cb31f0048d4bc79193d": {
+     "cost_us": 1463535,
+     "first_us": 241171508,
+     "charge": 184438,
+     "blob_candidates": 1,
+     "finish_us": 25091932,
+     "result": "ready"
+    },
+    "047b5f69190073a3cc98f8e903b5d077": {
+     "cost_us": 1359387,
+     "first_us": 242635689,
+     "charge": 177810,
+     "blob_candidates": 1,
+     "finish_us": 26451319,
+     "result": "ready"
+    },
+    "e62aceef55820e66bf62bb929f524d7e": {
+     "cost_us": 2887000,
+     "first_us": null,
+     "charge": 321422,
+     "blob_candidates": 1,
+     "finish_us": 29152047,
+     "result": "unused"
+    },
+    "1a980e41dbe4d02794129b6b825770a1": {
+     "cost_us": 1138622,
+     "first_us": 174923980,
+     "charge": 205590,
+     "blob_candidates": 1,
+     "finish_us": 27589941,
+     "result": "ready"
+    },
+    "37bf9b0f40599d120cfb1e3028812c2d": {
+     "cost_us": 2151000,
+     "first_us": null,
+     "charge": 260266,
+     "blob_candidates": 1,
+     "finish_us": 29740941,
+     "result": "unused"
+    },
+    "75e318643b7a07cc5e85806849e477a5": {
+     "cost_us": 1845000,
+     "first_us": null,
+     "charge": 209390,
+     "blob_candidates": 1,
+     "finish_us": 30997047,
+     "result": "unused"
+    },
+    "7e90f399ec57d186f9afb71a15108587": {
+     "cost_us": 1434000,
+     "first_us": null,
+     "charge": 154122,
+     "blob_candidates": 1,
+     "finish_us": 31174941,
+     "result": "unused"
+    },
+    "5c629c2ebc3e09a4b4bf0b17e183f8a3": {
+     "cost_us": 1041000,
+     "first_us": 223572300,
+     "charge": 194422,
+     "blob_candidates": 1,
+     "finish_us": 32038047,
+     "result": "ready"
+    },
+    "9b6aebb1dd2e1e635b420cf9a0677677": {
+     "cost_us": 1036000,
+     "first_us": 108756193,
+     "charge": 296690,
+     "blob_candidates": 1,
+     "finish_us": 32210941,
+     "result": "ready"
+    },
+    "be175d39aceb6b142ae3151632bd9806": {
+     "cost_us": 1023000,
+     "first_us": null,
+     "charge": 211450,
+     "blob_candidates": 1,
+     "finish_us": 33061047,
+     "result": "unused"
+    },
+    "f6463c3d42e4d51121fd0507fbbd669e": {
+     "cost_us": 1214000,
+     "first_us": null,
+     "charge": 218330,
+     "blob_candidates": 1,
+     "finish_us": 33424941,
+     "result": "unused"
+    },
+    "595c687cc9cc724b66616f7206709417": {
+     "cost_us": 328000,
+     "first_us": 161436873,
+     "charge": 329806,
+     "blob_candidates": 1,
+     "finish_us": 33389047,
+     "result": "evicted",
+     "evicted_us": 155000000
+    },
+    "57070b3a3e64aa7b2a986dffdb108eb6": {
+     "cost_us": 303000,
+     "first_us": 195518233,
+     "charge": 263430,
+     "blob_candidates": 1,
+     "finish_us": 33692047,
+     "result": "evicted",
+     "evicted_us": 155000000
+    },
+    "27598939aa835dc9b885a74275407759": {
+     "cost_us": 335000,
+     "first_us": 183908641,
+     "charge": 414046,
+     "blob_candidates": 1,
+     "finish_us": 33759941,
+     "result": "evicted",
+     "evicted_us": 154000000
+    },
+    "d5c1cb544fb17d29761e6a395a4186ee": {
+     "cost_us": 329000,
+     "first_us": 150917563,
+     "charge": 153110,
+     "blob_candidates": 1,
+     "finish_us": 34021047,
+     "result": "ready"
+    },
+    "c3219aa7a1a2ba1706b9cdb809683a44": {
+     "cost_us": 298000,
+     "first_us": 334230393,
+     "charge": 250082,
+     "blob_candidates": 1,
+     "finish_us": 34057941,
+     "result": "evicted",
+     "evicted_us": 154000000
+    },
+    "f612a9f0502d51dc5d58d33045124c33": {
+     "cost_us": 179692,
+     "first_us": 114304568,
+     "charge": 66824,
+     "blob_candidates": 1,
+     "finish_us": 34200739,
+     "result": "ready"
+    },
+    "46c6b6722b1ebb157d792d31e272e4af": {
+     "cost_us": 205811,
+     "first_us": 120039710,
+     "charge": 120134,
+     "blob_candidates": 1,
+     "finish_us": 34263752,
+     "result": "ready"
+    },
+    "6a72c689f44a72b8f13691204cc2644f": {
+     "cost_us": 80508,
+     "first_us": 114121646,
+     "charge": 219990,
+     "blob_candidates": 1,
+     "finish_us": 34281247,
+     "result": "evicted",
+     "evicted_us": 103000000
+    },
+    "182f7b6b8d87d16842da503847eda3c1": {
+     "cost_us": 76811,
+     "first_us": 119861228,
+     "charge": 200514,
+     "blob_candidates": 1,
+     "finish_us": 34340563,
+     "result": "evicted",
+     "evicted_us": 102000000
+    },
+    "ace514e2202bdf2ba956c9748bbafd97": {
+     "cost_us": 75493,
+     "first_us": 138127314,
+     "charge": 221646,
+     "blob_candidates": 1,
+     "finish_us": 34356740,
+     "result": "evicted",
+     "evicted_us": 101000000
+    },
+    "3ff93c5ef641d71fbd122579ccbe430f": {
+     "cost_us": 917936,
+     "first_us": 168533651,
+     "charge": 206682,
+     "blob_candidates": 1,
+     "finish_us": 35258499,
+     "result": "ready"
+    },
+    "bb3c3d8f861a250ce48e5767da81105f": {
+     "cost_us": 928178,
+     "first_us": 176062699,
+     "charge": 205670,
+     "blob_candidates": 1,
+     "finish_us": 35284918,
+     "result": "ready"
+    },
+    "8e7697a2d266da47cccd04c250bcb50c": {
+     "cost_us": 841532,
+     "first_us": 171618246,
+     "charge": 219142,
+     "blob_candidates": 1,
+     "finish_us": 36100031,
+     "result": "ready"
+    },
+    "d7727f730b1b88bc798160d0f4082146": {
+     "cost_us": 836179,
+     "first_us": 173916306,
+     "charge": 190802,
+     "blob_candidates": 1,
+     "finish_us": 36121097,
+     "result": "ready"
+    },
+    "1acc3a33218b197815d0dc7dafef6068": {
+     "cost_us": 783095,
+     "first_us": 239141757,
+     "charge": 191058,
+     "blob_candidates": 1,
+     "finish_us": 36883126,
+     "result": "ready"
+    },
+    "d00da124d6011e755404d20d998767c8": {
+     "cost_us": 734925,
+     "first_us": 172471874,
+     "charge": 222458,
+     "blob_candidates": 1,
+     "finish_us": 36856022,
+     "result": "ready"
+    },
+    "c60575b77cefcd02505e31d82a5c2b14": {
+     "cost_us": 690893,
+     "first_us": 236975225,
+     "charge": 191006,
+     "blob_candidates": 1,
+     "finish_us": 37546915,
+     "result": "ready"
+    },
+    "fe0061d372e529a29b27ca545ffbc71c": {
+     "cost_us": 671263,
+     "first_us": 276000907,
+     "charge": 141790,
+     "blob_candidates": 1,
+     "finish_us": 37554389,
+     "result": "ready"
+    },
+    "2e0f64555d985e898882f4985f136898": {
+     "cost_us": 599952,
+     "first_us": 221192106,
+     "charge": 228866,
+     "blob_candidates": 1,
+     "finish_us": 38146867,
+     "result": "ready"
+    },
+    "9db879e98b2f97ab76dfacbea9d55edd": {
+     "cost_us": 562029,
+     "first_us": 221192248,
+     "charge": 349070,
+     "blob_candidates": 1,
+     "finish_us": 38116418,
+     "result": "evicted",
+     "evicted_us": 157000000
+    },
+    "56477066bcc3be6e6239bc19190458ba": {
+     "cost_us": 541108,
+     "first_us": 230160942,
+     "charge": 134446,
+     "blob_candidates": 1,
+     "finish_us": 38657526,
+     "result": "ready"
+    },
+    "d75afe976fc747be6d0f0291d5d1aa71": {
+     "cost_us": 518856,
+     "first_us": 174925990,
+     "charge": 82256,
+     "blob_candidates": 1,
+     "finish_us": 38665723,
+     "result": "ready"
+    },
+    "c789f2a76ab88ad5ce55462eee5fb7fb": {
+     "cost_us": 263191,
+     "first_us": 232955258,
+     "charge": 144138,
+     "blob_candidates": 1,
+     "finish_us": 38920717,
+     "result": "evicted",
+     "evicted_us": 156000000
+    },
+    "0b8165cb15e7acf45ca1815a12f5bf2a": {
+     "cost_us": 298208,
+     "first_us": 174960782,
+     "charge": 92946,
+     "blob_candidates": 1,
+     "finish_us": 38963931,
+     "result": "evicted",
+     "evicted_us": 154000000
+    },
+    "523d2cba049008930d4e8b557abf65fb": {
+     "cost_us": 280937,
+     "first_us": 161571952,
+     "charge": 74320,
+     "blob_candidates": 1,
+     "finish_us": 39201654,
+     "result": "evicted",
+     "evicted_us": 153000000
+    },
+    "9411e7c8d624cef368fc0d4e7db3d97d": {
+     "cost_us": 245211,
+     "first_us": 208239565,
+     "charge": 74932,
+     "blob_candidates": 1,
+     "finish_us": 39209142,
+     "result": "evicted",
+     "evicted_us": 153000000
+    },
+    "373284f9766e7ca3364d9ff1b9490d83": {
+     "cost_us": 122699,
+     "first_us": 204386674,
+     "charge": 130346,
+     "blob_candidates": 1,
+     "finish_us": 39324353,
+     "result": "evicted",
+     "evicted_us": 153000000
+    },
+    "dfe1cc8360db77cb1721bf4d7803d3dd": {
+     "cost_us": 121478,
+     "first_us": 221186168,
+     "charge": 193678,
+     "blob_candidates": 1,
+     "finish_us": 39330620,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "ef32bc59ee49b297bb4bb585d94168f8": {
+     "cost_us": 223451,
+     "first_us": 246134892,
+     "charge": 510662,
+     "blob_candidates": 1,
+     "finish_us": 39547804,
+     "result": "evicted",
+     "evicted_us": 151000000
+    },
+    "5d5f280b1ed1c8b105e3c94ec3f9ae3c": {
+     "cost_us": 160914,
+     "first_us": 163219065,
+     "charge": 88914,
+     "blob_candidates": 1,
+     "finish_us": 39491534,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "00ed8c034c987e03618ed0f62902b166": {
+     "cost_us": 110001,
+     "first_us": 226236607,
+     "charge": 189418,
+     "blob_candidates": 1,
+     "finish_us": 39601535,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "f4f877b89e4596c7514ef0ca9d679378": {
+     "cost_us": 105691,
+     "first_us": 232946943,
+     "charge": 213482,
+     "blob_candidates": 1,
+     "finish_us": 39653495,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "f9f69d94701fb18c944853a3741951e9": {
+     "cost_us": 186546,
+     "first_us": 175444947,
+     "charge": 82256,
+     "blob_candidates": 1,
+     "finish_us": 39788081,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "c8b2eb7e8bc0d609f84fe975e2aa6ace": {
+     "cost_us": 118907,
+     "first_us": 229277897,
+     "charge": 72784,
+     "blob_candidates": 1,
+     "finish_us": 39772402,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "d1d9b4a424537c79d29101df0b52b967": {
+     "cost_us": 157238,
+     "first_us": 203333603,
+     "charge": 97222,
+     "blob_candidates": 1,
+     "finish_us": 39929640,
+     "result": "evicted",
+     "evicted_us": 151000000
+    },
+    "413d6415f95e1e8ca2a4aa2250eaabb9": {
+     "cost_us": 143592,
+     "first_us": 216629327,
+     "charge": 70156,
+     "blob_candidates": 1,
+     "finish_us": 39931673,
+     "result": "evicted",
+     "evicted_us": 151000000
+    },
+    "57e651b4f78b9494dc265300bf042647": {
+     "cost_us": 128539,
+     "first_us": 147712690,
+     "charge": 69596,
+     "blob_candidates": 1,
+     "finish_us": 40058179,
+     "result": "ready"
+    },
+    "fb6230be7333defd472b6468c62b06db": {
+     "cost_us": 120539,
+     "first_us": 216773339,
+     "charge": 70892,
+     "blob_candidates": 1,
+     "finish_us": 40052212,
+     "result": "evicted",
+     "evicted_us": 151000000
+    },
+    "73792e0f1295f8a3dd936917e981e51b": {
+     "cost_us": 118156,
+     "first_us": 246359637,
+     "charge": 530694,
+     "blob_candidates": 1,
+     "finish_us": 40170368,
+     "result": "evicted",
+     "evicted_us": 151000000
+    },
+    "2969a8a756d839cbe55916e1ecc9d607": {
+     "cost_us": 85845,
+     "first_us": 224852195,
+     "charge": 72060,
+     "blob_candidates": 1,
+     "finish_us": 40144024,
+     "result": "evicted",
+     "evicted_us": 151000000
+    },
+    "246aa418d1ae9613c520df59eeb8d4d7": {
+     "cost_us": 85082,
+     "first_us": 144024818,
+     "charge": 244706,
+     "blob_candidates": 1,
+     "finish_us": 40229106,
+     "result": "evicted",
+     "evicted_us": 103000000
+    },
+    "59caf1e7fb38e1d75131c4a66f0e97dc": {
+     "cost_us": 84159,
+     "first_us": 221203683,
+     "charge": 600662,
+     "blob_candidates": 1,
+     "finish_us": 40254527,
+     "result": "evicted",
+     "evicted_us": 101000000
+    },
+    "2f908f1f72e429960ef1a0a99e1f4806": {
+     "cost_us": 82730,
+     "first_us": 225678171,
+     "charge": 68584,
+     "blob_candidates": 1,
+     "finish_us": 40311836,
+     "result": "evicted",
+     "evicted_us": 151000000
+    },
+    "feb7fa2b4be9247bcc3d22713b837d87": {
+     "cost_us": 81913,
+     "first_us": 225939100,
+     "charge": 81714,
+     "blob_candidates": 1,
+     "finish_us": 40336440,
+     "result": "evicted",
+     "evicted_us": 151000000
+    },
+    "c8d976c4efe58cb32942472fcacfa915": {
+     "cost_us": 74755,
+     "first_us": 163021645,
+     "charge": 81100,
+     "blob_candidates": 1,
+     "finish_us": 40386591,
+     "result": "evicted",
+     "evicted_us": 151000000
+    },
+    "22231af78f01de9fefebe0334c380e4f": {
+     "cost_us": 74132,
+     "first_us": 146282434,
+     "charge": 84718,
+     "blob_candidates": 1,
+     "finish_us": 40410572,
+     "result": "ready"
+    },
+    "a2d9d3e1372ef706fa89eec1bdd94261": {
+     "cost_us": 72829,
+     "first_us": 201407643,
+     "charge": 281370,
+     "blob_candidates": 1,
+     "finish_us": 40459420,
+     "result": "evicted",
+     "evicted_us": 101000000
+    },
+    "70fd79197e288168899aeff42bf55626": {
+     "cost_us": 71529,
+     "first_us": 147707462,
+     "charge": 71164,
+     "blob_candidates": 1,
+     "finish_us": 40482101,
+     "result": "evicted",
+     "evicted_us": 106000000
+    },
+    "f84ebae801a64b46bedcb5a8b520f8e8": {
+     "cost_us": 71891,
+     "first_us": 202642186,
+     "charge": 167886,
+     "blob_candidates": 1,
+     "finish_us": 40531311,
+     "result": "evicted",
+     "evicted_us": 102000000
+    },
+    "3021c9413ac7dea338e259e420e404c3": {
+     "cost_us": 70486,
+     "first_us": 148698492,
+     "charge": 76796,
+     "blob_candidates": 1,
+     "finish_us": 40552587,
+     "result": "evicted",
+     "evicted_us": 104000000
+    },
+    "4d6079e7d559887c3a24ab3e79f24425": {
+     "cost_us": 70503,
+     "first_us": 150634004,
+     "charge": 78968,
+     "blob_candidates": 1,
+     "finish_us": 40601814,
+     "result": "evicted",
+     "evicted_us": 105000000
+    },
+    "f59bdefb93b610d9739a1202e895dc56": {
+     "cost_us": 252766,
+     "first_us": 289528519,
+     "charge": 79992,
+     "blob_candidates": 1,
+     "finish_us": 40805353,
+     "result": "evicted",
+     "evicted_us": 153000000
+    }
+   }
+  },
+  {
+   "speed_factor": 2,
+   "trim_interval": 1,
+   "mib": 48,
+   "policy": "bytes",
+   "peak_charge": 17807390,
+   "worker_finish_s": 81.610706,
+   "ready": {
+    "100": 21,
+    "500": 18,
+    "1000": 7
+   },
+   "counts": {
+    "ready": 44,
+    "unused": 8,
+    "evicted": 36
+   },
+   "covered_us": 17873228,
+   "detail": {
+    "1b1a66a9f74087d3e80be848d64cb94e": {
+     "cost_us": 1233000,
+     "first_us": 6782326,
+     "charge": 67816,
+     "blob_candidates": 1,
+     "finish_us": 2466000,
+     "result": "ready"
+    },
+    "c3a81f115847014a15ad078cba0bdd21": {
+     "cost_us": 862000,
+     "first_us": 94618603,
+     "charge": 69532,
+     "blob_candidates": 1,
+     "finish_us": 1724000,
+     "result": "ready"
+    },
+    "1d041f675dc331287ba34e3b122bd6b7": {
+     "cost_us": 369000,
+     "first_us": 93953026,
+     "charge": 78120,
+     "blob_candidates": 1,
+     "finish_us": 2462000,
+     "result": "ready"
+    },
+    "b7ccb1849d9d080e5071358212708cb1": {
+     "cost_us": 260000,
+     "first_us": 94804806,
+     "charge": 102774,
+     "blob_candidates": 1,
+     "finish_us": 2982000,
+     "result": "ready"
+    },
+    "33558f4d48c8f3fc889b444bd2827bae": {
+     "cost_us": 218000,
+     "first_us": 95185245,
+     "charge": 100922,
+     "blob_candidates": 1,
+     "finish_us": 2902000,
+     "result": "ready"
+    },
+    "47118dfb824a6e0672550378067aa5cf": {
+     "cost_us": 138000,
+     "first_us": 94475368,
+     "charge": 161238,
+     "blob_candidates": 1,
+     "finish_us": 3178000,
+     "result": "ready"
+    },
+    "d880800f6f9d84ce705397ce6d950208": {
+     "cost_us": 95000,
+     "first_us": 94993542,
+     "charge": 124838,
+     "blob_candidates": 1,
+     "finish_us": 3172000,
+     "result": "ready"
+    },
+    "9019ad9d902192d0ef01df0aa4c09c92": {
+     "cost_us": 88000,
+     "first_us": 94883429,
+     "charge": 135930,
+     "blob_candidates": 1,
+     "finish_us": 3348000,
+     "result": "ready"
+    },
+    "d1691cc0c4740cc134fb524dda370f89": {
+     "cost_us": 80000,
+     "first_us": 94644118,
+     "charge": 130046,
+     "blob_candidates": 1,
+     "finish_us": 3338000,
+     "result": "ready"
+    },
+    "db420f8c38972560b68919ced089fdbf": {
+     "cost_us": 80000,
+     "first_us": 94637690,
+     "charge": 519754,
+     "blob_candidates": 1,
+     "finish_us": 3498000,
+     "result": "ready"
+    },
+    "9a9abf421021fa7e1357b208b380e4d2": {
+     "cost_us": 78000,
+     "first_us": 94638551,
+     "charge": 66660,
+     "blob_candidates": 1,
+     "finish_us": 3504000,
+     "result": "ready"
+    },
+    "4cb6add108d16861be59755a103be250": {
+     "cost_us": 73000,
+     "first_us": 95318663,
+     "charge": 91062,
+     "blob_candidates": 1,
+     "finish_us": 3644000,
+     "result": "ready"
+    },
+    "3d8fb572dd89bc09c26801c4b8120902": {
+     "cost_us": 71000,
+     "first_us": 94745311,
+     "charge": 90310,
+     "blob_candidates": 1,
+     "finish_us": 3646000,
+     "result": "ready"
+    },
+    "1ebad450b55fc4fcf4b600f9d456faaf": {
+     "cost_us": 70000,
+     "first_us": 94647710,
+     "charge": 182722,
+     "blob_candidates": 1,
+     "finish_us": 3784000,
+     "result": "ready"
+    },
+    "4e9c1e3a2cd5f3e5a8fc1d7a42c36ec6": {
+     "cost_us": 5353000,
+     "first_us": 177092897,
+     "charge": 375942,
+     "blob_candidates": 1,
+     "finish_us": 14352000,
+     "result": "ready"
+    },
+    "881e8773bc9cecc72796a0a226bd3306": {
+     "cost_us": 4036991,
+     "first_us": 115476006,
+     "charge": 79400,
+     "blob_candidates": 1,
+     "finish_us": 11857982,
+     "result": "ready"
+    },
+    "17e385993bdb96b278540d33a390d604": {
+     "cost_us": 3865992,
+     "first_us": 115534266,
+     "charge": 240218,
+     "blob_candidates": 1,
+     "finish_us": 19589966,
+     "result": "ready"
+    },
+    "bbc4af277d1b4adc575c78f2d040699e": {
+     "cost_us": 6951000,
+     "first_us": 233070687,
+     "charge": 618478,
+     "blob_candidates": 1,
+     "finish_us": 28254000,
+     "result": "ready"
+    },
+    "6b695e6e9bf661b09ea530d43f009e9f": {
+     "cost_us": 6758000,
+     "first_us": 233053457,
+     "charge": 599634,
+     "blob_candidates": 1,
+     "finish_us": 33105966,
+     "result": "ready"
+    },
+    "571afc1633efbd4ee99c86a14594bd8f": {
+     "cost_us": 1772397,
+     "first_us": 168531911,
+     "charge": 331602,
+     "blob_candidates": 1,
+     "finish_us": 31798794,
+     "result": "ready"
+    },
+    "991410535ae3e30e4558a1180922f4f0": {
+     "cost_us": 4230000,
+     "first_us": 198552281,
+     "charge": 493338,
+     "blob_candidates": 1,
+     "finish_us": 40258794,
+     "result": "ready"
+    },
+    "ba70488142a9be01693fb77240bfd64a": {
+     "cost_us": 2312064,
+     "first_us": 334691208,
+     "charge": 317438,
+     "blob_candidates": 1,
+     "finish_us": 37730094,
+     "result": "ready"
+    },
+    "61f46b4cf1a4eb961b4ed9899a9c40c5": {
+     "cost_us": 3967000,
+     "first_us": 198533465,
+     "charge": 477550,
+     "blob_candidates": 1,
+     "finish_us": 45664094,
+     "result": "ready"
+    },
+    "afe1bfe108e2e2f0708425181db8282b": {
+     "cost_us": 3499000,
+     "first_us": null,
+     "charge": 355910,
+     "blob_candidates": 1,
+     "finish_us": 47256794,
+     "result": "unused"
+    },
+    "0094aaa5f93ab77a4530978fc6193664": {
+     "cost_us": 3433000,
+     "first_us": null,
+     "charge": 331058,
+     "blob_candidates": 1,
+     "finish_us": 52530094,
+     "result": "unused"
+    },
+    "c7495ed5f65f0cb31f0048d4bc79193d": {
+     "cost_us": 1463535,
+     "first_us": 241171508,
+     "charge": 184438,
+     "blob_candidates": 1,
+     "finish_us": 50183864,
+     "result": "ready"
+    },
+    "047b5f69190073a3cc98f8e903b5d077": {
+     "cost_us": 1359387,
+     "first_us": 242635689,
+     "charge": 177810,
+     "blob_candidates": 1,
+     "finish_us": 52902638,
+     "result": "ready"
+    },
+    "e62aceef55820e66bf62bb929f524d7e": {
+     "cost_us": 2887000,
+     "first_us": null,
+     "charge": 321422,
+     "blob_candidates": 1,
+     "finish_us": 58304094,
+     "result": "unused"
+    },
+    "1a980e41dbe4d02794129b6b825770a1": {
+     "cost_us": 1138622,
+     "first_us": 174923980,
+     "charge": 205590,
+     "blob_candidates": 1,
+     "finish_us": 55179882,
+     "result": "ready"
+    },
+    "37bf9b0f40599d120cfb1e3028812c2d": {
+     "cost_us": 2151000,
+     "first_us": null,
+     "charge": 260266,
+     "blob_candidates": 1,
+     "finish_us": 59481882,
+     "result": "unused"
+    },
+    "75e318643b7a07cc5e85806849e477a5": {
+     "cost_us": 1845000,
+     "first_us": null,
+     "charge": 209390,
+     "blob_candidates": 1,
+     "finish_us": 61994094,
+     "result": "unused"
+    },
+    "7e90f399ec57d186f9afb71a15108587": {
+     "cost_us": 1434000,
+     "first_us": null,
+     "charge": 154122,
+     "blob_candidates": 1,
+     "finish_us": 62349882,
+     "result": "unused"
+    },
+    "5c629c2ebc3e09a4b4bf0b17e183f8a3": {
+     "cost_us": 1041000,
+     "first_us": 223572300,
+     "charge": 194422,
+     "blob_candidates": 1,
+     "finish_us": 64076094,
+     "result": "ready"
+    },
+    "9b6aebb1dd2e1e635b420cf9a0677677": {
+     "cost_us": 1036000,
+     "first_us": 108756193,
+     "charge": 296690,
+     "blob_candidates": 1,
+     "finish_us": 64421882,
+     "result": "ready"
+    },
+    "be175d39aceb6b142ae3151632bd9806": {
+     "cost_us": 1023000,
+     "first_us": null,
+     "charge": 211450,
+     "blob_candidates": 1,
+     "finish_us": 66122094,
+     "result": "unused"
+    },
+    "f6463c3d42e4d51121fd0507fbbd669e": {
+     "cost_us": 1214000,
+     "first_us": null,
+     "charge": 218330,
+     "blob_candidates": 1,
+     "finish_us": 66849882,
+     "result": "unused"
+    },
+    "595c687cc9cc724b66616f7206709417": {
+     "cost_us": 328000,
+     "first_us": 161436873,
+     "charge": 329806,
+     "blob_candidates": 1,
+     "finish_us": 66778094,
+     "result": "evicted",
+     "evicted_us": 155000000
+    },
+    "57070b3a3e64aa7b2a986dffdb108eb6": {
+     "cost_us": 303000,
+     "first_us": 195518233,
+     "charge": 263430,
+     "blob_candidates": 1,
+     "finish_us": 67384094,
+     "result": "evicted",
+     "evicted_us": 155000000
+    },
+    "27598939aa835dc9b885a74275407759": {
+     "cost_us": 335000,
+     "first_us": 183908641,
+     "charge": 414046,
+     "blob_candidates": 1,
+     "finish_us": 67519882,
+     "result": "evicted",
+     "evicted_us": 154000000
+    },
+    "d5c1cb544fb17d29761e6a395a4186ee": {
+     "cost_us": 329000,
+     "first_us": 150917563,
+     "charge": 153110,
+     "blob_candidates": 1,
+     "finish_us": 68042094,
+     "result": "ready"
+    },
+    "c3219aa7a1a2ba1706b9cdb809683a44": {
+     "cost_us": 298000,
+     "first_us": 334230393,
+     "charge": 250082,
+     "blob_candidates": 1,
+     "finish_us": 68115882,
+     "result": "evicted",
+     "evicted_us": 154000000
+    },
+    "f612a9f0502d51dc5d58d33045124c33": {
+     "cost_us": 179692,
+     "first_us": 114304568,
+     "charge": 66824,
+     "blob_candidates": 1,
+     "finish_us": 68401478,
+     "result": "ready"
+    },
+    "46c6b6722b1ebb157d792d31e272e4af": {
+     "cost_us": 205811,
+     "first_us": 120039710,
+     "charge": 120134,
+     "blob_candidates": 1,
+     "finish_us": 68527504,
+     "result": "ready"
+    },
+    "6a72c689f44a72b8f13691204cc2644f": {
+     "cost_us": 80508,
+     "first_us": 114121646,
+     "charge": 219990,
+     "blob_candidates": 1,
+     "finish_us": 68562494,
+     "result": "evicted",
+     "evicted_us": 103000000
+    },
+    "182f7b6b8d87d16842da503847eda3c1": {
+     "cost_us": 76811,
+     "first_us": 119861228,
+     "charge": 200514,
+     "blob_candidates": 1,
+     "finish_us": 68681126,
+     "result": "evicted",
+     "evicted_us": 102000000
+    },
+    "ace514e2202bdf2ba956c9748bbafd97": {
+     "cost_us": 75493,
+     "first_us": 138127314,
+     "charge": 221646,
+     "blob_candidates": 1,
+     "finish_us": 68713480,
+     "result": "evicted",
+     "evicted_us": 101000000
+    },
+    "3ff93c5ef641d71fbd122579ccbe430f": {
+     "cost_us": 917936,
+     "first_us": 168533651,
+     "charge": 206682,
+     "blob_candidates": 1,
+     "finish_us": 70516998,
+     "result": "ready"
+    },
+    "bb3c3d8f861a250ce48e5767da81105f": {
+     "cost_us": 928178,
+     "first_us": 176062699,
+     "charge": 205670,
+     "blob_candidates": 1,
+     "finish_us": 70569836,
+     "result": "ready"
+    },
+    "8e7697a2d266da47cccd04c250bcb50c": {
+     "cost_us": 841532,
+     "first_us": 171618246,
+     "charge": 219142,
+     "blob_candidates": 1,
+     "finish_us": 72200062,
+     "result": "ready"
+    },
+    "d7727f730b1b88bc798160d0f4082146": {
+     "cost_us": 836179,
+     "first_us": 173916306,
+     "charge": 190802,
+     "blob_candidates": 1,
+     "finish_us": 72242194,
+     "result": "ready"
+    },
+    "1acc3a33218b197815d0dc7dafef6068": {
+     "cost_us": 783095,
+     "first_us": 239141757,
+     "charge": 191058,
+     "blob_candidates": 1,
+     "finish_us": 73766252,
+     "result": "ready"
+    },
+    "d00da124d6011e755404d20d998767c8": {
+     "cost_us": 734925,
+     "first_us": 172471874,
+     "charge": 222458,
+     "blob_candidates": 1,
+     "finish_us": 73712044,
+     "result": "ready"
+    },
+    "c60575b77cefcd02505e31d82a5c2b14": {
+     "cost_us": 690893,
+     "first_us": 236975225,
+     "charge": 191006,
+     "blob_candidates": 1,
+     "finish_us": 75093830,
+     "result": "ready"
+    },
+    "fe0061d372e529a29b27ca545ffbc71c": {
+     "cost_us": 671263,
+     "first_us": 276000907,
+     "charge": 141790,
+     "blob_candidates": 1,
+     "finish_us": 75108778,
+     "result": "ready"
+    },
+    "2e0f64555d985e898882f4985f136898": {
+     "cost_us": 599952,
+     "first_us": 221192106,
+     "charge": 228866,
+     "blob_candidates": 1,
+     "finish_us": 76293734,
+     "result": "ready"
+    },
+    "9db879e98b2f97ab76dfacbea9d55edd": {
+     "cost_us": 562029,
+     "first_us": 221192248,
+     "charge": 349070,
+     "blob_candidates": 1,
+     "finish_us": 76232836,
+     "result": "evicted",
+     "evicted_us": 157000000
+    },
+    "56477066bcc3be6e6239bc19190458ba": {
+     "cost_us": 541108,
+     "first_us": 230160942,
+     "charge": 134446,
+     "blob_candidates": 1,
+     "finish_us": 77315052,
+     "result": "ready"
+    },
+    "d75afe976fc747be6d0f0291d5d1aa71": {
+     "cost_us": 518856,
+     "first_us": 174925990,
+     "charge": 82256,
+     "blob_candidates": 1,
+     "finish_us": 77331446,
+     "result": "ready"
+    },
+    "c789f2a76ab88ad5ce55462eee5fb7fb": {
+     "cost_us": 263191,
+     "first_us": 232955258,
+     "charge": 144138,
+     "blob_candidates": 1,
+     "finish_us": 77841434,
+     "result": "evicted",
+     "evicted_us": 156000000
+    },
+    "0b8165cb15e7acf45ca1815a12f5bf2a": {
+     "cost_us": 298208,
+     "first_us": 174960782,
+     "charge": 92946,
+     "blob_candidates": 1,
+     "finish_us": 77927862,
+     "result": "evicted",
+     "evicted_us": 154000000
+    },
+    "523d2cba049008930d4e8b557abf65fb": {
+     "cost_us": 280937,
+     "first_us": 161571952,
+     "charge": 74320,
+     "blob_candidates": 1,
+     "finish_us": 78403308,
+     "result": "evicted",
+     "evicted_us": 153000000
+    },
+    "9411e7c8d624cef368fc0d4e7db3d97d": {
+     "cost_us": 245211,
+     "first_us": 208239565,
+     "charge": 74932,
+     "blob_candidates": 1,
+     "finish_us": 78418284,
+     "result": "evicted",
+     "evicted_us": 153000000
+    },
+    "373284f9766e7ca3364d9ff1b9490d83": {
+     "cost_us": 122699,
+     "first_us": 204386674,
+     "charge": 130346,
+     "blob_candidates": 1,
+     "finish_us": 78648706,
+     "result": "evicted",
+     "evicted_us": 153000000
+    },
+    "dfe1cc8360db77cb1721bf4d7803d3dd": {
+     "cost_us": 121478,
+     "first_us": 221186168,
+     "charge": 193678,
+     "blob_candidates": 1,
+     "finish_us": 78661240,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "ef32bc59ee49b297bb4bb585d94168f8": {
+     "cost_us": 223451,
+     "first_us": 246134892,
+     "charge": 510662,
+     "blob_candidates": 1,
+     "finish_us": 79095608,
+     "result": "evicted",
+     "evicted_us": 151000000
+    },
+    "5d5f280b1ed1c8b105e3c94ec3f9ae3c": {
+     "cost_us": 160914,
+     "first_us": 163219065,
+     "charge": 88914,
+     "blob_candidates": 1,
+     "finish_us": 78983068,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "00ed8c034c987e03618ed0f62902b166": {
+     "cost_us": 110001,
+     "first_us": 226236607,
+     "charge": 189418,
+     "blob_candidates": 1,
+     "finish_us": 79203070,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "f4f877b89e4596c7514ef0ca9d679378": {
+     "cost_us": 105691,
+     "first_us": 232946943,
+     "charge": 213482,
+     "blob_candidates": 1,
+     "finish_us": 79306990,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "f9f69d94701fb18c944853a3741951e9": {
+     "cost_us": 186546,
+     "first_us": 175444947,
+     "charge": 82256,
+     "blob_candidates": 1,
+     "finish_us": 79576162,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "c8b2eb7e8bc0d609f84fe975e2aa6ace": {
+     "cost_us": 118907,
+     "first_us": 229277897,
+     "charge": 72784,
+     "blob_candidates": 1,
+     "finish_us": 79544804,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "d1d9b4a424537c79d29101df0b52b967": {
+     "cost_us": 157238,
+     "first_us": 203333603,
+     "charge": 97222,
+     "blob_candidates": 1,
+     "finish_us": 79859280,
+     "result": "evicted",
+     "evicted_us": 151000000
+    },
+    "413d6415f95e1e8ca2a4aa2250eaabb9": {
+     "cost_us": 143592,
+     "first_us": 216629327,
+     "charge": 70156,
+     "blob_candidates": 1,
+     "finish_us": 79863346,
+     "result": "evicted",
+     "evicted_us": 151000000
+    },
+    "57e651b4f78b9494dc265300bf042647": {
+     "cost_us": 128539,
+     "first_us": 147712690,
+     "charge": 69596,
+     "blob_candidates": 1,
+     "finish_us": 80116358,
+     "result": "ready"
+    },
+    "fb6230be7333defd472b6468c62b06db": {
+     "cost_us": 120539,
+     "first_us": 216773339,
+     "charge": 70892,
+     "blob_candidates": 1,
+     "finish_us": 80104424,
+     "result": "evicted",
+     "evicted_us": 151000000
+    },
+    "73792e0f1295f8a3dd936917e981e51b": {
+     "cost_us": 118156,
+     "first_us": 246359637,
+     "charge": 530694,
+     "blob_candidates": 1,
+     "finish_us": 80340736,
+     "result": "evicted",
+     "evicted_us": 151000000
+    },
+    "2969a8a756d839cbe55916e1ecc9d607": {
+     "cost_us": 85845,
+     "first_us": 224852195,
+     "charge": 72060,
+     "blob_candidates": 1,
+     "finish_us": 80288048,
+     "result": "evicted",
+     "evicted_us": 151000000
+    },
+    "246aa418d1ae9613c520df59eeb8d4d7": {
+     "cost_us": 85082,
+     "first_us": 144024818,
+     "charge": 244706,
+     "blob_candidates": 1,
+     "finish_us": 80458212,
+     "result": "evicted",
+     "evicted_us": 103000000
+    },
+    "59caf1e7fb38e1d75131c4a66f0e97dc": {
+     "cost_us": 84159,
+     "first_us": 221203683,
+     "charge": 600662,
+     "blob_candidates": 1,
+     "finish_us": 80509054,
+     "result": "evicted",
+     "evicted_us": 101000000
+    },
+    "2f908f1f72e429960ef1a0a99e1f4806": {
+     "cost_us": 82730,
+     "first_us": 225678171,
+     "charge": 68584,
+     "blob_candidates": 1,
+     "finish_us": 80623672,
+     "result": "evicted",
+     "evicted_us": 151000000
+    },
+    "feb7fa2b4be9247bcc3d22713b837d87": {
+     "cost_us": 81913,
+     "first_us": 225939100,
+     "charge": 81714,
+     "blob_candidates": 1,
+     "finish_us": 80672880,
+     "result": "evicted",
+     "evicted_us": 151000000
+    },
+    "c8d976c4efe58cb32942472fcacfa915": {
+     "cost_us": 74755,
+     "first_us": 163021645,
+     "charge": 81100,
+     "blob_candidates": 1,
+     "finish_us": 80773182,
+     "result": "evicted",
+     "evicted_us": 151000000
+    },
+    "22231af78f01de9fefebe0334c380e4f": {
+     "cost_us": 74132,
+     "first_us": 146282434,
+     "charge": 84718,
+     "blob_candidates": 1,
+     "finish_us": 80821144,
+     "result": "ready"
+    },
+    "a2d9d3e1372ef706fa89eec1bdd94261": {
+     "cost_us": 72829,
+     "first_us": 201407643,
+     "charge": 281370,
+     "blob_candidates": 1,
+     "finish_us": 80918840,
+     "result": "evicted",
+     "evicted_us": 101000000
+    },
+    "70fd79197e288168899aeff42bf55626": {
+     "cost_us": 71529,
+     "first_us": 147707462,
+     "charge": 71164,
+     "blob_candidates": 1,
+     "finish_us": 80964202,
+     "result": "evicted",
+     "evicted_us": 106000000
+    },
+    "f84ebae801a64b46bedcb5a8b520f8e8": {
+     "cost_us": 71891,
+     "first_us": 202642186,
+     "charge": 167886,
+     "blob_candidates": 1,
+     "finish_us": 81062622,
+     "result": "evicted",
+     "evicted_us": 102000000
+    },
+    "3021c9413ac7dea338e259e420e404c3": {
+     "cost_us": 70486,
+     "first_us": 148698492,
+     "charge": 76796,
+     "blob_candidates": 1,
+     "finish_us": 81105174,
+     "result": "evicted",
+     "evicted_us": 104000000
+    },
+    "4d6079e7d559887c3a24ab3e79f24425": {
+     "cost_us": 70503,
+     "first_us": 150634004,
+     "charge": 78968,
+     "blob_candidates": 1,
+     "finish_us": 81203628,
+     "result": "evicted",
+     "evicted_us": 105000000
+    },
+    "f59bdefb93b610d9739a1202e895dc56": {
+     "cost_us": 252766,
+     "first_us": 289528519,
+     "charge": 79992,
+     "blob_candidates": 1,
+     "finish_us": 81610706,
+     "result": "evicted",
+     "evicted_us": 153000000
+    }
+   }
+  },
+  {
+   "speed_factor": 1,
+   "trim_interval": 2,
+   "mib": 48,
+   "policy": "bytes",
+   "peak_charge": 17807390,
+   "worker_finish_s": 40.805353,
+   "ready": {
+    "100": 23,
+    "500": 19,
+    "1000": 7
+   },
+   "counts": {
+    "ready": 47,
+    "unused": 8,
+    "evicted": 33
+   },
+   "covered_us": 18498529,
+   "detail": {
+    "1b1a66a9f74087d3e80be848d64cb94e": {
+     "cost_us": 1233000,
+     "first_us": 6782326,
+     "charge": 67816,
+     "blob_candidates": 1,
+     "finish_us": 1233000,
+     "result": "ready"
+    },
+    "c3a81f115847014a15ad078cba0bdd21": {
+     "cost_us": 862000,
+     "first_us": 94618603,
+     "charge": 69532,
+     "blob_candidates": 1,
+     "finish_us": 862000,
+     "result": "ready"
+    },
+    "1d041f675dc331287ba34e3b122bd6b7": {
+     "cost_us": 369000,
+     "first_us": 93953026,
+     "charge": 78120,
+     "blob_candidates": 1,
+     "finish_us": 1231000,
+     "result": "ready"
+    },
+    "b7ccb1849d9d080e5071358212708cb1": {
+     "cost_us": 260000,
+     "first_us": 94804806,
+     "charge": 102774,
+     "blob_candidates": 1,
+     "finish_us": 1491000,
+     "result": "ready"
+    },
+    "33558f4d48c8f3fc889b444bd2827bae": {
+     "cost_us": 218000,
+     "first_us": 95185245,
+     "charge": 100922,
+     "blob_candidates": 1,
+     "finish_us": 1451000,
+     "result": "ready"
+    },
+    "47118dfb824a6e0672550378067aa5cf": {
+     "cost_us": 138000,
+     "first_us": 94475368,
+     "charge": 161238,
+     "blob_candidates": 1,
+     "finish_us": 1589000,
+     "result": "ready"
+    },
+    "d880800f6f9d84ce705397ce6d950208": {
+     "cost_us": 95000,
+     "first_us": 94993542,
+     "charge": 124838,
+     "blob_candidates": 1,
+     "finish_us": 1586000,
+     "result": "ready"
+    },
+    "9019ad9d902192d0ef01df0aa4c09c92": {
+     "cost_us": 88000,
+     "first_us": 94883429,
+     "charge": 135930,
+     "blob_candidates": 1,
+     "finish_us": 1674000,
+     "result": "ready"
+    },
+    "d1691cc0c4740cc134fb524dda370f89": {
+     "cost_us": 80000,
+     "first_us": 94644118,
+     "charge": 130046,
+     "blob_candidates": 1,
+     "finish_us": 1669000,
+     "result": "ready"
+    },
+    "db420f8c38972560b68919ced089fdbf": {
+     "cost_us": 80000,
+     "first_us": 94637690,
+     "charge": 519754,
+     "blob_candidates": 1,
+     "finish_us": 1749000,
+     "result": "ready"
+    },
+    "9a9abf421021fa7e1357b208b380e4d2": {
+     "cost_us": 78000,
+     "first_us": 94638551,
+     "charge": 66660,
+     "blob_candidates": 1,
+     "finish_us": 1752000,
+     "result": "ready"
+    },
+    "4cb6add108d16861be59755a103be250": {
+     "cost_us": 73000,
+     "first_us": 95318663,
+     "charge": 91062,
+     "blob_candidates": 1,
+     "finish_us": 1822000,
+     "result": "ready"
+    },
+    "3d8fb572dd89bc09c26801c4b8120902": {
+     "cost_us": 71000,
+     "first_us": 94745311,
+     "charge": 90310,
+     "blob_candidates": 1,
+     "finish_us": 1823000,
+     "result": "ready"
+    },
+    "1ebad450b55fc4fcf4b600f9d456faaf": {
+     "cost_us": 70000,
+     "first_us": 94647710,
+     "charge": 182722,
+     "blob_candidates": 1,
+     "finish_us": 1892000,
+     "result": "ready"
+    },
+    "4e9c1e3a2cd5f3e5a8fc1d7a42c36ec6": {
+     "cost_us": 5353000,
+     "first_us": 177092897,
+     "charge": 375942,
+     "blob_candidates": 1,
+     "finish_us": 7176000,
+     "result": "ready"
+    },
+    "881e8773bc9cecc72796a0a226bd3306": {
+     "cost_us": 4036991,
+     "first_us": 115476006,
+     "charge": 79400,
+     "blob_candidates": 1,
+     "finish_us": 5928991,
+     "result": "ready"
+    },
+    "17e385993bdb96b278540d33a390d604": {
+     "cost_us": 3865992,
+     "first_us": 115534266,
+     "charge": 240218,
+     "blob_candidates": 1,
+     "finish_us": 9794983,
+     "result": "ready"
+    },
+    "bbc4af277d1b4adc575c78f2d040699e": {
+     "cost_us": 6951000,
+     "first_us": 233070687,
+     "charge": 618478,
+     "blob_candidates": 1,
+     "finish_us": 14127000,
+     "result": "ready"
+    },
+    "6b695e6e9bf661b09ea530d43f009e9f": {
+     "cost_us": 6758000,
+     "first_us": 233053457,
+     "charge": 599634,
+     "blob_candidates": 1,
+     "finish_us": 16552983,
+     "result": "ready"
+    },
+    "571afc1633efbd4ee99c86a14594bd8f": {
+     "cost_us": 1772397,
+     "first_us": 168531911,
+     "charge": 331602,
+     "blob_candidates": 1,
+     "finish_us": 15899397,
+     "result": "ready"
+    },
+    "991410535ae3e30e4558a1180922f4f0": {
+     "cost_us": 4230000,
+     "first_us": 198552281,
+     "charge": 493338,
+     "blob_candidates": 1,
+     "finish_us": 20129397,
+     "result": "ready"
+    },
+    "ba70488142a9be01693fb77240bfd64a": {
+     "cost_us": 2312064,
+     "first_us": 334691208,
+     "charge": 317438,
+     "blob_candidates": 1,
+     "finish_us": 18865047,
+     "result": "ready"
+    },
+    "61f46b4cf1a4eb961b4ed9899a9c40c5": {
+     "cost_us": 3967000,
+     "first_us": 198533465,
+     "charge": 477550,
+     "blob_candidates": 1,
+     "finish_us": 22832047,
+     "result": "ready"
+    },
+    "afe1bfe108e2e2f0708425181db8282b": {
+     "cost_us": 3499000,
+     "first_us": null,
+     "charge": 355910,
+     "blob_candidates": 1,
+     "finish_us": 23628397,
+     "result": "unused"
+    },
+    "0094aaa5f93ab77a4530978fc6193664": {
+     "cost_us": 3433000,
+     "first_us": null,
+     "charge": 331058,
+     "blob_candidates": 1,
+     "finish_us": 26265047,
+     "result": "unused"
+    },
+    "c7495ed5f65f0cb31f0048d4bc79193d": {
+     "cost_us": 1463535,
+     "first_us": 241171508,
+     "charge": 184438,
+     "blob_candidates": 1,
+     "finish_us": 25091932,
+     "result": "ready"
+    },
+    "047b5f69190073a3cc98f8e903b5d077": {
+     "cost_us": 1359387,
+     "first_us": 242635689,
+     "charge": 177810,
+     "blob_candidates": 1,
+     "finish_us": 26451319,
+     "result": "ready"
+    },
+    "e62aceef55820e66bf62bb929f524d7e": {
+     "cost_us": 2887000,
+     "first_us": null,
+     "charge": 321422,
+     "blob_candidates": 1,
+     "finish_us": 29152047,
+     "result": "unused"
+    },
+    "1a980e41dbe4d02794129b6b825770a1": {
+     "cost_us": 1138622,
+     "first_us": 174923980,
+     "charge": 205590,
+     "blob_candidates": 1,
+     "finish_us": 27589941,
+     "result": "ready"
+    },
+    "37bf9b0f40599d120cfb1e3028812c2d": {
+     "cost_us": 2151000,
+     "first_us": null,
+     "charge": 260266,
+     "blob_candidates": 1,
+     "finish_us": 29740941,
+     "result": "unused"
+    },
+    "75e318643b7a07cc5e85806849e477a5": {
+     "cost_us": 1845000,
+     "first_us": null,
+     "charge": 209390,
+     "blob_candidates": 1,
+     "finish_us": 30997047,
+     "result": "unused"
+    },
+    "7e90f399ec57d186f9afb71a15108587": {
+     "cost_us": 1434000,
+     "first_us": null,
+     "charge": 154122,
+     "blob_candidates": 1,
+     "finish_us": 31174941,
+     "result": "unused"
+    },
+    "5c629c2ebc3e09a4b4bf0b17e183f8a3": {
+     "cost_us": 1041000,
+     "first_us": 223572300,
+     "charge": 194422,
+     "blob_candidates": 1,
+     "finish_us": 32038047,
+     "result": "ready"
+    },
+    "9b6aebb1dd2e1e635b420cf9a0677677": {
+     "cost_us": 1036000,
+     "first_us": 108756193,
+     "charge": 296690,
+     "blob_candidates": 1,
+     "finish_us": 32210941,
+     "result": "ready"
+    },
+    "be175d39aceb6b142ae3151632bd9806": {
+     "cost_us": 1023000,
+     "first_us": null,
+     "charge": 211450,
+     "blob_candidates": 1,
+     "finish_us": 33061047,
+     "result": "unused"
+    },
+    "f6463c3d42e4d51121fd0507fbbd669e": {
+     "cost_us": 1214000,
+     "first_us": null,
+     "charge": 218330,
+     "blob_candidates": 1,
+     "finish_us": 33424941,
+     "result": "unused"
+    },
+    "595c687cc9cc724b66616f7206709417": {
+     "cost_us": 328000,
+     "first_us": 161436873,
+     "charge": 329806,
+     "blob_candidates": 1,
+     "finish_us": 33389047,
+     "result": "evicted",
+     "evicted_us": 160000000
+    },
+    "57070b3a3e64aa7b2a986dffdb108eb6": {
+     "cost_us": 303000,
+     "first_us": 195518233,
+     "charge": 263430,
+     "blob_candidates": 1,
+     "finish_us": 33692047,
+     "result": "evicted",
+     "evicted_us": 160000000
+    },
+    "27598939aa835dc9b885a74275407759": {
+     "cost_us": 335000,
+     "first_us": 183908641,
+     "charge": 414046,
+     "blob_candidates": 1,
+     "finish_us": 33759941,
+     "result": "evicted",
+     "evicted_us": 158000000
+    },
+    "d5c1cb544fb17d29761e6a395a4186ee": {
+     "cost_us": 329000,
+     "first_us": 150917563,
+     "charge": 153110,
+     "blob_candidates": 1,
+     "finish_us": 34021047,
+     "result": "ready"
+    },
+    "c3219aa7a1a2ba1706b9cdb809683a44": {
+     "cost_us": 298000,
+     "first_us": 334230393,
+     "charge": 250082,
+     "blob_candidates": 1,
+     "finish_us": 34057941,
+     "result": "evicted",
+     "evicted_us": 158000000
+    },
+    "f612a9f0502d51dc5d58d33045124c33": {
+     "cost_us": 179692,
+     "first_us": 114304568,
+     "charge": 66824,
+     "blob_candidates": 1,
+     "finish_us": 34200739,
+     "result": "ready"
+    },
+    "46c6b6722b1ebb157d792d31e272e4af": {
+     "cost_us": 205811,
+     "first_us": 120039710,
+     "charge": 120134,
+     "blob_candidates": 1,
+     "finish_us": 34263752,
+     "result": "ready"
+    },
+    "6a72c689f44a72b8f13691204cc2644f": {
+     "cost_us": 80508,
+     "first_us": 114121646,
+     "charge": 219990,
+     "blob_candidates": 1,
+     "finish_us": 34281247,
+     "result": "evicted",
+     "evicted_us": 106000000
+    },
+    "182f7b6b8d87d16842da503847eda3c1": {
+     "cost_us": 76811,
+     "first_us": 119861228,
+     "charge": 200514,
+     "blob_candidates": 1,
+     "finish_us": 34340563,
+     "result": "evicted",
+     "evicted_us": 104000000
+    },
+    "ace514e2202bdf2ba956c9748bbafd97": {
+     "cost_us": 75493,
+     "first_us": 138127314,
+     "charge": 221646,
+     "blob_candidates": 1,
+     "finish_us": 34356740,
+     "result": "evicted",
+     "evicted_us": 102000000
+    },
+    "3ff93c5ef641d71fbd122579ccbe430f": {
+     "cost_us": 917936,
+     "first_us": 168533651,
+     "charge": 206682,
+     "blob_candidates": 1,
+     "finish_us": 35258499,
+     "result": "ready"
+    },
+    "bb3c3d8f861a250ce48e5767da81105f": {
+     "cost_us": 928178,
+     "first_us": 176062699,
+     "charge": 205670,
+     "blob_candidates": 1,
+     "finish_us": 35284918,
+     "result": "ready"
+    },
+    "8e7697a2d266da47cccd04c250bcb50c": {
+     "cost_us": 841532,
+     "first_us": 171618246,
+     "charge": 219142,
+     "blob_candidates": 1,
+     "finish_us": 36100031,
+     "result": "ready"
+    },
+    "d7727f730b1b88bc798160d0f4082146": {
+     "cost_us": 836179,
+     "first_us": 173916306,
+     "charge": 190802,
+     "blob_candidates": 1,
+     "finish_us": 36121097,
+     "result": "ready"
+    },
+    "1acc3a33218b197815d0dc7dafef6068": {
+     "cost_us": 783095,
+     "first_us": 239141757,
+     "charge": 191058,
+     "blob_candidates": 1,
+     "finish_us": 36883126,
+     "result": "ready"
+    },
+    "d00da124d6011e755404d20d998767c8": {
+     "cost_us": 734925,
+     "first_us": 172471874,
+     "charge": 222458,
+     "blob_candidates": 1,
+     "finish_us": 36856022,
+     "result": "ready"
+    },
+    "c60575b77cefcd02505e31d82a5c2b14": {
+     "cost_us": 690893,
+     "first_us": 236975225,
+     "charge": 191006,
+     "blob_candidates": 1,
+     "finish_us": 37546915,
+     "result": "ready"
+    },
+    "fe0061d372e529a29b27ca545ffbc71c": {
+     "cost_us": 671263,
+     "first_us": 276000907,
+     "charge": 141790,
+     "blob_candidates": 1,
+     "finish_us": 37554389,
+     "result": "ready"
+    },
+    "2e0f64555d985e898882f4985f136898": {
+     "cost_us": 599952,
+     "first_us": 221192106,
+     "charge": 228866,
+     "blob_candidates": 1,
+     "finish_us": 38146867,
+     "result": "ready"
+    },
+    "9db879e98b2f97ab76dfacbea9d55edd": {
+     "cost_us": 562029,
+     "first_us": 221192248,
+     "charge": 349070,
+     "blob_candidates": 1,
+     "finish_us": 38116418,
+     "result": "ready"
+    },
+    "56477066bcc3be6e6239bc19190458ba": {
+     "cost_us": 541108,
+     "first_us": 230160942,
+     "charge": 134446,
+     "blob_candidates": 1,
+     "finish_us": 38657526,
+     "result": "ready"
+    },
+    "d75afe976fc747be6d0f0291d5d1aa71": {
+     "cost_us": 518856,
+     "first_us": 174925990,
+     "charge": 82256,
+     "blob_candidates": 1,
+     "finish_us": 38665723,
+     "result": "ready"
+    },
+    "c789f2a76ab88ad5ce55462eee5fb7fb": {
+     "cost_us": 263191,
+     "first_us": 232955258,
+     "charge": 144138,
+     "blob_candidates": 1,
+     "finish_us": 38920717,
+     "result": "ready"
+    },
+    "0b8165cb15e7acf45ca1815a12f5bf2a": {
+     "cost_us": 298208,
+     "first_us": 174960782,
+     "charge": 92946,
+     "blob_candidates": 1,
+     "finish_us": 38963931,
+     "result": "evicted",
+     "evicted_us": 158000000
+    },
+    "523d2cba049008930d4e8b557abf65fb": {
+     "cost_us": 280937,
+     "first_us": 161571952,
+     "charge": 74320,
+     "blob_candidates": 1,
+     "finish_us": 39201654,
+     "result": "evicted",
+     "evicted_us": 156000000
+    },
+    "9411e7c8d624cef368fc0d4e7db3d97d": {
+     "cost_us": 245211,
+     "first_us": 208239565,
+     "charge": 74932,
+     "blob_candidates": 1,
+     "finish_us": 39209142,
+     "result": "evicted",
+     "evicted_us": 156000000
+    },
+    "373284f9766e7ca3364d9ff1b9490d83": {
+     "cost_us": 122699,
+     "first_us": 204386674,
+     "charge": 130346,
+     "blob_candidates": 1,
+     "finish_us": 39324353,
+     "result": "evicted",
+     "evicted_us": 156000000
+    },
+    "dfe1cc8360db77cb1721bf4d7803d3dd": {
+     "cost_us": 121478,
+     "first_us": 221186168,
+     "charge": 193678,
+     "blob_candidates": 1,
+     "finish_us": 39330620,
+     "result": "evicted",
+     "evicted_us": 154000000
+    },
+    "ef32bc59ee49b297bb4bb585d94168f8": {
+     "cost_us": 223451,
+     "first_us": 246134892,
+     "charge": 510662,
+     "blob_candidates": 1,
+     "finish_us": 39547804,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "5d5f280b1ed1c8b105e3c94ec3f9ae3c": {
+     "cost_us": 160914,
+     "first_us": 163219065,
+     "charge": 88914,
+     "blob_candidates": 1,
+     "finish_us": 39491534,
+     "result": "evicted",
+     "evicted_us": 154000000
+    },
+    "00ed8c034c987e03618ed0f62902b166": {
+     "cost_us": 110001,
+     "first_us": 226236607,
+     "charge": 189418,
+     "blob_candidates": 1,
+     "finish_us": 39601535,
+     "result": "evicted",
+     "evicted_us": 154000000
+    },
+    "f4f877b89e4596c7514ef0ca9d679378": {
+     "cost_us": 105691,
+     "first_us": 232946943,
+     "charge": 213482,
+     "blob_candidates": 1,
+     "finish_us": 39653495,
+     "result": "evicted",
+     "evicted_us": 154000000
+    },
+    "f9f69d94701fb18c944853a3741951e9": {
+     "cost_us": 186546,
+     "first_us": 175444947,
+     "charge": 82256,
+     "blob_candidates": 1,
+     "finish_us": 39788081,
+     "result": "evicted",
+     "evicted_us": 154000000
+    },
+    "c8b2eb7e8bc0d609f84fe975e2aa6ace": {
+     "cost_us": 118907,
+     "first_us": 229277897,
+     "charge": 72784,
+     "blob_candidates": 1,
+     "finish_us": 39772402,
+     "result": "evicted",
+     "evicted_us": 154000000
+    },
+    "d1d9b4a424537c79d29101df0b52b967": {
+     "cost_us": 157238,
+     "first_us": 203333603,
+     "charge": 97222,
+     "blob_candidates": 1,
+     "finish_us": 39929640,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "413d6415f95e1e8ca2a4aa2250eaabb9": {
+     "cost_us": 143592,
+     "first_us": 216629327,
+     "charge": 70156,
+     "blob_candidates": 1,
+     "finish_us": 39931673,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "57e651b4f78b9494dc265300bf042647": {
+     "cost_us": 128539,
+     "first_us": 147712690,
+     "charge": 69596,
+     "blob_candidates": 1,
+     "finish_us": 40058179,
+     "result": "ready"
+    },
+    "fb6230be7333defd472b6468c62b06db": {
+     "cost_us": 120539,
+     "first_us": 216773339,
+     "charge": 70892,
+     "blob_candidates": 1,
+     "finish_us": 40052212,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "73792e0f1295f8a3dd936917e981e51b": {
+     "cost_us": 118156,
+     "first_us": 246359637,
+     "charge": 530694,
+     "blob_candidates": 1,
+     "finish_us": 40170368,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "2969a8a756d839cbe55916e1ecc9d607": {
+     "cost_us": 85845,
+     "first_us": 224852195,
+     "charge": 72060,
+     "blob_candidates": 1,
+     "finish_us": 40144024,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "246aa418d1ae9613c520df59eeb8d4d7": {
+     "cost_us": 85082,
+     "first_us": 144024818,
+     "charge": 244706,
+     "blob_candidates": 1,
+     "finish_us": 40229106,
+     "result": "evicted",
+     "evicted_us": 106000000
+    },
+    "59caf1e7fb38e1d75131c4a66f0e97dc": {
+     "cost_us": 84159,
+     "first_us": 221203683,
+     "charge": 600662,
+     "blob_candidates": 1,
+     "finish_us": 40254527,
+     "result": "evicted",
+     "evicted_us": 102000000
+    },
+    "2f908f1f72e429960ef1a0a99e1f4806": {
+     "cost_us": 82730,
+     "first_us": 225678171,
+     "charge": 68584,
+     "blob_candidates": 1,
+     "finish_us": 40311836,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "feb7fa2b4be9247bcc3d22713b837d87": {
+     "cost_us": 81913,
+     "first_us": 225939100,
+     "charge": 81714,
+     "blob_candidates": 1,
+     "finish_us": 40336440,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "c8d976c4efe58cb32942472fcacfa915": {
+     "cost_us": 74755,
+     "first_us": 163021645,
+     "charge": 81100,
+     "blob_candidates": 1,
+     "finish_us": 40386591,
+     "result": "evicted",
+     "evicted_us": 152000000
+    },
+    "22231af78f01de9fefebe0334c380e4f": {
+     "cost_us": 74132,
+     "first_us": 146282434,
+     "charge": 84718,
+     "blob_candidates": 1,
+     "finish_us": 40410572,
+     "result": "ready"
+    },
+    "a2d9d3e1372ef706fa89eec1bdd94261": {
+     "cost_us": 72829,
+     "first_us": 201407643,
+     "charge": 281370,
+     "blob_candidates": 1,
+     "finish_us": 40459420,
+     "result": "evicted",
+     "evicted_us": 102000000
+    },
+    "70fd79197e288168899aeff42bf55626": {
+     "cost_us": 71529,
+     "first_us": 147707462,
+     "charge": 71164,
+     "blob_candidates": 1,
+     "finish_us": 40482101,
+     "result": "ready"
+    },
+    "f84ebae801a64b46bedcb5a8b520f8e8": {
+     "cost_us": 71891,
+     "first_us": 202642186,
+     "charge": 167886,
+     "blob_candidates": 1,
+     "finish_us": 40531311,
+     "result": "evicted",
+     "evicted_us": 104000000
+    },
+    "3021c9413ac7dea338e259e420e404c3": {
+     "cost_us": 70486,
+     "first_us": 148698492,
+     "charge": 76796,
+     "blob_candidates": 1,
+     "finish_us": 40552587,
+     "result": "evicted",
+     "evicted_us": 108000000
+    },
+    "4d6079e7d559887c3a24ab3e79f24425": {
+     "cost_us": 70503,
+     "first_us": 150634004,
+     "charge": 78968,
+     "blob_candidates": 1,
+     "finish_us": 40601814,
+     "result": "evicted",
+     "evicted_us": 110000000
+    },
+    "f59bdefb93b610d9739a1202e895dc56": {
+     "cost_us": 252766,
+     "first_us": 289528519,
+     "charge": 79992,
+     "blob_candidates": 1,
+     "finish_us": 40805353,
+     "result": "evicted",
+     "evicted_us": 156000000
+    }
+   }
+  }
+ ]
+}

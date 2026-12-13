@@ -1,0 +1,15 @@
+{
+  "start": "2026-12-12T03:30:59.694880-03:00",
+  "end": "2026-12-12T03:31:18.713406-03:00",
+  "exit": 124,
+  "reason": "timeout_forced",
+  "free_min": 266665676800,
+  "before": [
+    "fea00170c6f3ca7c12cacdffa8ae911b4934fa88c58781f8c5f6f6b853749ca0",
+    "ba2a5a7cd871f9a03d5c12c190b375501af7eacf5d9568021beb6cf6f83098d9"
+  ],
+  "after": [
+    "fea00170c6f3ca7c12cacdffa8ae911b4934fa88c58781f8c5f6f6b853749ca0",
+    "ba2a5a7cd871f9a03d5c12c190b375501af7eacf5d9568021beb6cf6f83098d9"
+  ]
+}

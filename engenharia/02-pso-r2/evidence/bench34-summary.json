@@ -1,0 +1,157 @@
+{
+  "note": "Historical-trained diagnostic D3D12 bench (exact 34 base+quad delta recipes from investigacao-30/resident-34.s3 over baseline resident.s3) executed through the real larp-gpu D3D12CreateDevice/HostPipeline/shader_replace/blobs route in a disposable cache on S:. Not unseen-route validation.",
+  "meta": {
+    "timestamp": "2026-12-13T08:43:01.5384744-03:00",
+    "pass1": {
+      "label": "delta-pass1-cold",
+      "rc": 0,
+      "wall_ms": 18881,
+      "peak_ws_mib": 459.46,
+      "peak_commit_mib": 503.9
+    },
+    "pass2": {
+      "label": "delta-pass2-warm",
+      "rc": 0,
+      "wall_ms": 2824.9,
+      "peak_ws_mib": 318.17,
+      "peak_commit_mib": 387.38
+    },
+    "disposable_blobs_count": 46,
+    "disposable_blobs_bytes": 4378774,
+    "warm_manifest_bytes": 0
+  },
+  "pass1_cold_disposable": {
+    "issued": {
+      "listed": 88588,
+      "matched": 34,
+      "missing": 0,
+      "compute": 0,
+      "graphics": 30,
+      "quad": 15,
+      "dispatch_ms": 311
+    },
+    "manifest_loaded": null,
+    "done": {
+      "wait_ms": 15894,
+      "save_ms": 2846,
+      "total_ms": 18766
+    },
+    "s3_create_logged_ge20ms": 44,
+    "ready_true": 44,
+    "ready_false": 0,
+    "rejected_total": 0,
+    "with_cold_compile": 44,
+    "with_cached_blob": 0,
+    "us_ms_median": 850.59,
+    "us_ms_max": 4314.35,
+    "cold_ms_sum": 47788.9,
+    "cached_ms_sum": 0,
+    "critical_4_logged": {
+      "b07acae5": {
+        "base": "b07acae5dab2c900a278a760d474cb36",
+        "quad": false,
+        "ms": 2194.11,
+        "cold_ms": 1996.53,
+        "cached_ms": 0.0,
+        "rejected": 0,
+        "ready": true
+      },
+      "008852d0": {
+        "base": "008852d0ff191fac7c7a39ea36643b34",
+        "quad": false,
+        "ms": 2862.63,
+        "cold_ms": 2455.99,
+        "cached_ms": 0.0,
+        "rejected": 0,
+        "ready": true
+      },
+      "81f046d3": {
+        "base": "81f046d3151d311c3959fc92e64a19b3",
+        "quad": false,
+        "ms": 3608.95,
+        "cold_ms": 3085.24,
+        "cached_ms": 0.0,
+        "rejected": 0,
+        "ready": true
+      },
+      "6d148da2": {
+        "base": "6d148da28505ba5d4007444557e22a1d",
+        "quad": false,
+        "ms": 3692.24,
+        "cold_ms": 2870.76,
+        "cached_ms": 0.0,
+        "rejected": 0,
+        "ready": true
+      }
+    }
+  },
+  "pass2_warm_disposable": {
+    "issued": {
+      "listed": 88589,
+      "matched": 34,
+      "missing": 0,
+      "compute": 0,
+      "graphics": 30,
+      "quad": 15,
+      "dispatch_ms": 312
+    },
+    "manifest_loaded": {
+      "entries": 45,
+      "mode": "On",
+      "ms": 979
+    },
+    "done": {
+      "wait_ms": 1784,
+      "save_ms": 941,
+      "total_ms": 2747
+    },
+    "s3_create_logged_ge20ms": 10,
+    "ready_true": 10,
+    "ready_false": 0,
+    "rejected_total": 0,
+    "with_cold_compile": 0,
+    "with_cached_blob": 10,
+    "us_ms_median": 27.55,
+    "us_ms_max": 89.88,
+    "cold_ms_sum": 0,
+    "cached_ms_sum": 333.0,
+    "critical_4_logged": {
+      "6d148da2": {
+        "base": "6d148da28505ba5d4007444557e22a1d",
+        "quad": false,
+        "ms": 43.04,
+        "cold_ms": 0.0,
+        "cached_ms": 26.64,
+        "rejected": 0,
+        "ready": true
+      },
+      "008852d0": {
+        "base": "008852d0ff191fac7c7a39ea36643b34",
+        "quad": false,
+        "ms": 66.15,
+        "cold_ms": 0.0,
+        "cached_ms": 47.36,
+        "rejected": 0,
+        "ready": true
+      },
+      "81f046d3": {
+        "base": "81f046d3151d311c3959fc92e64a19b3",
+        "quad": false,
+        "ms": 74.46,
+        "cold_ms": 0.0,
+        "cached_ms": 57.67,
+        "rejected": 0,
+        "ready": true
+      },
+      "b07acae5": {
+        "base": "b07acae5dab2c900a278a760d474cb36",
+        "quad": false,
+        "ms": 89.88,
+        "cold_ms": 0.0,
+        "cached_ms": 74.77,
+        "rejected": 0,
+        "ready": true
+      }
+    }
+  }
+}

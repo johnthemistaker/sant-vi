@@ -1,0 +1,2055 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 5c65d7f..ed4f283 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,11 @@
+ # Changelog
+ 
++## 0.6.1 - Nightclub lighting and aiming stutter
++
++- Fixed bright blocks in nightclub fog by restoring the original lighting shader. Updates also ignore the affected file left by 0.6.0 ([#663](https://github.com/skuza-oss/vodka/issues/663), [#675](https://github.com/skuza-oss/vodka/issues/675)).
++- Reduced texture loading stalls that can cause frame drops when aiming or during gunfights ([#680](https://github.com/skuza-oss/vodka/issues/680)). Thanks to [iPixzl](https://github.com/iPixzl/larp/tree/ba78cbcbebeb9a236ac6ce1632a5e6ca3cdfb484) for the texture streaming work adapted for VODKA.
++- Keep your shader cache. Only pipelines that used the affected shader need to rebuild.
++
+ ## 0.6.0 - Frame pacing, streaming and cutscene transitions
+ 
+ ### Rendering and memory
+diff --git a/crates/larp-gpu/d3d12ma/D3D12MemAlloc.cpp b/crates/larp-gpu/d3d12ma/D3D12MemAlloc.cpp
+index 9439038..8b8a20b 100644
+--- a/crates/larp-gpu/d3d12ma/D3D12MemAlloc.cpp
++++ b/crates/larp-gpu/d3d12ma/D3D12MemAlloc.cpp
+@@ -21,6 +21,7 @@
+ //
+ 
+ #include "D3D12MemAlloc.h"
++#include <atomic>
+ 
+ #include <combaseapi.h>
+ #include <mutex>
+@@ -4842,6 +4843,10 @@ void BlockMetadata_TLSF::GetAllocationInfo(AllocHandle allocHandle, VIRTUAL_ALLO
+     outInfo.pPrivateData = block->PrivateData();
+ }
+ 
++// larp: the worst case of `CreateAllocationRequest` below searches only the lists that can hold
++// the allocation (`larp_d3d12ma_create`, LARP_TEXHEAP_FAST_SEARCH); false: every list, as released.
++std::atomic<bool> g_LarpTlsfNarrowSearch{true};
++
+ bool BlockMetadata_TLSF::CreateAllocationRequest(
+     UINT64 allocSize,
+     UINT64 allocAlignment,
+@@ -4985,7 +4990,22 @@ bool BlockMetadata_TLSF::CreateAllocationRequest(
+     }
+ 
+     // Worst case, full search has to be done
+-    while (++nextListIndex < m_ListsCount)
++    // larp: a list below allocSize's holds only blocks smaller than allocSize (a block's list grows
++    // with its size), and when FindFreeBlock finds no block from sizeForNextList's list on, those
++    // lists are all empty: neither can hold the allocation, so only the lists between are searched,
++    // with the same result. In a pool of many heaps with fragmented free space every heap that could
++    // not take a texture walked every free block it has, 15 ms a frame in a trace.
++    UINT32 searchEnd = m_ListsCount;
++    if (g_LarpTlsfNarrowSearch.load(std::memory_order_relaxed))
++    {
++        const UINT32 lowest = GetListIndex(allocSize);
++        if (nextListIndex + 1 < lowest)
++            nextListIndex = lowest - 1;
++        UINT32 upperIndex = 0;
++        if (FindFreeBlock(sizeForNextList, upperIndex) == NULL)
++            searchEnd = D3D12MA_MIN(m_ListsCount, GetListIndex(sizeForNextList));
++    }
++    while (++nextListIndex < searchEnd)
+     {
+         nextListBlock = m_FreeList[nextListIndex];
+         while (nextListBlock)
+diff --git a/crates/larp-gpu/d3d12ma/shim.cpp b/crates/larp-gpu/d3d12ma/shim.cpp
+index ae160b7..bab0836 100644
+--- a/crates/larp-gpu/d3d12ma/shim.cpp
++++ b/crates/larp-gpu/d3d12ma/shim.cpp
+@@ -36,6 +36,8 @@
+ #include <algorithm>
+ #include <atomic>
+ #include <mutex>
++#include <shared_mutex>
++#include <cstring>
+ #include <new>
+ #include <unordered_map>
+ #include <vector>
+@@ -69,7 +71,52 @@ static HRESULT guarded(Body&& body) noexcept {
+ // {5C2E8E1B-93F4-4B0C-A6D1-3E7F0B2A9C44}
+ static const GUID PIECE = { 0x5c2e8e1b, 0x93f4, 0x4b0c, { 0xa6, 0xd1, 0x3e, 0x7f, 0x0b, 0x2a, 0x9c, 0x44 } };
+ 
++namespace D3D12MA {
++// D3D12MemAlloc.cpp: the TLSF worst-case search narrowed to the lists that can hold the allocation.
++extern std::atomic<bool> g_LarpTlsfNarrowSearch;
++}
++
++// `larp_d3d12ma_create`'s flags.
++static const UINT32 LARP_D3D12MA_INFO_CACHE = 1;
++static const UINT32 LARP_D3D12MA_NARROW_SEARCH = 2;
++
++// A description as a key: every field, no padding.
++struct InfoKey {
++    UINT64 words[6];
++    bool operator==(const InfoKey& other) const { return std::memcmp(words, other.words, sizeof words) == 0; }
++};
++
++struct InfoKeyHash {
++    size_t operator()(const InfoKey& key) const {
++        UINT64 h = 0xcbf29ce484222325ull;
++        for (UINT64 w : key.words) {
++            h ^= w;
++            h *= 0x100000001b3ull;
++            h ^= h >> 29;
++        }
++        return static_cast<size_t>(h);
++    }
++};
++
++static InfoKey key_of(const D3D12_RESOURCE_DESC* d) {
++    InfoKey k;
++    k.words[0] = static_cast<UINT64>(d->Dimension) | static_cast<UINT64>(d->Layout) << 32;
++    k.words[1] = d->Alignment;
++    k.words[2] = d->Width;
++    k.words[3] = static_cast<UINT64>(d->Height) | static_cast<UINT64>(d->DepthOrArraySize) << 32 |
++                 static_cast<UINT64>(d->MipLevels) << 48;
++    k.words[4] = static_cast<UINT64>(d->Format) | static_cast<UINT64>(d->Flags) << 32;
++    k.words[5] = static_cast<UINT64>(d->SampleDesc.Count) | static_cast<UINT64>(d->SampleDesc.Quality) << 32;
++    return k;
++}
++
++// The most descriptions kept; past it the cache starts again.
++static const size_t INFO_KEPT = 16384;
++
+ struct Heaps {
++    bool cache = false;
++    std::shared_mutex infoLock;
++    std::unordered_map<InfoKey, D3D12_RESOURCE_ALLOCATION_INFO, InfoKeyHash> infos;
+     D3D12MA::Allocator* allocator;
+     // Size-segregated pools to bound external fragmentation:
+     // [0] medium non-RT (<= 1 MiB, 64 KiB aligned)       -> block / 2 (16 MiB on 8 GB, 32 MiB on 12+ GB)
+@@ -189,7 +236,7 @@ static Piece* piece_of(ID3D12Resource* texture) {
+ }
+ 
+ // The allocator and its size-segregated pools of heaps.
+-static HRESULT create(ID3D12Device* device, IDXGIAdapter* adapter, UINT64 block, Heaps** heaps) {
++static HRESULT create(ID3D12Device* device, IDXGIAdapter* adapter, UINT64 block, UINT32 flags, Heaps** heaps) {
+     D3D12MA::ALLOCATOR_DESC desc = {};
+     desc.pDevice = device;
+     desc.pAdapter = adapter;
+@@ -199,6 +246,8 @@ static HRESULT create(ID3D12Device* device, IDXGIAdapter* adapter, UINT64 block,
+     made->allocator = nullptr;
+     for (D3D12MA::Pool*& pool : made->pools) pool = nullptr;
+     made->block = block;
++    made->cache = (flags & LARP_D3D12MA_INFO_CACHE) != 0;
++    D3D12MA::g_LarpTlsfNarrowSearch.store((flags & LARP_D3D12MA_NARROW_SEARCH) != 0, std::memory_order_relaxed);
+     for (int i = 0; i < 5; ++i) made->sizes[i] = block_for_pool(block, i);
+     HRESULT hr = D3D12MA::CreateAllocator(&desc, &made->allocator);
+     for (int i = 0; SUCCEEDED(hr) && i < 5; ++i) {
+@@ -220,9 +269,9 @@ static HRESULT create(ID3D12Device* device, IDXGIAdapter* adapter, UINT64 block,
+     return S_OK;
+ }
+ 
+-extern "C" HRESULT larp_d3d12ma_create(ID3D12Device* device, IDXGIAdapter* adapter, UINT64 block, Heaps** heaps) {
++extern "C" HRESULT larp_d3d12ma_create(ID3D12Device* device, IDXGIAdapter* adapter, UINT64 block, UINT32 flags, Heaps** heaps) {
+     *heaps = nullptr;
+-    return guarded([&] { return create(device, adapter, block, heaps); });
++    return guarded([&] { return create(device, adapter, block, flags, heaps); });
+ }
+ 
+ // The most a texture takes at the default alignment for the small alignment to be asked for it.
+@@ -230,19 +279,56 @@ extern "C" HRESULT larp_d3d12ma_create(ID3D12Device* device, IDXGIAdapter* adapt
+ // texture with all its levels takes under 128 KiB; the device says whether one asked is allowed.
+ static const UINT64 SMALL_MOST = 128 << 10;
+ 
++// DirectX-Headers exposes the COM return buffer explicitly on Windows GNU.
++static D3D12_RESOURCE_ALLOCATION_INFO ask_device(ID3D12Device* device, const D3D12_RESOURCE_DESC* desc) {
++#if defined(_MSC_VER) || !defined(_WIN32)
++    return device->GetResourceAllocationInfo(0, 1, desc);
++#else
++    D3D12_RESOURCE_ALLOCATION_INFO info;
++    return *device->GetResourceAllocationInfo(&info, 0, 1, desc);
++#endif
++}
++
++// What `desc` takes: kept by description with the cache (answers the device refused are not kept).
++static D3D12_RESOURCE_ALLOCATION_INFO allocation_info(Heaps* heaps, ID3D12Device* device,
++                                                      const D3D12_RESOURCE_DESC* desc) {
++    if (!heaps->cache) return ask_device(device, desc);
++    const InfoKey key = key_of(desc);
++    {
++        std::shared_lock<std::shared_mutex> read(heaps->infoLock);
++        auto found = heaps->infos.find(key);
++        if (found != heaps->infos.end()) return found->second;
++    }
++    const D3D12_RESOURCE_ALLOCATION_INFO info = ask_device(device, desc);
++    if (info.SizeInBytes == UINT64_MAX) return info;
++    try {
++        std::unique_lock<std::shared_mutex> write(heaps->infoLock);
++        if (heaps->infos.size() >= INFO_KEPT) heaps->infos.clear();
++        heaps->infos.emplace(key, info);
++    } catch (...) {
++        // Not kept: asked again next time.
++    }
++    return info;
++}
++
++// The cache's answer for `desc` against the device's: for the layer's tests.
++extern "C" int larp_d3d12ma_info_key_equal(const D3D12_RESOURCE_DESC* a, const D3D12_RESOURCE_DESC* b) {
++    return key_of(a) == key_of(b) ? 1 : 0;
++}
++
+ // What `desc` takes placed on 4 KiB, where that is allowed and is less than `whole` (what it takes
+ // at the default alignment): `desc` then names that alignment, as the placed texture's description
+ // must. Not for a target (the host allows those only the default) nor a texture of several samples.
+ // A host that cannot place on 4 KiB answers with the default alignment, with a size made larger so
+ // that it can align the texture itself (vkd3d-proton, where the driver wants more), or with no
+ // size: each leaves `desc` as it was.
+-static bool on_4k(ID3D12Device* device, D3D12_RESOURCE_DESC* desc, D3D12_RESOURCE_ALLOCATION_INFO* whole) {
++static bool on_4k(Heaps* heaps, ID3D12Device* device, D3D12_RESOURCE_DESC* desc, D3D12_RESOURCE_ALLOCATION_INFO* whole) {
+     if (whole->SizeInBytes > SMALL_MOST || desc->Alignment != 0 || desc->SampleDesc.Count != 1 ||
+         desc->Layout != D3D12_TEXTURE_LAYOUT_UNKNOWN || desc->Dimension == D3D12_RESOURCE_DIMENSION_BUFFER ||
+         (desc->Flags & (D3D12_RESOURCE_FLAG_ALLOW_RENDER_TARGET | D3D12_RESOURCE_FLAG_ALLOW_DEPTH_STENCIL)))
+         return false;
+     desc->Alignment = D3D12_SMALL_RESOURCE_PLACEMENT_ALIGNMENT;
+-    const D3D12_RESOURCE_ALLOCATION_INFO on = device->GetResourceAllocationInfo(0, 1, desc);
++    const D3D12_RESOURCE_ALLOCATION_INFO on = allocation_info(heaps, device, desc);
+     if (on.SizeInBytes != UINT64_MAX && on.Alignment == D3D12_SMALL_RESOURCE_PLACEMENT_ALIGNMENT &&
+         on.SizeInBytes < whole->SizeInBytes) {
+         *whole = on;
+@@ -320,10 +406,10 @@ static HRESULT texture_placed(Heaps* heaps, ID3D12Device* device, const D3D12_RE
+                               D3D12_RESOURCE_STATES state, BOOL grow, ID3D12Resource** texture,
+                               UINT64* bytes, UINT32* how, UINT64* saved) {
+     D3D12_RESOURCE_DESC desc = *asked;
+-    const D3D12_RESOURCE_ALLOCATION_INFO whole = device->GetResourceAllocationInfo(0, 1, &desc);
++    const D3D12_RESOURCE_ALLOCATION_INFO whole = allocation_info(heaps, device, &desc);
+     if (whole.SizeInBytes == UINT64_MAX) return E_INVALIDARG;
+     D3D12_RESOURCE_ALLOCATION_INFO info = whole;
+-    if (on_4k(device, &desc, &info)) {
++    if (on_4k(heaps, device, &desc, &info)) {
+         *bytes = info.SizeInBytes;
+         if (SUCCEEDED(place(heaps, device, &desc, &info, true, state, grow, texture, how))) {
+             *how += 4;
+@@ -433,7 +519,7 @@ static HRESULT relocate(Heaps* heaps, ID3D12Device* device, ID3D12Resource* old,
+     D3D12_RESOURCE_DESC desc;
+     old->GetDesc(&desc);
+ #endif
+-    const D3D12_RESOURCE_ALLOCATION_INFO info = device->GetResourceAllocationInfo(0, 1, &desc);
++    const D3D12_RESOURCE_ALLOCATION_INFO info = allocation_info(heaps, device, &desc);
+     if (info.SizeInBytes == UINT64_MAX || info.SizeInBytes == 0) return E_FAIL;
+     D3D12MA::ALLOCATION_DESC in = {};
+     in.CustomPool = heaps->pools[pool];
+diff --git a/crates/larp-gpu/src/descriptor/host.rs b/crates/larp-gpu/src/descriptor/host.rs
+index 3c7a469..88e30b7 100644
+--- a/crates/larp-gpu/src/descriptor/host.rs
++++ b/crates/larp-gpu/src/descriptor/host.rs
+@@ -3483,6 +3483,9 @@ fn make_inner(
+                 {
+                     return None;
+                 }
++                // A list already sent may read the slot: the texture must be
++                // resident before its view is there (`crate::residency`).
++                crate::residency::settle(texture);
+                 // SAFETY: a live texture and a slot of our heap.
+                 unsafe {
+                     device.CreateShaderResourceView(
+@@ -3550,6 +3553,7 @@ fn make_inner(
+             {
+                 return None;
+             }
++            crate::residency::settle(texture);
+             // SAFETY: a live texture and a slot of our heap.
+             unsafe {
+                 device.CreateUnorderedAccessView(
+@@ -3669,6 +3673,7 @@ fn make_event_found(
+     }
+     #[cfg(feature = "diagnostics")]
+     crate::nullviews::made(if hosted.ready() { 0 } else { crate::nullviews::NOT_FILLED });
++    crate::residency::settle(texture);
+     // SAFETY: a live texture and a slot of our heap.
+     unsafe { host.device.CreateShaderResourceView(texture, Some(&desc), at) };
+     crate::shows::wrote(at, Some(texture), "as a view of a placed texture");
+diff --git a/crates/larp-gpu/src/heaps.rs b/crates/larp-gpu/src/heaps.rs
+index 160b52a..b1638b4 100644
+--- a/crates/larp-gpu/src/heaps.rs
++++ b/crates/larp-gpu/src/heaps.rs
+@@ -33,7 +33,7 @@
+ //! **Heaps go back.** A piece is taken from the fullest heap that has room
+ //! for it, so that pieces gather in few heaps and the others empty. A heap
+ //! with every piece free is released, but for one spare of each kind kept
+-//! empty for the next buffers: made and let go every frame, they would
++//! empty for the next buffers (uploads keep a bounded burst reserve): made and let go every frame, they would
+ //! otherwise make and release a heap at the boundary. When memory use
+ //! reaches the target on a tight-budget card, the sweep can release a card
+ //! spare that has stayed empty for several seconds. A heap's number stays
+@@ -44,7 +44,7 @@
+ //! submission may use it.
+ //!
+ //! **The lock.** `POOLS` protects the table of heaps and their free pieces.
+-//! The driver call that makes a heap is made with no lock held; the heap is
++//! The driver call that makes a heap is made outside the pool lock; the heap is
+ //! installed under the lock afterwards, its number looked for again there
+ //! ([`take`]). A heap is released after the lock is let go ([`put_back`]).
+ 
+@@ -157,7 +157,7 @@ struct Heap {
+     free: BTreeMap<u64, u64>,
+     /// Their bytes.
+     free_bytes: u64,
+-    /// When a DEFAULT heap became completely free, cleared on reuse.
++    /// When a DEFAULT or upload heap became completely free, cleared on reuse.
+     empty_since: Option<u64>,
+ }
+ 
+@@ -171,19 +171,39 @@ impl Heap {
+ struct Pool {
+     /// By number; `None`: released, the number free for the next heap made.
+     heaps: Vec<Option<Heap>>,
+-    /// Said once: no more heaps of this kind can be made.
+-    refused: bool,
++    growth: Growth,
+ }
++
++#[derive(Clone, Copy, Default, Debug, PartialEq, Eq)]
++enum Growth {
++    #[default]
++    Ready,
++    RetryAfter(u64),
++    Unsupported,
++}
++
++impl Growth {
++    fn allowed(self, now: u64) -> bool {
++        match self {
++            Self::Ready => true,
++            Self::RetryAfter(deadline) => now >= deadline,
++            Self::Unsupported => false,
++        }
++    }
++
++    fn failed(self, error: Option<HRESULT>, now: u64) -> Self {
++        if self != Self::Unsupported && error == Some(HRESULT(crate::object::E_OUTOFMEMORY)) {
++            Self::RetryAfter(now.saturating_add(1_000))
++        } else {
++            Self::Unsupported
++        }
++    }
++}
++
+ // SAFETY: D3D12 heaps are free-threaded.
+ unsafe impl Send for Pool {}
+ 
+-static POOLS: Mutex<[Pool; KINDS]> = Mutex::new([
+-    Pool { heaps: Vec::new(), refused: false },
+-    Pool { heaps: Vec::new(), refused: false },
+-    Pool { heaps: Vec::new(), refused: false },
+-    Pool { heaps: Vec::new(), refused: false },
+-    Pool { heaps: Vec::new(), refused: false },
+-]);
++static POOLS: Mutex<[Pool; KINDS]> = Mutex::new([const { Pool { heaps: Vec::new(), growth: Growth::Ready } }; KINDS]);
+ 
+ /// Buffers placed, buffers given back, pieces lost (a buffer that took no
+ /// private data), heaps released.
+@@ -193,22 +213,117 @@ fn pools() -> std::sync::MutexGuard<'static, [Pool; KINDS]> {
+     POOLS.lock().unwrap_or_else(|e| e.into_inner())
+ }
+ 
++// Adapted from iPixzl/larp's upload burst handling. Keep VODKA's
++// five independent heap kinds, variable sizes and card pressure policy.
++static GROWTH: [Mutex<()>; KINDS] = [const { Mutex::new(()) }; KINDS];
++const UPLOAD_LIMIT: usize = 8;
++const UPLOAD_IDLE_MS: u64 = 10_000;
++static PRESSURE: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
++
++fn needs_room(pool: &Pool) -> bool {
++    pool.growth == Growth::Ready && !PRESSURE.load(Ordering::Relaxed)
++        && pool.heaps.iter().flatten().flat_map(|h| h.free.values()).map(|n| n / MOST).sum::<u64>() < 2
++}
++
++fn request_growth(device: &ID3D12Device) {
++    use std::sync::{OnceLock, mpsc};
++    static WORKER: OnceLock<Option<mpsc::SyncSender<()>>> = OnceLock::new();
++    let worker = WORKER.get_or_init(|| {
++        let (tx, rx) = mpsc::sync_channel(1);
++        let device = device.clone();
++        let work = move || {
++            while rx.recv().is_ok() {
++                let _growth = GROWTH[Kind::Upload as usize].lock().unwrap_or_else(|e| e.into_inner());
++                let needed = needs_room(&pools()[Kind::Upload as usize]);
++                if needed {
++                    let _ = grow(&device, Kind::Upload, 0);
++                }
++            }
++        };
++        std::thread::Builder::new().name("larp-upload-heaps".into()).spawn(work).ok().map(|_| tx)
++    });
++    if let Some(tx) = worker {
++        let _ = tx.try_send(());
++    }
++}
++
++fn trim_upload(empty: usize, since: Option<u64>, now: u64, pressure: bool) -> bool {
++    pressure || (empty > 2 && since.is_some_and(|t| now.saturating_sub(t) >= UPLOAD_IDLE_MS))
++}
++
++/// Trim one cold spare per tick, or all empty uploads under memory pressure.
++/// Freeing a heap can enter the driver, so release after unlocking the table.
++pub(crate) fn second() {
++    if !crate::perf_flags::upload_heap_retain() && !crate::perf_flags::heap_grow_one() {
++        return;
++    }
++    let pressure = crate::host::host().and_then(|h| h.video_memory())
++        .is_some_and(|[_, _, budget, used]| budget > 0 && used > budget / 4 * 3);
++    PRESSURE.store(pressure, Ordering::Relaxed);
++    if !crate::perf_flags::upload_heap_retain() {
++        return;
++    }
++    let now = crate::host::now_ms();
++    let mut retired = Vec::new();
++    {
++        let mut pools = pools();
++        let pool = &mut pools[Kind::Upload as usize];
++        let empty = pool.heaps.iter().flatten().filter(|h| h.empty()).count();
++        for slot in &mut pool.heaps {
++            if slot.as_ref().is_some_and(|h| h.empty() && trim_upload(empty, h.empty_since, now, pressure)) {
++                retired.extend(slot.take());
++                if !pressure {
++                    break;
++                }
++            }
++        }
++    }
++    if !retired.is_empty() {
++        retire_uploads(retired);
++    }
++}
++
++/// Releasing a 128 MiB heap may block in the driver. Keep the sweep off the
++/// presentation thread, with a bounded backlog and a synchronous fallback.
++fn retire_uploads(heaps: Vec<Heap>) {
++    use std::sync::{OnceLock, mpsc};
++    static REAPER: OnceLock<Option<mpsc::SyncSender<Vec<Heap>>>> = OnceLock::new();
++    let release_all = |batch: Vec<Heap>| {
++        for heap in batch {
++            release(Kind::Upload, Some(heap));
++        }
++    };
++    let worker = REAPER.get_or_init(|| {
++        let (tx, rx) = mpsc::sync_channel(1);
++        std::thread::Builder::new().name("larp-upload-release".into())
++            .spawn(move || rx.into_iter().for_each(release_all)).ok().map(|_| tx)
++    });
++    match worker {
++        Some(tx) => match tx.try_send(heaps) {
++            Ok(()) => {}
++            Err(mpsc::TrySendError::Full(batch) | mpsc::TrySendError::Disconnected(batch)) => release_all(batch),
++        },
++        None => release_all(heaps),
++    }
++}
++
+ /// A piece of `len` bytes of a heap of `kind`: the heap, its number and the
+ /// offset. Taken from the fullest heap with a free piece that long (module
+ /// comment, "Heaps go back"), first fit within it; a heap is made when none
+ /// has room.
+ ///
+-/// `POOLS` protects the table only: the heap is made with no lock held, so
++/// `POOLS` protects the table only: the heap is made outside the pool lock, so
+ /// that a creation (a driver call of 128 MiB) never holds up the buffers the
+ /// host gives back ([`put_back`]) or another take that finds room. The made
+ /// heap is then installed under the lock, in a free number looked for again
+ /// (one may have been released meanwhile), with its first piece cut from it.
+ /// A heap is in `POOLS` only once installed, so nothing cuts from it or
+-/// releases it before. Two takes short of room at once make a heap each; one
+-/// that empties goes by the rule for empty heaps, as any other.
++/// releases it before. Only misses serialize, and only within the same kind.
+ #[track_caller]
+ fn take(device: &ID3D12Device, kind: Kind, len: u64) -> Option<(ID3D12Heap, usize, u64)> {
+-    {
++    let one = crate::perf_flags::heap_grow_one();
++    let mut growth = None;
++    loop {
+         let mut pools = pools();
+         let pool = &mut pools[kind as usize];
+         let fullest = pool
+@@ -230,12 +345,36 @@ fn take(device: &ID3D12Device, kind: Kind, len: u64) -> Option<(ID3D12Heap, usiz
+             }
+             h.free_bytes -= len;
+             h.empty_since = None;
+-            return Some((h.heap.clone(), i, at));
++            let result = (h.heap.clone(), i, at);
++            let ahead = one && kind == Kind::Upload && len >= MOST / 2 && needs_room(pool);
++            drop(pools);
++            if ahead {
++                request_growth(device);
++            }
++            return Some(result);
+         }
+-        if pool.refused {
++        if pool.growth != Growth::Ready && !pool.growth.allowed(crate::host::now_ms()) {
+             return None;
+         }
++        if !one || growth.is_some() {
++            break;
++        }
++        // Recheck after waiting. Another allocator may have installed a
++        // heap or the GPU may have finished using a piece in the meantime.
++        drop(pools);
++        growth = Some(GROWTH[kind as usize].lock().unwrap_or_else(|e| e.into_inner()));
+     }
++    let made = grow(device, kind, len)?;
++    drop(growth);
++    if one && kind == Kind::Upload && len >= MOST / 2 && heap_size_of(kind) - len < 2 * MOST {
++        request_growth(device);
++    }
++    Some(made)
++}
++
++// A zero reservation installs a whole spare. Failure to make a speculative
++// heap must never blacklist normal allocations.
++fn grow(device: &ID3D12Device, kind: Kind, len: u64) -> Option<(ID3D12Heap, usize, u64)> {
+     let size = heap_size_of(kind);
+     let desc = D3D12_HEAP_DESC {
+         SizeInBytes: size,
+@@ -258,12 +397,19 @@ fn take(device: &ID3D12Device, kind: Kind, len: u64) -> Option<(ID3D12Heap, usiz
+     let mut heap: Option<ID3D12Heap> = None;
+     // SAFETY: plain creation.
+     let made = unsafe { device.CreateHeap(&desc, &mut heap) };
++    let error = made.as_ref().err().map(|e| e.code());
+     let Some(heap) = made.ok().and(heap) else {
++        if len == 0 {
++            return None;
++        }
+         let mut pools = pools();
+         let pool = &mut pools[kind as usize];
+-        if !pool.refused {
+-            pool.refused = true;
+-            tracing::warn!(kind = kind as usize, "no heap for placed buffers: buffers of this kind are committed from now on");
++        let previous = pool.growth;
++        pool.growth = previous.failed(error, crate::host::now_ms());
++        let state = pool.growth;
++        drop(pools);
++        if previous == Growth::Ready || (previous != state && state == Growth::Unsupported) {
++            tracing::warn!(kind = kind as usize, ?error, ?state, "heap growth failed, falling back to committed buffers");
+         }
+         return None;
+     };
+@@ -274,9 +420,12 @@ fn take(device: &ID3D12Device, kind: Kind, len: u64) -> Option<(ID3D12Heap, usiz
+     if size > len {
+         free.insert(len, size - len);
+     }
+-    let made = Heap { heap: heap.clone(), size, free, free_bytes: size - len, empty_since: None };
++    let made = Heap { heap: heap.clone(), size, free, free_bytes: size - len, empty_since: (len == 0).then(crate::host::now_ms) };
+     let mut pools = pools();
+     let pool = &mut pools[kind as usize];
++    if len != 0 && matches!(pool.growth, Growth::RetryAfter(_)) {
++        pool.growth = Growth::Ready;
++    }
+     let number = match pool.heaps.iter().position(Option::is_none) {
+         Some(i) => {
+             pool.heaps[i] = Some(made);
+@@ -300,6 +449,7 @@ fn give(kind: Kind, heap: usize, at: u64, len: u64) {
+ /// leaves empty is released unless it is its kind's spare (module comment,
+ /// "Heaps go back").
+ fn put_back(kind: Kind, heap: usize, mut at: u64, mut len: u64) {
++    let retain = kind == Kind::Upload && crate::perf_flags::upload_heap_retain();
+     let released = {
+         let mut pools = pools();
+         let pool = &mut pools[kind as usize];
+@@ -320,9 +470,12 @@ fn put_back(kind: Kind, heap: usize, mut at: u64, mut len: u64) {
+         if !h.empty() {
+             return;
+         }
+-        if kind == Kind::Card {
++        if kind == Kind::Card || retain {
+             h.empty_since = Some(crate::host::now_ms());
+         }
++        if retain && pool.heaps.iter().flatten().filter(|h| h.empty()).count() <= UPLOAD_LIMIT {
++            return;
++        }
+         if pool.heaps.iter().enumerate().any(|(i, h)| i != heap && h.as_ref().is_some_and(Heap::empty)) {
+             pool.heaps[heap].take()
+         } else {
+@@ -366,6 +519,25 @@ pub(crate) fn trim_idle_card_spare() {
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn transient_memory_pressure_does_not_disable_a_pool_for_the_session() {
++        let oom = Some(HRESULT(crate::object::E_OUTOFMEMORY));
++        let cooling = Growth::Ready.failed(oom, 100);
++        assert!(!cooling.allowed(1099));
++        assert!(cooling.allowed(1100));
++        let unsupported = cooling.failed(None, 1100);
++        assert!(!unsupported.allowed(u64::MAX));
++        assert_eq!(unsupported.failed(oom, 1200), Growth::Unsupported);
++    }
++
++    #[test]
++    fn upload_bursts_hold_spares_only_while_useful() {
++        assert!(!trim_upload(3, Some(20), UPLOAD_IDLE_MS + 19, false));
++        assert!(trim_upload(3, Some(20), UPLOAD_IDLE_MS + 20, false));
++        assert!(!trim_upload(2, Some(20), UPLOAD_IDLE_MS + 20, false));
++        assert!(trim_upload(1, Some(20), 20, true));
++    }
++
+     #[test]
+     fn trim_requires_a_continuously_empty_spare() {
+         assert!(!spare_idle(None, 20_000));
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index d95349c..17c8f3a 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -7280,7 +7280,7 @@ impl Host {
+                     if let Some(batch) = coalesce {
+                         batch.push(list.cast()?);
+                     } else {
+-                        self.queues[crate::queues::GRAPHICS].ExecuteCommandLists(&[Some(list.cast()?)]);
++                        crate::residency::execute(&self.queues[crate::queues::GRAPHICS], &[Some(list.cast()?)]);
+                     }
+                     Ok(())
+                 })?;
+@@ -7444,7 +7444,7 @@ impl Host {
+                     batch.push(list.cast()?);
+                     batch.heap_scatter = Some(scatter);
+                 } else {
+-                    self.queues[crate::queues::GRAPHICS].ExecuteCommandLists(&[Some(list.cast()?)]);
++                    crate::residency::execute(&self.queues[crate::queues::GRAPHICS], &[Some(list.cast()?)]);
+                     scatter.signal(self);
+                 }
+                 Ok(())
+@@ -7524,7 +7524,7 @@ impl Host {
+                     counts[2 * copy.class as usize + 1] += len;
+                 });
+                 list.Close()?;
+-                self.copy_queue.ExecuteCommandLists(&[Some((*list).clone())]);
++                crate::residency::execute(&self.copy_queue, &[Some((*list).clone())]);
+                 Ok(())
+             })
+         };
+@@ -7732,7 +7732,7 @@ impl Host {
+                         if let Some(batch) = coalesce {
+                             batch.push(list.cast()?);
+                         } else {
+-                            self.queues[crate::queues::GRAPHICS].ExecuteCommandLists(&[Some(list.cast()?)]);
++                            crate::residency::execute(&self.queues[crate::queues::GRAPHICS], &[Some(list.cast()?)]);
+                         }
+                         Ok(())
+                     })?;
+@@ -8013,7 +8013,7 @@ impl Host {
+                     if let Some(batch) = coalesce.as_deref_mut() {
+                         batch.push(list.cast()?);
+                     } else {
+-                        self.queues[crate::queues::GRAPHICS].ExecuteCommandLists(&[Some(list.cast()?)]);
++                        crate::residency::execute(&self.queues[crate::queues::GRAPHICS], &[Some(list.cast()?)]);
+                     }
+                     Ok(())
+                 })?;
+@@ -8154,7 +8154,7 @@ impl Host {
+                     if let Some(batch) = coalesce {
+                         batch.push(list.cast()?);
+                     } else {
+-                        self.queues[crate::queues::GRAPHICS].ExecuteCommandLists(&[Some(list.cast()?)]);
++                        crate::residency::execute(&self.queues[crate::queues::GRAPHICS], &[Some(list.cast()?)]);
+                     }
+                     Ok(())
+                 })?;
+@@ -8373,7 +8373,7 @@ impl Host {
+         crate::cardzones::layers_flush_prepended(self, crate::queues::GRAPHICS);
+         crate::submitzones::host(|| {
+             // SAFETY: closed lists and our graphics queue.
+-            unsafe { self.queues[crate::queues::GRAPHICS].ExecuteCommandLists(&prelude.lists) };
++            unsafe { crate::residency::execute(&self.queues[crate::queues::GRAPHICS], &prelude.lists) };
+         });
+         prelude.lists.clear();
+         self.card_sent(crate::queues::GRAPHICS);
+@@ -8594,7 +8594,7 @@ impl Host {
+                     crate::cardzones::layer_close(list);
+                     crate::submitzones::host(|| -> windows::core::Result<()> {
+                         list.Close()?;
+-                        self.queues[crate::queues::GRAPHICS].ExecuteCommandLists(&[Some(list.cast()?)]);
++                        crate::residency::execute(&self.queues[crate::queues::GRAPHICS], &[Some(list.cast()?)]);
+                         Ok(())
+                     })?;
+                     Ok(())
+@@ -8631,7 +8631,7 @@ impl Host {
+                     crate::cardzones::layer_close(list);
+                     crate::submitzones::host(|| -> windows::core::Result<()> {
+                         list.Close()?;
+-                        self.queues[crate::queues::GRAPHICS].ExecuteCommandLists(&[Some(list.cast()?)]);
++                        crate::residency::execute(&self.queues[crate::queues::GRAPHICS], &[Some(list.cast()?)]);
+                         Ok(())
+                     })?;
+                     Ok(())
+@@ -8892,7 +8892,7 @@ impl Host {
+                 }
+                 list.Close()?;
+                 let graphics = &self.queues[crate::queues::GRAPHICS];
+-                graphics.ExecuteCommandLists(&[Some(list.cast::<ID3D12CommandList>()?)]);
++                crate::residency::execute(graphics, &[Some(list.cast::<ID3D12CommandList>()?)]);
+                 graphics.Signal(fence, sent)?;
+                 self.card_sent(crate::queues::GRAPHICS);
+                 fence.SetEventOnCompletion(sent, event)?;
+@@ -9041,7 +9041,7 @@ impl Host {
+                     self.signalled[crate::queues::COMPUTE].load(Ordering::Acquire),
+                     crate::queues::WHY_SEND,
+                 );
+-                graphics.ExecuteCommandLists(&lists);
++                crate::residency::execute(graphics, &lists);
+                 graphics.Signal(&fence, sent)?;
+                 {
+                     let mut mark = RELAY_FETCH.lock().unwrap_or_else(|e| e.into_inner());
+@@ -9479,7 +9479,7 @@ impl Host {
+                         list.CopyBufferRegion(fetched, at, &plan.ranges[i].shadow.buffer, lo as u64, (hi - lo) as u64);
+                     }
+                     list.Close()?;
+-                    self.queues[crate::queues::GRAPHICS].ExecuteCommandLists(&[Some(list.cast()?)]);
++                    crate::residency::execute(&self.queues[crate::queues::GRAPHICS], &[Some(list.cast()?)]);
+                     self.card_sent(crate::queues::GRAPHICS);
+                     let value = self.signal(submitted, crate::queues::GRAPHICS)?;
+                     self.fences[crate::queues::GRAPHICS].SetEventOnCompletion(value, self.event)?;
+@@ -9602,7 +9602,7 @@ impl Host {
+         if !lists.is_empty() {
+             crate::cardzones::sending(self, queue);
+             // SAFETY: closed lists and our queue.
+-            unsafe { self.queues[queue].ExecuteCommandLists(lists) };
++            unsafe { crate::residency::execute(&self.queues[queue], lists) };
+         }
+         #[cfg(feature = "diagnostics")]
+         {
+@@ -9640,7 +9640,7 @@ impl Host {
+                 GroupAction::ExecuteAndSignal(a, b) => {
+                     crate::cardzones::sending(self, queue);
+                     // SAFETY: closed lists and our queue.
+-                    unsafe { self.queues[queue].ExecuteCommandLists(&lists[a..b]) };
++                    unsafe { crate::residency::execute(&self.queues[queue], &lists[a..b]) };
+                     marks.push(self.signal(submitted, queue)?);
+                     crate::queues::marked(queue);
+                     start = b;
+@@ -10029,7 +10029,7 @@ impl Host {
+     pub(crate) fn run_own(&self, list: &ID3D12GraphicsCommandList, fence: &ID3D12Fence, value: u64) -> windows::core::Result<()> {
+         // SAFETY: a closed list, our queue and the caller's fence.
+         unsafe {
+-            self.queues[crate::queues::GRAPHICS].ExecuteCommandLists(&[Some(list.cast()?)]);
++            crate::residency::execute(&self.queues[crate::queues::GRAPHICS], &[Some(list.cast()?)]);
+             self.queues[crate::queues::GRAPHICS].Signal(fence, value)?;
+         }
+         self.card_sent(crate::queues::GRAPHICS);
+@@ -14378,6 +14378,7 @@ impl Meter {
+         crate::nullviews::line(frames);
+         crate::overlay::perf::second(card_clock_line(frames, ms), copy_mb);
+         crate::hostmem::second();
++        crate::heaps::second();
+         crate::heapfeed::line(frames);
+         crate::shadow::object_direct_line(frames);
+         copy_line(frames);
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index 4d30ed8..a20d6ca 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -96,6 +96,7 @@ pub mod list;
+ mod loopreport;
+ pub mod object;
+ pub mod overlay;
++mod perf_flags;
+ pub mod pipeline;
+ mod primitive;
+ pub mod query;
+@@ -104,6 +105,7 @@ mod queues;
+ pub mod reflex;
+ pub mod streamline;
+ pub mod regions;
++mod residency;
+ pub mod resource;
+ pub mod root;
+ pub mod rootsize;
+diff --git a/crates/larp-gpu/src/made.rs b/crates/larp-gpu/src/made.rs
+index 7e4f9a6..df8bafb 100644
+--- a/crates/larp-gpu/src/made.rs
++++ b/crates/larp-gpu/src/made.rs
+@@ -50,9 +50,12 @@ pub(crate) fn log(frames: f64) {
+         })
+         .collect();
+     let [placed, given, lost, heaps, released] = crate::heaps::counts();
++    let [paged, refused, views_waited, queue_waits] = crate::residency::async_counts();
+     tracing::debug!(
+         "host objects made a frame: {:.1} ({:.2} MB) at {} places: {}; buffers placed in heaps of ours since the start: \
+-         {placed} ({given} given back, {lost} whose piece is lost), in {heaps} heaps ({released} released since the start)",
++         {placed} ({given} given back, {lost} whose piece is lost), in {heaps} heaps ({released} released since the start); \
++         textures made resident by the paging queue: {paged} ({refused} refused, {views_waited} views waited, \
++         {queue_waits} queue waits)",
+         all as f64 / frames,
+         bytes as f64 / frames / 1e6,
+         sites.len(),
+diff --git a/crates/larp-gpu/src/mips.rs b/crates/larp-gpu/src/mips.rs
+index 150c6cd..41f6320 100644
+--- a/crates/larp-gpu/src/mips.rs
++++ b/crates/larp-gpu/src/mips.rs
+@@ -430,9 +430,24 @@ struct Buffer {
+ /// A transient buffer's bytes, freed with the last reference to them: the
+ /// map's, and one per storage request that names memory in them, from the
+ /// request's enqueue to its end ([`Hold`]).
++///
++/// With the pool ([`read_pool`], `LARP_MIPS_READ_POOL`, default on) the bytes
++/// are a block of a power-of-two size class, taken from the blocks earlier
++/// buffers gave back where there is one, and given back to them at the end
++/// (up to [`POOL_BYTES`]); reused blocks need no clearing: the storage queue writes
++/// every byte of a request's destination, those its decode does not reach
++/// as zeros (`larp_hle` dstorage `into_destination`), and a buffer is read
++/// only once every byte of it has landed from requests that did not fail.
++/// The read's thread then neither zeroes nor faults pages in (14 ms in one
++/// frame of a trace, under the handles' lock). Off: zeroed bytes of their
++/// own, freed at the end, as before.
+ struct Memory {
+     at: *mut u8,
+     len: usize,
++    /// The block's size: a class's ([`class_of`]) for a pooled one, else
++    /// `len`.
++    cap: usize,
++    pooled: bool,
+ }
+ 
+ // SAFETY: plain heap memory, written by the storage workers through their
+@@ -441,11 +456,112 @@ struct Memory {
+ unsafe impl Send for Memory {}
+ unsafe impl Sync for Memory {}
+ 
++/// The alignment of a buffer's bytes.
++const MEMORY_ALIGN: usize = 64;
++/// The smallest size class of the pool: 4 KiB.
++const POOL_MIN_SHIFT: u32 = 12;
++/// The classes, 4 KiB to 2 GiB; a larger buffer is not pooled.
++const POOL_CLASSES: usize = 20;
++/// The most bytes the pool keeps for later buffers.
++const POOL_BYTES: usize = 128 << 20;
++
++/// The class of a buffer of `len` bytes and its block's size; None past
++/// the largest.
++fn class_of(len: usize) -> Option<(usize, usize)> {
++    let cap = len.max(1).checked_next_power_of_two()?.max(1 << POOL_MIN_SHIFT);
++    let class = (cap.trailing_zeros() - POOL_MIN_SHIFT) as usize;
++    (class < POOL_CLASSES).then_some((class, cap))
++}
++
++/// Blocks given back, by class (their addresses), and their bytes.
++struct Pool {
++    free: [Vec<usize>; POOL_CLASSES],
++    bytes: usize,
++}
++
++impl Pool {
++    const fn new() -> Pool {
++        Pool { free: [const { Vec::new() }; POOL_CLASSES], bytes: 0 }
++    }
++
++    /// A block of `class` given back before.
++    fn take(&mut self, class: usize, cap: usize) -> Option<usize> {
++        let at = self.free.get_mut(class)?.pop()?;
++        self.bytes -= cap;
++        Some(at)
++    }
++
++    /// Keeps the block at `at` of `class` for a later buffer; false (the
++    /// caller frees it) when the pool holds [`POOL_BYTES`] already.
++    fn give(&mut self, class: usize, cap: usize, at: usize) -> bool {
++        if self.bytes + cap > POOL_BYTES {
++            return false;
++        }
++        let Some(free) = self.free.get_mut(class) else { return false };
++        free.push(at);
++        self.bytes += cap;
++        true
++    }
++}
++
++static POOL: Mutex<Pool> = Mutex::new(Pool::new());
++/// Buffers given a block from the pool, and given one of their own
++/// (diagnostics).
++static POOL_HITS: AtomicU64 = AtomicU64::new(0);
++static POOL_MISSES: AtomicU64 = AtomicU64::new(0);
++
++/// Whether read buffers come from the pool ([`Memory`]).
++fn read_pool() -> bool {
++    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
++    crate::perf_flags::env_bool(&ON, "LARP_MIPS_READ_POOL", "pooled mip read buffers")
++}
++
+ impl Memory {
++    /// `len` bytes (not 0) for a read: a pooled block ([`read_pool`]) or
++    /// zeroed bytes of their own. Call with no lock of this module's held.
++    fn for_read(len: usize) -> Arc<Memory> {
++        if read_pool()
++            && let Some((class, cap)) = class_of(len)
++        {
++            let reused = POOL.lock().unwrap_or_else(|e| e.into_inner()).take(class, cap);
++            let at = match reused {
++                Some(at) => {
++                    POOL_HITS.fetch_add(1, Relaxed);
++                    at as *mut u8
++                }
++                None => {
++                    POOL_MISSES.fetch_add(1, Relaxed);
++                    let layout = std::alloc::Layout::from_size_align(cap, MEMORY_ALIGN).expect("a class's layout");
++                    // SAFETY: a layout of non-zero size.
++                    let at = unsafe { std::alloc::alloc_zeroed(layout) };
++                    if at.is_null() {
++                        std::alloc::handle_alloc_error(layout);
++                    }
++                    at
++                }
++            };
++            let n = POOL_HITS.load(Relaxed) + POOL_MISSES.load(Relaxed);
++            if n.is_power_of_two() && n >= 1024 {
++                tracing::debug!(
++                    hits = POOL_HITS.load(Relaxed),
++                    misses = POOL_MISSES.load(Relaxed),
++                    "mips: read buffers from the pool"
++                );
++            }
++            return Arc::new(Memory { at, len, cap, pooled: true });
++        }
++        Memory::zeroed(len)
++    }
++
+     /// `len` zeroed bytes.
+     fn zeroed(len: usize) -> Arc<Memory> {
+-        let at = Box::into_raw(vec![0u8; len].into_boxed_slice()).cast::<u8>();
+-        Arc::new(Memory { at, len })
++        let layout = std::alloc::Layout::from_size_align(len.max(1), MEMORY_ALIGN).expect("a buffer's layout");
++        // SAFETY: a layout of non-zero size.
++        let at = unsafe { std::alloc::alloc_zeroed(layout) };
++        if at.is_null() {
++            std::alloc::handle_alloc_error(layout);
++        }
++        Arc::new(Memory { at, len, cap: len.max(1), pooled: false })
+     }
+ 
+     /// The bytes, to read.
+@@ -454,15 +570,25 @@ impl Memory {
+     /// Every byte has landed: no request writes them but one that brings
+     /// bytes already landed again (said, [`OUTSIDE`]).
+     unsafe fn bytes(&self) -> &[u8] {
+-        // SAFETY: `zeroed`'s allocation, live while `self` is; the caller's.
++        // SAFETY: the allocation lives as long as self. The caller guarantees completion.
+         unsafe { std::slice::from_raw_parts(self.at, self.len) }
+     }
+ }
+ 
+ impl Drop for Memory {
+     fn drop(&mut self) {
+-        // SAFETY: the box `zeroed` made, freed only here.
+-        drop(unsafe { Box::from_raw(std::ptr::slice_from_raw_parts_mut(self.at, self.len)) });
++        // No request holds the bytes any more (this was the last reference):
++        // a pooled block goes back for a later buffer.
++        if self.pooled
++            && let Some((class, cap)) = class_of(self.len)
++            && POOL.lock().unwrap_or_else(|e| e.into_inner()).give(class, cap, self.at as usize)
++        {
++            return;
++        }
++        let layout = std::alloc::Layout::from_size_align(self.cap, MEMORY_ALIGN).expect("a buffer's layout");
++        // SAFETY: the block `for_read` or `zeroed` allocated with this layout,
++        // freed only here.
++        unsafe { std::alloc::dealloc(self.at, layout) };
+     }
+ }
+ 
+@@ -739,6 +865,8 @@ pub fn read_into(handle: u64, offset: u64, len: u64) -> *mut u8 {
+     }
+     add(READS, 1);
+     add(READ_BYTES, len);
++    // Made before the handles' lock is taken: other threads wait for that.
++    let memory = Memory::for_read(len as usize);
+     with_mips(|m| {
+         let mut check = None;
+         let change = match mip_record(m, handle) {
+@@ -790,7 +918,6 @@ pub fn read_into(handle: u64, offset: u64, len: u64) -> *mut u8 {
+                 }
+             }
+         };
+-        let memory = Memory::zeroed(len as usize);
+         let at = memory.at;
+         m.buffers.insert(
+             at as usize,
+@@ -3339,3 +3466,57 @@ mod kept_limit_tests {
+         assert_eq!(kept_limit(7680 << 20, Some(1024 << 20)), 1024 << 20);
+     }
+ }
++
++#[cfg(test)]
++mod read_pool_tests {
++    use super::{POOL_BYTES, POOL_CLASSES, Pool, class_of};
++
++    #[test]
++    fn a_read_takes_the_power_of_two_class_that_holds_it() {
++        assert_eq!(class_of(1), Some((0, 4096)));
++        assert_eq!(class_of(4096), Some((0, 4096)));
++        assert_eq!(class_of(4097), Some((1, 8192)));
++        assert_eq!(class_of(3 << 20), Some((10, 4 << 20)));
++        assert_eq!(class_of(1 << (12 + POOL_CLASSES - 1)), Some((POOL_CLASSES - 1, 1 << (12 + POOL_CLASSES - 1))));
++        assert_eq!(class_of((1 << (12 + POOL_CLASSES - 1)) + 1), None);
++    }
++
++    #[test]
++    fn blocks_given_back_are_taken_again_by_their_class_up_to_the_cap() {
++        let mut pool = Pool::new();
++        assert_eq!(pool.take(3, 32 << 10), None);
++        assert!(pool.give(3, 32 << 10, 0x1000));
++        assert!(pool.give(3, 32 << 10, 0x2000));
++        assert_eq!(pool.bytes, 64 << 10);
++        // Another class has none.
++        assert_eq!(pool.take(4, 64 << 10), None);
++        assert_eq!(pool.take(3, 32 << 10), Some(0x2000));
++        assert_eq!(pool.take(3, 32 << 10), Some(0x1000));
++        assert_eq!(pool.take(3, 32 << 10), None);
++        assert_eq!(pool.bytes, 0);
++        // Past the cap, the caller frees the block.
++        let big = POOL_BYTES / 2;
++        assert!(pool.give(15, big, 0x10_0000));
++        assert!(pool.give(15, big, 0x20_0000));
++        assert!(!pool.give(0, 4096, 0x3000));
++        assert_eq!(pool.bytes, POOL_BYTES);
++    }
++
++    /// A buffer's bytes outlive the map's reference while a request holds
++    /// them, and go back to the pool only with the last.
++    #[test]
++    fn a_pooled_block_goes_back_with_its_last_reference() {
++        let memory = super::Memory::for_read(10_000);
++        assert_eq!(memory.len, 10_000);
++        let held = memory.clone();
++        drop(memory);
++        // SAFETY: the held reference keeps the block; it is ours to write.
++        unsafe { std::ptr::write_bytes(held.at, 0x5A, held.len) };
++        drop(held);
++        // A second buffer of the class works whether it reuses the block or not.
++        let next = super::Memory::for_read(9_000);
++        // SAFETY: as above.
++        unsafe { std::ptr::write_bytes(next.at, 0, next.len) };
++        assert!(next.cap >= next.len);
++    }
++}
+diff --git a/crates/larp-gpu/src/perf_flags.rs b/crates/larp-gpu/src/perf_flags.rs
+new file mode 100644
+index 0000000..807797d
+--- /dev/null
++++ b/crates/larp-gpu/src/perf_flags.rs
+@@ -0,0 +1,93 @@
++//! Environment-variable feature flags for GPU CPU-overhead optimizations.
++//! Every optimization defaults to ON; set `<FLAG>=0` or `<FLAG>=off` to
++//! disable it for A/B testing without rebuilding.
++
++use std::sync::OnceLock;
++
++#[inline]
++pub(crate) fn env_bool(cell: &OnceLock<bool>, var: &str, label: &str) -> bool {
++    *cell.get_or_init(|| {
++        let on = flag_on(std::env::var_os(var).as_deref());
++        tracing::info!(on, "perf: {label} ({var})");
++        on
++    })
++}
++
++/// Whether a flag's value leaves its optimization on: unset, or anything but
++/// `0` / `off`. The value is trimmed first: `set LARP_UPLOAD_ARENA_SHARED=0 ` in a
++/// `.cmd` keeps the space, and the switch must still turn the path off.
++fn flag_on(value: Option<&std::ffi::OsStr>) -> bool {
++    value
++        .and_then(|v| v.to_str())
++        .map(str::trim)
++        .is_none_or(|v| v != "0" && !v.eq_ignore_ascii_case("off"))
++}
++
++/// Texture events' upload arenas (`crate::texevents`): one thread makes the
++/// next arena while the others wait for it, arenas made and not needed are
++/// kept as spares, and the next is made in the background while the current
++/// one is in use (`LARP_UPLOAD_ARENA_SHARED`, default on). Off: every
++/// thread short of room makes an arena of its own and all but one are let go.
++#[inline]
++pub(crate) fn upload_arena_shared() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    env_bool(&ON, "LARP_UPLOAD_ARENA_SHARED", "shared texture upload arenas")
++}
++
++/// Heaps of placed buffers (`crate::heaps`): one thread at a time makes a
++/// heap of a kind and the others short of room wait for it; upload heaps are
++/// made ahead in the background when their room runs low
++/// (`LARP_HEAP_GROW_ONE`, default on).
++#[inline]
++pub(crate) fn heap_grow_one() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    env_bool(
++        &ON,
++        "LARP_HEAP_GROW_ONE",
++        "one heap creation per kind at a time, upload heaps ahead",
++    )
++}
++
++/// Read-only title textures committed not resident and made resident by the
++/// paging queue, the host queues waiting for it (`crate::residency`,
++/// `LARP_ASYNC_RESIDENT`, default on).
++#[inline]
++pub(crate) fn async_resident() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    env_bool(&ON, "LARP_ASYNC_RESIDENT", "asynchronous residency of new read-only textures")
++}
++
++/// Refill spares in the background once a quarter of the arena is used.
++#[inline]
++pub(crate) fn upload_arena_ahead() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    env_bool(&ON, "LARP_UPLOAD_ARENA_AHEAD", "background texture upload arena refill")
++}
++
++/// Retain bounded upload capacity across bursts, subject to memory pressure.
++#[inline]
++pub(crate) fn upload_heap_retain() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    env_bool(&ON, "LARP_UPLOAD_HEAP_RETAIN", "bounded upload heap reserve")
++}
++
++#[cfg(test)]
++mod tests {
++    use super::flag_on;
++    use std::ffi::OsStr;
++
++    #[test]
++    fn unset_or_other_values_leave_the_optimization_on() {
++        assert!(flag_on(None));
++        assert!(flag_on(Some(OsStr::new("1"))));
++        assert!(flag_on(Some(OsStr::new("on"))));
++        assert!(flag_on(Some(OsStr::new(""))));
++    }
++
++    #[test]
++    fn zero_or_off_turn_it_off_even_with_spaces() {
++        for v in ["0", "off", "OFF", "Off", "0 ", " 0", "off ", "\t0\r\n"] {
++            assert!(!flag_on(Some(OsStr::new(v))), "{v:?} should turn the flag off");
++        }
++    }
++}
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 79c00b6..85dfe55 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -52,7 +52,15 @@ const RECORD: usize = 32;
+ /// Variables of these names change nothing a blob's name follows from:
+ /// runtime knobs, logging, UI/presentation toggles, stall and crash
+ /// diagnostics, and this switch itself.
+-const RUNTIME_ONLY: [&str; 44] = [
++const RUNTIME_ONLY: [&str; 52] = [
++    "LARP_UPLOAD_ARENA_SHARED",
++    "LARP_UPLOAD_ARENA_AHEAD",
++    "LARP_HEAP_GROW_ONE",
++    "LARP_UPLOAD_HEAP_RETAIN",
++    "LARP_ASYNC_RESIDENT",
++    "LARP_MIPS_READ_POOL",
++    "LARP_TEXTURE_ALLOC_INFO_CACHE",
++    "LARP_TEXHEAP_FAST_SEARCH",
+     "LARP_THIN_PRIORITY",
+     "LARP_THIN_CORES",
+     "LARP_BG_ECORES",
+@@ -643,6 +651,8 @@ mod tests {
+     #[test]
+     fn the_environment_leaves_out_runtime_knobs() {
+         let vars = [
++            "LARP_UPLOAD_ARENA_SHARED", "LARP_UPLOAD_ARENA_AHEAD", "LARP_HEAP_GROW_ONE", "LARP_UPLOAD_HEAP_RETAIN",
++            "LARP_ASYNC_RESIDENT", "LARP_MIPS_READ_POOL", "LARP_TEXTURE_ALLOC_INFO_CACHE", "LARP_TEXHEAP_FAST_SEARCH",
+             "LARP_PRELOAD", "LARP_PRELOAD_FLUSH_S", "LARP_KEEP_GRAPHICS_PIPELINES", "LARP_KEEP_DRAWN_PIPELINES",
+             "LARP_KEEP_WORLD_LOAD", "LARP_QUAD_PREWARM", "LARP_QUAD_VARIANT_WAIT", "LARP_PIPELINE_BLOBS_MEMORY_MB",
+             "LARP_PIPELINE_WAIT_MS", "LARP_PIPELINE_HOLD_PRIORITY", "LARP_WORKER_STACK_MB", "LARP_LOG",
+diff --git a/crates/larp-gpu/src/residency.rs b/crates/larp-gpu/src/residency.rs
+new file mode 100644
+index 0000000..e9d0a79
+--- /dev/null
++++ b/crates/larp-gpu/src/residency.rs
+@@ -0,0 +1,235 @@
++//! Asynchronous paging for committed, read-only textures.
++//! Adapted from iPixzl/larp, a0267cf.
++
++use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
++use std::sync::{Mutex, OnceLock};
++
++use windows::Win32::Graphics::Direct3D12::*;
++use windows::core::Interface;
++
++// Committed read-only textures can be created before paging completes.
++// Submitted lists wait on the GPU. A descriptor rewritten in place may
++// already be visible to an earlier list, so its writer waits on the CPU.
++// Placed resources stay under their heap's existing residency policy.
++
++struct PagingFence {
++    fence: ID3D12Fence,
++    value: u64,
++}
++
++/// Keep the resource alive until its fence signals. Record a wait only
++/// once per queue, even across concurrent command list submissions.
++struct Pending {
++    resource: ID3D12Resource,
++    fence: ID3D12Fence,
++    value: u64,
++    waited: Vec<usize>,
++}
++
++struct Paging {
++    /// Fences whose last signal came, for the next enqueue (one fence per
++    /// enqueue in flight: the paging queue need not signal them in order).
++    free: Vec<PagingFence>,
++    pending: Vec<Pending>,
++}
++
++// VODKA owns one device for the lifetime of the process.
++static DEVICE: OnceLock<Option<ID3D12Device3>> = OnceLock::new();
++static PAGING: Mutex<Paging> = Mutex::new(Paging {
++    free: Vec::new(),
++    pending: Vec::new(),
++});
++
++/// Entries in [`Paging::pending`]: 0 lets [`gate`] and [`settle`] go by
++/// without the lock.
++static PENDING: AtomicU64 = AtomicU64::new(0);
++
++/// Textures made resident asynchronously, enqueues refused, CPU waits in
++/// [`settle`], queue waits put by [`gate`].
++static ASYNC_COUNTS: [AtomicU64; 4] = [const { AtomicU64::new(0) }; 4];
++
++fn paging() -> std::sync::MutexGuard<'static, Paging> {
++    PAGING.lock().unwrap_or_else(|e| e.into_inner())
++}
++
++/// A resource created with CREATE_NOT_RESIDENT must be enqueued before
++/// publication. Older drivers keep the resident creation path.
++pub(crate) fn texture_heap_flag(device: &ID3D12Device) -> D3D12_HEAP_FLAGS {
++    let paging = DEVICE.get_or_init(|| {
++        if !crate::perf_flags::async_resident() {
++            return None;
++        }
++        device
++            .cast::<ID3D12Device3>()
++            .map_err(|err| {
++                tracing::info!(%err, "ID3D12Device3 unavailable, using synchronous texture residency");
++            })
++            .ok()
++    });
++    if paging.is_some() {
++        D3D12_HEAP_FLAG_CREATE_NOT_RESIDENT
++    } else {
++        D3D12_HEAP_FLAG_NONE
++    }
++}
++
++/// Hands `resource`, created not resident ([`texture_heap_flag`]), to the
++/// paging queue. `false` where that was refused: the caller lets it go and
++/// creates it resident, as before.
++pub(crate) fn enqueue(device: &ID3D12Device, resource: &ID3D12Resource) -> bool {
++    let Ok(pageable) = resource.cast::<ID3D12Pageable>() else {
++        return false;
++    };
++    let Some(Some(paging_device)) = DEVICE.get() else {
++        return false;
++    };
++    // Creation and enqueue can enter the driver. Keep them out of the lock
++    // used by queue submission. The caller has yet to publish the texture.
++    let free = paging().free.pop();
++    let mut f = match free {
++        Some(f) => f,
++        // SAFETY: a plain creation.
++        None => match unsafe { device.CreateFence::<ID3D12Fence>(0, D3D12_FENCE_FLAG_NONE) } {
++            Ok(fence) => PagingFence { fence, value: 0 },
++            Err(_) => {
++                ASYNC_COUNTS[1].fetch_add(1, Ordering::Relaxed);
++                return false;
++            }
++        },
++    };
++    let value = f.value + 1;
++    // SAFETY: a live pageable of the device and a fence of ours, used by
++    // this enqueue alone; the paging queue signals `value` once it is resident.
++    let asked = unsafe { paging_device.EnqueueMakeResident(D3D12_RESIDENCY_FLAG_NONE, &[Some(pageable)], &f.fence, value) };
++    let mut p = paging();
++    if let Err(e) = asked {
++        p.free.push(f);
++        ASYNC_COUNTS[1].fetch_add(1, Ordering::Relaxed);
++        static SAID: AtomicBool = AtomicBool::new(false);
++        if !SAID.swap(true, Ordering::Relaxed) {
++            tracing::info!(error = %e, "residency: EnqueueMakeResident refused; that texture made resident at its creation (said once)");
++        }
++        return false;
++    }
++    f.value = value;
++    p.pending.push(Pending {
++        resource: resource.clone(),
++        fence: f.fence,
++        value,
++        waited: Vec::new(),
++    });
++    PENDING.store(p.pending.len() as u64, Ordering::Release);
++    ASYNC_COUNTS[0].fetch_add(1, Ordering::Relaxed);
++    true
++}
++
++/// Takes the entries whose fence came out of the table, their fences back
++/// for the next enqueues.
++fn prune(p: &mut Paging, retired: &mut Vec<ID3D12Resource>) {
++    let mut i = 0;
++    while i < p.pending.len() {
++        // SAFETY: a plain query (`u64::MAX` once the device is removed).
++        if unsafe { p.pending[i].fence.GetCompletedValue() } >= p.pending[i].value {
++            let done = p.pending.swap_remove(i);
++            retired.push(done.resource);
++            p.free.push(PagingFence {
++                fence: done.fence,
++                value: done.value,
++            });
++        } else {
++            i += 1;
++        }
++    }
++    PENDING.store(p.pending.len() as u64, Ordering::Release);
++}
++
++/// Submit a host command list batch behind pending texture paging work.
++///
++/// # Safety
++/// The lists must be closed, valid for this queue, and their resources
++/// kept alive until the GPU completes the batch.
++pub(crate) unsafe fn execute(queue: &ID3D12CommandQueue, lists: &[Option<ID3D12CommandList>]) {
++    gate(queue);
++    // SAFETY: the caller meets ExecuteCommandLists' requirements.
++    unsafe { queue.ExecuteCommandLists(lists) };
++}
++
++fn gate(queue: &ID3D12CommandQueue) {
++    if PENDING.load(Ordering::Acquire) == 0 {
++        return;
++    }
++    let mut retired = Vec::new(); // Release COM references outside the paging lock.
++    let key = queue.as_raw() as usize;
++    let mut p = paging();
++    prune(&mut p, &mut retired);
++    let mut fallback = Vec::new();
++    for e in &mut p.pending {
++        if e.waited.contains(&key) {
++            continue;
++        }
++        // SAFETY: our queue and a fence of ours.
++        match unsafe { queue.Wait(&e.fence, e.value) } {
++            Ok(()) => {
++                e.waited.push(key);
++                ASYNC_COUNTS[3].fetch_add(1, Ordering::Relaxed);
++            }
++            Err(err) => {
++                // Never submit a reference to memory that is still being paged in.
++                fallback.push((e.fence.clone(), e.value));
++                static SAID: AtomicBool = AtomicBool::new(false);
++                if !SAID.swap(true, Ordering::Relaxed) {
++                    tracing::warn!(error = %err, "residency: a queue could not be told to wait for a texture's residency (said once)");
++                }
++            }
++        }
++    }
++    drop(p);
++    for (fence, value) in fallback {
++        wait_for(&fence, value);
++    }
++}
++
++/// Before a view of `resource` is written where a list already sent may
++/// read it: waits (on this thread) until the resource is resident, if its
++/// residency is still pending.
++pub(crate) fn settle(resource: &ID3D12Resource) {
++    if PENDING.load(Ordering::Acquire) == 0 {
++        return;
++    }
++    let mut retired = Vec::new();
++    let key = resource.as_raw() as usize;
++    let wait = {
++        let mut p = paging();
++        prune(&mut p, &mut retired);
++        p.pending
++            .iter()
++            .find(|e| e.resource.as_raw() as usize == key)
++            .map(|e| (e.fence.clone(), e.value))
++    };
++    if let Some((fence, value)) = wait {
++        ASYNC_COUNTS[2].fetch_add(1, Ordering::Relaxed);
++        let _zone = larp_tracy::zone!("residency: a view waits for its texture");
++        wait_for(&fence, value);
++    }
++}
++
++fn wait_for(fence: &ID3D12Fence, value: u64) {
++    // SAFETY: a null event waits synchronously. On failure, poll until
++    // completion or device removal (GetCompletedValue returns u64::MAX).
++    unsafe {
++        if fence
++            .SetEventOnCompletion(value, windows::Win32::Foundation::HANDLE::default())
++            .is_err()
++        {
++            while fence.GetCompletedValue() < value {
++                std::thread::yield_now();
++            }
++        }
++    }
++}
++
++/// For the line of `crate::made`: textures made resident asynchronously,
++/// enqueues refused, views that waited, queue waits.
++pub(crate) fn async_counts() -> [u64; 4] {
++    ASYNC_COUNTS.each_ref().map(|c| c.load(Ordering::Relaxed))
++}
+diff --git a/crates/larp-gpu/src/resource.rs b/crates/larp-gpu/src/resource.rs
+index a9467b6..8b4b84c 100644
+--- a/crates/larp-gpu/src/resource.rs
++++ b/crates/larp-gpu/src/resource.rs
+@@ -1564,7 +1564,7 @@ fn hosted(this: This, make: bool) -> Option<Made> {
+         Backing::Address(at) if !r.host.placed.load(Relaxed) => at as usize,
+         _ => 0,
+     };
+-    let Some((texture, casts)) = host_texture(&r.desc, layout, clear, Some(&r.host.casts), at) else {
++    let Some((texture, casts)) = host_texture(&r.desc, layout, clear, Some(&r.host.casts), at, None) else {
+         r.host.refused.store(true, Relaxed);
+         return None;
+     };
+@@ -2247,6 +2247,7 @@ fn host_texture(
+     clear: *const c_void,
+     title: Option<&[u32]>,
+     at: usize,
++    placed_bytes: Option<&mut u64>,
+ ) -> Option<(windows::Win32::Graphics::Direct3D12::ID3D12Resource, Box<[u32]>)> {
+     // (The description it is made with: [`host_desc`].)
+     use windows::Win32::Graphics::Direct3D12::*;
+@@ -2297,9 +2298,12 @@ fn host_texture(
+     let Some(title) = title else {
+         let _zone = larp_tracy::zone!("host texture: placed in a heap");
+         let state = D3D12_RESOURCE_STATES(crate::host::legal_for(d.flags, crate::host::texture_state(state)) as i32);
+-        let texture = crate::texheap::texture(host, (&raw const d).cast(), state)?;
++        let (texture, bytes) = crate::texheap::texture(host, (&raw const d).cast(), state)?;
+         name(&texture, false);
+         crate::host::note_texture(what, &texture);
++        if let Some(out) = placed_bytes {
++            *out = bytes;
++        }
+         return Some((texture, Box::default()));
+     };
+     let device = host.device10()?;
+@@ -2326,6 +2330,15 @@ fn host_texture(
+     };
+     let pooled = std::cell::Cell::new(false);
+     let in_pool = if at != 0 { crate::poolheap::texture(at, &plain) } else { None };
++    // A read-only texture (no target, depth or unordered flag) is created
++    // not resident and handed to the paging queue, the host queues waiting
++    // for it (`crate::residency`, `LARP_ASYNC_RESIDENT`): its creation then
++    // does not wait for the paging on the title's thread.
++    let heap_flags = std::cell::Cell::new(if d.flags & (TARGET | DEPTH | UNORDERED) == 0 {
++        crate::residency::texture_heap_flag(&host.device)
++    } else {
++        D3D12_HEAP_FLAG_NONE
++    });
+     let make = |casts: &[u32]| {
+         let formats: Vec<windows::Win32::Graphics::Dxgi::Common::DXGI_FORMAT> =
+             casts.iter().map(|&f| windows::Win32::Graphics::Dxgi::Common::DXGI_FORMAT(f as i32)).collect();
+@@ -2401,7 +2414,7 @@ fn host_texture(
+         let made = unsafe {
+             device.CreateCommittedResource3(
+                 &heap,
+-                D3D12_HEAP_FLAG_NONE,
++                heap_flags.get(),
+                 &desc1,
+                 D3D12_BARRIER_LAYOUT(state as i32),
+                 clear_value.as_ref().map(|v| std::ptr::from_ref(v).cast()),
+@@ -2413,6 +2426,11 @@ fn host_texture(
+         made.map(|()| texture)
+     };
+     let mut made = make(&casts);
++    // A host that refuses a texture not resident makes it resident, as before.
++    if heap_flags.get() != D3D12_HEAP_FLAG_NONE && !matches!(made, Ok(Some(_))) {
++        heap_flags.set(D3D12_HEAP_FLAG_NONE);
++        made = make(&casts);
++    }
+     if !casts.is_empty() && !matches!(made, Ok(Some(_))) {
+         crate::formatviews::add(crate::formatviews::N::Failed, 1);
+         static SAID: std::sync::Once = std::sync::Once::new();
+@@ -2428,6 +2446,17 @@ fn host_texture(
+         casts.clear();
+         made = make(&casts);
+     }
++    // Not resident: to the paging queue before anything else sees it; if
++    // that is refused, made again resident, as before.
++    if heap_flags.get() != D3D12_HEAP_FLAG_NONE
++        && !pooled.get()
++        && let Ok(Some(t)) = &made
++        && !crate::residency::enqueue(&host.device, t)
++    {
++        drop(made);
++        heap_flags.set(D3D12_HEAP_FLAG_NONE);
++        made = make(&casts);
++    }
+     match made {
+         Ok(Some(t)) => {
+             // (One placed in the alias pool's heap is counted with the heap.)
+@@ -3085,11 +3114,12 @@ pub(crate) fn placed_host_desc(desc: &[u32; 14]) -> Option<windows::Win32::Graph
+ 
+ /// A host texture for a texture the title placed in memory, with the
+ /// resource description `desc` (words), made in the copy destination state.
+-pub(crate) fn placed_host_texture(desc: &[u32; 14]) -> Option<windows::Win32::Graphics::Direct3D12::ID3D12Resource> {
++pub(crate) fn placed_host_texture(desc: &[u32; 14]) -> Option<(windows::Win32::Graphics::Direct3D12::ID3D12Resource, u64)> {
+     const COPY_DEST: u32 = 0x400;
+     // SAFETY: 56 bytes in the description's layout.
+     let d = unsafe { desc.as_ptr().cast::<ResourceDesc>().read_unaligned() };
+-    host_texture(&d, COPY_DEST, std::ptr::null(), None, 0).map(|(t, _)| t)
++    let mut bytes = 0;
++    host_texture(&d, COPY_DEST, std::ptr::null(), None, 0, Some(&mut bytes)).map(|(t, _)| (t, bytes))
+ }
+ 
+ /// Textures the title placed in its own memory and views without a
+diff --git a/crates/larp-gpu/src/shader_replace.rs b/crates/larp-gpu/src/shader_replace.rs
+index 60d054b..54db960 100644
+--- a/crates/larp-gpu/src/shader_replace.rs
++++ b/crates/larp-gpu/src/shader_replace.rs
+@@ -303,7 +303,7 @@ const RETIRED: &[&str] = &[
+     // Issue #109 / #123 / #31 / #63 / #80: orphaned foliage pixel replacements (paired with the
+     // retired mesh shaders above) plus hand-written graphics-stage replacements whose constant-row
+     // user-data cbuffer reads bypass the #2811 NVIDIA USER_ZERO fix (black objects, red foliage
+-    // flicker, and tree model swapping on NVIDIA). Compute replacements remain active.
++    // flicker, and tree model swapping on NVIDIA).
+     "64ea0f3428db6a24.pixel",
+     "6539386abadf88c7.pixel",
+     "43e24028d4a1faef.pixel",
+@@ -317,6 +317,8 @@ const RETIRED: &[&str] = &[
+     "72c739b61097456d.vertex",
+     "f841ad74ec6e7367.mesh",
+     "5bd95fdec765c0d6.mesh",
++    // #663, #675: the 0.6.0 local light march leaves bright blocks in nightclub fog.
++    "6697dff15287e544.compute",
+ ];
+ 
+ /// Whether `name` (`<hash>.<stage>.<extension>`) belongs to a retired replacement.
+@@ -954,6 +956,8 @@ mod tests {
+     fn retired_replacements_match_whole_names_only() {
+         assert!(retired("adc5c689b0552cc2.mesh.dxil"));
+         assert!(retired("b7a81f5b96f4ca93.mesh.views"));
++        assert!(retired("6697dff15287e544.compute.dxil"));
++        assert!(!retired("6697dff15287e544.pixel.dxil"));
+         assert!(!retired("adc5c689b0552cc2.meshx.dxil"));
+         assert!(!retired("adc5c689b0552cc2.pixel.dxil"));
+         assert!(!retired("0000caed66eea3b1.compute.dxil"));
+diff --git a/crates/larp-gpu/src/texevents.rs b/crates/larp-gpu/src/texevents.rs
+index 7944cda..a21d519 100644
+--- a/crates/larp-gpu/src/texevents.rs
++++ b/crates/larp-gpu/src/texevents.rs
+@@ -824,13 +824,9 @@ impl Hosted {
+ 
+     fn make_texture(&self, by: Maker) -> Option<(ID3D12Resource, u64)> {
+         let _zone = larp_tracy::zone!("texture events: a host texture for the placement");
+-        let host = crate::host::host()?;
+-        let texture = crate::resource::placed_host_texture(&self.title)?;
+-        // SAFETY: plain queries on a live resource and device.
+-        let (made, bytes) = unsafe {
+-            let made = texture.GetDesc();
+-            (made, host.device.GetResourceAllocationInfo(0, &[made]).SizeInBytes)
+-        };
++        let (texture, bytes) = crate::resource::placed_host_texture(&self.title)?;
++        // SAFETY: a live resource. Its allocation size was already returned by the allocator.
++        let made = unsafe { texture.GetDesc() };
+         // What the footprints go by ([`footprints`]).
+         let d = &self.desc;
+         let unlike = (made.Dimension, made.Width, made.Height, made.DepthOrArraySize, made.MipLevels)
+@@ -1252,6 +1248,12 @@ struct Queue {
+     /// Upload bytes waiting.
+     bytes: u64,
+     arena: Option<Arena>,
++    /// Arenas made and not cut from yet, for the next that is short of room
++    /// (`LARP_UPLOAD_ARENA_SHARED`, [`upload_then`]).
++    spares: Vec<Arena>,
++    /// A thread (or the arena thread, [`make_ahead`]) is making an arena:
++    /// a cut short of room waits for it rather than making one of its own.
++    making: bool,
+ }
+ // SAFETY: D3D12 objects are free-threaded; the arena's mapping is written
+ // only by the thread that cut the piece.
+@@ -1270,8 +1272,7 @@ enum Made {
+     Arena(Arena),
+ }
+ 
+-/// A cut of upload memory: the buffer, the offset in it, where the CPU
+-/// writes the bytes.
++/// The upload buffer, offset and mapped CPU pointer for a cut.
+ type Cut = (ID3D12Resource, u64, *mut u8);
+ 
+ /// The upload memory `want` asks for. Called with no lock held: a creation
+@@ -1322,29 +1323,142 @@ impl Queue {
+     }
+ }
+ 
+-/// `len` bytes of upload memory cut under `QUEUE`, and `then` run on the
+-/// queue with the cut in the same lock section. `may` decides under the
+-/// lock whether to cut at all (`None` if not).
+-///
+-/// `QUEUE` protects the queue only: memory to be made (a new arena, or a
+-/// buffer of its own over [`OWN_UPLOAD`]) is made with the lock let go
+-/// ([`make_upload`]), so that the drains are not held up by a creation;
+-/// then the lock is taken again, `may` decided again, and the cut made
+-/// with the new memory, which replaces the arena only if it still lacks
+-/// room (another cut may have made one meanwhile; the spare is let go after
+-/// the lock).
++static QUEUE: Mutex<Option<Queue>> = Mutex::new(None);
++
++/// Spare arenas kept at most ([`Queue::spares`]): each holds 32 MiB of a
++/// heap of upload memory.
++const SPARES: usize = 2;
++/// How long a cut short of room waits for another thread's arena before it
++/// makes one itself (a creation that never ends must not stop the uploads).
++const ARENA_WAIT: std::time::Duration = std::time::Duration::from_secs(2);
++
++/// What a cut short of arena room does ([`upload_then`]).
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++enum Short {
++    /// Installs a spare arena.
++    Spare,
++    /// Waits for the arena another thread is making.
++    Wait,
++    /// Makes the arena itself (and says so in [`Queue::making`]).
++    Make,
++}
++
++/// [`Short`] for a queue with `spares` spare arenas, an arena being made
++/// or not, after a wait that `waited_out` or not.
++fn short(spares: usize, making: bool, waited_out: bool) -> Short {
++    if spares > 0 {
++        Short::Spare
++    } else if making && !waited_out {
++        Short::Wait
++    } else {
++        Short::Make
++    }
++}
++
++/// Begin refilling at one quarter of an arena. Once there is a spare,
++/// top up to the limit regardless of the current cut position.
++fn ahead(used: Option<u64>, spares: usize, making: bool) -> bool {
++    if making || spares >= SPARES {
++        return false;
++    }
++    used.is_some_and(|used| spares > 0 || used > ARENA / 4)
++}
++
++impl Queue {
++    fn make_ahead(&mut self) -> bool {
++        let go = crate::perf_flags::upload_arena_ahead()
++            && ahead(self.arena.as_ref().map(|a| a.used), self.spares.len(), self.making);
++        if go {
++            self.making = true;
++        }
++        go
++    }
++
++    /// An arena made ([`make_upload`]) kept as a spare; one past
++    /// [`SPARES`] is handed back, to be let go after the lock.
++    fn keep_spare(&mut self, arena: Arena) -> Option<Arena> {
++        if self.spares.len() < SPARES {
++            self.spares.push(arena);
++            None
++        } else {
++            Some(arena)
++        }
++    }
++}
++
++/// Woken when an arena being made ([`Queue::making`]) is there or failed.
++static ARENA_MADE: std::sync::Condvar = std::sync::Condvar::new();
++
++/// Reserve and publish an upload under one lock. Driver calls happen
++/// outside it. After each unlock, recheck both the caller's condition and
++/// the available space. An oversized upload always gets its own buffer.
+ fn upload_then<R>(len: u64, may: impl Fn(&Queue) -> bool, then: impl FnOnce(&mut Queue, Cut) -> R) -> Option<R> {
+-    let want = {
+-        let mut g = QUEUE.lock().unwrap_or_else(|e| e.into_inner());
++    let shared = crate::perf_flags::upload_arena_shared();
++    let mut waiting = None;
++    // COM releases can enter the driver. Retire arenas after unlocking.
++    let mut gone: Vec<Arena> = Vec::new();
++    let mut g = QUEUE.lock().unwrap_or_else(|e| e.into_inner());
++    let want = loop {
+         let q = g.get_or_insert_with(Queue::default);
+         if !may(q) {
++            drop(g);
++            drop(gone);
+             return None;
+         }
+         match q.cut(len, None) {
+-            Ok((cut, _)) => return Some(then(q, cut)),
+-            Err(want) => want,
++            Ok((cut, _)) => {
++                let ahead = shared && q.make_ahead();
++                let r = then(q, cut);
++                drop(g);
++                drop(gone);
++                if ahead {
++                    make_ahead();
++                }
++                return Some(r);
++            }
++            Err(want @ Want::Own(_)) => break want,
++            Err(want) if !shared => break want,
++            Err(Want::Arena) => match short(
++                q.spares.len(),
++                q.making,
++                waiting.get_or_insert_with(std::time::Instant::now).elapsed() >= ARENA_WAIT,
++            ) {
++                Short::Spare => {
++                    let spare = q.spares.pop().expect("a spare arena");
++                    gone.extend(q.arena.replace(spare));
++                }
++                Short::Wait => {
++                    g = ARENA_MADE
++                        .wait_timeout(g, std::time::Duration::from_millis(100))
++                        .unwrap_or_else(|e| e.into_inner())
++                        .0;
++                }
++                Short::Make => {
++                    // Waited out another's making: this one is made beside
++                    // it, and `making` stays the other's.
++                    let mine = !q.making;
++                    q.making = true;
++                    drop(g);
++                    let made = make_upload(Want::Arena);
++                    g = QUEUE.lock().unwrap_or_else(|e| e.into_inner());
++                    let q = g.get_or_insert_with(Queue::default);
++                    if mine {
++                        q.making = false;
++                    }
++                    let Some(Made::Arena(arena)) = made else {
++                        ARENA_MADE.notify_all();
++                        drop(g);
++                        drop(gone);
++                        return None;
++                    };
++                    gone.extend(q.keep_spare(arena));
++                    ARENA_MADE.notify_all();
++                }
++            },
+         }
+     };
++    drop(g);
++    drop(gone);
+     let made = make_upload(want)?;
+     let mut g = QUEUE.lock().unwrap_or_else(|e| e.into_inner());
+     let q = g.get_or_insert_with(Queue::default);
+@@ -1360,7 +1474,43 @@ fn upload_then<R>(len: u64, may: impl Fn(&Queue) -> bool, then: impl FnOnce(&mut
+     Some(r)
+ }
+ 
+-static QUEUE: Mutex<Option<Queue>> = Mutex::new(None);
++/// Makes the next arena on the arena thread (started at the first), kept as
++/// a spare ([`Queue::spares`]); [`Queue::making`] is set by the caller and
++/// cleared here. Without the thread, nothing is made ahead.
++fn make_ahead() {
++    static THREAD: OnceLock<Option<std::sync::mpsc::SyncSender<()>>> = OnceLock::new();
++    let thread = THREAD.get_or_init(|| {
++        let (send, receive) = std::sync::mpsc::sync_channel::<()>(1);
++        let work = move || {
++            crate::host::frame_thread();
++            for () in receive {
++                let made = make_upload(Want::Arena);
++                let mut g = QUEUE.lock().unwrap_or_else(|e| e.into_inner());
++                let q = g.get_or_insert_with(Queue::default);
++                q.making = false;
++                let extra = match made {
++                    Some(Made::Arena(arena)) => q.keep_spare(arena),
++                    _ => None,
++                };
++                drop(g);
++                ARENA_MADE.notify_all();
++                drop(extra);
++            }
++        };
++        match std::thread::Builder::new().name("larp-upload-arenas".into()).spawn(work) {
++            Ok(_) => Some(send),
++            Err(e) => {
++                tracing::warn!("texture events: no arena thread, arenas are made when one runs out: {e}");
++                None
++            }
++        }
++    });
++    let sent = thread.as_ref().is_some_and(|send| send.try_send(()).is_ok());
++    if !sent {
++        with_queue(|q| q.making = false);
++        ARENA_MADE.notify_all();
++    }
++}
+ 
+ fn with_queue<R>(f: impl FnOnce(&mut Queue) -> R) -> R {
+     let mut g = QUEUE.lock().unwrap_or_else(|e| e.into_inner());
+@@ -5374,3 +5524,34 @@ mod filled_tests {
+         assert_eq!(shown_from_levels(2, 12, 12), 2);
+     }
+ }
++
++#[cfg(test)]
++mod arena_tests {
++    use super::{ARENA, SPARES, Short, ahead, short};
++
++    #[test]
++    fn a_cut_short_of_room_takes_a_spare_then_waits_then_makes() {
++        // A spare first, whoever is making.
++        assert_eq!(short(1, false, false), Short::Spare);
++        assert_eq!(short(2, true, true), Short::Spare);
++        // No spare and another making one: wait for it.
++        assert_eq!(short(0, true, false), Short::Wait);
++        // Nobody making, or waited out: make it.
++        assert_eq!(short(0, false, false), Short::Make);
++        assert_eq!(short(0, true, true), Short::Make);
++    }
++
++    #[test]
++    fn early_ahead_asks_at_a_quarter_and_tops_the_spares_up() {
++        assert!(!ahead(None, 0, false), "the first arena is the first cut's");
++        assert!(!ahead(Some(0), 0, false));
++        assert!(!ahead(Some(ARENA / 4), 0, false));
++        assert!(ahead(Some(ARENA / 4 + 512), 0, false), "past a quarter");
++        // A spare short of the target is made again at once, however little
++        // of the current arena is cut (a spare was just installed).
++        assert!(ahead(Some(0), SPARES - 1, false));
++        assert!(!ahead(Some(ARENA), SPARES, false), "spares full");
++        assert!(!ahead(Some(ARENA), 0, true), "one is being made");
++        assert!(!ahead(Some(0), SPARES - 1, true), "one is being made");
++    }
++}
+diff --git a/crates/larp-gpu/src/texheap.rs b/crates/larp-gpu/src/texheap.rs
+index 0a742b6..8b8d5cc 100644
+--- a/crates/larp-gpu/src/texheap.rs
++++ b/crates/larp-gpu/src/texheap.rs
+@@ -43,7 +43,7 @@ use windows::Win32::Graphics::Dxgi::{CreateDXGIFactory2, DXGI_CREATE_FACTORY_FLA
+ use windows::core::{HRESULT, Interface};
+ 
+ unsafe extern "C" {
+-    fn larp_d3d12ma_create(device: *mut c_void, adapter: *mut c_void, block: u64, heaps: *mut *mut c_void) -> HRESULT;
++    fn larp_d3d12ma_create(device: *mut c_void, adapter: *mut c_void, block: u64, flags: u32, heaps: *mut *mut c_void) -> HRESULT;
+     fn larp_d3d12ma_texture(
+         heaps: *mut c_void,
+         device: *mut c_void,
+@@ -68,6 +68,29 @@ unsafe extern "C" {
+         texture: *mut *mut c_void,
+         bytes: *mut u64,
+     ) -> HRESULT;
++    #[cfg(test)]
++    fn larp_d3d12ma_info_key_equal(a: *const D3D12_RESOURCE_DESC, b: *const D3D12_RESOURCE_DESC) -> i32;
++}
++
++/// `larp_d3d12ma_create`'s flags (`d3d12ma/shim.cpp`).
++const INFO_CACHE: u32 = 1;
++const NARROW_SEARCH: u32 = 2;
++
++/// Whether the device's answers for a description are kept, and a
++/// texture's bytes taken from its placing.
++fn info_cache() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    crate::perf_flags::env_bool(&ON, "LARP_TEXTURE_ALLOC_INFO_CACHE", "placed textures' allocation info asked once")
++}
++
++/// Whether the allocator's search of a heap looks only where a texture could fit.
++fn narrow_search() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    crate::perf_flags::env_bool(&ON, "LARP_TEXHEAP_FAST_SEARCH", "placed textures' heap search narrowed")
++}
++
++fn allocator_flags() -> u32 {
++    u32::from(info_cache()) * INFO_CACHE | u32::from(narrow_search()) * NARROW_SEARCH
+ }
+ 
+ // Larger blocks amortize driver heap creation across bursts of streaming.
+@@ -130,7 +153,7 @@ fn allocator(host: &crate::host::Host) -> Option<&'static Allocator> {
+                     let adapter: IDXGIAdapter = CreateDXGIFactory2::<IDXGIFactory4>(DXGI_CREATE_FACTORY_FLAGS(0))?
+                         .EnumAdapterByLuid(host.device.GetAdapterLuid())?;
+                     let mut allocator = std::ptr::null_mut();
+-                    larp_d3d12ma_create(host.device.as_raw(), adapter.as_raw(), block, &mut allocator).ok()?;
++                    larp_d3d12ma_create(host.device.as_raw(), adapter.as_raw(), block, allocator_flags(), &mut allocator).ok()?;
+                     Ok(Allocator { raw: allocator, block })
+                 })()
+             };
+@@ -161,7 +184,7 @@ pub(crate) fn texture(
+     host: &crate::host::Host,
+     desc: *const D3D12_RESOURCE_DESC,
+     state: D3D12_RESOURCE_STATES,
+-) -> Option<ID3D12Resource> {
++) -> Option<(ID3D12Resource, u64)> {
+     let allocator = allocator(host)?;
+     let mut texture = std::ptr::null_mut();
+     let (mut bytes, mut how, mut saved) = (0u64, 0u32, 0u64);
+@@ -204,7 +227,7 @@ pub(crate) fn texture(
+     }
+     crate::made::at("texture placed in a heap", bytes);
+     // SAFETY: a reference the call gave us.
+-    Some(unsafe { ID3D12Resource::from_raw(texture) })
++    Some((unsafe { ID3D12Resource::from_raw(texture) }, bytes))
+ }
+ 
+ /// The bytes of the heaps on the card and, of them, those in pieces taken
+@@ -318,6 +341,50 @@ pub(crate) fn block_usage() -> Option<[u64; 4]> {
+ mod tests {
+     use super::*;
+ 
++    /// The cache's key holds every field of a description: two that differ
++    /// in any one are two keys.
++    #[cfg(windows)]
++    #[test]
++    fn every_field_of_a_description_is_in_its_key() {
++        use windows::Win32::Graphics::Direct3D12::*;
++        use windows::Win32::Graphics::Dxgi::Common::{DXGI_FORMAT_BC7_UNORM, DXGI_FORMAT_R8G8B8A8_UNORM, DXGI_SAMPLE_DESC};
++        let base = D3D12_RESOURCE_DESC {
++            Dimension: D3D12_RESOURCE_DIMENSION_TEXTURE2D,
++            Alignment: 0,
++            Width: 512,
++            Height: 256,
++            DepthOrArraySize: 1,
++            MipLevels: 10,
++            Format: DXGI_FORMAT_BC7_UNORM,
++            SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
++            Layout: D3D12_TEXTURE_LAYOUT_UNKNOWN,
++            Flags: D3D12_RESOURCE_FLAG_NONE,
++        };
++        let equal = |a: &D3D12_RESOURCE_DESC, b: &D3D12_RESOURCE_DESC| {
++            // SAFETY: two whole descriptions.
++            unsafe { larp_d3d12ma_info_key_equal(a, b) == 1 }
++        };
++        assert!(equal(&base, &base.clone()));
++        let changes: [fn(&mut D3D12_RESOURCE_DESC); 11] = [
++            |d| d.Dimension = D3D12_RESOURCE_DIMENSION_TEXTURE3D,
++            |d| d.Alignment = 4096,
++            |d| d.Width = 1024,
++            |d| d.Height = 512,
++            |d| d.DepthOrArraySize = 6,
++            |d| d.MipLevels = 9,
++            |d| d.Format = DXGI_FORMAT_R8G8B8A8_UNORM,
++            |d| d.SampleDesc.Count = 4,
++            |d| d.SampleDesc.Quality = 1,
++            |d| d.Layout = D3D12_TEXTURE_LAYOUT_64KB_UNDEFINED_SWIZZLE,
++            |d| d.Flags = D3D12_RESOURCE_FLAG_ALLOW_RENDER_TARGET,
++        ];
++        for (i, change) in changes.iter().enumerate() {
++            let mut other = base;
++            change(&mut other);
++            assert!(!equal(&base, &other), "field {i}");
++        }
++    }
++
+     // LarpCity PR #5691: heap compaction.
+     #[test]
+     fn compaction_waits_for_stranded_space() {
+@@ -377,7 +444,7 @@ mod tests {
+             }
+             let device = device.expect("device");
+             let mut heaps = std::ptr::null_mut();
+-            larp_d3d12ma_create(device.as_raw(), adapter.as_raw(), BLOCK_COMPACT, &mut heaps).ok().expect("allocator");
++            larp_d3d12ma_create(device.as_raw(), adapter.as_raw(), BLOCK_COMPACT, allocator_flags(), &mut heaps).ok().expect("allocator");
+             let desc = D3D12_RESOURCE_DESC {
+                 Dimension: D3D12_RESOURCE_DIMENSION_TEXTURE2D,
+                 Width: 64,
+diff --git a/crates/larp-hle/src/modules/dstorage.rs b/crates/larp-hle/src/modules/dstorage.rs
+index 1c0ff18..f9320ff 100644
+--- a/crates/larp-hle/src/modules/dstorage.rs
++++ b/crates/larp-hle/src/modules/dstorage.rs
+@@ -1489,8 +1489,15 @@ fn into_destination(
+             // SAFETY: the buffer holds the request's `destination_size`
+             // bytes, at least `len`, and the request's hold keeps them until
+             // it has run.
+-            let out = unsafe { std::slice::from_raw_parts_mut(request.destination.cast::<u8>(), len) };
+-            return fill(out).map(drop);
++            let whole = request.destination_size as usize;
++            let out = unsafe { std::slice::from_raw_parts_mut(request.destination.cast::<u8>(), whole) };
++            let written = fill(&mut out[..len])?;
++            // Every byte of the destination is written: those the request
++            // does not bring are zeros. The buffer's bytes are not zeroed
++            // when it is made (`larp_gpu::mips`, a pooled buffer holds an
++            // earlier read's), and its detiling reads every byte.
++            zero_rest(out, written);
++            return Ok(());
+         }
+         // (None: a page destination, which `execute` fails before.)
+         Some(Destination::Refused) | None => return Err(E_INVALIDARG),
+@@ -1511,6 +1518,13 @@ fn into_destination(
+     done.map(drop)
+ }
+ 
++/// Zeroes `out` from `written` on (nothing when the bytes written fill it).
++fn zero_rest(out: &mut [u8], written: usize) {
++    if let Some(rest) = out.get_mut(written..) {
++        rest.fill(0);
++    }
++}
++
+ /// Slots by the 2020 order, which the argument shapes at
+ /// the title's call sites match (0x18, 0x20, 0x30 and 0x40 are called).
+ static QUEUE_VTABLE: Methods<12> = Methods([
+@@ -1540,6 +1554,21 @@ pub(crate) fn module() -> HleModule {
+ mod queue_tests {
+     use super::*;
+ 
++    /// A mip buffer's destination is written whole: what the request does
++    /// not bring is zeros, whatever the buffer held before.
++    #[test]
++    fn the_rest_of_a_buffer_destination_is_zeroed() {
++        let mut out = [0xA5u8; 16];
++        zero_rest(&mut out, 10);
++        assert_eq!(out[..10], [0xA5; 10]);
++        assert_eq!(out[10..], [0; 6]);
++        let mut full = [0xA5u8; 4];
++        zero_rest(&mut full, 4);
++        assert_eq!(full, [0xA5; 4]);
++        zero_rest(&mut full, 9);
++        assert_eq!(full, [0xA5; 4]);
++    }
++
+     #[test]
+     fn dstorage_workers_are_capped_by_installed_memory() {
+         assert_eq!(dstorage_workers_for(Some(15), 16), 4);
+diff --git a/launcher/package.json b/launcher/package.json
+index 9e450ea..32174bf 100644
+--- a/launcher/package.json
++++ b/launcher/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "larp-launcher",
+-  "version": "0.6.0",
++  "version": "0.6.1",
+   "private": true,
+   "type": "module",
+   "scripts": {
+diff --git a/launcher/src-tauri/Cargo.lock b/launcher/src-tauri/Cargo.lock
+index 512f845..198076b 100644
+--- a/launcher/src-tauri/Cargo.lock
++++ b/launcher/src-tauri/Cargo.lock
+@@ -1825,7 +1825,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "larp-launcher"
+-version = "0.6.0"
++version = "0.6.1"
+ dependencies = [
+  "anyhow",
+  "reqwest 0.12.28",
+diff --git a/launcher/src-tauri/Cargo.toml b/launcher/src-tauri/Cargo.toml
+index 8b546e8..a2cb786 100644
+--- a/launcher/src-tauri/Cargo.toml
++++ b/launcher/src-tauri/Cargo.toml
+@@ -1,6 +1,6 @@
+ [package]
+ name = "larp-launcher"
+-version = "0.6.0"
++version = "0.6.1"
+ edition = "2024"
+ 
+ [workspace]
+diff --git a/launcher/src-tauri/tauri.conf.json b/launcher/src-tauri/tauri.conf.json
+index 095fea0..ab8963f 100644
+--- a/launcher/src-tauri/tauri.conf.json
++++ b/launcher/src-tauri/tauri.conf.json
+@@ -1,7 +1,7 @@
+ {
+   "$schema": "https://schema.tauri.app/config/2",
+   "productName": "VODKA",
+-  "version": "0.6.0",
++  "version": "0.6.1",
+   "identifier": "app.skuza.vodka",
+   "build": {
+     "beforeDevCommand": "pnpm dev",

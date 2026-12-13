@@ -1,0 +1,104 @@
+{
+ "s3-replay07": {
+  "approach": {
+   "frames": 2116,
+   "seconds": 89.487269,
+   "wall": 89.504853,
+   "raw_gap": 66,
+   "fps": 23.64582161960938,
+   "p95": 54.072,
+   "p99": 62.404,
+   "worst_ms": 4724.713,
+   "worst_s3_overlap_ms": 4700.948,
+   "worst_keys": [
+    "b281512e131e4f4fba657bf70ab0bc49"
+   ],
+   "over100": 1,
+   "over500": 1,
+   "over1s": 1
+  },
+  "street": {
+   "frames": 2236,
+   "seconds": 100.617106,
+   "wall": 100.688583,
+   "raw_gap": 61,
+   "fps": 22.22286138899682,
+   "p95": 56.805,
+   "p99": 65.735,
+   "worst_ms": 90.543,
+   "worst_s3_overlap_ms": 0.0,
+   "worst_keys": [],
+   "over100": 0,
+   "over500": 0,
+   "over1s": 0
+  },
+  "sample": {
+   "frames": 4492,
+   "seconds": 195.744775,
+   "wall": 198.121813,
+   "raw_gap": 66,
+   "fps": 22.948249831955923,
+   "p95": 55.62,
+   "p99": 63.729,
+   "worst_ms": 4724.713,
+   "worst_s3_overlap_ms": 4700.948,
+   "worst_keys": [
+    "b281512e131e4f4fba657bf70ab0bc49"
+   ],
+   "over100": 1,
+   "over500": 1,
+   "over1s": 1
+  },
+  "published_on_demand": [
+   "2026-12-12T14:58:54.755644Z  INFO larp_gpu::pipeline::make::resident: S3 create key=b281512e131e4f4fba657bf70ab0bc49 base=b281512e131e4f4fba657bf70ab0bc49 quad=false compute=false ahead=false us=4700850 cached_us=0 cold_us=4638730 rejected=0 ready=true frame=3924"
+  ]
+ },
+ "s3-replay08": {
+  "approach": {
+   "frames": 2032,
+   "seconds": 80.002878,
+   "wall": 80.053021,
+   "raw_gap": 68,
+   "fps": 25.399086267871514,
+   "p95": 51.284,
+   "p99": 57.824,
+   "worst_ms": 83.71,
+   "worst_s3_overlap_ms": 0.0,
+   "worst_keys": [],
+   "over100": 0,
+   "over500": 0,
+   "over1s": 0
+  },
+  "street": {
+   "frames": 2267,
+   "seconds": 101.401136,
+   "wall": 101.444737,
+   "raw_gap": 62,
+   "fps": 22.35675150621587,
+   "p95": 54.847,
+   "p99": 61.067,
+   "worst_ms": 78.089,
+   "worst_s3_overlap_ms": 0.0,
+   "worst_keys": [],
+   "over100": 0,
+   "over500": 0,
+   "over1s": 0
+  },
+  "sample": {
+   "frames": 4490,
+   "seconds": 189.233547,
+   "wall": 189.432172,
+   "raw_gap": 68,
+   "fps": 23.727293977108616,
+   "p95": 53.801,
+   "p99": 60.186,
+   "worst_ms": 83.71,
+   "worst_s3_overlap_ms": 0.0,
+   "worst_keys": [],
+   "over100": 0,
+   "over500": 0,
+   "over1s": 0
+  },
+  "published_on_demand": []
+ }
+}

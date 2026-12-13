@@ -1,0 +1,39 @@
+{
+  "revision": "97d2813b38e83783ab881efd0e60b31ac5276c5d",
+  "base": "eab701c519f6dc429ec7e5ef2e75bb7615fa4dd9",
+  "exe": "2f94a2c06eb90a36412cdcb3f456aed33a37422616878de39f5f403b1ae0d8ad",
+  "runner": "b8dc27f0b99b39ea7b0d107f383cd807da605d38c1b7bb1c5ff4eef21eafe5aa",
+  "files": 192,
+  "readers": 6,
+  "shaders": 177,
+  "options": [
+    "LARP_S31_REFILL",
+    "LARP_S31_PASSES",
+    "LARP_S31_FIT",
+    "LARP_S31_FIRST_USE",
+    "LARP_S31_SUBMIT_US",
+    "LARP_S31_COPY_ISLANDS",
+    "LARP_S31_WATCH_BATCH"
+  ],
+  "paths": [
+    "crates/larp-gpu/src/cardzones.rs",
+    "crates/larp-gpu/src/heaps.rs",
+    "crates/larp-gpu/src/heaps/fit.rs",
+    "crates/larp-gpu/src/host.rs",
+    "crates/larp-gpu/src/host/copy_stream.rs",
+    "crates/larp-gpu/src/host/submit_probe.rs",
+    "crates/larp-gpu/src/pipeline/make.rs",
+    "crates/larp-gpu/src/pipeline/make/feedback.rs",
+    "crates/larp-gpu/src/pipeline/make/feedback/refill.rs",
+    "crates/larp-gpu/src/pipeline/make/resident.rs",
+    "crates/larp-gpu/src/watch.rs",
+    "crates/larp-gpu/src/watch/batch.rs"
+  ],
+  "drs": [
+    "4016e878529fe92d28f9919c1d0862341db22e8762ba8a6d15c74168e9345917",
+    "ba2a5a7cd871f9a03d5c12c190b375501af7eacf5d9568021beb6cf6f83098d9"
+  ],
+  "patch": "2f7e6ac314a5b54a4b9de9e89f98e3e9cb78d1aae4760456cddd290d7b04b828",
+  "plan": "453470afe322002ccd965cedf6b7790facfa58688ada591c1076ec6814b78e42",
+  "tests": "8351a6fb4194249a93fbd463e8e026d119c5260ee5a68895073214c33bd149f0"
+}

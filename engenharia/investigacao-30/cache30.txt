@@ -1,0 +1,9 @@
+keys 34 critical 4 variants 15
+manual-5c6e86d/partida ed9651893d0f 6432 manifest 0 blob_b3_ok 0 drawn 0 critical 0 0
+experimentos-32/perfis/01 cb9d5e718ae6 6475 manifest 16 blob_b3_ok 16 drawn 16 critical 4 4
+experimentos-32/perfis/02 9e6f4a494d55 7106 manifest 13 blob_b3_ok 13 drawn 13 critical 0 0
+experimentos-32/perfis/03 c8a1281fa78e 7118 manifest 21 blob_b3_ok 21 drawn 21 critical 4 4
+experimentos-32/perfis/04 10e25b4f1677 7002 manifest 18 blob_b3_ok 18 drawn 18 critical 4 4
+experimentos-32/perfis/05 2bcb5b7867f4 7113 manifest 16 blob_b3_ok 16 drawn 16 critical 4 4
+reflex-32/perfis/01 eff58abec5fe 6480 manifest 16 blob_b3_ok 16 drawn 16 critical 4 4
+reflex-32/perfis/02 9a7f47faf2c8 6766 manifest 19 blob_b3_ok 19 drawn 19 critical 4 4

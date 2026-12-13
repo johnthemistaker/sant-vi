@@ -1,0 +1,15 @@
+[workspace]
+
+[package]
+name = "bench-34"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+larp-gpu = { path = "../src/crates/larp-gpu" }
+blake3 = "=1.8.7"
+tracing = "=0.1.44"
+tracing-subscriber = { version = "=0.3.23", features = ["env-filter"] }
+
+[profile.dev.package."*"]
+opt-level = 2

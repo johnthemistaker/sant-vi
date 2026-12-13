@@ -1,0 +1,110 @@
+{
+  "run": "S:\\Sant-VI-dev\\vodka-20261210\\evidencias\\otimizacao-profunda\\jogo\\20261210-162452-130-r11-a2",
+  "duration_s": 30.027454,
+  "boot_to_input_s": 17.600292,
+  "blocks": 4,
+  "presents": 448,
+  "fps": {
+    "median": 21.950000000000003,
+    "min": 21.2,
+    "max": 22.6
+  },
+  "draws": {
+    "median": 9228.0,
+    "min": 9052,
+    "max": 9340
+  },
+  "prep": {
+    "median": 11.5,
+    "min": 10.9,
+    "max": 11.7
+  },
+  "p95_windows": {
+    "median": 54.25,
+    "min": 52.6,
+    "max": 57.3
+  },
+  "p99_windows": {
+    "median": 57.349999999999994,
+    "min": 55.1,
+    "max": 59.9
+  },
+  "worst_hitch": 323.2,
+  "pso_records": 3,
+  "pso_union_s": 0.473,
+  "fg": [],
+  "etw": false,
+  "frames": [
+    {
+      "time": "2026-12-10T19:26:30.736057+00:00",
+      "line": 338,
+      "present_line": 337,
+      "n": 113,
+      "fps": 22.6,
+      "prep": 10.9,
+      "draws": 9143,
+      "drops": 0,
+      "p50": 44.6,
+      "p95": 52.6,
+      "p99": 56.8,
+      "worst": 323.2,
+      "qual": true
+    },
+    {
+      "time": "2026-12-10T19:26:35.836963+00:00",
+      "line": 343,
+      "present_line": 342,
+      "n": 114,
+      "fps": 22.1,
+      "prep": 11.4,
+      "draws": 9052,
+      "drops": 0,
+      "p50": 44.6,
+      "p95": 53.2,
+      "p99": 55.1,
+      "worst": 56.7,
+      "qual": true
+    },
+    {
+      "time": "2026-12-10T19:26:40.938482+00:00",
+      "line": 348,
+      "present_line": 347,
+      "n": 112,
+      "fps": 21.2,
+      "prep": 11.7,
+      "draws": 9313,
+      "drops": 0,
+      "p50": 44.9,
+      "p95": 55.3,
+      "p99": 57.9,
+      "worst": 59.2,
+      "qual": true
+    },
+    {
+      "time": "2026-12-10T19:26:46.095609+00:00",
+      "line": 353,
+      "present_line": 352,
+      "n": 109,
+      "fps": 21.8,
+      "prep": 11.6,
+      "draws": 9340,
+      "drops": 0,
+      "p50": 46.7,
+      "p95": 57.3,
+      "p99": 59.9,
+      "worst": 59.9,
+      "qual": true
+    }
+  ],
+  "title_intervals": {
+    "n": 640,
+    "fps": 21.31948703715227,
+    "p50_ms": 45.707,
+    "p95_ms": 55.933,
+    "p99_ms": 59.957,
+    "one_pct_low_fps": 8.412602077912714,
+    "title_hitches_50ms": 140,
+    "export_us_median": 51,
+    "export_us_max": 60
+  }
+}

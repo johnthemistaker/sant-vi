@@ -1,0 +1,23 @@
+# Parecer de coordenação · Frente 02 R2
+
+**Aprovação provisória para continuidade da engenharia** em sant/02-base-r2, 56af84187a818d7c148da0d73bf6ad839ad669a9, árvore b54a4eaa94cf799139cfedc96d911a052ee872e0. Preservar 0175fa2 e ed6e329. Catálogo e contenção de panic ativos. Boost, BindTrace e PREWARM desligados. Manter o plano de produção, sem misturar caches. A lista resident-34.s3 é uma candidata de aquecimento para a rota conhecida, separada do plano original e da avaliação em rota reservada. Não há ganho medido em partida nem 30 FPS assegurados.
+
+## Reprodução e ressalvas
+
+Em ../auditoria-02-r2, repeat.ps1 redireciona checks.ps1 para pasta separada com os runners da entrega. Conferidos 258 hashes, 30 processos na segunda execução, duas gerações de 21 seleções e dois TSVs de 640 chaves idênticos. prova.py reaproveita o verificador de árvores e de artefatos com saídas isoladas. Confirmados 177 shaders, plano e hash da release 5dcfdff79d6b051320a5bee5bba2dc90147b099369aa7fa78711bf92ec4bd7f6, rollback com hash idêntico e controles 330/284/255. Não recompilei. A finalização da posse e a restauração agora compartilham o mutex com boost_maker_in. A desativação padrão evita promover uma hipótese de prioridade sem teste em partida. As flags de prewarm e FRONTIER são exclusivas.
+
+O teste flush_waits_for_writes_on_every_shard falhou na primeira suíte e em 1 de 10 repetições individuais da candidata, com erro Windows 145 na remoção de diretório. As dez do controle ed6e329 passaram. Em pipeline/blobs.rs:1218–1249 a remoção de diretório só ocorre após as verificações de fila, conteúdo e presença dos 32 arquivos. O arquivo de código é inalterado desde 0175fa2 e as pastas residuais estavam vazias na inspeção. Não identifiquei corrupção nem determinei a causa. Manter a falha registrada. Na manutenção da suíte, distinguir a validação da limpeza e listar remanescentes antes de repetir apenas a remoção de diretório vazio. Não mascarar outras falhas.
+
+bench.py recalculou os 10 pares de catálogo, todos favoráveis. Seleção de 640 na rodada 0 passou de 822,734 para 319,257 ms. O limite 640 é medido depois de outros limites, logo não representa a primeira seleção a frio. O residual wall menos soma de seleções inclui inicialização, arquivos e validação. A queda de 181 MiB no pico de working set é do ensaio de catálogo, não VRAM nem RAM economizada em partida.
+
+replay.py reexecutou o simulador com as exportações regeneradas, gerando SHA-256 62af83356c8caa3eab88c5d7080f32457476501684cc391d564444d6c9f46175 igual ao publicado. Com sessões isoladas e calibração 3.1, 19 de 20 pausas acima de 500 ms persistem. Com calibração retrospectiva, 20 de 20. Há trabalhos em voo e a cadeia compartilhada não é o histórico privado dos perfis. A coincidência do hash prova reprodutibilidade, sem estabelecer causalidade.
+
+## Diagnóstico D3D12 privado
+
+A bancada é um executável separado em perfil debug com dependências otimizadas e configuração específica, não o jogo nem a release. Testa somente o delta assinado de 34 receitas. O runtime cria também bases necessárias às variantes quad. Validei 45 entradas e 45 blobs distintos por tamanho e BLAKE3. O coletor original mede warm-manifest.bin no caminho errado. O manifesto real pipelines/blobs/warm-manifest-v1.bin tem 1.480 bytes e foi contado como 46º arquivo. As quatro chaves críticas têm os mesmos nomes de blob do controle B. A identidade do manifesto depende da build. Não transportar o cache da bancada para a instalação.
+
+replica.ps1 executou em 13/12/2026 dentro da janela autorizada três processos offline, primeiro com cache de aplicativo novo e depois dois reusos, sem limpar o driver. validar.py confirmou todos os 45 mapeamentos idênticos e verificou integridade. A soma de 12.357,937 ms de quatro criações concorrentes da entrega cobre cerca de 3.692 ms de relógio, depois 90 ms. Na réplica, o intervalo entre primeiro início estimado e último fim foi 580,355 ms, 87,131 ms e 101,891 ms. Tempos calculados pelas marcas do log e durações individuais. A diferença entre passes iniciais impede tratar 45,2× como ganho reproduzido. Estado prévio do driver e do SO não controlado. Logs de criação têm limiar, logo não inferir zero compilações para os itens omitidos.
+
+## Saída
+
+Prosseguir com o diagnóstico temporal descrito em ../investigacao-30/sdk-privado/DECISAO-GDKX.md. Separar correção de progresso WAITING_LEN e investigação de FPS. Na campanha integrada registrar chaves prontas antes do primeiro uso, tempo pago no carregamento, custo de memória, integridade de caches e pausas da rota reservada. Não executar os scripts de bancada após a janela sem nova autorização.

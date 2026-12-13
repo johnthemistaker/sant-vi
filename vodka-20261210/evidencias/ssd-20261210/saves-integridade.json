@@ -1,0 +1,14 @@
+[
+  {
+    "arm": "A-original",
+    "source_files": 21,
+    "clone_files": 21,
+    "mismatched": 0
+  },
+  {
+    "arm": "B-sonda",
+    "source_files": 21,
+    "clone_files": 21,
+    "mismatched": 0
+  }
+]

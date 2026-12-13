@@ -1,0 +1,48 @@
+2026-12-12T21:56:52.1228255-03:00
+
+Name                                            NumberOfCores NumberOfLogicalProcessors
+----                                            ------------- -------------------------
+AMD Ryzen 5 8400F 6-Core Processor                          6                        12
+                                                                                       
+Parsec Virtual Display Adapter                                                         
+NVIDIA GeForce RTX 5060 Ti                                                             
+
+
+Name         Free
+----         ----
+C     13004296192
+S    164111847424
+
+S:/Sant-VI-dev/fase3-20261212/src       ee54fe9 [sant/fase3]
+S:/Sant-VI-dev/engenharia/01-cpu/src    16f9076 [sant/engenharia-01-cpu]
+S:/Sant-VI-dev/engenharia/01-cpu-r2/src ed6e329 [sant/01-base]
+S:/Sant-VI-dev/fase3-20261212/p0        a1f94ef [sant/reflex-0175fa2]
+S:/Sant-VI-dev/fase32-20261212/gpu      095d38c [sant/fase32-gpu]
+
+Name                   CPU
+----                   ---
+explorer          33008,70
+T3 Code (Nightly)  1240,56
+Taskmgr            1157,34
+avpui               806,19
+T3 Code (Nightly)   570,81
+T3 Code (Nightly)   547,73
+T3 Code (Nightly)   382,27
+prumo               357,06
+nvcontainer         267,30
+ctfmon              264,30
+brave               169,03
+brave               156,75
+                          
+                          
+
+
+TotalPhysicalMemory : 34000474112
+
+
+Name          : Parsec Virtual Display Adapter
+DriverVersion : 0.45.0.0
+
+Name          : NVIDIA GeForce RTX 5060 Ti
+DriverVersion : 32.0.16.2140
+

@@ -1,0 +1,640 @@
+[
+  {
+    "run": "20261210-205733-048-migracao-vodka052-off-seletivo",
+    "counts": {
+      "graphics_created": 6,
+      "graphics_unique": 4,
+      "graphics_capture": 3,
+      "graphics_later": 4,
+      "compute_created": 7,
+      "compute_unique": 7,
+      "compute_later": 7,
+      "compute_capture": 5
+    },
+    "samples": [
+      {
+        "source_line": 2417,
+        "kind": "graphics",
+        "wait_ms": 174,
+        "blob_time_delta_us": 320,
+        "matches": 1,
+        "blob": "44f3d55da748040040e9c080a24b8018",
+        "key": "0b82df4f724252c824bd2bd83580ef38",
+        "shader": "f507ff49d4aadd4b",
+        "capture_rank": 1879,
+        "later_rank": 1977
+      },
+      {
+        "source_line": 2426,
+        "kind": "compute",
+        "wait_ms": 5080,
+        "blob_time_delta_us": 26,
+        "matches": 1,
+        "blob": "604e294a3a077c2657a792c9183c01ee",
+        "key": "a233dff8418166c0ad98b207ae32afdd",
+        "shader": "fc0dcb1f5312423f",
+        "later_rank": 2072
+      },
+      {
+        "source_line": 2431,
+        "kind": "compute",
+        "wait_ms": 7414,
+        "blob_time_delta_us": 852,
+        "matches": 1,
+        "blob": "78e94a641f118f59ec19534e9b8d82a1",
+        "key": "e0a3a95b9844aaaee085aeb7a15c60c7",
+        "shader": "e920d92582cb15f1",
+        "later_rank": 2074
+      },
+      {
+        "source_line": 2448,
+        "kind": "compute",
+        "wait_ms": 80,
+        "blob_time_delta_us": 199,
+        "matches": 1,
+        "blob": "51560d2479b07ec7d7b5ca0e21a45c9c",
+        "key": "c2eabf2e69c9c15e1785886b386cb94b",
+        "shader": "919d6cf07d39b9f8",
+        "capture_rank": 1779,
+        "later_rank": 1779
+      },
+      {
+        "source_line": 2450,
+        "kind": "compute",
+        "wait_ms": 175,
+        "blob_time_delta_us": 403,
+        "matches": 1,
+        "blob": "4d11e447b527f37da1456098907b184f",
+        "key": "fa67f1f8989af9f28adac1183930ba4b",
+        "shader": "77095215a4b360e5",
+        "capture_rank": 1781,
+        "later_rank": 1781
+      },
+      {
+        "source_line": 2451,
+        "kind": "compute",
+        "wait_ms": 366,
+        "blob_time_delta_us": 846,
+        "matches": 1,
+        "blob": "966fb85d5ee965536f850ec8919b82a2",
+        "key": "bc283f94dbf45203d6d15813857c3843",
+        "shader": "e8f6ae0597846841",
+        "capture_rank": 1784,
+        "later_rank": 1784
+      },
+      {
+        "source_line": 2454,
+        "kind": "graphics",
+        "wait_ms": 62,
+        "blob_time_delta_us": null,
+        "matches": 0,
+        "blob": null
+      },
+      {
+        "source_line": 2455,
+        "kind": "compute",
+        "wait_ms": 371,
+        "blob_time_delta_us": 307,
+        "matches": 1,
+        "blob": "2463489ebce6b462528530194c7d172d",
+        "key": "ccbb1c572efec2fbbbdae29cbbdc9961",
+        "shader": "f5f5e06abea6e83a",
+        "capture_rank": 1790,
+        "later_rank": 1790
+      },
+      {
+        "source_line": 2459,
+        "kind": "graphics",
+        "wait_ms": 159,
+        "blob_time_delta_us": 571,
+        "matches": 3,
+        "blob": "ce192d0d0c96b1a1f5abc3f01edb5124"
+      },
+      {
+        "source_line": 2461,
+        "kind": "graphics",
+        "wait_ms": 654,
+        "blob_time_delta_us": 227,
+        "matches": 1,
+        "blob": "c72b763648164bb9bfacb3bc0202c1e9",
+        "key": "4c490372b31be9db4756d3f5963b2a6f",
+        "shader": "c0b56ee903fc6dfb",
+        "later_rank": 2219
+      },
+      {
+        "source_line": 2478,
+        "kind": "compute",
+        "wait_ms": 428,
+        "blob_time_delta_us": 837,
+        "matches": 1,
+        "blob": "f5b0245cfa89067d1f65293f2762169b",
+        "key": "32dbcc019e3accf05d03dc7c9f53a5ec",
+        "shader": "4342a5c16979a53f",
+        "capture_rank": 1748,
+        "later_rank": 1748
+      },
+      {
+        "source_line": 2484,
+        "kind": "graphics",
+        "wait_ms": 573,
+        "blob_time_delta_us": 398,
+        "matches": 1,
+        "blob": "d43e7c9493ccc0ff4685f5dff1b7873d",
+        "key": "4888256a35f21d2a6618efaabf3d24d8",
+        "shader": "3ca04b547dcb4960",
+        "capture_rank": 1910,
+        "later_rank": 2051
+      },
+      {
+        "source_line": 2486,
+        "kind": "graphics",
+        "wait_ms": 1231,
+        "blob_time_delta_us": 635,
+        "matches": 1,
+        "blob": "ad72b9bf2a724260f230fe0ab63a79e1",
+        "key": "0d0576b23409121268ca7dd850356fee",
+        "shader": "f2f6c9ab8aea0f06",
+        "capture_rank": 1909,
+        "later_rank": 2049
+      }
+    ],
+    "extreme_hitch_coverage": 0.9901313272297873,
+    "lower_period_ms": 36.81890615835778
+  },
+  {
+    "run": "20261210-210158-447-migracao-vodka052-off-confirmacao",
+    "counts": {
+      "graphics_created": 6,
+      "graphics_unique": 4,
+      "graphics_capture": 3,
+      "graphics_later": 4,
+      "compute_created": 6,
+      "compute_unique": 6,
+      "compute_capture": 5,
+      "compute_later": 6
+    },
+    "samples": [
+      {
+        "source_line": 497,
+        "kind": "graphics",
+        "wait_ms": 698,
+        "blob_time_delta_us": 356,
+        "matches": 1,
+        "blob": "a225845e27ec9d7538a5a0e3eb1ae233",
+        "key": "5c2ac5309924bf47745b3d990d207a68",
+        "shader": "7596a4007e372293",
+        "capture_rank": 1912,
+        "later_rank": 2055
+      },
+      {
+        "source_line": 499,
+        "kind": "graphics",
+        "wait_ms": 194,
+        "blob_time_delta_us": 774,
+        "matches": 0,
+        "blob": "d0e41753760ced02eed0e7d4daecdeef"
+      },
+      {
+        "source_line": 538,
+        "kind": "graphics",
+        "wait_ms": 276,
+        "blob_time_delta_us": 872,
+        "matches": 0,
+        "blob": "79b9871c54ba2cfd19e03eb2660a9321"
+      },
+      {
+        "source_line": 540,
+        "kind": "graphics",
+        "wait_ms": 476,
+        "blob_time_delta_us": 312,
+        "matches": 1,
+        "blob": "c1fcc7a9fa753432f8224ef76c596a4e",
+        "key": "9fdbb5feb741230d0c159da8511a97e0",
+        "shader": "78554d2df24debb4",
+        "capture_rank": 1823,
+        "later_rank": 1859
+      },
+      {
+        "source_line": 562,
+        "kind": "compute",
+        "wait_ms": 348,
+        "blob_time_delta_us": 659,
+        "matches": 1,
+        "blob": "1e834eb64271490f2bcee4c13fe7962f",
+        "key": "01b488d0ee58d411d20ba876399a92bf",
+        "shader": "4e425adf8edeb96f",
+        "capture_rank": 1666,
+        "later_rank": 1666
+      },
+      {
+        "source_line": 563,
+        "kind": "compute",
+        "wait_ms": 233,
+        "blob_time_delta_us": 260,
+        "matches": 1,
+        "blob": "429f8a9b20b96e357b3e41a1351fdc9c",
+        "key": "ede1cc2c76ee6bf9ec248029a0143ca9",
+        "shader": "444715459ad11d5c",
+        "capture_rank": 1756,
+        "later_rank": 1756
+      },
+      {
+        "source_line": 564,
+        "kind": "compute",
+        "wait_ms": 296,
+        "blob_time_delta_us": 518,
+        "matches": 1,
+        "blob": "7ff3a3042284237a4605791f6d33445f",
+        "key": "499e4593d137e76dd62fcc73e96c96be",
+        "shader": "76ebccca0fd3851e",
+        "capture_rank": 1758,
+        "later_rank": 1758
+      },
+      {
+        "source_line": 577,
+        "kind": "graphics",
+        "wait_ms": 119,
+        "blob_time_delta_us": 735,
+        "matches": 1,
+        "blob": "5913f1ae5ae4d4e84df87d1fbaee5199",
+        "key": "a41a483a4346b222c287013180346d6a",
+        "shader": "bce34bf711aec1bc",
+        "capture_rank": 1918,
+        "later_rank": 2068
+      },
+      {
+        "source_line": 579,
+        "kind": "compute",
+        "wait_ms": 317,
+        "blob_time_delta_us": 77,
+        "matches": 1,
+        "blob": "d7f425541d25e5405f1797d6c5ffc3ec",
+        "key": "d9690598f44ac864312174fd2ffa3baa",
+        "shader": "cb31a20c7aeafb86",
+        "later_rank": 2078
+      },
+      {
+        "source_line": 581,
+        "kind": "compute",
+        "wait_ms": 228,
+        "blob_time_delta_us": 144,
+        "matches": 1,
+        "blob": "7bec863f9a581f46062de0e072ccdc40",
+        "key": "60ac70fe63f28652b9b3e9223c2ae801",
+        "shader": "ac4c69f7c2aaa95a",
+        "capture_rank": 1668,
+        "later_rank": 1668
+      },
+      {
+        "source_line": 583,
+        "kind": "compute",
+        "wait_ms": 296,
+        "blob_time_delta_us": 182,
+        "matches": 1,
+        "blob": "9b11086e2146485cefba85008e9a61ac",
+        "key": "d2f9a5c6bccde341ffc77f395a55c794",
+        "shader": "a3e722830cfa55fe",
+        "capture_rank": 1670,
+        "later_rank": 1670
+      },
+      {
+        "source_line": 587,
+        "kind": "graphics",
+        "wait_ms": 145,
+        "blob_time_delta_us": 348,
+        "matches": 1,
+        "blob": "1524e92974e7b8ab0b7a8612e1ac90b3",
+        "key": "8377b4e0eb11c634a0f600b1b8e86478",
+        "shader": "b188c5975f64f080",
+        "later_rank": 2596
+      }
+    ],
+    "extreme_hitch_coverage": 0.9470308195529331,
+    "lower_period_ms": 40.05817251908397
+  },
+  {
+    "run": "20261210-210658-933-migracao-vodka052-fg2x",
+    "counts": {
+      "graphics_created": 28,
+      "graphics_unique": 16,
+      "graphics_later": 16,
+      "compute_created": 3,
+      "compute_unique": 3,
+      "compute_later": 3,
+      "graphics_capture": 1,
+      "compute_capture": 2
+    },
+    "samples": [
+      {
+        "source_line": 1294,
+        "kind": "graphics",
+        "wait_ms": 269,
+        "blob_time_delta_us": 338,
+        "matches": 1,
+        "blob": "4e8d9c6c4264da7c44caa4b9a03927c9",
+        "key": "099ae88cc664f2f1ae03a9dccecd170f",
+        "shader": "1e0f5b008739cedd",
+        "later_rank": 2160
+      },
+      {
+        "source_line": 1298,
+        "kind": "graphics",
+        "wait_ms": 180,
+        "blob_time_delta_us": 617,
+        "matches": 1,
+        "blob": "619197a87f6bbf97482bf2f3c4cd6344",
+        "key": "c8d976c4efe58cb32942472fcacfa915",
+        "shader": "23589fa1d2ca4a3a",
+        "later_rank": 2305
+      },
+      {
+        "source_line": 1302,
+        "kind": "graphics",
+        "wait_ms": 167,
+        "blob_time_delta_us": 149,
+        "matches": 2,
+        "blob": "99cdda68010055e0b24344f4b80c0644"
+      },
+      {
+        "source_line": 1303,
+        "kind": "graphics",
+        "wait_ms": 198,
+        "blob_time_delta_us": 568,
+        "matches": 1,
+        "blob": "6c3a21d5baa0fdd56f20490625fe0b9d",
+        "key": "f273f9838efa27056fdae7ce71071aea",
+        "shader": "ed734c953c0eac78",
+        "later_rank": 2175
+      },
+      {
+        "source_line": 1305,
+        "kind": "graphics",
+        "wait_ms": 322,
+        "blob_time_delta_us": -169,
+        "matches": 1,
+        "blob": "f49e9e7d56f39bce54fdab35d2fcf0a5",
+        "key": "192384db868a9254d2edee664ac69ddc",
+        "shader": "ed734c953c0eac78",
+        "later_rank": 2222
+      },
+      {
+        "source_line": 1309,
+        "kind": "graphics",
+        "wait_ms": 200,
+        "blob_time_delta_us": 45,
+        "matches": 1,
+        "blob": "a870c503cd5666718ec43a13d0baeaa0",
+        "key": "94946e3d3b12c5325333185e3e255d86",
+        "shader": "74a70fe506cab1ae",
+        "later_rank": 2279
+      },
+      {
+        "source_line": 1312,
+        "kind": "graphics",
+        "wait_ms": 398,
+        "blob_time_delta_us": 447,
+        "matches": 0,
+        "blob": "e78ace85dbe87a8997c1010612210a72"
+      },
+      {
+        "source_line": 1314,
+        "kind": "graphics",
+        "wait_ms": 2458,
+        "blob_time_delta_us": 512,
+        "matches": 1,
+        "blob": "b4eecb307635832fbd3adc18a167c6aa",
+        "key": "1d6f0236acbd13eb5b5382b41baf35c6",
+        "shader": "e2c5e5c160f45297",
+        "later_rank": 2246
+      },
+      {
+        "source_line": 1330,
+        "kind": "graphics",
+        "wait_ms": 223,
+        "blob_time_delta_us": 3,
+        "matches": 1,
+        "blob": "2247a010e8a23af5401029009afee38f",
+        "key": "0c563b00f2d0d8c0f05c42ffebadccf8",
+        "shader": "c962201cddbdd7dd",
+        "later_rank": 2179
+      },
+      {
+        "source_line": 1333,
+        "kind": "graphics",
+        "wait_ms": 53,
+        "blob_time_delta_us": null,
+        "matches": 0,
+        "blob": null
+      },
+      {
+        "source_line": 1334,
+        "kind": "graphics",
+        "wait_ms": 271,
+        "blob_time_delta_us": 72,
+        "matches": 1,
+        "blob": "bcb284ce2a472cf3143fd1381a860d4f",
+        "key": "443907a2dabf8462863524045343bc71",
+        "shader": "9e7c5b4368f6aabb",
+        "later_rank": 2171
+      },
+      {
+        "source_line": 1338,
+        "kind": "graphics",
+        "wait_ms": 548,
+        "blob_time_delta_us": 204,
+        "matches": 1,
+        "blob": "26261264000de33e714aedf590646625",
+        "key": "f52b9b201c5019608d1153a4a776d3ae",
+        "shader": "d0f02b478ff356e8",
+        "later_rank": 2234
+      },
+      {
+        "source_line": 1341,
+        "kind": "graphics",
+        "wait_ms": 208,
+        "blob_time_delta_us": 179,
+        "matches": 2,
+        "blob": "fbcd4bee1e11fc55733bc54f939fccf1"
+      },
+      {
+        "source_line": 1345,
+        "kind": "graphics",
+        "wait_ms": 206,
+        "blob_time_delta_us": null,
+        "matches": 0,
+        "blob": null
+      },
+      {
+        "source_line": 1348,
+        "kind": "graphics",
+        "wait_ms": 87,
+        "blob_time_delta_us": 885,
+        "matches": 1,
+        "blob": "df3c1159c3f3d162d1264200d7033dbf",
+        "key": "409c01ab60a5ea5986ffe4e3ffbc7918",
+        "shader": "223f27deecba7ecc",
+        "later_rank": 2299
+      },
+      {
+        "source_line": 1351,
+        "kind": "graphics",
+        "wait_ms": 626,
+        "blob_time_delta_us": 498,
+        "matches": 1,
+        "blob": "cd83fedd2d3a04e6955b76a29fb12a78",
+        "key": "ecb8ee35174992b609c7b6282c7bc05e",
+        "shader": "bb25605bfaf62070",
+        "later_rank": 2245
+      },
+      {
+        "source_line": 1354,
+        "kind": "graphics",
+        "wait_ms": 234,
+        "blob_time_delta_us": -556,
+        "matches": 1,
+        "blob": "cd1ae7248cf50dabf0c1d7541683a375",
+        "key": "7981dd15ea028953969616942bcd9179",
+        "shader": "ed734c953c0eac78",
+        "later_rank": 2297
+      },
+      {
+        "source_line": 1356,
+        "kind": "graphics",
+        "wait_ms": 249,
+        "blob_time_delta_us": 201,
+        "matches": 2,
+        "blob": "62e88944e376aadca95062d152a0ed55"
+      },
+      {
+        "source_line": 1377,
+        "kind": "graphics",
+        "wait_ms": 50,
+        "blob_time_delta_us": null,
+        "matches": 0,
+        "blob": null
+      },
+      {
+        "source_line": 1379,
+        "kind": "graphics",
+        "wait_ms": 54,
+        "blob_time_delta_us": null,
+        "matches": 0,
+        "blob": null
+      },
+      {
+        "source_line": 1382,
+        "kind": "compute",
+        "wait_ms": 126,
+        "blob_time_delta_us": 115,
+        "matches": 1,
+        "blob": "f9bceeb6907bc6d02dbf979e2af288b7",
+        "key": "8f330adbacf2eddb21ab96d911ce313c",
+        "shader": "e75ab410050ae3e0",
+        "later_rank": 2080
+      },
+      {
+        "source_line": 1401,
+        "kind": "graphics",
+        "wait_ms": 63,
+        "blob_time_delta_us": null,
+        "matches": 0,
+        "blob": null
+      },
+      {
+        "source_line": 1402,
+        "kind": "graphics",
+        "wait_ms": 249,
+        "blob_time_delta_us": 476,
+        "matches": 2,
+        "blob": "a53b75ee444671ecd05fa26a115e562f"
+      },
+      {
+        "source_line": 1404,
+        "kind": "graphics",
+        "wait_ms": 1116,
+        "blob_time_delta_us": null,
+        "matches": 0,
+        "blob": null
+      },
+      {
+        "source_line": 1408,
+        "kind": "graphics",
+        "wait_ms": 378,
+        "blob_time_delta_us": 495,
+        "matches": 1,
+        "blob": "6e19383c440170d9b1862a75e96de14e",
+        "key": "2969a8a756d839cbe55916e1ecc9d607",
+        "shader": "755e7d4e4c137918",
+        "later_rank": 2153
+      },
+      {
+        "source_line": 1428,
+        "kind": "graphics",
+        "wait_ms": 892,
+        "blob_time_delta_us": -128,
+        "matches": 1,
+        "blob": "f6f583ee5395976919d2f125c52dc85c",
+        "key": "6757263c4a094baddfadc0245516a4f8",
+        "shader": "3595cb5d04957f19",
+        "capture_rank": 1767,
+        "later_rank": 1767
+      },
+      {
+        "source_line": 1449,
+        "kind": "graphics",
+        "wait_ms": 754,
+        "blob_time_delta_us": 278,
+        "matches": 0,
+        "blob": "d26153762c4fcb094f1aeb68a127eb36"
+      },
+      {
+        "source_line": 1453,
+        "kind": "compute",
+        "wait_ms": 5676,
+        "blob_time_delta_us": 698,
+        "matches": 1,
+        "blob": "487c5227607c9647c8118cb3717bc3ad",
+        "key": "6ab3de7cc23c2fa2d877994d74ace791",
+        "shader": "0e8ba5f65adaded2",
+        "capture_rank": 1786,
+        "later_rank": 1786
+      },
+      {
+        "source_line": 1460,
+        "kind": "compute",
+        "wait_ms": 5692,
+        "blob_time_delta_us": 777,
+        "matches": 1,
+        "blob": "89ef3568712c6aca3f01d73f78b1e389",
+        "key": "991ecaf548019058240f1ab983f48481",
+        "shader": "a88748f4d223a920",
+        "capture_rank": 1788,
+        "later_rank": 1788
+      },
+      {
+        "source_line": 1497,
+        "kind": "graphics",
+        "wait_ms": 121,
+        "blob_time_delta_us": 230,
+        "matches": 1,
+        "blob": "4bd44c6570e7a1342d27788784fe1fdf",
+        "key": "2d49596248dc53798d6f875500229a1e",
+        "shader": "fd3e062e61c088be",
+        "later_rank": 2460
+      },
+      {
+        "source_line": 1514,
+        "kind": "graphics",
+        "wait_ms": 520,
+        "blob_time_delta_us": 687,
+        "matches": 1,
+        "blob": "6b0074b7ea4775436171081e25983ac8",
+        "key": "b358b6114b6395365a71aa52313056cc",
+        "shader": "4e12d1e7c112dfc2",
+        "later_rank": 2594
+      }
+    ],
+    "extreme_hitch_coverage": 0.9785840414468538,
+    "lower_period_ms": 36.52411024390244
+  }
+]

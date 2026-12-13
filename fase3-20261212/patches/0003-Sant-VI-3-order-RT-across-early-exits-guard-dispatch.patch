@@ -1,0 +1,186 @@
+From 8687d83399c28a806c4b6c9a225a2f81d10ddf8b Mon Sep 17 00:00:00 2001
+From: john <local@localhost>
+Date: Sat, 12 Dec 2026 03:27:40 -0300
+Subject: [PATCH 3/9] Sant-VI 3: order RT across early exits, guard dispatch
+ and enforce exact FP32 reader slots
+
+---
+ crates/larp-gpu/src/rt.rs             | 26 ++++++++++++++++---------
+ crates/larp-gpu/src/shader_replace.rs | 28 ++++++++++++++++++++++++++-
+ crates/larp-gpu/src/shadow.rs         | 22 ++++++++++-----------
+ 3 files changed, 54 insertions(+), 22 deletions(-)
+
+diff --git a/crates/larp-gpu/src/rt.rs b/crates/larp-gpu/src/rt.rs
+index 4f08a73..7c9862a 100644
+--- a/crates/larp-gpu/src/rt.rs
++++ b/crates/larp-gpu/src/rt.rs
+@@ -2756,6 +2756,7 @@ fn job(dest: u64, inputs: u64) -> Option<Job> {
+         return Some(job);
+     }
+     if top {
++        if count.div_ceil(64)>MOST_GROUPS { return refuse(Refusal::Unreadable); }
+         // 64-byte instance descriptions in title memory.
+         let len = u64::from(count) * 64;
+         let Some(copy) = crate::shadow::find(at, len).filter(|c| c.left(at) >= len) else {
+@@ -3169,6 +3170,9 @@ fn geometry(
+     let vertex_gpu = if vertices > 0 {
+         let len = u64::from(vertices - 1) * stride + vertex_bytes(vertex_format);
+         let gpu = if quantised {
++            if vertices.div_ceil(64)>MOST_GROUPS || len>u64::from(u32::MAX)-15-HEADER {
++                return Err(Refusal::Unreadable);
++            }
+             let header = vb.checked_sub(HEADER).ok_or(Refusal::Header)?;
+             // Readable title memory: a page that is not reads as zeros in a
+             // copy. A piece's address is not memory: its system copy is
+@@ -3206,6 +3210,9 @@ fn geometry(
+         }
+         // 53 ([`describe`] takes no other)
+         _ => {
++            if (indices!=0 && vertices==0) || (indices/3).div_ceil(128)>MOST_GROUPS {
++                return Err(Refusal::Unreadable);
++            }
+             let len = crate::bvh::packed_indices(ib);
+             if len == 0 {
+                 return Err(Refusal::Unreadable);
+@@ -3451,8 +3458,8 @@ fn record_jobs(ready: &Ready, l: &HostList, mut jobs: Vec<Job>, rehydrate: bool)
+         // The decoders can read title shader writes, just like the builds.
+         // SAFETY: an open list and a live buffer.
+         let base = unsafe {
+-            // Scoped to the decoded-inputs buffer the passes below write.
+-            l.list.ResourceBarrier(&[resource_uav_barrier(&out)]);
++            // Decode can also read earlier UAV writes from the title.
++            l.list.ResourceBarrier(&[uav_barrier()]);
+             out.GetGPUVirtualAddress()
+         };
+         let mut at = 0u64;
+@@ -3531,6 +3538,9 @@ fn record_jobs(ready: &Ready, l: &HostList, mut jobs: Vec<Job>, rehydrate: bool)
+         let Some(addresses) = instance_table(&mut table_upload, &live, |live| upload_instance_table(l, live)) else {
+             continue;
+         };
++        // Even if every build is later rejected, this dispatch writes shared
++        // instance data and the counters read from another queue.
++        l.note_rt_write();
+         let (first, synchronize) = instances_prepared.push(array.at, passes);
+         if first {
+             ready.copies.instances.bind(l);
+@@ -3565,7 +3575,7 @@ fn record_jobs(ready: &Ready, l: &HostList, mut jobs: Vec<Job>, rehydrate: bool)
+                 // Scoped to this dispatch's writes: the pool instance array, the
+                 // instances buffer, and (bound on the first dispatch) the counts.
+                 InstanceWait::PriorWork => {
+-                    l.list.ResourceBarrier(&scoped_uav_barriers([&ready.copies._pool, &out, &ready.counts]))
++                    l.list.ResourceBarrier(&[uav_barrier()])
+                 }
+                 InstanceWait::SameArray => l.list.ResourceBarrier(&[pool_uav_barrier(&ready.copies._pool)]),
+             }
+@@ -3904,9 +3914,8 @@ fn record_jobs(ready: &Ready, l: &HostList, mut jobs: Vec<Job>, rehydrate: bool)
+     // title work. The output transitions above order the decoded build inputs.
+     let mut before = Vec::new();
+     if !passes {
+-        // Scoped to the destination resources the builds write (and to the
+-        // layer's scratch, when it is ours); global only if none is known.
+-        before.extend(uav_barriers_or_global(build_resources.iter().chain(scratch.iter())));
++        // The title may supply scratch not covered by build_resources.
++        before.push(uav_barrier());
+     }
+     if let Some(p) = &post {
+         before.push(transition(&p.resource, D3D12_RESOURCE_STATE_COMMON, D3D12_RESOURCE_STATE_UNORDERED_ACCESS));
+@@ -3954,9 +3963,8 @@ fn record_jobs(ready: &Ready, l: &HostList, mut jobs: Vec<Job>, rehydrate: bool)
+             });
+             l4.BuildRaytracingAccelerationStructure(desc, info.as_ref().map(std::slice::from_ref));
+         }
+-        // Scoped to the built structures (and the layer's scratch, when ours):
+-        // their writes are what later ray tracing and copies read.
+-        let mut after = uav_barriers_or_global(build_resources.iter().chain(scratch.iter()));
++        // Also publish position-pool writes and external scratch accesses.
++        let mut after = vec![uav_barrier()];
+         if let Some(p) = &post {
+             after.push(transition(&p.resource, D3D12_RESOURCE_STATE_UNORDERED_ACCESS, D3D12_RESOURCE_STATE_COPY_SOURCE));
+         }
+diff --git a/crates/larp-gpu/src/shader_replace.rs b/crates/larp-gpu/src/shader_replace.rs
+index 4f19a87..72c22bd 100644
+--- a/crates/larp-gpu/src/shader_replace.rs
++++ b/crates/larp-gpu/src/shader_replace.rs
+@@ -683,7 +683,16 @@ fn compatible_readers(files: &HashMap<ReplacementKey, File>) -> bool {
+     let mut seen = 0;
+     for ((key, stage), file) in files {
+         if !reads_positions(file) { continue; }
+-        if *stage != "compute" || !file.views.iter().any(|v| v.positions) || file.digest_set
++        let expected:&[u32]=match key.0 {
++            0x08e50a381bf0a55d | 0x41d9434155880e8a=>&[32],
++            0x0fa0a1fcb90a8d21=>&[24],
++            0x381ef16494cc782d=>&[16,24],
++            0x6d7fe7745ab9c6d8 | 0x8e5d070d8d4793ea=>&[8,32],
++            _=>return false,
++        };
++        let views_ok = file.views.iter().filter(|v|v.positions).count()==expected.len()
++            && expected.iter().enumerate().all(|(k,d)|file.views.iter().any(|v|v.positions && v.k as usize==k && v.slot==1 && v.dword==*d));
++        if *stage != "compute" || !views_ok || file.digest_set
+             || !KNOWN.iter().any(|(hash, digest)| *hash == key.0 && file.bytes.get(4..20) == Some(&digest.to_le_bytes()[..])) {
+             return false;
+         }
+@@ -1002,3 +1011,20 @@ mod tests {
+         }
+     }
+ }
++
++#[cfg(test)]
++#[test]
++#[ignore="checks package files without opening the host"]
++fn indexed_package() {
++    let path=std::path::PathBuf::from(std::env::var_os("SANT_READER_DIR").unwrap());
++    let mut files=read(&path).unwrap();
++    assert!(compatible_readers(&files));
++    let key=(ReplacementHash(0x6d7fe7745ab9c6d8),"compute");
++    let mut saved=files.remove(&key).unwrap();
++    assert!(!compatible_readers(&files));
++    saved.bytes[5]^=1;
++    files.insert(key,saved);
++    assert!(!compatible_readers(&files));
++    let stock=std::path::PathBuf::from(std::env::var_os("SANT_STOCK_READERS").unwrap());
++    assert!(!compatible_readers(&read(&stock).unwrap()));
++}
+diff --git a/crates/larp-gpu/src/shadow.rs b/crates/larp-gpu/src/shadow.rs
+index c046b57..211110e 100644
+--- a/crates/larp-gpu/src/shadow.rs
++++ b/crates/larp-gpu/src/shadow.rs
+@@ -5521,7 +5521,7 @@ fn clip_window_to_gap(
+     gap_lo: u64,
+     gap_hi: u64,
+ ) -> Option<(u64, u64)> {
+-    let clipped_start = start.max(gap_lo);
++    let clipped_start = start.max(gap_lo.checked_next_multiple_of(256)?);
+     let clipped_end = (start + len).min(gap_hi);
+     (clipped_end > clipped_start && address >= clipped_start && ask_end <= clipped_end)
+         .then(|| (clipped_start, clipped_end - clipped_start))
+@@ -5580,19 +5580,17 @@ fn loose(address: u64, end: u64, unsized_ask: bool) -> Option<Arc<Shadow>> {
+     // window to the taken-free gap around the ask; an ask touching a taken
+     // buffer gets no copy (callers leave the view null or the range unbound).
+     let (start, len) = if crate::regions::touches_taken(start as usize, len as usize) {
+-        let gap = crate::regions::taken_gap(address as usize, (end - address) as usize);
++        let reach = if unsized_ask { start + len } else { end };
++        let gap = crate::regions::taken_gap(address as usize, (reach - address) as usize);
+         let gap = gap.and_then(|(lo, hi)| {
+-            clip_window_to_gap(start, len, address, end, lo as u64, hi as u64)
++            clip_window_to_gap(start, len, address, reach, lo as u64, hi as u64)
+         });
+-        let Some((start, len)) = gap else {
+-            crate::regions::refused(
+-                crate::regions::Refused::WindowPart,
+-                address as usize,
+-                (end - address) as usize,
+-            );
+-            return None;
+-        };
+-        (start, len)
++        gap.unwrap_or_else(|| {
++            // Preserve F2.5 reach in the unresolved mixed-owner case, never
++            // silently truncate a lengthless SRV or retire a live mapping.
++            crate::regions::window_over_taken(address as usize,(reach-address) as usize,start as usize,len as usize,std::panic::Location::caller());
++            (start,len)
++        })
+     } else {
+         (start, len)
+     };
+-- 
+2.55.0.windows.5
+

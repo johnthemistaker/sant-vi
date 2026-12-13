@@ -1,0 +1,44 @@
+diff --git a/crates/larp-gpu/src/queue.rs b/crates/larp-gpu/src/queue.rs
+index b541126..89b62e2 100644
+--- a/crates/larp-gpu/src/queue.rs
++++ b/crates/larp-gpu/src/queue.rs
+@@ -377,11 +377,7 @@ impl Ahead {
+             }
+         }
+         if pushed {
+-            let mut waiting = lock(&WAITING);
+-            if !waiting.contains(&(this as usize)) {
+-                waiting.push(this as usize);
+-                WAITING_LEN.store(waiting.len(), Ordering::Release);
+-            }
++            register_waiting(this);
+         }
+         release_held(false, Releaser::Queue);
+     }
+@@ -972,12 +968,7 @@ fn wait_now(this: This, fence: This, value: u64) {
+             }
+         }
+         if behind {
+-            {
+-                let mut waiting = lock(&WAITING);
+-                if !waiting.contains(&(this as usize)) {
+-                    waiting.push(this as usize);
+-                }
+-            }
++            register_waiting(this);
+             // The fence may have got there meanwhile.
+             release_held(false, Releaser::Queue);
+         }
+@@ -1327,6 +1318,12 @@ fn hold_parts(this: This, parts: crate::list::Parts) {
+             held.push_back(Held::Run(taken, order, [0; 2], crate::timeline::context()));
+         }
+     }
++    register_waiting(this);
++}
++
++/// Publish under the same lock as removal. The caller rechecks after
++/// registration, covering a concurrent signal before this store.
++fn register_waiting(this: This) {
+     let mut waiting = lock(&WAITING);
+     if !waiting.contains(&(this as usize)) {
+         waiting.push(this as usize);

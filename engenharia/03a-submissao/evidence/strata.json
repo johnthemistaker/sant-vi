@@ -1,0 +1,1300 @@
+{
+  "s3-rua": {
+    "all": 13524,
+    "primary": 2115,
+    "matched": 800,
+    "medians_of_paired_differences": {
+      "calls": 4.0,
+      "prev_us": -179.0,
+      "post_us": 9776.5,
+      "started_by_signal": -7.0,
+      "final_by_signal": -10.0,
+      "done_by_signal": -10.0,
+      "last_initial_to_execute": -478.0,
+      "first_send": 683.5,
+      "thin_us": 76.0,
+      "last_done_us": 670.5
+    },
+    "primary0": {
+      "n": 811,
+      "post_gt5ms": 42,
+      "metrics": {
+        "calls": {
+          "n": 811,
+          "mean": 23643.191,
+          "median": 23540.0,
+          "p95": 29038.0,
+          "p99": 30664.0
+        },
+        "prev_us": {
+          "n": 811,
+          "mean": 1638.312,
+          "median": 1289.0,
+          "p95": 3893.0,
+          "p99": 8038.0
+        },
+        "post_us": {
+          "n": 811,
+          "mean": 918.572,
+          "median": 1.0,
+          "p95": 5082.0,
+          "p99": 10667.0
+        },
+        "started_by_signal": {
+          "n": 811,
+          "mean": 28.089,
+          "median": 32.0,
+          "p95": 32.0,
+          "p99": 32.0
+        },
+        "final_by_signal": {
+          "n": 811,
+          "mean": 27.298,
+          "median": 32.0,
+          "p95": 32.0,
+          "p99": 32.0
+        },
+        "done_by_signal": {
+          "n": 811,
+          "mean": 27.223,
+          "median": 32.0,
+          "p95": 32.0,
+          "p99": 32.0
+        },
+        "last_initial_to_execute": {
+          "n": 811,
+          "mean": 3742.639,
+          "median": 397.0,
+          "p95": 4107.0,
+          "p99": 9424.0
+        },
+        "first_send": {
+          "n": 811,
+          "mean": 1560.518,
+          "median": 836.0,
+          "p95": 5774.0,
+          "p99": 12650.0
+        },
+        "thin_us": {
+          "n": 811,
+          "mean": 655.16,
+          "median": 13.0,
+          "p95": 4335.0,
+          "p99": 11129.0
+        },
+        "last_done_us": {
+          "n": 811,
+          "mean": -3079.422,
+          "median": -263.0,
+          "p95": 4277.0,
+          "p99": 11094.0
+        }
+      },
+      "unfinished_start": 262,
+      "near_entry_100us": 226,
+      "all_translated_at_signal": 441
+    },
+    "matched0": {
+      "n": 800,
+      "post_gt5ms": 42,
+      "metrics": {
+        "calls": {
+          "n": 800,
+          "mean": 23693.555,
+          "median": 23556.5,
+          "p95": 29038.0,
+          "p99": 30664.0
+        },
+        "prev_us": {
+          "n": 800,
+          "mean": 1641.199,
+          "median": 1287.5,
+          "p95": 3880.0,
+          "p99": 8038.0
+        },
+        "post_us": {
+          "n": 800,
+          "mean": 921.56,
+          "median": 1.0,
+          "p95": 5082.0,
+          "p99": 10667.0
+        },
+        "started_by_signal": {
+          "n": 800,
+          "mean": 28.096,
+          "median": 32.0,
+          "p95": 32.0,
+          "p99": 32.0
+        },
+        "final_by_signal": {
+          "n": 800,
+          "mean": 27.301,
+          "median": 32.0,
+          "p95": 32.0,
+          "p99": 32.0
+        },
+        "done_by_signal": {
+          "n": 800,
+          "mean": 27.226,
+          "median": 32.0,
+          "p95": 32.0,
+          "p99": 32.0
+        },
+        "last_initial_to_execute": {
+          "n": 800,
+          "mean": 3784.403,
+          "median": 404.5,
+          "p95": 4107.0,
+          "p99": 9424.0
+        },
+        "first_send": {
+          "n": 800,
+          "mean": 1572.71,
+          "median": 840.5,
+          "p95": 5774.0,
+          "p99": 12650.0
+        },
+        "thin_us": {
+          "n": 800,
+          "mean": 661.861,
+          "median": 13.0,
+          "p95": 4335.0,
+          "p99": 11129.0
+        },
+        "last_done_us": {
+          "n": 800,
+          "mean": -3115.656,
+          "median": -264.0,
+          "p95": 4277.0,
+          "p99": 11094.0
+        }
+      },
+      "unfinished_start": 258,
+      "near_entry_100us": 224,
+      "all_translated_at_signal": 435
+    },
+    "others0": {
+      "n": 10212,
+      "post_gt5ms": 771,
+      "metrics": {
+        "calls": {
+          "n": 10212,
+          "mean": 8447.839,
+          "median": 6251.5,
+          "p95": 22483.0,
+          "p99": 25514.0
+        },
+        "prev_us": {
+          "n": 10212,
+          "mean": 2239.328,
+          "median": 1727.5,
+          "p95": 5299.0,
+          "p99": 11569.0
+        },
+        "post_us": {
+          "n": 10212,
+          "mean": 912.097,
+          "median": 2.0,
+          "p95": 6511.0,
+          "p99": 10775.0
+        },
+        "started_by_signal": {
+          "n": 10212,
+          "mean": 29.892,
+          "median": 32.0,
+          "p95": 34.0,
+          "p99": 35.0
+        },
+        "final_by_signal": {
+          "n": 10212,
+          "mean": 29.727,
+          "median": 32.0,
+          "p95": 34.0,
+          "p99": 35.0
+        },
+        "done_by_signal": {
+          "n": 10212,
+          "mean": 29.699,
+          "median": 32.0,
+          "p95": 34.0,
+          "p99": 35.0
+        },
+        "last_initial_to_execute": {
+          "n": 10212,
+          "mean": 2749.802,
+          "median": 1308.0,
+          "p95": 6168.0,
+          "p99": 12677.0
+        },
+        "first_send": {
+          "n": 10212,
+          "mean": 1677.012,
+          "median": 1287.0,
+          "p95": 4309.0,
+          "p99": 8300.0
+        },
+        "thin_us": {
+          "n": 10212,
+          "mean": 161.045,
+          "median": 13.0,
+          "p95": 582.0,
+          "p99": 3037.0
+        },
+        "last_done_us": {
+          "n": 10212,
+          "mean": -2475.148,
+          "median": -1171.0,
+          "p95": 552.0,
+          "p99": 2969.0
+        }
+      },
+      "unfinished_start": 1182,
+      "near_entry_100us": 1831,
+      "all_translated_at_signal": 7426
+    },
+    "long0": {
+      "n": 42,
+      "post_gt5ms": 42,
+      "metrics": {
+        "calls": {
+          "n": 42,
+          "mean": 24797.81,
+          "median": 24028.5,
+          "p95": 30265.0,
+          "p99": 30873.0
+        },
+        "prev_us": {
+          "n": 42,
+          "mean": 1009.5,
+          "median": 892.0,
+          "p95": 1813.0,
+          "p99": 3893.0
+        },
+        "post_us": {
+          "n": 42,
+          "mean": 7998.0,
+          "median": 7266.0,
+          "p95": 12215.0,
+          "p99": 13507.0
+        },
+        "started_by_signal": {
+          "n": 42,
+          "mean": 21.381,
+          "median": 21.5,
+          "p95": 27.0,
+          "p99": 28.0
+        },
+        "final_by_signal": {
+          "n": 42,
+          "mean": 17.976,
+          "median": 18.0,
+          "p95": 24.0,
+          "p99": 27.0
+        },
+        "done_by_signal": {
+          "n": 42,
+          "mean": 17.833,
+          "median": 18.0,
+          "p95": 24.0,
+          "p99": 27.0
+        },
+        "last_initial_to_execute": {
+          "n": 42,
+          "mean": -119.333,
+          "median": -14.0,
+          "p95": 20.0,
+          "p99": 31.0
+        },
+        "first_send": {
+          "n": 42,
+          "mean": 2314.357,
+          "median": 1482.0,
+          "p95": 6008.0,
+          "p99": 10842.0
+        },
+        "thin_us": {
+          "n": 42,
+          "mean": 775.667,
+          "median": 104.5,
+          "p95": 3576.0,
+          "p99": 8757.0
+        },
+        "last_done_us": {
+          "n": 42,
+          "mean": 757.357,
+          "median": 88.5,
+          "p95": 3552.0,
+          "p99": 8719.0
+        }
+      },
+      "unfinished_start": 30,
+      "near_entry_100us": 35,
+      "all_translated_at_signal": 0
+    },
+    "primary1": {
+      "n": 1304,
+      "post_gt5ms": 1097,
+      "metrics": {
+        "calls": {
+          "n": 1304,
+          "mean": 23383.965,
+          "median": 23280.5,
+          "p95": 29109.0,
+          "p99": 30755.0
+        },
+        "prev_us": {
+          "n": 1304,
+          "mean": 1356.298,
+          "median": 1046.5,
+          "p95": 3127.0,
+          "p99": 7260.0
+        },
+        "post_us": {
+          "n": 1304,
+          "mean": 11450.752,
+          "median": 11410.0,
+          "p95": 20206.0,
+          "p99": 23795.0
+        },
+        "started_by_signal": {
+          "n": 1304,
+          "mean": 22.14,
+          "median": 23.0,
+          "p95": 29.0,
+          "p99": 31.0
+        },
+        "final_by_signal": {
+          "n": 1304,
+          "mean": 19.694,
+          "median": 20.0,
+          "p95": 29.0,
+          "p99": 31.0
+        },
+        "done_by_signal": {
+          "n": 1304,
+          "mean": 19.624,
+          "median": 20.0,
+          "p95": 29.0,
+          "p99": 31.0
+        },
+        "last_initial_to_execute": {
+          "n": 1304,
+          "mean": -112.578,
+          "median": -13.0,
+          "p95": 17.0,
+          "p99": 31.0
+        },
+        "first_send": {
+          "n": 1304,
+          "mean": 2075.653,
+          "median": 1851.5,
+          "p95": 4006.0,
+          "p99": 7232.0
+        },
+        "thin_us": {
+          "n": 1304,
+          "mean": 486.406,
+          "median": 156.5,
+          "p95": 1816.0,
+          "p99": 5318.0
+        },
+        "last_done_us": {
+          "n": 1304,
+          "mean": 463.872,
+          "median": 141.5,
+          "p95": 1789.0,
+          "p99": 5259.0
+        }
+      },
+      "unfinished_start": 751,
+      "near_entry_100us": 983,
+      "all_translated_at_signal": 0
+    },
+    "matched1": {
+      "n": 800,
+      "post_gt5ms": 667,
+      "metrics": {
+        "calls": {
+          "n": 800,
+          "mean": 23770.376,
+          "median": 23682.5,
+          "p95": 29092.0,
+          "p99": 30101.0
+        },
+        "prev_us": {
+          "n": 800,
+          "mean": 1280.184,
+          "median": 1024.5,
+          "p95": 2406.0,
+          "p99": 6129.0
+        },
+        "post_us": {
+          "n": 800,
+          "mean": 10728.122,
+          "median": 10551.5,
+          "p95": 19558.0,
+          "p99": 23939.0
+        },
+        "started_by_signal": {
+          "n": 800,
+          "mean": 22.131,
+          "median": 23.0,
+          "p95": 28.0,
+          "p99": 30.0
+        },
+        "final_by_signal": {
+          "n": 800,
+          "mean": 19.449,
+          "median": 20.0,
+          "p95": 27.0,
+          "p99": 29.0
+        },
+        "done_by_signal": {
+          "n": 800,
+          "mean": 19.383,
+          "median": 20.0,
+          "p95": 27.0,
+          "p99": 29.0
+        },
+        "last_initial_to_execute": {
+          "n": 800,
+          "mean": -152.44,
+          "median": -48.5,
+          "p95": 17.0,
+          "p99": 31.0
+        },
+        "first_send": {
+          "n": 800,
+          "mean": 2020.335,
+          "median": 1663.5,
+          "p95": 4452.0,
+          "p99": 7501.0
+        },
+        "thin_us": {
+          "n": 800,
+          "mean": 551.549,
+          "median": 144.0,
+          "p95": 2151.0,
+          "p99": 5889.0
+        },
+        "last_done_us": {
+          "n": 800,
+          "mean": 528.356,
+          "median": 128.0,
+          "p95": 2098.0,
+          "p99": 5863.0
+        }
+      },
+      "unfinished_start": 527,
+      "near_entry_100us": 558,
+      "all_translated_at_signal": 0
+    },
+    "others1": {
+      "n": 1197,
+      "post_gt5ms": 993,
+      "metrics": {
+        "calls": {
+          "n": 1197,
+          "mean": 4418.148,
+          "median": 2276.0,
+          "p95": 11792.0,
+          "p99": 21097.0
+        },
+        "prev_us": {
+          "n": 1197,
+          "mean": 2671.15,
+          "median": 1849.0,
+          "p95": 7163.0,
+          "p99": 10946.0
+        },
+        "post_us": {
+          "n": 1197,
+          "mean": 11417.535,
+          "median": 11839.0,
+          "p95": 20804.0,
+          "p99": 23513.0
+        },
+        "started_by_signal": {
+          "n": 1197,
+          "mean": 20.317,
+          "median": 19.0,
+          "p95": 29.0,
+          "p99": 31.0
+        },
+        "final_by_signal": {
+          "n": 1197,
+          "mean": 19.784,
+          "median": 19.0,
+          "p95": 28.0,
+          "p99": 31.0
+        },
+        "done_by_signal": {
+          "n": 1197,
+          "mean": 19.722,
+          "median": 19.0,
+          "p95": 28.0,
+          "p99": 31.0
+        },
+        "last_initial_to_execute": {
+          "n": 1197,
+          "mean": 35.789,
+          "median": 0.0,
+          "p95": 20.0,
+          "p99": 129.0
+        },
+        "first_send": {
+          "n": 1197,
+          "mean": 1873.678,
+          "median": 1679.0,
+          "p95": 3407.0,
+          "p99": 7037.0
+        },
+        "thin_us": {
+          "n": 1197,
+          "mean": 178.503,
+          "median": 86.0,
+          "p95": 422.0,
+          "p99": 2275.0
+        },
+        "last_done_us": {
+          "n": 1197,
+          "mean": 76.568,
+          "median": 70.0,
+          "p95": 405.0,
+          "p99": 2242.0
+        }
+      },
+      "unfinished_start": 597,
+      "near_entry_100us": 960,
+      "all_translated_at_signal": 5
+    },
+    "long1": {
+      "n": 1097,
+      "post_gt5ms": 1097,
+      "metrics": {
+        "calls": {
+          "n": 1097,
+          "mean": 23418.198,
+          "median": 23249.0,
+          "p95": 29239.0,
+          "p99": 30810.0
+        },
+        "prev_us": {
+          "n": 1097,
+          "mean": 1263.751,
+          "median": 1021.0,
+          "p95": 2508.0,
+          "p99": 5903.0
+        },
+        "post_us": {
+          "n": 1097,
+          "mean": 12949.408,
+          "median": 12737.0,
+          "p95": 20398.0,
+          "p99": 24205.0
+        },
+        "started_by_signal": {
+          "n": 1097,
+          "mean": 21.892,
+          "median": 22.0,
+          "p95": 29.0,
+          "p99": 31.0
+        },
+        "final_by_signal": {
+          "n": 1097,
+          "mean": 19.286,
+          "median": 19.0,
+          "p95": 28.0,
+          "p99": 31.0
+        },
+        "done_by_signal": {
+          "n": 1097,
+          "mean": 19.216,
+          "median": 19.0,
+          "p95": 28.0,
+          "p99": 31.0
+        },
+        "last_initial_to_execute": {
+          "n": 1097,
+          "mean": -117.091,
+          "median": -11.0,
+          "p95": 18.0,
+          "p99": 35.0
+        },
+        "first_send": {
+          "n": 1097,
+          "mean": 2174.012,
+          "median": 1946.0,
+          "p95": 4151.0,
+          "p99": 7501.0
+        },
+        "thin_us": {
+          "n": 1097,
+          "mean": 515.162,
+          "median": 168.0,
+          "p95": 1921.0,
+          "p99": 5889.0
+        },
+        "last_done_us": {
+          "n": 1097,
+          "mean": 491.773,
+          "median": 148.0,
+          "p95": 1883.0,
+          "p99": 5863.0
+        }
+      },
+      "unfinished_start": 609,
+      "near_entry_100us": 832,
+      "all_translated_at_signal": 0
+    }
+  },
+  "s3-diag": {
+    "all": 13736,
+    "primary": 2168,
+    "matched": 781,
+    "medians_of_paired_differences": {
+      "calls": 15.0,
+      "prev_us": -193.0,
+      "post_us": 9315.0,
+      "started_by_signal": -7.0,
+      "final_by_signal": -10.0,
+      "done_by_signal": -10.0,
+      "last_initial_to_execute": -358.0,
+      "first_send": 639.0,
+      "thin_us": 66.0,
+      "last_done_us": 504.0
+    },
+    "primary0": {
+      "n": 781,
+      "post_gt5ms": 43,
+      "metrics": {
+        "calls": {
+          "n": 781,
+          "mean": 22844.72,
+          "median": 22650.0,
+          "p95": 30100.0,
+          "p99": 31765.0
+        },
+        "prev_us": {
+          "n": 781,
+          "mean": 1712.98,
+          "median": 1213.0,
+          "p95": 5057.0,
+          "p99": 12378.0
+        },
+        "post_us": {
+          "n": 781,
+          "mean": 1061.383,
+          "median": 1.0,
+          "p95": 5372.0,
+          "p99": 10369.0
+        },
+        "started_by_signal": {
+          "n": 781,
+          "mean": 27.844,
+          "median": 32.0,
+          "p95": 32.0,
+          "p99": 32.0
+        },
+        "final_by_signal": {
+          "n": 781,
+          "mean": 26.875,
+          "median": 32.0,
+          "p95": 32.0,
+          "p99": 32.0
+        },
+        "done_by_signal": {
+          "n": 781,
+          "mean": 26.813,
+          "median": 31.0,
+          "p95": 32.0,
+          "p99": 32.0
+        },
+        "last_initial_to_execute": {
+          "n": 781,
+          "mean": 1009.822,
+          "median": 253.0,
+          "p95": 5077.0,
+          "p99": 10084.0
+        },
+        "first_send": {
+          "n": 781,
+          "mean": 1588.403,
+          "median": 972.0,
+          "p95": 5229.0,
+          "p99": 13511.0
+        },
+        "thin_us": {
+          "n": 781,
+          "mean": 546.79,
+          "median": 17.0,
+          "p95": 2603.0,
+          "p99": 11526.0
+        },
+        "last_done_us": {
+          "n": 781,
+          "mean": -433.709,
+          "median": -13.0,
+          "p95": 2580.0,
+          "p99": 11498.0
+        }
+      },
+      "unfinished_start": 280,
+      "near_entry_100us": 252,
+      "all_translated_at_signal": 389
+    },
+    "matched0": {
+      "n": 781,
+      "post_gt5ms": 43,
+      "metrics": {
+        "calls": {
+          "n": 781,
+          "mean": 22844.72,
+          "median": 22650.0,
+          "p95": 30100.0,
+          "p99": 31765.0
+        },
+        "prev_us": {
+          "n": 781,
+          "mean": 1712.98,
+          "median": 1213.0,
+          "p95": 5057.0,
+          "p99": 12378.0
+        },
+        "post_us": {
+          "n": 781,
+          "mean": 1061.383,
+          "median": 1.0,
+          "p95": 5372.0,
+          "p99": 10369.0
+        },
+        "started_by_signal": {
+          "n": 781,
+          "mean": 27.844,
+          "median": 32.0,
+          "p95": 32.0,
+          "p99": 32.0
+        },
+        "final_by_signal": {
+          "n": 781,
+          "mean": 26.875,
+          "median": 32.0,
+          "p95": 32.0,
+          "p99": 32.0
+        },
+        "done_by_signal": {
+          "n": 781,
+          "mean": 26.813,
+          "median": 31.0,
+          "p95": 32.0,
+          "p99": 32.0
+        },
+        "last_initial_to_execute": {
+          "n": 781,
+          "mean": 1009.822,
+          "median": 253.0,
+          "p95": 5077.0,
+          "p99": 10084.0
+        },
+        "first_send": {
+          "n": 781,
+          "mean": 1588.403,
+          "median": 972.0,
+          "p95": 5229.0,
+          "p99": 13511.0
+        },
+        "thin_us": {
+          "n": 781,
+          "mean": 546.79,
+          "median": 17.0,
+          "p95": 2603.0,
+          "p99": 11526.0
+        },
+        "last_done_us": {
+          "n": 781,
+          "mean": -433.709,
+          "median": -13.0,
+          "p95": 2580.0,
+          "p99": 11498.0
+        }
+      },
+      "unfinished_start": 280,
+      "near_entry_100us": 252,
+      "all_translated_at_signal": 389
+    },
+    "others0": {
+      "n": 10262,
+      "post_gt5ms": 782,
+      "metrics": {
+        "calls": {
+          "n": 10262,
+          "mean": 8299.114,
+          "median": 6011.0,
+          "p95": 22278.0,
+          "p99": 24694.0
+        },
+        "prev_us": {
+          "n": 10262,
+          "mean": 2072.934,
+          "median": 1663.0,
+          "p95": 4814.0,
+          "p99": 9936.0
+        },
+        "post_us": {
+          "n": 10262,
+          "mean": 815.889,
+          "median": 1.0,
+          "p95": 6501.0,
+          "p99": 9169.0
+        },
+        "started_by_signal": {
+          "n": 10262,
+          "mean": 30.292,
+          "median": 32.0,
+          "p95": 34.0,
+          "p99": 35.0
+        },
+        "final_by_signal": {
+          "n": 10262,
+          "mean": 30.194,
+          "median": 32.0,
+          "p95": 34.0,
+          "p99": 35.0
+        },
+        "done_by_signal": {
+          "n": 10262,
+          "mean": 30.168,
+          "median": 32.0,
+          "p95": 34.0,
+          "p99": 35.0
+        },
+        "last_initial_to_execute": {
+          "n": 10262,
+          "mean": 1777.068,
+          "median": 1330.5,
+          "p95": 4605.0,
+          "p99": 10134.0
+        },
+        "first_send": {
+          "n": 10262,
+          "mean": 1434.636,
+          "median": 1233.0,
+          "p95": 3324.0,
+          "p99": 5687.0
+        },
+        "thin_us": {
+          "n": 10262,
+          "mean": 71.419,
+          "median": 12.0,
+          "p95": 176.0,
+          "p99": 1058.0
+        },
+        "last_done_us": {
+          "n": 10262,
+          "mean": -1631.273,
+          "median": -1225.0,
+          "p95": 156.0,
+          "p99": 1019.0
+        }
+      },
+      "unfinished_start": 860,
+      "near_entry_100us": 1695,
+      "all_translated_at_signal": 8024
+    },
+    "long0": {
+      "n": 43,
+      "post_gt5ms": 43,
+      "metrics": {
+        "calls": {
+          "n": 43,
+          "mean": 25205.14,
+          "median": 25807.0,
+          "p95": 30892.0,
+          "p99": 31765.0
+        },
+        "prev_us": {
+          "n": 43,
+          "mean": 935.233,
+          "median": 789.0,
+          "p95": 1565.0,
+          "p99": 3328.0
+        },
+        "post_us": {
+          "n": 43,
+          "mean": 7994.605,
+          "median": 7367.0,
+          "p95": 12704.0,
+          "p99": 15760.0
+        },
+        "started_by_signal": {
+          "n": 43,
+          "mean": 21.047,
+          "median": 21.0,
+          "p95": 26.0,
+          "p99": 31.0
+        },
+        "final_by_signal": {
+          "n": 43,
+          "mean": 17.465,
+          "median": 18.0,
+          "p95": 25.0,
+          "p99": 31.0
+        },
+        "done_by_signal": {
+          "n": 43,
+          "mean": 17.419,
+          "median": 18.0,
+          "p95": 25.0,
+          "p99": 31.0
+        },
+        "last_initial_to_execute": {
+          "n": 43,
+          "mean": -52.581,
+          "median": -44.0,
+          "p95": 19.0,
+          "p99": 62.0
+        },
+        "first_send": {
+          "n": 43,
+          "mean": 2959.233,
+          "median": 1888.0,
+          "p95": 7017.0,
+          "p99": 12618.0
+        },
+        "thin_us": {
+          "n": 43,
+          "mean": 786.535,
+          "median": 181.0,
+          "p95": 3197.0,
+          "p99": 10098.0
+        },
+        "last_done_us": {
+          "n": 43,
+          "mean": 765.93,
+          "median": 161.0,
+          "p95": 3161.0,
+          "p99": 10062.0
+        }
+      },
+      "unfinished_start": 35,
+      "near_entry_100us": 32,
+      "all_translated_at_signal": 0
+    },
+    "primary1": {
+      "n": 1387,
+      "post_gt5ms": 1163,
+      "metrics": {
+        "calls": {
+          "n": 1387,
+          "mean": 23262.49,
+          "median": 23133.0,
+          "p95": 30407.0,
+          "p99": 32088.0
+        },
+        "prev_us": {
+          "n": 1387,
+          "mean": 1212.231,
+          "median": 968.0,
+          "p95": 2396.0,
+          "p99": 6455.0
+        },
+        "post_us": {
+          "n": 1387,
+          "mean": 11254.579,
+          "median": 11244.0,
+          "p95": 20054.0,
+          "p99": 22755.0
+        },
+        "started_by_signal": {
+          "n": 1387,
+          "mean": 22.18,
+          "median": 23.0,
+          "p95": 28.0,
+          "p99": 31.0
+        },
+        "final_by_signal": {
+          "n": 1387,
+          "mean": 19.335,
+          "median": 19.0,
+          "p95": 27.0,
+          "p99": 31.0
+        },
+        "done_by_signal": {
+          "n": 1387,
+          "mean": 19.256,
+          "median": 19.0,
+          "p95": 27.0,
+          "p99": 31.0
+        },
+        "last_initial_to_execute": {
+          "n": 1387,
+          "mean": -67.851,
+          "median": -14.0,
+          "p95": 20.0,
+          "p99": 34.0
+        },
+        "first_send": {
+          "n": 1387,
+          "mean": 2058.328,
+          "median": 1835.0,
+          "p95": 4201.0,
+          "p99": 7228.0
+        },
+        "thin_us": {
+          "n": 1387,
+          "mean": 443.813,
+          "median": 143.0,
+          "p95": 1862.0,
+          "p99": 4280.0
+        },
+        "last_done_us": {
+          "n": 1387,
+          "mean": 421.549,
+          "median": 127.0,
+          "p95": 1831.0,
+          "p99": 4241.0
+        }
+      },
+      "unfinished_start": 827,
+      "near_entry_100us": 1010,
+      "all_translated_at_signal": 0
+    },
+    "matched1": {
+      "n": 781,
+      "post_gt5ms": 646,
+      "metrics": {
+        "calls": {
+          "n": 781,
+          "mean": 22987.813,
+          "median": 22985.0,
+          "p95": 30173.0,
+          "p99": 31890.0
+        },
+        "prev_us": {
+          "n": 781,
+          "mean": 1197.449,
+          "median": 976.0,
+          "p95": 2396.0,
+          "p99": 6455.0
+        },
+        "post_us": {
+          "n": 781,
+          "mean": 10689.082,
+          "median": 10335.0,
+          "p95": 19750.0,
+          "p99": 22536.0
+        },
+        "started_by_signal": {
+          "n": 781,
+          "mean": 22.099,
+          "median": 23.0,
+          "p95": 28.0,
+          "p99": 31.0
+        },
+        "final_by_signal": {
+          "n": 781,
+          "mean": 19.218,
+          "median": 19.0,
+          "p95": 27.0,
+          "p99": 31.0
+        },
+        "done_by_signal": {
+          "n": 781,
+          "mean": 19.138,
+          "median": 19.0,
+          "p95": 27.0,
+          "p99": 31.0
+        },
+        "last_initial_to_execute": {
+          "n": 781,
+          "mean": -72.251,
+          "median": -28.0,
+          "p95": 20.0,
+          "p99": 34.0
+        },
+        "first_send": {
+          "n": 781,
+          "mean": 2023.329,
+          "median": 1750.0,
+          "p95": 4173.0,
+          "p99": 7524.0
+        },
+        "thin_us": {
+          "n": 781,
+          "mean": 437.866,
+          "median": 125.0,
+          "p95": 1833.0,
+          "p99": 4851.0
+        },
+        "last_done_us": {
+          "n": 781,
+          "mean": 418.241,
+          "median": 111.0,
+          "p95": 1793.0,
+          "p99": 4819.0
+        }
+      },
+      "unfinished_start": 492,
+      "near_entry_100us": 554,
+      "all_translated_at_signal": 0
+    },
+    "others1": {
+      "n": 1306,
+      "post_gt5ms": 1097,
+      "metrics": {
+        "calls": {
+          "n": 1306,
+          "mean": 4224.103,
+          "median": 4159.0,
+          "p95": 10062.0,
+          "p99": 13621.0
+        },
+        "prev_us": {
+          "n": 1306,
+          "mean": 2363.965,
+          "median": 1681.5,
+          "p95": 6085.0,
+          "p99": 9891.0
+        },
+        "post_us": {
+          "n": 1306,
+          "mean": 11574.151,
+          "median": 11948.0,
+          "p95": 19342.0,
+          "p99": 22111.0
+        },
+        "started_by_signal": {
+          "n": 1306,
+          "mean": 19.894,
+          "median": 18.0,
+          "p95": 28.0,
+          "p99": 30.0
+        },
+        "final_by_signal": {
+          "n": 1306,
+          "mean": 19.427,
+          "median": 18.0,
+          "p95": 28.0,
+          "p99": 30.0
+        },
+        "done_by_signal": {
+          "n": 1306,
+          "mean": 19.367,
+          "median": 18.0,
+          "p95": 28.0,
+          "p99": 30.0
+        },
+        "last_initial_to_execute": {
+          "n": 1306,
+          "mean": -14.794,
+          "median": 6.0,
+          "p95": 24.0,
+          "p99": 130.0
+        },
+        "first_send": {
+          "n": 1306,
+          "mean": 1833.626,
+          "median": 1633.0,
+          "p95": 2901.0,
+          "p99": 8030.0
+        },
+        "thin_us": {
+          "n": 1306,
+          "mean": 133.721,
+          "median": 80.0,
+          "p95": 307.0,
+          "p99": 778.0
+        },
+        "last_done_us": {
+          "n": 1306,
+          "mean": 106.383,
+          "median": 63.0,
+          "p95": 280.0,
+          "p99": 738.0
+        }
+      },
+      "unfinished_start": 548,
+      "near_entry_100us": 1115,
+      "all_translated_at_signal": 1
+    },
+    "long1": {
+      "n": 1163,
+      "post_gt5ms": 1163,
+      "metrics": {
+        "calls": {
+          "n": 1163,
+          "mean": 23388.144,
+          "median": 23217.0,
+          "p95": 30418.0,
+          "p99": 32089.0
+        },
+        "prev_us": {
+          "n": 1163,
+          "mean": 1133.972,
+          "median": 938.0,
+          "p95": 2132.0,
+          "p99": 4988.0
+        },
+        "post_us": {
+          "n": 1163,
+          "mean": 12747.706,
+          "median": 12608.0,
+          "p95": 20365.0,
+          "p99": 23072.0
+        },
+        "started_by_signal": {
+          "n": 1163,
+          "mean": 22.039,
+          "median": 23.0,
+          "p95": 28.0,
+          "p99": 31.0
+        },
+        "final_by_signal": {
+          "n": 1163,
+          "mean": 19.04,
+          "median": 19.0,
+          "p95": 27.0,
+          "p99": 31.0
+        },
+        "done_by_signal": {
+          "n": 1163,
+          "mean": 18.954,
+          "median": 19.0,
+          "p95": 27.0,
+          "p99": 31.0
+        },
+        "last_initial_to_execute": {
+          "n": 1163,
+          "mean": -63.666,
+          "median": -12.0,
+          "p95": 20.0,
+          "p99": 39.0
+        },
+        "first_send": {
+          "n": 1163,
+          "mean": 2074.987,
+          "median": 1904.0,
+          "p95": 4042.0,
+          "p99": 6364.0
+        },
+        "thin_us": {
+          "n": 1163,
+          "mean": 427.465,
+          "median": 144.0,
+          "p95": 1833.0,
+          "p99": 3736.0
+        },
+        "last_done_us": {
+          "n": 1163,
+          "mean": 404.458,
+          "median": 130.0,
+          "p95": 1780.0,
+          "p99": 3674.0
+        }
+      },
+      "unfinished_start": 667,
+      "near_entry_100us": 852,
+      "all_translated_at_signal": 0
+    }
+  }
+}

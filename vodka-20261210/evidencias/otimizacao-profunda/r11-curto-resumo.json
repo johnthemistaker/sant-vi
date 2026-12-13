@@ -1,0 +1,122 @@
+{
+  "runs": {
+    "r11-b-curto": {
+      "arm": "B",
+      "run": "C:\\Sant-VI-dev\\vodka-20261210\\profunda-capturas\\20261210-164043-954-r11-b-curto",
+      "n": 335,
+      "fps": 22.334947405532507,
+      "p50_ms": 44.251,
+      "p95_ms": 53.543,
+      "p99_ms": 57.707,
+      "one_pct_low_fps": 13.782980087039519,
+      "title_hitches_50ms": 57,
+      "export_us_median": 60,
+      "export_us_max": 66,
+      "boot": 18.554944,
+      "draws": 9096.0,
+      "prep": 11.05,
+      "drops": 0,
+      "matches_skyline": 0.7966,
+      "enough_dense": true,
+      "pso_union_s": 0,
+      "matches_ref_skyline": 1.0
+    },
+    "r11-a-curto": {
+      "arm": "A",
+      "run": "C:\\Sant-VI-dev\\vodka-20261210\\profunda-capturas\\20261210-164257-828-r11-a-curto",
+      "n": 338,
+      "fps": 22.284032943184748,
+      "p50_ms": 44.131,
+      "p95_ms": 53.877,
+      "p99_ms": 56.975,
+      "one_pct_low_fps": 17.007598144471043,
+      "title_hitches_50ms": 60,
+      "export_us_median": 54,
+      "export_us_max": 57,
+      "boot": 16.415672,
+      "draws": 9014.5,
+      "prep": 11.05,
+      "drops": 0,
+      "matches_skyline": 0.813,
+      "enough_dense": true,
+      "pso_union_s": 0,
+      "matches_ref_skyline": 0.7873
+    }
+  },
+  "summary": {
+    "A": {
+      "fps": {
+        "median": 22.284032943184748,
+        "min": 22.284032943184748,
+        "max": 22.284032943184748
+      },
+      "p95_ms": {
+        "median": 53.877,
+        "min": 53.877,
+        "max": 53.877
+      },
+      "p99_ms": {
+        "median": 56.975,
+        "min": 56.975,
+        "max": 56.975
+      },
+      "one_pct_low_fps": {
+        "median": 17.007598144471043,
+        "min": 17.007598144471043,
+        "max": 17.007598144471043
+      },
+      "prep": {
+        "median": 11.05,
+        "min": 11.05,
+        "max": 11.05
+      },
+      "draws": {
+        "median": 9014.5,
+        "min": 9014.5,
+        "max": 9014.5
+      },
+      "boot": {
+        "median": 16.415672,
+        "min": 16.415672,
+        "max": 16.415672
+      }
+    },
+    "B": {
+      "fps": {
+        "median": 22.334947405532507,
+        "min": 22.334947405532507,
+        "max": 22.334947405532507
+      },
+      "p95_ms": {
+        "median": 53.543,
+        "min": 53.543,
+        "max": 53.543
+      },
+      "p99_ms": {
+        "median": 57.707,
+        "min": 57.707,
+        "max": 57.707
+      },
+      "one_pct_low_fps": {
+        "median": 13.782980087039519,
+        "min": 13.782980087039519,
+        "max": 13.782980087039519
+      },
+      "prep": {
+        "median": 11.05,
+        "min": 11.05,
+        "max": 11.05
+      },
+      "draws": {
+        "median": 9096.0,
+        "min": 9096.0,
+        "max": 9096.0
+      },
+      "boot": {
+        "median": 18.554944,
+        "min": 18.554944,
+        "max": 18.554944
+      }
+    }
+  }
+}

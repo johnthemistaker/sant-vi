@@ -1,0 +1,149 @@
+From 6e71e4f62eecdf3e9ebad0f860eaa0eedf6673a7 Mon Sep 17 00:00:00 2001
+From: john <local@localhost>
+Date: Sat, 12 Dec 2026 08:37:26 -0300
+Subject: [PATCH 6/9] Reject mixed GPU mirrors before lookup, serialize RT
+ rewrites and enforce copy and clock limits
+
+---
+ crates/larp-gpu/src/frame.rs   |  5 +++--
+ crates/larp-gpu/src/mips.rs    |  5 +++++
+ crates/larp-gpu/src/regions.rs |  4 +---
+ crates/larp-gpu/src/rt.rs      |  8 ++++++++
+ crates/larp-gpu/src/shadow.rs  | 33 ++++++++++++++++-----------------
+ 5 files changed, 33 insertions(+), 22 deletions(-)
+
+diff --git a/crates/larp-gpu/src/frame.rs b/crates/larp-gpu/src/frame.rs
+index 4b17ad5..c8a0741 100644
+--- a/crates/larp-gpu/src/frame.rs
++++ b/crates/larp-gpu/src/frame.rs
+@@ -91,7 +91,7 @@ pub fn apply_live_fps(fps: Option<u32>) {
+     let until = FRAME.load(Ordering::Relaxed).saturating_add(4);
+     LIVE_OVERRIDE_US.store(us, Ordering::Relaxed);
+     LIVE_OVERRIDE_UNTIL.store(until, Ordering::Release);
+-    let interval = Duration::from_micros(us);
++    let interval = resolved_interval(us as u32, pacing_rate());
+     tracing::info!(fps, ?interval, "frame interval: applied live frame_rate setting");
+     set_clock_interval(interval);
+ }
+@@ -159,7 +159,8 @@ pub(crate) extern "system" fn set_interval(
+ ) -> HRESULT {
+     let rate=pacing_rate();
+     crate::timeline::event("interval",0,[length as u64,rate as u64,0,0,0,0]);
+-    let interval=if rate==0 {effective_interval_us(length)}else{resolved_interval(length,rate)};
++    let effective = effective_interval_us(length);
++    let interval = if rate == 0 { effective } else { effective.max(resolved_interval(length, rate)) };
+     tracing::info!(?interval, asked_us=length, clock_us=interval.as_micros() as u64, profile=rate, frame=current(),"frame interval: asked by the title");
+     set_clock_interval(interval);
+     S_OK
+diff --git a/crates/larp-gpu/src/mips.rs b/crates/larp-gpu/src/mips.rs
+index 41f6320..1167b1f 100644
+--- a/crates/larp-gpu/src/mips.rs
++++ b/crates/larp-gpu/src/mips.rs
+@@ -2257,6 +2257,11 @@ fn compact(m: &mut Mips, sparse: &[u64]) {
+             COMPACTED[3].fetch_add(1, Relaxed);
+             continue;
+         };
++        if size > COMPACT_MOST_BYTES - bytes {
++            // Do not publish the destination or enqueue an over-budget copy.
++            drop(texture);
++            break;
++        }
+         let new = g.hosted.moved(texture, size);
+         let mut ops = vec![Op::Copy { from: g.hosted.clone(), into: new.clone(), subresources: (0..count).map(|i| (i, i)).collect() }];
+         for &handle in &g.handles {
+diff --git a/crates/larp-gpu/src/regions.rs b/crates/larp-gpu/src/regions.rs
+index 1402ad4..849e231 100644
+--- a/crates/larp-gpu/src/regions.rs
++++ b/crates/larp-gpu/src/regions.rs
+@@ -1662,9 +1662,7 @@ pub(crate) fn window_over_taken(at: usize, len: usize, start: usize, bytes: usiz
+             nth,
+             frame = crate::frame::current(),
+             buffers = %taken_met(start, bytes),
+-            "memory the GPU owns: a window of title memory outside buffers is made partly over a buffer the \
+-             GPU owns: it shows title memory's bytes there, not what the GPU holds (the first 16 said, then \
+-             each that doubles the count)"
++            "window refused: a CPU mirror would expose stale bytes of a GPU-owned buffer"
+         );
+     }
+ }
+diff --git a/crates/larp-gpu/src/rt.rs b/crates/larp-gpu/src/rt.rs
+index 9a98037..d3519c0 100644
+--- a/crates/larp-gpu/src/rt.rs
++++ b/crates/larp-gpu/src/rt.rs
+@@ -4304,7 +4304,15 @@ fn write_copies(copies: &Copies, l: &HostList, jobs: &[Job], writes: &[(usize, A
+     crate::cardzones::own(l, "layer: position copies for the builds");
+     let mut bound = None;
+     let mut previous_views = None;
++    let mut written = std::collections::HashSet::with_capacity(writes.len());
+     for (k, range, indexed) in writes {
++        if !written.insert(range.at) {
++            // SAFETY: the list is recording, both passes write the same UAV pool.
++            unsafe { l.list.ResourceBarrier(&[uav_barrier()]) };
++            crate::timeline::event("rt_repeat", 0, [range.at as u64, 0, 0, 0, 0, 0]);
++            written.clear();
++            written.insert(range.at);
++        }
+         if bound != Some(*indexed) {
+             let pass = if *indexed { copies.indexed.as_ref().expect("indexed pass selected") } else { &copies.triangles };
+             pass.bind(l);
+diff --git a/crates/larp-gpu/src/shadow.rs b/crates/larp-gpu/src/shadow.rs
+index 211110e..4ff8840 100644
+--- a/crates/larp-gpu/src/shadow.rs
++++ b/crates/larp-gpu/src/shadow.rs
+@@ -5585,12 +5585,16 @@ fn loose(address: u64, end: u64, unsized_ask: bool) -> Option<Arc<Shadow>> {
+         let gap = gap.and_then(|(lo, hi)| {
+             clip_window_to_gap(start, len, address, reach, lo as u64, hi as u64)
+         });
+-        gap.unwrap_or_else(|| {
+-            // Preserve F2.5 reach in the unresolved mixed-owner case, never
+-            // silently truncate a lengthless SRV or retire a live mapping.
+-            crate::regions::window_over_taken(address as usize,(reach-address) as usize,start as usize,len as usize,std::panic::Location::caller());
+-            (start,len)
+-        })
++        let Some(bounds) = gap else {
++            // Reject before consulting an old CPU mirror. window_over_taken
++            // counts WindowPart exactly once, including for an unbounded SRV.
++            crate::regions::window_over_taken(
++                address as usize, (reach-address) as usize, start as usize,
++                len as usize, std::panic::Location::caller(),
++            );
++            return None;
++        };
++        bounds
+     } else {
+         (start, len)
+     };
+@@ -5619,17 +5623,6 @@ fn loose(address: u64, end: u64, unsized_ask: bool) -> Option<Arc<Shadow>> {
+         crate::descriptor::stage::changed(start, start + len);
+         return Some(shadow);
+     }
+-    // Partly over a taken buffer (`crate::wcheap`): mirrored as any window,
+-    // its bytes there title memory's (counted, and said).
+-    if crate::regions::touches_taken(start as usize, len as usize) {
+-        crate::regions::window_over_taken(
+-            address as usize,
+-            (end - address) as usize,
+-            start as usize,
+-            len as usize,
+-            std::panic::Location::caller(),
+-        );
+-    }
+     let shadow = Arc::new(window_mirror(start, len, false)?);
+     #[cfg(feature = "diagnostics")]
+     if crate::bufobj::counts_miss(address as usize) {
+@@ -6177,6 +6170,12 @@ mod taken_memory_tests {
+ 
+     #[test]
+     fn clip_window_to_gap_keeps_the_ask_covered_or_refuses_it() {
++        // A 4 MiB cached window subsequently acquired a GPU-owned third quarter.
++        let at = 0x1000_0000;
++        for end in [at + (4 << 20), at + (2 << 20) + 36] {
++            assert_eq!(clip_window_to_gap(at, 4 << 20, at + (2 << 20) - 36,
++                end, at, at + (2 << 20)), None);
++        }
+         // A 4 MiB window with the gap around it: unchanged.
+         assert_eq!(
+             clip_window_to_gap(0x1000_0000, 4 << 20, 0x1000_1000, 0x1000_2000, 0x1000_0000, 0x1040_0000),
+-- 
+2.55.0.windows.5
+

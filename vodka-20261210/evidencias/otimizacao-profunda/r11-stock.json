@@ -1,0 +1,127 @@
+{
+  "run": "C:\\Sant-VI-dev\\vodka-20261210\\profunda-capturas\\20261210-155807-901-r11-stock",
+  "duration_s": 30.470895,
+  "boot_to_input_s": 13.942623,
+  "blocks": 5,
+  "presents": 509,
+  "fps": {
+    "median": 19.6,
+    "min": 18.8,
+    "max": 21.0
+  },
+  "draws": {
+    "median": 9154,
+    "min": 8827,
+    "max": 9412
+  },
+  "prep": {
+    "median": 10.9,
+    "min": 10.7,
+    "max": 12.4
+  },
+  "p95_windows": {
+    "median": 59.7,
+    "min": 56.5,
+    "max": 63.8
+  },
+  "p99_windows": {
+    "median": 67.4,
+    "min": 62.5,
+    "max": 74.3
+  },
+  "worst_hitch": 320.4,
+  "pso_records": 1,
+  "pso_union_s": 0.071,
+  "fg": [
+    {
+      "line": 271,
+      "status": "0x0",
+      "presented_each": 1,
+      "during": false
+    },
+    {
+      "line": 297,
+      "status": "0x0",
+      "presented_each": 1,
+      "during": false
+    }
+  ],
+  "etw": false,
+  "frames": [
+    {
+      "time": "2026-12-10T18:59:46.319965+00:00",
+      "line": 325,
+      "present_line": 324,
+      "n": 99,
+      "fps": 19.6,
+      "prep": 10.9,
+      "draws": 8827,
+      "drops": 0,
+      "p50": 48.9,
+      "p95": 56.5,
+      "p99": 74.3,
+      "worst": 320.4,
+      "qual": true
+    },
+    {
+      "time": "2026-12-10T18:59:51.403294+00:00",
+      "line": 328,
+      "present_line": 327,
+      "n": 104,
+      "fps": 21.0,
+      "prep": 10.9,
+      "draws": 8984,
+      "drops": 1,
+      "p50": 48.1,
+      "p95": 59.7,
+      "p99": 62.6,
+      "worst": 77.7,
+      "qual": true
+    },
+    {
+      "time": "2026-12-10T18:59:56.478362+00:00",
+      "line": 332,
+      "present_line": 331,
+      "n": 100,
+      "fps": 18.8,
+      "prep": 12.4,
+      "draws": 9206,
+      "drops": 0,
+      "p50": 49.6,
+      "p95": 63.0,
+      "p99": 70.8,
+      "worst": 74.8,
+      "qual": true
+    },
+    {
+      "time": "2026-12-10T19:00:01.551215+00:00",
+      "line": 335,
+      "present_line": 334,
+      "n": 104,
+      "fps": 20.7,
+      "prep": 10.7,
+      "draws": 9154,
+      "drops": 0,
+      "p50": 48.3,
+      "p95": 58.6,
+      "p99": 62.5,
+      "worst": 65.7,
+      "qual": true
+    },
+    {
+      "time": "2026-12-10T19:00:06.682762+00:00",
+      "line": 338,
+      "present_line": 337,
+      "n": 102,
+      "fps": 19.4,
+      "prep": 11.3,
+      "draws": 9412,
+      "drops": 0,
+      "p50": 49.5,
+      "p95": 63.8,
+      "p99": 67.4,
+      "worst": 71.1,
+      "qual": true
+    }
+  ]
+}

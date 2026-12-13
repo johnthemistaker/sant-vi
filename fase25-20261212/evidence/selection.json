@@ -1,0 +1,1906 @@
+[
+ {
+  "key": "4e9c1e3a2cd5f3e5a8fc1d7a42c36ec6",
+  "base": "4e9c1e3a2cd5f3e5a8fc1d7a42c36ec6",
+  "quad": false,
+  "kind": "G",
+  "phase": 1,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 4068,
+    "reference": 12098,
+    "ms": 59,
+    "blob": "0ccc44350c1324448ecb658123e9de3a"
+   },
+   {
+    "source": "09-probe",
+    "frame": 2520,
+    "reference": 194,
+    "ms": 5353,
+    "blob": "0ccc44350c1324448ecb658123e9de3a"
+   }
+  ],
+  "cost": 5353,
+  "native": 5351,
+  "dxil": 1,
+  "sessions": 2,
+  "priority": 8308
+ },
+ {
+  "key": "881e8773bc9cecc72796a0a226bd3306",
+  "base": "250506b5dce538f1b5617e37dc43b975",
+  "quad": true,
+  "kind": "G",
+  "phase": 1,
+  "signals": [
+   {
+    "source": "09-absent",
+    "frame": 2917,
+    "reference": 9328,
+    "ms": 4036,
+    "blob": "78b45b12a0fe851155a1db0f0ce722a3"
+   }
+  ],
+  "cost": 4036,
+  "native": 4018,
+  "dxil": 17,
+  "sessions": 3,
+  "priority": 7386
+ },
+ {
+  "key": "17e385993bdb96b278540d33a390d604",
+  "base": "17e385993bdb96b278540d33a390d604",
+  "quad": false,
+  "kind": "G",
+  "phase": 1,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 2917,
+    "reference": 9256,
+    "ms": 3865,
+    "blob": "b3752884117297836dc4becc51212780"
+   }
+  ],
+  "cost": 3865,
+  "native": 3857,
+  "dxil": 8,
+  "sessions": 3,
+  "priority": 7088
+ },
+ {
+  "key": "bbc4af277d1b4adc575c78f2d040699e",
+  "base": "bbc4af277d1b4adc575c78f2d040699e",
+  "quad": false,
+  "kind": "C",
+  "phase": 1,
+  "signals": [
+   {
+    "source": "B40-inferred",
+    "frame": 5592,
+    "reference": 2421,
+    "ms": 6951,
+    "blob": "7154259d"
+   }
+  ],
+  "cost": 6951,
+  "native": 0,
+  "dxil": 0,
+  "sessions": 2,
+  "priority": 5272
+ },
+ {
+  "key": "6b695e6e9bf661b09ea530d43f009e9f",
+  "base": "6b695e6e9bf661b09ea530d43f009e9f",
+  "quad": false,
+  "kind": "C",
+  "phase": 1,
+  "signals": [
+   {
+    "source": "B40-inferred",
+    "frame": 5592,
+    "reference": 2418,
+    "ms": 6758,
+    "blob": "dde829a1"
+   }
+  ],
+  "cost": 6758,
+  "native": 0,
+  "dxil": 0,
+  "sessions": 2,
+  "priority": 5128
+ },
+ {
+  "key": "571afc1633efbd4ee99c86a14594bd8f",
+  "base": "89e95c6ed937c78ee3d0ebb403a976f1",
+  "quad": true,
+  "kind": "G",
+  "phase": 1,
+  "signals": [
+   {
+    "source": "09-absent",
+    "frame": 4024,
+    "reference": 11798,
+    "ms": 1772,
+    "blob": "b633369f9e62314259f83d1b4d1a8deb"
+   }
+  ],
+  "cost": 1772,
+  "native": 1595,
+  "dxil": 174,
+  "sessions": 3,
+  "priority": 3420
+ },
+ {
+  "key": "991410535ae3e30e4558a1180922f4f0",
+  "base": "991410535ae3e30e4558a1180922f4f0",
+  "quad": false,
+  "kind": "C",
+  "phase": 1,
+  "signals": [
+   {
+    "source": "B40-inferred",
+    "frame": 5254,
+    "reference": 2310,
+    "ms": 4230,
+    "blob": "5bf01225"
+   }
+  ],
+  "cost": 4230,
+  "native": 0,
+  "dxil": 0,
+  "sessions": 2,
+  "priority": 3232
+ },
+ {
+  "key": "ba70488142a9be01693fb77240bfd64a",
+  "base": "ba70488142a9be01693fb77240bfd64a",
+  "quad": false,
+  "kind": "G",
+  "phase": 1,
+  "signals": [
+   {
+    "source": "09-absent",
+    "frame": 7729,
+    "reference": 14725,
+    "ms": 2312,
+    "blob": "9ccf3ebb4b8d2775e3be71bf3cc005d7"
+   }
+  ],
+  "cost": 2312,
+  "native": 2303,
+  "dxil": 7,
+  "sessions": 1,
+  "priority": 3132
+ },
+ {
+  "key": "61f46b4cf1a4eb961b4ed9899a9c40c5",
+  "base": "61f46b4cf1a4eb961b4ed9899a9c40c5",
+  "quad": false,
+  "kind": "C",
+  "phase": 1,
+  "signals": [
+   {
+    "source": "B40-inferred",
+    "frame": 5254,
+    "reference": 2307,
+    "ms": 3967,
+    "blob": "f69413e9"
+   }
+  ],
+  "cost": 3967,
+  "native": 0,
+  "dxil": 0,
+  "sessions": 2,
+  "priority": 3034
+ },
+ {
+  "key": "1b1a66a9f74087d3e80be848d64cb94e",
+  "base": "1b1a66a9f74087d3e80be848d64cb94e",
+  "quad": false,
+  "kind": "G",
+  "phase": 0,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 2,
+    "reference": 185,
+    "ms": 1233,
+    "blob": "e96eeefdcf342213258e4f575e5eb8dc"
+   }
+  ],
+  "cost": 1233,
+  "native": 1229,
+  "dxil": 2,
+  "sessions": 3,
+  "priority": 2479
+ },
+ {
+  "key": "afe1bfe108e2e2f0708425181db8282b",
+  "base": "afe1bfe108e2e2f0708425181db8282b",
+  "quad": false,
+  "kind": "G",
+  "phase": 1,
+  "signals": [
+   {
+    "source": "B30-inferred",
+    "frame": 5365,
+    "reference": 1367,
+    "ms": 3499,
+    "blob": "0a2aa465"
+   }
+  ],
+  "cost": 3499,
+  "native": 0,
+  "dxil": 0,
+  "sessions": 1,
+  "priority": 2211
+ },
+ {
+  "key": "0094aaa5f93ab77a4530978fc6193664",
+  "base": "0094aaa5f93ab77a4530978fc6193664",
+  "quad": false,
+  "kind": "G",
+  "phase": 1,
+  "signals": [
+   {
+    "source": "B30-inferred",
+    "frame": 5365,
+    "reference": 1364,
+    "ms": 3433,
+    "blob": "378270f6"
+   }
+  ],
+  "cost": 3433,
+  "native": 0,
+  "dxil": 0,
+  "sessions": 1,
+  "priority": 2170
+ },
+ {
+  "key": "c7495ed5f65f0cb31f0048d4bc79193d",
+  "base": "c7495ed5f65f0cb31f0048d4bc79193d",
+  "quad": false,
+  "kind": "G",
+  "phase": 1,
+  "signals": [
+   {
+    "source": "09-absent",
+    "frame": 5270,
+    "reference": 13551,
+    "ms": 1463,
+    "blob": "337dc73d0e6c2ed0f8f243c696c89e57"
+   }
+  ],
+  "cost": 1463,
+  "native": 1413,
+  "dxil": 48,
+  "sessions": 1,
+  "priority": 2071
+ },
+ {
+  "key": "047b5f69190073a3cc98f8e903b5d077",
+  "base": "047b5f69190073a3cc98f8e903b5d077",
+  "quad": false,
+  "kind": "G",
+  "phase": 1,
+  "signals": [
+   {
+    "source": "09-absent",
+    "frame": 5270,
+    "reference": 13558,
+    "ms": 1359,
+    "blob": "63fa70527ab028835035a9fc0b4c47c7"
+   },
+   {
+    "source": "A-inferred",
+    "frame": 4411,
+    "reference": 1511,
+    "ms": 1243,
+    "blob": "63fa7052"
+   }
+  ],
+  "cost": 1359,
+  "native": 1348,
+  "dxil": 9,
+  "sessions": 1,
+  "priority": 1941
+ },
+ {
+  "key": "3ff93c5ef641d71fbd122579ccbe430f",
+  "base": "39e3d216052d6e1cb24653bdae42352c",
+  "quad": true,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-absent",
+    "frame": 4024,
+    "reference": 11790,
+    "ms": 917,
+    "blob": "fbebf260f4f768d9a59753f563914711"
+   }
+  ],
+  "cost": 917,
+  "native": 804,
+  "dxil": 112,
+  "sessions": 3,
+  "priority": 1928
+ },
+ {
+  "key": "c3a81f115847014a15ad078cba0bdd21",
+  "base": "c3a81f115847014a15ad078cba0bdd21",
+  "quad": false,
+  "kind": "C",
+  "phase": 0,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 2517,
+    "reference": 4073,
+    "ms": 862,
+    "blob": "f664502c3f9602dace5a5961f7492b2b"
+   }
+  ],
+  "cost": 862,
+  "native": 0,
+  "dxil": 861,
+  "sessions": 3,
+  "priority": 1831
+ },
+ {
+  "key": "e62aceef55820e66bf62bb929f524d7e",
+  "base": "e62aceef55820e66bf62bb929f524d7e",
+  "quad": false,
+  "kind": "G",
+  "phase": 1,
+  "signals": [
+   {
+    "source": "B30-inferred",
+    "frame": 5366,
+    "reference": 1370,
+    "ms": 2887,
+    "blob": "18fbf956"
+   }
+  ],
+  "cost": 2887,
+  "native": 0,
+  "dxil": 0,
+  "sessions": 1,
+  "priority": 1828
+ },
+ {
+  "key": "1a980e41dbe4d02794129b6b825770a1",
+  "base": "1a980e41dbe4d02794129b6b825770a1",
+  "quad": false,
+  "kind": "G",
+  "phase": 1,
+  "signals": [
+   {
+    "source": "09-absent",
+    "frame": 4065,
+    "reference": 12057,
+    "ms": 1138,
+    "blob": "17475437c81c31362d96926deac1de60"
+   }
+  ],
+  "cost": 1138,
+  "native": 1086,
+  "dxil": 49,
+  "sessions": 1,
+  "priority": 1663
+ },
+ {
+  "key": "bb3c3d8f861a250ce48e5767da81105f",
+  "base": "1a980e41dbe4d02794129b6b825770a1",
+  "quad": true,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-absent",
+    "frame": 4065,
+    "reference": 12065,
+    "ms": 928,
+    "blob": "fe2c30d195224e348e988698dafa9a3a"
+   }
+  ],
+  "cost": 928,
+  "native": 874,
+  "dxil": 52,
+  "sessions": 1,
+  "priority": 1402
+ },
+ {
+  "key": "37bf9b0f40599d120cfb1e3028812c2d",
+  "base": "37bf9b0f40599d120cfb1e3028812c2d",
+  "quad": false,
+  "kind": "C",
+  "phase": 1,
+  "signals": [
+   {
+    "source": "A-inferred",
+    "frame": 4874,
+    "reference": 1714,
+    "ms": 2151,
+    "blob": "17540b66"
+   },
+   {
+    "source": "B40-inferred",
+    "frame": 4586,
+    "reference": 2114,
+    "ms": 2042,
+    "blob": "17540b66"
+   }
+  ],
+  "cost": 2151,
+  "native": 0,
+  "dxil": 0,
+  "sessions": 1,
+  "priority": 1368
+ },
+ {
+  "key": "8e7697a2d266da47cccd04c250bcb50c",
+  "base": "fea3162a57532175c2c9189953dd7473",
+  "quad": true,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-absent",
+    "frame": 4048,
+    "reference": 11954,
+    "ms": 841,
+    "blob": "4f5e588ca863eaf942d2bdd82f1bf66e"
+   }
+  ],
+  "cost": 841,
+  "native": 834,
+  "dxil": 5,
+  "sessions": 1,
+  "priority": 1293
+ },
+ {
+  "key": "d7727f730b1b88bc798160d0f4082146",
+  "base": "edbdb4eb0b661b5fe795978667f36423",
+  "quad": true,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-absent",
+    "frame": 4061,
+    "reference": 12010,
+    "ms": 836,
+    "blob": "815d2381dbf635b5ad71e9f2658ce459"
+   }
+  ],
+  "cost": 836,
+  "native": 690,
+  "dxil": 144,
+  "sessions": 1,
+  "priority": 1287
+ },
+ {
+  "key": "1acc3a33218b197815d0dc7dafef6068",
+  "base": "1acc3a33218b197815d0dc7dafef6068",
+  "quad": false,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-absent",
+    "frame": 5242,
+    "reference": 13501,
+    "ms": 783,
+    "blob": "a2955ebdffb9e7c86cdb8e073343e4e2"
+   }
+  ],
+  "cost": 783,
+  "native": 780,
+  "dxil": 1,
+  "sessions": 1,
+  "priority": 1221
+ },
+ {
+  "key": "75e318643b7a07cc5e85806849e477a5",
+  "base": "75e318643b7a07cc5e85806849e477a5",
+  "quad": false,
+  "kind": "G",
+  "phase": 1,
+  "signals": [
+   {
+    "source": "B30-inferred",
+    "frame": 5366,
+    "reference": 1373,
+    "ms": 1845,
+    "blob": "c32e6a9e"
+   }
+  ],
+  "cost": 1845,
+  "native": 0,
+  "dxil": 0,
+  "sessions": 1,
+  "priority": 1177
+ },
+ {
+  "key": "d00da124d6011e755404d20d998767c8",
+  "base": "8a368e617929976490040d4ed16a2f4c",
+  "quad": true,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-absent",
+    "frame": 4048,
+    "reference": 11967,
+    "ms": 734,
+    "blob": "d34988e0f3b28df6363749151494b9cd"
+   }
+  ],
+  "cost": 734,
+  "native": 733,
+  "dxil": 0,
+  "sessions": 1,
+  "priority": 1161
+ },
+ {
+  "key": "7e90f399ec57d186f9afb71a15108587",
+  "base": "7e90f399ec57d186f9afb71a15108587",
+  "quad": false,
+  "kind": "G",
+  "phase": 1,
+  "signals": [
+   {
+    "source": "B30-inferred",
+    "frame": 6377,
+    "reference": 1655,
+    "ms": 1434,
+    "blob": "2d96fcf0"
+   }
+  ],
+  "cost": 1434,
+  "native": 0,
+  "dxil": 0,
+  "sessions": 2,
+  "priority": 1135
+ },
+ {
+  "key": "c60575b77cefcd02505e31d82a5c2b14",
+  "base": "c60575b77cefcd02505e31d82a5c2b14",
+  "quad": false,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 5213,
+    "reference": 13440,
+    "ms": 690,
+    "blob": "b0f36b80798e985c8569f645460c4c30"
+   }
+  ],
+  "cost": 690,
+  "native": 682,
+  "dxil": 7,
+  "sessions": 1,
+  "priority": 1106
+ },
+ {
+  "key": "fe0061d372e529a29b27ca545ffbc71c",
+  "base": "fe0061d372e529a29b27ca545ffbc71c",
+  "quad": false,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-absent",
+    "frame": 6141,
+    "reference": 13919,
+    "ms": 671,
+    "blob": "6caaf1049ecf521a2dd43785dd6a2dfa"
+   }
+  ],
+  "cost": 671,
+  "native": 656,
+  "dxil": 14,
+  "sessions": 1,
+  "priority": 1082
+ },
+ {
+  "key": "5c629c2ebc3e09a4b4bf0b17e183f8a3",
+  "base": "5c629c2ebc3e09a4b4bf0b17e183f8a3",
+  "quad": false,
+  "kind": "G",
+  "phase": 1,
+  "signals": [
+   {
+    "source": "B30-inferred",
+    "frame": 4258,
+    "reference": 1121,
+    "ms": 1041,
+    "blob": "9faff442"
+   }
+  ],
+  "cost": 1041,
+  "native": 0,
+  "dxil": 0,
+  "sessions": 3,
+  "priority": 1015
+ },
+ {
+  "key": "9b6aebb1dd2e1e635b420cf9a0677677",
+  "base": "9b6aebb1dd2e1e635b420cf9a0677677",
+  "quad": false,
+  "kind": "G",
+  "phase": 1,
+  "signals": [
+   {
+    "source": "A-inferred",
+    "frame": 2733,
+    "reference": 1086,
+    "ms": 1036,
+    "blob": "a1c6454b"
+   }
+  ],
+  "cost": 1036,
+  "native": 0,
+  "dxil": 0,
+  "sessions": 3,
+  "priority": 1011
+ },
+ {
+  "key": "be175d39aceb6b142ae3151632bd9806",
+  "base": "6757263c4a094baddfadc0245516a4f8",
+  "quad": true,
+  "kind": "G",
+  "phase": 1,
+  "signals": [
+   {
+    "source": "B40-inferred",
+    "frame": 5400,
+    "reference": 2360,
+    "ms": 1023,
+    "blob": "983ff713"
+   }
+  ],
+  "cost": 1023,
+  "native": 0,
+  "dxil": 0,
+  "sessions": 3,
+  "priority": 999
+ },
+ {
+  "key": "2e0f64555d985e898882f4985f136898",
+  "base": "2e0f64555d985e898882f4985f136898",
+  "quad": false,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 4962,
+    "reference": 12917,
+    "ms": 599,
+    "blob": "af37f958e8e001407a98ac36defe351d"
+   }
+  ],
+  "cost": 599,
+  "native": 589,
+  "dxil": 9,
+  "sessions": 1,
+  "priority": 992
+ },
+ {
+  "key": "f6463c3d42e4d51121fd0507fbbd669e",
+  "base": "f6463c3d42e4d51121fd0507fbbd669e",
+  "quad": false,
+  "kind": "G",
+  "phase": 1,
+  "signals": [
+   {
+    "source": "B30-inferred",
+    "frame": 6496,
+    "reference": 1700,
+    "ms": 1214,
+    "blob": "f77980ba"
+   }
+  ],
+  "cost": 1214,
+  "native": 0,
+  "dxil": 0,
+  "sessions": 2,
+  "priority": 970
+ },
+ {
+  "key": "1d041f675dc331287ba34e3b122bd6b7",
+  "base": "1d041f675dc331287ba34e3b122bd6b7",
+  "quad": false,
+  "kind": "G",
+  "phase": 0,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 2517,
+    "reference": 2006,
+    "ms": 369,
+    "blob": "4b2cd3312f2a4bb7c374678a9ad0c5d8"
+   }
+  ],
+  "cost": 369,
+  "native": 5,
+  "dxil": 363,
+  "sessions": 3,
+  "priority": 969
+ },
+ {
+  "key": "9db879e98b2f97ab76dfacbea9d55edd",
+  "base": "9db879e98b2f97ab76dfacbea9d55edd",
+  "quad": false,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 4962,
+    "reference": 12905,
+    "ms": 562,
+    "blob": "9178375b93080e259b92d5aac8dfce55"
+   }
+  ],
+  "cost": 562,
+  "native": 554,
+  "dxil": 6,
+  "sessions": 1,
+  "priority": 945
+ },
+ {
+  "key": "56477066bcc3be6e6239bc19190458ba",
+  "base": "56477066bcc3be6e6239bc19190458ba",
+  "quad": false,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-absent",
+    "frame": 5107,
+    "reference": 13241,
+    "ms": 541,
+    "blob": "4d69d47f91ec1fef323cc25cd70e68d2"
+   }
+  ],
+  "cost": 541,
+  "native": 534,
+  "dxil": 5,
+  "sessions": 1,
+  "priority": 918
+ },
+ {
+  "key": "595c687cc9cc724b66616f7206709417",
+  "base": "595c687cc9cc724b66616f7206709417",
+  "quad": false,
+  "kind": "G",
+  "phase": 1,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 3881,
+    "reference": 11508,
+    "ms": 67,
+    "blob": "eba416287322ebfbd47a037b7f89c3b6"
+   },
+   {
+    "source": "09-probe",
+    "frame": 2520,
+    "reference": 150,
+    "ms": 328,
+    "blob": "eba416287322ebfbd47a037b7f89c3b6"
+   }
+  ],
+  "cost": 328,
+  "native": 322,
+  "dxil": 5,
+  "sessions": 3,
+  "priority": 897
+ },
+ {
+  "key": "57070b3a3e64aa7b2a986dffdb108eb6",
+  "base": "57070b3a3e64aa7b2a986dffdb108eb6",
+  "quad": false,
+  "kind": "G",
+  "phase": 1,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 4451,
+    "reference": 12531,
+    "ms": 52,
+    "blob": "edc590d4a5efff8a6c96c487559dd601"
+   },
+   {
+    "source": "09-probe",
+    "frame": 2520,
+    "reference": 163,
+    "ms": 303,
+    "blob": "edc590d4a5efff8a6c96c487559dd601"
+   }
+  ],
+  "cost": 303,
+  "native": 299,
+  "dxil": 3,
+  "sessions": 3,
+  "priority": 853
+ },
+ {
+  "key": "d75afe976fc747be6d0f0291d5d1aa71",
+  "base": "d75afe976fc747be6d0f0291d5d1aa71",
+  "quad": false,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-absent",
+    "frame": 4065,
+    "reference": 12036,
+    "ms": 518,
+    "blob": "01890e75fb2c8e8a26ec56f0bf92a6b1"
+   }
+  ],
+  "cost": 518,
+  "native": 466,
+  "dxil": 5,
+  "sessions": 1,
+  "priority": 833
+ },
+ {
+  "key": "27598939aa835dc9b885a74275407759",
+  "base": "27598939aa835dc9b885a74275407759",
+  "quad": false,
+  "kind": "G",
+  "phase": 1,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 4213,
+    "reference": 12274,
+    "ms": 63,
+    "blob": "8bce223a8e379099617c6cf6b20fe593"
+   },
+   {
+    "source": "09-probe",
+    "frame": 2520,
+    "reference": 148,
+    "ms": 335,
+    "blob": "8bce223a8e379099617c6cf6b20fe593"
+   }
+  ],
+  "cost": 335,
+  "native": 327,
+  "dxil": 8,
+  "sessions": 2,
+  "priority": 782
+ },
+ {
+  "key": "b7ccb1849d9d080e5071358212708cb1",
+  "base": "b7ccb1849d9d080e5071358212708cb1",
+  "quad": false,
+  "kind": "C",
+  "phase": 0,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 2517,
+    "reference": 3304,
+    "ms": 260,
+    "blob": "33d4f5548911b554296f6555aabfb21e"
+   }
+  ],
+  "cost": 260,
+  "native": 1,
+  "dxil": 258,
+  "sessions": 3,
+  "priority": 778
+ },
+ {
+  "key": "c789f2a76ab88ad5ce55462eee5fb7fb",
+  "base": "a6a2f8b04f6ecc406296345487d4f5e4",
+  "quad": true,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-absent",
+    "frame": 5148,
+    "reference": 13338,
+    "ms": 263,
+    "blob": "8f5cb928c6789e40455d8956e948253d"
+   }
+  ],
+  "cost": 263,
+  "native": 239,
+  "dxil": 20,
+  "sessions": 3,
+  "priority": 778
+ },
+ {
+  "key": "d5c1cb544fb17d29761e6a395a4186ee",
+  "base": "d5c1cb544fb17d29761e6a395a4186ee",
+  "quad": false,
+  "kind": "G",
+  "phase": 1,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 3650,
+    "reference": 11051,
+    "ms": 47,
+    "blob": "1e0627f304f695090d12094d68bbbce1"
+   },
+   {
+    "source": "09-probe",
+    "frame": 2520,
+    "reference": 161,
+    "ms": 329,
+    "blob": "1e0627f304f695090d12094d68bbbce1"
+   }
+  ],
+  "cost": 329,
+  "native": 320,
+  "dxil": 8,
+  "sessions": 2,
+  "priority": 772
+ },
+ {
+  "key": "c3219aa7a1a2ba1706b9cdb809683a44",
+  "base": "c3219aa7a1a2ba1706b9cdb809683a44",
+  "quad": false,
+  "kind": "G",
+  "phase": 1,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 7722,
+    "reference": 14685,
+    "ms": 55,
+    "blob": "3dcaa3b73990e1fed440d4b9521aa568"
+   },
+   {
+    "source": "09-probe",
+    "frame": 2520,
+    "reference": 225,
+    "ms": 298,
+    "blob": "3dcaa3b73990e1fed440d4b9521aa568"
+   }
+  ],
+  "cost": 298,
+  "native": 297,
+  "dxil": 1,
+  "sessions": 2,
+  "priority": 727
+ },
+ {
+  "key": "33558f4d48c8f3fc889b444bd2827bae",
+  "base": "33558f4d48c8f3fc889b444bd2827bae",
+  "quad": false,
+  "kind": "C",
+  "phase": 0,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 2517,
+    "reference": 3908,
+    "ms": 218,
+    "blob": "2d540412aaf83611088fb0cb0608adbb"
+   }
+  ],
+  "cost": 218,
+  "native": 1,
+  "dxil": 217,
+  "sessions": 3,
+  "priority": 706
+ },
+ {
+  "key": "f612a9f0502d51dc5d58d33045124c33",
+  "base": "f612a9f0502d51dc5d58d33045124c33",
+  "quad": false,
+  "kind": "C",
+  "phase": 1,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 2897,
+    "reference": 8937,
+    "ms": 179,
+    "blob": "df2a57a823f27fbf94d8b7a3f8d343ad"
+   }
+  ],
+  "cost": 179,
+  "native": 0,
+  "dxil": 178,
+  "sessions": 3,
+  "priority": 636
+ },
+ {
+  "key": "0b8165cb15e7acf45ca1815a12f5bf2a",
+  "base": "f251298dcd8e31ea04523bdd08be984b",
+  "quad": true,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-absent",
+    "frame": 4065,
+    "reference": 12028,
+    "ms": 298,
+    "blob": "23b8f5e187d89c467d74470234ecc0ba"
+   }
+  ],
+  "cost": 298,
+  "native": 263,
+  "dxil": 34,
+  "sessions": 1,
+  "priority": 616
+ },
+ {
+  "key": "523d2cba049008930d4e8b557abf65fb",
+  "base": "523d2cba049008930d4e8b557abf65fb",
+  "quad": false,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 3884,
+    "reference": 11520,
+    "ms": 280,
+    "blob": "b791fd0a8a26bc38dcbb672eb0651304"
+   }
+  ],
+  "cost": 280,
+  "native": 273,
+  "dxil": 7,
+  "sessions": 1,
+  "priority": 595
+ },
+ {
+  "key": "47118dfb824a6e0672550378067aa5cf",
+  "base": "47118dfb824a6e0672550378067aa5cf",
+  "quad": false,
+  "kind": "C",
+  "phase": 0,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 2517,
+    "reference": 2712,
+    "ms": 138,
+    "blob": "e2303101bcbbf2db6ee24d50d8a4cd60"
+   }
+  ],
+  "cost": 138,
+  "native": 134,
+  "dxil": 4,
+  "sessions": 3,
+  "priority": 566
+ },
+ {
+  "key": "f59bdefb93b610d9739a1202e895dc56",
+  "base": "f59bdefb93b610d9739a1202e895dc56",
+  "quad": false,
+  "kind": "G",
+  "phase": 3,
+  "signals": [
+   {
+    "source": "09-absent",
+    "frame": 6501,
+    "reference": 14376,
+    "ms": 252,
+    "blob": "a8c4f8c0e3fb9dc593f6e3cdfffebcce"
+   }
+  ],
+  "cost": 252,
+  "native": 243,
+  "dxil": 8,
+  "sessions": 1,
+  "priority": 558
+ },
+ {
+  "key": "9411e7c8d624cef368fc0d4e7db3d97d",
+  "base": "9411e7c8d624cef368fc0d4e7db3d97d",
+  "quad": false,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 4715,
+    "reference": 12728,
+    "ms": 245,
+    "blob": "b57aabb57007c9714c04ea39e32a3ed2"
+   }
+  ],
+  "cost": 245,
+  "native": 233,
+  "dxil": 10,
+  "sessions": 1,
+  "priority": 548
+ },
+ {
+  "key": "373284f9766e7ca3364d9ff1b9490d83",
+  "base": "5c2ac5309924bf47745b3d990d207a68",
+  "quad": true,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 4637,
+    "reference": 12660,
+    "ms": 122,
+    "blob": "3ac11e77a274835d193b51d1b69a06f2"
+   }
+  ],
+  "cost": 122,
+  "native": 118,
+  "dxil": 2,
+  "sessions": 3,
+  "priority": 535
+ },
+ {
+  "key": "dfe1cc8360db77cb1721bf4d7803d3dd",
+  "base": "6267589dfadb4b6044cc55aefab3c0be",
+  "quad": true,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-absent",
+    "frame": 4962,
+    "reference": 12893,
+    "ms": 121,
+    "blob": "d16aa6f29387131489374d2874da255c"
+   }
+  ],
+  "cost": 121,
+  "native": 17,
+  "dxil": 101,
+  "sessions": 3,
+  "priority": 531
+ },
+ {
+  "key": "ef32bc59ee49b297bb4bb585d94168f8",
+  "base": "ef32bc59ee49b297bb4bb585d94168f8",
+  "quad": false,
+  "kind": "C",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 5329,
+    "reference": 13671,
+    "ms": 223,
+    "blob": "666ab88487a94ee3bb81343e59e946aa"
+   }
+  ],
+  "cost": 223,
+  "native": 172,
+  "dxil": 49,
+  "sessions": 1,
+  "priority": 521
+ },
+ {
+  "key": "5d5f280b1ed1c8b105e3c94ec3f9ae3c",
+  "base": "2feb41a720c5def65170dda6eb128e41",
+  "quad": true,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-absent",
+    "frame": 3913,
+    "reference": 11584,
+    "ms": 160,
+    "blob": "c9e794f5d9f32b501d6da85fd35f68e2"
+   }
+  ],
+  "cost": 160,
+  "native": 148,
+  "dxil": 11,
+  "sessions": 2,
+  "priority": 518
+ },
+ {
+  "key": "00ed8c034c987e03618ed0f62902b166",
+  "base": "00ed8c034c987e03618ed0f62902b166",
+  "quad": false,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 5041,
+    "reference": 13118,
+    "ms": 110,
+    "blob": "968d952d58ff338bc040b71aa6aba9dc"
+   }
+  ],
+  "cost": 110,
+  "native": 15,
+  "dxil": 93,
+  "sessions": 3,
+  "priority": 514
+ },
+ {
+  "key": "f4f877b89e4596c7514ef0ca9d679378",
+  "base": "d105fbec7ce692f232b04bea26c13b6d",
+  "quad": true,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 5148,
+    "reference": 13316,
+    "ms": 105,
+    "blob": "d663560dde4abc75c77901d901ff96cb"
+   }
+  ],
+  "cost": 105,
+  "native": 19,
+  "dxil": 85,
+  "sessions": 3,
+  "priority": 507
+ },
+ {
+  "key": "46c6b6722b1ebb157d792d31e272e4af",
+  "base": "46c6b6722b1ebb157d792d31e272e4af",
+  "quad": false,
+  "kind": "G",
+  "phase": 1,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 2930,
+    "reference": 9388,
+    "ms": 205,
+    "blob": "222fa082327f748884ad08ed3c3c6903"
+   }
+  ],
+  "cost": 205,
+  "native": 203,
+  "dxil": 1,
+  "sessions": 1,
+  "priority": 500
+ },
+ {
+  "key": "f9f69d94701fb18c944853a3741951e9",
+  "base": "d75afe976fc747be6d0f0291d5d1aa71",
+  "quad": true,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-absent",
+    "frame": 4065,
+    "reference": 12040,
+    "ms": 186,
+    "blob": "e60f8d5aaeab032cd3a96867a30e756d"
+   }
+  ],
+  "cost": 186,
+  "native": 170,
+  "dxil": 15,
+  "sessions": 1,
+  "priority": 476
+ },
+ {
+  "key": "c8b2eb7e8bc0d609f84fe975e2aa6ace",
+  "base": "c8b2eb7e8bc0d609f84fe975e2aa6ace",
+  "quad": false,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-absent",
+    "frame": 5094,
+    "reference": 13199,
+    "ms": 118,
+    "blob": "b237354e20b5df8c3957877b686b6ab5"
+   }
+  ],
+  "cost": 118,
+  "native": 2,
+  "dxil": 115,
+  "sessions": 2,
+  "priority": 455
+ },
+ {
+  "key": "d1d9b4a424537c79d29101df0b52b967",
+  "base": "d1d9b4a424537c79d29101df0b52b967",
+  "quad": false,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 4620,
+    "reference": 12638,
+    "ms": 157,
+    "blob": "22236e3920e27b3a11a6953d31f31cbe"
+   }
+  ],
+  "cost": 157,
+  "native": 144,
+  "dxil": 9,
+  "sessions": 1,
+  "priority": 436
+ },
+ {
+  "key": "413d6415f95e1e8ca2a4aa2250eaabb9",
+  "base": "413d6415f95e1e8ca2a4aa2250eaabb9",
+  "quad": false,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 4891,
+    "reference": 12835,
+    "ms": 143,
+    "blob": "46774eba990fae637597886ddc9a8012"
+   }
+  ],
+  "cost": 143,
+  "native": 114,
+  "dxil": 28,
+  "sessions": 1,
+  "priority": 422
+ },
+ {
+  "key": "57e651b4f78b9494dc265300bf042647",
+  "base": "57e651b4f78b9494dc265300bf042647",
+  "quad": false,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 3589,
+    "reference": 10841,
+    "ms": 128,
+    "blob": "658d1353763742d32ce7106b0c3ea79f"
+   }
+  ],
+  "cost": 128,
+  "native": 102,
+  "dxil": 25,
+  "sessions": 1,
+  "priority": 403
+ },
+ {
+  "key": "fb6230be7333defd472b6468c62b06db",
+  "base": "fb6230be7333defd472b6468c62b06db",
+  "quad": false,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 4891,
+    "reference": 12842,
+    "ms": 120,
+    "blob": "7ebcaab47e0350d86e692f2d1e92aa27"
+   }
+  ],
+  "cost": 120,
+  "native": 119,
+  "dxil": 0,
+  "sessions": 1,
+  "priority": 393
+ },
+ {
+  "key": "73792e0f1295f8a3dd936917e981e51b",
+  "base": "73792e0f1295f8a3dd936917e981e51b",
+  "quad": false,
+  "kind": "C",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 5329,
+    "reference": 13684,
+    "ms": 118,
+    "blob": "df56fc006bba47211ebd9dde49e4705a"
+   }
+  ],
+  "cost": 118,
+  "native": 113,
+  "dxil": 3,
+  "sessions": 1,
+  "priority": 390
+ },
+ {
+  "key": "d880800f6f9d84ce705397ce6d950208",
+  "base": "d880800f6f9d84ce705397ce6d950208",
+  "quad": false,
+  "kind": "C",
+  "phase": 0,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 2517,
+    "reference": 3350,
+    "ms": 95,
+    "blob": "8a5bcbe30be2f8e4c4379d434562929f"
+   }
+  ],
+  "cost": 95,
+  "native": 90,
+  "dxil": 4,
+  "sessions": 3,
+  "priority": 269
+ },
+ {
+  "key": "9019ad9d902192d0ef01df0aa4c09c92",
+  "base": "9019ad9d902192d0ef01df0aa4c09c92",
+  "quad": false,
+  "kind": "C",
+  "phase": 0,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 2517,
+    "reference": 3215,
+    "ms": 88,
+    "blob": "3de2615ce5283b38900ae344714d0460"
+   }
+  ],
+  "cost": 88,
+  "native": 87,
+  "dxil": 1,
+  "sessions": 3,
+  "priority": 259
+ },
+ {
+  "key": "2969a8a756d839cbe55916e1ecc9d607",
+  "base": "2969a8a756d839cbe55916e1ecc9d607",
+  "quad": false,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 5019,
+    "reference": 13062,
+    "ms": 85,
+    "blob": "6e19383c440170d9b1862a75e96de14e"
+   }
+  ],
+  "cost": 85,
+  "native": 3,
+  "dxil": 81,
+  "sessions": 3,
+  "priority": 252
+ },
+ {
+  "key": "246aa418d1ae9613c520df59eeb8d4d7",
+  "base": "246aa418d1ae9613c520df59eeb8d4d7",
+  "quad": false,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 3524,
+    "reference": 10388,
+    "ms": 85,
+    "blob": "24a84fdbbced00f21b5f9d091edf6248"
+   }
+  ],
+  "cost": 85,
+  "native": 9,
+  "dxil": 74,
+  "sessions": 3,
+  "priority": 250
+ },
+ {
+  "key": "59caf1e7fb38e1d75131c4a66f0e97dc",
+  "base": "59caf1e7fb38e1d75131c4a66f0e97dc",
+  "quad": false,
+  "kind": "C",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 4962,
+    "reference": 12888,
+    "ms": 84,
+    "blob": "0388c347dc7fd9e87246ae31e0bc8cb3"
+   }
+  ],
+  "cost": 84,
+  "native": 79,
+  "dxil": 3,
+  "sessions": 3,
+  "priority": 248
+ },
+ {
+  "key": "d1691cc0c4740cc134fb524dda370f89",
+  "base": "d1691cc0c4740cc134fb524dda370f89",
+  "quad": false,
+  "kind": "G",
+  "phase": 0,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 2517,
+    "reference": 2782,
+    "ms": 80,
+    "blob": "9efa77ec4f31d4ddd5666cca61df6c19"
+   }
+  ],
+  "cost": 80,
+  "native": 76,
+  "dxil": 4,
+  "sessions": 3,
+  "priority": 245
+ },
+ {
+  "key": "2f908f1f72e429960ef1a0a99e1f4806",
+  "base": "2f908f1f72e429960ef1a0a99e1f4806",
+  "quad": false,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 5033,
+    "reference": 13075,
+    "ms": 82,
+    "blob": "66fe9c8246bce81974c4c07c7b74922e"
+   }
+  ],
+  "cost": 82,
+  "native": 1,
+  "dxil": 79,
+  "sessions": 3,
+  "priority": 245
+ },
+ {
+  "key": "6a72c689f44a72b8f13691204cc2644f",
+  "base": "6a72c689f44a72b8f13691204cc2644f",
+  "quad": false,
+  "kind": "G",
+  "phase": 1,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 2895,
+    "reference": 8836,
+    "ms": 80,
+    "blob": "4a4c478afc21a69a0e74125b3b4dc5a1"
+   }
+  ],
+  "cost": 80,
+  "native": 17,
+  "dxil": 62,
+  "sessions": 3,
+  "priority": 243
+ },
+ {
+  "key": "db420f8c38972560b68919ced089fdbf",
+  "base": "db420f8c38972560b68919ced089fdbf",
+  "quad": false,
+  "kind": "C",
+  "phase": 0,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 2517,
+    "reference": 2763,
+    "ms": 80,
+    "blob": "0408cd037c4ac63bae08938b8445379f"
+   }
+  ],
+  "cost": 80,
+  "native": 75,
+  "dxil": 3,
+  "sessions": 3,
+  "priority": 241
+ },
+ {
+  "key": "9a9abf421021fa7e1357b208b380e4d2",
+  "base": "9a9abf421021fa7e1357b208b380e4d2",
+  "quad": false,
+  "kind": "C",
+  "phase": 0,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 2517,
+    "reference": 2759,
+    "ms": 78,
+    "blob": "ec4c5cd11e8984b188b76ac131c46c9d"
+   }
+  ],
+  "cost": 78,
+  "native": 73,
+  "dxil": 4,
+  "sessions": 3,
+  "priority": 239
+ },
+ {
+  "key": "182f7b6b8d87d16842da503847eda3c1",
+  "base": "d95690d0963a3103b9b59183ee7624cf",
+  "quad": true,
+  "kind": "G",
+  "phase": 1,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 2927,
+    "reference": 9360,
+    "ms": 76,
+    "blob": "7be5d8d874bf7b3490471bfdffd60509"
+   }
+  ],
+  "cost": 76,
+  "native": 11,
+  "dxil": 65,
+  "sessions": 3,
+  "priority": 238
+ },
+ {
+  "key": "feb7fa2b4be9247bcc3d22713b837d87",
+  "base": "feb7fa2b4be9247bcc3d22713b837d87",
+  "quad": false,
+  "kind": "C",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 5037,
+    "reference": 13095,
+    "ms": 81,
+    "blob": "6c76598eb6049c4e1283f8039956f3f0"
+   }
+  ],
+  "cost": 81,
+  "native": 2,
+  "dxil": 74,
+  "sessions": 3,
+  "priority": 238
+ },
+ {
+  "key": "ace514e2202bdf2ba956c9748bbafd97",
+  "base": "ace514e2202bdf2ba956c9748bbafd97",
+  "quad": false,
+  "kind": "G",
+  "phase": 1,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 3400,
+    "reference": 10079,
+    "ms": 75,
+    "blob": "fa9d1e7e4d77c1befb114878c8ac922d"
+   }
+  ],
+  "cost": 75,
+  "native": 11,
+  "dxil": 63,
+  "sessions": 3,
+  "priority": 234
+ },
+ {
+  "key": "c8d976c4efe58cb32942472fcacfa915",
+  "base": "c8d976c4efe58cb32942472fcacfa915",
+  "quad": false,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 3910,
+    "reference": 11564,
+    "ms": 74,
+    "blob": "619197a87f6bbf97482bf2f3c4cd6344"
+   }
+  ],
+  "cost": 74,
+  "native": 4,
+  "dxil": 70,
+  "sessions": 3,
+  "priority": 234
+ },
+ {
+  "key": "4cb6add108d16861be59755a103be250",
+  "base": "4cb6add108d16861be59755a103be250",
+  "quad": false,
+  "kind": "C",
+  "phase": 0,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 2517,
+    "reference": 3883,
+    "ms": 73,
+    "blob": "d7c2e05532be3b2a3342adeb6536d09f"
+   }
+  ],
+  "cost": 73,
+  "native": 68,
+  "dxil": 5,
+  "sessions": 3,
+  "priority": 232
+ },
+ {
+  "key": "22231af78f01de9fefebe0334c380e4f",
+  "base": "22231af78f01de9fefebe0334c380e4f",
+  "quad": false,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 3564,
+    "reference": 10680,
+    "ms": 74,
+    "blob": "c0bdebe06bbe3186f549c022be8e28ac"
+   }
+  ],
+  "cost": 74,
+  "native": 6,
+  "dxil": 67,
+  "sessions": 3,
+  "priority": 232
+ },
+ {
+  "key": "a2d9d3e1372ef706fa89eec1bdd94261",
+  "base": "a2d9d3e1372ef706fa89eec1bdd94261",
+  "quad": false,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 4583,
+    "reference": 12606,
+    "ms": 72,
+    "blob": "db0cf449b97f1f13da030d65cacbcd4e"
+   }
+  ],
+  "cost": 72,
+  "native": 23,
+  "dxil": 48,
+  "sessions": 3,
+  "priority": 229
+ },
+ {
+  "key": "3d8fb572dd89bc09c26801c4b8120902",
+  "base": "3d8fb572dd89bc09c26801c4b8120902",
+  "quad": false,
+  "kind": "C",
+  "phase": 0,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 2517,
+    "reference": 2985,
+    "ms": 71,
+    "blob": "6cd862610a6bb40a1b31a055537866c7"
+   }
+  ],
+  "cost": 71,
+  "native": 66,
+  "dxil": 4,
+  "sessions": 3,
+  "priority": 227
+ },
+ {
+  "key": "70fd79197e288168899aeff42bf55626",
+  "base": "70fd79197e288168899aeff42bf55626",
+  "quad": false,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 3588,
+    "reference": 10834,
+    "ms": 71,
+    "blob": "ef7d3c52b50038469e46247d8d76d5ee"
+   }
+  ],
+  "cost": 71,
+  "native": 1,
+  "dxil": 69,
+  "sessions": 3,
+  "priority": 227
+ },
+ {
+  "key": "f84ebae801a64b46bedcb5a8b520f8e8",
+  "base": "f84ebae801a64b46bedcb5a8b520f8e8",
+  "quad": false,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 4607,
+    "reference": 12619,
+    "ms": 71,
+    "blob": "cab02e11fc8a3decbe835129acf3daea"
+   }
+  ],
+  "cost": 71,
+  "native": 13,
+  "dxil": 57,
+  "sessions": 3,
+  "priority": 227
+ },
+ {
+  "key": "1ebad450b55fc4fcf4b600f9d456faaf",
+  "base": "1ebad450b55fc4fcf4b600f9d456faaf",
+  "quad": false,
+  "kind": "G",
+  "phase": 0,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 2517,
+    "reference": 2767,
+    "ms": 70,
+    "blob": "7bc7942b9c612f7c05da11efbb448fec"
+   }
+  ],
+  "cost": 70,
+  "native": 63,
+  "dxil": 6,
+  "sessions": 3,
+  "priority": 225
+ },
+ {
+  "key": "3021c9413ac7dea338e259e420e404c3",
+  "base": "3021c9413ac7dea338e259e420e404c3",
+  "quad": false,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 3606,
+    "reference": 10894,
+    "ms": 70,
+    "blob": "36e4e566d006e93a47aae3d7f41d168a"
+   }
+  ],
+  "cost": 70,
+  "native": 5,
+  "dxil": 64,
+  "sessions": 3,
+  "priority": 225
+ },
+ {
+  "key": "4d6079e7d559887c3a24ab3e79f24425",
+  "base": "4d6079e7d559887c3a24ab3e79f24425",
+  "quad": false,
+  "kind": "G",
+  "phase": 2,
+  "signals": [
+   {
+    "source": "09-disk",
+    "frame": 3644,
+    "reference": 11041,
+    "ms": 70,
+    "blob": "d9bd39e01419df93295f3c4869fc7be3"
+   }
+  ],
+  "cost": 70,
+  "native": 7,
+  "dxil": 62,
+  "sessions": 3,
+  "priority": 225
+ }
+]

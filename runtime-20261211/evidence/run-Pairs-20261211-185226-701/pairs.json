@@ -1,0 +1,226 @@
+[
+  {
+    "id": 0,
+    "order": "AB",
+    "A": {
+      "allocate_us": 26.0,
+      "table_us": 4646.7,
+      "locks": 16194.0,
+      "page_KiB": 537.65625,
+      "record_us": 4716.65,
+      "rt_us": 120.99199999999999,
+      "fence_us": 5229.8,
+      "local_MiB": 541.03125,
+      "shared_MiB": 28.0390625,
+      "hash": "a7456421a5178c882d21dbdfb7307e748489b9aed1140dfa8a9961c608e5e997"
+    },
+    "B": {
+      "allocate_us": 25.450000000000003,
+      "table_us": 213.95,
+      "locks": 553.0,
+      "page_KiB": 553.0,
+      "record_us": 270.79999999999995,
+      "rt_us": 21.568,
+      "fence_us": 570.55,
+      "local_MiB": 413.03125,
+      "shared_MiB": 28.0390625,
+      "hash": "a7456421a5178c882d21dbdfb7307e748489b9aed1140dfa8a9961c608e5e997"
+    }
+  },
+  {
+    "id": 1,
+    "order": "BA",
+    "B": {
+      "allocate_us": 24.25,
+      "table_us": 210.0,
+      "locks": 553.0,
+      "page_KiB": 553.0,
+      "record_us": 265.75,
+      "rt_us": 21.648000000000003,
+      "fence_us": 559.7,
+      "local_MiB": 413.03125,
+      "shared_MiB": 28.0390625,
+      "hash": "a7456421a5178c882d21dbdfb7307e748489b9aed1140dfa8a9961c608e5e997"
+    },
+    "A": {
+      "allocate_us": 26.3,
+      "table_us": 4598.65,
+      "locks": 16194.0,
+      "page_KiB": 537.65625,
+      "record_us": 4651.5,
+      "rt_us": 121.312,
+      "fence_us": 5169.8,
+      "local_MiB": 541.03125,
+      "shared_MiB": 28.0390625,
+      "hash": "a7456421a5178c882d21dbdfb7307e748489b9aed1140dfa8a9961c608e5e997"
+    }
+  },
+  {
+    "id": 2,
+    "order": "AB",
+    "A": {
+      "allocate_us": 24.45,
+      "table_us": 4215.6,
+      "locks": 16194.0,
+      "page_KiB": 537.65625,
+      "record_us": 4277.15,
+      "rt_us": 120.816,
+      "fence_us": 4794.65,
+      "local_MiB": 541.03125,
+      "shared_MiB": 28.0390625,
+      "hash": "a7456421a5178c882d21dbdfb7307e748489b9aed1140dfa8a9961c608e5e997"
+    },
+    "B": {
+      "allocate_us": 21.65,
+      "table_us": 212.35,
+      "locks": 553.0,
+      "page_KiB": 553.0,
+      "record_us": 273.95000000000005,
+      "rt_us": 21.984,
+      "fence_us": 576.4,
+      "local_MiB": 413.03125,
+      "shared_MiB": 28.0390625,
+      "hash": "a7456421a5178c882d21dbdfb7307e748489b9aed1140dfa8a9961c608e5e997"
+    }
+  },
+  {
+    "id": 3,
+    "order": "BA",
+    "B": {
+      "allocate_us": 22.7,
+      "table_us": 208.4,
+      "locks": 553.0,
+      "page_KiB": 553.0,
+      "record_us": 264.2,
+      "rt_us": 22.368,
+      "fence_us": 553.55,
+      "local_MiB": 413.03125,
+      "shared_MiB": 28.0390625,
+      "hash": "a7456421a5178c882d21dbdfb7307e748489b9aed1140dfa8a9961c608e5e997"
+    },
+    "A": {
+      "allocate_us": 26.65,
+      "table_us": 4222.9,
+      "locks": 16194.0,
+      "page_KiB": 537.65625,
+      "record_us": 4291.5,
+      "rt_us": 120.56,
+      "fence_us": 4801.65,
+      "local_MiB": 541.03125,
+      "shared_MiB": 28.0390625,
+      "hash": "a7456421a5178c882d21dbdfb7307e748489b9aed1140dfa8a9961c608e5e997"
+    }
+  },
+  {
+    "id": 4,
+    "order": "AB",
+    "A": {
+      "allocate_us": 26.1,
+      "table_us": 4594.2,
+      "locks": 16194.0,
+      "page_KiB": 537.65625,
+      "record_us": 4660.85,
+      "rt_us": 120.624,
+      "fence_us": 5164.05,
+      "local_MiB": 541.03125,
+      "shared_MiB": 28.0390625,
+      "hash": "a7456421a5178c882d21dbdfb7307e748489b9aed1140dfa8a9961c608e5e997"
+    },
+    "B": {
+      "allocate_us": 23.049999999999997,
+      "table_us": 218.10000000000002,
+      "locks": 553.0,
+      "page_KiB": 553.0,
+      "record_us": 279.45,
+      "rt_us": 22.08,
+      "fence_us": 606.25,
+      "local_MiB": 413.03125,
+      "shared_MiB": 28.0390625,
+      "hash": "a7456421a5178c882d21dbdfb7307e748489b9aed1140dfa8a9961c608e5e997"
+    }
+  },
+  {
+    "id": 5,
+    "order": "BA",
+    "B": {
+      "allocate_us": 25.35,
+      "table_us": 212.39999999999998,
+      "locks": 553.0,
+      "page_KiB": 553.0,
+      "record_us": 273.1,
+      "rt_us": 22.351999999999997,
+      "fence_us": 587.5,
+      "local_MiB": 413.03125,
+      "shared_MiB": 28.0390625,
+      "hash": "a7456421a5178c882d21dbdfb7307e748489b9aed1140dfa8a9961c608e5e997"
+    },
+    "A": {
+      "allocate_us": 29.2,
+      "table_us": 4631.549999999999,
+      "locks": 16194.0,
+      "page_KiB": 537.65625,
+      "record_us": 4691.95,
+      "rt_us": 121.19999999999999,
+      "fence_us": 5186.05,
+      "local_MiB": 541.03125,
+      "shared_MiB": 28.0390625,
+      "hash": "a7456421a5178c882d21dbdfb7307e748489b9aed1140dfa8a9961c608e5e997"
+    }
+  },
+  {
+    "id": 6,
+    "order": "AB",
+    "A": {
+      "allocate_us": 29.299999999999997,
+      "table_us": 4660.1,
+      "locks": 16194.0,
+      "page_KiB": 537.65625,
+      "record_us": 4720.65,
+      "rt_us": 121.136,
+      "fence_us": 5234.6,
+      "local_MiB": 541.03125,
+      "shared_MiB": 28.0390625,
+      "hash": "a7456421a5178c882d21dbdfb7307e748489b9aed1140dfa8a9961c608e5e997"
+    },
+    "B": {
+      "allocate_us": 24.6,
+      "table_us": 209.85,
+      "locks": 553.0,
+      "page_KiB": 553.0,
+      "record_us": 267.70000000000005,
+      "rt_us": 22.256,
+      "fence_us": 557.1,
+      "local_MiB": 413.03125,
+      "shared_MiB": 28.0390625,
+      "hash": "a7456421a5178c882d21dbdfb7307e748489b9aed1140dfa8a9961c608e5e997"
+    }
+  },
+  {
+    "id": 7,
+    "order": "BA",
+    "B": {
+      "allocate_us": 24.35,
+      "table_us": 213.64999999999998,
+      "locks": 553.0,
+      "page_KiB": 553.0,
+      "record_us": 273.95000000000005,
+      "rt_us": 22.432,
+      "fence_us": 583.6,
+      "local_MiB": 413.03125,
+      "shared_MiB": 28.0390625,
+      "hash": "a7456421a5178c882d21dbdfb7307e748489b9aed1140dfa8a9961c608e5e997"
+    },
+    "A": {
+      "allocate_us": 20.700000000000003,
+      "table_us": 4505.950000000001,
+      "locks": 16194.0,
+      "page_KiB": 537.65625,
+      "record_us": 4569.450000000001,
+      "rt_us": 120.464,
+      "fence_us": 5044.8,
+      "local_MiB": 541.03125,
+      "shared_MiB": 28.0390625,
+      "hash": "a7456421a5178c882d21dbdfb7307e748489b9aed1140dfa8a9961c608e5e997"
+    }
+  }
+]

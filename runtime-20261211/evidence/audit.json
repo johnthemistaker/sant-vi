@@ -1,0 +1,597 @@
+{
+  "head": "3ebf188afbcecbce7f0cce92e796d2a3874000ef",
+  "source_audit": {
+    "readers": {
+      "08e50a381bf0a55d.compute.dxil": {
+        "groups": 2,
+        "loads": 14,
+        "reference": "8f998b4220066541b686538048877f5cb968e414c1466b12f989b01950eab25f"
+      },
+      "0fa0a1fcb90a8d21.compute.dxil": {
+        "groups": 2,
+        "loads": 14,
+        "reference": "c77225f506c4b292e47f38247af3e15bbd54c1c45434a49c2207a41f891de676"
+      },
+      "381ef16494cc782d.compute.dxil": {
+        "groups": 4,
+        "loads": 36,
+        "reference": "18c54b305de26cb61f5d0f6ad90b4f7b87e56a5069affeba2efa68d27997c4de"
+      },
+      "41d9434155880e8a.compute.dxil": {
+        "groups": 2,
+        "loads": 18,
+        "reference": "f98d8561d3397c4bbfb7d9d00cad14a2a9e01cd9f98f45a61ab99e086d99899e"
+      },
+      "6d7fe7745ab9c6d8.compute.dxil": {
+        "groups": 4,
+        "loads": 28,
+        "reference": "d0305be8ead7c4813b31f897ba68a8594c5b0b6cc293130a592129c20d152b22"
+      },
+      "8e5d070d8d4793ea.compute.dxil": {
+        "groups": 4,
+        "loads": 36,
+        "reference": "9ef1160a9353bcc4bd8361133ae15e136371944ea23b13082bc5b5077b540c1c"
+      }
+    },
+    "total_loads": 146,
+    "legacy_writer_unchanged": true
+  },
+  "manifest": "E82A381FE6767975006342D080B892F0325E07D6AC3190F745B723DA5E4129B9",
+  "release": "BCB9D90FD6D254D0CA1E802DF93D7E76CB5C63E5D76A43B6BD5114D98EEBAD5E",
+  "test": "3AEB1A818009F4B5C112459164EC277C68AB68EED5953D02CEF3889B9D6DCA21",
+  "files": 190,
+  "changes": [
+    "bin/shader-replace/08e50a381bf0a55d.compute.dxil",
+    "bin/shader-replace/0fa0a1fcb90a8d21.compute.dxil",
+    "bin/shader-replace/381ef16494cc782d.compute.dxil",
+    "bin/shader-replace/41d9434155880e8a.compute.dxil",
+    "bin/shader-replace/6d7fe7745ab9c6d8.compute.dxil",
+    "bin/shader-replace/8e5d070d8d4793ea.compute.dxil",
+    "bin/vodka.exe"
+  ],
+  "readers": {
+    "08e50a381bf0a55d.compute.dxil": {
+      "bindings": [
+        [
+          "UAV",
+          "byte",
+          "r/w",
+          "U0",
+          "u254,space1",
+          "1"
+        ],
+        [
+          "UAV",
+          "byte",
+          "r/w",
+          "U1",
+          "u248,space1",
+          "1"
+        ],
+        [
+          "cbuffer",
+          "NA",
+          "NA",
+          "CB0",
+          "cb0",
+          "1"
+        ],
+        [
+          "sampler",
+          "NA",
+          "NA",
+          "S0",
+          "s0",
+          "1"
+        ],
+        [
+          "sampler",
+          "NA",
+          "NA",
+          "S1",
+          "s1",
+          "1"
+        ],
+        [
+          "texture",
+          "byte",
+          "r/o",
+          "T0",
+          "t252,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "byte",
+          "r/o",
+          "T1",
+          "t253,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "i32",
+          "ras",
+          "T2",
+          "t248,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "i32",
+          "ras",
+          "T3",
+          "t249,space1",
+          "1"
+        ]
+      ],
+      "group": "NumThreads=(32,1,1)",
+      "sha256": "DF0A1A505D9510775EBFAD987428BCA9FEE565B740BF61985EC99718DF82DB66",
+      "dxbc": "54dd3b0005b944114c49d9b0672c5cc4"
+    },
+    "0fa0a1fcb90a8d21.compute.dxil": {
+      "bindings": [
+        [
+          "UAV",
+          "byte",
+          "r/w",
+          "U0",
+          "u254,space1",
+          "1"
+        ],
+        [
+          "UAV",
+          "byte",
+          "r/w",
+          "U1",
+          "u248,space1",
+          "1"
+        ],
+        [
+          "cbuffer",
+          "NA",
+          "NA",
+          "CB0",
+          "cb0",
+          "1"
+        ],
+        [
+          "sampler",
+          "NA",
+          "NA",
+          "S0",
+          "s0",
+          "1"
+        ],
+        [
+          "sampler",
+          "NA",
+          "NA",
+          "S1",
+          "s1",
+          "1"
+        ],
+        [
+          "texture",
+          "byte",
+          "r/o",
+          "T0",
+          "t252,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "byte",
+          "r/o",
+          "T1",
+          "t253,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "i32",
+          "ras",
+          "T2",
+          "t248,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "i32",
+          "ras",
+          "T3",
+          "t249,space1",
+          "1"
+        ]
+      ],
+      "group": "NumThreads=(32,1,1)",
+      "sha256": "678DE7B4EF184F8A4A1E3CC787E07EA00BF6BCF2FC67881E1155CC5DF5F9098F",
+      "dxbc": "137350c4e0d936551ef63dc701a7d32c"
+    },
+    "381ef16494cc782d.compute.dxil": {
+      "bindings": [
+        [
+          "UAV",
+          "byte",
+          "r/w",
+          "U0",
+          "u254,space1",
+          "1"
+        ],
+        [
+          "UAV",
+          "byte",
+          "r/w",
+          "U1",
+          "u248,space1",
+          "1"
+        ],
+        [
+          "UAV",
+          "byte",
+          "r/w",
+          "U2",
+          "u249,space1",
+          "1"
+        ],
+        [
+          "cbuffer",
+          "NA",
+          "NA",
+          "CB0",
+          "cb0",
+          "1"
+        ],
+        [
+          "sampler",
+          "NA",
+          "NA",
+          "S0",
+          "s0",
+          "1"
+        ],
+        [
+          "sampler",
+          "NA",
+          "NA",
+          "S1",
+          "s1",
+          "1"
+        ],
+        [
+          "texture",
+          "byte",
+          "r/o",
+          "T0",
+          "t252,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "byte",
+          "r/o",
+          "T1",
+          "t253,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "i32",
+          "ras",
+          "T2",
+          "t248,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "i32",
+          "ras",
+          "T3",
+          "t249,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "i32",
+          "ras",
+          "T4",
+          "t250,space1",
+          "1"
+        ]
+      ],
+      "group": "NumThreads=(32,1,1)",
+      "sha256": "14A0BAA398110C27AA0998C51D1FA746FA3E1F8D1ADE1E8D74B5FA4FE8BCDAD4",
+      "dxbc": "c91ee48a07a9b1e3dea17a5e906ecb42"
+    },
+    "41d9434155880e8a.compute.dxil": {
+      "bindings": [
+        [
+          "UAV",
+          "byte",
+          "r/w",
+          "U0",
+          "u254,space1",
+          "1"
+        ],
+        [
+          "UAV",
+          "byte",
+          "r/w",
+          "U1",
+          "u248,space1",
+          "1"
+        ],
+        [
+          "cbuffer",
+          "NA",
+          "NA",
+          "CB0",
+          "cb0",
+          "1"
+        ],
+        [
+          "sampler",
+          "NA",
+          "NA",
+          "S0",
+          "s0",
+          "1"
+        ],
+        [
+          "sampler",
+          "NA",
+          "NA",
+          "S1",
+          "s1",
+          "1"
+        ],
+        [
+          "texture",
+          "byte",
+          "r/o",
+          "T0",
+          "t252,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "byte",
+          "r/o",
+          "T1",
+          "t253,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "i32",
+          "ras",
+          "T2",
+          "t248,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "i32",
+          "ras",
+          "T3",
+          "t249,space1",
+          "1"
+        ]
+      ],
+      "group": "NumThreads=(32,1,1)",
+      "sha256": "BEC2E8A55635EADC7135268D5836D515428D344DE7452F78BB4D9DF4088D49F9",
+      "dxbc": "5e8c87692019d3bb96bc6558d18afa2b"
+    },
+    "6d7fe7745ab9c6d8.compute.dxil": {
+      "bindings": [
+        [
+          "UAV",
+          "byte",
+          "r/w",
+          "U0",
+          "u254,space1",
+          "1"
+        ],
+        [
+          "UAV",
+          "byte",
+          "r/w",
+          "U1",
+          "u248,space1",
+          "1"
+        ],
+        [
+          "UAV",
+          "byte",
+          "r/w",
+          "U2",
+          "u249,space1",
+          "1"
+        ],
+        [
+          "cbuffer",
+          "NA",
+          "NA",
+          "CB0",
+          "cb0",
+          "1"
+        ],
+        [
+          "sampler",
+          "NA",
+          "NA",
+          "S0",
+          "s0",
+          "1"
+        ],
+        [
+          "sampler",
+          "NA",
+          "NA",
+          "S1",
+          "s1",
+          "1"
+        ],
+        [
+          "texture",
+          "byte",
+          "r/o",
+          "T0",
+          "t252,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "byte",
+          "r/o",
+          "T4",
+          "t253,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "i32",
+          "ras",
+          "T1",
+          "t248,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "i32",
+          "ras",
+          "T2",
+          "t249,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "i32",
+          "ras",
+          "T3",
+          "t250,space1",
+          "1"
+        ]
+      ],
+      "group": "NumThreads=(32,1,1)",
+      "sha256": "174086B9D159613D0B66F518C53AD7719456816C38C0406DEDA96874E506FC44",
+      "dxbc": "a6eba38e93e606c460a7e289ffd07c89"
+    },
+    "8e5d070d8d4793ea.compute.dxil": {
+      "bindings": [
+        [
+          "UAV",
+          "byte",
+          "r/w",
+          "U0",
+          "u254,space1",
+          "1"
+        ],
+        [
+          "UAV",
+          "byte",
+          "r/w",
+          "U1",
+          "u248,space1",
+          "1"
+        ],
+        [
+          "UAV",
+          "byte",
+          "r/w",
+          "U2",
+          "u249,space1",
+          "1"
+        ],
+        [
+          "cbuffer",
+          "NA",
+          "NA",
+          "CB0",
+          "cb0",
+          "1"
+        ],
+        [
+          "sampler",
+          "NA",
+          "NA",
+          "S0",
+          "s0",
+          "1"
+        ],
+        [
+          "sampler",
+          "NA",
+          "NA",
+          "S1",
+          "s1",
+          "1"
+        ],
+        [
+          "texture",
+          "byte",
+          "r/o",
+          "T0",
+          "t252,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "byte",
+          "r/o",
+          "T1",
+          "t253,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "i32",
+          "ras",
+          "T2",
+          "t248,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "i32",
+          "ras",
+          "T3",
+          "t249,space1",
+          "1"
+        ],
+        [
+          "texture",
+          "i32",
+          "ras",
+          "T4",
+          "t250,space1",
+          "1"
+        ]
+      ],
+      "group": "NumThreads=(32,1,1)",
+      "sha256": "7B49BA5F41E52D9CDC1294D2A54A39B1F931551786F9B405C8171FD59D3C52DF",
+      "dxbc": "307c8486ede92d6e3782b84845ea3245"
+    }
+  },
+  "intel": {
+    "libxell.dll": "d2030dcd694fda8f2ec7e044b13e6db8f0b56d4ba9113a5efad334e3f3ded8c7",
+    "libxess.dll": "251659dd84a3e84de67c886a4186e01f3eca49b00641906fe38bb6b807e5d5b7",
+    "libxess_fg.dll": "ec5e0c65e075570c6ede72618bb666d0be0c2e10b2ea9762c0fe8cb8e375ab27"
+  },
+  "markers": {
+    "LARP_PSO_AHEAD": 15639050,
+    "LARP_PSO_READ_AHEAD": 15383936,
+    "LARP_RT_INDEXED": 15541696,
+    "LARP_TABLE_PAGES": 15382396,
+    "LARP_CARD_HEAPS": 15379535,
+    "Sant-VI RT: indexed FP32": 15545161,
+    "Sant-VI: list-local descriptor pages": 15382412,
+    "Sant-VI DEFAULT buffer heaps": 15379550,
+    "LARP_XESS_FG": 15379410,
+    "LARP_XESS_PATH": 15422192,
+    "LARP_TITLE_PRESENT_RAW": 12802352
+  },
+  "analysis_cases": 151,
+  "patch": "4A9E5F1DAAF7ACD74BCDDE3D3F62EC9C3629E8E3B11CB6CB7D8B298D2F7F3F49",
+  "full_patch": "7AB93084708A82E390B63A6B6707F8800EE5FE8665710124F3178217C8F0D92C"
+}

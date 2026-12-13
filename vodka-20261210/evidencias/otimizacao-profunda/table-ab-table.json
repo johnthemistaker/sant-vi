@@ -1,0 +1,662 @@
+[
+  {
+    "scope": "predicado",
+    "case": "igual",
+    "n": 8,
+    "pairs": 7,
+    "old": 4.52,
+    "new": 4.47,
+    "improvement": 0.6711409395973034,
+    "ci95": [
+      -11.85682326621924,
+      3.7444933920704804
+    ],
+    "old_range": [
+      4.47,
+      4.8
+    ],
+    "new_range": [
+      4.37,
+      5.19
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "decodificacao_e_predicado",
+    "case": "igual",
+    "n": 8,
+    "pairs": 7,
+    "old": 10.07,
+    "new": 14.12,
+    "improvement": -38.07157057654076,
+    "ci95": [
+      -40.69651741293532,
+      -24.51499118165785
+    ],
+    "old_range": [
+      10.05,
+      11.73
+    ],
+    "new_range": [
+      13.88,
+      14.32
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "predicado",
+    "case": "diverge_inicio",
+    "n": 8,
+    "pairs": 7,
+    "old": 1.56,
+    "new": 3.59,
+    "improvement": -125.64102564102564,
+    "ci95": [
+      -133.33333333333334,
+      -112.42603550295857
+    ],
+    "old_range": [
+      1.55,
+      1.76
+    ],
+    "new_range": [
+      3.52,
+      3.67
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "decodificacao_e_predicado",
+    "case": "diverge_inicio",
+    "n": 8,
+    "pairs": 7,
+    "old": 8.08,
+    "new": 14.19,
+    "improvement": -73.41614906832297,
+    "ci95": [
+      -80.9169764560099,
+      -69.12832929782084
+    ],
+    "old_range": [
+      8.05,
+      9.18
+    ],
+    "new_range": [
+      13.93,
+      14.74
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "predicado",
+    "case": "diverge_fim",
+    "n": 8,
+    "pairs": 7,
+    "old": 4.34,
+    "new": 3.6,
+    "improvement": 17.056074766355145,
+    "ci95": [
+      16.473317865429227,
+      19.955654101995567
+    ],
+    "old_range": [
+      4.26,
+      4.51
+    ],
+    "new_range": [
+      3.52,
+      3.64
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "decodificacao_e_predicado",
+    "case": "diverge_fim",
+    "n": 8,
+    "pairs": 7,
+    "old": 10.06,
+    "new": 14.04,
+    "improvement": -39.000000000000014,
+    "ci95": [
+      -42.005958291956304,
+      -37.972166998011936
+    ],
+    "old_range": [
+      10.0,
+      10.5
+    ],
+    "new_range": [
+      13.88,
+      14.6
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "predicado",
+    "case": "igual",
+    "n": 16,
+    "pairs": 7,
+    "old": 8.13,
+    "new": 4.66,
+    "improvement": 42.68142681426814,
+    "ci95": [
+      41.54040404040404,
+      44.03892944038931
+    ],
+    "old_range": [
+      7.92,
+      8.41
+    ],
+    "new_range": [
+      4.59,
+      4.76
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "decodificacao_e_predicado",
+    "case": "igual",
+    "n": 16,
+    "pairs": 7,
+    "old": 16.18,
+    "new": 15.31,
+    "improvement": 5.4904380012338105,
+    "ci95": [
+      4.269801980198018,
+      5.8678196417541795
+    ],
+    "old_range": [
+      16.09,
+      16.44
+    ],
+    "new_range": [
+      15.15,
+      16.01
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "predicado",
+    "case": "diverge_inicio",
+    "n": 16,
+    "pairs": 7,
+    "old": 1.64,
+    "new": 3.61,
+    "improvement": -124.22360248447202,
+    "ci95": [
+      -142.03821656050954,
+      -106.43274853801171
+    ],
+    "old_range": [
+      1.57,
+      2.01
+    ],
+    "new_range": [
+      3.53,
+      4.21
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "decodificacao_e_predicado",
+    "case": "diverge_inicio",
+    "n": 16,
+    "pairs": 7,
+    "old": 9.69,
+    "new": 14.82,
+    "improvement": -53.89408099688473,
+    "ci95": [
+      -57.23014256619143,
+      -51.59958720330238
+    ],
+    "old_range": [
+      9.51,
+      9.86
+    ],
+    "new_range": [
+      14.63,
+      15.68
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "predicado",
+    "case": "diverge_fim",
+    "n": 16,
+    "pairs": 7,
+    "old": 7.92,
+    "new": 3.96,
+    "improvement": 49.81036662452591,
+    "ci95": [
+      49.36868686868687,
+      50.44025157232704
+    ],
+    "old_range": [
+      7.7,
+      8.14
+    ],
+    "new_range": [
+      3.92,
+      4.01
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "decodificacao_e_predicado",
+    "case": "diverge_fim",
+    "n": 16,
+    "pairs": 7,
+    "old": 15.96,
+    "new": 15.37,
+    "improvement": 3.5375868603916616,
+    "ci95": [
+      1.8170426065162948,
+      4.177057356608483
+    ],
+    "old_range": [
+      15.75,
+      16.13
+    ],
+    "new_range": [
+      15.01,
+      15.67
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "predicado",
+    "case": "igual",
+    "n": 32,
+    "pairs": 7,
+    "old": 14.98,
+    "new": 5.04,
+    "improvement": 66.46706586826348,
+    "ci95": [
+      66.02136181575435,
+      66.55540720961281
+    ],
+    "old_range": [
+      14.84,
+      15.39
+    ],
+    "new_range": [
+      4.99,
+      5.16
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "decodificacao_e_predicado",
+    "case": "igual",
+    "n": 32,
+    "pairs": 7,
+    "old": 27.0,
+    "new": 19.72,
+    "improvement": 27.51303052866717,
+    "ci95": [
+      24.777117384843983,
+      29.93747701360795
+    ],
+    "old_range": [
+      26.15,
+      28.49
+    ],
+    "new_range": [
+      19.05,
+      20.32
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "predicado",
+    "case": "diverge_inicio",
+    "n": 32,
+    "pairs": 7,
+    "old": 1.72,
+    "new": 3.57,
+    "improvement": -107.60233918128654,
+    "ci95": [
+      -127.56410256410255,
+      -89.89361702127661
+    ],
+    "old_range": [
+      1.56,
+      2.02
+    ],
+    "new_range": [
+      3.55,
+      3.76
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "decodificacao_e_predicado",
+    "case": "diverge_inicio",
+    "n": 32,
+    "pairs": 7,
+    "old": 13.81,
+    "new": 18.21,
+    "improvement": -27.644569816643184,
+    "ci95": [
+      -33.357505438723734,
+      -26.719768283852275
+    ],
+    "old_range": [
+      13.73,
+      14.6
+    ],
+    "new_range": [
+      17.5,
+      18.59
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "predicado",
+    "case": "diverge_fim",
+    "n": 32,
+    "pairs": 7,
+    "old": 14.82,
+    "new": 5.0,
+    "improvement": 66.25429553264605,
+    "ci95": [
+      65.77361018084393,
+      67.22074468085107
+    ],
+    "old_range": [
+      14.55,
+      15.3
+    ],
+    "new_range": [
+      4.87,
+      5.19
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "decodificacao_e_predicado",
+    "case": "diverge_fim",
+    "n": 32,
+    "pairs": 7,
+    "old": 26.81,
+    "new": 19.55,
+    "improvement": 27.088797302360433,
+    "ci95": [
+      23.125699365908236,
+      27.85977859778598
+    ],
+    "old_range": [
+      26.69,
+      27.1
+    ],
+    "new_range": [
+      18.78,
+      22.14
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "predicado",
+    "case": "igual",
+    "n": 64,
+    "pairs": 7,
+    "old": 28.69,
+    "new": 7.75,
+    "improvement": 72.92606733772995,
+    "ci95": [
+      72.33743409490334,
+      73.62299007868629
+    ],
+    "old_range": [
+      28.45,
+      29.23
+    ],
+    "new_range": [
+      7.27,
+      7.97
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "decodificacao_e_predicado",
+    "case": "igual",
+    "n": 64,
+    "pairs": 7,
+    "old": 47.76,
+    "new": 30.37,
+    "improvement": 35.95223130106851,
+    "ci95": [
+      35.69784473739276,
+      38.0651945320715
+    ],
+    "old_range": [
+      47.3,
+      48.58
+    ],
+    "new_range": [
+      29.45,
+      31.84
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "predicado",
+    "case": "diverge_inicio",
+    "n": 64,
+    "pairs": 7,
+    "old": 1.57,
+    "new": 3.55,
+    "improvement": -124.84076433121017,
+    "ci95": [
+      -133.33333333333334,
+      -107.01754385964915
+    ],
+    "old_range": [
+      1.56,
+      1.72
+    ],
+    "new_range": [
+      3.53,
+      4.44
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "decodificacao_e_predicado",
+    "case": "diverge_inicio",
+    "n": 64,
+    "pairs": 7,
+    "old": 22.26,
+    "new": 26.08,
+    "improvement": -14.824797843665749,
+    "ci95": [
+      -19.07356948228882,
+      -13.380593708462563
+    ],
+    "old_range": [
+      22.02,
+      23.58
+    ],
+    "new_range": [
+      25.56,
+      26.48
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "predicado",
+    "case": "diverge_fim",
+    "n": 64,
+    "pairs": 7,
+    "old": 28.61,
+    "new": 7.57,
+    "improvement": 73.54072002796225,
+    "ci95": [
+      73.32161687170475,
+      73.61256544502618
+    ],
+    "old_range": [
+      28.45,
+      29.22
+    ],
+    "new_range": [
+      7.56,
+      7.71
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "decodificacao_e_predicado",
+    "case": "diverge_fim",
+    "n": 64,
+    "pairs": 7,
+    "old": 47.93,
+    "new": 29.66,
+    "improvement": 38.771750255885365,
+    "ci95": [
+      37.7634049655748,
+      39.95376208490963
+    ],
+    "old_range": [
+      47.05,
+      55.94
+    ],
+    "new_range": [
+      28.57,
+      29.91
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "predicado",
+    "case": "igual",
+    "n": 128,
+    "pairs": 7,
+    "old": 56.07,
+    "new": 10.43,
+    "improvement": 81.61505981703027,
+    "ci95": [
+      80.79186730872124,
+      81.80196253345228
+    ],
+    "old_range": [
+      55.75,
+      56.84
+    ],
+    "new_range": [
+      9.24,
+      10.95
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "decodificacao_e_predicado",
+    "case": "igual",
+    "n": 128,
+    "pairs": 7,
+    "old": 91.52,
+    "new": 51.1,
+    "improvement": 44.17740878304567,
+    "ci95": [
+      43.74042460056905,
+      44.840834248079034
+    ],
+    "old_range": [
+      90.5,
+      124.84
+    ],
+    "new_range": [
+      50.11,
+      51.86
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "predicado",
+    "case": "diverge_inicio",
+    "n": 128,
+    "pairs": 7,
+    "old": 1.57,
+    "new": 3.62,
+    "improvement": -130.5732484076433,
+    "ci95": [
+      -141.8604651162791,
+      -123.41772151898734
+    ],
+    "old_range": [
+      1.57,
+      1.72
+    ],
+    "new_range": [
+      3.53,
+      4.16
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "decodificacao_e_predicado",
+    "case": "diverge_inicio",
+    "n": 128,
+    "pairs": 7,
+    "old": 39.99,
+    "new": 43.19,
+    "improvement": -8.728557013118055,
+    "ci95": [
+      -10.817547357926237,
+      -2.8826355525051417
+    ],
+    "old_range": [
+      39.4,
+      43.71
+    ],
+    "new_range": [
+      42.31,
+      44.97
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "predicado",
+    "case": "diverge_fim",
+    "n": 128,
+    "pairs": 7,
+    "old": 56.07,
+    "new": 10.29,
+    "improvement": 81.57234957020057,
+    "ci95": [
+      81.16045845272207,
+      81.91260744985674
+    ],
+    "old_range": [
+      55.84,
+      56.2
+    ],
+    "new_range": [
+      10.1,
+      10.76
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "decodificacao_e_predicado",
+    "case": "diverge_fim",
+    "n": 128,
+    "pairs": 7,
+    "old": 90.93,
+    "new": 50.2,
+    "improvement": 44.73393685140207,
+    "ci95": [
+      44.664902998236336,
+      44.88561372635284
+    ],
+    "old_range": [
+      90.58,
+      92.3
+    ],
+    "new_range": [
+      50.06,
+      51.04
+    ],
+    "equivalent": true
+  }
+]

@@ -1,0 +1,175 @@
+{
+  "removidas": [
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase2-20261212\\sessoes\\20261211-234652-c8ad9f56014c\\cache",
+      "arquivos": 29773,
+      "bytes_logicos": 2274603374
+    },
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase2-20261212\\sessoes\\20261211-234652-c8ad9f56014c\\data",
+      "arquivos": 19,
+      "bytes_logicos": 3896110
+    },
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase2-20261212\\sessoes\\20261211-234652-c8ad9f56014c\\temp",
+      "arquivos": 0,
+      "bytes_logicos": 0
+    },
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase2-20261212\\sessoes\\20261211-235418-d7dcd4f0b24d\\cache",
+      "arquivos": 29732,
+      "bytes_logicos": 2257693761
+    },
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase2-20261212\\sessoes\\20261211-235418-d7dcd4f0b24d\\data",
+      "arquivos": 19,
+      "bytes_logicos": 3897801
+    },
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase2-20261212\\sessoes\\20261211-235418-d7dcd4f0b24d\\temp",
+      "arquivos": 0,
+      "bytes_logicos": 0
+    },
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase2-20261212\\sessoes\\20261211-235847-7f895956fe61\\cache",
+      "arquivos": 29709,
+      "bytes_logicos": 2256518850
+    },
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase2-20261212\\sessoes\\20261211-235847-7f895956fe61\\data",
+      "arquivos": 19,
+      "bytes_logicos": 3894447
+    },
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase2-20261212\\sessoes\\20261211-235847-7f895956fe61\\temp",
+      "arquivos": 0,
+      "bytes_logicos": 0
+    },
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase2-20261212\\sessoes\\20261212-000346-6a504ebd1401\\cache",
+      "arquivos": 29740,
+      "bytes_logicos": 2297066713
+    },
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase2-20261212\\sessoes\\20261212-000346-6a504ebd1401\\data",
+      "arquivos": 19,
+      "bytes_logicos": 3893465
+    },
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase2-20261212\\sessoes\\20261212-000346-6a504ebd1401\\temp",
+      "arquivos": 0,
+      "bytes_logicos": 0
+    },
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase2-20261212\\sessoes\\20261212-001033-3c69b3798726\\cache",
+      "arquivos": 29788,
+      "bytes_logicos": 2281150234
+    },
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase2-20261212\\sessoes\\20261212-001033-3c69b3798726\\data",
+      "arquivos": 19,
+      "bytes_logicos": 3896089
+    },
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase2-20261212\\sessoes\\20261212-001033-3c69b3798726\\temp",
+      "arquivos": 0,
+      "bytes_logicos": 0
+    },
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase2-20261212\\sessoes\\20261212-001613-0ef42c3e7cea\\cache",
+      "arquivos": 29802,
+      "bytes_logicos": 2349816770
+    },
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase2-20261212\\sessoes\\20261212-001613-0ef42c3e7cea\\data",
+      "arquivos": 19,
+      "bytes_logicos": 3892921
+    },
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase2-20261212\\sessoes\\20261212-001613-0ef42c3e7cea\\temp",
+      "arquivos": 0,
+      "bytes_logicos": 0
+    },
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase2-20261212\\sessoes\\20261212-005039-135fbe1ec9c4\\cache",
+      "arquivos": 29803,
+      "bytes_logicos": 2338206007
+    },
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase2-20261212\\sessoes\\20261212-005039-135fbe1ec9c4\\data",
+      "arquivos": 19,
+      "bytes_logicos": 3891897
+    },
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase2-20261212\\sessoes\\20261212-005039-135fbe1ec9c4\\temp",
+      "arquivos": 0,
+      "bytes_logicos": 0
+    },
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase25-20261212\\sessoes\\20261212-022452-397efbd180e1\\cache",
+      "arquivos": 29750,
+      "bytes_logicos": 2329813996
+    },
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase25-20261212\\sessoes\\20261212-022452-397efbd180e1\\data",
+      "arquivos": 19,
+      "bytes_logicos": 3894877
+    },
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase25-20261212\\sessoes\\20261212-022452-397efbd180e1\\temp",
+      "arquivos": 0,
+      "bytes_logicos": 0
+    },
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase25-20261212\\sessoes\\20261212-023215-8c6a36a06e07\\cache",
+      "arquivos": 29792,
+      "bytes_logicos": 2339154927
+    },
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase25-20261212\\sessoes\\20261212-023215-8c6a36a06e07\\data",
+      "arquivos": 19,
+      "bytes_logicos": 3892371
+    },
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase25-20261212\\sessoes\\20261212-023215-8c6a36a06e07\\temp",
+      "arquivos": 0,
+      "bytes_logicos": 0
+    },
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase25-20261212\\sessoes\\20261212-023921-656d0d3c1a46\\cache",
+      "arquivos": 29811,
+      "bytes_logicos": 2341456995
+    },
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase25-20261212\\sessoes\\20261212-023921-656d0d3c1a46\\data",
+      "arquivos": 19,
+      "bytes_logicos": 3892041
+    },
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase25-20261212\\sessoes\\20261212-023921-656d0d3c1a46\\temp",
+      "arquivos": 0,
+      "bytes_logicos": 0
+    },
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase25-20261212\\sessoes\\20261212-025050-eb6bc1ad9945\\cache",
+      "arquivos": 29808,
+      "bytes_logicos": 2340995934
+    },
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase25-20261212\\sessoes\\20261212-025050-eb6bc1ad9945\\data",
+      "arquivos": 19,
+      "bytes_logicos": 3892825
+    },
+    {
+      "pasta": "C:\\Sant-VI-dev\\fase25-20261212\\sessoes\\20261212-025050-eb6bc1ad9945\\temp",
+      "arquivos": 0,
+      "bytes_logicos": 0
+    }
+  ],
+  "puladas": [],
+  "erros": [],
+  "livre_C_antes_bytes": 3827847168,
+  "livre_C_depois_bytes": 29922463744,
+  "saldo_C_bytes": 26094616576,
+  "livre_S_bytes": 267287810048
+}

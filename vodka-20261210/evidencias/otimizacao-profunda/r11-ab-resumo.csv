@@ -1,0 +1,5 @@
+tag,arm,run,n,fps,p50_ms,p95_ms,p99_ms,one_pct_low_fps,title_hitches_50ms,export_us_median,export_us_max,boot,draws,prep,drops,matches_skyline,enough_dense,pso_union_s,matches_ref_skyline
+r11-a1,A,S:\Sant-VI-dev\vodka-20261210\evidencias\otimizacao-profunda\jogo\20261210-161715-118-r11-a1,631,20.886091263348025,47.661,56.6,60.98,15.281640636938782,159,53.0,66,18.237138,9433,11.0,0,0.7773,True,0,1.0
+r11-b1,B,S:\Sant-VI-dev\vodka-20261210\evidencias\otimizacao-profunda\jogo\20261210-161939-446-r11-b1,614,20.40163848416225,47.464,57.184,62.772,5.914025279923489,169,57.0,79,20.399419,9121,11.1,0,0.7913,True,0.701824,0.8152
+r11-b2,B,S:\Sant-VI-dev\vodka-20261210\evidencias\otimizacao-profunda\jogo\20261210-162205-092-r11-b2,629,20.93477254070091,47.664,56.807,62.195,15.190609599163215,176,60,78,17.395963,9173.0,11.0,0,0.3511,True,0,0.3716
+r11-a2,A,S:\Sant-VI-dev\vodka-20261210\evidencias\otimizacao-profunda\jogo\20261210-162452-130-r11-a2,640,21.31948703715227,45.707,55.933,59.957,8.412602077912714,140,51,60,17.600292,9228.0,11.5,0,0.8101,True,0.473,0.8346

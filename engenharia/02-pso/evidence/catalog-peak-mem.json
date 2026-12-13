@@ -1,0 +1,44 @@
+﻿[
+    {
+        "pair":  1,
+        "arm":  "A_ctrl_ed6e329",
+        "wall_ms":  17646.603,
+        "peak_ws_mib":  506.82,
+        "peak_commit_mib":  554.9
+    },
+    {
+        "pair":  1,
+        "arm":  "B_cand_sant02",
+        "wall_ms":  8202.856,
+        "peak_ws_mib":  325.88,
+        "peak_commit_mib":  399.65
+    },
+    {
+        "pair":  2,
+        "arm":  "A_ctrl_ed6e329",
+        "wall_ms":  17854.959,
+        "peak_ws_mib":  506.88,
+        "peak_commit_mib":  554.92
+    },
+    {
+        "pair":  2,
+        "arm":  "B_cand_sant02",
+        "wall_ms":  7324.948,
+        "peak_ws_mib":  325.78,
+        "peak_commit_mib":  400.55
+    },
+    {
+        "pair":  3,
+        "arm":  "A_ctrl_ed6e329",
+        "wall_ms":  17882.335,
+        "peak_ws_mib":  506.83,
+        "peak_commit_mib":  554.92
+    },
+    {
+        "pair":  3,
+        "arm":  "B_cand_sant02",
+        "wall_ms":  7881.425,
+        "peak_ws_mib":  325.85,
+        "peak_commit_mib":  400.38
+    }
+]

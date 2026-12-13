@@ -1,0 +1,166 @@
+diff --git a/crates/larp-gpu/src/regions.rs b/crates/larp-gpu/src/regions.rs
+index b837184..969b495 100644
+--- a/crates/larp-gpu/src/regions.rs
++++ b/crates/larp-gpu/src/regions.rs
+@@ -439,6 +439,31 @@ impl OwnedIndex {
+             .collect()
+     }
+ 
++    /// The taken-free gap holding `[address, address + len)`: `(lo, hi)` with
++    /// `lo <= address` and `address + len <= hi`, bounded by the taken
++    /// buffers around it (`0` below the first, `usize::MAX` above the last).
++    /// `None` if the range itself touches a taken buffer: no faithful
++    /// window of title memory covers it (issue #266).
++    fn taken_gap(&self, address: usize, len: usize) -> Option<(usize, usize)> {
++        let end = address.checked_add(len.max(1))?;
++        let map = &self.read().map;
++        if meeting(map, address, end).any(|r| r.2 == Owner::Taken) {
++            return None;
++        }
++        let lo = map
++            .range(..address)
++            .rev()
++            .find(|(_, v)| v.1 == Owner::Taken)
++            .map(|(_, v)| v.0)
++            .unwrap_or(0);
++        let hi = map
++            .range(address..)
++            .find(|(_, v)| v.1 == Owner::Taken)
++            .map(|(&s, _)| s)
++            .unwrap_or(usize::MAX);
++        Some((lo, hi))
++    }
++
+     fn pool_ranges(&self) -> Vec<(usize, usize)> {
+         if let Some(snap) = self.fast.snapshot() {
+             if snap.pool_count == 0 {
+@@ -869,6 +894,10 @@ pub(crate) fn in_taken(at: usize, len: usize) -> bool {
+ }
+ 
+ /// The starts of the taken buffers sharing a byte with `[at, at + len)`.
++pub(crate) fn taken_gap(address: usize, len: usize) -> Option<(usize, usize)> {
++    OWNED.taken_gap(address,len)
++}
++
+ pub(crate) fn taken_meeting(at: usize, len: usize) -> Vec<usize> {
+     OWNED.taken_meeting(at, len)
+ }
+@@ -2307,3 +2336,28 @@ mod tests {
+         }
+     }
+ }
++
++#[cfg(test)]
++mod gap_tests {
++    use super::*;
++    #[test]
++    fn r3_windows_and_ownership_change() {
++        for (at,n,next,len) in [(0x15cf874a0usize,92,0x15cfdea00,0x98),(0x15d9b45e0,1412,0x15d9b6690,0x1e8)] {
++            let index=OwnedIndex::new();
++            assert_eq!(index.taken_gap(at,n),Some((0,usize::MAX)));
++            assert!(index.write().insert_taken(next,next+len));
++            let (lo,hi)=index.taken_gap(at,n).unwrap();
++            assert_eq!(hi,next);
++            let window=crate::shadow::safe_window(at as u64,(at+n) as u64,false,(lo,hi)).unwrap();
++            assert_eq!(window.0+window.1,next as u64);
++            assert!(crate::shadow::safe_window(at as u64,(at+1) as u64,true,(lo,hi)).is_none());
++            assert!(index.taken_gap(next-1,2).is_none());
++            assert!(index.taken_gap(next,1).is_none());
++            assert_eq!(index.taken_gap(next+len,1).unwrap().0,next+len);
++            assert_eq!(index.taken_gap(next-1,1).unwrap().1,next);
++            assert!(index.taken_gap(usize::MAX,4).is_none());
++            assert!(index.write().remove_taken(next).is_some());
++            assert_eq!(index.taken_gap(at,n),Some((0,usize::MAX)));
++        }
++    }
++}
+diff --git a/crates/larp-gpu/src/shadow.rs b/crates/larp-gpu/src/shadow.rs
+index 652606e..ec474f8 100644
+--- a/crates/larp-gpu/src/shadow.rs
++++ b/crates/larp-gpu/src/shadow.rs
+@@ -4555,8 +4555,21 @@ fn say_null_ask(address: u64, len: u64, at: &'static std::panic::Location<'stati
+ 
+ /// The innermost title buffer holding `[address, end)`: as [`lookup`]
+ /// finds it, among the 64 that start at or below `address`.
++fn safe_windows() -> bool {
++    static ON:std::sync::OnceLock<bool>=std::sync::OnceLock::new();
++    *ON.get_or_init(||std::env::var_os("LARP_WINDOW_GAP").is_some_and(|s|s=="1"))
++}
++
++// A nested view can hide its registered owner beyond the ordinary 64-entry
++// search. Fall back to the exact owner only on a real miss, on both the read
++// and the write-lock recheck. Do not broaden memoized spans for this case.
++fn exact_owner(map:&Buffers,address:u64,end:u64)->Option<(u64,usize)> {
++    if !safe_windows() || !crate::regions::in_taken(address as usize,(end-address) as usize){return None}
++    map.range(..=(address,usize::MAX)).rev().find(|(_,e)|e.taken && e.end>=end).map(|(k,_)|*k)
++}
++
+ fn holding(map: &Buffers, address: u64, end: u64) -> Option<(u64, usize)> {
+-    map.range(..=(address, usize::MAX)).rev().take(64).find(|(_, e)| e.end >= end).map(|(k, _)| *k)
++    map.range(..=(address, usize::MAX)).rev().take(64).find(|(_, e)| e.end >= end).map(|(k, _)| *k).or_else(||exact_owner(map,address,end))
+ }
+ 
+ /// The outermost registered title buffer of the graphics heap that holds
+@@ -4594,7 +4607,7 @@ fn holding_span(map: &Buffers, address: u64, end: u64) -> Option<((u64, usize),
+         }
+         passed = passed.max(e.end);
+     }
+-    None
++    exact_owner(map,address,end).map(|key|(key,address,address.saturating_add(1)))
+ }
+ 
+ /// The bytes from `base` a buffer view described as `[base, base + width)`
+@@ -5216,6 +5229,17 @@ fn cover(windows: impl Iterator<Item = (u64, u64)>) -> u64 {
+ /// Copies of title memory outside buffers, by (start, length).
+ static LOOSE: Mutex<BTreeMap<(u64, u64), Arc<Shadow>>> = Mutex::new(BTreeMap::new());
+ 
++// Do not truncate the reach of a lengthless root descriptor. Preserve
++// CBV alignment and cover the complete view. The BTreeMap key includes
++// both bounds so a formerly valid wider mirror cannot win on reuse.
++pub(crate) fn safe_window(address:u64,end:u64,unbounded:bool,gap:(usize,usize))->Option<(u64,u64)> {
++    let (start,len)=window_of(address,end,WINDOW);
++    let from=start.max((gap.0 as u64).checked_next_multiple_of(256)?);
++    let until=(start+len).min(gap.1 as u64);
++    let reach=if unbounded{start+len}else{end};
++    (from<=address && reach<=until && until>from).then(||(from,until-from))
++}
++
+ #[track_caller]
+ fn loose(address: u64, end: u64, unsized_ask: bool) -> Option<Arc<Shadow>> {
+     let mut map = LOOSE.lock().unwrap_or_else(|e| e.into_inner());
+@@ -5237,6 +5261,26 @@ fn loose(address: u64, end: u64, unsized_ask: bool) -> Option<Arc<Shadow>> {
+         NULL_ASKS.fetch_add(1, Ordering::Relaxed);
+         return None;
+     }
++    // Re-evaluate the reach even on hits. An unbounded view may reach
++    // a later GPU-owned buffer although its first byte is CPU-owned.
++    let (start,len)=if safe_windows() && crate::regions::touches_taken(start as usize,len as usize) {
++        let reach=if unsized_ask{start+len}else{end};
++        let gap=crate::regions::taken_gap(address as usize,(reach-address) as usize);
++        let clipped=gap.and_then(|g|safe_window(address,end,unsized_ask,g));
++        if crate::f2::on(){
++            crate::f2::emit("window",format_args!("at={address:#x} end={end:#x} reach={reach:#x} unsized={unsized_ask} gap={gap:?} clip={clipped:?}"));
++        }
++        match clipped {
++            Some(bounds)=>bounds,
++            None=>{
++                // No single registered resource covered this mixed read.
++                // Preserve the control's visible path, log the unresolved
++                // ownership conflict even on reuse. Never invent a null view.
++                crate::regions::window_over_taken(address as usize,(reach-address) as usize,start as usize,len as usize,std::panic::Location::caller());
++                (start,len)
++            }
++        }
++    }else{(start,len)};
+     // Under the lock, with the handing out: see `let_go_idle`.
+     let note = |shadow: &Shadow| {
+         crate::host::note_used(&shadow.used);
+@@ -5264,7 +5308,7 @@ fn loose(address: u64, end: u64, unsized_ask: bool) -> Option<Arc<Shadow>> {
+     }
+     // Partly over a taken buffer (`crate::wcheap`): mirrored as any window,
+     // its bytes there title memory's (counted, and said).
+-    if crate::regions::touches_taken(start as usize, len as usize) {
++    if !safe_windows() && crate::regions::touches_taken(start as usize, len as usize) {
+         crate::regions::window_over_taken(
+             address as usize,
+             (end - address) as usize,

@@ -1,0 +1,112 @@
+diff --git a/crates/larp-gpu/src/renderopt.rs b/crates/larp-gpu/src/renderopt.rs
+index b59eb75..79e2e84 100644
+--- a/crates/larp-gpu/src/renderopt.rs
++++ b/crates/larp-gpu/src/renderopt.rs
+@@ -23,9 +23,24 @@ struct Stripe(Mutex<()>);
+ 
+ pub(crate) struct Striped {
+     locks: [Stripe; STRIPES],
++    folded: bool,
+     keys: Box<[AtomicU64]>,
+ }
+ 
++impl Striped {
++    // Fold each six-bit group into the lock index, never the key index.
++    // Consecutive slots and slots a 2 KiB page apart can both proceed.
++    #[inline]
++    fn guard_for(&self, index: usize) -> &Mutex<()> {
++        let lane = if self.folded {
++            index ^ (index >> 6) ^ (index >> 12) ^ (index >> 18)
++        } else {
++            index
++        };
++        &self.locks[lane % STRIPES].0
++    }
++}
++
+ /// The record keys of a host heap. All changes to a slot go through its
+ /// guard, which also protects the D3D12 descriptor and its registry state.
+ pub(crate) enum Made {
+@@ -43,9 +58,18 @@ pub(crate) enum MadeSlot<'a> {
+ 
+ impl Made {
+     pub(crate) fn new(count: usize) -> Self {
+-        static ENABLED: OnceLock<bool> = OnceLock::new();
+-        if *ENABLED.get_or_init(|| enabled("LARP_VIEW_STRIPES")) {
++        static MODE: OnceLock<(bool, bool)> = OnceLock::new();
++        let (striped, folded) = *MODE.get_or_init(|| {
++            let folded = std::env::var_os("LARP_VIEW_STRIPES").is_some_and(|v| v == "fold64");
++            (folded || enabled("LARP_VIEW_STRIPES"), folded)
++        });
++        Self::with_mode(count, striped, folded)
++    }
++
++    fn with_mode(count: usize, striped: bool, folded: bool) -> Self {
++        if striped {
+             Self::Striped(Box::new(Striped {
++                folded,
+                 locks: std::array::from_fn(|_| Stripe(Mutex::new(()))),
+                 keys: (0..count).map(|_| AtomicU64::new(0)).collect(),
+             }))
+@@ -59,7 +83,7 @@ impl Made {
+         match self {
+             Self::Single(keys) => MadeSlot::Single(lock(keys), index),
+             Self::Striped(table) => MadeSlot::Striped {
+-                _lock: lock(&table.locks[index % STRIPES].0),
++                _lock: lock(table.guard_for(index)),
+                 key: &table.keys[index],
+             },
+         }
+@@ -70,7 +94,7 @@ impl Made {
+         match self {
+             Self::Single(keys) => Some(MadeSlot::Single(try_lock(keys)?, index)),
+             Self::Striped(table) => Some(MadeSlot::Striped {
+-                _lock: try_lock(&table.locks[index % STRIPES].0)?,
++                _lock: try_lock(table.guard_for(index))?,
+                 key: &table.keys[index],
+             }),
+         }
+@@ -263,3 +287,43 @@ pub(crate) fn reap(resources: impl IntoIterator<Item = ID3D12Resource>) {
+     }
+     drop(overflow);
+ }
++
++#[cfg(test)]
++mod s01_tests {
++    use super::*;
++
++    #[test]
++    fn s01_slot_identity_and_lock_order() {
++        for (striped, folded) in [(false, false), (true, false), (true, true)] {
++            let m = Made::with_mode(8192, striped, folded);
++            let guard = m.lock(0);
++            assert!(m.try_lock(0).is_none());
++            assert_eq!(m.try_lock(1).is_some(), striped);
++            assert_eq!(m.try_lock(64).is_some(), folded);
++            assert!(m.try_lock(if folded { 65 } else { 64 }).is_none());
++            drop(guard);
++            std::thread::scope(|scope| {
++                for stride in [1, 64, 65] {
++                    let table = &m;
++                    scope.spawn(move || {
++                        for _ in 0..64 {
++                            for i in 0..100 {
++                                let mut slot = table.lock(i * stride);
++                                let value = slot.get();
++                                slot.set(value + 1);
++                            }
++                        }
++                    });
++                }
++            });
++            for i in 0..8192 {
++                let expected = [1, 64, 65].iter().filter(|&&n| i % n == 0 && i / n < 100).count();
++                let mut slot = m.try_lock(i).unwrap();
++                assert_eq!(slot.get(), 64 * expected as u64);
++                slot.set(0);
++                drop(slot);
++                assert_eq!(m.lock(i).get(), 0);
++            }
++        }
++    }
++}

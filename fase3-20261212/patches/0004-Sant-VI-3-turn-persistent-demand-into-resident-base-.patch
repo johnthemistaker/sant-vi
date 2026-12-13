@@ -1,0 +1,328 @@
+From aa2b30f248d0bdc2ce2d1962af785c28e48fb4c8 Mon Sep 17 00:00:00 2001
+From: john <local@localhost>
+Date: Sat, 12 Dec 2026 03:27:41 -0300
+Subject: [PATCH 4/9] Sant-VI 3: turn persistent demand into resident base and
+ quad pipelines before world entry
+
+---
+ crates/larp-gpu/src/pipeline/blobs.rs         |   2 +
+ crates/larp-gpu/src/pipeline/make.rs          |  30 ++-
+ crates/larp-gpu/src/pipeline/make/resident.rs | 193 ++++++++++++++++++
+ 3 files changed, 220 insertions(+), 5 deletions(-)
+ create mode 100644 crates/larp-gpu/src/pipeline/make/resident.rs
+
+diff --git a/crates/larp-gpu/src/pipeline/blobs.rs b/crates/larp-gpu/src/pipeline/blobs.rs
+index b2f7839..7e2bdf1 100644
+--- a/crates/larp-gpu/src/pipeline/blobs.rs
++++ b/crates/larp-gpu/src/pipeline/blobs.rs
+@@ -643,6 +643,7 @@ pub(crate) fn pipeline(
+                 let _call = call("load", name);
+                 create(Some(&blob))
+             };
++            super::make::created_cost(name,true,created.elapsed(),made.is_ok());
+             match made {
+                 Ok(pso) => {
+                     COUNTS.with_blob[kind].add(created.elapsed());
+@@ -695,6 +696,7 @@ pub(crate) fn pipeline(
+         let _call = call("make", name);
+         create(None)?
+     };
++    super::make::created_cost(name,false,created.elapsed(),true);
+     COUNTS.without[kind].add(created.elapsed());
+     MADE.fetch_add(1, Relaxed);
+     crate::host::trail(|| {
+diff --git a/crates/larp-gpu/src/pipeline/make.rs b/crates/larp-gpu/src/pipeline/make.rs
+index 9aa3aab..a4c8911 100644
+--- a/crates/larp-gpu/src/pipeline/make.rs
++++ b/crates/larp-gpu/src/pipeline/make.rs
+@@ -35,6 +35,7 @@ use std::sync::{Arc, Condvar, Mutex, OnceLock};
+ use std::time::{Duration, Instant};
+ 
+ use super::Shader;
++mod resident;
+ use super::host::{GraphicsState, HostPipeline};
+ 
+ /// Startup preload priority tiers for graphics pipelines kept resident in RAM.
+@@ -335,6 +336,7 @@ impl Pending {
+         if self.made.get().is_some() {
+             return;
+         }
++        let _track=resident::Creation::begin(self);
+         let host = || match &self.base {
+             None => HostPipeline::new(&self.shaders, self.graphics.as_deref(), false),
+             Some(base) => {
+@@ -885,6 +887,9 @@ fn wait_for(p: &Arc<Pending>, frame: u64) {
+         }
+     }
+     let waited = started.elapsed();
++    if waited.as_micros() >= 2000 {
++        tracing::info!(key=%p.key,frame,wait_us=waited.as_micros() as u64,here=made_here_flag,"S3 wait");
++    }
+     crate::host::note_hitch_us(crate::host::HITCH_PSO_WAIT, waited.as_micros() as u64);
+     if waited >= Duration::from_millis(50) {
+         let kind = if p.computes() {
+@@ -1276,7 +1281,9 @@ pub(crate) fn created(p: Pending) -> Arc<Pending> {
+     static START: std::sync::Once = std::sync::Once::new();
+     let lazy = lazy_pipelines();
+     START.call_once(|| {
+-        if lazy {
++        if lazy && resident::plan().is_some() {
++            listed();
++        } else if lazy {
+             HOLD.store(true, Ordering::Relaxed);
+             LISTED_QUEUED.store(true, Ordering::Relaxed);
+             tracing::info!(drawn = prior_draws().len(), "pipelines: selective startup for lazy compilation");
+@@ -1287,15 +1294,21 @@ pub(crate) fn created(p: Pending) -> Arc<Pending> {
+     });
+     CREATED[usize::from(p.computes())].fetch_add(1, Ordering::Relaxed);
+     let p = shared(p);
+-    if !p.computes() && prior_draws().contains(p.key()) {
++    // The title and the catalogue reader converge here via SHARED. A
++    // missing record can still be admitted as a live creation by identity.
++    let wants = resident::plan().and_then(|r|r.get(p.key())).copied().unwrap_or_default();
++    if !p.computes() && (wants.base.is_some() || prior_draws().contains(p.key())) {
+         p.mark_preload_drawn();
+     }
+-    if preload_on_creation(lazy, p.computes(), p.preload_tier()) {
++    let selective=lazy && resident::plan().is_some();
++    if (!selective && preload_on_creation(lazy, p.computes(), p.preload_tier()))
++        || (selective && (wants.base.is_some() || p.preload_tier()==TIER_DRAWN
++            || (p.computes() && resident::all_compute()))) {
+         queue(&p);
+     }
+     if lazy && !p.computes() {
+         static QUADS: OnceLock<HashSet<String>> = OnceLock::new();
+-        if QUADS.get_or_init(super::created::quads).contains(p.key()) {
++        if wants.quad.is_some() || QUADS.get_or_init(super::created::quads).contains(p.key()) {
+             let q = shared(Pending::quad_of(&p));
+             q.mark_preload_drawn();
+             queue(&q);
+@@ -1331,6 +1344,11 @@ fn listed() {
+         let containers = super::created::containers();
+         let with_variant = super::created::quads();
+         let drawn_keys = prior_draws();
++        if let Some(plan)=resident::plan() {
++            resident::dispatch(plan,&list,&containers,&with_variant,drawn_keys);
++            LISTED_QUEUED.store(true, Ordering::Release);
++            return;
++        }
+         let target_sets: HashSet<String> = list
+             .iter()
+             .filter(|listed| with_variant.contains(&listed.key()))
+@@ -1767,7 +1785,7 @@ fn start(p: &Arc<Pending>, priority: u8) {
+         if new {
+             PEAK.fetch_max(WAITING.fetch_add(1, Ordering::Relaxed) + 1, Ordering::Relaxed);
+         }
+-        AVAILABLE.notify_one();
++        if priority==REQUESTED {AVAILABLE.notify_all();} else {AVAILABLE.notify_one();}
+     }
+ }
+ 
+@@ -2444,3 +2462,5 @@ mod tests {
+         assert!(headroom_allows_preload(None, PRELOAD_UNSEEN_FLOOR_BYTES));
+     }
+ }
++
++pub(super) use resident::created_cost;
+diff --git a/crates/larp-gpu/src/pipeline/make/resident.rs b/crates/larp-gpu/src/pipeline/make/resident.rs
+new file mode 100644
+index 0000000..252bd9b
+--- /dev/null
++++ b/crates/larp-gpu/src/pipeline/make/resident.rs
+@@ -0,0 +1,193 @@
++//! Sant-VI 3: replay the subset of actual program identities needed by
++//! previous runs, including exact quad masks. The shader and driver cache
++//! remain native. No blob or DXIL is ever treated as a usable D3D12 PSO.
++use super::*;
++use std::cell::Cell;
++
++#[derive(Default, Clone, Copy)]
++pub(super) struct Choice {
++    pub base: Option<usize>,
++    pub quad: Option<usize>,
++}
++type Plan = HashMap<String, Choice>;
++fn parse(text: &str) -> Option<Plan> {
++    let (head, body) = text.split_once('\n')?;
++    if head.strip_prefix("SANT3 ")? != blake3::hash(body.as_bytes()).to_hex().as_str() {
++        return None;
++    }
++    let mut plan = Plan::new();
++    for (i, row) in body.lines().enumerate() {
++        let (k, q) = row.split_once(' ')?;
++        if i >= 6144
++            || k.len() != 32
++            || !k
++                .bytes()
++                .all(|c| c.is_ascii_hexdigit() && !c.is_ascii_uppercase())
++        {
++            return None;
++        }
++        let choice = plan.entry(k.to_owned()).or_default();
++        let slot = match q {
++            "0" => &mut choice.base,
++            "1" => &mut choice.quad,
++            _ => return None,
++        };
++        if slot.replace(i).is_some() {
++            return None;
++        }
++    }
++    (!plan.is_empty()).then_some(plan)
++}
++pub(super) fn plan() -> Option<&'static Plan> {
++    static PLAN: OnceLock<Option<Plan>> = OnceLock::new();
++    PLAN.get_or_init(|| {
++        let p = std::env::var_os("LARP_S3_PLAN")?;
++        let parsed = std::fs::metadata(&p)
++            .ok()
++            .filter(|m| m.len() <= 256 * 1024)
++            .and_then(|_| std::fs::read_to_string(p).ok())
++            .and_then(|s| parse(&s));
++        if parsed.is_none() {
++            tracing::warn!("Sant-VI 3: invalid plan, retaining native lazy policy");
++        }
++        parsed
++    })
++    .as_ref()
++}
++pub(super) fn all_compute() -> bool {
++    static ALL: OnceLock<bool> = OnceLock::new();
++    *ALL.get_or_init(|| std::env::var_os("LARP_S3_COMPUTE").is_some_and(|v| v == "1"))
++}
++
++pub(super) fn dispatch(
++    plan: &Plan,
++    list: &[super::super::created::Listed],
++    containers: &HashMap<String, Vec<u8>>,
++    quads: &HashSet<String>,
++    drawn: &HashSet<String>,
++) {
++    let t = Instant::now();
++    let mut selected = Vec::new();
++    let mut matched = 0;
++    for (i, row) in list.iter().enumerate() {
++        let key = row.key();
++        let compute = matches!(row.shaders.as_slice(), [("compute", _)]);
++        let c = plan.get(&key).copied().unwrap_or_default();
++        let base = c
++            .base
++            .or_else(|| (drawn.contains(&key) || (compute && all_compute())).then_some(usize::MAX));
++        let quad = c
++            .quad
++            .or_else(|| quads.contains(&key).then_some(usize::MAX));
++        matched += usize::from(c.base.is_some()) + usize::from(c.quad.is_some());
++        if let Some(rank) = base {
++            selected.push((rank, i, false));
++        }
++        if !compute && let Some(rank) = quad {
++            selected.push((rank, i, true));
++        }
++    }
++    selected.sort_unstable();
++    let mut counts = [0usize; 3];
++    let mut missing = 0;
++    for (_, i, quad) in selected {
++        let row = &list[i];
++        let shaders: Option<Vec<_>> = row
++            .shaders
++            .iter()
++            .map(|(stage, hash)| {
++                containers
++                    .get(hash)
++                    .map(|bytes| super::super::shader(stage, bytes))
++            })
++            .collect();
++        let Some(shaders) = shaders else {
++            missing += 1;
++            continue;
++        };
++        let base = shared(Pending::new(shaders, row.graphics()));
++        let p = if quad {
++            shared(Pending::quad_of(&base))
++        } else {
++            base
++        };
++        p.mark_preload_drawn();
++        counts[if p.computes() {
++            0
++        } else if quad {
++            2
++        } else {
++            1
++        }] += 1;
++        queue(&p);
++    }
++    tracing::info!(
++        listed = list.len(),
++        matched,
++        missing,
++        compute = counts[0],
++        graphics = counts[1],
++        quad = counts[2],
++        ms = t.elapsed().as_millis() as u64,
++        "Sant-VI 3: resident work issued before menu release"
++    );
++}
++#[derive(Clone, Copy, Default)]
++struct Costs {
++    cached: u64,
++    cold: u64,
++    rejections: u32,
++}
++thread_local! {static COST:Cell<Costs>=const{Cell::new(Costs{cached:0,cold:0,rejections:0})};}
++pub(in crate::pipeline) fn created_cost(_name: &str, blob: bool, elapsed: Duration, ok: bool) {
++    let mut v = COST.get();
++    if blob {
++        v.cached += elapsed.as_micros() as u64;
++    } else {
++        v.cold += elapsed.as_micros() as u64;
++    }
++    if !ok {
++        v.rejections += 1;
++    }
++    COST.set(v);
++}
++pub(super) struct Creation<'a> {
++    start: Instant,
++    p: &'a Pending,
++    queued: bool,
++    previous: Costs,
++}
++impl<'a> Creation<'a> {
++    pub(super) fn begin(p: &'a Pending) -> Self {
++        Self {
++            start: Instant::now(),
++            p,
++            queued: p.asked.load(Ordering::Relaxed) == u64::MAX,
++            previous: COST.replace(Costs::default()),
++        }
++    }
++}
++impl Drop for Creation<'_> {
++    fn drop(&mut self) {
++        let v = COST.replace(self.previous);
++        let us = self.start.elapsed().as_micros() as u64;
++        if us >= 20000 || v.rejections != 0 || crate::timeline::on() {
++            let base = self.p.base.as_deref().unwrap_or(self.p);
++            tracing::info!(key=%self.p.key,base=%base.key,quad=self.p.base.is_some(),compute=self.p.computes(),ahead=self.queued,us,cached_us=v.cached,cold_us=v.cold,rejected=v.rejections,ready=self.p.made.get().is_some_and(Option::is_some),frame=crate::frame::current(),"S3 create");
++        }
++    }
++}
++
++#[cfg(test)]
++#[test]
++fn recipe_identity_limits() {
++    let a = "123456789012345678901234567890ab";
++    let wrap = |body: &str| format!("SANT3 {}\n{body}", blake3::hash(body.as_bytes()).to_hex());
++    let body = format!("{a} 0\n{a} 1\n");
++    let plan = parse(&wrap(&body)).unwrap();
++    assert_eq!(plan[a].quad, Some(1));
++    assert_eq!(plan[a].base, Some(0));
++    assert!(parse(&wrap(&body.repeat(2))).is_none());
++    assert!(parse(&wrap(&format!("{a} 2\n"))).is_none());
++    assert!(parse(&wrap(&body).replace(" 0\n", " 1\n")).is_none());
++}
+-- 
+2.55.0.windows.5
+

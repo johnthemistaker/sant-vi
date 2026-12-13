@@ -1,0 +1,164 @@
+{
+  "runs": {
+    "r11-a1": {
+      "arm": "A",
+      "run": "S:\\Sant-VI-dev\\vodka-20261210\\evidencias\\otimizacao-profunda\\jogo\\20261210-161715-118-r11-a1",
+      "n": 631,
+      "fps": 20.886091263348025,
+      "p50_ms": 47.661,
+      "p95_ms": 56.6,
+      "p99_ms": 60.98,
+      "one_pct_low_fps": 15.281640636938782,
+      "title_hitches_50ms": 159,
+      "export_us_median": 53.0,
+      "export_us_max": 66,
+      "boot": 18.237138,
+      "draws": 9433,
+      "prep": 11.0,
+      "drops": 0,
+      "matches_skyline": 0.7773,
+      "enough_dense": true,
+      "pso_union_s": 0,
+      "matches_ref_skyline": 1.0
+    },
+    "r11-b1": {
+      "arm": "B",
+      "run": "S:\\Sant-VI-dev\\vodka-20261210\\evidencias\\otimizacao-profunda\\jogo\\20261210-161939-446-r11-b1",
+      "n": 614,
+      "fps": 20.40163848416225,
+      "p50_ms": 47.464,
+      "p95_ms": 57.184,
+      "p99_ms": 62.772,
+      "one_pct_low_fps": 5.914025279923489,
+      "title_hitches_50ms": 169,
+      "export_us_median": 57.0,
+      "export_us_max": 79,
+      "boot": 20.399419,
+      "draws": 9121,
+      "prep": 11.1,
+      "drops": 0,
+      "matches_skyline": 0.7913,
+      "enough_dense": true,
+      "pso_union_s": 0.701824,
+      "matches_ref_skyline": 0.8152
+    },
+    "r11-b2": {
+      "arm": "B",
+      "run": "S:\\Sant-VI-dev\\vodka-20261210\\evidencias\\otimizacao-profunda\\jogo\\20261210-162205-092-r11-b2",
+      "n": 629,
+      "fps": 20.93477254070091,
+      "p50_ms": 47.664,
+      "p95_ms": 56.807,
+      "p99_ms": 62.195,
+      "one_pct_low_fps": 15.190609599163215,
+      "title_hitches_50ms": 176,
+      "export_us_median": 60,
+      "export_us_max": 78,
+      "boot": 17.395963,
+      "draws": 9173.0,
+      "prep": 11.0,
+      "drops": 0,
+      "matches_skyline": 0.3511,
+      "enough_dense": true,
+      "pso_union_s": 0,
+      "matches_ref_skyline": 0.3716
+    },
+    "r11-a2": {
+      "arm": "A",
+      "run": "S:\\Sant-VI-dev\\vodka-20261210\\evidencias\\otimizacao-profunda\\jogo\\20261210-162452-130-r11-a2",
+      "n": 640,
+      "fps": 21.31948703715227,
+      "p50_ms": 45.707,
+      "p95_ms": 55.933,
+      "p99_ms": 59.957,
+      "one_pct_low_fps": 8.412602077912714,
+      "title_hitches_50ms": 140,
+      "export_us_median": 51,
+      "export_us_max": 60,
+      "boot": 17.600292,
+      "draws": 9228.0,
+      "prep": 11.5,
+      "drops": 0,
+      "matches_skyline": 0.8101,
+      "enough_dense": true,
+      "pso_union_s": 0.473,
+      "matches_ref_skyline": 0.8346
+    }
+  },
+  "summary": {
+    "A": {
+      "fps": {
+        "median": 21.102789150250146,
+        "min": 20.886091263348025,
+        "max": 21.31948703715227
+      },
+      "p95_ms": {
+        "median": 56.2665,
+        "min": 55.933,
+        "max": 56.6
+      },
+      "p99_ms": {
+        "median": 60.4685,
+        "min": 59.957,
+        "max": 60.98
+      },
+      "one_pct_low_fps": {
+        "median": 11.847121357425749,
+        "min": 8.412602077912714,
+        "max": 15.281640636938782
+      },
+      "prep": {
+        "median": 11.25,
+        "min": 11.0,
+        "max": 11.5
+      },
+      "draws": {
+        "median": 9330.5,
+        "min": 9228.0,
+        "max": 9433
+      },
+      "boot": {
+        "median": 17.918715,
+        "min": 17.600292,
+        "max": 18.237138
+      }
+    },
+    "B": {
+      "fps": {
+        "median": 20.668205512431577,
+        "min": 20.40163848416225,
+        "max": 20.93477254070091
+      },
+      "p95_ms": {
+        "median": 56.9955,
+        "min": 56.807,
+        "max": 57.184
+      },
+      "p99_ms": {
+        "median": 62.4835,
+        "min": 62.195,
+        "max": 62.772
+      },
+      "one_pct_low_fps": {
+        "median": 10.552317439543351,
+        "min": 5.914025279923489,
+        "max": 15.190609599163215
+      },
+      "prep": {
+        "median": 11.05,
+        "min": 11.0,
+        "max": 11.1
+      },
+      "draws": {
+        "median": 9147.0,
+        "min": 9121,
+        "max": 9173.0
+      },
+      "boot": {
+        "median": 18.897691000000002,
+        "min": 17.395963,
+        "max": 20.399419
+      }
+    }
+  }
+}

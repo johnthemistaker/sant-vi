@@ -1,0 +1,125 @@
+{
+  "run": "S:\\Sant-VI-dev\\vodka-20261210\\evidencias\\otimizacao-profunda\\jogo\\20261210-161715-118-r11-a1",
+  "duration_s": 30.247373,
+  "boot_to_input_s": 18.237138,
+  "blocks": 5,
+  "presents": 533,
+  "fps": {
+    "median": 21.0,
+    "min": 20.5,
+    "max": 21.3
+  },
+  "draws": {
+    "median": 9433,
+    "min": 9191,
+    "max": 9604
+  },
+  "prep": {
+    "median": 11.0,
+    "min": 10.6,
+    "max": 11.4
+  },
+  "p95_windows": {
+    "median": 56.6,
+    "min": 54.5,
+    "max": 59.3
+  },
+  "p99_windows": {
+    "median": 60.3,
+    "min": 58.1,
+    "max": 66.9
+  },
+  "worst_hitch": 71.6,
+  "pso_records": 0,
+  "pso_union_s": 0,
+  "fg": [],
+  "etw": false,
+  "frames": [
+    {
+      "time": "2026-12-10T19:18:53.582907+00:00",
+      "line": 366,
+      "present_line": 365,
+      "n": 110,
+      "fps": 21.3,
+      "prep": 10.7,
+      "draws": 9207,
+      "drops": 0,
+      "p50": 46.6,
+      "p95": 54.5,
+      "p99": 58.1,
+      "worst": 61.0,
+      "qual": true
+    },
+    {
+      "time": "2026-12-10T19:18:58.733575+00:00",
+      "line": 371,
+      "present_line": 370,
+      "n": 108,
+      "fps": 20.5,
+      "prep": 11.4,
+      "draws": 9191,
+      "drops": 0,
+      "p50": 47.5,
+      "p95": 56.6,
+      "p99": 63.5,
+      "worst": 71.6,
+      "qual": true
+    },
+    {
+      "time": "2026-12-10T19:19:03.872978+00:00",
+      "line": 376,
+      "present_line": 375,
+      "n": 107,
+      "fps": 21.0,
+      "prep": 11.0,
+      "draws": 9433,
+      "drops": 0,
+      "p50": 48.0,
+      "p95": 57.6,
+      "p99": 60.3,
+      "worst": 60.7,
+      "qual": true
+    },
+    {
+      "time": "2026-12-10T19:19:08.949598+00:00",
+      "line": 381,
+      "present_line": 380,
+      "n": 103,
+      "fps": 20.9,
+      "prep": 11.0,
+      "draws": 9604,
+      "drops": 0,
+      "p50": 48.6,
+      "p95": 59.3,
+      "p99": 66.9,
+      "worst": 71.5,
+      "qual": true
+    },
+    {
+      "time": "2026-12-10T19:19:14.047542+00:00",
+      "line": 386,
+      "present_line": 385,
+      "n": 105,
+      "fps": 21.0,
+      "prep": 10.6,
+      "draws": 9499,
+      "drops": 0,
+      "p50": 48.2,
+      "p95": 56.6,
+      "p99": 59.2,
+      "worst": 61.0,
+      "qual": true
+    }
+  ],
+  "title_intervals": {
+    "n": 631,
+    "fps": 20.886091263348025,
+    "p50_ms": 47.661,
+    "p95_ms": 56.6,
+    "p99_ms": 60.98,
+    "one_pct_low_fps": 15.281640636938782,
+    "title_hitches_50ms": 159,
+    "export_us_median": 53.0,
+    "export_us_max": 66
+  }
+}

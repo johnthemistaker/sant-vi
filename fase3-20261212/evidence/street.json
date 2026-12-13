@@ -1,0 +1,609 @@
+[
+  {
+    "frames": 2967,
+    "seconds": 130.818063,
+    "fps": 22.680354164852602,
+    "p50": 43.109,
+    "p95": 54.143,
+    "p99": 66.392,
+    "worst": 444.304,
+    "gt100": 6,
+    "gt500": 0,
+    "gt1000": 0,
+    "session": "s3-40",
+    "first": 98,
+    "last": 156,
+    "seconds_wall": 130.84042501449585,
+    "wait": 1.4650003910064697,
+    "over": 0,
+    "samples": 12,
+    "local_peak": 6966,
+    "local_median": 6954.0,
+    "margin": 54,
+    "ncreate": 7,
+    "draws": 9585,
+    "drops": 0,
+    "prep": 12.4,
+    "notsent": 12.086,
+    "gpu": 28.38,
+    "discontinuities": 0,
+    "stalls": [
+      [
+        5.242,
+        444.304
+      ],
+      [
+        77.875,
+        275.765
+      ],
+      [
+        95.325,
+        193.325
+      ],
+      [
+        100.161,
+        399.646
+      ],
+      [
+        105.686,
+        286.253
+      ],
+      [
+        110.096,
+        108.47
+      ]
+    ],
+    "readings": [
+      [
+        10.07,
+        6950,
+        7020,
+        1046,
+        1192,
+        1300,
+        1105,
+        474,
+        764
+      ],
+      [
+        20.33,
+        6966,
+        7020,
+        1046,
+        1248,
+        1300,
+        1104,
+        496,
+        780
+      ],
+      [
+        30.57,
+        6966,
+        7023,
+        1046,
+        1211,
+        1300,
+        1104,
+        502,
+        780
+      ],
+      [
+        40.88,
+        6959,
+        7023,
+        1046,
+        1105,
+        1300,
+        1100,
+        474,
+        777
+      ],
+      [
+        51.06,
+        6953,
+        7020,
+        1046,
+        1109,
+        1292,
+        1094,
+        456,
+        777
+      ],
+      [
+        61.28,
+        6947,
+        7020,
+        1046,
+        1123,
+        1304,
+        1086,
+        498,
+        774
+      ],
+      [
+        71.46,
+        6942,
+        7020,
+        1046,
+        1113,
+        1292,
+        1085,
+        488,
+        772
+      ],
+      [
+        81.72,
+        6938,
+        7023,
+        1046,
+        1094,
+        1288,
+        1083,
+        434,
+        768
+      ],
+      [
+        91.98,
+        6932,
+        7023,
+        1046,
+        1040,
+        1288,
+        1084,
+        433,
+        766
+      ],
+      [
+        102.59,
+        6964,
+        7023,
+        1047,
+        1073,
+        1288,
+        1084,
+        512,
+        783
+      ],
+      [
+        112.73,
+        6955,
+        7023,
+        1111,
+        1060,
+        1288,
+        1084,
+        476,
+        782
+      ],
+      [
+        122.97,
+        6959,
+        7020,
+        1111,
+        1016,
+        1288,
+        1091,
+        486,
+        770
+      ]
+    ],
+    "events": [
+      "2026-12-12T09:56:42.977830-03:00 street 1797080201993 w 130 -820",
+      "2026-12-12T09:56:52.686941-03:00 street 1797080212234 w 135 54",
+      "2026-12-12T09:57:20.887347-03:00 street 1797080240535 w 110 -145",
+      "2026-12-12T09:57:32.668639-03:00 street 1797080251119 w 105 193",
+      "2026-12-12T09:57:46.044581-03:00 street 1797080265379 w 95 176",
+      "2026-12-12T09:57:57.307027-03:00 street 1797080276505 w 65 55",
+      "2026-12-12T09:58:35.294772-03:00 street 1797080315086 w 45 -112",
+      "2026-12-12T09:58:45.461977-03:00 street 1797080325287 w 35 -335"
+    ],
+    "pso": [
+      "2026-12-12T12:56:48.053042Z  INFO larp_gpu::pipeline::make::resident: S3 create key=0e62a13aa7bde05e4c13ff15299ba717 base=b034aa27d1c081e05e4ae31f3a07253d quad=true compute=false ahead=false us=258979 cached_us=0 cold_us=247331 rejected=0 ready=true frame=8353",
+      "2026-12-12T12:56:48.207286Z  INFO larp_gpu::pipeline::make::resident: S3 create key=735d060685c9f98c7c9344d089ca230b base=034754bdbdb704201daa9e64181965de quad=true compute=false ahead=false us=153788 cached_us=0 cold_us=152725 rejected=0 ready=true frame=8353",
+      "2026-12-12T12:58:00.677299Z  INFO larp_gpu::pipeline::make::resident: S3 create key=417f5325767f24606724130b254504ed base=417f5325767f24606724130b254504ed quad=false compute=false ahead=false us=250953 cached_us=0 cold_us=199802 rejected=0 ready=true frame=9986",
+      "2026-12-12T12:58:18.037852Z  INFO larp_gpu::pipeline::make::resident: S3 create key=d9cd21eacc8fa827106f80f58051ef63 base=d9cd21eacc8fa827106f80f58051ef63 quad=false compute=false ahead=false us=176205 cached_us=0 cold_us=148550 rejected=0 ready=true frame=10397",
+      "2026-12-12T12:58:23.088158Z  INFO larp_gpu::pipeline::make::resident: S3 create key=aa7792e86261a3f9434d7f9725f22a31 base=aa7792e86261a3f9434d7f9725f22a31 quad=false compute=false ahead=false us=360998 cached_us=0 cold_us=316309 rejected=0 ready=true frame=10506",
+      "2026-12-12T12:58:28.496075Z  INFO larp_gpu::pipeline::make::resident: S3 create key=dc8f1ced95c009101e78e3bff180960e base=ce95780049b21c1e2b7af9740a59e340 quad=true compute=false ahead=false us=265562 cached_us=0 cold_us=248836 rejected=0 ready=true frame=10623",
+      "2026-12-12T12:58:46.367921Z  INFO larp_gpu::pipeline::make::resident: S3 create key=f1f918158aa0d42ccba2a4e9219e4651 base=f1f918158aa0d42ccba2a4e9219e4651 quad=false compute=false ahead=false us=22891 cached_us=1612 cold_us=0 rejected=0 ready=true frame=11044"
+    ],
+    "errors": []
+  },
+  {
+    "frames": 3316,
+    "seconds": 151.141668,
+    "fps": 21.93968112089381,
+    "p50": 43.738,
+    "p95": 54.468,
+    "p99": 59.808,
+    "worst": 4139.629,
+    "gt100": 1,
+    "gt500": 1,
+    "gt1000": 1,
+    "session": "s3-diag",
+    "first": 33,
+    "last": 101,
+    "seconds_wall": 151.18782496452332,
+    "wait": 4.231790065765381,
+    "over": 0,
+    "samples": 15,
+    "local_peak": 6941,
+    "local_median": 6843,
+    "margin": 122,
+    "ncreate": 12,
+    "draws": 9889.5,
+    "drops": 0,
+    "prep": 12.6,
+    "notsent": 12.7405,
+    "gpu": 29.015,
+    "discontinuities": 0,
+    "stalls": [
+      [
+        17.946,
+        4139.629
+      ]
+    ],
+    "readings": [
+      [
+        6.92,
+        6673,
+        7063,
+        1110,
+        1165,
+        1192,
+        1096,
+        499,
+        746
+      ],
+      [
+        17.17,
+        6799,
+        7063,
+        1113,
+        1169,
+        1220,
+        1109,
+        509,
+        764
+      ],
+      [
+        27.23,
+        6803,
+        7063,
+        1113,
+        1128,
+        1220,
+        1108,
+        475,
+        763
+      ],
+      [
+        37.48,
+        6839,
+        7063,
+        1113,
+        1200,
+        1256,
+        1105,
+        514,
+        765
+      ],
+      [
+        47.78,
+        6888,
+        7060,
+        1114,
+        1120,
+        1268,
+        1106,
+        503,
+        765
+      ],
+      [
+        57.99,
+        6941,
+        7063,
+        1114,
+        1176,
+        1272,
+        1112,
+        505,
+        764
+      ],
+      [
+        68.17,
+        6934,
+        7063,
+        1114,
+        1168,
+        1268,
+        1104,
+        502,
+        764
+      ],
+      [
+        78.36,
+        6888,
+        7063,
+        1114,
+        1115,
+        1264,
+        1093,
+        499,
+        760
+      ],
+      [
+        88.6,
+        6884,
+        7060,
+        1114,
+        1095,
+        1264,
+        1093,
+        466,
+        760
+      ],
+      [
+        98.85,
+        6843,
+        7060,
+        1114,
+        1109,
+        1264,
+        1087,
+        495,
+        758
+      ],
+      [
+        109.13,
+        6856,
+        7063,
+        1114,
+        1086,
+        1264,
+        1086,
+        465,
+        771
+      ],
+      [
+        119.36,
+        6851,
+        7063,
+        1114,
+        1058,
+        1252,
+        1085,
+        460,
+        766
+      ],
+      [
+        129.6,
+        6783,
+        7060,
+        1114,
+        1041,
+        1244,
+        1086,
+        430,
+        766
+      ],
+      [
+        139.79,
+        6775,
+        7060,
+        1114,
+        1041,
+        1244,
+        1085,
+        439,
+        767
+      ],
+      [
+        150.07,
+        6808,
+        7063,
+        1115,
+        1053,
+        1244,
+        1097,
+        502,
+        784
+      ]
+    ],
+    "events": [
+      "2026-12-12T10:03:49.058724-03:00 street 1797080628935 w 35 -774",
+      "2026-12-12T10:03:56.649185-03:00 street 1797080636063 w 130 848",
+      "2026-12-12T10:04:03.392807-03:00 street 1797080643228 w 140 130",
+      "2026-12-12T10:04:14.112001-03:00 street 1797080653746 w 140 62",
+      "2026-12-12T10:04:30.651164-03:00 street 1797080670336 w 150 120",
+      "2026-12-12T10:05:10.406986-03:00 street 1797080709972 w 120 107",
+      "2026-12-12T10:05:32.704758-03:00 street 1797080732224 w 85 -55",
+      "2026-12-12T10:05:44.785560-03:00 street 1797080744402 w 90 275"
+    ],
+    "pso": [
+      "2026-12-12T13:04:01.109681Z  INFO larp_gpu::pipeline::make::resident: S3 create key=09c3197430bcd14e3e59ef15e27eafb3 base=09c3197430bcd14e3e59ef15e27eafb3 quad=false compute=false ahead=false us=1206 cached_us=0 cold_us=100 rejected=0 ready=true frame=4779",
+      "2026-12-12T13:04:05.187510Z  INFO larp_gpu::pipeline::make::resident: S3 create key=1575f599e53edab13662f564a1b939dd base=1575f599e53edab13662f564a1b939dd quad=false compute=false ahead=false us=4076272 cached_us=0 cold_us=4074231 rejected=0 ready=true frame=4779",
+      "2026-12-12T13:04:05.228279Z  INFO larp_gpu::pipeline::make::resident: S3 create key=13f7e292f1720c3f0b461b959a72216f base=13f7e292f1720c3f0b461b959a72216f quad=false compute=false ahead=false us=4071312 cached_us=0 cold_us=4069945 rejected=0 ready=true frame=4779",
+      "2026-12-12T13:04:57.854265Z  INFO larp_gpu::pipeline::make::resident: S3 create key=735d060685c9f98c7c9344d089ca230b base=034754bdbdb704201daa9e64181965de quad=true compute=false ahead=false us=7077 cached_us=0 cold_us=5673 rejected=0 ready=true frame=5911",
+      "2026-12-12T13:05:17.591483Z  INFO larp_gpu::pipeline::make::resident: S3 create key=b25a87b877ec6060cddbde4b619e56a8 base=b25a87b877ec6060cddbde4b619e56a8 quad=false compute=false ahead=false us=1750 cached_us=153 cold_us=0 rejected=0 ready=true frame=6351",
+      "2026-12-12T13:05:35.469081Z  INFO larp_gpu::pipeline::make::resident: S3 create key=417f5325767f24606724130b254504ed base=417f5325767f24606724130b254504ed quad=false compute=false ahead=false us=51046 cached_us=0 cold_us=4421 rejected=0 ready=true frame=6766",
+      "2026-12-12T13:05:55.699382Z  INFO larp_gpu::pipeline::make::resident: S3 create key=aa7792e86261a3f9434d7f9725f22a31 base=aa7792e86261a3f9434d7f9725f22a31 quad=false compute=false ahead=false us=22738 cached_us=0 cold_us=5708 rejected=0 ready=true frame=7249",
+      "2026-12-12T13:06:00.264332Z  INFO larp_gpu::pipeline::make::resident: S3 create key=dc8f1ced95c009101e78e3bff180960e base=ce95780049b21c1e2b7af9740a59e340 quad=true compute=false ahead=false us=23863 cached_us=0 cold_us=7338 rejected=0 ready=true frame=7363",
+      "2026-12-12T13:06:03.899981Z  INFO larp_gpu::pipeline::make::resident: S3 create key=c01b9135e3d616c478e99f0ebdd70cc4 base=c01b9135e3d616c478e99f0ebdd70cc4 quad=false compute=false ahead=false us=721 cached_us=121 cold_us=0 rejected=0 ready=true frame=7453",
+      "2026-12-12T13:06:03.904568Z  INFO larp_gpu::pipeline::make::resident: S3 create key=1e416edb9842f7960981b690566e707a base=1e416edb9842f7960981b690566e707a quad=false compute=false ahead=false us=4436 cached_us=0 cold_us=3556 rejected=0 ready=true frame=7453",
+      "2026-12-12T13:06:08.246335Z  INFO larp_gpu::pipeline::make::resident: S3 create key=0878533424e783619ac8def1b54b90cf base=c160df30635a0a1c94d9d8dbaf01387c quad=true compute=false ahead=false us=7619 cached_us=0 cold_us=5821 rejected=0 ready=true frame=7558",
+      "2026-12-12T13:06:12.965817Z  INFO larp_gpu::pipeline::make::resident: S3 create key=ad904e37684c87f933f8a419130ba8b5 base=ad904e37684c87f933f8a419130ba8b5 quad=false compute=false ahead=false us=64249 cached_us=0 cold_us=5511 rejected=0 ready=true frame=7667"
+    ],
+    "errors": []
+  },
+  {
+    "frames": 2534,
+    "seconds": 111.783446,
+    "fps": 22.668830588743884,
+    "p50": 43.41,
+    "p95": 54.329,
+    "p99": 59.445,
+    "worst": 94.489,
+    "gt100": 0,
+    "gt500": 0,
+    "gt1000": 0,
+    "session": "s3-diag",
+    "first": 51,
+    "last": 101,
+    "seconds_wall": 111.82556486129761,
+    "wait": 0.11500000953674316,
+    "over": 0,
+    "samples": 11,
+    "local_peak": 6941,
+    "local_median": 6856,
+    "margin": 122,
+    "ncreate": 9,
+    "draws": 9963.0,
+    "drops": 0,
+    "prep": 12.55,
+    "notsent": 12.6745,
+    "gpu": 29.015,
+    "discontinuities": 0,
+    "stalls": [],
+    "readings": [
+      [
+        8.42,
+        6888,
+        7060,
+        1114,
+        1120,
+        1268,
+        1106,
+        503,
+        765
+      ],
+      [
+        18.63,
+        6941,
+        7063,
+        1114,
+        1176,
+        1272,
+        1112,
+        505,
+        764
+      ],
+      [
+        28.81,
+        6934,
+        7063,
+        1114,
+        1168,
+        1268,
+        1104,
+        502,
+        764
+      ],
+      [
+        39.0,
+        6888,
+        7063,
+        1114,
+        1115,
+        1264,
+        1093,
+        499,
+        760
+      ],
+      [
+        49.24,
+        6884,
+        7060,
+        1114,
+        1095,
+        1264,
+        1093,
+        466,
+        760
+      ],
+      [
+        59.49,
+        6843,
+        7060,
+        1114,
+        1109,
+        1264,
+        1087,
+        495,
+        758
+      ],
+      [
+        69.77,
+        6856,
+        7063,
+        1114,
+        1086,
+        1264,
+        1086,
+        465,
+        771
+      ],
+      [
+        80.0,
+        6851,
+        7063,
+        1114,
+        1058,
+        1252,
+        1085,
+        460,
+        766
+      ],
+      [
+        90.24,
+        6783,
+        7060,
+        1114,
+        1041,
+        1244,
+        1086,
+        430,
+        766
+      ],
+      [
+        100.43,
+        6775,
+        7060,
+        1114,
+        1041,
+        1244,
+        1085,
+        439,
+        767
+      ],
+      [
+        110.71,
+        6808,
+        7063,
+        1115,
+        1053,
+        1244,
+        1097,
+        502,
+        784
+      ]
+    ],
+    "events": [
+      "2026-12-12T10:04:30.651164-03:00 street 1797080670336 w 150 120",
+      "2026-12-12T10:05:10.406986-03:00 street 1797080709972 w 120 107",
+      "2026-12-12T10:05:32.704758-03:00 street 1797080732224 w 85 -55",
+      "2026-12-12T10:05:44.785560-03:00 street 1797080744402 w 90 275"
+    ],
+    "pso": [
+      "2026-12-12T13:04:57.854265Z  INFO larp_gpu::pipeline::make::resident: S3 create key=735d060685c9f98c7c9344d089ca230b base=034754bdbdb704201daa9e64181965de quad=true compute=false ahead=false us=7077 cached_us=0 cold_us=5673 rejected=0 ready=true frame=5911",
+      "2026-12-12T13:05:17.591483Z  INFO larp_gpu::pipeline::make::resident: S3 create key=b25a87b877ec6060cddbde4b619e56a8 base=b25a87b877ec6060cddbde4b619e56a8 quad=false compute=false ahead=false us=1750 cached_us=153 cold_us=0 rejected=0 ready=true frame=6351",
+      "2026-12-12T13:05:35.469081Z  INFO larp_gpu::pipeline::make::resident: S3 create key=417f5325767f24606724130b254504ed base=417f5325767f24606724130b254504ed quad=false compute=false ahead=false us=51046 cached_us=0 cold_us=4421 rejected=0 ready=true frame=6766",
+      "2026-12-12T13:05:55.699382Z  INFO larp_gpu::pipeline::make::resident: S3 create key=aa7792e86261a3f9434d7f9725f22a31 base=aa7792e86261a3f9434d7f9725f22a31 quad=false compute=false ahead=false us=22738 cached_us=0 cold_us=5708 rejected=0 ready=true frame=7249",
+      "2026-12-12T13:06:00.264332Z  INFO larp_gpu::pipeline::make::resident: S3 create key=dc8f1ced95c009101e78e3bff180960e base=ce95780049b21c1e2b7af9740a59e340 quad=true compute=false ahead=false us=23863 cached_us=0 cold_us=7338 rejected=0 ready=true frame=7363",
+      "2026-12-12T13:06:03.899981Z  INFO larp_gpu::pipeline::make::resident: S3 create key=c01b9135e3d616c478e99f0ebdd70cc4 base=c01b9135e3d616c478e99f0ebdd70cc4 quad=false compute=false ahead=false us=721 cached_us=121 cold_us=0 rejected=0 ready=true frame=7453",
+      "2026-12-12T13:06:03.904568Z  INFO larp_gpu::pipeline::make::resident: S3 create key=1e416edb9842f7960981b690566e707a base=1e416edb9842f7960981b690566e707a quad=false compute=false ahead=false us=4436 cached_us=0 cold_us=3556 rejected=0 ready=true frame=7453",
+      "2026-12-12T13:06:08.246335Z  INFO larp_gpu::pipeline::make::resident: S3 create key=0878533424e783619ac8def1b54b90cf base=c160df30635a0a1c94d9d8dbaf01387c quad=true compute=false ahead=false us=7619 cached_us=0 cold_us=5821 rejected=0 ready=true frame=7558",
+      "2026-12-12T13:06:12.965817Z  INFO larp_gpu::pipeline::make::resident: S3 create key=ad904e37684c87f933f8a419130ba8b5 base=ad904e37684c87f933f8a419130ba8b5 quad=false compute=false ahead=false us=64249 cached_us=0 cold_us=5511 rejected=0 ready=true frame=7667"
+    ],
+    "errors": []
+  }
+]

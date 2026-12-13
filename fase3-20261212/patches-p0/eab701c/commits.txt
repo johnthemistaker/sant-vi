@@ -1,0 +1,5 @@
+45bbd66a00d29cc9b010a4aa10d502394dbf8eca Batch contiguous deferred root bindings and index transitive upload conflicts behind independent switches
+39743b421044d8f4cd5aa81642fd8bf0ba871df7 Restore baseline COM handling, bound root reads and compare actual upload planners under adversarial batches
+1f12d0f9fa2cc854c1adf8badc0d603d6239ae85 Confirm creation costs on real use, recover failed checkpoints and isolate bounded family work from retention
+742a14df2258ec852e41808fdcbdbd6adbff1c23 Sweep sorted write-watch coverage once while preserving every reset, failure and order
+eab701c519f6dc429ec7e5ef2e75bb7615fa4dd9 Keep intrinsic bake shaders out of speculation, honor earliest variant rank and exercise locked journal recovery

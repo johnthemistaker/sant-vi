@@ -1,0 +1,12 @@
+{
+  "sha256": "4137d817149d7e68dced1d85c537b1b08cf0ef2d292d1659ea42d6064f634aae",
+  "original": "494a1d712f915f011cd74112d06f8f59702e12cf0468385a5c62303b10f66070",
+  "expanded": 3925,
+  "verify": [
+    "10199eec0965590cb71d34fc058c4b13"
+  ],
+  "added": [
+    "10199eec0965590cb71d34fc058c4b13",
+    "a7267e5b7a32d851029bd4fbc52ef523"
+  ]
+}

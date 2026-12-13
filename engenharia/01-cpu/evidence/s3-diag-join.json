@@ -1,0 +1,94 @@
+{
+  "before_overlaps_ms": {
+    "thin_chunk": 6.6003,
+    "close": 0.09036,
+    "submit": 0.00675,
+    "execute": 0.00989,
+    "title_signal": 0.0,
+    "present": 0.00727,
+    "thin_wait": 0.0,
+    "rt_record": 0.44234
+  },
+  "id": "s3-diag",
+  "frames": 2168,
+  "rows": 15164789,
+  "anchors": [
+    1797080463851787,
+    1797080463851774,
+    1797080463851777,
+    1797080463851777,
+    1797080463851777
+  ],
+  "links": 557511,
+  "miss": 2220,
+  "complete": 18143,
+  "pending": 7156,
+  "ready_to_exit_us": {
+    "n": 7156,
+    "mean": 21.926634991615426,
+    "median": 16.0,
+    "p95": 43,
+    "p99": 90,
+    "max": 3965
+  },
+  "wait_us": {
+    "n": 5572,
+    "mean": 511.8077889447236,
+    "median": 53.0,
+    "p95": 2545,
+    "p99": 8234,
+    "max": 24609
+  },
+  "tids": {
+    "n": 18143,
+    "mean": 6.229179297800805,
+    "median": 6,
+    "p95": 7,
+    "p99": 7,
+    "max": 8
+  },
+  "sample": [
+    1944,
+    1307,
+    125,
+    446
+  ],
+  "ms_per_frame": {
+    "min": {
+      "gap": 12.0957,
+      "sameBatch": 2.80184,
+      "lastList": 1.16761,
+      "thin": 0.742,
+      "beforeExecute": 8.15021,
+      "readyToExit": 0.03217,
+      "lastDuringDrain": 0.61407,
+      "thin_pending": 0.71976,
+      "mips_send": 0.06802,
+      "heapfeed": 0.50808,
+      "thin_wait": 0.5547,
+      "copy_send": 0.51838,
+      "submit_order": 0.9149,
+      "submit_slots": 0.35679,
+      "submit_uploads": 0.68056,
+      "submit_ask": 0.78313
+    },
+    "max": {
+      "gap": 12.64958,
+      "sameBatch": 2.86647,
+      "lastList": 1.18973,
+      "thin": 0.7549,
+      "beforeExecute": 8.34794,
+      "readyToExit": 0.03263,
+      "lastDuringDrain": 0.62496,
+      "thin_pending": 0.7323,
+      "mips_send": 0.06889,
+      "heapfeed": 0.51921,
+      "thin_wait": 0.56413,
+      "copy_send": 0.52985,
+      "submit_order": 0.92777,
+      "submit_slots": 0.35853,
+      "submit_uploads": 0.69882,
+      "submit_ask": 0.80473
+    }
+  }
+}

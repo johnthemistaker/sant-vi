@@ -1,0 +1,22 @@
+{
+  "s3-diag": {
+    "segments": 2976,
+    "frames": 2168,
+    "positive_ms": 2.680768472324988,
+    "zero_ms": 5.46001110701076
+  },
+  "s3-rua": {
+    "segments": 2849,
+    "frames": 2118,
+    "positive_ms": 2.620012551463641,
+    "zero_ms": 5.417554579791705
+  },
+  "timings": {
+    "pairs": 2048,
+    "cells": 128
+  },
+  "stress": {
+    "pairs": 1024,
+    "cells": 64
+  }
+}

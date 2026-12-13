@@ -1,0 +1,218 @@
+From f9232283e3e1eb2a2c0dda6c9a55618c383b3f1b Mon Sep 17 00:00:00 2001
+From: john <local@localhost>
+Date: Sat, 12 Dec 2026 08:37:28 -0300
+Subject: [PATCH 8/9] Trace deferred queue origins and attribute pre-submit and
+ synchronous phases
+
+---
+ crates/larp-gpu/src/host.rs     | 24 +++++++++++++++---------
+ crates/larp-gpu/src/queue.rs    | 20 ++++++++++++--------
+ crates/larp-gpu/src/timeline.rs |  8 +++++++-
+ 3 files changed, 34 insertions(+), 18 deletions(-)
+
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index 6fb4fc7..93e49aa 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -10159,7 +10159,7 @@ impl Host {
+         let locked = std::time::Instant::now();
+         let trace_locked=crate::timeline::now();
+         crate::cardmem::placeline::mover();
+-        let phase=crate::timeline::span("submit_plan",queue as u64,runs.len() as u64);
++        let step0 = crate::timeline::now();
+         crate::submitzones::to(crate::submitzones::Place::Plan);
+         let was_working = working(true);
+         submitting(1, runs.len());
+@@ -10171,8 +10171,7 @@ impl Host {
+         } else {
+             PLANNED.with(|p| p.borrow_mut().clear());
+         }
+-        drop(phase);
+-        let phase=crate::timeline::span("submit_dependencies",queue as u64,runs.len() as u64);
++        let step1 = crate::timeline::now();
+         crate::submitzones::to(crate::submitzones::Place::Blocked);
+         if !late {
+             self.settle(&mut submitted, WHY_SYNC);
+@@ -10190,8 +10189,7 @@ impl Host {
+                 self.settle(&mut submitted, why);
+             }
+         }
+-        drop(phase);
+-        let phase=crate::timeline::span("submit_sweep",queue as u64,runs.len() as u64);
++        let step2 = crate::timeline::now();
+         crate::submitzones::to(crate::submitzones::Place::Sweep);
+         tick();
+         let behind = late && flying();
+@@ -10223,16 +10221,19 @@ impl Host {
+         let behind = late && flying();
+         // The slots that waited for a texture's host copy, before the
+         // lists that may read them run.
+-        drop(phase);
+-        let phase=crate::timeline::span("submit_slots",queue as u64,runs.len() as u64);
++        let step3 = crate::timeline::now();
+         crate::descriptor::make_waiting();
+         // The title's freed view slots whose lists have finished go back to its pool.
+         crate::slotfree::send();
+-        drop(phase);
+-        let phase=crate::timeline::span("submit_order",queue as u64,runs.len() as u64);
++        let step4 = crate::timeline::now();
+         let this_submission = STARTED.fetch_add(1, Ordering::AcqRel) + 1;
+         let _sant_submission=crate::timeline::submission(this_submission,queue,runs.len(),trace_start,trace_locked,own);
++        let phase=crate::timeline::span("submit_order",queue as u64,runs.len() as u64);
+         if crate::timeline::on(){
++            crate::timeline::phase("submit_plan",step0,step1,queue,runs.len());
++            crate::timeline::phase("submit_dependencies",step1,step2,queue,runs.len());
++            crate::timeline::phase("submit_sweep",step2,step3,queue,runs.len());
++            crate::timeline::phase("submit_slots",step3,step4,queue,runs.len());
+             for (i,l) in runs.iter().enumerate(){crate::timeline::event("list",0,[l.id(),i as u64,queue as u64,late as u64,after[0],after[1]]);}
+         }
+         // The graphics queue's work of this submission (its sends, and its
+@@ -10820,7 +10821,9 @@ impl Host {
+         crate::vmcalls::set(crate::vmcalls::Phase::Card);
+         // Behind every copy the copy queue was sent so far, as above.
+         self.behind_copies(crate::queues::GRAPHICS);
++        drop(phase);
+         for (i, group) in groups.iter().enumerate() {
++            let send = crate::timeline::span("sync_issue",queue as u64,group.len() as u64);
+             let _zone = larp_tracy::zone!("synchronous submission: run and wait");
+             let started = std::time::Instant::now();
+             // SAFETY: closed lists; the fence and event are ours.
+@@ -10829,8 +10832,10 @@ impl Host {
+                     self.card_sent(crate::queues::GRAPHICS);
+                     self.fences[crate::queues::GRAPHICS].SetEventOnCompletion(value, self.event)
+                 });
++                drop(send);
+                 match waited {
+                     Ok(()) => {
++                        let _sync = crate::timeline::span("sync_wait",queue as u64,group.len() as u64);
+                         working(false);
+                         let _waiting = crate::submitzones::within(crate::submitzones::Kind::Landings);
+                         let _noted = crate::stall::doing(crate::stall::Doing::CardWait, this_submission);
+@@ -10907,6 +10912,7 @@ impl Host {
+             }
+             let _ = (i, started);
+         }
++        let _sync_tail = crate::timeline::span("sync_tail",queue as u64,runs.len() as u64);
+         cut_executed.fire();
+         crate::cardzones::layers_unread();
+         FINISHED.store(this_submission, Ordering::Release);
+diff --git a/crates/larp-gpu/src/queue.rs b/crates/larp-gpu/src/queue.rs
+index 8d20d7f..3d5920c 100644
+--- a/crates/larp-gpu/src/queue.rs
++++ b/crates/larp-gpu/src/queue.rs
+@@ -52,7 +52,7 @@ enum Held {
+     /// host queue (`crate::queues`) the fence value from which the card has
+     /// run what came before the bottom-of-pipe write that met a wait before
+     /// it ([`value_met`]; 0: none).
+-    Run(Vec<crate::list::Detached>, Vec<usize>, [u64; 2]),
++    Run(Vec<crate::list::Detached>, Vec<usize>, [u64; 2], crate::timeline::Context),
+     /// A signal of the queue's, due after what it holds before it.
+     Signal(crate::fence::FenceRef, u64),
+ }
+@@ -310,7 +310,7 @@ fn submit_cut(this: This, lists: &[This]) {
+             let mut held = lock(&queue(this).held);
+             for (waits, taken, order) in parts {
+                 held.extend(waits.into_iter().map(Held::Value));
+-                held.push_back(Held::Run(taken, order, [0; 2]));
++                held.push_back(Held::Run(taken, order, [0; 2], crate::timeline::context()));
+             }
+         }
+         let mut waiting = lock(&WAITING);
+@@ -328,6 +328,7 @@ fn submit_cut(this: This, lists: &[This]) {
+ /// Ported from LarpCity PR #5706 (GPL-3.0-or-later), adapted to VODKA's
+ /// queue (`VecDeque<Held>` with the `WAITING_LEN` mirror).
+ pub(crate) struct Ahead {
++    origin: crate::timeline::Context,
+     queue: usize,
+     to: usize,
+     head: Vec<(Vec<crate::list::Detached>, Vec<usize>)>,
+@@ -345,6 +346,7 @@ impl Ahead {
+         let head = if cut > 0 { vec![crate::list::detach(&lists[..cut])] } else { Vec::new() };
+         let tail = if cut < lists.len() { crate::list::detach_parts(&lists[cut..]) } else { Vec::new() };
+         Ahead {
++            origin: crate::timeline::context(),
+             queue: this as usize,
+             to: crate::queues::for_kind(queue(this).kind),
+             head,
+@@ -358,6 +360,7 @@ impl Ahead {
+     }
+ 
+     pub(crate) fn run(self) {
++        let _origin = crate::timeline::install(self.origin);
+         let this = self.queue as This;
+         let Some(host) = crate::host::host() else {
+             return;
+@@ -374,12 +377,12 @@ impl Ahead {
+         {
+             let mut held = lock(&queue(this).held);
+             for (taken, order) in behind {
+-                held.push_back(Held::Run(taken, order, [0; 2]));
++                held.push_back(Held::Run(taken, order, [0; 2], crate::timeline::context()));
+                 pushed = true;
+             }
+             for (waits, taken, order) in self.tail {
+                 held.extend(waits.into_iter().map(Held::Value));
+-                held.push_back(Held::Run(taken, order, [0; 2]));
++                held.push_back(Held::Run(taken, order, [0; 2], crate::timeline::context()));
+                 pushed = true;
+             }
+         }
+@@ -519,7 +522,7 @@ fn drain_held(all: bool) {
+                         // The part behind the wait goes behind the write
+                         // that meets it, on whichever host queue.
+                         if let Some(after) = met
+-                            && let Some(Held::Run(_, _, behind)) = held.iter_mut().find(|h| matches!(h, Held::Run(..)))
++                            && let Some(Held::Run(_, _, behind, _)) = held.iter_mut().find(|h| matches!(h, Held::Run(..)))
+                         {
+                             for (b, a) in behind.iter_mut().zip(after) {
+                                 *b = (*b).max(a);
+@@ -538,7 +541,8 @@ fn drain_held(all: bool) {
+                             }
+                         }
+                     }
+-                    Held::Run(lists, order, after) => {
++                    Held::Run(lists, order, after, context) => {
++                        let _origin = crate::timeline::install(context);
+                         // Diagnostics: the fed heap's check names the
+                         // lists a released part (`crate::heapfeed::Released`).
+                         #[cfg(feature = "diagnostics")]
+@@ -648,7 +652,7 @@ pub(crate) fn held_report() -> Vec<String> {
+                 format!("a wait for the fence {:#x} to reach {value} (now {})", fence.addr(), crate::fence::value(fence.as_this()))
+             }
+             Some(Held::Value(wait)) => format!("{wait:?} (in memory now: {:?})", wait.now()),
+-            Some(Held::Run(_, order, _)) => format!("a submission of {} lists", order.len()),
++            Some(Held::Run(_, order, _, _)) => format!("a submission of {} lists", order.len()),
+             Some(Held::Signal(fence, value)) => format!("a signal of the fence {:#x} to {value}", fence.addr()),
+         };
+         let count = |f: fn(&Held) -> bool| held.iter().filter(|h| f(h)).count();
+@@ -816,7 +820,7 @@ extern "system" fn execute(this: This, count: u32, lists: *const This) {
+         crate::submitahead::drain(crate::submitahead::Drain::Other);
+         let kept = hold(this, || {
+             let (taken, order) = crate::list::detach(lists);
+-            Held::Run(taken, order, [0; 2])
++            Held::Run(taken, order, [0; 2], crate::timeline::context())
+         });
+         // Diagnostics: the order submissions are made in, next to the
+         // commands of the frame's `ops` file (which are in recording order).
+diff --git a/crates/larp-gpu/src/timeline.rs b/crates/larp-gpu/src/timeline.rs
+index 8346496..bc8dd2b 100644
+--- a/crates/larp-gpu/src/timeline.rs
++++ b/crates/larp-gpu/src/timeline.rs
+@@ -164,7 +164,13 @@ pub(crate) fn context() -> Context {
+ }
+ pub(crate) fn emit_for(kind: &'static str, x: Context, at: u64, args: Fields) {
+     let Some(Some(tx)) = WRITER.get() else { return };
+-    let end = micros();
++    emit_interval(tx, kind, x, at, micros(), args)
++}
++pub(crate) fn phase(kind: &'static str, at: u64, end: u64, q: usize, len: usize) {
++    let Some(Some(tx)) = WRITER.get() else { return };
++    emit_interval(tx, kind, context(), at, end, [q as u64, len as u64, 0, 0, 0, 0])
++}
++fn emit_interval(tx: &mpsc::SyncSender<Message>, kind: &'static str, x: Context, at: u64, end: u64, args: Fields) {
+     let msg = Message::Row(
+         kind,
+         x,
+-- 
+2.55.0.windows.5
+

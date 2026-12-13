@@ -1,0 +1,101 @@
+{
+  "frames": 2168,
+  "rows": 15164789,
+  "exceptions": {},
+  "groups": {
+    "named": {
+      "ms_frame": {
+        "gap": 4.352095,
+        "preThin": 2.681412,
+        "entry": 0.000644,
+        "pre": 2.680768,
+        "listConfirmed": 2.680768,
+        "everyCloseMapped": 2.680768,
+        "busy0": 1.862792,
+        "unexplainedBeforeFinal": 1.862249,
+        "busy1": 0.586464,
+        "sameTranslation": 0.817976,
+        "lastWorkerList": 0.242395,
+        "busy2": 0.15761,
+        "busy3": 0.055901,
+        "busy4": 0.016612,
+        "allFinalStarted": 0.001631,
+        "busy5": 0.001358,
+        "busy6": 3e-05,
+        "allTranslationEnded": 0.000543
+      },
+      "calls": 1265,
+      "pre_per_call_us": {
+        "n": 1265,
+        "mean": 4594.392132806778,
+        "median": 3591.1759999990463,
+        "p95": 11378.143999993801,
+        "p99": 14510.351999998093,
+        "max": 16510.2159999907
+      }
+    },
+    "zero": {
+      "ms_frame": {
+        "gap": 7.724042,
+        "preThin": 5.461049,
+        "entry": 0.001038,
+        "pre": 5.460011,
+        "everyCloseMapped": 5.460011,
+        "busy0": 4.150626,
+        "unexplainedBeforeFinal": 4.143047,
+        "busy1": 0.973229,
+        "sameTranslation": 1.309386,
+        "allFinalStarted": 0.013816,
+        "lastWorkerList": 0.310371,
+        "busy2": 0.200326,
+        "busy3": 0.082471,
+        "busy4": 0.031928,
+        "allTranslationEnded": 0.007578,
+        "rtBatch": 0.333222,
+        "busy5": 0.006721,
+        "busy6": 0.014711
+      },
+      "calls": 1711,
+      "pre_per_call_us": {
+        "n": 1711,
+        "mean": 6918.354225598672,
+        "median": 6339.240000009537,
+        "p95": 15881.688000023365,
+        "p99": 19398.104000002146,
+        "max": 28750.567999988794
+      }
+    },
+    "all": {
+      "ms_frame": {
+        "gap": 12.076137,
+        "preThin": 8.142461,
+        "entry": 0.001682,
+        "pre": 8.14078,
+        "everyCloseMapped": 8.14078,
+        "busy0": 6.013418,
+        "unexplainedBeforeFinal": 6.005297,
+        "busy1": 1.559693,
+        "sameTranslation": 2.127362,
+        "allFinalStarted": 0.015447,
+        "lastWorkerList": 0.552766,
+        "busy2": 0.357935,
+        "busy3": 0.138373,
+        "listConfirmed": 2.680768,
+        "busy4": 0.04854,
+        "allTranslationEnded": 0.008121,
+        "rtBatch": 0.333222,
+        "busy5": 0.008079,
+        "busy6": 0.014741
+      },
+      "calls": 2976,
+      "pre_per_call_us": {
+        "n": 2976,
+        "mean": 5930.514155913946,
+        "median": 5225.616000011563,
+        "p95": 14127.032000005245,
+        "p99": 17980.46399998665,
+        "max": 28750.567999988794
+      }
+    }
+  }
+}

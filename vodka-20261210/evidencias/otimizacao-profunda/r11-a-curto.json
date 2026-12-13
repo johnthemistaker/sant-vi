@@ -1,0 +1,80 @@
+{
+  "run": "C:\\Sant-VI-dev\\vodka-20261210\\profunda-capturas\\20261210-164257-828-r11-a-curto",
+  "duration_s": 15.201218,
+  "boot_to_input_s": 16.415672,
+  "blocks": 2,
+  "presents": 225,
+  "fps": {
+    "median": 21.35,
+    "min": 20.4,
+    "max": 22.3
+  },
+  "draws": {
+    "median": 9014.5,
+    "min": 9003,
+    "max": 9026
+  },
+  "prep": {
+    "median": 11.05,
+    "min": 10.4,
+    "max": 11.7
+  },
+  "p95_windows": {
+    "median": 53.25,
+    "min": 52.2,
+    "max": 54.3
+  },
+  "p99_windows": {
+    "median": 56.900000000000006,
+    "min": 54.6,
+    "max": 59.2
+  },
+  "worst_hitch": 59.7,
+  "pso_records": 0,
+  "pso_union_s": 0,
+  "fg": [],
+  "etw": false,
+  "frames": [
+    {
+      "time": "2026-12-10T19:44:31.646865+00:00",
+      "line": 329,
+      "present_line": 328,
+      "n": 115,
+      "fps": 22.3,
+      "prep": 10.4,
+      "draws": 9003,
+      "drops": 0,
+      "p50": 44.2,
+      "p95": 52.2,
+      "p99": 54.6,
+      "worst": 59.7,
+      "qual": true
+    },
+    {
+      "time": "2026-12-10T19:44:36.760477+00:00",
+      "line": 334,
+      "present_line": 333,
+      "n": 110,
+      "fps": 20.4,
+      "prep": 11.7,
+      "draws": 9026,
+      "drops": 0,
+      "p50": 46.9,
+      "p95": 54.3,
+      "p99": 59.2,
+      "worst": 59.3,
+      "qual": true
+    }
+  ],
+  "title_intervals": {
+    "n": 338,
+    "fps": 22.284032943184748,
+    "p50_ms": 44.131,
+    "p95_ms": 53.877,
+    "p99_ms": 56.975,
+    "one_pct_low_fps": 17.007598144471043,
+    "title_hitches_50ms": 60,
+    "export_us_median": 54,
+    "export_us_max": 57
+  }
+}

@@ -1,0 +1,331 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index ed4f283..dbe55c2 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -377,7 +377,7 @@ Measured on **RTX 3070 8 GB + Ryzen 5 7600**, Xbox Series S preset, **1920×1080
+ | **Prologue — 1% Low (p99 frametime)** | **`36.2 fps`** | `33.0 fps` | **+9.7%** (`+3.2 fps`) |
+ | **Prologue — Peak VRAM** | **`6,122 MB`** | `6,414 MB` | **-292 MB** |
+ 
+-## 0.3.2 — Phone/Map/Shirt Streaming Fix, DLSS MIP Bias, Boxon CPU/Bandwidth Turbo, First-Person View & DualSense Touchpad (0% Shader & PSO Cache Impact)
++## 0.3.2 — Phone/Map/Shirt Streaming Fix, DLSS MIP Bias, Boxon CPU/Bandwidth Turbo, Camera & DualSense Touchpad (0% Shader & PSO Cache Impact)
+ 
+ Drop-in update over `v0.3.1` with **0% shader-cache and 0% PSO-cache invalidation** (keeps your entire warm shader/PSO cache, saves, settings, and runtimes). Built with **Fat LTO (`x86-64-v3`)**, `_Mtx_init_in_situ` verified, and **234+ unit tests passing**:
+ 
+@@ -393,7 +393,7 @@ Drop-in update over `v0.3.1` with **0% shader-cache and 0% PSO-cache invalidatio
+   - Early copy-fence signaling during prep (`#1161`), preordered disjoint copy streaming (`#1066`/`#1073`), coalesced `heapfeed` copy regions (`#1602`), seqlock `finals` bounds (`#1566`), sorted-cursor RT instance scan (`#2167`), and retained allocator/query capacities (`#2158`/`#2159`).
+   - **Measured gains (even before Fat LTO):** Prologue 1% low jumped to **`36.70 fps`** (new all-time record, **+11.30 FPS vs v0.2.2**), `3000–4500` draws broke **`40.70 fps`**, `cpu_med` hit **`2.90 ms`**, and City `7000+` draws 1% low jumped to **`27.60 fps`** (with `LARP_CARD_TIMES=1`).
+ - **HLE Stability & QOL Pack (`larpcity/larp` `#86`, `#2151`, `#2215`, `#2217`, `#2287`, `#2392`, `#2485`, `#2514`):**
+-  - **First-Person View Toggle (`#86`):** Toggle first-person camera via **`F7`**, the **`F10` menu**, or `LARP_FIRST_PERSON=1` (diagnostic capture moved to `F6`).
++  - **Camera support (`#86`)** (diagnostic capture moved to `F6`).
+   - **DualSense / DualShock 4 Touchpad (`#2485`):** Touchpad click now maps cleanly to `VIEW` (camera/interaction).
+   - **Keep Compiled Pipelines on Exit/Restart (`#2514`)**, zero-alloc keyboard polling (`#2151`), `ID3D12Fence::SetEventOnCompletion(NULL)` blocking (`#2215`), `XTaskQueueTerminate` & `XAsyncGetStatus` race fixes (`#2217`/`#2287`), and `xmem` placeholder joins (`#2392`).
+ 
+diff --git a/README.md b/README.md
+index b4275d3..4f99cfe 100644
+--- a/README.md
++++ b/README.md
+@@ -82,7 +82,7 @@ VODKA ships with native 1:1 raw mouse aiming, context-aware per-seat driving/boa
+ 
+ > **In-game preset:** Set the game's in-game controller scheme (**Pause → Settings → Controls**) to **`Classic`** (the game's stock default on fresh saves) so `Shift` = Sprint, `Ctrl` = Crouch, `Space` = Jump/Handbrake, `R` = Reload, `Q` = Cover, and PC key-cap prompts match out of the box.
+ 
+-- **Live hotkeys:** `F5` Force On-Foot toggle · `F6` cursor lock/unlock · `F7` First-Person View · `F8` cycle vehicle camera auto-center (`auto` 1.5 s / `off` / `on`) · `[` / `]` live AimSensitivity · `F9` performance HUD · `F10` settings & live Controls · `Alt+Enter` borderless fullscreen toggle.
++- **Live hotkeys:** `F5` Force On-Foot toggle · `F6` cursor lock/unlock · `F8` cycle vehicle camera auto-center (`auto` 1.5 s / `off` / `on`) · `[` / `]` live AimSensitivity · `F9` performance HUD · `F10` settings & live Controls · `Alt+Enter` borderless fullscreen toggle.
+ 
+ ### Post-Processing & Screen Effects
+ 
+diff --git a/apps/larp/src/hooks.rs b/apps/larp/src/hooks.rs
+index cd3ffb0..e9cab34 100644
+--- a/apps/larp/src/hooks.rs
++++ b/apps/larp/src/hooks.rs
+@@ -2212,8 +2212,8 @@ extern "C" fn first_person_select() {
+ }
+ 
+ /// Detours the title's camera selector in the image at `base`, if it is a
+-/// build we have it for: the `first_person` option (the settings file, the
+-/// menu's row, F7) then switches the title's first-person view. Call
++/// build we have it for: the `first_person` option (the settings file,
++/// F7) then switches the title's first-person view. Call
+ /// before the title runs.
+ pub fn first_person(blake3_hex: &str, base: usize) {
+     let Some(p) = larp_game::hooks::hooks(blake3_hex).and_then(|h| h.first_person.as_ref()) else {
+@@ -2228,7 +2228,7 @@ pub fn first_person(blake3_hex: &str, base: usize) {
+     match unsafe {
+         larp_loader::detour(base + f.rva, f.entry, f.rip_relative, first_person_select as *const () as usize, &FIRST_PERSON_SELECT)
+     } {
+-        Ok(()) => tracing::debug!("hook: the camera selector at title+{:#x} (first-person view, F7 or the menu)", f.rva),
++        Ok(()) => tracing::debug!("hook: the camera selector at title+{:#x} (camera view, F7)", f.rva),
+         Err(e) => tracing::warn!("hook: the camera selector at title+{:#x} not placed: {e}; the first-person option does nothing", f.rva),
+     }
+ }
+diff --git a/crates/larp-game/src/settings.rs b/crates/larp-game/src/settings.rs
+index fa941d9..c9793dd 100644
+--- a/crates/larp-game/src/settings.rs
++++ b/crates/larp-game/src/settings.rs
+@@ -273,7 +273,7 @@ pub struct Setting {
+ impl Setting {
+     /// Parsed and preserved in settings.ini, never listed by either settings UI.
+     pub const fn ini_only(&self) -> bool {
+-        matches!(self.target, Target::FrameWarp)
++        matches!(self.target, Target::FrameWarp | Target::FirstPerson)
+     }
+ 
+ 
+@@ -548,8 +548,8 @@ pub const SETTINGS: &[Setting] = &[
+     Setting {
+         key: "first_person",
+         page: Page::Picture,
+-        label: "First-person view",
+-        about: "Switches to the character's view on foot and while driving. F7 also toggles it. Game build 1.0.2.1 only.",
++        label: "",
++        about: "",
+         target: Target::FirstPerson,
+         choices: SWITCH,
+         when: When::Now,
+diff --git a/crates/larp-hle/src/firstperson.rs b/crates/larp-hle/src/firstperson.rs
+index 38eb47a..063081c 100644
+--- a/crates/larp-hle/src/firstperson.rs
++++ b/crates/larp-hle/src/firstperson.rs
+@@ -1,6 +1,5 @@
+ //! The title's first-person view, which no control of its reaches
+-//! (`larp_game::hooks::FirstPerson`): the settings' `first_person`, its
+-//! row of the menu, or F7.
++//! (`larp_game::hooks::FirstPerson`): the saved `first_person` key or F7.
+ //!
+ //! The title's own test for that view is true when its view mode is 2; its
+ //! camera selector then picks the first-person camera. While the option is
+@@ -52,12 +51,16 @@ pub unsafe fn selecting(mode: *mut u32) {
+     }
+ }
+ 
++#[cfg(test)]
++pub(crate) static TEST_CAMERA: std::sync::Mutex<()> = std::sync::Mutex::new(());
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+ 
+     #[test]
+     fn holds_first_person_and_gives_the_titles_mode_back() {
++        let _camera = TEST_CAMERA.lock().unwrap();
+         let mut mode = 1u32;
+         // SAFETY: a u32 of the test's own.
+         let mut select = || unsafe {
+diff --git a/crates/larp-hle/src/settings.rs b/crates/larp-hle/src/settings.rs
+index 4887c1b..c8df0a0 100644
+--- a/crates/larp-hle/src/settings.rs
++++ b/crates/larp-hle/src/settings.rs
+@@ -408,11 +408,12 @@ pub fn load(path: PathBuf) {
+     }
+     let set: Vec<String> = opts
+         .iter()
+-        .filter(|o| o.wanted.is_some())
++        .filter(|o| !o.def.ini_only() && o.wanted.is_some())
+         .map(|o| format!("{}={}", o.def.key, o.text(o.wanted)))
+         .collect();
+     let fixed: Vec<String> = opts
+         .iter()
++        .filter(|o| !o.def.ini_only())
+         .filter_map(|o| {
+             o.env
+                 .as_ref()
+@@ -428,7 +429,7 @@ pub fn load(path: PathBuf) {
+             format!(
+                 "{} of {} options set: {}",
+                 set.len(),
+-                opts.iter().filter(|o| !o.def.at_launch()).count(),
++                opts.iter().filter(|o| !o.def.at_launch() && !o.def.ini_only()).count(),
+                 set.join(", ")
+             )
+         },
+@@ -1184,6 +1185,7 @@ mod tests {
+ 
+     #[test]
+     fn ray_reconstruction_changes_live_and_saves_from_picture_menu() {
++        let _camera = crate::firstperson::TEST_CAMERA.lock().unwrap();
+         let def = SETTINGS.iter().find(|setting| setting.target == Target::RayReconstruction).unwrap();
+         let path = std::env::temp_dir().join(format!("larp-rr-menu-{}.ini", std::process::id()));
+         let contents = "[picture]\nray_reconstruction = off\n";
+diff --git a/crates/larp-hle/src/settings/menu.rs b/crates/larp-hle/src/settings/menu.rs
+index 3e39790..640f85a 100644
+--- a/crates/larp-hle/src/settings/menu.rs
++++ b/crates/larp-hle/src/settings/menu.rs
+@@ -592,7 +592,10 @@ fn change(s: &mut State, o: usize, to: Pick) {
+     s.file.set(def.key, text, def.page);
+     let saved = match save(&s.path, &s.file.text()) {
+         Ok(()) => format!("written to {}", s.path.display()),
+-        Err(e) => format!("not written to {} ({e})", s.path.display()),
++        Err(e) => {
++            tracing::warn!("settings: failed to write {} ({e})", s.path.display());
++            format!("not written to {} ({e})", s.path.display())
++        }
+     };
+     let opt = &mut s.opts[o];
+     let when = match opt.when(s.live) {
+@@ -609,6 +612,9 @@ fn change(s: &mut State, o: usize, to: Pick) {
+         }
+         When::Start(why) => format!("at the next start ({why})"),
+     };
++    if def.ini_only() {
++        return;
++    }
+     println!(
+         "settings       menu: {} {} -> {}, {when}; {saved}",
+         def.key,
+@@ -712,7 +718,6 @@ fn setting_label(def: &Setting) -> &'static str {
+         "frame_warp" => "Reflex 2 Frame Warp",
+         "texture_detail" => "Texturas",
+         "depth_of_field" => "Profundidade de campo",
+-        "first_person" => "Visão em primeira pessoa",
+         "vignette" => "Vinheta",
+         "aim_vignette" => "Vinheta de mira e velocidade",
+         "dark_edges" => "Bordas escuras",
+@@ -744,10 +749,9 @@ fn setting_help(def: &Setting) -> &'static str {
+         "frame_generation" => "Insere de um a três quadros entre os quadros do jogo (2x a 4x). FSR suporta 2x. XeSS suporta 2x em NVIDIA/AMD e até 4x em Intel Arc. Requer reconstrução com DLSS, FSR ou XeSS.",
+         "frame_generator" => "Escolhe DLSS, FSR ou XeSS para gerar quadros. XeSS precisa de libxess_fg.dll e libxell.dll na pasta xess.",
+         "reflex" => "Em placas NVIDIA, o driver adia o início de cada quadro até a GPU poder processá-lo, reduzindo o atraso dos comandos. Boost também mantém a GPU no clock mais alto.",
+-        "frame_warp" => "Experimental. Reflex 2 Frame Warp requer nvngx_latewarp.dll em dlss/ ou streamline/. Ajusta o quadro 3D à mira mais recente antes de exibi-lo e preserva o HUD. Funciona melhor em primeira pessoa, com FPS alto e sem geração de quadros. Desligado por padrão.",
++        "frame_warp" => "Experimental. Reflex 2 Frame Warp requer nvngx_latewarp.dll em dlss/ ou streamline/. Ajusta o quadro 3D à mira mais recente antes de exibi-lo e preserva o HUD. Funciona melhor com FPS alto e sem geração de quadros. Desligado por padrão.",
+         "texture_detail" => "Usa texturas carregadas um ou dois níveis abaixo dos que o jogo solicita, em qualquer distância. Cada nível a menos poupa cerca de 3/4 da memória das texturas mais próximas. Veja a VRAM no F9.",
+         "depth_of_field" => "Experimental. Desligado remove o desfoque de profundidade de campo e mantém tudo em foco.",
+-        "first_person" => "Usa a visão da personagem a pé e ao dirigir. F7 também alterna a opção. Apenas na versão 1.0.2.1 do jogo.",
+         "vignette" => "Experimental. Desligado mantém os cantos claros e deixa o passe final um pouco mais lento.",
+         "aim_vignette" => "Experimental, apenas na versão 1.0.2.1. Desligado remove a vinheta escura ao mirar ou se mover rápido. A exposição permanece como está.",
+         "dark_edges" => "Experimental e parcial. Religue se aparecerem blocos quadrados. Desligado mantém claras as bordas superior, inferior e laterais.",
+@@ -1036,6 +1040,58 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn hidden_camera_keeps_legacy_state_and_hotkey() {
++        let _camera = crate::firstperson::TEST_CAMERA.lock().unwrap();
++        let path = std::env::temp_dir().join(format!("sant-camera-{}.ini", std::process::id()));
++        let original = "[picture]\nfirst_person = 1 ; saved\nunknown = keep\n";
++        assert!(!super::super::file::default_text().contains("first_person"));
++        std::fs::write(&path, original).unwrap();
++        super::super::load(path.clone());
++        assert!(crate::firstperson::on());
++        assert_eq!(std::fs::read_to_string(&path).unwrap(), original);
++        let press = |key| {
++            input(key, true);
++            input(0, false);
++        };
++        press(TOGGLE);
++        {
++            let mut guard = state();
++            let s = guard.as_mut().unwrap();
++            let list = on_page(s, 0);
++            assert_eq!(list.len(), 27);
++            assert!(list.iter().all(|&i| s.opts[i].def.target != Target::FirstPerson));
++            assert_eq!(on_page(s, 1).len() + list.len(), s.opts.len() - 3);
++            act_on(s, UP);
++            assert_eq!(s.menu.cursor[0], list.len() - 1);
++            act_on(s, DOWN);
++            assert_eq!(s.menu.cursor[0], 0);
++            act_on(s, PREV_PAGE);
++            assert_eq!(s.menu.page, CONTROLS_PAGE);
++            s.menu.rebind = Some(Rebind { control_idx: 0, wait_release: true });
++        }
++        assert!(input_with_keys(FIRST_PERSON, true, &[0x76]));
++        input(0, false);
++        assert!(input_with_keys(BACK, true, &[0x1b]));
++        input(0, false);
++        assert!(crate::firstperson::on());
++        input(FIRST_PERSON, true);
++        input(FIRST_PERSON, true);
++        input(0, false);
++        assert!(!crate::firstperson::on());
++        press(TOGGLE);
++        press(FIRST_PERSON);
++        assert!(crate::firstperson::on());
++        let saved = std::fs::read_to_string(&path).unwrap();
++        assert!(saved.contains("unknown = keep"));
++        assert_eq!(saved.matches("first_person").count(), 1);
++        assert!(saved.contains("first_person = on"));
++        press(FIRST_PERSON);
++        assert!(!crate::firstperson::on());
++        *state() = None;
++        std::fs::remove_file(path).unwrap();
++    }
++
+     #[test]
+     fn localized_defaults_and_help() {
+         assert_eq!(display_value("default (borderless)"), "Padrão (Sem bordas)");
+diff --git a/launcher/src-tauri/src/bindings.rs b/launcher/src-tauri/src/bindings.rs
+index ec62a25..4748707 100644
+--- a/launcher/src-tauri/src/bindings.rs
++++ b/launcher/src-tauri/src/bindings.rs
+@@ -463,7 +463,7 @@ pub fn format_ini(b: &Bindings) -> String {
+     out.push_str("# Multiple keys for one button are separated by commas. Mouse1 = left, Mouse2 = right.\n");
+     out.push_str("# A-Z, 0-9, named keys (CapsLock, Shift, Ctrl, Alt, Mouse1..5, WheelUp/WheelDown, F1..F12,\n");
+     out.push_str("# Num0..Num9, Arrows), or Windows virtual key codes such as 0xA2.\n");
+-    out.push_str("# Live hotkeys: F5 = on-foot mode, F6 = cursor lock, F7 = first-person, F8 = auto-center, [/] = AimSensitivity\n");
++    out.push_str("# Live hotkeys: F5 = on-foot mode, F6 = cursor lock, F8 = auto-center, [/] = AimSensitivity\n");
+     out.push_str(&format!("Sensitivity = {}\n", b.sensitivity));
+     out.push_str(&format!("NativeAim = {}\n", u8::from(b.native_aim)));
+     out.push_str(&format!("AimSensitivity = {}\n", b.aim_sensitivity));
+diff --git a/launcher/src-tauri/src/settings.rs b/launcher/src-tauri/src/settings.rs
+index 3d214c9..a8cd9da 100644
+--- a/launcher/src-tauri/src/settings.rs
++++ b/launcher/src-tauri/src/settings.rs
+@@ -265,6 +265,19 @@ pub fn save(data_dir: &Path, changes: &Values) -> Result<Values> {
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn camera_is_private_and_survives_unrelated_edits() {
++        let text = "[picture]\nfirst_person = on ; legacy\n";
++        assert_eq!(definitions().len(), SETTINGS.len() - 2);
++        assert!(definitions().iter().all(|d| d.key != "first_person"));
++        assert!(!parse(text).contains_key("first_person"));
++        let changes = Values::from([("reflex".into(), "on".into())]);
++        let after = rewrite(text, &changes).unwrap();
++        assert!(after.contains("first_person = on ; legacy"));
++        assert_eq!(rewrite(&after, &changes).unwrap(), after);
++        assert!(rewrite(text, &Values::from([("first_person".into(), "off".into())])).is_err());
++    }
++
+     #[test]
+     fn ini_only_warp_is_preserved_but_unavailable_to_the_launcher() {
+         let text = "[picture]\nframe_warp = on ; local experiment\n";
+diff --git a/launcher/src/controls.ts b/launcher/src/controls.ts
+index 74e68d4..edc68d6 100644
+--- a/launcher/src/controls.ts
++++ b/launcher/src/controls.ts
+@@ -390,7 +390,7 @@ export const keybindGroups: KeybindGroupMeta[] = [
+     title: 'Menus & D-Pad',
+     actions: [
+       { key: 'Menu', label: 'Pause Menu', pad: 'Menu', description: 'Opens the game pause menu and map.' },
+-      { key: 'View', label: 'Change Camera', pad: 'View', description: 'Cycles camera distance and first-person view.' },
++      { key: 'View', label: 'Change Camera', pad: 'View', description: 'Cycles camera distance.' },
+       { key: 'DpadUp', label: 'D-Pad Up / Phone', pad: 'D-Up', description: 'Opens phone / navigates up.' },
+       { key: 'DpadDown', label: 'D-Pad Down', pad: 'D-Down', description: 'Character wheel / radar zoom.' },
+       { key: 'DpadLeft', label: 'D-Pad Left', pad: 'D-Left', description: 'Left contextual action / radio.' },
+diff --git a/launcher/src/locales/zh-CN.ts b/launcher/src/locales/zh-CN.ts
+index ba5d4b2..e7ee4a8 100644
+--- a/launcher/src/locales/zh-CN.ts
++++ b/launcher/src/locales/zh-CN.ts
+@@ -420,7 +420,7 @@ export const zhCN: Readonly<Record<string, string>> = {
+   "Crouch / Horn / Gear": "蹲下 / 鸣笛 / 起落架",
+   "Crouch on foot, horn in cars, landing gear in aircraft.": "步行时蹲下，驾车时鸣笛，飞行时操作起落架。",
+   "Custom MFG-Unlocker DLL": "自定义 MFG-Unlocker DLL",
+-  "Cycles camera distance and first-person view.": "在不同镜头距离和第一人称视角之间切换。",
++  "Cycles camera distance.": "切换镜头距离。",
+   "D-Down": "方向键下",
+   "D-Left": "方向键左",
+   "D-Pad Down": "方向键下",
+@@ -638,7 +638,6 @@ export const zhCN: Readonly<Record<string, string>> = {
+   "Experimental. Off: no depth-of-field blur, everything stays in focus.": "实验功能。关闭后不使用景深模糊，画面始终清晰。",
+   "Experimental. Off: skips heat shimmer distortion while keeping sky and atmosphere intact.": "实验功能。关闭后跳过热浪扭曲效果，但保留天空和大气效果。",
+   "Experimental. Off: the corners of the picture are not darkened (the final pass runs a little slower).": "实验功能。关闭后画面角落不再变暗，但最终渲染稍慢。",
+-  "First-person view": "第一人称视角",
+   "Frame generator": "帧生成技术",
+   "Frame-rate cap": "帧率上限",
+   "Frames a second the title aims for: the frame interval it asks for and the least step of its game clock.": "游戏目标帧率，决定每帧间隔和游戏时钟的最小步长。",
+@@ -746,7 +745,6 @@ export const zhCN: Readonly<Record<string, string>> = {
+   "Subsurface scattering": "次表面散射",
+   "Sun screen-space shadows": "太阳屏幕空间阴影",
+   "Sun shadow quality": "太阳阴影质量",
+-  "Switches to the character's view on foot and while driving. F7 also toggles it. Game build 1.0.2.1 only.": "步行和驾驶时使用角色视角，也可按 F7 切换。仅支持游戏版本 1.0.2.1。",
+   "Sync interval": "垂直同步间隔",
+   "Temporal anti-aliasing": "时域抗锯齿",
+   "Tessellation": "曲面细分",

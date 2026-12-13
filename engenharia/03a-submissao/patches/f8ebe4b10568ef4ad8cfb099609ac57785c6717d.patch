@@ -1,0 +1,99 @@
+diff --git a/apps/larp/src/hooks.rs b/apps/larp/src/hooks.rs
+index 1dda46d..ac8c341 100644
+--- a/apps/larp/src/hooks.rs
++++ b/apps/larp/src/hooks.rs
+@@ -116,9 +116,9 @@ extern "system" fn fence_wait_detour(obj: *const c_void, expected: u64, desc: *c
+         }
+     }
+     loop {
+-        // SAFETY: `addr` is an aligned live fence qword and `observed` is a local u64.
+         #[cfg(feature = "s03a")]
+         let _park = larp_gpu::probe::work("s_park", addr, expected);
++        // SAFETY: `addr` is an aligned live fence qword and `observed` is a local u64.
+         let woken = unsafe {
+             larp_hle::wait_on_address(addr as *const c_void, (&raw const observed).cast(), 8, FENCE_WAIT_TIMEOUT_MS)
+         };
+diff --git a/crates/larp-gpu/src/list/thin.rs b/crates/larp-gpu/src/list/thin.rs
+index e4e4daf..bb07ef4 100644
+--- a/crates/larp-gpu/src/list/thin.rs
++++ b/crates/larp-gpu/src/list/thin.rs
+@@ -325,7 +325,9 @@ impl Front {
+             inner.chunks.push_back(words);
+             #[cfg(feature = "s03a")]
+             if self.finishing {
+-                crate::probe::event("s_front", 0, [recording.generation, crate::probe::parent(), recording.handed.load(Acquire),
++                let index = recording.handed.load(Acquire);
++                recording.final_chunk.store(index, Release);
++                crate::probe::event("s_front", 0, [recording.generation, crate::probe::parent(), index,
+                     inner.scheduled as u64, inner.chunks.len() as u64, self.creation]);
+             }
+             if !refs.is_empty() {
+@@ -508,6 +510,8 @@ pub(crate) struct Recording {
+     handed: AtomicU64,
+     #[cfg(feature = "s03a")]
+     generation: u64,
++    #[cfg(feature = "s03a")]
++    final_chunk: AtomicU64,
+     translated: AtomicU64,
+ }
+ 
+@@ -540,6 +544,8 @@ impl Recording {
+             handed: AtomicU64::new(0),
+             #[cfg(feature = "s03a")]
+             generation: crate::probe::id(),
++            #[cfg(feature = "s03a")]
++            final_chunk: AtomicU64::new(0),
+             translated: AtomicU64::new(0),
+         }
+     }
+@@ -609,7 +615,9 @@ impl Recording {
+     fn run(self: &Arc<Self>) {
+         let mut prev: Option<(Vec<u64>, bool)> = None;
+         #[cfg(feature = "s03a")]
+-        crate::probe::event("s_service", 0, [self.generation, self.translated.load(Acquire), 0, 0, 0, 0]);
++        if self.final_chunk.load(Acquire) != 0 {
++            crate::probe::event("s_service", 0, [self.generation, self.translated.load(Acquire), 0, 0, 0, 0]);
++        }
+         let mut back: This = std::ptr::null();
+         loop {
+             let (chunk, wake_done) = {
+diff --git a/crates/larp-gpu/src/probe.rs b/crates/larp-gpu/src/probe.rs
+index 88afe8e..31a0362 100644
+--- a/crates/larp-gpu/src/probe.rs
++++ b/crates/larp-gpu/src/probe.rs
+@@ -121,6 +121,7 @@ fn s03a_writer() {
+             std::thread::sleep(std::time::Duration::from_millis(3));
+         }
+     }
++    event("s_end", 0, [0; 6]);
+     timeline::flush();
+     samples.sort_unstable();
+     println!(
+diff --git a/crates/larp-gpu/src/residency.rs b/crates/larp-gpu/src/residency.rs
+index 79ad94b..661261a 100644
+--- a/crates/larp-gpu/src/residency.rs
++++ b/crates/larp-gpu/src/residency.rs
+@@ -152,9 +152,9 @@ pub(crate) unsafe fn execute(queue: &ID3D12CommandQueue, lists: &[Option<ID3D12C
+     #[cfg(feature = "s03a")]
+     let _at = crate::probe::now();
+     gate(queue);
+-    // SAFETY: the caller meets ExecuteCommandLists' requirements.
+     #[cfg(feature = "s03a")]
+     let _sent = crate::probe::now();
++    // SAFETY: the caller meets ExecuteCommandLists' requirements.
+     unsafe { queue.ExecuteCommandLists(lists) };
+     #[cfg(feature = "s03a")]
+     crate::probe::event("s_native", _sent, [queue.as_raw() as u64, lists.len() as u64, _at, 0, 0, 0]);
+diff --git a/crates/larp-gpu/src/timeline.rs b/crates/larp-gpu/src/timeline.rs
+index 60c1ea5..8902d64 100644
+--- a/crates/larp-gpu/src/timeline.rs
++++ b/crates/larp-gpu/src/timeline.rs
+@@ -246,7 +246,7 @@ pub(crate) fn submission(
+ pub(crate) fn flush() {
+     let Some(Some(tx)) = WRITER.get() else { return };
+     let (done, wait) = mpsc::channel();
+-    #[cfg(feature = "s03a")]
++    #[cfg(all(feature = "s03a", not(test)))]
+     event("s_end", 0, [DROPPED.load(Relaxed), 0, 0, 0, 0, 0]);
+     // Only shutdown may wait. A full producer queue must not lose the flush.
+     let mut msg = Message::Flush(done);

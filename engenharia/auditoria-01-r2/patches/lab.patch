@@ -1,0 +1,471 @@
+diff --git a/crates/larp-gpu/src/cardzones.rs b/crates/larp-gpu/src/cardzones.rs
+index 20297b9..a82a13e 100644
+--- a/crates/larp-gpu/src/cardzones.rs
++++ b/crates/larp-gpu/src/cardzones.rs
+@@ -150,6 +150,7 @@ static FRAMES: AtomicU64 = AtomicU64::new(0);
+ pub(crate) fn frame() {
+     if times() {
+         FRAMES.fetch_add(1, Ordering::Relaxed);
++        crate::feedprobe::frame();
+     }
+ }
+ 
+@@ -872,7 +873,7 @@ fn between(queue: usize, late: u64, hz:u64) -> Gaps {
+                     crate::timeline::emit_for("gap",s.sent.link,0,[s.list_id,queue as u64,not_sent,queued,u64::from(s.sent.behind),hz]);
+                 }
+                 if queue == crate::queues::GRAPHICS {
+-                    crate::feedprobe::gap(s.sent.submission, not_sent, hz, s.sent.clock <= s.start);
++                    crate::feedprobe::gap(s.list_id, s.sent.submission, not_sent, hz, s.sent.clock <= s.start);
+                 }
+                 gaps.unsent.add(cut - spans.reach);
+                 gaps.sent.add(s.start - cut);
+diff --git a/crates/larp-gpu/src/descriptor/host.rs b/crates/larp-gpu/src/descriptor/host.rs
+index d1f4a39..9be29f2 100644
+--- a/crates/larp-gpu/src/descriptor/host.rs
++++ b/crates/larp-gpu/src/descriptor/host.rs
+@@ -93,6 +93,7 @@ pub(crate) struct HostHeap {
+     /// Of those and of the slots that left the set: the ones written since
+     /// [`HostHeap::buffer_changes`] last took them.
+     changed: Mutex<slots::Changes>,
++    probe_heap: u64,
+     /// Diagnostics: per slot (the title's, then the dynamic ones), why the
+     /// placed texture view it was last made from reads nothing
+     /// (`crate::nullviews`; 0: it reads its texture, or is no such view).
+@@ -517,6 +518,7 @@ impl HostHeap {
+             shifts,
+             buffers: Mutex::new(slots::Members::new(count, indexed)),
+             changed: Mutex::new(slots::Changes::new(count, indexed)),
++            probe_heap: crate::feedprobe::new_heap(),
+             #[cfg(feature = "diagnostics")]
+             null_why: (0..if sampler { 0 } else { slots_end })
+                 .map(|_| std::sync::atomic::AtomicU8::new(0))
+@@ -1419,7 +1421,7 @@ impl HostHeap {
+         let (slots, marks) = changed.take();
+         drop(changed);
+         if crate::feedprobe::enabled() {
+-            crate::feedprobe::buffer_pass(marks, slots.len());
++            crate::feedprobe::buffer_pass(self.probe_heap, marks, &slots);
+         }
+         slots
+     }
+diff --git a/crates/larp-gpu/src/feedprobe.rs b/crates/larp-gpu/src/feedprobe.rs
+index 67ddf6e..4d7deef 100644
+--- a/crates/larp-gpu/src/feedprobe.rs
++++ b/crates/larp-gpu/src/feedprobe.rs
+@@ -113,11 +113,63 @@ fn split(s: Sample, gap: u64) -> [u64; 5] {
+         overlap(b.enter, ready, lo, hi),
+         overlap(ready, b.drained, lo, hi),
+         overlap(b.drained, hi, lo, hi),
+-        gap.min(s.after - s.before),
++        // The conservative interval also loses any prefix before the
++        // probe clock existed. Preserve that uncertainty in the total.
++        gap - hi.saturating_sub(lo),
+     ]
+ }
+-static SUM: [AtomicU64; 17] = [const { AtomicU64::new(0) }; 17];
+-pub(crate) fn gap(id: u64, ticks: u64, hz: u64, valid: bool) {
++// List identity and submission linkage are different dimensions. Keep both
++// for misses. A zero-list layer with a valid link has its own phase totals.
++#[derive(Default)]
++struct Totals {
++    linked: [[u64; 14]; 2],
++    missing: [u64; 2],
++    misses: [u64; 2],
++}
++impl Totals {
++    fn add(&mut self, list: u64, id: u64, s: Sample, us: u64, valid: bool) {
++        let i = usize::from(list != 0);
++        if !valid || id == 0 || s.id != id {
++            self.missing[i] += us;
++            self.misses[i] += 1;
++            return;
++        }
++        let b = s.batch;
++        let [pre, drain, tail, prep, error] = split(s, us);
++        // No close timestamp (or auto-close during Execute) is not evidence
++        // of an interval waiting for Execute after a producer close.
++        let (before, wait) = if b.closed != 0 && b.closed <= b.enter {
++            let wait = overlap(b.closed, b.enter, s.after.saturating_sub(us), s.before);
++            (pre.saturating_sub(wait), wait)
++        } else {
++            (0, 0)
++        };
++        for (dst, x) in self.linked[i].iter_mut().zip([
++            1,
++            pre,
++            drain,
++            tail,
++            prep,
++            error,
++            b.pending,
++            b.promoted,
++            b.stolen,
++            b.slept,
++            b.drained - b.enter,
++            before,
++            wait,
++            pre - before - wait,
++        ]) {
++            *dst += x;
++        }
++    }
++}
++static SUM: Mutex<Totals> = Mutex::new(Totals {
++    linked: [[0; 14]; 2],
++    missing: [0; 2],
++    misses: [0; 2],
++});
++pub(crate) fn gap(list: u64, id: u64, ticks: u64, hz: u64, valid: bool) {
+     if !enabled() || ticks == 0 || hz == 0 {
+         return;
+     }
+@@ -128,99 +180,169 @@ pub(crate) fn gap(id: u64, ticks: u64, hz: u64, valid: bool) {
+         .get(id as usize % CAP)
+         .copied()
+         .unwrap_or_default();
+-    if !valid || id == 0 || s.id != id {
+-        SUM[0].fetch_add(us, Relaxed);
+-        return;
+-    }
+-    let b = s.batch;
+-    let [pre, drain, tail, prep, error] = split(s, us);
+-    // Subsets of pre, never additional savings. No front means no attribution.
+-    if b.closed != 0 {
+-        let closed = b.closed.min(b.enter);
+-        let wait = overlap(closed, b.enter, s.after.saturating_sub(us), s.before);
+-        SUM[12].fetch_add(pre.saturating_sub(wait), Relaxed);
+-        SUM[14].fetch_add(wait, Relaxed);
+-    }
+-    for (v, n) in SUM[1..].iter().zip([
+-        1,
+-        pre,
+-        drain,
+-        tail,
+-        prep,
+-        error,
+-        b.pending,
+-        b.promoted,
+-        b.stolen,
+-        b.slept,
+-        b.drained - b.enter,
+-    ]) {
+-        v.fetch_add(n, Relaxed);
+-    }
++    SUM.lock()
++        .unwrap_or_else(|e| e.into_inner())
++        .add(list, id, s, us, valid);
+ }
++static MADE: [AtomicU64; 3] = [const { AtomicU64::new(0) }; 3];
+ pub(crate) fn made() {
+     thread_local! {static LOCAL:Cell<u8>=const{Cell::new(0)};}
+     let n = LOCAL.get().wrapping_add(1);
+     LOCAL.set(n);
+     if n == 0 {
+-        SUM[15].fetch_add(256, Relaxed);
++        MADE[0].fetch_add(256, Relaxed);
+     }
+ }
+ pub(crate) fn contention(start: Instant) {
+-    SUM[13].fetch_add(start.elapsed().as_nanos() as u64, Relaxed);
+-    SUM[16].fetch_add(1, Relaxed);
++    MADE[1].fetch_add(start.elapsed().as_nanos() as u64, Relaxed);
++    MADE[2].fetch_add(1, Relaxed);
+ }
+-static WRITTEN: AtomicU64 = AtomicU64::new(0);
+-static DISTINCT: AtomicU64 = AtomicU64::new(0);
+-pub(crate) fn buffer_pass(marks: u64, distinct: usize) {
+-    WRITTEN.fetch_add(marks, Relaxed);
+-    DISTINCT.fetch_add(distinct as u64, Relaxed);
++
++// Only diagnostic heaps receive process-local numbers. No addresses in logs.
++// Attribute changes to their drain, on either side of the present marker.
++#[derive(Default)]
++struct Heap {
++    id: u64,
++    open: [u64; 3],
++    marks: u64,
++    drains: u64,
++    distinct_sum: u64,
++    frame_sum: u64,
++    seen: std::collections::HashSet<u32>,
++}
++impl Heap {
++    fn pass(&mut self, marks: u64, slots: &[u32]) {
++        self.open[0] += marks;
++        self.open[1] += 1;
++        self.open[2] += slots.len() as u64;
++        self.seen.extend(slots);
++    }
++    fn frame(&mut self) {
++        let [marks, drains, distinct] = std::mem::take(&mut self.open);
++        self.marks += marks;
++        self.drains += drains;
++        self.distinct_sum += distinct;
++        self.frame_sum += self.seen.len() as u64;
++        self.seen.clear();
++    }
++}
++static HEAPS: Mutex<Vec<Heap>> = Mutex::new(Vec::new());
++static OMITTED: AtomicU64 = AtomicU64::new(0);
++pub(crate) fn new_heap() -> u64 {
++    static NEXT: AtomicU64 = AtomicU64::new(1);
++    if enabled() {
++        NEXT.fetch_add(1, Relaxed)
++    } else {
++        0
++    }
++}
++pub(crate) fn buffer_pass(id: u64, marks: u64, slots: &[u32]) {
++    let mut heaps = HEAPS.lock().unwrap_or_else(|e| e.into_inner());
++    if let Some(h) = heaps.iter_mut().find(|h| h.id == id) {
++        h.pass(marks, slots);
++    } else if heaps.len() < 32 {
++        let mut h = Heap {
++            id,
++            ..Default::default()
++        };
++        h.pass(marks, slots);
++        heaps.push(h);
++    } else {
++        OMITTED.fetch_add(1, Relaxed);
++    }
++}
++pub(crate) fn frame() {
++    if enabled() {
++        for h in HEAPS.lock().unwrap_or_else(|e| e.into_inner()).iter_mut() {
++            h.frame();
++        }
++    }
+ }
+ pub(crate) fn report(frames: f64) {
+     if !enabled() {
+         return;
+     }
+-    let [
+-        unknown,
+-        hits,
+-        pre,
+-        drain,
+-        tail,
+-        prep,
+-        error,
+-        pending,
+-        promoted,
+-        stolen,
+-        slept,
+-        thin,
+-        before_last_close,
+-        made_ns,
+-        closed_to_enter,
+-        attempts_approx,
+-        contended,
+-    ] = SUM.each_ref().map(|v| v.swap(0, Relaxed));
++    let t = std::mem::take(&mut *SUM.lock().unwrap_or_else(|e| e.into_inner()));
++    static BLOCK: AtomicU64 = AtomicU64::new(1);
++    let block = BLOCK.fetch_add(1, Relaxed);
++    for (i, class) in ["zero", "named"].into_iter().enumerate() {
++        let [
++            hits,
++            pre,
++            drain,
++            tail,
++            prep,
++            error,
++            pending,
++            promoted,
++            stolen,
++            slept,
++            thin,
++            before_last_close,
++            closed_to_enter,
++            unplaced,
++        ] = t.linked[i];
++        tracing::info!(
++            block,
++            class,
++            frames,
++            hits,
++            pre,
++            drain,
++            tail,
++            prep,
++            error,
++            pending,
++            promoted,
++            stolen,
++            slept,
++            thin,
++            before_last_close,
++            closed_to_enter,
++            unplaced,
++            missing_us = t.missing[i],
++            misses = t.misses[i],
++            "S01R2 gap"
++        );
++    }
++    // A pass can arrive between frame() and report(). Carry the open frame
++    // into the next block instead of counting it twice.
++    let mut rows = Vec::new();
++    {
++        let mut heaps = HEAPS.lock().unwrap_or_else(|e| e.into_inner());
++        heaps.retain_mut(|h| {
++            if h.drains != 0 || h.frame_sum != 0 {
++                rows.push((h.id, h.marks, h.drains, h.distinct_sum, h.frame_sum));
++            }
++            h.marks = 0;
++            h.drains = 0;
++            h.distinct_sum = 0;
++            h.frame_sum = 0;
++            h.open[1] != 0
++        });
++    }
++    let [attempts_approx, made_ns, contended] = MADE.each_ref().map(|x| x.swap(0, Relaxed));
+     tracing::info!(
+-        slot_marks = WRITTEN.swap(0, Relaxed),
+-        slot_distinct = DISTINCT.swap(0, Relaxed),
++        block,
+         frames,
+-        unknown,
+-        hits,
+-        pre,
+-        drain,
+-        tail,
+-        prep,
+-        error,
+-        pending,
+-        promoted,
+-        stolen,
+-        slept,
+-        thin,
+-        before_last_close,
+-        made_ns,
+-        closed_to_enter,
+         attempts_approx,
++        made_ns,
+         contended,
+-        "S01 graphics gap us; counts and wait totals conditional on gaps, descriptor ns global"
++        heaps = rows.len() as u64,
++        omitted = OMITTED.swap(0, Relaxed),
++        "S01R2 totals"
+     );
++    for (heap, marks, drains, distinct_sum, frame_sum) in rows {
++        tracing::info!(
++            block,
++            heap,
++            marks,
++            drains,
++            distinct_sum,
++            frame_sum,
++            "S01R2 heap"
++        );
++    }
+ }
+ #[cfg(test)]
+ mod tests {
+@@ -242,8 +364,9 @@ mod tests {
+         };
+         assert_eq!(split(s, 80), [17, 20, 10, 30, 3]);
+         assert_eq!(split(s, 2), [0, 0, 0, 0, 2]);
++        assert_eq!(split(s, 500), [100, 20, 10, 30, 340]);
+         for last in [0, 100, 119, 130] {
+-            for dt in 0..=120 {
++            for dt in 0..=500 {
+                 let x = split(
+                     Sample {
+                         batch: Batch { last, ..b },
+@@ -259,12 +382,66 @@ mod tests {
+             drained(0, 0, 1, 0, 0, 0);
+             sent(1, now());
+             sent(1 + CAP as u64, now());
+-            gap(1, 17, 1_000_000, true);
+-            assert_eq!(SUM[0].load(Relaxed), 17);
+-            gap(1 + CAP as u64, 23, 1_000_000, true);
+-            assert_eq!(SUM[1].load(Relaxed), 1);
++            gap(99, 1, 17, 1_000_000, true);
++            gap(0, 1 + CAP as u64, 23, 1_000_000, true);
++            gap(99, 1 + CAP as u64, 31, 1_000_000, true);
++            let t = std::mem::take(&mut *SUM.lock().unwrap());
++            assert_eq!(t.missing, [0, 17]);
++            assert_eq!(t.linked[0][1..6].iter().sum::<u64>(), 23);
++            assert_eq!(t.linked[1][1..6].iter().sum::<u64>(), 31);
+             finish();
+             assert!(CURRENT.get().is_none());
+         }
+     }
++    #[test]
++    fn s01_auxiliary_link_and_absence() {
++        let mut t = Totals::default();
++        let mut s = Sample {
++            id: 9,
++            batch: Batch {
++                enter: 100,
++                closed: 90,
++                last: 120,
++                drained: 130,
++                ..Default::default()
++            },
++            before: 160,
++            after: 163,
++        };
++        t.add(0, 9, s, 80, true);
++        t.add(12, 9, s, 80, true);
++        t.add(0, 9, s, 15, false);
++        t.add(12, 0, Sample::default(), 19, true);
++        t.add(12, 7, s, 5, true);
++        assert_eq!(t.missing, [15, 24]);
++        assert_eq!(t.misses, [1, 2]);
++        for row in t.linked {
++            assert_eq!(&row[..6], &[1, 17, 20, 10, 30, 3]);
++            assert_eq!(&row[11..], &[7, 10, 0]);
++        }
++        for closed in [0, 102] {
++            s.batch.closed = closed;
++            t.add(0, 9, s, 80, true);
++        }
++        assert_eq!(&t.linked[0][11..], &[7, 10, 34]);
++    }
++    #[test]
++    fn s01_heap_repeat_and_frame() {
++        let mut a = Heap::default();
++        a.pass(4, &[1, 2]);
++        a.pass(2, &[1, 3]);
++        a.pass(0, &[]);
++        a.frame();
++        assert_eq!(
++            (a.marks, a.drains, a.distinct_sum, a.frame_sum),
++            (6, 3, 4, 3)
++        );
++        a.pass(1, &[1]);
++        assert_eq!(
++            (a.marks, a.drains, a.distinct_sum, a.frame_sum),
++            (6, 3, 4, 3)
++        );
++        a.frame();
++        assert_eq!(a.frame_sum, 4);
++    }
+ }
+diff --git a/crates/larp-gpu/src/list/thin.rs b/crates/larp-gpu/src/list/thin.rs
+index 5961339..c555d5a 100644
+--- a/crates/larp-gpu/src/list/thin.rs
++++ b/crates/larp-gpu/src/list/thin.rs
+@@ -799,12 +799,19 @@ pub(crate) fn for_external(this: This) -> This {
+         return this;
+     }
+     let front = front(this);
++    let start = crate::timeline::now();
+     front.hand_over();
+     let Some(recording) = front.recording.clone() else {
+         return std::ptr::null();
+     };
++    let wait = crate::timeline::now();
+     recording.wait(false);
+-    recording.back()
++    let back = recording.back();
++    if start != 0 {
++        // The wait includes translation by this thread when it wins a claim.
++        crate::timeline::event("thin_external", start, [back as u64, wait, 0, 0, 0, 0]);
++    }
++    back
+ }
+ 
+ /// The list a submission of `this` will name in its place ([`submitted`]):

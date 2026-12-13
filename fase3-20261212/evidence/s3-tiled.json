@@ -1,0 +1,606 @@
+{
+  "name": "s3-tiled",
+  "start": 1797077812.466668,
+  "world_s": 122.74281716346741,
+  "sample_s": 147.08803415298462,
+  "actions": [
+    "0 ok=True",
+    "1 ok=True",
+    "2 ok=True",
+    "3 ok=True"
+  ],
+  "exit": {
+    "start": "2026-12-12T09:16:52.237670-03:00",
+    "end": "2026-12-12T09:20:23.090728-03:00",
+    "exit": 1,
+    "reason": "close",
+    "free_min": 14216392704,
+    "before": [
+      "4016e878529fe92d28f9919c1d0862341db22e8762ba8a6d15c74168e9345917",
+      "ba2a5a7cd871f9a03d5c12c190b375501af7eacf5d9568021beb6cf6f83098d9"
+    ],
+    "after": [
+      "4016e878529fe92d28f9919c1d0862341db22e8762ba8a6d15c74168e9345917",
+      "ba2a5a7cd871f9a03d5c12c190b375501af7eacf5d9568021beb6cf6f83098d9"
+    ]
+  },
+  "errors": [
+    [
+      3450,
+      "2026-12-12T12:20:20.931374Z ERROR larp_gpu::host: present: game window handle is no longer valid; exiting hwnd=HWND(0x8606f0)"
+    ]
+  ],
+  "clock": [
+    "2026-12-12T12:17:01.126655Z  INFO larp_gpu::frame: frame interval: asked by the title interval=33.333ms asked_us=33333 clock_us=33333 profile=30 frame=0",
+    "2026-12-12T12:17:01.435310Z  INFO larp_gpu::frame: frame interval: asked by the title interval=33.333ms asked_us=33333 clock_us=33333 profile=30 frame=1",
+    "2026-12-12T12:17:01.752503Z  INFO larp_gpu::frame: frame interval: asked by the title interval=33.333ms asked_us=33333 clock_us=33333 profile=30 frame=2",
+    "2026-12-12T12:17:03.988505Z  INFO larp_gpu::frame: frame interval: asked by the title interval=33.333ms asked_us=33333 clock_us=33333 profile=30 frame=64",
+    "2026-12-12T12:17:04.023874Z  INFO larp_gpu::frame: frame interval: asked by the title interval=33.333ms asked_us=33333 clock_us=33333 profile=30 frame=65"
+  ],
+  "creates": 2470,
+  "complete": true,
+  "world": {
+    "frames": 2039,
+    "seconds": 83.91618,
+    "fps": 24.298055512059772,
+    "p50": 39.358,
+    "p95": 54.254,
+    "p99": 64.012,
+    "worst": 581.37,
+    "gt100": 3,
+    "gt500": 1,
+    "gt1000": 0,
+    "pso50_s": 0.562999963760376,
+    "pso_longest": 0.562999963760376,
+    "memory": [
+      [
+        6152,
+        6920,
+        1082
+      ],
+      [
+        6465,
+        7040,
+        1097
+      ],
+      [
+        6492,
+        7040,
+        1100
+      ],
+      [
+        6503,
+        7040,
+        1107
+      ],
+      [
+        6537,
+        7040,
+        1109
+      ],
+      [
+        6629,
+        7037,
+        1109
+      ],
+      [
+        6625,
+        7040,
+        1110
+      ],
+      [
+        6655,
+        7040,
+        1110
+      ],
+      [
+        6691,
+        7040,
+        1110
+      ]
+    ],
+    "blocks": [
+      [
+        11.5,
+        10123,
+        0,
+        0
+      ],
+      [
+        11.0,
+        9053,
+        0,
+        0
+      ],
+      [
+        10.9,
+        5929,
+        0,
+        0
+      ],
+      [
+        9.1,
+        6307,
+        0,
+        0
+      ],
+      [
+        9.5,
+        6346,
+        0,
+        0
+      ],
+      [
+        9.1,
+        6364,
+        0,
+        0
+      ],
+      [
+        9.0,
+        6342,
+        0,
+        0
+      ],
+      [
+        9.2,
+        6415,
+        0,
+        0
+      ],
+      [
+        12.4,
+        7825,
+        0,
+        0
+      ],
+      [
+        12.4,
+        8014,
+        0,
+        0
+      ],
+      [
+        10.8,
+        2934,
+        0,
+        0
+      ],
+      [
+        13.9,
+        11363,
+        0,
+        0
+      ],
+      [
+        12.1,
+        9621,
+        0,
+        0
+      ],
+      [
+        10.8,
+        9088,
+        0,
+        0
+      ],
+      [
+        12.3,
+        9134,
+        0,
+        0
+      ],
+      [
+        12.7,
+        9173,
+        0,
+        0
+      ],
+      [
+        12.5,
+        8846,
+        0,
+        0
+      ]
+    ],
+    "zones": [
+      [
+        17.65,
+        47.585
+      ],
+      [
+        25.6,
+        11.505
+      ],
+      [
+        13.52,
+        22.841
+      ],
+      [
+        23.31,
+        9.649
+      ],
+      [
+        23.3,
+        10.166
+      ],
+      [
+        23.29,
+        9.717
+      ],
+      [
+        23.34,
+        9.37
+      ],
+      [
+        23.28,
+        13.835
+      ],
+      [
+        22.33,
+        13.664
+      ],
+      [
+        25.5,
+        15.662
+      ],
+      [
+        26.35,
+        16.883
+      ],
+      [
+        29.14,
+        16.991
+      ],
+      [
+        30.53,
+        15.252
+      ],
+      [
+        28.03,
+        14.158
+      ],
+      [
+        29.06,
+        14.322
+      ],
+      [
+        29.16,
+        13.996
+      ],
+      [
+        29.02,
+        14.419
+      ]
+    ],
+    "local_peak": [
+      6691,
+      7040,
+      1110
+    ],
+    "over": 0,
+    "local_median": 6537,
+    "shared_peak": 1110,
+    "draws": 8014,
+    "prepare": 11.0,
+    "drops": 0,
+    "graphics": 25.5,
+    "notSent": 14.158,
+    "nlogged": 1,
+    "slow100": 1,
+    "rejected": 0,
+    "psowaits2": 2,
+    "worst_create": [
+      {
+        "key": "520a137c5bb5f9167eedfa1b51173954",
+        "base": "ce1a8b3824e2c064936e2f6c84c32c6e",
+        "quad": "true",
+        "compute": "false",
+        "ahead": "false",
+        "us": "562910",
+        "cached_us": "0",
+        "cold_us": "506180",
+        "rejected": "0",
+        "ready": "true",
+        "frame": "4335"
+      }
+    ],
+    "samples": 9
+  },
+  "sample": {
+    "frames": 1431,
+    "seconds": 60.906363,
+    "fps": 23.495082114819432,
+    "p50": 41.97,
+    "p95": 55.218,
+    "p99": 63.361,
+    "worst": 581.37,
+    "gt100": 1,
+    "gt500": 1,
+    "gt1000": 0,
+    "pso50_s": 0.562999963760376,
+    "pso_longest": 0.562999963760376,
+    "memory": [
+      [
+        6503,
+        7040,
+        1107
+      ],
+      [
+        6537,
+        7040,
+        1109
+      ],
+      [
+        6629,
+        7037,
+        1109
+      ],
+      [
+        6625,
+        7040,
+        1110
+      ],
+      [
+        6655,
+        7040,
+        1110
+      ],
+      [
+        6691,
+        7040,
+        1110
+      ]
+    ],
+    "blocks": [
+      [
+        9.1,
+        6364,
+        0,
+        0
+      ],
+      [
+        9.0,
+        6342,
+        0,
+        0
+      ],
+      [
+        9.2,
+        6415,
+        0,
+        0
+      ],
+      [
+        12.4,
+        7825,
+        0,
+        0
+      ],
+      [
+        12.4,
+        8014,
+        0,
+        0
+      ],
+      [
+        10.8,
+        2934,
+        0,
+        0
+      ],
+      [
+        13.9,
+        11363,
+        0,
+        0
+      ],
+      [
+        12.1,
+        9621,
+        0,
+        0
+      ],
+      [
+        10.8,
+        9088,
+        0,
+        0
+      ],
+      [
+        12.3,
+        9134,
+        0,
+        0
+      ],
+      [
+        12.7,
+        9173,
+        0,
+        0
+      ],
+      [
+        12.5,
+        8846,
+        0,
+        0
+      ]
+    ],
+    "zones": [
+      [
+        23.29,
+        9.717
+      ],
+      [
+        23.34,
+        9.37
+      ],
+      [
+        23.28,
+        13.835
+      ],
+      [
+        22.33,
+        13.664
+      ],
+      [
+        25.5,
+        15.662
+      ],
+      [
+        26.35,
+        16.883
+      ],
+      [
+        29.14,
+        16.991
+      ],
+      [
+        30.53,
+        15.252
+      ],
+      [
+        28.03,
+        14.158
+      ],
+      [
+        29.06,
+        14.322
+      ],
+      [
+        29.16,
+        13.996
+      ],
+      [
+        29.02,
+        14.419
+      ]
+    ],
+    "local_peak": [
+      6691,
+      7040,
+      1110
+    ],
+    "over": 0,
+    "local_median": 6627.0,
+    "shared_peak": 1110,
+    "draws": 8430.0,
+    "prepare": 12.2,
+    "drops": 0,
+    "graphics": 27.19,
+    "notSent": 14.239999999999998,
+    "nlogged": 1,
+    "slow100": 1,
+    "rejected": 0,
+    "psowaits2": 2,
+    "worst_create": [
+      {
+        "key": "520a137c5bb5f9167eedfa1b51173954",
+        "base": "ce1a8b3824e2c064936e2f6c84c32c6e",
+        "quad": "true",
+        "compute": "false",
+        "ahead": "false",
+        "us": "562910",
+        "cached_us": "0",
+        "cold_us": "506180",
+        "rejected": "0",
+        "ready": "true",
+        "frame": "4335"
+      }
+    ],
+    "samples": 6
+  },
+  "startup": {
+    "nlogged": 2469,
+    "slow100": 1330,
+    "rejected": 0,
+    "psowaits2": 4,
+    "worst_create": [
+      {
+        "key": "d105fbec7ce692f232b04bea26c13b6d",
+        "base": "d105fbec7ce692f232b04bea26c13b6d",
+        "quad": "false",
+        "compute": "false",
+        "ahead": "true",
+        "us": "3364170",
+        "cached_us": "3359398",
+        "cold_us": "0",
+        "rejected": "0",
+        "ready": "true",
+        "frame": "1831"
+      },
+      {
+        "key": "c15fe822dcee83d778bb8b4fb95b2a20",
+        "base": "c15fe822dcee83d778bb8b4fb95b2a20",
+        "quad": "false",
+        "compute": "true",
+        "ahead": "true",
+        "us": "2503349",
+        "cached_us": "2495997",
+        "cold_us": "0",
+        "rejected": "0",
+        "ready": "true",
+        "frame": "370"
+      },
+      {
+        "key": "99633bfddbdb44b1db27b9606c7c8150",
+        "base": "99633bfddbdb44b1db27b9606c7c8150",
+        "quad": "false",
+        "compute": "true",
+        "ahead": "true",
+        "us": "2497655",
+        "cached_us": "2490965",
+        "cold_us": "0",
+        "rejected": "0",
+        "ready": "true",
+        "frame": "370"
+      }
+    ]
+  },
+  "initial": {
+    "nlogged": 0,
+    "slow100": 0,
+    "rejected": 0,
+    "psowaits2": 0,
+    "worst_create": []
+  },
+  "status": [
+    "2026-12-12T12:17:02.650531Z  INFO larp_gpu::pipeline::make::resident: Sant-VI 3: resident work issued before menu release listed=83515 matched=3743 missing=0 compute=2682 graphics=2284 quad=322 ms=1112",
+    "2026-12-12T12:18:14.859999Z  INFO larp_gpu::pipeline::make: pipelines: every queued one is made, the title gets its input made=5292 skipped_with_blob=0 manifest_skipped=0 kept_compute=2682 kept_preloaded=2609 preload_ram_skipped=0"
+  ],
+  "ready": 82.3933310508728,
+  "details": [
+    "2026-12-12T12:17:00.803945Z  INFO larp_gpu::host: host device: wave lanes min=32 max=32",
+    "2026-12-12T12:17:00.886101Z  INFO larp_gpu::host: host device: D3D12 device made",
+    "2026-12-12T12:17:01.126655Z  INFO larp_gpu::frame: frame interval: asked by the title interval=33.333ms asked_us=33333 clock_us=33333 profile=30 frame=0",
+    "2026-12-12T12:17:01.178188Z  INFO larp_gpu::host: host device: mesh shaders supported=true",
+    "2026-12-12T12:17:01.435310Z  INFO larp_gpu::frame: frame interval: asked by the title interval=33.333ms asked_us=33333 clock_us=33333 profile=30 frame=1",
+    "2026-12-12T12:17:01.752503Z  INFO larp_gpu::frame: frame interval: asked by the title interval=33.333ms asked_us=33333 clock_us=33333 profile=30 frame=2",
+    "2026-12-12T12:17:01.760099Z  INFO larp_gpu::host: host device: depth bounds test supported=true",
+    "2026-12-12T12:17:03.988505Z  INFO larp_gpu::frame: frame interval: asked by the title interval=33.333ms asked_us=33333 clock_us=33333 profile=30 frame=64",
+    "2026-12-12T12:17:04.023874Z  INFO larp_gpu::frame: frame interval: asked by the title interval=33.333ms asked_us=33333 clock_us=33333 profile=30 frame=65",
+    "2026-12-12T12:17:05.813617Z  INFO larp_gpu::sparse: tiled resources on the host device: ray tracing's structure memory and positions' pool are reserved buffers, mapped where they are used; the buffers of streamed geometry too from tier 2 tier=4",
+    "2026-12-12T12:17:08.668116Z  INFO larp_gpu::poolheap: alias pool: heaps at HIGH residency priority (LARP_RESIDENCY_ALIAS_POOL) on=true",
+    "2026-12-12T12:17:08.668256Z  INFO larp_gpu::poolheap: alias pool: 0x2700000000+0x7a500000 laid out on the host: 639 members of 639 with pages under them, 1985 MB with memory of its own each, 388 MB in 1 heap(s) of tiles (the title's pages: 341 MB), members overlapping only where the title has them share a page",
+    "2026-12-12T12:17:12.825489Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 988: alias pool, shared 388, texture objects 175, fed graphics heap 174, streamed textures 122 (kept mip textures 0), bind scratch, tables 16, geometry pieces 4, title memory copies 1, ray tracing 0; free in the layer's heaps there 105 (of it in the streamed textures' heaps 45); in the PC's memory 412: upload, staging 192, diagnostics 78, read-backs 14, ray tracing 0; free in the layer's heaps there 127; the system's count: the card's own memory in use 1378 of a budget of 7123, the PC's shared with the card in use 469 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 390; the title's write-combined heap: 1103 of 3840 handed out, its largest allocation 229, committed for it 1112 (at most 1155), 0 pages committed for an access outside an allocation, 0 commits refused, 17.9 commits (0.026 ms) and 0.0 decommits (0.001 ms) a frame; the card's budget: target 6677 of a budget of 7123, the use under it by 5298; by class: cache 105, placeable 18, the title's streaming 126, required 1129 (what no pool names is with the required); the streamed textures' heaps: 10 blocks (168 MB pooled, 122 MB of them taken), 0 MB in heaps of one texture; compacted since the start: 0 textures moved (0 MB), 0 kept ones dropped from sparse heaps, 0 moves with no room; since the last line: 0 of 28 looks over the target, 0 kept textures dropped for it (0 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 469 streamed textures placed 186 on 4 KiB, 9 MB less than at 64 KiB",
+    "2026-12-12T12:17:23.025264Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 988: alias pool, shared 388, texture objects 175, fed graphics heap 174, streamed textures 122 (kept mip textures 0), bind scratch, tables 16, geometry pieces 4, title memory copies 1, ray tracing 0; free in the layer's heaps there 105 (of it in the streamed textures' heaps 45); in the PC's memory 412: upload, staging 192, diagnostics 78, read-backs 14, ray tracing 0; free in the layer's heaps there 127; the system's count: the card's own memory in use 1378 of a budget of 7123, the PC's shared with the card in use 469 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 390; the title's write-combined heap: 1103 of 3840 handed out, its largest allocation 229, committed for it 1112 (at most 1155), 0 pages committed for an access outside an allocation, 0 commits refused, 0.0 commits (0.000 ms) and 0.0 decommits (0.000 ms) a frame; the card's budget: target 6677 of a budget of 7123, the use under it by 5298; by class: cache 105, placeable 18, the title's streaming 126, required 1129 (what no pool names is with the required); the streamed textures' heaps: 10 blocks (168 MB pooled, 122 MB of them taken), 0 MB in heaps of one texture; compacted since the start: 0 textures moved (0 MB), 0 kept ones dropped from sparse heaps, 0 moves with no room; since the last line: 0 of 11 looks over the target, 0 kept textures dropped for it (0 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 0 streamed textures placed 0 on 4 KiB, 0 MB less than at 64 KiB",
+    "2026-12-12T12:17:33.158474Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 988: alias pool, shared 388, texture objects 175, fed graphics heap 174, streamed textures 122 (kept mip textures 0), bind scratch, tables 16, geometry pieces 4, title memory copies 1, ray tracing 0; free in the layer's heaps there 105 (of it in the streamed textures' heaps 45); in the PC's memory 412: upload, staging 192, diagnostics 78, read-backs 14, ray tracing 0; free in the layer's heaps there 127; the system's count: the card's own memory in use 1378 of a budget of 7123, the PC's shared with the card in use 469 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 390; the title's write-combined heap: 1103 of 3840 handed out, its largest allocation 229, committed for it 1112 (at most 1155), 0 pages committed for an access outside an allocation, 0 commits refused, 0.0 commits (0.000 ms) and 0.0 decommits (0.000 ms) a frame; the card's budget: target 6677 of a budget of 7123, the use under it by 5298; by class: cache 105, placeable 18, the title's streaming 126, required 1129 (what no pool names is with the required); the streamed textures' heaps: 10 blocks (168 MB pooled, 122 MB of them taken), 0 MB in heaps of one texture; compacted since the start: 0 textures moved (0 MB), 0 kept ones dropped from sparse heaps, 0 moves with no room; since the last line: 0 of 11 looks over the target, 0 kept textures dropped for it (0 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 0 streamed textures placed 0 on 4 KiB, 0 MB less than at 64 KiB",
+    "2026-12-12T12:17:43.358138Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 988: alias pool, shared 388, texture objects 175, fed graphics heap 174, streamed textures 122 (kept mip textures 0), bind scratch, tables 16, geometry pieces 4, title memory copies 1, ray tracing 0; free in the layer's heaps there 105 (of it in the streamed textures' heaps 45); in the PC's memory 412: upload, staging 192, diagnostics 78, read-backs 14, ray tracing 0; free in the layer's heaps there 127; the system's count: the card's own memory in use 1378 of a budget of 7123, the PC's shared with the card in use 469 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 390; the title's write-combined heap: 1103 of 3840 handed out, its largest allocation 229, committed for it 1112 (at most 1155), 0 pages committed for an access outside an allocation, 0 commits refused, 0.0 commits (0.000 ms) and 0.0 decommits (0.000 ms) a frame; the card's budget: target 6677 of a budget of 7123, the use under it by 5298; by class: cache 105, placeable 18, the title's streaming 126, required 1129 (what no pool names is with the required); the streamed textures' heaps: 10 blocks (168 MB pooled, 122 MB of them taken), 0 MB in heaps of one texture; compacted since the start: 0 textures moved (0 MB), 0 kept ones dropped from sparse heaps, 0 moves with no room; since the last line: 0 of 11 looks over the target, 0 kept textures dropped for it (0 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 0 streamed textures placed 0 on 4 KiB, 0 MB less than at 64 KiB",
+    "2026-12-12T12:17:53.524673Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 988: alias pool, shared 388, texture objects 175, fed graphics heap 174, streamed textures 122 (kept mip textures 0), bind scratch, tables 16, geometry pieces 4, title memory copies 1, ray tracing 0; free in the layer's heaps there 105 (of it in the streamed textures' heaps 45); in the PC's memory 412: upload, staging 192, diagnostics 78, read-backs 14, ray tracing 0; free in the layer's heaps there 127; the system's count: the card's own memory in use 1378 of a budget of 7123, the PC's shared with the card in use 469 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 390; the title's write-combined heap: 1103 of 3840 handed out, its largest allocation 229, committed for it 1112 (at most 1155), 0 pages committed for an access outside an allocation, 0 commits refused, 0.0 commits (0.000 ms) and 0.0 decommits (0.000 ms) a frame; the card's budget: target 6677 of a budget of 7123, the use under it by 5298; by class: cache 105, placeable 18, the title's streaming 126, required 1129 (what no pool names is with the required); the streamed textures' heaps: 10 blocks (168 MB pooled, 122 MB of them taken), 0 MB in heaps of one texture; compacted since the start: 0 textures moved (0 MB), 0 kept ones dropped from sparse heaps, 0 moves with no room; since the last line: 0 of 11 looks over the target, 0 kept textures dropped for it (0 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 0 streamed textures placed 0 on 4 KiB, 0 MB less than at 64 KiB",
+    "2026-12-12T12:18:03.624818Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 988: alias pool, shared 388, texture objects 175, fed graphics heap 174, streamed textures 122 (kept mip textures 0), bind scratch, tables 16, geometry pieces 4, title memory copies 1, ray tracing 0; free in the layer's heaps there 105 (of it in the streamed textures' heaps 45); in the PC's memory 412: upload, staging 192, diagnostics 78, read-backs 14, ray tracing 0; free in the layer's heaps there 127; the system's count: the card's own memory in use 1378 of a budget of 7123, the PC's shared with the card in use 469 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 390; the title's write-combined heap: 1103 of 3840 handed out, its largest allocation 229, committed for it 1112 (at most 1155), 0 pages committed for an access outside an allocation, 0 commits refused, 0.0 commits (0.000 ms) and 0.0 decommits (0.000 ms) a frame; the card's budget: target 6677 of a budget of 7123, the use under it by 5298; by class: cache 105, placeable 18, the title's streaming 126, required 1129 (what no pool names is with the required); the streamed textures' heaps: 10 blocks (168 MB pooled, 122 MB of them taken), 0 MB in heaps of one texture; compacted since the start: 0 textures moved (0 MB), 0 kept ones dropped from sparse heaps, 0 moves with no room; since the last line: 0 of 11 looks over the target, 0 kept textures dropped for it (0 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 0 streamed textures placed 0 on 4 KiB, 0 MB less than at 64 KiB",
+    "2026-12-12T12:18:13.857442Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 988: alias pool, shared 388, texture objects 175, fed graphics heap 174, streamed textures 122 (kept mip textures 0), bind scratch, tables 16, geometry pieces 4, title memory copies 1, ray tracing 0; free in the layer's heaps there 105 (of it in the streamed textures' heaps 45); in the PC's memory 412: upload, staging 192, diagnostics 78, read-backs 14, ray tracing 0; free in the layer's heaps there 127; the system's count: the card's own memory in use 1378 of a budget of 7123, the PC's shared with the card in use 469 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 390; the title's write-combined heap: 1103 of 3840 handed out, its largest allocation 229, committed for it 1112 (at most 1155), 0 pages committed for an access outside an allocation, 0 commits refused, 0.0 commits (0.000 ms) and 0.0 decommits (0.000 ms) a frame; the card's budget: target 6677 of a budget of 7123, the use under it by 5298; by class: cache 105, placeable 18, the title's streaming 126, required 1129 (what no pool names is with the required); the streamed textures' heaps: 10 blocks (168 MB pooled, 122 MB of them taken), 0 MB in heaps of one texture; compacted since the start: 0 textures moved (0 MB), 0 kept ones dropped from sparse heaps, 0 moves with no room; since the last line: 0 of 12 looks over the target, 0 kept textures dropped for it (0 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 0 streamed textures placed 0 on 4 KiB, 0 MB less than at 64 KiB",
+    "2026-12-12T12:18:24.090536Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 1088: alias pool, shared 388, texture objects 243, fed graphics heap 174, streamed textures 159 (kept mip textures 0), title memory copies 17, bind scratch, tables 16, geometry pieces 4, ray tracing 0; free in the layer's heaps there 84 (of it in the streamed textures' heaps 24); in the PC's memory 476: upload, staging 192, diagnostics 78, read-backs 14, ray tracing 0; free in the layer's heaps there 191; the system's count: the card's own memory in use 1478 of a budget of 7123, the PC's shared with the card in use 533 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 390; the title's write-combined heap: 1111 of 3840 handed out, its largest allocation 229, committed for it 1120 (at most 1155), 0 pages committed for an access outside an allocation, 0 commits refused, 0.6 commits (0.001 ms) and 0.0 decommits (0.000 ms) a frame; the card's budget: target 6677 of a budget of 7123, the use under it by 5198; by class: cache 84, placeable 34, the title's streaming 163, required 1196 (what no pool names is with the required); the streamed textures' heaps: 11 blocks (184 MB pooled, 159 MB of them taken), 0 MB in heaps of one texture; compacted since the start: 0 textures moved (0 MB), 0 kept ones dropped from sparse heaps, 0 moves with no room; since the last line: 0 of 16 looks over the target, 0 kept textures dropped for it (0 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 71 streamed textures placed 60 on 4 KiB, 3 MB less than at 64 KiB",
+    "2026-12-12T12:18:34.290408Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 1144: alias pool, shared 388, texture objects 243, streamed textures 205 (kept mip textures 0), fed graphics heap 174, title memory copies 17, bind scratch, tables 16, geometry pieces 8, ray tracing 0; free in the layer's heaps there 90 (of it in the streamed textures' heaps 34); in the PC's memory 476: upload, staging 192, diagnostics 78, read-backs 14, ray tracing 0; free in the layer's heaps there 191; the system's count: the card's own memory in use 1534 of a budget of 7123, the PC's shared with the card in use 533 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 390; the title's write-combined heap: 1111 of 3840 handed out, its largest allocation 229, committed for it 1121 (at most 1155), 0 pages committed for an access outside an allocation, 0 commits refused, 0.7 commits (0.001 ms) and 0.0 decommits (0.000 ms) a frame; the card's budget: target 6677 of a budget of 7123, the use under it by 5142; by class: cache 90, placeable 34, the title's streaming 213, required 1196 (what no pool names is with the required); the streamed textures' heaps: 18 blocks (240 MB pooled, 205 MB of them taken), 0 MB in heaps of one texture; compacted since the start: 0 textures moved (0 MB), 0 kept ones dropped from sparse heaps, 0 moves with no room; since the last line: 0 of 111 looks over the target, 0 kept textures dropped for it (0 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 15160 streamed textures placed 15152 on 4 KiB, 885 MB less than at 64 KiB",
+    "2026-12-12T12:18:44.457029Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 1144: alias pool, shared 388, streamed textures 218 (kept mip textures 0), texture objects 180, fed graphics heap 174, title memory copies 24, bind scratch, tables 16, geometry pieces 12, ray tracing 0; free in the layer's heaps there 129 (of it in the streamed textures' heaps 77); in the PC's memory 540: upload, staging 224, diagnostics 78, read-backs 14, ray tracing 0; free in the layer's heaps there 223; the system's count: the card's own memory in use 1535 of a budget of 7123, the PC's shared with the card in use 597 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 391; the title's write-combined heap: 1121 of 3840 handed out, its largest allocation 229, committed for it 1130 (at most 1155), 0 pages committed for an access outside an allocation, 0 commits refused, 0.1 commits (0.000 ms) and 0.1 decommits (0.000 ms) a frame; the card's budget: target 6677 of a budget of 7123, the use under it by 5141; by class: cache 130, placeable 41, the title's streaming 229, required 1134 (what no pool names is with the required); the streamed textures' heaps: 21 blocks (296 MB pooled, 218 MB of them taken), 0 MB in heaps of one texture; compacted since the start: 0 textures moved (0 MB), 0 kept ones dropped from sparse heaps, 0 moves with no room; since the last line: 0 of 305 looks over the target, 0 kept textures dropped for it (0 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 1543 streamed textures placed 1487 on 4 KiB, 83 MB less than at 64 KiB",
+    "2026-12-12T12:18:54.874544Z  INFO larp_gpu::dlss: DLSS: feature made render=1280x720 output=1920x1080 perf_quality=2 preset=\"K\" flags=0x4b ray_reconstruction=false",
+    "2026-12-12T12:18:56.557612Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 5455: streamed textures 1323 (kept mip textures 277), geometry pieces 1252, texture objects 1070, title memory copies 736, alias pool, shared 388, ray tracing 198, fed graphics heap 174, bind scratch, tables 63, sharpening 16; free in the layer's heaps there 231 (of it in the streamed textures' heaps 124); in the PC's memory 867: upload, staging 496, diagnostics 84, read-backs 15, ray tracing 1, bind scratch, tables 0; free in the layer's heaps there 268; the system's count: the card's own memory in use 6152 of a budget of 6920, the PC's shared with the card in use 1082 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 696; the title's write-combined heap: 1146 of 3840 handed out, its largest allocation 229, committed for it 1159 (at most 1159), 0 pages committed for an access outside an allocation, 0 commits refused, 5.5 commits (0.010 ms) and 0.3 decommits (0.002 ms) a frame; the card's budget: target 6487 of a budget of 6920, the use under it by 335; by class: cache 509, placeable 800, the title's streaming 2297, required 2545 (what no pool names is with the required); the streamed textures' heaps: 116 blocks (1448 MB pooled, 1323 MB of them taken), 0 MB in heaps of one texture; compacted since the start: 0 textures moved (0 MB), 0 kept ones dropped from sparse heaps, 0 moves with no room; since the last line: 0 of 306 looks over the target, 5871 kept textures dropped for it (293 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 41008 streamed textures placed 39172 on 4 KiB, 1994 MB less than at 64 KiB",
+    "2026-12-12T12:19:07.097743Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 5707: geometry pieces 1240, streamed textures 1172 (kept mip textures 67), texture objects 1077, title memory copies 730, ray tracing 431, alias pool, shared 388, fed graphics heap 174, bind scratch, tables 110, sharpening 16; free in the layer's heaps there 366 (of it in the streamed textures' heaps 267); in the PC's memory 915: upload, staging 427, diagnostics 98, read-backs 27, bind scratch, tables 24, ray tracing 1; free in the layer's heaps there 335; the system's count: the card's own memory in use 6465 of a budget of 7040, the PC's shared with the card in use 1097 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 758; the title's write-combined heap: 1146 of 3840 handed out, its largest allocation 229, committed for it 1159 (at most 1159), 0 pages committed for an access outside an allocation, 0 commits refused, 3.8 commits (0.037 ms) and 2.4 decommits (0.041 ms) a frame; the card's budget: target 6600 of a budget of 7040, the use under it by 134; by class: cache 433, placeable 840, the title's streaming 2344, required 2847 (what no pool names is with the required); the streamed textures' heaps: 116 blocks (1440 MB pooled, 1172 MB of them taken), 0 MB in heaps of one texture; compacted since the start: 0 textures moved (0 MB), 0 kept ones dropped from sparse heaps, 0 moves with no room; since the last line: 6 of 263 looks over the target, 12122 kept textures dropped for it (1075 MB), 3 textures placed in a heap made past it, 0 given a heap of their own; of 9199 streamed textures placed 8015 on 4 KiB, 394 MB less than at 64 KiB",
+    "2026-12-12T12:19:17.297341Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 5730: geometry pieces 1204, streamed textures 1104 (kept mip textures 98), texture objects 1075, title memory copies 728, ray tracing 398, alias pool, shared 388, fed graphics heap 174, bind scratch, tables 116, sharpening 16; free in the layer's heaps there 524 (of it in the streamed textures' heaps 335); in the PC's memory 927: upload, staging 427, diagnostics 100, read-backs 36, bind scratch, tables 27, ray tracing 2; free in the layer's heaps there 333; the system's count: the card's own memory in use 6492 of a budget of 7040, the PC's shared with the card in use 1100 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 762; the title's write-combined heap: 1146 of 3840 handed out, its largest allocation 229, committed for it 1159 (at most 1159), 0 pages committed for an access outside an allocation, 0 commits refused, 2.3 commits (0.097 ms) and 2.2 decommits (0.037 ms) a frame; the card's budget: target 6600 of a budget of 7040, the use under it by 107; by class: cache 623, placeable 844, the title's streaming 2209, required 2815 (what no pool names is with the required); the streamed textures' heaps: 116 blocks (1440 MB pooled, 1104 MB of them taken), 0 MB in heaps of one texture; compacted since the start: 0 textures moved (0 MB), 0 kept ones dropped from sparse heaps, 0 moves with no room; since the last line: 0 of 287 looks over the target, 4462 kept textures dropped for it (188 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 1527 streamed textures placed 1242 on 4 KiB, 54 MB less than at 64 KiB",
+    "2026-12-12T12:19:27.463528Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 5732: geometry pieces 1200, streamed textures 1087 (kept mip textures 81), texture objects 1075, title memory copies 728, ray tracing 398, alias pool, shared 388, fed graphics heap 174, bind scratch, tables 120, sharpening 16; free in the layer's heaps there 541 (of it in the streamed textures' heaps 352); in the PC's memory 943: upload, staging 427, diagnostics 109, read-backs 40, bind scratch, tables 29, ray tracing 2; free in the layer's heaps there 333; the system's count: the card's own memory in use 6503 of a budget of 7040, the PC's shared with the card in use 1107 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 770; the title's write-combined heap: 1146 of 3840 handed out, its largest allocation 229, committed for it 1159 (at most 1159), 0 pages committed for an access outside an allocation, 0 commits refused, 2.3 commits (0.033 ms) and 2.2 decommits (0.030 ms) a frame; the card's budget: target 6600 of a budget of 7040, the use under it by 97; by class: cache 623, placeable 849, the title's streaming 2206, required 2824 (what no pool names is with the required); the streamed textures' heaps: 116 blocks (1440 MB pooled, 1087 MB of them taken), 0 MB in heaps of one texture; compacted since the start: 0 textures moved (0 MB), 0 kept ones dropped from sparse heaps, 0 moves with no room; since the last line: 0 of 288 looks over the target, 1048 kept textures dropped for it (20 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 113 streamed textures placed 105 on 4 KiB, 5 MB less than at 64 KiB",
+    "2026-12-12T12:19:37.635436Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 5764: geometry pieces 1200, streamed textures 1091 (kept mip textures 0), texture objects 1075, title memory copies 728, ray tracing 413, alias pool, shared 388, fed graphics heap 174, bind scratch, tables 134, sharpening 16; free in the layer's heaps there 542 (of it in the streamed textures' heaps 372); in the PC's memory 958: upload, staging 443, diagnostics 113, read-backs 45, bind scratch, tables 35, ray tracing 2; free in the layer's heaps there 317; the system's count: the card's own memory in use 6537 of a budget of 7040, the PC's shared with the card in use 1109 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 773; the title's write-combined heap: 1146 of 3840 handed out, its largest allocation 229, committed for it 1159 (at most 1159), 0 pages committed for an access outside an allocation, 0 commits refused, 2.5 commits (0.071 ms) and 2.2 decommits (0.028 ms) a frame; the card's budget: target 6600 of a budget of 7040, the use under it by 62; by class: cache 542, placeable 862, the title's streaming 2291, required 2841 (what no pool names is with the required); the streamed textures' heaps: 117 blocks (1464 MB pooled, 1091 MB of them taken), 0 MB in heaps of one texture; compacted since the start: 0 textures moved (0 MB), 0 kept ones dropped from sparse heaps, 0 moves with no room; since the last line: 0 of 269 looks over the target, 4916 kept textures dropped for it (482 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 3989 streamed textures placed 3135 on 4 KiB, 140 MB less than at 64 KiB",
+    "2026-12-12T12:19:47.889216Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 5842: streamed textures 1257 (kept mip textures 16), geometry pieces 1216, texture objects 1097, title memory copies 746, ray tracing 457, alias pool, shared 388, fed graphics heap 174, bind scratch, tables 141, sharpening 16; free in the layer's heaps there 347 (of it in the streamed textures' heaps 238); in the PC's memory 963: upload, staging 416, diagnostics 113, read-backs 48, bind scratch, tables 36, ray tracing 3; free in the layer's heaps there 344; the system's count: the card's own memory in use 6629 of a budget of 7037, the PC's shared with the card in use 1109 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 786; the title's write-combined heap: 1146 of 3840 handed out, its largest allocation 229, committed for it 1159 (at most 1159), 0 pages committed for an access outside an allocation, 0 commits refused, 3.4 commits (0.073 ms) and 2.2 decommits (0.043 ms) a frame; the card's budget: target 6597 of a budget of 7037, the use over it by 32; by class: cache 363, placeable 887, the title's streaming 2456, required 2921 (what no pool names is with the required); the streamed textures' heaps: 119 blocks (1496 MB pooled, 1257 MB of them taken), 0 MB in heaps of one texture; compacted since the start: 0 textures moved (0 MB), 0 kept ones dropped from sparse heaps, 0 moves with no room; since the last line: 59 of 235 looks over the target, 9501 kept textures dropped for it (1138 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 15179 streamed textures placed 12937 on 4 KiB, 603 MB less than at 64 KiB",
+    "2026-12-12T12:19:58.134854Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 5831: geometry pieces 1228, streamed textures 1165 (kept mip textures 3), texture objects 1098, title memory copies 747, ray tracing 459, alias pool, shared 388, fed graphics heap 174, bind scratch, tables 141, sharpening 16; free in the layer's heaps there 411 (of it in the streamed textures' heaps 314); in the PC's memory 965: upload, staging 416, diagnostics 114, read-backs 50, bind scratch, tables 36, ray tracing 2; free in the layer's heaps there 344; the system's count: the card's own memory in use 6625 of a budget of 7040, the PC's shared with the card in use 1110 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 793; the title's write-combined heap: 1146 of 3840 handed out, its largest allocation 229, committed for it 1159 (at most 1159), 0 pages committed for an access outside an allocation, 0 commits refused, 3.5 commits (0.080 ms) and 2.2 decommits (0.025 ms) a frame; the card's budget: target 6600 of a budget of 7040, the use over it by 24; by class: cache 415, placeable 888, the title's streaming 2390, required 2931 (what no pool names is with the required); the streamed textures' heaps: 118 blocks (1480 MB pooled, 1165 MB of them taken), 0 MB in heaps of one texture; compacted since the start: 0 textures moved (0 MB), 0 kept ones dropped from sparse heaps, 0 moves with no room; since the last line: 209 of 229 looks over the target, 12778 kept textures dropped for it (1302 MB), 3 textures placed in a heap made past it, 0 given a heap of their own; of 14006 streamed textures placed 11699 on 4 KiB, 534 MB less than at 64 KiB",
+    "2026-12-12T12:20:08.328966Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 5860: geometry pieces 1232, streamed textures 1160 (kept mip textures 0), texture objects 1097, title memory copies 749, ray tracing 500, alias pool, shared 388, fed graphics heap 174, bind scratch, tables 145, sharpening 16; free in the layer's heaps there 396 (of it in the streamed textures' heaps 319); in the PC's memory 967: upload, staging 427, diagnostics 114, read-backs 52, bind scratch, tables 37, ray tracing 2; free in the layer's heaps there 332; the system's count: the card's own memory in use 6655 of a budget of 7040, the PC's shared with the card in use 1110 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 794; the title's write-combined heap: 1146 of 3840 handed out, its largest allocation 229, committed for it 1159 (at most 1159), 0 pages committed for an access outside an allocation, 0 commits refused, 3.0 commits (0.042 ms) and 2.2 decommits (0.025 ms) a frame; the card's budget: target 6600 of a budget of 7040, the use over it by 54; by class: cache 396, placeable 894, the title's streaming 2391, required 2972 (what no pool names is with the required); the streamed textures' heaps: 118 blocks (1480 MB pooled, 1160 MB of them taken), 0 MB in heaps of one texture; compacted since the start: 0 textures moved (0 MB), 0 kept ones dropped from sparse heaps, 0 moves with no room; since the last line: 222 of 222 looks over the target, 5714 kept textures dropped for it (561 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 5895 streamed textures placed 4981 on 4 KiB, 224 MB less than at 64 KiB",
+    "2026-12-12T12:20:18.457130Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 5892: geometry pieces 1248, streamed textures 1186 (kept mip textures 0), texture objects 1095, title memory copies 750, ray tracing 503, alias pool, shared 388, fed graphics heap 174, bind scratch, tables 145, sharpening 16; free in the layer's heaps there 383 (of it in the streamed textures' heaps 261); in the PC's memory 967: upload, staging 427, diagnostics 114, read-backs 53, bind scratch, tables 37, ray tracing 3; free in the layer's heaps there 332; the system's count: the card's own memory in use 6691 of a budget of 7040, the PC's shared with the card in use 1110 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 798; the title's write-combined heap: 1146 of 3840 handed out, its largest allocation 229, committed for it 1159 (at most 1159), 0 pages committed for an access outside an allocation, 0 commits refused, 2.5 commits (0.099 ms) and 2.2 decommits (0.026 ms) a frame; the card's budget: target 6600 of a budget of 7040, the use over it by 91; by class: cache 383, placeable 896, the title's streaming 2434, required 2977 (what no pool names is with the required); the streamed textures' heaps: 116 blocks (1448 MB pooled, 1186 MB of them taken), 0 MB in heaps of one texture; compacted since the start: 0 textures moved (0 MB), 0 kept ones dropped from sparse heaps, 0 moves with no room; since the last line: 223 of 223 looks over the target, 4631 kept textures dropped for it (452 MB), 1 textures placed in a heap made past it, 0 given a heap of their own; of 4780 streamed textures placed 4000 on 4 KiB, 178 MB less than at 64 KiB"
+  ]
+}

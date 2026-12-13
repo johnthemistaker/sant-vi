@@ -1,0 +1,15 @@
+{
+  "adapter": "NVIDIA GeForce RTX 5060 Ti|32.0.16.2140",
+  "driver": "621.40",
+  "source_build": "eab701c519f6dc429ec7e5ef2e75bb7615fa4dd9",
+  "target_build": "97d2813b38e83783ab881efd0e60b31ac5276c5d",
+  "source_epoch": "be8190e32643cd22ea5c8ab0688cf3178c672798c0cab4b4c5170c59dc371671",
+  "target_epochs": {
+    "B": "4a7ab863f4d6d72a1b6dff2663cbdbecc9ec865d57979ed003277e10635b5cf5",
+    "CPU": "9981f0cc34e1edc27803371cac07705bcbeb622353f3d0fab59504e613289e8e"
+  },
+  "rows": 1439,
+  "body_blake3": "ea0ac777fe48d1ff21e9298ff9195afc06e3c8d7646549ff41612d8d00a6b8be",
+  "source_sha256": "f8478421489549039a74a17405b33384939839710ea148021072574352503521",
+  "plan": "453470afe322002ccd965cedf6b7790facfa58688ada591c1076ec6814b78e42"
+}

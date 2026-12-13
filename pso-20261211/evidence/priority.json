@@ -1,0 +1,242 @@
+[
+  {
+    "key": "e0a3a95b9844aaaee085aeb7a15c60c7",
+    "old": 2074,
+    "new": 1,
+    "training_ms": 7414
+  },
+  {
+    "key": "1d6f0236acbd13eb5b5382b41baf35c6",
+    "old": 2246,
+    "new": 2,
+    "training_ms": 2458
+  },
+  {
+    "key": "991ecaf548019058240f1ab983f48481",
+    "old": 1788,
+    "new": 3,
+    "training_ms": 5692
+  },
+  {
+    "key": "0d0576b23409121268ca7dd850356fee",
+    "old": 2049,
+    "new": 4,
+    "training_ms": 1231
+  },
+  {
+    "key": "6ab3de7cc23c2fa2d877994d74ace791",
+    "old": 1786,
+    "new": 5,
+    "training_ms": 5676
+  },
+  {
+    "key": "6757263c4a094baddfadc0245516a4f8",
+    "old": 1767,
+    "new": 6,
+    "training_ms": 892
+  },
+  {
+    "key": "a233dff8418166c0ad98b207ae32afdd",
+    "old": 2072,
+    "new": 7,
+    "training_ms": 5080
+  },
+  {
+    "key": "5c2ac5309924bf47745b3d990d207a68",
+    "old": 2055,
+    "new": 8,
+    "training_ms": 698
+  },
+  {
+    "key": "32dbcc019e3accf05d03dc7c9f53a5ec",
+    "old": 1748,
+    "new": 9,
+    "training_ms": 428
+  },
+  {
+    "key": "4c490372b31be9db4756d3f5963b2a6f",
+    "old": 2219,
+    "new": 10,
+    "training_ms": 654
+  },
+  {
+    "key": "ccbb1c572efec2fbbbdae29cbbdc9961",
+    "old": 1790,
+    "new": 11,
+    "training_ms": 371
+  },
+  {
+    "key": "ecb8ee35174992b609c7b6282c7bc05e",
+    "old": 2245,
+    "new": 12,
+    "training_ms": 626
+  },
+  {
+    "key": "bc283f94dbf45203d6d15813857c3843",
+    "old": 1784,
+    "new": 13,
+    "training_ms": 366
+  },
+  {
+    "key": "4888256a35f21d2a6618efaabf3d24d8",
+    "old": 2051,
+    "new": 14,
+    "training_ms": 573
+  },
+  {
+    "key": "01b488d0ee58d411d20ba876399a92bf",
+    "old": 1666,
+    "new": 15,
+    "training_ms": 348
+  },
+  {
+    "key": "f52b9b201c5019608d1153a4a776d3ae",
+    "old": 2234,
+    "new": 16,
+    "training_ms": 548
+  },
+  {
+    "key": "d9690598f44ac864312174fd2ffa3baa",
+    "old": 2078,
+    "new": 17,
+    "training_ms": 317
+  },
+  {
+    "key": "b358b6114b6395365a71aa52313056cc",
+    "old": 2594,
+    "new": 18,
+    "training_ms": 520
+  },
+  {
+    "key": "d2f9a5c6bccde341ffc77f395a55c794",
+    "old": 1670,
+    "new": 19,
+    "training_ms": 296
+  },
+  {
+    "key": "9fdbb5feb741230d0c159da8511a97e0",
+    "old": 1859,
+    "new": 20,
+    "training_ms": 476
+  },
+  {
+    "key": "499e4593d137e76dd62fcc73e96c96be",
+    "old": 1758,
+    "new": 21,
+    "training_ms": 296
+  },
+  {
+    "key": "2969a8a756d839cbe55916e1ecc9d607",
+    "old": 2153,
+    "new": 22,
+    "training_ms": 378
+  },
+  {
+    "key": "ede1cc2c76ee6bf9ec248029a0143ca9",
+    "old": 1756,
+    "new": 23,
+    "training_ms": 233
+  },
+  {
+    "key": "192384db868a9254d2edee664ac69ddc",
+    "old": 2222,
+    "new": 24,
+    "training_ms": 322
+  },
+  {
+    "key": "60ac70fe63f28652b9b3e9223c2ae801",
+    "old": 1668,
+    "new": 25,
+    "training_ms": 228
+  },
+  {
+    "key": "443907a2dabf8462863524045343bc71",
+    "old": 2171,
+    "new": 26,
+    "training_ms": 271
+  },
+  {
+    "key": "fa67f1f8989af9f28adac1183930ba4b",
+    "old": 1781,
+    "new": 27,
+    "training_ms": 175
+  },
+  {
+    "key": "099ae88cc664f2f1ae03a9dccecd170f",
+    "old": 2160,
+    "new": 28,
+    "training_ms": 269
+  },
+  {
+    "key": "8f330adbacf2eddb21ab96d911ce313c",
+    "old": 2080,
+    "new": 29,
+    "training_ms": 126
+  },
+  {
+    "key": "7981dd15ea028953969616942bcd9179",
+    "old": 2297,
+    "new": 30,
+    "training_ms": 234
+  },
+  {
+    "key": "c2eabf2e69c9c15e1785886b386cb94b",
+    "old": 1779,
+    "new": 31,
+    "training_ms": 80
+  },
+  {
+    "key": "0c563b00f2d0d8c0f05c42ffebadccf8",
+    "old": 2179,
+    "new": 32,
+    "training_ms": 223
+  },
+  {
+    "key": "94946e3d3b12c5325333185e3e255d86",
+    "old": 2279,
+    "new": 34,
+    "training_ms": 200
+  },
+  {
+    "key": "f273f9838efa27056fdae7ce71071aea",
+    "old": 2175,
+    "new": 36,
+    "training_ms": 198
+  },
+  {
+    "key": "c8d976c4efe58cb32942472fcacfa915",
+    "old": 2305,
+    "new": 38,
+    "training_ms": 180
+  },
+  {
+    "key": "0b82df4f724252c824bd2bd83580ef38",
+    "old": 1977,
+    "new": 40,
+    "training_ms": 174
+  },
+  {
+    "key": "8377b4e0eb11c634a0f600b1b8e86478",
+    "old": 2596,
+    "new": 42,
+    "training_ms": 145
+  },
+  {
+    "key": "2d49596248dc53798d6f875500229a1e",
+    "old": 2460,
+    "new": 44,
+    "training_ms": 121
+  },
+  {
+    "key": "a41a483a4346b222c287013180346d6a",
+    "old": 2068,
+    "new": 46,
+    "training_ms": 119
+  },
+  {
+    "key": "409c01ab60a5ea5986ffe4e3ffbc7918",
+    "old": 2299,
+    "new": 48,
+    "training_ms": 87
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "removed_a_bytes": 7478932118,
+  "equal_bytes": 4804455707,
+  "rollback_bytes": 2923698735,
+  "free_c_before": 37387075584,
+  "free_c_after": 45536038912,
+  "shared_path": "C:\\Sant-VI-dev\\vodka-20261210\\instancias\\B-sonda\\cache",
+  "rollback": "S:\\Sant-VI-dev\\vodka-20261210\\evidencias\\vereda-20261210/cache-A-exclusivos.zip"
+}

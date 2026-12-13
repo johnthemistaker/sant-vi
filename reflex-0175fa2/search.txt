@@ -1,0 +1,6 @@
+C:/ProgramData/NVIDIA Corporation
+C:/Program Files/NVIDIA Corporation
+C:/Windows/System32
+C:/Sant-VI-dev
+C:/Users/joaop/Projetos
+S:/Sant-VI-dev

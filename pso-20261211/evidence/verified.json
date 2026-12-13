@@ -1,0 +1,58 @@
+{
+  "upstream": "9ce1d887eb00ee79cb7f100540f69634b7e74a04",
+  "revision": "8edf6cd3ff1791dbccec1f91b7935e17ca3a5d57",
+  "benchmark_revision": "654bc4e9643994e25e9fe3b8e0a940b3a18dce78",
+  "sha256": "7d716ea01102a3b0c18fbb2cbc139498084e10a175eb3c47a3edba1613ae5329",
+  "patch_sha256": "f8ae3f1bf802925ed2edc97aee421a70d9c13526c47eb80aa2fa78d70f5eb6a8",
+  "markers": {
+    "LARP_PSO_SEED": 15510944,
+    "LARP_PSO_AHEAD": 15510914,
+    "LARP_PSO_READ_AHEAD": 15460928,
+    "first-use-v1.txt": 15510928,
+    "pipeline ahead: live lazy creations only": 15510957,
+    "pipeline ahead: validated blob reads": 12844104,
+    "LARP_TITLE_PRESENT_RAW": 12879560
+  },
+  "package_files": 190,
+  "seed_sha256": "4c1b85d603e7af8800093f00d6de116c8d50d938863ea3995c587c857d45992a",
+  "testsets": {
+    "final": {
+      "pairs": 36,
+      "commands_per_arm": 3456,
+      "outputs_equal": true
+    },
+    "final-reads": {
+      "pairs": 8,
+      "commands_per_arm": 1024,
+      "outputs_equal": true
+    },
+    "final-tails": {
+      "pairs": 24,
+      "commands_per_arm": 1152,
+      "outputs_equal": true
+    }
+  },
+  "stress": 13,
+  "intel": {
+    "libxell.dll": "d2030dcd694fda8f2ec7e044b13e6db8f0b56d4ba9113a5efad334e3f3ded8c7",
+    "libxess.dll": "251659dd84a3e84de67c886a4186e01f3eca49b00641906fe38bb6b807e5d5b7",
+    "libxess_fg.dll": "ec5e0c65e075570c6ede72618bb666d0be0c2e10b2ea9762c0fe8cb8e375ab27"
+  },
+  "unchanged": [
+    "crates/larp-gpu/src/xess.rs",
+    "crates/larp-gpu/src/xefg.rs",
+    "crates/larp-gpu/src/shader_cache.rs",
+    "crates/larp-gpu/src/streamline.rs",
+    "crates/larp-gpu/src/pager.rs",
+    "crates/larp-gpu/src/mips.rs",
+    "crates/larp-gpu/src/rt.rs",
+    "crates/larp-gpu/src/draw.rs",
+    "crates/larp-gpu/src/descriptor.rs",
+    "crates/larp-gpu/src/dlss.rs",
+    "crates/larp-gpu/src/queue.rs",
+    "crates/larp-gpu/src/pipeline/samplers.rs",
+    "crates/larp-shader",
+    "shaders",
+    "Cargo.lock"
+  ]
+}

@@ -1,0 +1,38 @@
+
+running 12 tests
+test fixture::menu::tests::localized_defaults_and_help ... ok
+test fixture::menu::tests::the_screen_effects_keep_their_experimental_warning ... ok
+test fixture::preview_and_interaction ... f10-imagem-1080p CPU | mediana de 16 redesenhos com cache (sem upload) = 1675 us
+f10-imagem-1080p: 1380x834 dentro de 1920x1080; escala 1.000
+f10-imagem-450p: 724x437 dentro de 800x450; escala 0.524
+f10-bloqueio-720p: 1158x700 dentro de 1280x720; escala 0.839
+settings       menu: frame_rate 60 -> title, at once; written to settings.ini
+f10-edicao-1080p CPU | mediana de 16 redesenhos com cache (sem upload) = 1665 us
+f10-edicao-1080p: 1380x834 dentro de 1920x1080; escala 1.000
+f10-em-teste-540p: 869x525 dentro de 960x540; escala 0.629
+f10-vinculo-720p: 1158x700 dentro de 1280x720; escala 0.839
+Aba 0 | 28 seleções x 4 resoluções, rasterização completa
+f10-ajuda-450p: 724x437 dentro de 800x450; escala 0.524
+Aba 1 | 81 seleções x 4 resoluções, rasterização completa
+Aba 2 | 45 seleções x 4 resoluções, rasterização completa
+ok
+test overlay::perf::frame_lows_match_the_sorted_tail_across_cutoffs_and_ties ... ok
+test overlay::perf::sampler::preview_sizes_and_modes ... f9-compacto-1080p CPU | mediana de 16 redesenhos com cache (sem upload) = 62 us
+f9-compacto-1080p: 346x155 dentro de 1920x1080; escala 1.000
+f9-completo-1080p CPU | mediana de 16 redesenhos com cache (sem upload) = 517 us
+f9-completo-1080p: 392x984 dentro de 1920x1080; escala 1.000
+f9-completo-720p: 674x507 dentro de 1280x720; escala 0.860
+f9-completo-450p: 567x427 dentro de 800x450; escala 0.723
+f9-completo-540p: 674x472 dentro de 960x540; escala 0.860
+f9-inicio: 674x472 dentro de 1280x720; escala 0.860
+ok
+test overlay::perf::sampler::tests::framewarp_overlay_rows_fit_columns ... ok
+test overlay::portuguese_glyphs_have_distinct_shapes ... ok
+test overlay::sant::typeface::tests::system_face_has_grayscale_coverage_and_proportional_advances ... ok
+test overlay::theme_tests::overlay_palette_parses_presets_and_token_overrides ... ok
+test settings::tests::every_key_is_in_the_table_once ... ok
+test settings::tests::resolution_offers_the_titles_sizes_and_16_10_ones ... ok
+test settings::tests::the_screen_effects_keep_the_titles_look_unless_asked ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.05s
+

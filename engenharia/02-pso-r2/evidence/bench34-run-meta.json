@@ -1,0 +1,20 @@
+﻿{
+    "timestamp":  "2026-12-13T08:43:01.5384744-03:00",
+    "pass1":  {
+                  "label":  "delta-pass1-cold",
+                  "rc":  0,
+                  "wall_ms":  18881,
+                  "peak_ws_mib":  459.46,
+                  "peak_commit_mib":  503.9
+              },
+    "pass2":  {
+                  "label":  "delta-pass2-warm",
+                  "rc":  0,
+                  "wall_ms":  2824.9,
+                  "peak_ws_mib":  318.17,
+                  "peak_commit_mib":  387.38
+              },
+    "disposable_blobs_count":  46,
+    "disposable_blobs_bytes":  4378774,
+    "warm_manifest_bytes":  0
+}

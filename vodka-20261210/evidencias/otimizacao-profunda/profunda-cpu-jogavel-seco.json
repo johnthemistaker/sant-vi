@@ -1,0 +1,36 @@
+{
+  "capture_root": "C:\\Sant-VI-dev\\vodka-20261210\\capturas",
+  "arm": "profunda-cpu",
+  "profile": "uso",
+  "started": "2026-12-10T17:53:32.7510125-03:00",
+  "binary": "C:\\Sant-VI-dev\\vodka-20261210\\instancias\\profunda-cpu\\bin\\vodka.exe",
+  "executable_sha256": "E1B43E248C64E0BAFA59A89466E1C935355C617951A79F385B56A710FF79AD07",
+  "title_sha256": "E95020B2FA4A721DB3DF59FDECF75621730AC559D8835252F6C3B658D5A08993",
+  "args": [
+    "run",
+    "C:\\Users\\joaop\\Projetos\\Sant-VI\\gta-6\\GTA6.Xbox.v1.0.2.1\\game_scarlett_master.exe",
+    "--execute",
+    "--console",
+    "series-x",
+    "--stream-budget",
+    "2800"
+  ],
+  "environment": {
+    "LARP_GAME_DIR": "C:\\Users\\joaop\\Projetos\\Sant-VI\\gta-6\\GTA6.Xbox.v1.0.2.1",
+    "LARP_DATA_DIR": "C:\\Sant-VI-dev\\vodka-20261210\\instancias\\profunda-cpu\\data",
+    "LARP_CACHE_DIR": "C:\\Sant-VI-dev\\vodka-20261210\\instancias\\B-sonda\\cache",
+    "LARP_RESOLUTION": "1920x1080",
+    "LARP_UPSCALER": "dlss",
+    "LARP_UPSCALER_SCALE": "0.6666666666666666",
+    "LARP_DLSS_PRESET": "K",
+    "LARP_FRAME_GENERATION": "off",
+    "LARP_RR": "off",
+    "LARP_SHADER_REPLACE": "C:\\Sant-VI-dev\\vodka-20261210\\instancias\\profunda-cpu\\bin\\shader-replace",
+    "LARP_DLSS_PATH": "C:\\Sant-VI-dev\\vodka-20261210\\instancias\\profunda-cpu\\bin\\dlss",
+    "LARP_FSR_PATH": "C:\\Sant-VI-dev\\vodka-20261210\\instancias\\profunda-cpu\\bin\\fsr",
+    "LARP_STREAMLINE_DIR": "C:\\Sant-VI-dev\\vodka-20261210\\instancias\\profunda-cpu\\bin\\streamline",
+    "LARP_LOG": "info",
+    "TEMP": "C:\\Sant-VI-dev\\vodka-20261210\\instancias\\profunda-cpu\\temp",
+    "TMP": "C:\\Sant-VI-dev\\vodka-20261210\\instancias\\profunda-cpu\\temp"
+  }
+}

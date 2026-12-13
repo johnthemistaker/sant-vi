@@ -1,0 +1,7 @@
+9afcaf24c95a9b28dadc0b2e4053fb20f763a4e3 Explore unseen graphics state families under a separate time, RAM and count budget
+4835fe69162c0f56b88229b68051c75c4595cf76 Prefer complete, unused streaming blocks only within an existing trim deficit
+f4db2c7bc814f88a4ed86c49cebe44f651f5f755 Prioritize unrepresented state cohorts and cache repeated COM pins per recording
+55b373af318c77ff2a00f1927977e08822e2646e Replay sampled urban recording sizes through mocked COM pinning and check final release
+52d51232149d213f92d0eb4290b07a6ab48e0883 Redesign F9 and F10 with proportional CPU text, coastal artwork, input hints and localized navigation
+dfac79ca9c8a12426fe2cd229aab68845b5c1bfb Count selection and queue time against speculative starts and bound cache evictions by the true LRU prefix
+5c6e86d399a13c7b73aede3d1452e3478c1c990f Match the three F9 and F10 references with a single-line strip, compact telemetry and ten-row settings

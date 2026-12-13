@@ -1,0 +1,15 @@
+{
+  "start": "2026-12-12T03:30:59.649379-03:00",
+  "end": "2026-12-12T03:30:59.683879-03:00",
+  "exit": 0,
+  "reason": "exited",
+  "free_min": 9223372036854775808,
+  "before": [
+    "fea00170c6f3ca7c12cacdffa8ae911b4934fa88c58781f8c5f6f6b853749ca0",
+    "ba2a5a7cd871f9a03d5c12c190b375501af7eacf5d9568021beb6cf6f83098d9"
+  ],
+  "after": [
+    "fea00170c6f3ca7c12cacdffa8ae911b4934fa88c58781f8c5f6f6b853749ca0",
+    "ba2a5a7cd871f9a03d5c12c190b375501af7eacf5d9568021beb6cf6f83098d9"
+  ]
+}

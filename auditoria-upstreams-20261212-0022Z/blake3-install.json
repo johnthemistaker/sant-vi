@@ -1,0 +1,64 @@
+{
+  "version": "1",
+  "pip_version": "25.0.1",
+  "install": [
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/84/0f/0680ddecb9b8e7cb33a07430239ff430334e140992efc40c06192fd8741b/blake3-1.0.12-cp312-cp312-win_amd64.whl",
+        "archive_info": {
+          "hash": "sha256=2601e1ea8994c3403dc0d249c08c02c1bdd28b1ba4f36ca61ce19aa64d203b7b",
+          "hashes": {
+            "sha256": "2601e1ea8994c3403dc0d249c08c02c1bdd28b1ba4f36ca61ce19aa64d203b7b"
+          }
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": true,
+      "metadata": {
+        "metadata_version": "2.4",
+        "name": "blake3",
+        "version": "1.0.12",
+        "summary": "Python bindings for the Rust blake3 crate",
+        "description": "# blake3-py [![tests](https://github.com/oconnor663/blake3-py/actions/workflows/tests.yml/badge.svg?branch=master&event=push)](https://github.com/oconnor663/blake3-py/actions/workflows/tests.yml) [![PyPI version](https://badge.fury.io/py/blake3.svg)](https://pypi.python.org/pypi/blake3)\r\n\r\nPython bindings for the [official Rust implementation of\r\nBLAKE3](https://github.com/BLAKE3-team/BLAKE3), based on\r\n[PyO3](https://github.com/PyO3/pyo3). These bindings expose all the features of\r\nBLAKE3, including extendable output, keying, and multithreading. The basic API\r\nmatches that of Python's standard\r\n[`hashlib`](https://docs.python.org/3/library/hashlib.html) module.\r\n\r\n## Examples\r\n\r\n```python\r\nfrom blake3 import blake3\r\n\r\n# Hash some input all at once. The input can be bytes, a bytearray, or a memoryview.\r\nhash1 = blake3(b\"foobarbaz\").digest()\r\n\r\n# Hash the same input incrementally.\r\nhasher = blake3()\r\nhasher.update(b\"foo\")\r\nhasher.update(b\"bar\")\r\nhasher.update(b\"baz\")\r\nhash2 = hasher.digest()\r\nassert hash1 == hash2\r\n\r\n# Hash the same input fluently.\r\nassert hash1 == blake3(b\"foo\").update(b\"bar\").update(b\"baz\").digest()\r\n\r\n# Hexadecimal output.\r\nprint(\"The hash of 'hello world' is\", blake3(b\"hello world\").hexdigest())\r\n\r\n# Use the keyed hashing mode, which takes a 32-byte key.\r\nimport secrets\r\nrandom_key = secrets.token_bytes(32)\r\nmessage = b\"a message to authenticate\"\r\nmac = blake3(message, key=random_key).digest()\r\n\r\n# Use the key derivation mode, which takes a context string. Context strings\r\n# should be hardcoded, globally unique, and application-specific.\r\ncontext = \"blake3-py 2020-03-04 11:13:10 example context\"\r\nkey_material = b\"usually at least 32 random bytes, not a password\"\r\nderived_key = blake3(key_material, derive_key_context=context).digest()\r\n\r\n# Extendable output. The default digest size is 32 bytes.\r\nextended = blake3(b\"foo\").digest(length=100)\r\nassert extended[:32] == blake3(b\"foo\").digest()\r\nassert extended[75:100] == blake3(b\"foo\").digest(length=25, seek=75)\r\n\r\n# Hash a large input using multiple threads. Note that this can be slower for\r\n# inputs shorter than ~1 MB, and it's a good idea to benchmark it for your use\r\n# case on your platform.\r\nlarge_input = bytearray(1_000_000)\r\nhash_single = blake3(large_input).digest()\r\nhash_two = blake3(large_input, max_threads=2).digest()\r\nhash_many = blake3(large_input, max_threads=blake3.AUTO).digest()\r\nassert hash_single == hash_two == hash_many\r\n\r\n# Hash a file with multiple threads using memory mapping. This is what b3sum\r\n# does by default.\r\nfile_hasher = blake3(max_threads=blake3.AUTO)\r\nfile_hasher.update_mmap(\"/big/file.txt\")\r\nfile_hash = file_hasher.digest()\r\n\r\n# Copy a hasher that's already accepted some input.\r\nhasher1 = blake3(b\"foo\")\r\nhasher2 = hasher1.copy()\r\nhasher1.update(b\"bar\")\r\nhasher2.update(b\"baz\")\r\nassert hasher1.digest() == blake3(b\"foobar\").digest()\r\nassert hasher2.digest() == blake3(b\"foobaz\").digest()\r\n```\r\n\r\n## Installation\r\n\r\nThe `blake3` package is installable from PyPI like most other Python packages.\r\nFor folks using a package manager like [`uv`](https://docs.astral.sh/uv/),\r\nthat's:\r\n\r\n```\r\nuv add blake3\r\n```\r\n\r\nOr the \"old school\" way:\r\n\r\n```\r\npip install blake3\r\n```\r\n\r\nThis package uses the Rust implementation of BLAKE3 internally. There are\r\nbinary wheels [available on PyPI](https://pypi.org/project/blake3/#files) for\r\nmost environments, so most users don't need a Rust compiler. But if you're\r\nbuilding the source distribution, or if a binary wheel isn't available for your\r\nenvironment, you'll need to [install the Rust toolchain](https://rustup.rs)\r\nfirst.\r\n\r\n## C Bindings\r\n\r\nExperimental bindings for the official BLAKE3 C implementation are available in\r\nthe [`c_impl`](c_impl) directory. These will probably not be published on PyPI,\r\nand most applications should prefer the Rust-based bindings. But if you can't\r\ndepend on the Rust toolchain, and you're on some platform that this project\r\ndoesn't provide binary wheels for, the C-based bindings might be an\r\nalternative.\r\n\n",
+        "description_content_type": "text/markdown; charset=UTF-8; variant=GFM",
+        "author": "Jack O'Connor <oconnor663@gmail.com>",
+        "author_email": "Jack O'Connor <oconnor663@gmail.com>",
+        "license": "CC0-1.0 OR Apache-2.0",
+        "license_file": [
+          "LICENSE"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Programming Language :: Python",
+          "Programming Language :: Python :: 3 :: Only",
+          "Programming Language :: Python :: Free Threading",
+          "Programming Language :: Rust",
+          "Topic :: Security",
+          "Topic :: Security :: Cryptography",
+          "Topic :: Utilities"
+        ],
+        "requires_dist": [
+          "typing-extensions>=4.6.0 ; python_full_version < '3.12'"
+        ],
+        "requires_python": ">=3.11",
+        "project_url": [
+          "Source Code, https://github.com/oconnor663/blake3-py"
+        ]
+      }
+    }
+  ],
+  "environment": {
+    "implementation_name": "cpython",
+    "implementation_version": "3.12.10",
+    "os_name": "nt",
+    "platform_machine": "AMD64",
+    "platform_release": "11",
+    "platform_system": "Windows",
+    "platform_version": "10.0.26300",
+    "python_full_version": "3.12.10",
+    "platform_python_implementation": "CPython",
+    "python_version": "3.12",
+    "sys_platform": "win32"
+  }
+}

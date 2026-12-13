@@ -1,0 +1,1080 @@
+[
+  {
+    "scope": "planejar_e_emitir",
+    "case": "linear",
+    "n": 1,
+    "pairs": 7,
+    "old": 7.3,
+    "new": 7.32,
+    "improvement": -0.4115226337448652,
+    "ci95": [
+      -2.758620689655178,
+      4.487179487179482
+    ],
+    "old_range": [
+      7.21,
+      9.12
+    ],
+    "new_range": [
+      7.24,
+      8.3
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "linear",
+    "n": 4,
+    "pairs": 7,
+    "old": 14.04,
+    "new": 13.95,
+    "improvement": -0.641025641025661,
+    "ci95": [
+      -1.7416545718432541,
+      16.585956416464896
+    ],
+    "old_range": [
+      13.76,
+      18.38
+    ],
+    "new_range": [
+      13.78,
+      15.6
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "linear",
+    "n": 8,
+    "pairs": 7,
+    "old": 25.8,
+    "new": 24.79,
+    "improvement": 3.914728682170554,
+    "ci95": [
+      -1.1006930289441552,
+      7.25349452210049
+    ],
+    "old_range": [
+      24.35,
+      30.09
+    ],
+    "new_range": [
+      24.54,
+      26.47
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "linear",
+    "n": 64,
+    "pairs": 7,
+    "old": 175.99,
+    "new": 180.54,
+    "improvement": -3.078331521428157,
+    "ci95": [
+      -3.4234440189746973,
+      -1.686085592650688
+    ],
+    "old_range": [
+      174.72,
+      209.65
+    ],
+    "new_range": [
+      179.57,
+      193.62
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "linear",
+    "n": 256,
+    "pairs": 7,
+    "old": 694.74,
+    "new": 722.33,
+    "improvement": -3.8566861173636946,
+    "ci95": [
+      -4.187220539449021,
+      -2.761009543520765
+    ],
+    "old_range": [
+      691.82,
+      1134.24
+    ],
+    "new_range": [
+      714.97,
+      724.79
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "linear",
+    "n": 800,
+    "pairs": 7,
+    "old": 2202.35,
+    "new": 2287.0,
+    "improvement": -3.8576974595318614,
+    "ci95": [
+      -4.768405477092519,
+      -2.1429442190139314
+    ],
+    "old_range": [
+      2180.25,
+      2296.84
+    ],
+    "new_range": [
+      2266.28,
+      2416.05
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "linear",
+    "n": 1024,
+    "pairs": 7,
+    "old": 2831.35,
+    "new": 2918.9,
+    "improvement": -2.933229731400222,
+    "ci95": [
+      -3.7309250338755984,
+      -2.031554527609325
+    ],
+    "old_range": [
+      2815.53,
+      3061.43
+    ],
+    "new_range": [
+      2914.4,
+      2933.4
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "intercalado",
+    "n": 1,
+    "pairs": 7,
+    "old": 7.36,
+    "new": 7.31,
+    "improvement": 0.6793478260869623,
+    "ci95": [
+      -0.966850828729271,
+      3.0183727034120755
+    ],
+    "old_range": [
+      7.24,
+      8.31
+    ],
+    "new_range": [
+      7.3,
+      7.99
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "intercalado",
+    "n": 4,
+    "pairs": 7,
+    "old": 13.9,
+    "new": 13.82,
+    "improvement": 1.2230215827338076,
+    "ci95": [
+      0.21660649819493782,
+      5.110497237569067
+    ],
+    "old_range": [
+      13.85,
+      16.0
+    ],
+    "new_range": [
+      13.73,
+      15.37
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "intercalado",
+    "n": 8,
+    "pairs": 7,
+    "old": 239.64,
+    "new": 167.87,
+    "improvement": 29.60013342784472,
+    "ci95": [
+      28.858266052331228,
+      30.885647854576202
+    ],
+    "old_range": [
+      236.55,
+      305.28
+    ],
+    "new_range": [
+      163.49,
+      179.26
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "intercalado",
+    "n": 64,
+    "pairs": 7,
+    "old": 227.63,
+    "new": 223.5,
+    "improvement": 1.8143478451873585,
+    "ci95": [
+      -0.17255873633910124,
+      7.630572713139205
+    ],
+    "old_range": [
+      222.95,
+      273.45
+    ],
+    "new_range": [
+      218.82,
+      226.4
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "intercalado",
+    "n": 256,
+    "pairs": 7,
+    "old": 874.28,
+    "new": 895.35,
+    "improvement": -2.984169831175376,
+    "ci95": [
+      -4.67317806160783,
+      3.2388795227596967
+    ],
+    "old_range": [
+      858.18,
+      1194.27
+    ],
+    "new_range": [
+      881.64,
+      919.87
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "intercalado",
+    "n": 800,
+    "pairs": 7,
+    "old": 2639.58,
+    "new": 2758.45,
+    "improvement": -3.341440683745156,
+    "ci95": [
+      -6.610720024043193,
+      0.6582501278937114
+    ],
+    "old_range": [
+      2589.85,
+      2795.29
+    ],
+    "new_range": [
+      2631.02,
+      2830.71
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "intercalado",
+    "n": 1024,
+    "pairs": 7,
+    "old": 3361.08,
+    "new": 3540.53,
+    "improvement": -4.697164004651433,
+    "ci95": [
+      -6.2887077648188905,
+      -3.130110399171282
+    ],
+    "old_range": [
+      3324.41,
+      4577.29
+    ],
+    "new_range": [
+      3502.34,
+      3579.64
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "disjunto",
+    "n": 1,
+    "pairs": 7,
+    "old": 7.23,
+    "new": 7.28,
+    "improvement": -0.13831258644536604,
+    "ci95": [
+      -3.042876901798053,
+      1.7473118279569988
+    ],
+    "old_range": [
+      7.23,
+      8.26
+    ],
+    "new_range": [
+      7.24,
+      7.92
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "disjunto",
+    "n": 4,
+    "pairs": 7,
+    "old": 171.42,
+    "new": 115.72,
+    "improvement": 31.60281656522258,
+    "ci95": [
+      30.372048652516092,
+      34.128261119411576
+    ],
+    "old_range": [
+      167.58,
+      180.33
+    ],
+    "new_range": [
+      114.61,
+      122.49
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "disjunto",
+    "n": 8,
+    "pairs": 7,
+    "old": 246.22,
+    "new": 169.86,
+    "improvement": 30.740800909755507,
+    "ci95": [
+      29.496870681947495,
+      34.63308962902789
+    ],
+    "old_range": [
+      242.77,
+      258.51
+    ],
+    "new_range": [
+      167.03,
+      179.79
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "disjunto",
+    "n": 64,
+    "pairs": 7,
+    "old": 1598.16,
+    "new": 1268.33,
+    "improvement": 20.456124173966494,
+    "ci95": [
+      19.718459263326704,
+      21.70452712678187
+    ],
+    "old_range": [
+      1584.63,
+      1626.75
+    ],
+    "new_range": [
+      1245.48,
+      1299.5
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "disjunto",
+    "n": 256,
+    "pairs": 7,
+    "old": 6875.72,
+    "new": 5756.31,
+    "improvement": 17.267534754618396,
+    "ci95": [
+      11.42613468464646,
+      17.69934614119425
+    ],
+    "old_range": [
+      6835.82,
+      7871.39
+    ],
+    "new_range": [
+      5614.22,
+      7693.71
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "disjunto",
+    "n": 800,
+    "pairs": 7,
+    "old": 36421.53,
+    "new": 33401.81,
+    "improvement": 7.866395694242656,
+    "ci95": [
+      7.511493514550393,
+      9.25817963298825
+    ],
+    "old_range": [
+      36199.69,
+      36809.72
+    ],
+    "new_range": [
+      32666.32,
+      34127.74
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "disjunto",
+    "n": 1024,
+    "pairs": 7,
+    "old": 47970.7,
+    "new": 42936.96,
+    "improvement": 9.843066614157092,
+    "ci95": [
+      9.40494927111757,
+      11.266231427173157
+    ],
+    "old_range": [
+      46792.14,
+      48410.69
+    ],
+    "new_range": [
+      42276.46,
+      43459.08
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "fed_esparso",
+    "n": 1,
+    "pairs": 7,
+    "old": 7.31,
+    "new": 7.42,
+    "improvement": -1.089918256130784,
+    "ci95": [
+      -3.7138927097661645,
+      1.0884353741496655
+    ],
+    "old_range": [
+      7.27,
+      7.49
+    ],
+    "new_range": [
+      7.27,
+      7.95
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "fed_esparso",
+    "n": 4,
+    "pairs": 7,
+    "old": 164.25,
+    "new": 115.16,
+    "improvement": 29.73361269081114,
+    "ci95": [
+      29.003021148036247,
+      30.424686831652924
+    ],
+    "old_range": [
+      162.19,
+      167.15
+    ],
+    "new_range": [
+      113.86,
+      119.13
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "fed_esparso",
+    "n": 8,
+    "pairs": 7,
+    "old": 237.06,
+    "new": 173.75,
+    "improvement": 26.336541315131225,
+    "ci95": [
+      25.35887199524336,
+      28.54346286809113
+    ],
+    "old_range": [
+      235.46,
+      243.31
+    ],
+    "new_range": [
+      171.56,
+      180.37
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "fed_esparso",
+    "n": 64,
+    "pairs": 7,
+    "old": 1639.2,
+    "new": 1369.94,
+    "improvement": 16.55853775039453,
+    "ci95": [
+      15.07474419918684,
+      17.274948043898352
+    ],
+    "old_range": [
+      1628.22,
+      1654.85
+    ],
+    "new_range": [
+      1346.47,
+      1428.24
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "fed_esparso",
+    "n": 256,
+    "pairs": 7,
+    "old": 6921.45,
+    "new": 5835.71,
+    "improvement": 16.63439535293082,
+    "ci95": [
+      15.482469703844792,
+      17.793724610563146
+    ],
+    "old_range": [
+      6821.11,
+      7101.25
+    ],
+    "new_range": [
+      5681.76,
+      5952.33
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "fed_esparso",
+    "n": 800,
+    "pairs": 7,
+    "old": 28599.34,
+    "new": 25392.63,
+    "improvement": 12.80673152738161,
+    "ci95": [
+      8.752827553822085,
+      13.64399231548543
+    ],
+    "old_range": [
+      28238.23,
+      29441.05
+    ],
+    "new_range": [
+      24738.7,
+      26385.73
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "fed_esparso",
+    "n": 1024,
+    "pairs": 7,
+    "old": 38300.93,
+    "new": 32551.46,
+    "improvement": 14.002347162412276,
+    "ci95": [
+      12.418889045252957,
+      15.18785763454824
+    ],
+    "old_range": [
+      37448.29,
+      38853.32
+    ],
+    "new_range": [
+      32330.47,
+      34723.58
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "desigual",
+    "n": 1,
+    "pairs": 7,
+    "old": 7.27,
+    "new": 7.34,
+    "improvement": -0.4143646408839796,
+    "ci95": [
+      -3.0261348005502064,
+      1.6238159675236785
+    ],
+    "old_range": [
+      7.24,
+      7.59
+    ],
+    "new_range": [
+      7.27,
+      7.65
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "desigual",
+    "n": 4,
+    "pairs": 7,
+    "old": 167.39,
+    "new": 157.38,
+    "improvement": 5.859028229863295,
+    "ci95": [
+      3.7254542117819756,
+      7.963438676145518
+    ],
+    "old_range": [
+      163.47,
+      171.11
+    ],
+    "new_range": [
+      154.06,
+      166.17
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "desigual",
+    "n": 8,
+    "pairs": 7,
+    "old": 244.29,
+    "new": 215.0,
+    "improvement": 11.718814157838542,
+    "ci95": [
+      10.400330169211724,
+      13.11435324802348
+    ],
+    "old_range": [
+      242.3,
+      246.6
+    ],
+    "new_range": [
+      212.31,
+      224.08
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "desigual",
+    "n": 64,
+    "pairs": 7,
+    "old": 1644.79,
+    "new": 1360.88,
+    "improvement": 16.79590857058454,
+    "ci95": [
+      16.154421410094532,
+      17.381052222161454
+    ],
+    "old_range": [
+      1624.86,
+      1647.3
+    ],
+    "new_range": [
+      1351.71,
+      1395.24
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "desigual",
+    "n": 256,
+    "pairs": 7,
+    "old": 6918.35,
+    "new": 5727.32,
+    "improvement": 17.803734131674243,
+    "ci95": [
+      16.38019192733132,
+      22.612671070467528
+    ],
+    "old_range": [
+      6820.62,
+      8747.31
+    ],
+    "new_range": [
+      5646.02,
+      5977.92
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "desigual",
+    "n": 800,
+    "pairs": 7,
+    "old": 33124.54,
+    "new": 29308.76,
+    "improvement": 11.559224671497336,
+    "ci95": [
+      7.0083620036014205,
+      12.297130488980635
+    ],
+    "old_range": [
+      32858.56,
+      33575.31
+    ],
+    "new_range": [
+      28817.9,
+      31078.01
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "desigual",
+    "n": 1024,
+    "pairs": 7,
+    "old": 41922.27,
+    "new": 37964.94,
+    "improvement": 10.394681846132425,
+    "ci95": [
+      8.157797933064026,
+      11.249349800301244
+    ],
+    "old_range": [
+      41429.44,
+      43496.97
+    ],
+    "new_range": [
+      37382.81,
+      38707.52
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "misto",
+    "n": 1,
+    "pairs": 7,
+    "old": 7.27,
+    "new": 7.33,
+    "improvement": 0.0,
+    "ci95": [
+      -6.052269601100413,
+      0.8086253369272156
+    ],
+    "old_range": [
+      7.27,
+      7.49
+    ],
+    "new_range": [
+      7.27,
+      7.91
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "misto",
+    "n": 4,
+    "pairs": 7,
+    "old": 167.2,
+    "new": 113.66,
+    "improvement": 32.41030580303396,
+    "ci95": [
+      31.27896479085164,
+      33.59667359667359
+    ],
+    "old_range": [
+      166.12,
+      174.15
+    ],
+    "new_range": [
+      111.79,
+      116.15
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "misto",
+    "n": 8,
+    "pairs": 7,
+    "old": 247.15,
+    "new": 170.64,
+    "improvement": 30.94832481544576,
+    "ci95": [
+      30.526830062698483,
+      32.62285136501517
+    ],
+    "old_range": [
+      244.75,
+      255.94
+    ],
+    "new_range": [
+      166.59,
+      171.39
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "misto",
+    "n": 64,
+    "pairs": 7,
+    "old": 1636.66,
+    "new": 1439.11,
+    "improvement": 12.051561652848253,
+    "ci95": [
+      11.695809355171905,
+      13.558660291679681
+    ],
+    "old_range": [
+      1625.91,
+      1664.84
+    ],
+    "new_range": [
+      1423.29,
+      1467.46
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "misto",
+    "n": 256,
+    "pairs": 7,
+    "old": 7663.92,
+    "new": 7506.53,
+    "improvement": 7.127271381615907,
+    "ci95": [
+      -5.657287654359644,
+      9.364783783747487
+    ],
+    "old_range": [
+      7448.33,
+      8113.53
+    ],
+    "new_range": [
+      6729.04,
+      8329.52
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "misto",
+    "n": 800,
+    "pairs": 7,
+    "old": 39117.71,
+    "new": 36615.08,
+    "improvement": 6.497739489188059,
+    "ci95": [
+      5.946070190592135,
+      6.616086895788076
+    ],
+    "old_range": [
+      38807.48,
+      40259.57
+    ],
+    "new_range": [
+      36473.03,
+      37373.46
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "misto",
+    "n": 1024,
+    "pairs": 7,
+    "old": 51260.01,
+    "new": 48000.59,
+    "improvement": 6.314279483408702,
+    "ci95": [
+      6.147813861136586,
+      7.409235544182846
+    ],
+    "old_range": [
+      50394.19,
+      54929.2
+    ],
+    "new_range": [
+      47212.16,
+      48133.15
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "sobreposto",
+    "n": 1,
+    "pairs": 7,
+    "old": 7.27,
+    "new": 7.33,
+    "improvement": -0.8253094910591452,
+    "ci95": [
+      -3.0261348005502064,
+      1.0884353741496655
+    ],
+    "old_range": [
+      7.27,
+      7.49
+    ],
+    "new_range": [
+      7.27,
+      8.15
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "sobreposto",
+    "n": 4,
+    "pairs": 7,
+    "old": 156.98,
+    "new": 106.8,
+    "improvement": 32.70940861886699,
+    "ci95": [
+      30.842452891277606,
+      33.36478580864314
+    ],
+    "old_range": [
+      154.43,
+      160.81
+    ],
+    "new_range": [
+      105.02,
+      110.21
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "sobreposto",
+    "n": 8,
+    "pairs": 7,
+    "old": 248.35,
+    "new": 171.07,
+    "improvement": 30.96172325432415,
+    "ci95": [
+      29.61550940947437,
+      31.3853682015081
+    ],
+    "old_range": [
+      246.56,
+      249.76
+    ],
+    "new_range": [
+      168.53,
+      175.87
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "sobreposto",
+    "n": 64,
+    "pairs": 7,
+    "old": 1737.4,
+    "new": 1736.04,
+    "improvement": 0.48643213822311404,
+    "ci95": [
+      -1.1701904473297775,
+      2.449916694816756
+    ],
+    "old_range": [
+      1715.96,
+      1780.31
+    ],
+    "new_range": [
+      1695.71,
+      1771.65
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "sobreposto",
+    "n": 256,
+    "pairs": 7,
+    "old": 12982.75,
+    "new": 13086.6,
+    "improvement": -1.4729407915068604,
+    "ci95": [
+      -1.6665208543334753,
+      0.5440408767912852
+    ],
+    "old_range": [
+      12888.53,
+      13202.16
+    ],
+    "new_range": [
+      12864.17,
+      13457.1
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "sobreposto",
+    "n": 800,
+    "pairs": 7,
+    "old": 47927.51,
+    "new": 45914.51,
+    "improvement": 4.342664399078777,
+    "ci95": [
+      3.452284800506189,
+      4.689738834395685
+    ],
+    "old_range": [
+      47719.6,
+      48371.99
+    ],
+    "new_range": [
+      45704.82,
+      46806.29
+    ],
+    "equivalent": true
+  },
+  {
+    "scope": "planejar_e_emitir",
+    "case": "sobreposto",
+    "n": 1024,
+    "pairs": 7,
+    "old": 60291.02,
+    "new": 59379.05,
+    "improvement": 2.4633601215654832,
+    "ci95": [
+      0.7751207538731153,
+      3.003285516262544
+    ],
+    "old_range": [
+      60068.99,
+      61122.61
+    ],
+    "new_range": [
+      58666.8,
+      60283.89
+    ],
+    "equivalent": true
+  }
+]

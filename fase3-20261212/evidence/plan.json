@@ -1,0 +1,23 @@
+{
+  "prior": 3417,
+  "resolved": 3417,
+  "requested": 3742,
+  "quads": 324,
+  "counts": {
+    "2": {
+      "n": 40,
+      "previous": 39,
+      "with_all_compute": 39
+    },
+    "3": {
+      "n": 18,
+      "previous": 7,
+      "with_all_compute": 7
+    },
+    "4": {
+      "n": 4,
+      "previous": 2,
+      "with_all_compute": 4
+    }
+  }
+}

@@ -1,0 +1,1541 @@
+[
+  {
+    "folder": "final",
+    "case": "driver",
+    "metric": "wait_us",
+    "a": 1688.983,
+    "b": 850.019,
+    "delta": -838.9639999999999,
+    "pct": -49.67273205236524
+  },
+  {
+    "folder": "final",
+    "case": "driver",
+    "metric": "submit_us",
+    "a": 1812.58,
+    "b": 976.62,
+    "delta": -835.9599999999999,
+    "pct": -46.11989539772037
+  },
+  {
+    "folder": "final",
+    "case": "driver",
+    "metric": "fence_us",
+    "a": 1815.722,
+    "b": 979.597,
+    "delta": -836.125,
+    "pct": -46.04917492876112
+  },
+  {
+    "folder": "final",
+    "case": "driver",
+    "metric": "end_us",
+    "a": 1815.754,
+    "b": 981.311,
+    "delta": -834.4429999999999,
+    "pct": -45.95572968584951
+  },
+  {
+    "folder": "final",
+    "case": "driver",
+    "metric": "pool95",
+    "a": 33.878,
+    "b": 27.958,
+    "delta": -5.920000000000002,
+    "pct": -17.474467205856314
+  },
+  {
+    "folder": "final",
+    "case": "driver",
+    "metric": "pool99",
+    "a": 77.481,
+    "b": 37.068,
+    "delta": -40.413,
+    "pct": -52.15859371975065
+  },
+  {
+    "folder": "final",
+    "case": "driver",
+    "metric": "worst",
+    "a": 85.386,
+    "b": 118.823,
+    "delta": 33.437,
+    "pct": 39.15981542641651
+  },
+  {
+    "folder": "final",
+    "case": "driver",
+    "metric": "init_us",
+    "a": 247.025,
+    "b": 284.4305,
+    "delta": 37.40549999999999,
+    "pct": 15.142394494484359
+  },
+  {
+    "folder": "final",
+    "case": "driver",
+    "metric": "create_us",
+    "a": 0.0815,
+    "b": 2.599,
+    "delta": 2.5175,
+    "pct": 3088.957055214724
+  },
+  {
+    "folder": "final",
+    "case": "driver",
+    "metric": "cpu_ms",
+    "a": 2718.75,
+    "b": 2531.25,
+    "delta": -187.5,
+    "pct": -6.896551724137931
+  },
+  {
+    "folder": "final",
+    "case": "driver",
+    "metric": "wall_ms",
+    "a": 2269.0923500013014,
+    "b": 1497.2585499999695,
+    "delta": -771.8338000013318,
+    "pct": -34.01508977811719
+  },
+  {
+    "folder": "final",
+    "case": "driver",
+    "metric": "calls",
+    "a": 64.0,
+    "b": 66.0,
+    "delta": 2.0,
+    "pct": 3.125
+  },
+  {
+    "folder": "final",
+    "case": "driver",
+    "metric": "driver_us",
+    "a": 1671.401,
+    "b": 1560.939,
+    "delta": -110.46199999999999,
+    "pct": -6.6089466262135765
+  },
+  {
+    "folder": "final",
+    "case": "driver",
+    "metric": "front_us",
+    "a": 0.0,
+    "b": 0.0,
+    "delta": 0.0,
+    "pct": null
+  },
+  {
+    "folder": "final",
+    "case": "driver",
+    "metric": "peakcommit",
+    "a": 194.482421875,
+    "b": 206.609375,
+    "delta": 12.126953125,
+    "pct": 6.235500878734622
+  },
+  {
+    "folder": "final",
+    "case": "driver",
+    "metric": "peakws",
+    "a": 138.095703125,
+    "b": 134.51171875,
+    "delta": -3.583984375,
+    "pct": -2.595290290644226
+  },
+  {
+    "folder": "final",
+    "case": "driver",
+    "metric": "local",
+    "a": 13.59375,
+    "b": 13.53125,
+    "delta": -0.0625,
+    "pct": -0.45977011494252873
+  },
+  {
+    "folder": "final",
+    "case": "driver",
+    "metric": "shared",
+    "a": 26.109375,
+    "b": 26.109375,
+    "delta": 0.0,
+    "pct": 0.0
+  },
+  {
+    "folder": "final",
+    "case": "driver",
+    "metric": "blob_bytes",
+    "a": 0.826904296875,
+    "b": 0.8527450561523438,
+    "delta": 0.02584075927734375,
+    "pct": 3.125
+  },
+  {
+    "folder": "final",
+    "case": "cold",
+    "metric": "wait_us",
+    "a": 2427.3915,
+    "b": 778.124,
+    "delta": -1649.2675000000002,
+    "pct": -67.944025510512
+  },
+  {
+    "folder": "final",
+    "case": "cold",
+    "metric": "submit_us",
+    "a": 3179.9245,
+    "b": 1532.1835,
+    "delta": -1647.741,
+    "pct": -51.81698496300777
+  },
+  {
+    "folder": "final",
+    "case": "cold",
+    "metric": "fence_us",
+    "a": 3182.344,
+    "b": 1534.872,
+    "delta": -1647.472,
+    "pct": -51.76913620903334
+  },
+  {
+    "folder": "final",
+    "case": "cold",
+    "metric": "end_us",
+    "a": 3182.3745,
+    "b": 1536.4685,
+    "delta": -1645.906,
+    "pct": -51.71943151253883
+  },
+  {
+    "folder": "final",
+    "case": "cold",
+    "metric": "pool95",
+    "a": 64.068,
+    "b": 57.313,
+    "delta": -6.7549999999999955,
+    "pct": -10.543485047137409
+  },
+  {
+    "folder": "final",
+    "case": "cold",
+    "metric": "pool99",
+    "a": 91.63,
+    "b": 68.966,
+    "delta": -22.664,
+    "pct": -24.734257339299358
+  },
+  {
+    "folder": "final",
+    "case": "cold",
+    "metric": "worst",
+    "a": 106.635,
+    "b": 74.8,
+    "delta": -31.835000000000008,
+    "pct": -29.854175458339203
+  },
+  {
+    "folder": "final",
+    "case": "cold",
+    "metric": "init_us",
+    "a": 236.116,
+    "b": 245.842,
+    "delta": 9.725999999999999,
+    "pct": 4.119161767944569
+  },
+  {
+    "folder": "final",
+    "case": "cold",
+    "metric": "create_us",
+    "a": 0.08,
+    "b": 2.3325,
+    "delta": 2.2525,
+    "pct": 2815.625
+  },
+  {
+    "folder": "final",
+    "case": "cold",
+    "metric": "cpu_ms",
+    "a": 3226.5625,
+    "b": 3203.125,
+    "delta": -23.4375,
+    "pct": -0.7263922518159807
+  },
+  {
+    "folder": "final",
+    "case": "cold",
+    "metric": "wall_ms",
+    "a": 3529.7354999966046,
+    "b": 1882.7957500034245,
+    "delta": -1646.9397499931802,
+    "pct": -46.659013118540024
+  },
+  {
+    "folder": "final",
+    "case": "cold",
+    "metric": "calls",
+    "a": 48.0,
+    "b": 50.0,
+    "delta": 2.0,
+    "pct": 4.166666666666667
+  },
+  {
+    "folder": "final",
+    "case": "cold",
+    "metric": "driver_us",
+    "a": 949.403,
+    "b": 1015.003,
+    "delta": 65.60000000000002,
+    "pct": 6.909605299330212
+  },
+  {
+    "folder": "final",
+    "case": "cold",
+    "metric": "front_us",
+    "a": 1464.394,
+    "b": 1427.0325,
+    "delta": -37.36149999999998,
+    "pct": -2.551328399324224
+  },
+  {
+    "folder": "final",
+    "case": "cold",
+    "metric": "peakcommit",
+    "a": 185.431640625,
+    "b": 200.05078125,
+    "delta": 14.619140625,
+    "pct": 7.883843650267008
+  },
+  {
+    "folder": "final",
+    "case": "cold",
+    "metric": "peakws",
+    "a": 129.16015625,
+    "b": 127.330078125,
+    "delta": -1.830078125,
+    "pct": -1.41690609405716
+  },
+  {
+    "folder": "final",
+    "case": "cold",
+    "metric": "local",
+    "a": 13.34375,
+    "b": 13.28125,
+    "delta": -0.0625,
+    "pct": -0.468384074941452
+  },
+  {
+    "folder": "final",
+    "case": "cold",
+    "metric": "shared",
+    "a": 25.859375,
+    "b": 25.734375,
+    "delta": -0.125,
+    "pct": -0.48338368580060426
+  },
+  {
+    "folder": "final",
+    "case": "cold",
+    "metric": "blob_bytes",
+    "a": 0.55865478515625,
+    "b": 0.5819320678710938,
+    "delta": 0.02327728271484375,
+    "pct": 4.166666666666667
+  },
+  {
+    "folder": "final",
+    "case": "cached",
+    "metric": "wait_us",
+    "a": 187.829,
+    "b": 22.558,
+    "delta": -165.27100000000002,
+    "pct": -87.99013996773662
+  },
+  {
+    "folder": "final",
+    "case": "cached",
+    "metric": "submit_us",
+    "a": 310.6155,
+    "b": 147.223,
+    "delta": -163.39249999999998,
+    "pct": -52.60281602173748
+  },
+  {
+    "folder": "final",
+    "case": "cached",
+    "metric": "fence_us",
+    "a": 313.684,
+    "b": 150.4695,
+    "delta": -163.21450000000002,
+    "pct": -52.031503041277205
+  },
+  {
+    "folder": "final",
+    "case": "cached",
+    "metric": "end_us",
+    "a": 313.719,
+    "b": 152.332,
+    "delta": -161.387,
+    "pct": -51.44317048058932
+  },
+  {
+    "folder": "final",
+    "case": "cached",
+    "metric": "pool95",
+    "a": 3.87,
+    "b": 0.494,
+    "delta": -3.3760000000000003,
+    "pct": -87.23514211886305
+  },
+  {
+    "folder": "final",
+    "case": "cached",
+    "metric": "pool99",
+    "a": 13.718,
+    "b": 0.963,
+    "delta": -12.755,
+    "pct": -92.98002624289255
+  },
+  {
+    "folder": "final",
+    "case": "cached",
+    "metric": "worst",
+    "a": 479.513,
+    "b": 378.727,
+    "delta": -100.786,
+    "pct": -21.018408260047174
+  },
+  {
+    "folder": "final",
+    "case": "cached",
+    "metric": "init_us",
+    "a": 312.796,
+    "b": 521.265,
+    "delta": 208.469,
+    "pct": 66.64695200705891
+  },
+  {
+    "folder": "final",
+    "case": "cached",
+    "metric": "create_us",
+    "a": 0.101,
+    "b": 2.4475,
+    "delta": 2.3465,
+    "pct": 2323.2673267326727
+  },
+  {
+    "folder": "final",
+    "case": "cached",
+    "metric": "cpu_ms",
+    "a": 367.1875,
+    "b": 351.5625,
+    "delta": -15.625,
+    "pct": -4.25531914893617
+  },
+  {
+    "folder": "final",
+    "case": "cached",
+    "metric": "wall_ms",
+    "a": 919.1155499975139,
+    "b": 873.8889499945799,
+    "delta": -45.22660000293399,
+    "pct": -4.920665307322493
+  },
+  {
+    "folder": "final",
+    "case": "cached",
+    "metric": "calls",
+    "a": 64.0,
+    "b": 64.0,
+    "delta": 0.0,
+    "pct": 0.0
+  },
+  {
+    "folder": "final",
+    "case": "cached",
+    "metric": "driver_us",
+    "a": 26.9225,
+    "b": 20.9835,
+    "delta": -5.939,
+    "pct": -22.05961556319064
+  },
+  {
+    "folder": "final",
+    "case": "cached",
+    "metric": "front_us",
+    "a": 0.0,
+    "b": 0.0,
+    "delta": 0.0,
+    "pct": null
+  },
+  {
+    "folder": "final",
+    "case": "cached",
+    "metric": "peakcommit",
+    "a": 172.634765625,
+    "b": 170.80078125,
+    "delta": -1.833984375,
+    "pct": -1.0623493873672063
+  },
+  {
+    "folder": "final",
+    "case": "cached",
+    "metric": "peakws",
+    "a": 91.341796875,
+    "b": 92.015625,
+    "delta": 0.673828125,
+    "pct": 0.7376996600166784
+  },
+  {
+    "folder": "final",
+    "case": "cached",
+    "metric": "local",
+    "a": 13.59375,
+    "b": 13.59375,
+    "delta": 0.0,
+    "pct": 0.0
+  },
+  {
+    "folder": "final",
+    "case": "cached",
+    "metric": "shared",
+    "a": 26.109375,
+    "b": 26.109375,
+    "delta": 0.0,
+    "pct": 0.0
+  },
+  {
+    "folder": "final",
+    "case": "cached",
+    "metric": "blob_bytes",
+    "a": 0.826904296875,
+    "b": 0.826904296875,
+    "delta": 0.0,
+    "pct": 0.0
+  },
+  {
+    "folder": "final-reads",
+    "case": "cached",
+    "metric": "wait_us",
+    "a": 185.0395,
+    "b": 37.5,
+    "delta": -147.5395,
+    "pct": -79.73405678247077
+  },
+  {
+    "folder": "final-reads",
+    "case": "cached",
+    "metric": "submit_us",
+    "a": 309.9235,
+    "b": 162.871,
+    "delta": -147.05249999999998,
+    "pct": -47.447999264334584
+  },
+  {
+    "folder": "final-reads",
+    "case": "cached",
+    "metric": "fence_us",
+    "a": 312.8155,
+    "b": 166.2165,
+    "delta": -146.599,
+    "pct": -46.86436573635258
+  },
+  {
+    "folder": "final-reads",
+    "case": "cached",
+    "metric": "end_us",
+    "a": 314.2155,
+    "b": 168.1905,
+    "delta": -146.02500000000003,
+    "pct": -46.47288246442331
+  },
+  {
+    "folder": "final-reads",
+    "case": "cached",
+    "metric": "pool95",
+    "a": 3.543,
+    "b": 0.784,
+    "delta": -2.7590000000000003,
+    "pct": -77.87186000564493
+  },
+  {
+    "folder": "final-reads",
+    "case": "cached",
+    "metric": "pool99",
+    "a": 13.341,
+    "b": 3.224,
+    "delta": -10.116999999999999,
+    "pct": -75.8338955100817
+  },
+  {
+    "folder": "final-reads",
+    "case": "cached",
+    "metric": "worst",
+    "a": 470.984,
+    "b": 386.253,
+    "delta": -84.731,
+    "pct": -17.990207735294614
+  },
+  {
+    "folder": "final-reads",
+    "case": "cached",
+    "metric": "init_us",
+    "a": 237.0645,
+    "b": 246.404,
+    "delta": 9.339499999999987,
+    "pct": 3.939645117678938
+  },
+  {
+    "folder": "final-reads",
+    "case": "cached",
+    "metric": "create_us",
+    "a": 2.345,
+    "b": 2.486,
+    "delta": 0.14100000000000001,
+    "pct": 6.0127931769722816
+  },
+  {
+    "folder": "final-reads",
+    "case": "cached",
+    "metric": "cpu_ms",
+    "a": 335.9375,
+    "b": 343.75,
+    "delta": 7.8125,
+    "pct": 2.3255813953488373
+  },
+  {
+    "folder": "final-reads",
+    "case": "cached",
+    "metric": "wall_ms",
+    "a": 719.287149997399,
+    "b": 515.8747000023141,
+    "delta": -203.4124499950849,
+    "pct": -28.27972806073631
+  },
+  {
+    "folder": "final-reads",
+    "case": "cached",
+    "metric": "calls",
+    "a": 64.0,
+    "b": 64.0,
+    "delta": 0.0,
+    "pct": 0.0
+  },
+  {
+    "folder": "final-reads",
+    "case": "cached",
+    "metric": "driver_us",
+    "a": 25.154,
+    "b": 22.0775,
+    "delta": -3.0764999999999993,
+    "pct": -12.230659139699448
+  },
+  {
+    "folder": "final-reads",
+    "case": "cached",
+    "metric": "front_us",
+    "a": 0.0,
+    "b": 0.0,
+    "delta": 0.0,
+    "pct": null
+  },
+  {
+    "folder": "final-reads",
+    "case": "cached",
+    "metric": "peakcommit",
+    "a": 169.9921875,
+    "b": 171.6796875,
+    "delta": 1.6875,
+    "pct": 0.9926926788914932
+  },
+  {
+    "folder": "final-reads",
+    "case": "cached",
+    "metric": "peakws",
+    "a": 91.5546875,
+    "b": 92.765625,
+    "delta": 1.2109375,
+    "pct": 1.3226384503797253
+  },
+  {
+    "folder": "final-reads",
+    "case": "cached",
+    "metric": "local",
+    "a": 13.59375,
+    "b": 13.59375,
+    "delta": 0.0,
+    "pct": 0.0
+  },
+  {
+    "folder": "final-reads",
+    "case": "cached",
+    "metric": "shared",
+    "a": 26.109375,
+    "b": 26.109375,
+    "delta": 0.0,
+    "pct": 0.0
+  },
+  {
+    "folder": "final-reads",
+    "case": "cached",
+    "metric": "blob_bytes",
+    "a": 0.826904296875,
+    "b": 0.826904296875,
+    "delta": 0.0,
+    "pct": 0.0
+  },
+  {
+    "folder": "final",
+    "case": "full",
+    "metric": "wait_us",
+    "a": 1395.2805,
+    "b": 0.128,
+    "delta": -1395.1525000000001,
+    "pct": -99.99082621738066
+  },
+  {
+    "folder": "final",
+    "case": "full",
+    "metric": "submit_us",
+    "a": 2197.0675,
+    "b": 803.4985,
+    "delta": -1393.569,
+    "pct": -63.42859288574429
+  },
+  {
+    "folder": "final",
+    "case": "full",
+    "metric": "fence_us",
+    "a": 2199.3875,
+    "b": 805.7715,
+    "delta": -1393.616,
+    "pct": -63.36382288250707
+  },
+  {
+    "folder": "final",
+    "case": "full",
+    "metric": "end_us",
+    "a": 2199.4205,
+    "b": 807.902,
+    "delta": -1391.5185000000001,
+    "pct": -63.26750614536874
+  },
+  {
+    "folder": "final",
+    "case": "full",
+    "metric": "pool95",
+    "a": 58.018,
+    "b": 0.016,
+    "delta": -58.002,
+    "pct": -99.97242235168396
+  },
+  {
+    "folder": "final",
+    "case": "full",
+    "metric": "pool99",
+    "a": 85.634,
+    "b": 0.04,
+    "delta": -85.594,
+    "pct": -99.9532895812411
+  },
+  {
+    "folder": "final",
+    "case": "full",
+    "metric": "worst",
+    "a": 95.888,
+    "b": 0.044,
+    "delta": -95.84400000000001,
+    "pct": -99.95411313198733
+  },
+  {
+    "folder": "final",
+    "case": "full",
+    "metric": "init_us",
+    "a": 234.7285,
+    "b": 241.5585,
+    "delta": 6.8300000000000125,
+    "pct": 2.9097446624504535
+  },
+  {
+    "folder": "final",
+    "case": "full",
+    "metric": "create_us",
+    "a": 0.0655,
+    "b": 2.357,
+    "delta": 2.2915,
+    "pct": 3498.473282442748
+  },
+  {
+    "folder": "final",
+    "case": "full",
+    "metric": "cpu_ms",
+    "a": 2015.625,
+    "b": 1929.6875,
+    "delta": -85.9375,
+    "pct": -4.263565891472868
+  },
+  {
+    "folder": "final",
+    "case": "full",
+    "metric": "wall_ms",
+    "a": 2564.1805500017654,
+    "b": 1155.4520999998203,
+    "delta": -1408.728450001945,
+    "pct": -54.9387386157724
+  },
+  {
+    "folder": "final",
+    "case": "full",
+    "metric": "calls",
+    "a": 32.0,
+    "b": 32.0,
+    "delta": 0.0,
+    "pct": 0.0
+  },
+  {
+    "folder": "final",
+    "case": "full",
+    "metric": "driver_us",
+    "a": 605.8075,
+    "b": 609.2825,
+    "delta": 3.4750000000000227,
+    "pct": 0.5736145557788609
+  },
+  {
+    "folder": "final",
+    "case": "full",
+    "metric": "front_us",
+    "a": 778.277,
+    "b": 746.191,
+    "delta": -32.08600000000001,
+    "pct": -4.122696674834283
+  },
+  {
+    "folder": "final",
+    "case": "full",
+    "metric": "peakcommit",
+    "a": 183.30859375,
+    "b": 193.822265625,
+    "delta": 10.513671875,
+    "pct": 5.735504080806359
+  },
+  {
+    "folder": "final",
+    "case": "full",
+    "metric": "peakws",
+    "a": 128.97265625,
+    "b": 124.640625,
+    "delta": -4.33203125,
+    "pct": -3.358875730684193
+  },
+  {
+    "folder": "final",
+    "case": "full",
+    "metric": "local",
+    "a": 13.15625,
+    "b": 13.09375,
+    "delta": -0.0625,
+    "pct": -0.4750593824228028
+  },
+  {
+    "folder": "final",
+    "case": "full",
+    "metric": "shared",
+    "a": 25.609375,
+    "b": 25.609375,
+    "delta": 0.0,
+    "pct": 0.0
+  },
+  {
+    "folder": "final",
+    "case": "full",
+    "metric": "blob_bytes",
+    "a": 0.3314208984375,
+    "b": 0.3314208984375,
+    "delta": 0.0,
+    "pct": 0.0
+  },
+  {
+    "folder": "final",
+    "case": "nolead",
+    "metric": "wait_us",
+    "a": 921.3135,
+    "b": 927.3015,
+    "delta": 5.988000000000056,
+    "pct": 0.6499416322457076
+  },
+  {
+    "folder": "final",
+    "case": "nolead",
+    "metric": "submit_us",
+    "a": 922.4585,
+    "b": 930.6885,
+    "delta": 8.230000000000018,
+    "pct": 0.8921810574676279
+  },
+  {
+    "folder": "final",
+    "case": "nolead",
+    "metric": "fence_us",
+    "a": 924.6755,
+    "b": 932.777,
+    "delta": 8.101499999999987,
+    "pct": 0.8761451990455016
+  },
+  {
+    "folder": "final",
+    "case": "nolead",
+    "metric": "end_us",
+    "a": 924.707,
+    "b": 934.268,
+    "delta": 9.561000000000035,
+    "pct": 1.0339491319953278
+  },
+  {
+    "folder": "final",
+    "case": "nolead",
+    "metric": "pool95",
+    "a": 47.119,
+    "b": 50.553,
+    "delta": 3.4339999999999975,
+    "pct": 7.287930558797932
+  },
+  {
+    "folder": "final",
+    "case": "nolead",
+    "metric": "pool99",
+    "a": 80.285,
+    "b": 58.136,
+    "delta": -22.148999999999994,
+    "pct": -27.58796786448277
+  },
+  {
+    "folder": "final",
+    "case": "nolead",
+    "metric": "worst",
+    "a": 80.285,
+    "b": 58.136,
+    "delta": -22.148999999999994,
+    "pct": -27.58796786448277
+  },
+  {
+    "folder": "final",
+    "case": "nolead",
+    "metric": "init_us",
+    "a": 256.43,
+    "b": 235.985,
+    "delta": -20.444999999999993,
+    "pct": -7.972936083921535
+  },
+  {
+    "folder": "final",
+    "case": "nolead",
+    "metric": "create_us",
+    "a": 0.0535,
+    "b": 2.2665,
+    "delta": 2.213,
+    "pct": 4136.448598130842
+  },
+  {
+    "folder": "final",
+    "case": "nolead",
+    "metric": "cpu_ms",
+    "a": 1390.625,
+    "b": 1375.0,
+    "delta": -15.625,
+    "pct": -1.1235955056179776
+  },
+  {
+    "folder": "final",
+    "case": "nolead",
+    "metric": "wall_ms",
+    "a": 1334.927100000641,
+    "b": 1265.9540500026196,
+    "delta": -68.97304999802145,
+    "pct": -5.166802741362305
+  },
+  {
+    "folder": "final",
+    "case": "nolead",
+    "metric": "calls",
+    "a": 24.0,
+    "b": 24.0,
+    "delta": 0.0,
+    "pct": 0.0
+  },
+  {
+    "folder": "final",
+    "case": "nolead",
+    "metric": "driver_us",
+    "a": 410.9085,
+    "b": 404.057,
+    "delta": -6.851499999999987,
+    "pct": -1.667402840291692
+  },
+  {
+    "folder": "final",
+    "case": "nolead",
+    "metric": "front_us",
+    "a": 500.62,
+    "b": 516.6345,
+    "delta": 16.014499999999998,
+    "pct": 3.1989333226798764
+  },
+  {
+    "folder": "final",
+    "case": "nolead",
+    "metric": "peakcommit",
+    "a": 181.322265625,
+    "b": 176.16015625,
+    "delta": -5.162109375,
+    "pct": -2.846925256094014
+  },
+  {
+    "folder": "final",
+    "case": "nolead",
+    "metric": "peakws",
+    "a": 125.6015625,
+    "b": 116.40625,
+    "delta": -9.1953125,
+    "pct": -7.32101760278659
+  },
+  {
+    "folder": "final",
+    "case": "nolead",
+    "metric": "local",
+    "a": 13.03125,
+    "b": 13.03125,
+    "delta": 0.0,
+    "pct": 0.0
+  },
+  {
+    "folder": "final",
+    "case": "nolead",
+    "metric": "shared",
+    "a": 25.609375,
+    "b": 25.609375,
+    "delta": 0.0,
+    "pct": 0.0
+  },
+  {
+    "folder": "final",
+    "case": "nolead",
+    "metric": "blob_bytes",
+    "a": 0.217620849609375,
+    "b": 0.217620849609375,
+    "delta": 0.0,
+    "pct": 0.0
+  },
+  {
+    "folder": "final",
+    "case": "wrong",
+    "metric": "wait_us",
+    "a": 902.609,
+    "b": 912.323,
+    "delta": 9.713999999999942,
+    "pct": 1.0762135099472685
+  },
+  {
+    "folder": "final",
+    "case": "wrong",
+    "metric": "submit_us",
+    "a": 903.831,
+    "b": 915.9435,
+    "delta": 12.112499999999955,
+    "pct": 1.3401288515220162
+  },
+  {
+    "folder": "final",
+    "case": "wrong",
+    "metric": "fence_us",
+    "a": 906.1455,
+    "b": 918.1945,
+    "delta": 12.048999999999978,
+    "pct": 1.3296981555390364
+  },
+  {
+    "folder": "final",
+    "case": "wrong",
+    "metric": "end_us",
+    "a": 906.1785,
+    "b": 919.621,
+    "delta": 13.442499999999995,
+    "pct": 1.4834273821327693
+  },
+  {
+    "folder": "final",
+    "case": "wrong",
+    "metric": "pool95",
+    "a": 50.021,
+    "b": 54.208,
+    "delta": 4.186999999999998,
+    "pct": 8.370484396553442
+  },
+  {
+    "folder": "final",
+    "case": "wrong",
+    "metric": "pool99",
+    "a": 92.835,
+    "b": 63.469,
+    "delta": -29.365999999999993,
+    "pct": -31.632466203479286
+  },
+  {
+    "folder": "final",
+    "case": "wrong",
+    "metric": "worst",
+    "a": 92.835,
+    "b": 63.469,
+    "delta": -29.365999999999993,
+    "pct": -31.632466203479286
+  },
+  {
+    "folder": "final",
+    "case": "wrong",
+    "metric": "init_us",
+    "a": 285.803,
+    "b": 296.066,
+    "delta": 10.262999999999977,
+    "pct": 3.5909350146779344
+  },
+  {
+    "folder": "final",
+    "case": "wrong",
+    "metric": "create_us",
+    "a": 0.0725,
+    "b": 2.534,
+    "delta": 2.4615,
+    "pct": 3395.1724137931037
+  },
+  {
+    "folder": "final",
+    "case": "wrong",
+    "metric": "cpu_ms",
+    "a": 1453.125,
+    "b": 1367.1875,
+    "delta": -85.9375,
+    "pct": -5.913978494623656
+  },
+  {
+    "folder": "final",
+    "case": "wrong",
+    "metric": "wall_ms",
+    "a": 1292.0215000012831,
+    "b": 1420.4446000039752,
+    "delta": 128.42310000269208,
+    "pct": 9.939703015976479
+  },
+  {
+    "folder": "final",
+    "case": "wrong",
+    "metric": "calls",
+    "a": 24.0,
+    "b": 24.0,
+    "delta": 0.0,
+    "pct": 0.0
+  },
+  {
+    "folder": "final",
+    "case": "wrong",
+    "metric": "driver_us",
+    "a": 406.136,
+    "b": 400.401,
+    "delta": -5.735000000000014,
+    "pct": -1.412088561467098
+  },
+  {
+    "folder": "final",
+    "case": "wrong",
+    "metric": "front_us",
+    "a": 502.502,
+    "b": 505.8445,
+    "delta": 3.3424999999999727,
+    "pct": 0.6651714819045442
+  },
+  {
+    "folder": "final",
+    "case": "wrong",
+    "metric": "peakcommit",
+    "a": 180.46875,
+    "b": 175.158203125,
+    "delta": -5.310546875,
+    "pct": -2.9426406926406927
+  },
+  {
+    "folder": "final",
+    "case": "wrong",
+    "metric": "peakws",
+    "a": 125.767578125,
+    "b": 115.8203125,
+    "delta": -9.947265625,
+    "pct": -7.909244793688755
+  },
+  {
+    "folder": "final",
+    "case": "wrong",
+    "metric": "local",
+    "a": 13.03125,
+    "b": 13.03125,
+    "delta": 0.0,
+    "pct": 0.0
+  },
+  {
+    "folder": "final",
+    "case": "wrong",
+    "metric": "shared",
+    "a": 25.609375,
+    "b": 25.609375,
+    "delta": 0.0,
+    "pct": 0.0
+  },
+  {
+    "folder": "final",
+    "case": "wrong",
+    "metric": "blob_bytes",
+    "a": 0.217620849609375,
+    "b": 0.217620849609375,
+    "delta": 0.0,
+    "pct": 0.0
+  },
+  {
+    "folder": "final-tails",
+    "case": "nolead",
+    "metric": "wait_us",
+    "a": 966.796,
+    "b": 925.996,
+    "delta": -40.80000000000007,
+    "pct": -4.22012503154751
+  },
+  {
+    "folder": "final-tails",
+    "case": "nolead",
+    "metric": "submit_us",
+    "a": 968.199,
+    "b": 929.417,
+    "delta": -38.781999999999925,
+    "pct": -4.005581497192202
+  },
+  {
+    "folder": "final-tails",
+    "case": "nolead",
+    "metric": "fence_us",
+    "a": 971.092,
+    "b": 931.921,
+    "delta": -39.170999999999935,
+    "pct": -4.033706384153091
+  },
+  {
+    "folder": "final-tails",
+    "case": "nolead",
+    "metric": "end_us",
+    "a": 971.13,
+    "b": 933.532,
+    "delta": -37.597999999999956,
+    "pct": -3.8715722920721176
+  },
+  {
+    "folder": "final-tails",
+    "case": "nolead",
+    "metric": "pool95",
+    "a": 59.08,
+    "b": 48.468,
+    "delta": -10.611999999999995,
+    "pct": -17.96208530805686
+  },
+  {
+    "folder": "final-tails",
+    "case": "nolead",
+    "metric": "pool99",
+    "a": 94.585,
+    "b": 78.835,
+    "delta": -15.75,
+    "pct": -16.651688957022785
+  },
+  {
+    "folder": "final-tails",
+    "case": "nolead",
+    "metric": "worst",
+    "a": 101.807,
+    "b": 82.239,
+    "delta": -19.567999999999998,
+    "pct": -19.220682271356583
+  },
+  {
+    "folder": "final-tails",
+    "case": "nolead",
+    "metric": "init_us",
+    "a": 242.1705,
+    "b": 245.22,
+    "delta": 3.0494999999999948,
+    "pct": 1.2592367773944368
+  },
+  {
+    "folder": "final-tails",
+    "case": "nolead",
+    "metric": "create_us",
+    "a": 0.063,
+    "b": 2.2805,
+    "delta": 2.2175,
+    "pct": 3519.8412698412694
+  },
+  {
+    "folder": "final-tails",
+    "case": "nolead",
+    "metric": "cpu_ms",
+    "a": 1484.375,
+    "b": 1390.625,
+    "delta": -93.75,
+    "pct": -6.315789473684211
+  },
+  {
+    "folder": "final-tails",
+    "case": "nolead",
+    "metric": "wall_ms",
+    "a": 1360.3658499996527,
+    "b": 1287.6494500014815,
+    "delta": -72.71639999817125,
+    "pct": -5.3453561773981475
+  },
+  {
+    "folder": "final-tails",
+    "case": "nolead",
+    "metric": "calls",
+    "a": 24.0,
+    "b": 24.0,
+    "delta": 0.0,
+    "pct": 0.0
+  },
+  {
+    "folder": "final-tails",
+    "case": "nolead",
+    "metric": "driver_us",
+    "a": 432.0195,
+    "b": 403.9015,
+    "delta": -28.117999999999995,
+    "pct": -6.508502509724675
+  },
+  {
+    "folder": "final-tails",
+    "case": "nolead",
+    "metric": "front_us",
+    "a": 523.46,
+    "b": 512.723,
+    "delta": -10.73700000000008,
+    "pct": -2.051159591945914
+  },
+  {
+    "folder": "final-tails",
+    "case": "nolead",
+    "metric": "peakcommit",
+    "a": 181.537109375,
+    "b": 176.1015625,
+    "delta": -5.435546875,
+    "pct": -2.994179478627605
+  },
+  {
+    "folder": "final-tails",
+    "case": "nolead",
+    "metric": "peakws",
+    "a": 128.15234375,
+    "b": 118.51953125,
+    "delta": -9.6328125,
+    "pct": -7.516688511598135
+  },
+  {
+    "folder": "final-tails",
+    "case": "nolead",
+    "metric": "local",
+    "a": 13.03125,
+    "b": 13.03125,
+    "delta": 0.0,
+    "pct": 0.0
+  },
+  {
+    "folder": "final-tails",
+    "case": "nolead",
+    "metric": "shared",
+    "a": 25.609375,
+    "b": 25.609375,
+    "delta": 0.0,
+    "pct": 0.0
+  },
+  {
+    "folder": "final-tails",
+    "case": "nolead",
+    "metric": "blob_bytes",
+    "a": 0.217620849609375,
+    "b": 0.217620849609375,
+    "delta": 0.0,
+    "pct": 0.0
+  },
+  {
+    "folder": "final-tails",
+    "case": "wrong",
+    "metric": "wait_us",
+    "a": 922.6345,
+    "b": 900.315,
+    "delta": -22.319499999999948,
+    "pct": -2.4191052903397767
+  },
+  {
+    "folder": "final-tails",
+    "case": "wrong",
+    "metric": "submit_us",
+    "a": 923.749,
+    "b": 903.6355,
+    "delta": -20.113500000000045,
+    "pct": -2.1773771879590718
+  },
+  {
+    "folder": "final-tails",
+    "case": "wrong",
+    "metric": "fence_us",
+    "a": 925.9135,
+    "b": 906.2245,
+    "delta": -19.688999999999965,
+    "pct": -2.1264405368320003
+  },
+  {
+    "folder": "final-tails",
+    "case": "wrong",
+    "metric": "end_us",
+    "a": 925.944,
+    "b": 907.6865,
+    "delta": -18.257499999999936,
+    "pct": -1.9717715110200982
+  },
+  {
+    "folder": "final-tails",
+    "case": "wrong",
+    "metric": "pool95",
+    "a": 52.127,
+    "b": 49.509,
+    "delta": -2.618000000000002,
+    "pct": -5.022349262378425
+  },
+  {
+    "folder": "final-tails",
+    "case": "wrong",
+    "metric": "pool99",
+    "a": 103.95,
+    "b": 67.888,
+    "delta": -36.062,
+    "pct": -34.69167869167869
+  },
+  {
+    "folder": "final-tails",
+    "case": "wrong",
+    "metric": "worst",
+    "a": 107.512,
+    "b": 75.676,
+    "delta": -31.836,
+    "pct": -29.611578242428752
+  },
+  {
+    "folder": "final-tails",
+    "case": "wrong",
+    "metric": "init_us",
+    "a": 238.8175,
+    "b": 507.572,
+    "delta": 268.7545,
+    "pct": 112.53551351973788
+  },
+  {
+    "folder": "final-tails",
+    "case": "wrong",
+    "metric": "create_us",
+    "a": 0.073,
+    "b": 2.305,
+    "delta": 2.232,
+    "pct": 3057.534246575343
+  },
+  {
+    "folder": "final-tails",
+    "case": "wrong",
+    "metric": "cpu_ms",
+    "a": 1375.0,
+    "b": 1359.375,
+    "delta": -15.625,
+    "pct": -1.1363636363636365
+  },
+  {
+    "folder": "final-tails",
+    "case": "wrong",
+    "metric": "wall_ms",
+    "a": 1297.615700001188,
+    "b": 1531.08340000108,
+    "delta": 233.46769999989192,
+    "pct": 17.99205265470186
+  },
+  {
+    "folder": "final-tails",
+    "case": "wrong",
+    "metric": "calls",
+    "a": 24.0,
+    "b": 24.0,
+    "delta": 0.0,
+    "pct": 0.0
+  },
+  {
+    "folder": "final-tails",
+    "case": "wrong",
+    "metric": "driver_us",
+    "a": 413.515,
+    "b": 389.4415,
+    "delta": -24.073499999999967,
+    "pct": -5.821675150840953
+  },
+  {
+    "folder": "final-tails",
+    "case": "wrong",
+    "metric": "front_us",
+    "a": 511.427,
+    "b": 504.307,
+    "delta": -7.1200000000000045,
+    "pct": -1.3921830486071334
+  },
+  {
+    "folder": "final-tails",
+    "case": "wrong",
+    "metric": "peakcommit",
+    "a": 180.7734375,
+    "b": 175.8828125,
+    "delta": -4.890625,
+    "pct": -2.705389169799905
+  },
+  {
+    "folder": "final-tails",
+    "case": "wrong",
+    "metric": "peakws",
+    "a": 128.533203125,
+    "b": 118.80078125,
+    "delta": -9.732421875,
+    "pct": -7.571912656323603
+  },
+  {
+    "folder": "final-tails",
+    "case": "wrong",
+    "metric": "local",
+    "a": 13.03125,
+    "b": 13.03125,
+    "delta": 0.0,
+    "pct": 0.0
+  },
+  {
+    "folder": "final-tails",
+    "case": "wrong",
+    "metric": "shared",
+    "a": 25.609375,
+    "b": 25.609375,
+    "delta": 0.0,
+    "pct": 0.0
+  },
+  {
+    "folder": "final-tails",
+    "case": "wrong",
+    "metric": "blob_bytes",
+    "a": 0.217620849609375,
+    "b": 0.217620849609375,
+    "delta": 0.0,
+    "pct": 0.0
+  }
+]

@@ -1,0 +1,354 @@
+{
+  "s3-rua": {
+    "gap": {
+      "n": 1304,
+      "last_may_be_31": 1021,
+      "unique": 1285,
+      "last_always_single": 1304,
+      "ordered_when_late": 35,
+      "late": 12858,
+      "single": 12391,
+      "delay": {
+        "n": 1304,
+        "mean": 11450.752,
+        "median": 11410.0,
+        "p95": 20206,
+        "p99": 23795
+      },
+      "distance": {
+        "n": 1304,
+        "mean": -112.578,
+        "median": -13.0,
+        "p95": 17,
+        "p99": 31
+      },
+      "earlier_work": {
+        "n": 1304,
+        "mean": 4146.041,
+        "median": 3020.0,
+        "p95": 12527,
+        "p99": 16956
+      },
+      "late_work": {
+        "n": 1304,
+        "mean": 553.859,
+        "median": 262.0,
+        "p95": 1701,
+        "p99": 5261
+      },
+      "commands": {
+        "n": 1304,
+        "mean": 411.655,
+        "median": 44.0,
+        "p95": 1272,
+        "p99": 5718
+      },
+      "last_min": {
+        "n": 1304,
+        "mean": 4,
+        "median": 4.0,
+        "p95": 4,
+        "p99": 4
+      },
+      "last_max": {
+        "n": 1304,
+        "mean": 4,
+        "median": 4.0,
+        "p95": 4,
+        "p99": 4
+      }
+    },
+    "other": {
+      "n": 811,
+      "last_may_be_31": 695,
+      "unique": 796,
+      "last_always_single": 811,
+      "ordered_when_late": 6,
+      "late": 3172,
+      "single": 3127,
+      "delay": {
+        "n": 811,
+        "mean": 918.572,
+        "median": 1,
+        "p95": 5082,
+        "p99": 10667
+      },
+      "distance": {
+        "n": 811,
+        "mean": 3742.639,
+        "median": 397,
+        "p95": 4107,
+        "p99": 9424
+      },
+      "earlier_work": {
+        "n": 811,
+        "mean": 524.28,
+        "median": 0,
+        "p95": 3344,
+        "p99": 5082
+      },
+      "late_work": {
+        "n": 811,
+        "mean": 93.832,
+        "median": 0,
+        "p95": 393,
+        "p99": 1501
+      },
+      "commands": {
+        "n": 811,
+        "mean": 60.293,
+        "median": 0,
+        "p95": 82,
+        "p99": 1548
+      },
+      "last_min": {
+        "n": 811,
+        "mean": 4,
+        "median": 4,
+        "p95": 4,
+        "p99": 4
+      },
+      "last_max": {
+        "n": 811,
+        "mean": 4,
+        "median": 4,
+        "p95": 4,
+        "p99": 4
+      }
+    },
+    "long_control": {
+      "n": 42,
+      "last_may_be_31": 39,
+      "unique": 41,
+      "last_always_single": 42,
+      "ordered_when_late": 0,
+      "late": 446,
+      "single": 429,
+      "delay": {
+        "n": 42,
+        "mean": 7998,
+        "median": 7266.0,
+        "p95": 12215,
+        "p99": 13507
+      },
+      "distance": {
+        "n": 42,
+        "mean": -119.333,
+        "median": -14.0,
+        "p95": 20,
+        "p99": 31
+      },
+      "earlier_work": {
+        "n": 42,
+        "mean": 3856.619,
+        "median": 3822.5,
+        "p95": 5806,
+        "p99": 10794
+      },
+      "late_work": {
+        "n": 42,
+        "mean": 691.762,
+        "median": 307.0,
+        "p95": 2361,
+        "p99": 5215
+      },
+      "commands": {
+        "n": 42,
+        "mean": 476.524,
+        "median": 44.0,
+        "p95": 2594,
+        "p99": 4302
+      },
+      "last_min": {
+        "n": 42,
+        "mean": 4,
+        "median": 4.0,
+        "p95": 4,
+        "p99": 4
+      },
+      "last_max": {
+        "n": 42,
+        "mean": 4,
+        "median": 4.0,
+        "p95": 4,
+        "p99": 4
+      }
+    }
+  },
+  "s3-diag": {
+    "gap": {
+      "n": 1387,
+      "last_may_be_31": 1032,
+      "unique": 1371,
+      "last_always_single": 1387,
+      "ordered_when_late": 30,
+      "late": 13621,
+      "single": 13234,
+      "delay": {
+        "n": 1387,
+        "mean": 11254.579,
+        "median": 11244,
+        "p95": 20054,
+        "p99": 22755
+      },
+      "distance": {
+        "n": 1387,
+        "mean": -67.851,
+        "median": -14,
+        "p95": 20,
+        "p99": 34
+      },
+      "earlier_work": {
+        "n": 1387,
+        "mean": 4268.136,
+        "median": 3363,
+        "p95": 11970,
+        "p99": 16249
+      },
+      "late_work": {
+        "n": 1387,
+        "mean": 392.373,
+        "median": 240,
+        "p95": 1110,
+        "p99": 3336
+      },
+      "commands": {
+        "n": 1387,
+        "mean": 257.536,
+        "median": 40,
+        "p95": 1078,
+        "p99": 4816
+      },
+      "last_min": {
+        "n": 1387,
+        "mean": 4,
+        "median": 4,
+        "p95": 4,
+        "p99": 4
+      },
+      "last_max": {
+        "n": 1387,
+        "mean": 4,
+        "median": 4,
+        "p95": 4,
+        "p99": 4
+      }
+    },
+    "other": {
+      "n": 781,
+      "last_may_be_31": 608,
+      "unique": 771,
+      "last_always_single": 781,
+      "ordered_when_late": 5,
+      "late": 3246,
+      "single": 3195,
+      "delay": {
+        "n": 781,
+        "mean": 1061.383,
+        "median": 1,
+        "p95": 5372,
+        "p99": 10369
+      },
+      "distance": {
+        "n": 781,
+        "mean": 1009.822,
+        "median": 253,
+        "p95": 5077,
+        "p99": 10084
+      },
+      "earlier_work": {
+        "n": 781,
+        "mean": 620.526,
+        "median": 0,
+        "p95": 3321,
+        "p99": 6697
+      },
+      "late_work": {
+        "n": 781,
+        "mean": 94.455,
+        "median": 0,
+        "p95": 455,
+        "p99": 1183
+      },
+      "commands": {
+        "n": 781,
+        "mean": 46.68,
+        "median": 0,
+        "p95": 115,
+        "p99": 1076
+      },
+      "last_min": {
+        "n": 781,
+        "mean": 4,
+        "median": 4,
+        "p95": 4,
+        "p99": 4
+      },
+      "last_max": {
+        "n": 781,
+        "mean": 4,
+        "median": 4,
+        "p95": 4,
+        "p99": 4
+      }
+    },
+    "long_control": {
+      "n": 43,
+      "last_may_be_31": 29,
+      "unique": 43,
+      "last_always_single": 43,
+      "ordered_when_late": 1,
+      "late": 471,
+      "single": 458,
+      "delay": {
+        "n": 43,
+        "mean": 7994.605,
+        "median": 7367,
+        "p95": 12704,
+        "p99": 15760
+      },
+      "distance": {
+        "n": 43,
+        "mean": -52.581,
+        "median": -44,
+        "p95": 19,
+        "p99": 62
+      },
+      "earlier_work": {
+        "n": 43,
+        "mean": 4354.326,
+        "median": 4350,
+        "p95": 8101,
+        "p99": 9148
+      },
+      "late_work": {
+        "n": 43,
+        "mean": 458.395,
+        "median": 257,
+        "p95": 1183,
+        "p99": 5335
+      },
+      "commands": {
+        "n": 43,
+        "mean": 284.349,
+        "median": 52,
+        "p95": 1176,
+        "p99": 6158
+      },
+      "last_min": {
+        "n": 43,
+        "mean": 4,
+        "median": 4,
+        "p95": 4,
+        "p99": 4
+      },
+      "last_max": {
+        "n": 43,
+        "mean": 4,
+        "median": 4,
+        "p95": 4,
+        "p99": 4
+      }
+    }
+  }
+}

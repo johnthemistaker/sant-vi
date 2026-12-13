@@ -1,0 +1,593 @@
+{
+  "counts": {
+    "quadros": 1260,
+    "presents": 1260,
+    "sendprep": 1286,
+    "fg": 132,
+    "streamline_vram": 12,
+    "streamline_resultados": 2,
+    "dxgi": 0,
+    "texheap": 0,
+    "tempos": 0,
+    "fg_restarts": 3
+  },
+  "dense": {
+    "windows": 674,
+    "fps": [
+      0.6,
+      24.9,
+      30.8
+    ],
+    "cpu_ms": [
+      3.1,
+      11.649999999999999,
+      27.9
+    ],
+    "gpu_wait_ms": [
+      0.0,
+      0.0,
+      12.5
+    ],
+    "draws": [
+      4000,
+      6731.5,
+      15381
+    ],
+    "p50_ms": [
+      33.2,
+      39.0,
+      69.8
+    ],
+    "p95_ms": [
+      34.1,
+      50.5,
+      6103.4
+    ],
+    "p99_ms": [
+      34.6,
+      61.2,
+      6103.4
+    ],
+    "max_ms": [
+      35.1,
+      70.55,
+      6103.4
+    ]
+  },
+  "first_dense": {
+    "time": "2026-12-10T11:00:15.726331-03:00",
+    "line": 1501,
+    "fps": 0.6,
+    "ms": 1550.7,
+    "cpu_ms": 16.6,
+    "copies_ms": 0.0,
+    "copies_mb": 0.1,
+    "gpu_wait_ms": 0.0,
+    "copyback_ms": 0.0,
+    "copyback_mb": 0.0,
+    "draws": 5179,
+    "dropped": 437,
+    "making": 63,
+    "count": 4,
+    "min_ms": 32.9,
+    "p50_ms": 33.4,
+    "p95_ms": 6103.4,
+    "p99_ms": 6103.4,
+    "max_ms": 6103.4
+  },
+  "fg_last": {
+    "time": "2026-12-10T11:30:04.942064-03:00",
+    "line": 2796,
+    "status": "0x0",
+    "presented_each": 2
+  },
+  "fg_last_2x": {
+    "time": "2026-12-10T11:30:04.942064-03:00",
+    "line": 2796,
+    "status": "0x0",
+    "presented_each": 2
+  },
+  "fg_non_2x": [
+    {
+      "time": "2026-12-10T11:00:15.176317-03:00",
+      "line": 1497,
+      "status": "0x0",
+      "presented_each": 1
+    },
+    {
+      "time": "2026-12-10T11:07:55.222945-03:00",
+      "line": 1867,
+      "status": "0x0",
+      "presented_each": 1
+    },
+    {
+      "time": "2026-12-10T11:26:01.756803-03:00",
+      "line": 2625,
+      "status": "0x0",
+      "presented_each": 1
+    }
+  ],
+  "streamline_results": [
+    {
+      "time": "2026-12-10T11:10:02.188975-03:00",
+      "line": 1968,
+      "api": "slDLSSGGetState",
+      "result": 39
+    },
+    {
+      "time": "2026-12-10T11:44:18.238962-03:00",
+      "line": 3370,
+      "api": "slDLSSGSetOptions",
+      "result": 39
+    }
+  ],
+  "first_pressure": {
+    "time": "2026-12-10T11:44:28.261530-03:00",
+    "line": 3377,
+    "allocated_sl_mb": 7828.27,
+    "budget_sl_mb": 7012.42,
+    "headroom_sl_mb": -815.85
+  },
+  "dense_before": {
+    "windows": 362,
+    "fps": [
+      0.6,
+      24.0,
+      30.4
+    ],
+    "cpu_ms": [
+      3.3,
+      11.55,
+      27.9
+    ],
+    "gpu_wait_ms": [
+      0.0,
+      0.0,
+      12.5
+    ],
+    "draws": [
+      4000,
+      6654.5,
+      15381
+    ],
+    "p50_ms": [
+      33.2,
+      40.150000000000006,
+      69.8
+    ],
+    "p95_ms": [
+      34.2,
+      52.150000000000006,
+      6103.4
+    ],
+    "p99_ms": [
+      34.6,
+      64.15,
+      6103.4
+    ],
+    "max_ms": [
+      35.1,
+      72.35,
+      6103.4
+    ],
+    "largest_hitches": [
+      {
+        "time": "2026-12-10T11:00:15.726331-03:00",
+        "line": 1501,
+        "fps": 0.6,
+        "ms": 1550.7,
+        "cpu_ms": 16.6,
+        "copies_ms": 0.0,
+        "copies_mb": 0.1,
+        "gpu_wait_ms": 0.0,
+        "copyback_ms": 0.0,
+        "copyback_mb": 0.0,
+        "draws": 5179,
+        "dropped": 437,
+        "making": 63,
+        "count": 4,
+        "min_ms": 32.9,
+        "p50_ms": 33.4,
+        "p95_ms": 6103.4,
+        "p99_ms": 6103.4,
+        "max_ms": 6103.4
+      },
+      {
+        "time": "2026-12-10T11:37:03.170027-03:00",
+        "line": 3087,
+        "fps": 24.2,
+        "ms": 41.4,
+        "cpu_ms": 13.0,
+        "copies_ms": 0.1,
+        "copies_mb": 0.3,
+        "gpu_wait_ms": 0.0,
+        "copyback_ms": 0.1,
+        "copyback_mb": 0.0,
+        "draws": 7997,
+        "dropped": 0,
+        "making": 0,
+        "count": 101,
+        "min_ms": 31.9,
+        "p50_ms": 43.9,
+        "p95_ms": 77.6,
+        "p99_ms": 126.7,
+        "max_ms": 580.4
+      },
+      {
+        "time": "2026-12-10T11:32:16.347710-03:00",
+        "line": 2883,
+        "fps": 21.7,
+        "ms": 46.0,
+        "cpu_ms": 11.0,
+        "copies_ms": 0.1,
+        "copies_mb": 0.4,
+        "gpu_wait_ms": 0.0,
+        "copyback_ms": 0.1,
+        "copyback_mb": 0.0,
+        "draws": 7163,
+        "dropped": 0,
+        "making": 0,
+        "count": 87,
+        "min_ms": 31.9,
+        "p50_ms": 46.8,
+        "p95_ms": 91.9,
+        "p99_ms": 479.7,
+        "max_ms": 496.2
+      }
+    ]
+  },
+  "dense_after": {
+    "windows": 312,
+    "fps": [
+      8.6,
+      25.6,
+      30.8
+    ],
+    "cpu_ms": [
+      3.1,
+      11.7,
+      25.6
+    ],
+    "gpu_wait_ms": [
+      0.0,
+      0.0,
+      2.5
+    ],
+    "draws": [
+      4015,
+      6797.0,
+      11712
+    ],
+    "p50_ms": [
+      33.2,
+      37.75,
+      69.6
+    ],
+    "p95_ms": [
+      34.1,
+      48.6,
+      126.5
+    ],
+    "p99_ms": [
+      34.6,
+      58.099999999999994,
+      290.8
+    ],
+    "max_ms": [
+      35.3,
+      66.45,
+      735.8
+    ],
+    "largest_hitches": [
+      {
+        "time": "2026-12-10T12:11:28.792132-03:00",
+        "line": 4349,
+        "fps": 27.8,
+        "ms": 36.0,
+        "cpu_ms": 10.5,
+        "copies_ms": 0.1,
+        "copies_mb": 0.2,
+        "gpu_wait_ms": 0.0,
+        "copyback_ms": 0.0,
+        "copyback_mb": 0.0,
+        "draws": 9095,
+        "dropped": 0,
+        "making": 0,
+        "count": 129,
+        "min_ms": 28.2,
+        "p50_ms": 36.6,
+        "p95_ms": 46.3,
+        "p99_ms": 107.7,
+        "max_ms": 735.8
+      },
+      {
+        "time": "2026-12-10T12:10:27.033839-03:00",
+        "line": 4312,
+        "fps": 14.4,
+        "ms": 69.3,
+        "cpu_ms": 20.6,
+        "copies_ms": 0.1,
+        "copies_mb": 0.3,
+        "gpu_wait_ms": 0.0,
+        "copyback_ms": 0.0,
+        "copyback_mb": 0.0,
+        "draws": 4104,
+        "dropped": 0,
+        "making": 0,
+        "count": 143,
+        "min_ms": 28.2,
+        "p50_ms": 33.3,
+        "p95_ms": 35.2,
+        "p99_ms": 63.4,
+        "max_ms": 695.9
+      },
+      {
+        "time": "2026-12-10T11:54:52.941496-03:00",
+        "line": 3757,
+        "fps": 8.6,
+        "ms": 116.3,
+        "cpu_ms": 25.6,
+        "copies_ms": 0.1,
+        "copies_mb": 0.3,
+        "gpu_wait_ms": 0.0,
+        "copyback_ms": 0.1,
+        "copyback_mb": 0.0,
+        "draws": 9734,
+        "dropped": 0,
+        "making": 0,
+        "count": 66,
+        "min_ms": 36.1,
+        "p50_ms": 69.6,
+        "p95_ms": 126.5,
+        "p99_ms": 142.4,
+        "max_ms": 599.7
+      }
+    ]
+  },
+  "near_before": {
+    "windows": 17,
+    "fps": [
+      18.3,
+      24.5,
+      29.4
+    ],
+    "cpu_ms": [
+      8.7,
+      12.8,
+      21.9
+    ],
+    "gpu_wait_ms": [
+      0.0,
+      0.0,
+      1.3
+    ],
+    "draws": [
+      5609,
+      6673,
+      8847
+    ],
+    "p50_ms": [
+      33.5,
+      38.0,
+      45.8
+    ],
+    "p95_ms": [
+      41.6,
+      50.7,
+      68.7
+    ],
+    "p99_ms": [
+      45.7,
+      75.9,
+      117.1
+    ],
+    "max_ms": [
+      51.9,
+      92.9,
+      208.3
+    ],
+    "largest_hitches": [
+      {
+        "time": "2026-12-10T11:40:11.896827-03:00",
+        "line": 3214,
+        "fps": 22.8,
+        "ms": 43.9,
+        "cpu_ms": 12.8,
+        "copies_ms": 0.1,
+        "copies_mb": 0.3,
+        "gpu_wait_ms": 0.0,
+        "copyback_ms": 0.1,
+        "copyback_mb": 0.0,
+        "draws": 8592,
+        "dropped": 0,
+        "making": 0,
+        "count": 125,
+        "min_ms": 21.3,
+        "p50_ms": 37.5,
+        "p95_ms": 56.5,
+        "p99_ms": 84.2,
+        "max_ms": 208.3
+      },
+      {
+        "time": "2026-12-10T11:40:32.293130-03:00",
+        "line": 3229,
+        "fps": 25.9,
+        "ms": 38.6,
+        "cpu_ms": 10.4,
+        "copies_ms": 0.1,
+        "copies_mb": 0.2,
+        "gpu_wait_ms": 0.0,
+        "copyback_ms": 0.1,
+        "copyback_mb": 0.0,
+        "draws": 5839,
+        "dropped": 0,
+        "making": 0,
+        "count": 131,
+        "min_ms": 8.8,
+        "p50_ms": 36.2,
+        "p95_ms": 47.1,
+        "p99_ms": 107.1,
+        "max_ms": 164.5
+      },
+      {
+        "time": "2026-12-10T11:41:28.384937-03:00",
+        "line": 3269,
+        "fps": 18.3,
+        "ms": 54.8,
+        "cpu_ms": 21.9,
+        "copies_ms": 0.1,
+        "copies_mb": 0.3,
+        "gpu_wait_ms": 0.0,
+        "copyback_ms": 0.1,
+        "copyback_mb": 0.0,
+        "draws": 8422,
+        "dropped": 0,
+        "making": 0,
+        "count": 107,
+        "min_ms": 26.1,
+        "p50_ms": 45.8,
+        "p95_ms": 59.8,
+        "p99_ms": 98.5,
+        "max_ms": 136.9
+      }
+    ]
+  },
+  "near_after": {
+    "windows": 28,
+    "fps": [
+      17.2,
+      25.85,
+      29.3
+    ],
+    "cpu_ms": [
+      9.7,
+      12.55,
+      19.7
+    ],
+    "gpu_wait_ms": [
+      0.0,
+      0.0,
+      0.3
+    ],
+    "draws": [
+      5653,
+      6909.5,
+      8679
+    ],
+    "p50_ms": [
+      34.1,
+      38.0,
+      54.5
+    ],
+    "p95_ms": [
+      40.8,
+      50.8,
+      95.3
+    ],
+    "p99_ms": [
+      45.0,
+      56.45,
+      193.7
+    ],
+    "max_ms": [
+      45.3,
+      61.85,
+      216.1
+    ],
+    "largest_hitches": [
+      {
+        "time": "2026-12-10T11:44:37.164050-03:00",
+        "line": 3394,
+        "fps": 25.7,
+        "ms": 39.0,
+        "cpu_ms": 10.9,
+        "copies_ms": 0.1,
+        "copies_mb": 0.2,
+        "gpu_wait_ms": 0.0,
+        "copyback_ms": 0.1,
+        "copyback_mb": 0.0,
+        "draws": 5768,
+        "dropped": 0,
+        "making": 0,
+        "count": 97,
+        "min_ms": 31.3,
+        "p50_ms": 40.3,
+        "p95_ms": 95.3,
+        "p99_ms": 193.7,
+        "max_ms": 216.1
+      },
+      {
+        "time": "2026-12-10T11:48:07.843273-03:00",
+        "line": 3518,
+        "fps": 20.7,
+        "ms": 48.3,
+        "cpu_ms": 15.5,
+        "copies_ms": 0.1,
+        "copies_mb": 0.2,
+        "gpu_wait_ms": 0.3,
+        "copyback_ms": 0.1,
+        "copyback_mb": 0.0,
+        "draws": 7033,
+        "dropped": 0,
+        "making": 0,
+        "count": 98,
+        "min_ms": 27.6,
+        "p50_ms": 52.1,
+        "p95_ms": 71.8,
+        "p99_ms": 88.2,
+        "max_ms": 111.6
+      },
+      {
+        "time": "2026-12-10T11:49:24.525510-03:00",
+        "line": 3564,
+        "fps": 19.4,
+        "ms": 51.4,
+        "cpu_ms": 17.0,
+        "copies_ms": 0.1,
+        "copies_mb": 0.3,
+        "gpu_wait_ms": 0.0,
+        "copyback_ms": 0.1,
+        "copyback_mb": 0.0,
+        "draws": 7506,
+        "dropped": 0,
+        "making": 0,
+        "count": 92,
+        "min_ms": 34.5,
+        "p50_ms": 52.4,
+        "p95_ms": 83.3,
+        "p99_ms": 98.4,
+        "max_ms": 106.4
+      }
+    ]
+  },
+  "sendprep_before": {
+    "windows": 60,
+    "advance_ms": [
+      0.0,
+      0.0,
+      0.89
+    ],
+    "plan_ms": [
+      0.009,
+      0.143,
+      0.189
+    ],
+    "calls": 59148,
+    "split_calls": 386
+  },
+  "sendprep_after": {
+    "windows": 60,
+    "advance_ms": [
+      0.0,
+      0.15,
+      6.93
+    ],
+    "plan_ms": [
+      0.007,
+      0.1585,
+      0.288
+    ],
+    "calls": 49774,
+    "split_calls": 2571
+  }
+}

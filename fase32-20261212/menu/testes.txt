@@ -1,0 +1,23 @@
+
+running 10 tests
+test fixture::menu::tests::the_screen_effects_keep_their_experimental_warning ... ok
+test fixture::menu::view::tests::wrapping_and_clipping_count_glyphs ... ok
+test fixture::preview_and_interaction ... f10-imagem-1080p: 1240x599 dentro de 1920x1080; escala 1.000
+settings       menu: frame_rate 60 -> title, at once; written to settings.ini
+f10-edicao-1080p: 1240x651 dentro de 1920x1080; escala 1.000
+f10-em-teste-540p: 930x449 dentro de 960x540; escala 0.750
+f10-vinculo-720p: 1240x599 dentro de 1280x720; escala 1.000
+ok
+test overlay::perf::frame_lows_match_the_sorted_tail_across_cutoffs_and_ties ... ok
+test overlay::perf::sampler::preview_sizes_and_modes ... f9-compacto-1080p: 324x110 dentro de 1920x1080; escala 0.750
+f9-completo-1080p: 378x554 dentro de 1920x1080; escala 0.750
+f9-completo-720p: 378x621 dentro de 1280x720; escala 0.750
+ok
+test overlay::perf::sampler::tests::framewarp_overlay_rows_fit_columns ... ok
+test overlay::portuguese_glyphs_have_distinct_shapes ... ok
+test settings::tests::every_key_is_in_the_table_once ... ok
+test settings::tests::resolution_offers_the_titles_sizes_and_16_10_ones ... ok
+test settings::tests::the_screen_effects_keep_the_titles_look_unless_asked ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+

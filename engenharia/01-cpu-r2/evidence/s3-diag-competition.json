@@ -1,0 +1,41 @@
+{
+  "all": {
+    "pre": 8.14078,
+    "noSame": 6.013418,
+    "laterNoSame": 4.466469,
+    "anyLater": 6.205236,
+    "same": 2.127362,
+    "oneLaterOnly": 1.018299,
+    "none": 1.546949,
+    "sixOther": 0.904843,
+    "sixLater": 0.904843,
+    "six": 1.574161,
+    "beforeFirst": 0.0
+  },
+  "named": {
+    "pre": 2.680768,
+    "noSame": 1.862792,
+    "none": 0.56324,
+    "same": 0.817976,
+    "anyLater": 2.026998,
+    "laterNoSame": 1.299552,
+    "oneLaterOnly": 0.314,
+    "six": 0.519777,
+    "sixOther": 0.224123,
+    "sixLater": 0.224123,
+    "beforeFirst": 0.0
+  },
+  "zero": {
+    "pre": 5.460011,
+    "noSame": 4.150626,
+    "laterNoSame": 3.166916,
+    "anyLater": 4.178238,
+    "same": 1.309386,
+    "oneLaterOnly": 0.7043,
+    "none": 0.983709,
+    "sixOther": 0.68072,
+    "sixLater": 0.68072,
+    "six": 1.054384,
+    "beforeFirst": 0.0
+  }
+}

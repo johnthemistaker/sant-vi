@@ -1,0 +1,2182 @@
+{
+  "records": 34,
+  "spare_records": 12,
+  "max_observed_empty_mib": 48,
+  "peak": {
+    "line": 1830,
+    "time_utc": "2026-12-10T18:06:10.024129Z",
+    "local": 6590,
+    "budget": 6994,
+    "headroom": 404,
+    "nonlocal_used": 1160,
+    "nonlocal_budget": 15444,
+    "free_mib": 443.9921875,
+    "observed_empty_mib": 0,
+    "classes": {
+      "medium": {
+        "blocks": 37,
+        "allocs": 1134,
+        "reserved": 592.0,
+        "used": 403.5,
+        "largest": 14.5625,
+        "empty_min": 0
+      },
+      "rt_ds": {
+        "blocks": 0,
+        "allocs": 0,
+        "reserved": 0.0,
+        "used": 0.0,
+        "largest": 0.0,
+        "empty_min": 0
+      },
+      "small_4k": {
+        "blocks": 52,
+        "allocs": 32046,
+        "reserved": 416.0,
+        "used": 342.6953125,
+        "largest": 2.5859375,
+        "empty_min": 0
+      },
+      "large": {
+        "blocks": 24,
+        "allocs": 158,
+        "reserved": 384.0,
+        "used": 263.6875,
+        "largest": 8.1875,
+        "empty_min": 0
+      },
+      "extra_large": {
+        "blocks": 4,
+        "allocs": 12,
+        "reserved": 128.0,
+        "used": 66.125,
+        "largest": 26.625,
+        "empty_min": 0
+      }
+    }
+  },
+  "near": [
+    {
+      "line": 1752,
+      "time_utc": "2026-12-10T18:05:58.877046Z",
+      "local": 6425,
+      "budget": 6941,
+      "headroom": 516,
+      "nonlocal_used": 1159,
+      "nonlocal_budget": 15444,
+      "free_mib": 214.15625,
+      "observed_empty_mib": 0,
+      "classes": {
+        "medium": {
+          "blocks": 37,
+          "allocs": 1432,
+          "reserved": 592.0,
+          "used": 484.6875,
+          "largest": 14.5625,
+          "empty_min": 0
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 53,
+          "allocs": 34061,
+          "reserved": 424.0,
+          "used": 393.65625,
+          "largest": 6.00390625,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 22,
+          "allocs": 193,
+          "reserved": 352.0,
+          "used": 315.875,
+          "largest": 10.5625,
+          "empty_min": 0
+        },
+        "extra_large": {
+          "blocks": 4,
+          "allocs": 16,
+          "reserved": 128.0,
+          "used": 87.625,
+          "largest": 16.0625,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 1830,
+      "time_utc": "2026-12-10T18:06:10.024129Z",
+      "local": 6590,
+      "budget": 6994,
+      "headroom": 404,
+      "nonlocal_used": 1160,
+      "nonlocal_budget": 15444,
+      "free_mib": 443.9921875,
+      "observed_empty_mib": 0,
+      "classes": {
+        "medium": {
+          "blocks": 37,
+          "allocs": 1134,
+          "reserved": 592.0,
+          "used": 403.5,
+          "largest": 14.5625,
+          "empty_min": 0
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 52,
+          "allocs": 32046,
+          "reserved": 416.0,
+          "used": 342.6953125,
+          "largest": 2.5859375,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 24,
+          "allocs": 158,
+          "reserved": 384.0,
+          "used": 263.6875,
+          "largest": 8.1875,
+          "empty_min": 0
+        },
+        "extra_large": {
+          "blocks": 4,
+          "allocs": 12,
+          "reserved": 128.0,
+          "used": 66.125,
+          "largest": 26.625,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 1883,
+      "time_utc": "2026-12-10T18:06:20.406796Z",
+      "local": 6487,
+      "budget": 6998,
+      "headroom": 511,
+      "nonlocal_used": 1160,
+      "nonlocal_budget": 15444,
+      "free_mib": 321.8515625,
+      "observed_empty_mib": 16,
+      "classes": {
+        "medium": {
+          "blocks": 34,
+          "allocs": 1256,
+          "reserved": 544.0,
+          "used": 430.1875,
+          "largest": 16.0,
+          "empty_min": 16
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 52,
+          "allocs": 29814,
+          "reserved": 416.0,
+          "used": 312.1484375,
+          "largest": 2.5859375,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 21,
+          "allocs": 152,
+          "reserved": 336.0,
+          "used": 267.0625,
+          "largest": 7.75,
+          "empty_min": 0
+        },
+        "extra_large": {
+          "blocks": 3,
+          "allocs": 11,
+          "reserved": 96.0,
+          "used": 60.75,
+          "largest": 26.625,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 1933,
+      "time_utc": "2026-12-10T18:06:30.727680Z",
+      "local": 6482,
+      "budget": 6998,
+      "headroom": 516,
+      "nonlocal_used": 1160,
+      "nonlocal_budget": 15444,
+      "free_mib": 358.21484375,
+      "observed_empty_mib": 16,
+      "classes": {
+        "medium": {
+          "blocks": 34,
+          "allocs": 1302,
+          "reserved": 544.0,
+          "used": 424.5625,
+          "largest": 16.0,
+          "empty_min": 16
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 52,
+          "allocs": 29417,
+          "reserved": 416.0,
+          "used": 326.72265625,
+          "largest": 3.06640625,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 21,
+          "allocs": 126,
+          "reserved": 336.0,
+          "used": 216.375,
+          "largest": 13.3125,
+          "empty_min": 0
+        },
+        "extra_large": {
+          "blocks": 3,
+          "allocs": 12,
+          "reserved": 96.0,
+          "used": 66.125,
+          "largest": 26.625,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 1981,
+      "time_utc": "2026-12-10T18:06:41.233345Z",
+      "local": 6507,
+      "budget": 6998,
+      "headroom": 491,
+      "nonlocal_used": 1161,
+      "nonlocal_budget": 15444,
+      "free_mib": 443.57421875,
+      "observed_empty_mib": 16,
+      "classes": {
+        "medium": {
+          "blocks": 32,
+          "allocs": 1227,
+          "reserved": 512.0,
+          "used": 384.9375,
+          "largest": 13.125,
+          "empty_min": 0
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 52,
+          "allocs": 22352,
+          "reserved": 416.0,
+          "used": 230.61328125,
+          "largest": 3.06640625,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 21,
+          "allocs": 123,
+          "reserved": 336.0,
+          "used": 229.1875,
+          "largest": 16.0,
+          "empty_min": 16
+        },
+        "extra_large": {
+          "blocks": 4,
+          "allocs": 18,
+          "reserved": 128.0,
+          "used": 103.6875,
+          "largest": 15.875,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 2026,
+      "time_utc": "2026-12-10T18:06:51.651509Z",
+      "local": 6468,
+      "budget": 6998,
+      "headroom": 530,
+      "nonlocal_used": 1161,
+      "nonlocal_budget": 15444,
+      "free_mib": 408.1796875,
+      "observed_empty_mib": 0,
+      "classes": {
+        "medium": {
+          "blocks": 32,
+          "allocs": 1295,
+          "reserved": 512.0,
+          "used": 400.8125,
+          "largest": 14.25,
+          "empty_min": 0
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 52,
+          "allocs": 20919,
+          "reserved": 416.0,
+          "used": 214.8828125,
+          "largest": 3.63671875,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 18,
+          "allocs": 122,
+          "reserved": 288.0,
+          "used": 216.4375,
+          "largest": 9.25,
+          "empty_min": 0
+        },
+        "extra_large": {
+          "blocks": 4,
+          "allocs": 18,
+          "reserved": 128.0,
+          "used": 103.6875,
+          "largest": 15.875,
+          "empty_min": 0
+        }
+      }
+    }
+  ],
+  "all": [
+    {
+      "line": 178,
+      "time_utc": "2026-12-10T18:00:56.589166Z",
+      "local": 1544,
+      "budget": 7123,
+      "headroom": 5579,
+      "nonlocal_used": 360,
+      "nonlocal_budget": 15444,
+      "free_mib": 45.453125,
+      "observed_empty_mib": 0,
+      "classes": {
+        "medium": {
+          "blocks": 4,
+          "allocs": 248,
+          "reserved": 64.0,
+          "used": 54.5,
+          "largest": 9.4375,
+          "empty_min": 0
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 1,
+          "allocs": 186,
+          "reserved": 8.0,
+          "used": 2.171875,
+          "largest": 5.828125,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 4,
+          "allocs": 34,
+          "reserved": 64.0,
+          "used": 60.625,
+          "largest": 1.5,
+          "empty_min": 0
+        },
+        "extra_large": {
+          "blocks": 1,
+          "allocs": 1,
+          "reserved": 32.0,
+          "used": 5.25,
+          "largest": 26.75,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 243,
+      "time_utc": "2026-12-10T18:01:06.755338Z",
+      "local": 1544,
+      "budget": 7123,
+      "headroom": 5579,
+      "nonlocal_used": 360,
+      "nonlocal_budget": 15444,
+      "free_mib": 45.453125,
+      "observed_empty_mib": 0,
+      "classes": {
+        "medium": {
+          "blocks": 4,
+          "allocs": 248,
+          "reserved": 64.0,
+          "used": 54.5,
+          "largest": 9.4375,
+          "empty_min": 0
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 1,
+          "allocs": 186,
+          "reserved": 8.0,
+          "used": 2.171875,
+          "largest": 5.828125,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 4,
+          "allocs": 34,
+          "reserved": 64.0,
+          "used": 60.625,
+          "largest": 1.5,
+          "empty_min": 0
+        },
+        "extra_large": {
+          "blocks": 1,
+          "allocs": 1,
+          "reserved": 32.0,
+          "used": 5.25,
+          "largest": 26.75,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 308,
+      "time_utc": "2026-12-10T18:01:16.922226Z",
+      "local": 1544,
+      "budget": 7123,
+      "headroom": 5579,
+      "nonlocal_used": 360,
+      "nonlocal_budget": 15444,
+      "free_mib": 45.453125,
+      "observed_empty_mib": 0,
+      "classes": {
+        "medium": {
+          "blocks": 4,
+          "allocs": 248,
+          "reserved": 64.0,
+          "used": 54.5,
+          "largest": 9.4375,
+          "empty_min": 0
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 1,
+          "allocs": 186,
+          "reserved": 8.0,
+          "used": 2.171875,
+          "largest": 5.828125,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 4,
+          "allocs": 34,
+          "reserved": 64.0,
+          "used": 60.625,
+          "largest": 1.5,
+          "empty_min": 0
+        },
+        "extra_large": {
+          "blocks": 1,
+          "allocs": 1,
+          "reserved": 32.0,
+          "used": 5.25,
+          "largest": 26.75,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 356,
+      "time_utc": "2026-12-10T18:01:27.088582Z",
+      "local": 1544,
+      "budget": 7123,
+      "headroom": 5579,
+      "nonlocal_used": 360,
+      "nonlocal_budget": 15444,
+      "free_mib": 45.453125,
+      "observed_empty_mib": 0,
+      "classes": {
+        "medium": {
+          "blocks": 4,
+          "allocs": 248,
+          "reserved": 64.0,
+          "used": 54.5,
+          "largest": 9.4375,
+          "empty_min": 0
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 1,
+          "allocs": 186,
+          "reserved": 8.0,
+          "used": 2.171875,
+          "largest": 5.828125,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 4,
+          "allocs": 34,
+          "reserved": 64.0,
+          "used": 60.625,
+          "largest": 1.5,
+          "empty_min": 0
+        },
+        "extra_large": {
+          "blocks": 1,
+          "allocs": 1,
+          "reserved": 32.0,
+          "used": 5.25,
+          "largest": 26.75,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 393,
+      "time_utc": "2026-12-10T18:01:37.287663Z",
+      "local": 1544,
+      "budget": 7123,
+      "headroom": 5579,
+      "nonlocal_used": 360,
+      "nonlocal_budget": 15444,
+      "free_mib": 45.453125,
+      "observed_empty_mib": 0,
+      "classes": {
+        "medium": {
+          "blocks": 4,
+          "allocs": 248,
+          "reserved": 64.0,
+          "used": 54.5,
+          "largest": 9.4375,
+          "empty_min": 0
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 1,
+          "allocs": 186,
+          "reserved": 8.0,
+          "used": 2.171875,
+          "largest": 5.828125,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 4,
+          "allocs": 34,
+          "reserved": 64.0,
+          "used": 60.625,
+          "largest": 1.5,
+          "empty_min": 0
+        },
+        "extra_large": {
+          "blocks": 1,
+          "allocs": 1,
+          "reserved": 32.0,
+          "used": 5.25,
+          "largest": 26.75,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 429,
+      "time_utc": "2026-12-10T18:01:47.487786Z",
+      "local": 1544,
+      "budget": 7123,
+      "headroom": 5579,
+      "nonlocal_used": 360,
+      "nonlocal_budget": 15444,
+      "free_mib": 45.453125,
+      "observed_empty_mib": 0,
+      "classes": {
+        "medium": {
+          "blocks": 4,
+          "allocs": 248,
+          "reserved": 64.0,
+          "used": 54.5,
+          "largest": 9.4375,
+          "empty_min": 0
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 1,
+          "allocs": 186,
+          "reserved": 8.0,
+          "used": 2.171875,
+          "largest": 5.828125,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 4,
+          "allocs": 34,
+          "reserved": 64.0,
+          "used": 60.625,
+          "largest": 1.5,
+          "empty_min": 0
+        },
+        "extra_large": {
+          "blocks": 1,
+          "allocs": 1,
+          "reserved": 32.0,
+          "used": 5.25,
+          "largest": 26.75,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 466,
+      "time_utc": "2026-12-10T18:01:57.654201Z",
+      "local": 1544,
+      "budget": 7123,
+      "headroom": 5579,
+      "nonlocal_used": 361,
+      "nonlocal_budget": 15444,
+      "free_mib": 45.453125,
+      "observed_empty_mib": 0,
+      "classes": {
+        "medium": {
+          "blocks": 4,
+          "allocs": 248,
+          "reserved": 64.0,
+          "used": 54.5,
+          "largest": 9.4375,
+          "empty_min": 0
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 1,
+          "allocs": 186,
+          "reserved": 8.0,
+          "used": 2.171875,
+          "largest": 5.828125,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 4,
+          "allocs": 34,
+          "reserved": 64.0,
+          "used": 60.625,
+          "largest": 1.5,
+          "empty_min": 0
+        },
+        "extra_large": {
+          "blocks": 1,
+          "allocs": 1,
+          "reserved": 32.0,
+          "used": 5.25,
+          "largest": 26.75,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 502,
+      "time_utc": "2026-12-10T18:02:07.920623Z",
+      "local": 1544,
+      "budget": 7123,
+      "headroom": 5579,
+      "nonlocal_used": 361,
+      "nonlocal_budget": 15444,
+      "free_mib": 45.453125,
+      "observed_empty_mib": 0,
+      "classes": {
+        "medium": {
+          "blocks": 4,
+          "allocs": 248,
+          "reserved": 64.0,
+          "used": 54.5,
+          "largest": 9.4375,
+          "empty_min": 0
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 1,
+          "allocs": 186,
+          "reserved": 8.0,
+          "used": 2.171875,
+          "largest": 5.828125,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 4,
+          "allocs": 34,
+          "reserved": 64.0,
+          "used": 60.625,
+          "largest": 1.5,
+          "empty_min": 0
+        },
+        "extra_large": {
+          "blocks": 1,
+          "allocs": 1,
+          "reserved": 32.0,
+          "used": 5.25,
+          "largest": 26.75,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 538,
+      "time_utc": "2026-12-10T18:02:18.120727Z",
+      "local": 1544,
+      "budget": 7123,
+      "headroom": 5579,
+      "nonlocal_used": 361,
+      "nonlocal_budget": 15444,
+      "free_mib": 45.453125,
+      "observed_empty_mib": 0,
+      "classes": {
+        "medium": {
+          "blocks": 4,
+          "allocs": 248,
+          "reserved": 64.0,
+          "used": 54.5,
+          "largest": 9.4375,
+          "empty_min": 0
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 1,
+          "allocs": 186,
+          "reserved": 8.0,
+          "used": 2.171875,
+          "largest": 5.828125,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 4,
+          "allocs": 34,
+          "reserved": 64.0,
+          "used": 60.625,
+          "largest": 1.5,
+          "empty_min": 0
+        },
+        "extra_large": {
+          "blocks": 1,
+          "allocs": 1,
+          "reserved": 32.0,
+          "used": 5.25,
+          "largest": 26.75,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 574,
+      "time_utc": "2026-12-10T18:02:28.353758Z",
+      "local": 1544,
+      "budget": 7123,
+      "headroom": 5579,
+      "nonlocal_used": 361,
+      "nonlocal_budget": 15444,
+      "free_mib": 45.453125,
+      "observed_empty_mib": 0,
+      "classes": {
+        "medium": {
+          "blocks": 4,
+          "allocs": 248,
+          "reserved": 64.0,
+          "used": 54.5,
+          "largest": 9.4375,
+          "empty_min": 0
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 1,
+          "allocs": 186,
+          "reserved": 8.0,
+          "used": 2.171875,
+          "largest": 5.828125,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 4,
+          "allocs": 34,
+          "reserved": 64.0,
+          "used": 60.625,
+          "largest": 1.5,
+          "empty_min": 0
+        },
+        "extra_large": {
+          "blocks": 1,
+          "allocs": 1,
+          "reserved": 32.0,
+          "used": 5.25,
+          "largest": 26.75,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 610,
+      "time_utc": "2026-12-10T18:02:38.520359Z",
+      "local": 1544,
+      "budget": 7123,
+      "headroom": 5579,
+      "nonlocal_used": 361,
+      "nonlocal_budget": 15444,
+      "free_mib": 45.453125,
+      "observed_empty_mib": 0,
+      "classes": {
+        "medium": {
+          "blocks": 4,
+          "allocs": 248,
+          "reserved": 64.0,
+          "used": 54.5,
+          "largest": 9.4375,
+          "empty_min": 0
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 1,
+          "allocs": 186,
+          "reserved": 8.0,
+          "used": 2.171875,
+          "largest": 5.828125,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 4,
+          "allocs": 34,
+          "reserved": 64.0,
+          "used": 60.625,
+          "largest": 1.5,
+          "empty_min": 0
+        },
+        "extra_large": {
+          "blocks": 1,
+          "allocs": 1,
+          "reserved": 32.0,
+          "used": 5.25,
+          "largest": 26.75,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 647,
+      "time_utc": "2026-12-10T18:02:48.753591Z",
+      "local": 1544,
+      "budget": 7123,
+      "headroom": 5579,
+      "nonlocal_used": 361,
+      "nonlocal_budget": 15444,
+      "free_mib": 45.453125,
+      "observed_empty_mib": 0,
+      "classes": {
+        "medium": {
+          "blocks": 4,
+          "allocs": 248,
+          "reserved": 64.0,
+          "used": 54.5,
+          "largest": 9.4375,
+          "empty_min": 0
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 1,
+          "allocs": 186,
+          "reserved": 8.0,
+          "used": 2.171875,
+          "largest": 5.828125,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 4,
+          "allocs": 34,
+          "reserved": 64.0,
+          "used": 60.625,
+          "largest": 1.5,
+          "empty_min": 0
+        },
+        "extra_large": {
+          "blocks": 1,
+          "allocs": 1,
+          "reserved": 32.0,
+          "used": 5.25,
+          "largest": 26.75,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 687,
+      "time_utc": "2026-12-10T18:02:58.920392Z",
+      "local": 1644,
+      "budget": 7123,
+      "headroom": 5479,
+      "nonlocal_used": 363,
+      "nonlocal_budget": 15444,
+      "free_mib": 24.16796875,
+      "observed_empty_mib": 0,
+      "classes": {
+        "medium": {
+          "blocks": 4,
+          "allocs": 250,
+          "reserved": 64.0,
+          "used": 55.5625,
+          "largest": 8.375,
+          "empty_min": 0
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 1,
+          "allocs": 246,
+          "reserved": 8.0,
+          "used": 2.70703125,
+          "largest": 5.29296875,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 5,
+          "allocs": 39,
+          "reserved": 80.0,
+          "used": 71.8125,
+          "largest": 6.1875,
+          "empty_min": 0
+        },
+        "extra_large": {
+          "blocks": 1,
+          "allocs": 5,
+          "reserved": 32.0,
+          "used": 29.75,
+          "largest": 2.25,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 723,
+      "time_utc": "2026-12-10T18:03:09.186813Z",
+      "local": 1660,
+      "budget": 7123,
+      "headroom": 5463,
+      "nonlocal_used": 363,
+      "nonlocal_budget": 15444,
+      "free_mib": 48.421875,
+      "observed_empty_mib": 0,
+      "classes": {
+        "medium": {
+          "blocks": 4,
+          "allocs": 219,
+          "reserved": 64.0,
+          "used": 51.0625,
+          "largest": 6.75,
+          "empty_min": 0
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 1,
+          "allocs": 252,
+          "reserved": 8.0,
+          "used": 2.953125,
+          "largest": 5.03125,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 6,
+          "allocs": 37,
+          "reserved": 96.0,
+          "used": 67.8125,
+          "largest": 13.5,
+          "empty_min": 0
+        },
+        "extra_large": {
+          "blocks": 1,
+          "allocs": 5,
+          "reserved": 32.0,
+          "used": 29.75,
+          "largest": 2.25,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 760,
+      "time_utc": "2026-12-10T18:03:19.365538Z",
+      "local": 1724,
+      "budget": 7123,
+      "headroom": 5399,
+      "nonlocal_used": 364,
+      "nonlocal_budget": 15444,
+      "free_mib": 52.30859375,
+      "observed_empty_mib": 0,
+      "classes": {
+        "medium": {
+          "blocks": 4,
+          "allocs": 252,
+          "reserved": 64.0,
+          "used": 59.625,
+          "largest": 4.0,
+          "empty_min": 0
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 8,
+          "allocs": 10679,
+          "reserved": 64.0,
+          "used": 50.75390625,
+          "largest": 7.6640625,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 6,
+          "allocs": 35,
+          "reserved": 96.0,
+          "used": 63.5625,
+          "largest": 13.5,
+          "empty_min": 0
+        },
+        "extra_large": {
+          "blocks": 1,
+          "allocs": 5,
+          "reserved": 32.0,
+          "used": 29.75,
+          "largest": 2.25,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 1103,
+      "time_utc": "2026-12-10T18:03:42.647262Z",
+      "local": 5784,
+      "budget": 6949,
+      "headroom": 1165,
+      "nonlocal_used": 1003,
+      "nonlocal_budget": 15444,
+      "free_mib": 44.8984375,
+      "observed_empty_mib": 0,
+      "classes": {
+        "medium": {
+          "blocks": 33,
+          "allocs": 1433,
+          "reserved": 528.0,
+          "used": 520.5,
+          "largest": 6.3125,
+          "empty_min": 0
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 48,
+          "allocs": 32683,
+          "reserved": 384.0,
+          "used": 378.2890625,
+          "largest": 5.7109375,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 23,
+          "allocs": 218,
+          "reserved": 368.0,
+          "used": 349.75,
+          "largest": 3.8125,
+          "empty_min": 0
+        },
+        "extra_large": {
+          "blocks": 4,
+          "allocs": 20,
+          "reserved": 128.0,
+          "used": 114.5625,
+          "largest": 5.1875,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 1191,
+      "time_utc": "2026-12-10T18:03:53.475291Z",
+      "local": 6233,
+      "budget": 6935,
+      "headroom": 702,
+      "nonlocal_used": 1024,
+      "nonlocal_budget": 15444,
+      "free_mib": 168.09375,
+      "observed_empty_mib": 0,
+      "classes": {
+        "medium": {
+          "blocks": 39,
+          "allocs": 1650,
+          "reserved": 624.0,
+          "used": 583.0625,
+          "largest": 14.6875,
+          "empty_min": 0
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 52,
+          "allocs": 33575,
+          "reserved": 416.0,
+          "used": 402.34375,
+          "largest": 5.7421875,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 26,
+          "allocs": 235,
+          "reserved": 416.0,
+          "used": 363.875,
+          "largest": 10.5,
+          "empty_min": 0
+        },
+        "extra_large": {
+          "blocks": 6,
+          "allocs": 24,
+          "reserved": 192.0,
+          "used": 130.625,
+          "largest": 26.625,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 1243,
+      "time_utc": "2026-12-10T18:04:04.807718Z",
+      "local": 6285,
+      "budget": 6973,
+      "headroom": 688,
+      "nonlocal_used": 1025,
+      "nonlocal_budget": 15444,
+      "free_mib": 163.5625,
+      "observed_empty_mib": 0,
+      "classes": {
+        "medium": {
+          "blocks": 39,
+          "allocs": 1656,
+          "reserved": 624.0,
+          "used": 584.125,
+          "largest": 14.6875,
+          "empty_min": 0
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 52,
+          "allocs": 33820,
+          "reserved": 416.0,
+          "used": 404.4375,
+          "largest": 5.7421875,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 26,
+          "allocs": 236,
+          "reserved": 416.0,
+          "used": 365.25,
+          "largest": 10.5,
+          "empty_min": 0
+        },
+        "extra_large": {
+          "blocks": 6,
+          "allocs": 24,
+          "reserved": 192.0,
+          "used": 130.625,
+          "largest": 26.625,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 1285,
+      "time_utc": "2026-12-10T18:04:14.926946Z",
+      "local": 6354,
+      "budget": 6994,
+      "headroom": 640,
+      "nonlocal_used": 1026,
+      "nonlocal_budget": 15444,
+      "free_mib": 374.1953125,
+      "observed_empty_mib": 32,
+      "classes": {
+        "medium": {
+          "blocks": 41,
+          "allocs": 1532,
+          "reserved": 656.0,
+          "used": 495.0625,
+          "largest": 16.0,
+          "empty_min": 16
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 53,
+          "allocs": 33264,
+          "reserved": 424.0,
+          "used": 393.8046875,
+          "largest": 3.578125,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 26,
+          "allocs": 171,
+          "reserved": 416.0,
+          "used": 273.3125,
+          "largest": 16.0,
+          "empty_min": 16
+        },
+        "extra_large": {
+          "blocks": 4,
+          "allocs": 16,
+          "reserved": 128.0,
+          "used": 87.625,
+          "largest": 16.0625,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 1322,
+      "time_utc": "2026-12-10T18:04:25.120666Z",
+      "local": 6368,
+      "budget": 6998,
+      "headroom": 630,
+      "nonlocal_used": 1027,
+      "nonlocal_budget": 15444,
+      "free_mib": 373.9140625,
+      "observed_empty_mib": 32,
+      "classes": {
+        "medium": {
+          "blocks": 41,
+          "allocs": 1532,
+          "reserved": 656.0,
+          "used": 494.9375,
+          "largest": 16.0,
+          "empty_min": 16
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 53,
+          "allocs": 33304,
+          "reserved": 424.0,
+          "used": 394.2109375,
+          "largest": 3.578125,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 26,
+          "allocs": 171,
+          "reserved": 416.0,
+          "used": 273.3125,
+          "largest": 16.0,
+          "empty_min": 16
+        },
+        "extra_large": {
+          "blocks": 4,
+          "allocs": 16,
+          "reserved": 128.0,
+          "used": 87.625,
+          "largest": 16.0625,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 1358,
+      "time_utc": "2026-12-10T18:04:35.286932Z",
+      "local": 6364,
+      "budget": 6998,
+      "headroom": 634,
+      "nonlocal_used": 1028,
+      "nonlocal_budget": 15444,
+      "free_mib": 373.5859375,
+      "observed_empty_mib": 32,
+      "classes": {
+        "medium": {
+          "blocks": 41,
+          "allocs": 1532,
+          "reserved": 656.0,
+          "used": 494.9375,
+          "largest": 16.0,
+          "empty_min": 16
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 53,
+          "allocs": 33321,
+          "reserved": 424.0,
+          "used": 394.5390625,
+          "largest": 3.578125,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 26,
+          "allocs": 171,
+          "reserved": 416.0,
+          "used": 273.3125,
+          "largest": 16.0,
+          "empty_min": 16
+        },
+        "extra_large": {
+          "blocks": 4,
+          "allocs": 16,
+          "reserved": 128.0,
+          "used": 87.625,
+          "largest": 16.0625,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 1394,
+      "time_utc": "2026-12-10T18:04:45.487406Z",
+      "local": 6368,
+      "budget": 6994,
+      "headroom": 626,
+      "nonlocal_used": 1029,
+      "nonlocal_budget": 15444,
+      "free_mib": 374.81640625,
+      "observed_empty_mib": 32,
+      "classes": {
+        "medium": {
+          "blocks": 41,
+          "allocs": 1530,
+          "reserved": 656.0,
+          "used": 493.375,
+          "largest": 16.0,
+          "empty_min": 16
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 53,
+          "allocs": 33348,
+          "reserved": 424.0,
+          "used": 394.87109375,
+          "largest": 3.578125,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 26,
+          "allocs": 171,
+          "reserved": 416.0,
+          "used": 273.3125,
+          "largest": 16.0,
+          "empty_min": 16
+        },
+        "extra_large": {
+          "blocks": 4,
+          "allocs": 16,
+          "reserved": 128.0,
+          "used": 87.625,
+          "largest": 16.0625,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 1431,
+      "time_utc": "2026-12-10T18:04:55.687982Z",
+      "local": 6368,
+      "budget": 7004,
+      "headroom": 636,
+      "nonlocal_used": 1029,
+      "nonlocal_budget": 15444,
+      "free_mib": 375.3046875,
+      "observed_empty_mib": 32,
+      "classes": {
+        "medium": {
+          "blocks": 41,
+          "allocs": 1529,
+          "reserved": 656.0,
+          "used": 492.6875,
+          "largest": 16.0,
+          "empty_min": 16
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 53,
+          "allocs": 33354,
+          "reserved": 424.0,
+          "used": 395.0703125,
+          "largest": 3.578125,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 26,
+          "allocs": 171,
+          "reserved": 416.0,
+          "used": 273.3125,
+          "largest": 16.0,
+          "empty_min": 16
+        },
+        "extra_large": {
+          "blocks": 4,
+          "allocs": 16,
+          "reserved": 128.0,
+          "used": 87.625,
+          "largest": 16.0625,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 1467,
+      "time_utc": "2026-12-10T18:05:05.921114Z",
+      "local": 6378,
+      "budget": 6995,
+      "headroom": 617,
+      "nonlocal_used": 1029,
+      "nonlocal_budget": 15444,
+      "free_mib": 375.1953125,
+      "observed_empty_mib": 32,
+      "classes": {
+        "medium": {
+          "blocks": 41,
+          "allocs": 1529,
+          "reserved": 656.0,
+          "used": 492.6875,
+          "largest": 16.0,
+          "empty_min": 16
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 53,
+          "allocs": 33332,
+          "reserved": 424.0,
+          "used": 395.1796875,
+          "largest": 3.578125,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 26,
+          "allocs": 171,
+          "reserved": 416.0,
+          "used": 273.3125,
+          "largest": 16.0,
+          "empty_min": 16
+        },
+        "extra_large": {
+          "blocks": 4,
+          "allocs": 16,
+          "reserved": 128.0,
+          "used": 87.625,
+          "largest": 16.0625,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 1509,
+      "time_utc": "2026-12-10T18:05:16.107566Z",
+      "local": 6367,
+      "budget": 6998,
+      "headroom": 631,
+      "nonlocal_used": 1029,
+      "nonlocal_budget": 15444,
+      "free_mib": 214.7109375,
+      "observed_empty_mib": 16,
+      "classes": {
+        "medium": {
+          "blocks": 41,
+          "allocs": 1652,
+          "reserved": 656.0,
+          "used": 578.9375,
+          "largest": 16.0,
+          "empty_min": 16
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 53,
+          "allocs": 31895,
+          "reserved": 424.0,
+          "used": 365.8515625,
+          "largest": 6.00390625,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 25,
+          "allocs": 222,
+          "reserved": 400.0,
+          "used": 344.75,
+          "largest": 13.75,
+          "empty_min": 0
+        },
+        "extra_large": {
+          "blocks": 4,
+          "allocs": 19,
+          "reserved": 128.0,
+          "used": 103.75,
+          "largest": 10.6875,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 1600,
+      "time_utc": "2026-12-10T18:05:27.170722Z",
+      "local": 6372,
+      "budget": 6970,
+      "headroom": 598,
+      "nonlocal_used": 1029,
+      "nonlocal_budget": 15444,
+      "free_mib": 134.3984375,
+      "observed_empty_mib": 0,
+      "classes": {
+        "medium": {
+          "blocks": 40,
+          "allocs": 1744,
+          "reserved": 640.0,
+          "used": 615.6875,
+          "largest": 7.625,
+          "empty_min": 0
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 53,
+          "allocs": 32018,
+          "reserved": 424.0,
+          "used": 377.1640625,
+          "largest": 6.00390625,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 24,
+          "allocs": 224,
+          "reserved": 384.0,
+          "used": 350.125,
+          "largest": 2.625,
+          "empty_min": 0
+        },
+        "extra_large": {
+          "blocks": 5,
+          "allocs": 24,
+          "reserved": 160.0,
+          "used": 130.625,
+          "largest": 10.5,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 1656,
+      "time_utc": "2026-12-10T18:05:37.605640Z",
+      "local": 6371,
+      "budget": 6998,
+      "headroom": 627,
+      "nonlocal_used": 1157,
+      "nonlocal_budget": 15444,
+      "free_mib": 250.5390625,
+      "observed_empty_mib": 48,
+      "classes": {
+        "medium": {
+          "blocks": 39,
+          "allocs": 1582,
+          "reserved": 624.0,
+          "used": 542.5,
+          "largest": 13.0625,
+          "empty_min": 0
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 53,
+          "allocs": 32933,
+          "reserved": 424.0,
+          "used": 387.0234375,
+          "largest": 7.203125,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 24,
+          "allocs": 203,
+          "reserved": 384.0,
+          "used": 318.9375,
+          "largest": 16.0,
+          "empty_min": 16
+        },
+        "extra_large": {
+          "blocks": 5,
+          "allocs": 17,
+          "reserved": 160.0,
+          "used": 93.0,
+          "largest": 32.0,
+          "empty_min": 32
+        }
+      }
+    },
+    {
+      "line": 1696,
+      "time_utc": "2026-12-10T18:05:48.477495Z",
+      "local": 6334,
+      "budget": 6998,
+      "headroom": 664,
+      "nonlocal_used": 1158,
+      "nonlocal_budget": 15444,
+      "free_mib": 208.75,
+      "observed_empty_mib": 16,
+      "classes": {
+        "medium": {
+          "blocks": 38,
+          "allocs": 1462,
+          "reserved": 608.0,
+          "used": 501.25,
+          "largest": 16.0,
+          "empty_min": 16
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 53,
+          "allocs": 33069,
+          "reserved": 424.0,
+          "used": 382.9375,
+          "largest": 6.00390625,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 22,
+          "allocs": 208,
+          "reserved": 352.0,
+          "used": 325.8125,
+          "largest": 7.8125,
+          "empty_min": 0
+        },
+        "extra_large": {
+          "blocks": 5,
+          "allocs": 23,
+          "reserved": 160.0,
+          "used": 125.25,
+          "largest": 5.375,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 1752,
+      "time_utc": "2026-12-10T18:05:58.877046Z",
+      "local": 6425,
+      "budget": 6941,
+      "headroom": 516,
+      "nonlocal_used": 1159,
+      "nonlocal_budget": 15444,
+      "free_mib": 214.15625,
+      "observed_empty_mib": 0,
+      "classes": {
+        "medium": {
+          "blocks": 37,
+          "allocs": 1432,
+          "reserved": 592.0,
+          "used": 484.6875,
+          "largest": 14.5625,
+          "empty_min": 0
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 53,
+          "allocs": 34061,
+          "reserved": 424.0,
+          "used": 393.65625,
+          "largest": 6.00390625,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 22,
+          "allocs": 193,
+          "reserved": 352.0,
+          "used": 315.875,
+          "largest": 10.5625,
+          "empty_min": 0
+        },
+        "extra_large": {
+          "blocks": 4,
+          "allocs": 16,
+          "reserved": 128.0,
+          "used": 87.625,
+          "largest": 16.0625,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 1830,
+      "time_utc": "2026-12-10T18:06:10.024129Z",
+      "local": 6590,
+      "budget": 6994,
+      "headroom": 404,
+      "nonlocal_used": 1160,
+      "nonlocal_budget": 15444,
+      "free_mib": 443.9921875,
+      "observed_empty_mib": 0,
+      "classes": {
+        "medium": {
+          "blocks": 37,
+          "allocs": 1134,
+          "reserved": 592.0,
+          "used": 403.5,
+          "largest": 14.5625,
+          "empty_min": 0
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 52,
+          "allocs": 32046,
+          "reserved": 416.0,
+          "used": 342.6953125,
+          "largest": 2.5859375,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 24,
+          "allocs": 158,
+          "reserved": 384.0,
+          "used": 263.6875,
+          "largest": 8.1875,
+          "empty_min": 0
+        },
+        "extra_large": {
+          "blocks": 4,
+          "allocs": 12,
+          "reserved": 128.0,
+          "used": 66.125,
+          "largest": 26.625,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 1883,
+      "time_utc": "2026-12-10T18:06:20.406796Z",
+      "local": 6487,
+      "budget": 6998,
+      "headroom": 511,
+      "nonlocal_used": 1160,
+      "nonlocal_budget": 15444,
+      "free_mib": 321.8515625,
+      "observed_empty_mib": 16,
+      "classes": {
+        "medium": {
+          "blocks": 34,
+          "allocs": 1256,
+          "reserved": 544.0,
+          "used": 430.1875,
+          "largest": 16.0,
+          "empty_min": 16
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 52,
+          "allocs": 29814,
+          "reserved": 416.0,
+          "used": 312.1484375,
+          "largest": 2.5859375,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 21,
+          "allocs": 152,
+          "reserved": 336.0,
+          "used": 267.0625,
+          "largest": 7.75,
+          "empty_min": 0
+        },
+        "extra_large": {
+          "blocks": 3,
+          "allocs": 11,
+          "reserved": 96.0,
+          "used": 60.75,
+          "largest": 26.625,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 1933,
+      "time_utc": "2026-12-10T18:06:30.727680Z",
+      "local": 6482,
+      "budget": 6998,
+      "headroom": 516,
+      "nonlocal_used": 1160,
+      "nonlocal_budget": 15444,
+      "free_mib": 358.21484375,
+      "observed_empty_mib": 16,
+      "classes": {
+        "medium": {
+          "blocks": 34,
+          "allocs": 1302,
+          "reserved": 544.0,
+          "used": 424.5625,
+          "largest": 16.0,
+          "empty_min": 16
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 52,
+          "allocs": 29417,
+          "reserved": 416.0,
+          "used": 326.72265625,
+          "largest": 3.06640625,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 21,
+          "allocs": 126,
+          "reserved": 336.0,
+          "used": 216.375,
+          "largest": 13.3125,
+          "empty_min": 0
+        },
+        "extra_large": {
+          "blocks": 3,
+          "allocs": 12,
+          "reserved": 96.0,
+          "used": 66.125,
+          "largest": 26.625,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 1981,
+      "time_utc": "2026-12-10T18:06:41.233345Z",
+      "local": 6507,
+      "budget": 6998,
+      "headroom": 491,
+      "nonlocal_used": 1161,
+      "nonlocal_budget": 15444,
+      "free_mib": 443.57421875,
+      "observed_empty_mib": 16,
+      "classes": {
+        "medium": {
+          "blocks": 32,
+          "allocs": 1227,
+          "reserved": 512.0,
+          "used": 384.9375,
+          "largest": 13.125,
+          "empty_min": 0
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 52,
+          "allocs": 22352,
+          "reserved": 416.0,
+          "used": 230.61328125,
+          "largest": 3.06640625,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 21,
+          "allocs": 123,
+          "reserved": 336.0,
+          "used": 229.1875,
+          "largest": 16.0,
+          "empty_min": 16
+        },
+        "extra_large": {
+          "blocks": 4,
+          "allocs": 18,
+          "reserved": 128.0,
+          "used": 103.6875,
+          "largest": 15.875,
+          "empty_min": 0
+        }
+      }
+    },
+    {
+      "line": 2026,
+      "time_utc": "2026-12-10T18:06:51.651509Z",
+      "local": 6468,
+      "budget": 6998,
+      "headroom": 530,
+      "nonlocal_used": 1161,
+      "nonlocal_budget": 15444,
+      "free_mib": 408.1796875,
+      "observed_empty_mib": 0,
+      "classes": {
+        "medium": {
+          "blocks": 32,
+          "allocs": 1295,
+          "reserved": 512.0,
+          "used": 400.8125,
+          "largest": 14.25,
+          "empty_min": 0
+        },
+        "rt_ds": {
+          "blocks": 0,
+          "allocs": 0,
+          "reserved": 0.0,
+          "used": 0.0,
+          "largest": 0.0,
+          "empty_min": 0
+        },
+        "small_4k": {
+          "blocks": 52,
+          "allocs": 20919,
+          "reserved": 416.0,
+          "used": 214.8828125,
+          "largest": 3.63671875,
+          "empty_min": 0
+        },
+        "large": {
+          "blocks": 18,
+          "allocs": 122,
+          "reserved": 288.0,
+          "used": 216.4375,
+          "largest": 9.25,
+          "empty_min": 0
+        },
+        "extra_large": {
+          "blocks": 4,
+          "allocs": 18,
+          "reserved": 128.0,
+          "used": 103.6875,
+          "largest": 15.875,
+          "empty_min": 0
+        }
+      }
+    }
+  ]
+}

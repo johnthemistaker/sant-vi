@@ -1,0 +1,19 @@
+apps/larp/Cargo.toml                  |   1 +
+ apps/larp/src/heap_events.rs          |  22 ++++++
+ apps/larp/src/hooks.rs                |  16 +++-
+ apps/larp/src/main.rs                 |   2 +
+ apps/larp/src/run.rs                  |   2 +
+ apps/larp/src/submission.rs           | 130 ++++++++++++++++++++++++++++++++
+ crates/larp-gpu/Cargo.toml            |   1 +
+ crates/larp-gpu/src/fence.rs          |  39 +++++++++-
+ crates/larp-gpu/src/heapfeed.rs       |   5 ++
+ crates/larp-gpu/src/host.rs           |  45 ++++++++++--
+ crates/larp-gpu/src/lib.rs            |   2 +
+ crates/larp-gpu/src/list.rs           |   8 +-
+ crates/larp-gpu/src/list/thin.rs      |  56 +++++++++++++-
+ crates/larp-gpu/src/probe.rs          | 135 ++++++++++++++++++++++++++++++++++
+ crates/larp-gpu/src/queue.rs          |  98 +++++++++++++++++-------
+ crates/larp-gpu/src/queue/progress.rs | 104 ++++++++++++++++++++++++++
+ crates/larp-gpu/src/residency.rs      |   6 ++
+ crates/larp-gpu/src/timeline.rs       |   2 +
+ 18 files changed, 634 insertions(+), 40 deletions(-)

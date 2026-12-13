@@ -1,0 +1,488 @@
+{
+  "MODE_A_ALL8_COLD": {
+    "C0: FRONTIER=0 (ablation)": {
+      "orig": 42.875605,
+      "new": 42.875605,
+      "saved_pct": 0.0,
+      "gt500": [
+        20,
+        20
+      ],
+      "gt1000": [
+        11,
+        11
+      ],
+      "max_ms": [
+        9279.611,
+        9279.611
+      ],
+      "hold_add_b": 0.0,
+      "done_b": 0,
+      "ex_ram_b": 0
+    },
+    "C1: Control 3.2 FRONTIER=640 (60s)": {
+      "orig": 42.875605,
+      "new": 42.875605,
+      "saved_pct": 0.0,
+      "gt500": [
+        20,
+        20
+      ],
+      "gt1000": [
+        11,
+        11
+      ],
+      "max_ms": [
+        9279.611,
+        9279.611
+      ],
+      "hold_add_b": 0.0,
+      "done_b": 0,
+      "ex_ram_b": 0
+    },
+    "PW-2w: M1B PreWorld 2w (0s hold, 0 RAM)": {
+      "orig": 42.875605,
+      "new": 39.253674000000004,
+      "saved_pct": 8.447533276789905,
+      "gt500": [
+        20,
+        20
+      ],
+      "gt1000": [
+        11,
+        11
+      ],
+      "max_ms": [
+        9279.611,
+        7212.021
+      ],
+      "hold_add_b": 0.0,
+      "done_b": 86,
+      "ex_ram_b": 0
+    },
+    "PW-4w: M1B PreWorld 4w (0s hold, 0 RAM)": {
+      "orig": 42.875605,
+      "new": 39.21094,
+      "saved_pct": 8.547203007397796,
+      "gt500": [
+        20,
+        20
+      ],
+      "gt1000": [
+        11,
+        11
+      ],
+      "max_ms": [
+        9279.611,
+        7212.021
+      ],
+      "hold_add_b": 0.0,
+      "done_b": 176,
+      "ex_ram_b": 0
+    },
+    "PW-6w: M1B PreWorld 6w (0s hold, 0 RAM)": {
+      "orig": 42.875605,
+      "new": 34.075832000000005,
+      "saved_pct": 20.523962285779977,
+      "gt500": [
+        20,
+        20
+      ],
+      "gt1000": [
+        11,
+        11
+      ],
+      "max_ms": [
+        9279.611,
+        4114.178
+      ],
+      "hold_add_b": 0.0,
+      "done_b": 335,
+      "ex_ram_b": 0
+    },
+    "PW-4w-M3: Unified640 PreWorld 4w (0s/0RAM)": {
+      "orig": 42.875605,
+      "new": 39.21094,
+      "saved_pct": 8.547203007397796,
+      "gt500": [
+        20,
+        20
+      ],
+      "gt1000": [
+        11,
+        11
+      ],
+      "max_ms": [
+        9279.611,
+        7212.021
+      ],
+      "hold_add_b": 0.0,
+      "done_b": 177,
+      "ex_ram_b": 0
+    },
+    "PW-6w-M3: Unified640 PreWorld 6w (0s/0RAM)": {
+      "orig": 42.875605,
+      "new": 34.096962000000005,
+      "saved_pct": 20.47468018235543,
+      "gt500": [
+        20,
+        20
+      ],
+      "gt1000": [
+        11,
+        11
+      ],
+      "max_ms": [
+        9279.611,
+        4114.178
+      ],
+      "hold_add_b": 0.0,
+      "done_b": 331,
+      "ex_ram_b": 0
+    },
+    "FULL-6w: M1B Full Warm 6w (blocking cold)": {
+      "orig": 42.875605,
+      "new": 26.469318,
+      "saved_pct": 38.26485247263566,
+      "gt500": [
+        20,
+        18
+      ],
+      "gt1000": [
+        11,
+        9
+      ],
+      "max_ms": [
+        9279.611,
+        2318.815
+      ],
+      "hold_add_b": 186.066,
+      "done_b": 640,
+      "ex_ram_b": 0
+    }
+  },
+  "MODE_B1_CHAIN_0175fa2 (B->UI1->UI2->UIW->U->I)": {
+    "C0: FRONTIER=0 (ablation)": {
+      "orig": 24.964924,
+      "new": 21.856068,
+      "saved_pct": 12.452895911079079,
+      "gt500": [
+        11,
+        11
+      ],
+      "gt1000": [
+        6,
+        6
+      ],
+      "max_ms": [
+        9279.611,
+        9279.611
+      ],
+      "sum_hold_add": 0.0,
+      "tot_done": 0,
+      "max_ex_ram": 0
+    },
+    "C1: Control 3.2 FRONTIER=640 (60s)": {
+      "orig": 24.964924,
+      "new": 21.856068,
+      "saved_pct": 12.452895911079079,
+      "gt500": [
+        11,
+        11
+      ],
+      "gt1000": [
+        6,
+        6
+      ],
+      "max_ms": [
+        9279.611,
+        9279.611
+      ],
+      "sum_hold_add": 27.818,
+      "tot_done": 640,
+      "max_ex_ram": 640
+    },
+    "PW-2w: M1B PreWorld 2w (0s hold, 0 RAM)": {
+      "orig": 24.964924,
+      "new": 18.234137,
+      "saved_pct": 26.960975326822542,
+      "gt500": [
+        11,
+        11
+      ],
+      "gt1000": [
+        6,
+        6
+      ],
+      "max_ms": [
+        9279.611,
+        5657.68
+      ],
+      "sum_hold_add": 0.0,
+      "tot_done": 645,
+      "max_ex_ram": 0
+    },
+    "PW-4w: M1B PreWorld 4w (0s hold, 0 RAM)": {
+      "orig": 24.964924,
+      "new": 18.234137,
+      "saved_pct": 26.960975326822542,
+      "gt500": [
+        11,
+        11
+      ],
+      "gt1000": [
+        6,
+        6
+      ],
+      "max_ms": [
+        9279.611,
+        5657.68
+      ],
+      "sum_hold_add": 0.0,
+      "tot_done": 645,
+      "max_ex_ram": 0
+    },
+    "PW-6w: M1B PreWorld 6w (0s hold, 0 RAM)": {
+      "orig": 24.964924,
+      "new": 16.218002,
+      "saved_pct": 35.03684609654731,
+      "gt500": [
+        11,
+        11
+      ],
+      "gt1000": [
+        6,
+        6
+      ],
+      "max_ms": [
+        9279.611,
+        3641.545
+      ],
+      "sum_hold_add": 0.0,
+      "tot_done": 646,
+      "max_ex_ram": 0
+    },
+    "PW-4w-M3: Unified640 PreWorld 4w (0s/0RAM)": {
+      "orig": 24.964924,
+      "new": 18.234137,
+      "saved_pct": 26.960975326822542,
+      "gt500": [
+        11,
+        11
+      ],
+      "gt1000": [
+        6,
+        6
+      ],
+      "max_ms": [
+        9279.611,
+        5657.68
+      ],
+      "sum_hold_add": 0.0,
+      "tot_done": 644,
+      "max_ex_ram": 0
+    },
+    "PW-6w-M3: Unified640 PreWorld 6w (0s/0RAM)": {
+      "orig": 24.964924,
+      "new": 16.218002,
+      "saved_pct": 35.03684609654731,
+      "gt500": [
+        11,
+        11
+      ],
+      "gt1000": [
+        6,
+        6
+      ],
+      "max_ms": [
+        9279.611,
+        3641.545
+      ],
+      "sum_hold_add": 0.0,
+      "tot_done": 645,
+      "max_ex_ram": 0
+    },
+    "FULL-6w: M1B Full Warm 6w (blocking cold)": {
+      "orig": 24.964924,
+      "new": 12.714579999999998,
+      "saved_pct": 49.07022348636031,
+      "gt500": [
+        11,
+        10
+      ],
+      "gt1000": [
+        6,
+        5
+      ],
+      "max_ms": [
+        9279.611,
+        1802.57
+      ],
+      "sum_hold_add": 186.65932999999998,
+      "tot_done": 650,
+      "max_ex_ram": 0
+    }
+  },
+  "MODE_B2_CHAIN_REFLEX (R1->R2)": {
+    "C0: FRONTIER=0 (ablation)": {
+      "orig": 17.910681,
+      "new": 17.391869,
+      "saved_pct": 2.8966626115444774,
+      "gt500": [
+        9,
+        9
+      ],
+      "gt1000": [
+        5,
+        5
+      ],
+      "max_ms": [
+        7212.021,
+        7212.021
+      ],
+      "sum_hold_add": 0.0,
+      "tot_done": 0,
+      "max_ex_ram": 0
+    },
+    "C1: Control 3.2 FRONTIER=640 (60s)": {
+      "orig": 17.910681,
+      "new": 17.391869,
+      "saved_pct": 2.8966626115444774,
+      "gt500": [
+        9,
+        9
+      ],
+      "gt1000": [
+        5,
+        5
+      ],
+      "max_ms": [
+        7212.021,
+        7212.021
+      ],
+      "sum_hold_add": 2.194,
+      "tot_done": 83,
+      "max_ex_ram": 83
+    },
+    "PW-2w: M1B PreWorld 2w (0s hold, 0 RAM)": {
+      "orig": 17.910681,
+      "new": 17.391869,
+      "saved_pct": 2.8966626115444774,
+      "gt500": [
+        9,
+        9
+      ],
+      "gt1000": [
+        5,
+        5
+      ],
+      "max_ms": [
+        7212.021,
+        7212.021
+      ],
+      "sum_hold_add": 0.0,
+      "tot_done": 592,
+      "max_ex_ram": 0
+    },
+    "PW-4w: M1B PreWorld 4w (0s hold, 0 RAM)": {
+      "orig": 17.910681,
+      "new": 17.391869,
+      "saved_pct": 2.8966626115444774,
+      "gt500": [
+        9,
+        9
+      ],
+      "gt1000": [
+        5,
+        5
+      ],
+      "max_ms": [
+        7212.021,
+        7212.021
+      ],
+      "sum_hold_add": 0.0,
+      "tot_done": 640,
+      "max_ex_ram": 0
+    },
+    "PW-6w: M1B PreWorld 6w (0s hold, 0 RAM)": {
+      "orig": 17.910681,
+      "new": 14.294025999999999,
+      "saved_pct": 20.19272745687337,
+      "gt500": [
+        9,
+        9
+      ],
+      "gt1000": [
+        5,
+        5
+      ],
+      "max_ms": [
+        7212.021,
+        4114.178
+      ],
+      "sum_hold_add": 0.0,
+      "tot_done": 641,
+      "max_ex_ram": 0
+    },
+    "PW-4w-M3: Unified640 PreWorld 4w (0s/0RAM)": {
+      "orig": 17.910681,
+      "new": 17.391869,
+      "saved_pct": 2.8966626115444774,
+      "gt500": [
+        9,
+        9
+      ],
+      "gt1000": [
+        5,
+        5
+      ],
+      "max_ms": [
+        7212.021,
+        7212.021
+      ],
+      "sum_hold_add": 0.0,
+      "tot_done": 640,
+      "max_ex_ram": 0
+    },
+    "PW-6w-M3: Unified640 PreWorld 6w (0s/0RAM)": {
+      "orig": 17.910681,
+      "new": 14.294025999999999,
+      "saved_pct": 20.19272745687337,
+      "gt500": [
+        9,
+        9
+      ],
+      "gt1000": [
+        5,
+        5
+      ],
+      "max_ms": [
+        7212.021,
+        4114.178
+      ],
+      "sum_hold_add": 0.0,
+      "tot_done": 641,
+      "max_ex_ram": 0
+    },
+    "FULL-6w: M1B Full Warm 6w (blocking cold)": {
+      "orig": 17.910681,
+      "new": 10.279806,
+      "saved_pct": 42.60516392425279,
+      "gt500": [
+        9,
+        8
+      ],
+      "gt1000": [
+        5,
+        4
+      ],
+      "max_ms": [
+        7212.021,
+        2318.815
+      ],
+      "sum_hold_add": 186.45904000000002,
+      "tot_done": 648,
+      "max_ex_ram": 0
+    }
+  }
+}

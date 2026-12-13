@@ -1,0 +1,172 @@
+audit/137	c8e13332eb	2026-12-10	feat(launcher): add Simplified Chinese interface
+audit/138	e5023319ae	2026-12-10	fix(larp): keep the display awake and stop presenting to a dead window (#96, #121)
+audit/139	0bc0b4880a	2026-12-10	fix(gpu,launcher): classify 0xC0000005 title watchdog faults and capture 20s stall diagnostics (#122)
+audit/140	2e89cd1bd9	2026-12-10	fix(shader): commit Cargo.lock update for larp-shader tracing dependency
+audit/142	ff43e1e60d	2026-12-10	fix(shader): keep a raw load at its address when trimming unused components
+audit/150	c464a3fc1e	2026-12-10	perf(rr): keep one ring of guide views, make optional guides lazily
+audit/151	9ad105be6b	2026-12-10	perf(larp-gpu): monotonic DLSS-G most, pre-exposure guard, CPU polish
+audit/152	3f8b49fe0c	2026-12-10	fix(shaders): restore precise qualifiers on particle light-atlas shader 2561af9577c47289
+audit/153	db6b95826e	2026-12-10	fix(larp): hold an explicit --jobs to 24 with --pipelines (#129)
+audit/163	31afb02f2a	2026-12-11	Save profiles: translate the screens, share the profile rules, use base64
+audit/178	eb4b7fdb21	2026-12-10	Wait for visible geometry pipelines before recording their first draw
+audit/179	94f9ee15bf	2026-12-10	fix backslashes used as path separators in build zips
+audit/182	45f33ae23b	2026-12-10	fix(dlssfg): size the Streamline HUD-less pool for the copies kept alive
+audit/183	fa8026a504	2026-12-11	Keep idle present lists from pinning DLSS-G HUD-less pool slots
+audit/186	00f1aff647	2026-12-10	fix(poolheap): keep alias pool heaps at HIGH residency on cards under 10 GiB
+audit/196	c02c193da9	2026-12-10	fix(window): cover the whole monitor with an oversized swap chain too
+audit/204	53a0f429c0	2026-12-11	Merge Vodka v0.5.5 and address Linux launch review
+audit/209	c1d4fa9b87	2026-12-10	Fix PSO worker deadlock on low commit headroom
+audit/217	7520987bc6	2026-12-10	Provide a title fixture for the Dynamic MFG launch test
+audit/233	39041adac0	2026-12-11	fix(16:10): budget an unlisted output only once the patches are known to be in
+audit/242	3074f8d759	2026-12-10	Preserve the viewing angle of back-facing normals in the RR specular guide
+audit/252	af62fe986b	2026-12-10	docs: add the Get it on RecompLauncher badge
+audit/262	1f67deee5e	2026-12-11	chore(scripts): add the overlay glyph table generator
+audit/272	3938dac19f	2026-12-11	fix(dlssnr): order the NR list against the compute queue, hold the title's picture
+audit/274	29ed9c8311	2026-12-11	docs: document the overlay language and the Noto Sans CJK font
+audit/276	ee3f53a7e9	2026-12-11	Complete Simplified Chinese launcher localization
+audit/281	bd02b0453d	2026-12-11	feat(launcher): add full Korean (ko) translation
+audit/292	a8652a1aeb	2026-12-11	fix(settings): hold the world LOD scale at what lod_scale/draw_scale asks
+audit/294	a177158ec1	2026-12-11	i18n: complete zh-CN and zh-TW coverage for the launcher UI
+audit/297	4b40541b32	2026-12-11	DLSS frame generation: re-arm at the asked count after focus loss (5x/6x)
+audit/298	5376c7ce6a	2026-12-11	Use همین الان for the Persian immediate status
+audit/302	43f68a9eaf	2026-12-11	fix(gpu/regions): clamp loose windows and skip taken ranges in Shadow::copy
+audit/303	0bff20bc39	2026-12-11	Preserve wave synchronization in both reflection prepasses
+audit/304	ef37611946	2026-12-12	fix(pipeline): keep the warm manifest across launcher toggles and path changes
+audit/306	6768d96099	2026-12-11	hooks: budget the back-buffer block for the Ultrawide toggle's output (issue #299)
+audit/312	580be20c49	2026-12-11	Port LARP-RT ray-traced shadow and reflection fixes
+audit/313	8d8f06d3c4	2026-12-11	Keep Russian graphics callouts readable at default width
+audit/314	a74562ce21	2026-12-11	Add 5K and ultrawide output presets with verified HUD and render sizes
+audit/324	2eb9f7b4a6	2026-12-11	Localize the in-game overlay when the launcher uses Russian
+audit/327	a3ea9c8acb	2026-12-11	gpu: opt-in NVAPI CPU-visible VRAM (CVV) for cards without D3D12 GPU_UPLOAD
+audit/330	1644edee74	2026-12-11	shaders: full ray tracing support
+audit/331	9522c97e56	2026-12-11	shaders: ray-traced shadow support (CS_TraceShadowRays)
+audit/340	0803311ba9	2026-12-11	Letterbox: keep the title's scissors, widen them for the host from the current viewport
+audit/345	a78c3e4e75	2026-12-11	input: review fixes for the hold and focus-click handling
+audit/352	832d21689f	2026-12-11	perf(gpu): make upload memory ahead on a worker thread (port of larpcity #3662)
+audit/353	eb68b6c701	2026-12-11	launcher: allow esbuild's build script so pnpm 11+ installs (#320)
+audit/356	9a40753248	2026-12-11	gpu: link libuuid on windows-gnu so MinGW builds resolve IID_IUnknown
+audit/358	15bce0fd08	2026-12-11	feat(dualsense): play the PS5 build's pad-speaker sounds on the DualSense's speaker
+audit/360	64f9c28ba2	2026-12-11	launcher: PC Setup no longer reports HAGS Off when HwSchMode can't be read (#269)
+audit/363	c956b7da0e	2026-12-11	fix(hooks): run the range allocator's slot ensure under its lock (#344)
+audit/364	c919376799	2026-12-11	Keep placed row bytes for the CPU row reader (#317)
+audit/366	7e49757edf	2026-12-11	fix(i18n): translate all overlay settings and enforce coverage
+audit/367	0e4cd6aafb	2026-12-11	overlay: F9 busiest-thread load reads the right process id (#315)
+audit/368	7ccd530216	2026-12-11	ultrawide: grow the Series X back-buffer pool at non-4K outputs (#299)
+audit/369	fe8015693a	2026-12-11	input: Auto mode no longer reads a DualSense twice beside a remapper's pad (#309)
+audit/370	a7e2e2b3e5	2026-12-11	launcher: don't relabel internal VODKA errors as Out of VRAM (#216)
+audit/371	a5300ea8a0	2026-12-11	launcher: a missing saved key bindings file no longer blocks Play (#311)
+audit/373	19ea0cad38	2026-12-11	hooks: stop the range allocator's slot-ensure race (port larp #709, issue #344)
+audit/376	e51500bdff	2026-12-11	launcher: use an invalid key, not an unknown action, for the broken-file reset test
+audit/377	71b7e6dc15	2026-12-11	mouselook: give raw mouse back to the game window when taken over (#264)
+audit/381	596ee63390	2026-12-11	Credit the sources of the GTX 10 (Pascal) support
+audit/382	f2c3018b84	2026-12-11	Build: drop inherited empty CARGO_* variables before packaging
+audit/383	9e83b783d1	2026-12-11	Credit MVFG's sources
+audit/384	d8e3c73b6a	2026-12-11	mips: leave an object without rows instead of stopping the title (#317)
+audit/385	cbb469e81c	2026-12-11	lifecycle: end the title cleanly when its window closes or is gone (#267)
+audit/386	ff3bb20e94	2026-12-11	launcher: don't let a caught panic hide what ended the run
+audit/387	ee8af6a8b5	2026-12-11	launcher: report a declined UAC prompt as a failed PC Setup fix
+audit/388	fa77bccb74	2026-12-11	launcher: make the pagefile notice button apply only the pagefile fix
+audit/389	ec7ebd5151	2026-12-11	launcher: reload settings.ini after a failed save
+audit/390	42fc8ae9b7	2026-12-11	pipeline: key the warm manifest on the screen effects left out
+audit/391	9df03283bb	2026-12-11	pipeline: fix and widen the warm manifest's runtime-only variables
+audit/392	b632576890	2026-12-11	pipeline: do not note compute pipelines in the warm manifest
+audit/393	7822244864	2026-12-11	streamline: report a failed DLSS-G re-arm instead of success
+audit/394	3ad1eba48b	2026-12-11	mouselook: judge the look lock over all blocks of a tick
+audit/396	c31748964e	2026-12-11	launcher: read the GPU preference through the registry API
+audit/397	a3fa746168	2026-12-11	launcher: read the key names the game writes to bindings.ini
+audit/398	b293c05f7f	2026-12-11	launcher: remove only shader files as foreign shaders
+audit/399	b565591a4b	2026-12-11	launcher: look for F:\UserData in debug builds only
+audit/400	50a7eadfcc	2026-12-11	launcher: give TrueKeys raw mouse input on the game window (#250, #305)
+audit/401	8ee57cbadc	2026-12-11	launcher: add MMCSS health check to PC Setup
+audit/402	fb2e4e5a51	2026-12-11	pipeline: throttle bulk compiles harder when physical RAM runs low (#244)
+audit/403	d6ec791545	2026-12-11	mip_bias: make LARP_MIP_BIAS=auto apply to the samplers the title keeps (#256)
+audit/404	a01ad48038	2026-12-11	shader: fix atmospheric fog tiles while panning past a bright sky (port larp #2998, issue #271)
+audit/405	bd6fc28050	2026-12-11	host: create the D3D12 device on the high-performance GPU (#216)
+audit/406	980d3c8aa8	2026-12-11	pipeline: keep the pipelines drawn in recent runs made at the start (port larp 0ef11a7 + #2469 + #1313, #300, #323)
+audit/411	f3f0526a3a	2026-12-11	gpu: launcher toggle for DRED and a readable device-removed report (#333)
+audit/412	5a5eb3661b	2026-12-11	regions: tell windows that read a taken buffer from grid-cell neighbours (#212)
+audit/413	3d5fb1ce5c	2026-12-11	launcher: HDR peak brightness and paper white options (#318)
+audit/414	97ebccc5ae	2026-12-11	launcher: VRAM saver (alias sharing) option (#322)
+audit/415	380dc7cd14	2026-12-11	launcher: PC Setup check for the DXR ray-tracing tier (#228)
+audit/417	7b2f75b2d3	2026-12-11	fix(poolheap, cardmem): no tracking entry without its private data; the option turned off forgets its steps
+audit/422	6a761abbf9	2026-12-11	gpu: add a strict alias-pool overlap mode and test the packing (#322)
+audit/425	d20eca6dab	2026-12-11	fix(shader): keep folded waveReadLaneFirst calls in body when DEAD is disabled
+audit/426	6acee25531	2026-12-11	launcher: refuse Defender exclusions inside Windows and Program Files
+audit/427	2edaa21240	2026-12-11	hooks: grow the Series S heap and page count the Ultrawide toggle already grew
+audit/430	c18f2d1fc6	2026-12-11	perf(formats): stream BCPack decode in L1 chunks, use BMI2 pdep + 4-wide upper gather, and optimize block decoders
+audit/432	8105fe16e8	2026-12-11	perf(gpu): lock-free titleviews::shown, view-level alias index, and release safecopy step elision (port larp #1260)
+audit/435	b4bbb7e058	2026-12-12	perf(gpu): linearize heapfeed overlap partitioning, eliminate scratch zero-fill, and remove per-send allocs
+audit/437	686103ac56	2026-12-11	feat(overlay): add adjustable opacity
+audit/438	71c11c776f	2026-12-12	perf(gpu): hoist back.state lock in thin::translate and eliminate per-barrier/retain allocs
+audit/440	6bb4cbcd40	2026-12-11	perf(gpu): hit TLS SHAPE_NUMBERS before global SHAPE_INDEX in words_for and remove descriptor hot-path allocs/div
+audit/441	5c499553a9	2026-12-11	perf(gpu): make sendprep::quick_weight truly zero-alloc and eliminate redundant plan/sent sorts
+audit/443	ea14568ed5	2026-12-11	gpu: keep partially aliased float views apart at the shoreline
+audit/447	1cee9f6373	2026-12-11	docs: describe build-deps.ps1, the Rust host toolchain and GNU builds
+audit/453	231829c1e5	2026-12-11	gpu: fix T-pose flicker when changing outfits
+audit/455	44f78056cf	2026-12-11	Log finished AMD pipeline compiles when tracing
+audit/465	900f7262b3	2026-12-12	rt: stop one-sided decals shadowing the road; guard GI Ultra reflection ranges
+audit/467	919d4a711c	2026-12-11	launcher: order pre-release versions by SemVer rules in the updater
+audit/468	9d4f11b5d4	2026-12-12	Update idle_lds_reads.rs
+audit/470	8c49bfda84	2026-12-11	perf(formats): decode BCPack twice as fast
+audit/472	8309fa805c	2026-12-11	fix(larp-game): gate PlayStation icon log to Windows
+audit/479	5d4d6e9782	2026-12-11	dlssnr tests: run the signer test on GitHub's runners, refuse an unsigned copy
+audit/482	de9d690fa0	2026-12-11	fix(shader): replace non-ASCII em-dash in 940c2635dc1312f4.compute.hlsl
+audit/487	ad7a257bee	2026-12-11	menu-look: keep picked tab solid at high see-through
+audit/501	950e340a42	2026-12-11	fix: achievements search takes typing when clicked, Ctrl+A, notice at the top middle
+audit/503	c4210216ea	2026-12-11	fix(shader): keep constant reads through a heap slot inside the stride check when hoisting out of loops
+audit/512	d671c171ab	2026-12-11	perf(hle): wake job workers when the main thread joins an unfinished task graph (LARP_JOIN_WAKE)
+audit/513	e8cbf99ccd	2026-12-11	perf(hooks): SysDependency worker wake/sleep through WaitOnAddress instead of events (LARP_JOB_FUTEX)
+audit/514	66cbf078e5	2026-12-11	perf(subrender): split the lighting phase three ways and schedule heaviest phases first (LARP_LIGHTING_SPLIT, LARP_SUBRENDER_LPT)
+audit/516	5d1953a735	2026-12-11	fix(mips): keep a floor of kept mip textures over budget (LARP_KEPT_FLOOR_MB)
+audit/518	2e7b99d279	2026-12-11	input: keep Bluetooth input alive under the HD haptics stream (#3351 port)
+audit/521	c4767fd0b6	2026-12-12	feat(launcher): add named settings profiles
+audit/527	c07dfab3a2	2026-12-11	fix(amd): drop the compiler guard; key AMD size-query handles explicitly
+audit/528	43e0052550	2026-12-11	fix(hle,loader,hooks): port HLE memory, storage, save, crash, and alias pool stability fixes
+audit/529	2121c39463	2026-12-11	fix(gpu/pipeline): mark runtime knobs in warm manifest and isolate Windows PSO blobs
+audit/530	fef36b115b	2026-12-11	perf(gpu): port placed uploaded copies, OOM heap retry, mip lock release, fillclose batch, draw rebuild, and bvh guards
+audit/531	da94335a41	2026-12-11	fix(display,settings): add Per-Monitor V2 DPI awareness and F3 upscaler cycling
+audit/532	4e5d63c799	2026-12-11	fix(hle/mnk): confine cursor to focused window and latch mouse button taps across hitches
+audit/533	3e1abeae8a	2026-12-11	fix(shader,gpu): port constant-cost RT local shadows, GI Ultra water resolve, and readfirstlane empty EXEC fix
+audit/536	4b88e8b6e5	2026-12-11	Retain on-foot keyboard taps until GameInput reads them
+audit/544	885664a6c4	2026-12-11	feat(dualsense): PS5 DualSense behaviour through SDL
+audit/546	032db1e5e0	2026-12-11	perf(hle): split layer frame threads onto second CCD on symmetric multi-CCD CPUs
+audit/547	129744a8d5	2026-12-11	perf(gpu): tighten 8 GB VRAM heap blocks, placement cap, and mip retention
+audit/555	730995a6f6	2026-12-11	feat(gpu): pipelines draws asked for in earlier runs stay made (LARP_KEEP_DRAWN_PIPELINES, port from larp 0ef11a7f by gamingwithhomie)
+audit/556	878e486bdf	2026-12-11	fix(audio): port larp's spatial audio fallback so a refused endpoint no longer leaves the game silent (larpcity/larp #3179, #3794)
+audit/558	40d3f807aa	2026-12-11	Polish French information label
+audit/563	6516e60291	2026-12-11	Support SV_Barycentrics interpolation modes
+audit/564	93dbe400dc	2026-12-11	ultrawide: write output_dump's patch bytes to the OS temp dir
+audit/574	be51511082	2026-12-11	Test nearest-hit DXR traversal for sun-shadow shading
+audit/575	bd169975c7	2026-12-12	Stabilize projected text, keep the phone header temporal and tolerate delayed UI draws
+audit/582	23038324a5	2026-12-12	feat: add GTA+ unlock option
+audit/585	29ba2cc01f	2026-12-11	fix(gpu): use -Od variant of 191ecaed66eea3b1 on NVIDIA Blackwell 616-620 drivers
+audit/587	abcc061dfd	2026-12-11	Merge pull request #1 from j1m1l0k0/vfs
+audit/591	feaac51f96	2026-12-11	fix(ultrawide): run toggle path hosted and budget back buffers for ultrawide output
+audit/598	e1c7dde2b0	2026-12-11	Ultrawide toggle: run VI-Ultrawide hosted so VODKA's capacities apply
+audit/600	f20c02535c	2026-12-11	fix(build): stage replacement shaders beside custom Cargo builds
+audit/601	9b24c344ce	2026-12-11	fix(gpu): raise indirect dispatch SPLIT from 2 to 4 for >16,383-tile indirect lighting
+audit/602	51b2056de1	2026-12-11	fix(launcher): show recovery actions for startup failures
+audit/603	aa70557fed	2026-12-11	fix(gpu): restore diagnostics builds and readback test compilation
+audit/612	63ef50c18e	2026-12-11	fix(launcher): recognize title and saves folders in the save picker
+audit/613	e5a69a9bdf	2026-12-11	fix(launcher): explain missing WebView2 when window creation fails
+audit/614	0033ab6412	2026-12-11	fix(launcher): use the packaged SDL3 license filename
+audit/615	29b2fe91cd	2026-12-11	fix(launcher): avoid diagnosing DLAA from a caller in the crash stack
+audit/616	f7a1ada9f9	2026-12-11	fix(launcher): stage save imports before moving current saves
+audit/617	b5a674d0de	2026-12-11	feat(input): toggle the settings menu with controller shortcuts
+audit/618	90b9f7874d	2026-12-11	feat(overlay): let players choose the F9 panel corner
+audit/620	3b21f65c40	2026-12-11	Add Latewarp reference sources
+audit/623	008bd8c84c	2026-12-11	FSR 3.1 frame generation fixes: the car, its shadow and the screen's edges
+audit/625	ac0d4f3cc5	2026-12-12	Let a modified executable declare the known build it was made from
+audit/628	bfcfb6a8cd	2026-12-12	fix(launcher): warn about incomplete bundled shader packs
+audit/629	c42288fee6	2026-12-11	fix(launcher): check the game executable header in PC Setup
+audit/630	c314063b7b	2026-12-11	fix(launcher): count fixed pagefile capacity across drives
+audit/631	0c6b02175f	2026-12-12	fix(launcher): preserve the GPU failure code in crash notices
+audit/632	2e252a4c91	2026-12-12	fix(updater): reject incomplete releases before changing installed files
+audit/633	e93ba78a2b	2026-12-12	feat(launcher): allow portable setup on first launch
+audit/634	91b5271607	2026-12-11	feat(launcher): open the configured shader cache from Game and Paths
+audit/635	4bc40e99fd	2026-12-12	feat(launcher): expose SDL routing for PlayStation controllers
+audit/636	79f2d87dab	2026-12-12	feat(input): support controller-only gameplay while keeping menu keys
+audit/637	8ad015a0c7	2026-12-11	fix(updater): preserve unrelated files when pruning retired shaders
+audit/641	60a9487839	2026-12-12	Sort pending shader writes once per exact shadow refresh
+audit/75	227844f5d1	2026-12-11	fix(16:10): budget an unlisted output only once the patches are known to be in
+audit/83	ed8a7d1018	2026-12-10	fix(scripts): use a single curl.exe in get-runtimes.ps1

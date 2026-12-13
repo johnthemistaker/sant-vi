@@ -1,0 +1,13 @@
+selected 3004 quad 233
+holdout 2 0 2803 2847
+holdout 2 100000 585 596
+holdout 2 500000 39 40
+holdout 2 1000000 14 15
+holdout 3 0 2776 2851
+holdout 3 100000 11 44
+holdout 3 500000 5 18
+holdout 3 1000000 4 12
+holdout 4 0 2812 2862
+holdout 4 100000 6 26
+holdout 4 500000 0 4
+holdout 4 1000000 0 4

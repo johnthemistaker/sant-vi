@@ -1,0 +1,30 @@
+s3-rua Counter({'zero': 2543, 'named': 1849}) {'all': 11.9856, 'all complete': 11.9503, 'all pre': 8.0392, 'named': 4.1298, 'named complete': 4.1298, 'named pre': 2.6207, 'zero': 7.8558, 'zero complete': 7.8205, 'zero pre': 5.4186}
+s3-diag Counter({'zero': 2401, 'named': 2015}) {'all': 12.0957, 'all complete': 12.0761, 'all pre': 8.1425, 'zero': 7.7436, 'zero complete': 7.724, 'zero pre': 5.461, 'named': 4.3521, 'named complete': 4.3521, 'named pre': 2.6814}
+raw-0 ('s3-diag', '0', '11') 24 -13.52 5
+raw-0 ('s3-diag', '1', '10') 24 3.59 15
+raw-0 ('s3-diag', '1', '11') 24 -30.3 0
+raw-0 ('s3-diag', '1', '15') 24 -73.55 0
+raw-0 ('s3-diag', '2', '11') 24 -120.69 9
+raw-0 ('s3-diag', '3', '11') 24 -2.35 11
+raw-0 ('s3-rua', '0', '11') 24 -15.31 5
+raw-0 ('s3-rua', '1', '10') 24 -2.21 11
+raw-0 ('s3-rua', '1', '11') 24 -33.26 0
+raw-0 ('s3-rua', '1', '15') 24 -84.32 0
+raw-0 ('s3-rua', '2', '11') 24 -32.85 4
+raw-0 ('s3-rua', '3', '11') 24 9.39 19
+alternate ('s3-diag', '0', '11') 24 -6.99 9
+alternate ('s3-diag', '1', '10') 24 0.21 12
+alternate ('s3-diag', '1', '11') 24 -5.46 8
+alternate ('s3-diag', '1', '15') 24 -74.55 1
+alternate ('s3-diag', '2', '11') 24 -6.44 10
+alternate ('s3-diag', '3', '11') 24 6.95 17
+alternate ('s3-rua', '0', '11') 24 -9.5 9
+alternate ('s3-rua', '1', '10') 24 -1.89 10
+alternate ('s3-rua', '1', '11') 24 -9.25 9
+alternate ('s3-rua', '1', '15') 24 -82.98 0
+alternate ('s3-rua', '2', '11') 24 -10.19 7
+alternate ('s3-rua', '3', '11') 24 9.33 18
+s3-rua 1 updates 25483 unique 3072
+s3-rua 64 updates 25483 unique 48
+s3-diag 1 updates 24914 unique 3072
+s3-diag 64 updates 24914 unique 48

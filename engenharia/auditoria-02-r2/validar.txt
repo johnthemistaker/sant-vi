@@ -1,0 +1,16 @@
+select_0_640_ms 822.7339999999999 319.25699999999995 10
+select_sum_ms 14772.881 5743.637 10
+wall_ms 17845.1115 7553.522 10
+startup_read_est_ms 3096.0190000000002 1796.3435 10
+peak_ws_mib 506.935 325.91499999999996 10
+peak_commit_mib 555.04 400.1 10
+manifest 45 distinct blobs 45
+01 overlap 16 same host names 16 critical same 4
+02 overlap 13 same host names 13 critical same 0
+03 overlap 21 same host names 21 critical same 4
+04 overlap 18 same host names 18 critical same 4
+05 overlap 16 same host names 16 critical same 4
+Identical manifest mappings 45
+fresh 27 4 [188.02, 310.12, 371.08, 580.36] 580.355
+warm1 14 4 [59.58, 69.24, 78.56, 87.13] 87.131
+warm2 12 4 [67.44, 86.37, 96.87, 101.83] 101.891

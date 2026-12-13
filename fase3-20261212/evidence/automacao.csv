@@ -1,0 +1,11 @@
+﻿run,profile,ok,reason,frames,seconds,fps,p95,p99,worst,gt100,gt500,gt1000,local_median,local_peak,margin,over,samples,over_target,menu
+s3-replay01,30,False,wrong_deck,,,,,,,,,,,,,,,,
+s3-replay02,30,False,wrong_cross,,,,,,,,,,,,,,,,
+s3-replay03,30,False,Object of type bool is not JSON serializable,,,,,,,,,,,,,,,,
+s3-replay04,30,False,raw_tail_incomplete,,,,,,,,,,,,,,,,
+s3-replay05,30,False,wrong_cross,,,,,,,,,,,,,,,,
+s3-replay06,30,False,exit_obstacle,,,,,,,,,,,,,,,,
+s3-replay07,30,True,finish,2236,100.617106,22.22286138899682,56.805,65.735,90.543,0,0,0,6960,6975,101,0,9,9,19.31790518760681
+s3-replay08,30,True,finish,2267,101.401136,22.35675150621587,54.847,61.067,78.089,0,0,0,6893.0,6910,148,0,10,10,17.098931789398193
+sant-control-replay09,30,False,exit_obstacle,,,,,,,,,,,,,,,,
+sant-control-replay10,30,False,parking_obstacle,,,,,,,,,,,,,,,,

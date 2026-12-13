@@ -1,0 +1,41 @@
+{
+  "revision": "5c6e86d399a13c7b73aede3d1452e3478c1c990f",
+  "base": "97d2813b38e83783ab881efd0e60b31ac5276c5d",
+  "exe": "22e7a3e1fb666e6e975e583c3eb1b14aaf3d6633c82846cf88b43546a6c3dddf",
+  "control": "2f94a2c06eb90a36412cdcb3f456aed33a37422616878de39f5f403b1ae0d8ad",
+  "size": 27634688,
+  "shaders": 177,
+  "readers": 6,
+  "paths": [
+    "crates/larp-gpu/src/list/thin.rs",
+    "crates/larp-gpu/src/mips.rs",
+    "crates/larp-gpu/src/mips/empty.rs",
+    "crates/larp-gpu/src/overlay.rs",
+    "crates/larp-gpu/src/overlay/font.rs",
+    "crates/larp-gpu/src/overlay/perf.rs",
+    "crates/larp-gpu/src/overlay/sant.rs",
+    "crates/larp-gpu/src/overlay/sant/hud.rs",
+    "crates/larp-gpu/src/overlay/sant/menu.rs",
+    "crates/larp-gpu/src/overlay/sant/typeface.rs",
+    "crates/larp-gpu/src/pipeline/make.rs",
+    "crates/larp-gpu/src/pipeline/make/frontier.rs",
+    "crates/larp-gpu/src/pipeline/make/resident.rs",
+    "crates/larp-gpu/src/texheap.rs",
+    "crates/larp-hle/src/settings/menu.rs",
+    "crates/larp-hle/src/settings/menu/pt.rs",
+    "crates/larp-hle/src/settings/menu/view.rs"
+  ],
+  "patch": "76715aadc727b0a6cff0ff1135e4d47d108beba399eb61f827b9f1a3435a3f78",
+  "plan": "453470afe322002ccd965cedf6b7790facfa58688ada591c1076ec6814b78e42",
+  "runner": "6d5e1df724c750dff3d91d50281c90170c8842766abe29d80dab6d9b3913d2fb",
+  "tests": "8fc9f5889b9ed2419625259b8bc51ec3dc393b8d7fd1d1722f4f29f0d10c7c2e",
+  "seed": 30903,
+  "drs": [
+    "4016e878529fe92d28f9919c1d0862341db22e8762ba8a6d15c74168e9345917",
+    "ba2a5a7cd871f9a03d5c12c190b375501af7eacf5d9568021beb6cf6f83098d9"
+  ],
+  "kit_files": 611,
+  "manifest": "8a30bc199e58a52e992062253b41dfd4e28398a8ba2370d88d8ffd36a7b6b305",
+  "files_B": 192,
+  "status": "offline"
+}

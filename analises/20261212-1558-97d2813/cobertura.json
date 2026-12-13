@@ -1,0 +1,67 @@
+{
+  "B1": {
+    "identities": 18,
+    "initial_native": 0,
+    "final_native": 18,
+    "final_drawn": 18,
+    "prior_04": 0,
+    "overlap_older_slow": 0,
+    "logged_preloads_from_older_slow": 0,
+    "logged_preloads_from_04": 9,
+    "previous_example": [
+      {
+        "key": "e765117d551d08e0cad8b22223820a2b",
+        "base": "e765117d551d08e0cad8b22223820a2b",
+        "quad": 0,
+        "compute": false,
+        "ahead": true,
+        "us": 140458,
+        "cached": 139659,
+        "cold": 0,
+        "rejected": 0,
+        "ready": true,
+        "frame": 1651,
+        "end": 1797100005007144,
+        "origin": "mesh",
+        "static": false,
+        "previous": true,
+        "first_selection": true,
+        "journal_end": true
+      }
+    ],
+    "kind": {
+      "mesh": 17,
+      "vertex": 1
+    }
+  },
+  "B2": {
+    "identities": 23,
+    "initial_native": 0,
+    "final_native": 23,
+    "final_drawn": 23,
+    "prior_04": 0,
+    "overlap_older_slow": 0,
+    "logged_preloads_from_older_slow": 3,
+    "logged_preloads_from_04": 1,
+    "previous_example": [],
+    "kind": {
+      "vertex": 2,
+      "mesh": 21
+    }
+  },
+  "CPU": {
+    "identities": 11,
+    "initial_native": 0,
+    "final_native": 11,
+    "final_drawn": 11,
+    "prior_04": 0,
+    "overlap_older_slow": 0,
+    "logged_preloads_from_older_slow": 4,
+    "logged_preloads_from_04": 1,
+    "previous_example": [],
+    "kind": {
+      "mesh": 5,
+      "vertex": 6
+    }
+  }
+}

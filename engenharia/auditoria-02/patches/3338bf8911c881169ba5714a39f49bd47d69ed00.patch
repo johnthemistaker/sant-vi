@@ -1,0 +1,618 @@
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index 070d77c..68bcd26 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -3895,7 +3895,24 @@ impl State {
+                 self.kept_unk.clear();
+             }
+             // SAFETY: an open list and a live pipeline.
+-            unsafe { l.SetPipelineState(&p.pso) };
++            let set_pipeline = || unsafe { l.SetPipelineState(&p.pso) };
++            if let Some(trace) = &p.bind_trace {
++                let (bind, elapsed_us) = trace.measure(set_pipeline);
++                if elapsed_us >= trace.threshold_us {
++                    tracing::info!(
++                        elapsed_us,
++                        bind,
++                        kind = if compute { "compute" } else { "graphics" },
++                        list = list_id,
++                        pso = format_args!("{:p}", p.pso.as_raw()),
++                        blob = %trace.blob,
++                        shaders = %p.name,
++                        "PSO bind: SetPipelineState"
++                    );
++                }
++            } else {
++                set_pipeline();
++            }
+             self.host_pipeline = p.pso.as_raw() as usize;
+             if self.noted_pipelines.insert(self.host_pipeline) {
+                 list.used_pipeline(&p.name);
+diff --git a/crates/larp-gpu/src/pipeline/host.rs b/crates/larp-gpu/src/pipeline/host.rs
+index 2f72dbb..364ce9e 100644
+--- a/crates/larp-gpu/src/pipeline/host.rs
++++ b/crates/larp-gpu/src/pipeline/host.rs
+@@ -8,6 +8,7 @@
+ use std::borrow::Cow;
+ use std::collections::HashMap;
+ use std::ffi::{CStr, CString};
++use std::sync::atomic::{AtomicU8, Ordering::Relaxed};
+ use std::sync::{Arc, OnceLock, RwLock};
+ 
+ use larp_shader::emit::{ROOT_CBV_SPACE, SAMPLER_SPACE, USER_DATA_SPACE};
+@@ -728,6 +729,63 @@ impl Stage {
+     }
+ }
+ 
++/// Allocated once per host PSO only when `LARP_PSO_BIND_TRACE_US > 0`.
++/// First use is scoped to `State::bind` (Vodka 0.7.0).
++pub(crate) struct BindTrace {
++    pub(crate) blob: String,
++    pub(crate) threshold_us: u64,
++    first: AtomicU8,
++}
++
++fn parse_bind_trace_us(raw: Option<&str>) -> u64 {
++    raw.and_then(|s| s.trim().parse().ok()).unwrap_or(0)
++}
++
++impl BindTrace {
++    fn new(blob: String) -> Option<Box<Self>> {
++        static US: OnceLock<u64> = OnceLock::new();
++        let us = *US.get_or_init(|| parse_bind_trace_us(std::env::var("LARP_PSO_BIND_TRACE_US").ok().as_deref()));
++        Self::with_threshold(blob, us)
++    }
++
++    fn with_threshold(blob: String, threshold_us: u64) -> Option<Box<Self>> {
++        (threshold_us != 0).then(|| {
++            Box::new(Self {
++                blob,
++                threshold_us,
++                first: AtomicU8::new(0),
++            })
++        })
++    }
++
++    /// Only the first caller marks completion so an overlapping shorter bind
++    /// cannot misclassify concurrent callers as repeats.
++    pub(crate) fn measure(&self, set_pipeline: impl FnOnce()) -> (&'static str, u64) {
++        const UNSEEN: u8 = 0;
++        const BINDING: u8 = 1;
++        const DONE: u8 = 2;
++        let previous = if self.first.load(Relaxed) == DONE {
++            DONE
++        } else {
++            self.first
++                .compare_exchange(UNSEEN, BINDING, Relaxed, Relaxed)
++                .unwrap_or_else(|state| state)
++        };
++        let start = std::time::Instant::now();
++        set_pipeline();
++        let elapsed_us = start.elapsed().as_micros() as u64;
++        let class = match previous {
++            UNSEEN => {
++                self.first.store(DONE, Relaxed);
++                "first"
++            }
++            BINDING => "concurrent_first",
++            _ => "repeat",
++        };
++        (class, elapsed_us)
++    }
++}
++
+ pub(crate) struct HostPipeline {
+     /// A compute pipeline (else graphics).
+     pub(crate) compute: bool,
+@@ -767,6 +825,8 @@ pub(crate) struct HostPipeline {
+     pub(crate) card_name: std::sync::OnceLock<&'static str>,
+     /// Precomputed `(root_param, dword_index)` for `USER_GROUP_BASE` on compute pipelines.
+     pub(crate) group_base: Option<(u32, u32)>,
++    /// Opt-in first-bind timing state (`LARP_PSO_BIND_TRACE_US`), `None` by default.
++    pub(crate) bind_trace: Option<Box<BindTrace>>,
+ }
+ 
+ /// Logs a pipeline that gets no host pipeline, once per reason.
+@@ -1183,6 +1243,7 @@ impl HostPipeline {
+                 quad_stage: false,
+                 card_name: std::sync::OnceLock::new(),
+                 group_base,
++                bind_trace: BindTrace::new(name),
+             });
+         }
+         let Some(g) = g else {
+@@ -1217,10 +1278,13 @@ impl HostPipeline {
+             let original = dxils[0].as_deref()?;
+             let replaced = translation(ms, false, fallback)?.replaced;
+             let pixel = code(1);
++            let mut effective_name = String::new();
+             let made = super::mesh_variant::create(
+                 &ms.hash, &ms.container, original, replaced, &root_blob,
+                 code_bytes(&pixel), &state,
+                 |bytes, name| {
++                    effective_name.clear();
++                    effective_name.push_str(name);
+                     let bytecode = D3D12_SHADER_BYTECODE {
+                         pShaderBytecode: bytes.as_ptr().cast(),
+                         BytecodeLength: bytes.len(),
+@@ -1271,6 +1335,7 @@ impl HostPipeline {
+                 quad_stage: quad_stage.is_some(),
+                 card_name: std::sync::OnceLock::new(),
+                 group_base: None,
++                bind_trace: BindTrace::new(effective_name),
+             });
+         }
+ 
+@@ -1364,7 +1429,8 @@ impl HostPipeline {
+         // Before the host compiles it: a crash in the driver's compiler
+         // leaves this line without the "made" line after it.
+         tracing::trace!(?shaders, "host pipeline: creating");
+-        let mut made = make(&desc, &name(rect_gs.as_ref()));
++        let mut final_name = name(rect_gs.as_ref());
++        let mut made = make(&desc, &final_name);
+         if made.is_err() && super::blobs::passed_over() {
+             // Its blob is on disk: not made now (`super::blobs::unless_on_disk`).
+             return None;
+@@ -1375,7 +1441,8 @@ impl HostPipeline {
+             host.log_messages();
+             desc.GS = D3D12_SHADER_BYTECODE::default();
+             rect_gs = None;
+-            made = make(&desc, &name(None));
++            final_name = name(None);
++            made = make(&desc, &final_name);
+         }
+         let pso = match made {
+             Ok(pso) => pso,
+@@ -1433,6 +1500,7 @@ impl HostPipeline {
+             quad_stage: quad_stage.is_some(),
+             card_name: std::sync::OnceLock::new(),
+             group_base: None,
++            bind_trace: BindTrace::new(final_name),
+             state: {
+                 let (d, r, b) = (&g.depth, &g.rasterizer, &g.blend.RenderTarget[0]);
+                 let face = |f: &D3D12_DEPTH_STENCILOP_DESC| {
+@@ -2222,4 +2290,35 @@ mod tests {
+         assert_ne!(after_null_layout, after_unknown);
+         assert_eq!(after_null_layout, state.describe_legacy());
+     }
++
++    #[test]
++    fn s02_bind_trace_disabled_by_default_and_classifies_concurrent_first() {
++        assert_eq!(parse_bind_trace_us(None), 0);
++        assert_eq!(parse_bind_trace_us(Some("")), 0);
++        assert_eq!(parse_bind_trace_us(Some("bad")), 0);
++        assert_eq!(parse_bind_trace_us(Some("250")), 250);
++        assert!(BindTrace::with_threshold("blob0".into(), 0).is_none());
++
++        let trace = Arc::new(BindTrace::with_threshold("blob1".into(), 1).unwrap());
++        let entered = Arc::new(std::sync::Barrier::new(2));
++        let release = Arc::new(std::sync::Barrier::new(2));
++        let t1 = Arc::clone(&trace);
++        let e1 = Arc::clone(&entered);
++        let r1 = Arc::clone(&release);
++        let first_thread = std::thread::spawn(move || {
++            t1.measure(|| {
++                e1.wait();
++                r1.wait();
++            })
++            .0
++        });
++        entered.wait();
++        let (concurrent_class, _) = trace.measure(|| {});
++        release.wait();
++        let first_class = first_thread.join().unwrap();
++        let (repeat_class, _) = trace.measure(|| {});
++        assert_eq!(first_class, "first");
++        assert_eq!(concurrent_class, "concurrent_first");
++        assert_eq!(repeat_class, "repeat");
++    }
+ }
+diff --git a/crates/larp-gpu/src/pipeline/make.rs b/crates/larp-gpu/src/pipeline/make.rs
+index 03104c0..c3e5495 100644
+--- a/crates/larp-gpu/src/pipeline/make.rs
++++ b/crates/larp-gpu/src/pipeline/make.rs
+@@ -30,7 +30,7 @@
+ //! passes and frames read ([`Pending::lasting`]).
+ 
+ use std::collections::{BTreeSet, HashMap, HashSet, VecDeque};
+-use std::sync::atomic::{AtomicBool, AtomicU8, AtomicU64, AtomicUsize, Ordering};
++use std::sync::atomic::{AtomicBool, AtomicU8, AtomicU32, AtomicU64, AtomicUsize, Ordering};
+ use std::sync::{Arc, Condvar, Mutex, OnceLock};
+ use std::time::{Duration, Instant};
+ 
+@@ -221,6 +221,9 @@ pub(crate) struct Pending {
+     shaders: Vec<Arc<Shader>>,
+     pub(crate) graphics: Option<Arc<GraphicsState>>,
+     queue_state: AtomicU8,
++    /// Worker currently compiling this pipeline (`worker_index + 1`), or 0 when none.
++    /// Used by [`boost_maker`] to prevent priority inversion when a title thread waits on a background worker.
++    maker: AtomicU32,
+     /// Startup preload tier ([`TIER_NONE`]..=[`TIER_NO_DEPTH_OTHER`]).
+     preload_tier: AtomicU8,
+     made: OnceLock<Option<HostPipeline>>,
+@@ -275,6 +278,7 @@ impl Pending {
+             shaders,
+             graphics,
+             queue_state: AtomicU8::new(NOT_QUEUED),
++            maker: AtomicU32::new(0),
+             preload_tier: AtomicU8::new(tier),
+             made: OnceLock::new(),
+             key,
+@@ -294,6 +298,7 @@ impl Pending {
+             shaders: base.shaders.clone(),
+             graphics: None,
+             queue_state: AtomicU8::new(NOT_QUEUED),
++            maker: AtomicU32::new(0),
+             preload_tier: AtomicU8::new(TIER_NONE),
+             made: OnceLock::new(),
+             key: quad_key(&base.key),
+@@ -337,6 +342,33 @@ impl Pending {
+         &self.key
+     }
+ 
++    fn make_caught(&self) {
++        self.make_with(Self::make);
++    }
++
++    /// Isolates a panicking translation/creation so `OnceLock` never leaves waiting
++    /// title threads deadlocked and thread-local blob/manifest state stays clean (Vodka 0.7.0).
++    fn make_with(&self, make: impl FnOnce(&Self)) {
++        if let Err(panic) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| make(self))) {
++            let _ = self.made.set(None);
++            std::sync::atomic::fence(Ordering::SeqCst);
++            notify_done();
++            let _ = super::blobs::unless_on_disk(false, || ());
++            forget_described();
++            let message = panic
++                .downcast_ref::<String>()
++                .map(String::as_str)
++                .or_else(|| panic.downcast_ref::<&'static str>().copied())
++                .unwrap_or("non-string panic");
++            tracing::error!(
++                key = %self.key,
++                shaders = ?self.shaders,
++                panic = message,
++                "host pipeline: compilation panicked, marking this pipeline failed"
++            );
++        }
++    }
++
+     /// Makes the host pipeline, and keeps it if it is a compute pipeline,
+     /// if a draw has asked for it or if it cannot be made (which is kept
+     /// as the answer); a graphics pipeline nothing has asked for is
+@@ -909,6 +941,7 @@ fn wait_for(p: &Arc<Pending>, frame: u64) {
+         let _noted = crate::stall::doing(crate::stall::Doing::PipelineMake, frame);
+         make_here(p);
+     } else if p.made.get().is_none() {
++        boost_maker(p);
+         let _noted = crate::stall::doing(crate::stall::Doing::PipelineWait, frame);
+         let _waiter = DoneWaiter::enter();
+         let (lock, done) = &DONE;
+@@ -1148,7 +1181,7 @@ fn claim(p: &Pending) -> bool {
+ /// made" line after it never came).
+ fn make_here(p: &Pending) {
+     HERE_NOW.fetch_add(1, Ordering::Relaxed);
+-    p.make();
++    p.make_caught();
+     HERE_NOW.fetch_sub(1, Ordering::Relaxed);
+     MADE_HERE.fetch_add(1, Ordering::Relaxed);
+     finished();
+@@ -1214,6 +1247,7 @@ fn wait_lasting(p: &Arc<Pending>, frame: u64) {
+     if !p.computes() && claim(p) {
+         make_here(p);
+     } else {
++        boost_maker(p);
+         bump(p);
+         until_made(p, left);
+     }
+@@ -1661,6 +1695,7 @@ fn wait(p: &Pending, frame: u64) {
+     if !p.computes() && claim(p) {
+         make_here(p);
+     } else {
++        boost_maker(p);
+         until_made(p, left);
+     }
+     let waited = started.elapsed().min(left);
+@@ -1764,6 +1799,7 @@ impl Queue {
+             }
+         }
+         p.queue_state.store(MAKING, Ordering::Relaxed);
++        p.maker.store(worker_id(worker), Ordering::Release);
+         Some(p)
+     }
+ 
+@@ -1790,6 +1826,7 @@ impl Queue {
+             }
+         }
+         p.queue_state.store(MAKING, Ordering::Relaxed);
++        p.maker.store(worker_id(worker), Ordering::Release);
+         Some(p)
+     }
+ 
+@@ -1831,7 +1868,7 @@ fn start(p: &Arc<Pending>, priority: u8) {
+     }
+     if !workers() {
+         if claim_inline(p) {
+-            p.make();
++            p.make_caught();
+         }
+         return;
+     }
+@@ -2336,6 +2373,161 @@ fn sync_driver_compiler_priority(bulk: bool) {
+     }
+ }
+ 
++/// Maximum pipeline workers tracked for on-demand priority-inversion boost (`boost_maker`).
++const MAX_BOOST_WORKERS: usize = 32;
++static WORKER_HANDLES: [AtomicUsize; MAX_BOOST_WORKERS] = [const { AtomicUsize::new(0) }; MAX_BOOST_WORKERS];
++static WORKER_BOOSTED: [AtomicBool; MAX_BOOST_WORKERS] = [const { AtomicBool::new(false) }; MAX_BOOST_WORKERS];
++static PRIORITY_LOCKS: [Mutex<()>; MAX_BOOST_WORKERS] = [const { Mutex::new(()) }; MAX_BOOST_WORKERS];
++static MAKER_BOOSTS: AtomicU64 = AtomicU64::new(0);
++
++fn worker_id(index: usize) -> u32 {
++    if index < MAX_BOOST_WORKERS {
++        (index + 1) as u32
++    } else {
++        0
++    }
++}
++
++fn parse_boost_maker(val: Option<&str>) -> bool {
++    !val.is_some_and(|v| matches!(v.trim().to_ascii_lowercase().as_str(), "0" | "off" | "false" | "no"))
++}
++
++fn boost_maker_enabled() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    *ON.get_or_init(|| parse_boost_maker(std::env::var("LARP_S02_BOOST_MAKER").ok().as_deref()))
++}
++
++struct Making<'a> {
++    slot: &'a AtomicU32,
++    id: u32,
++}
++
++impl<'a> Making<'a> {
++    fn new(slot: &'a AtomicU32, id: u32) -> Self {
++        Self { slot, id }
++    }
++}
++
++impl Drop for Making<'_> {
++    fn drop(&mut self) {
++        if self.id != 0 {
++            let _ = self
++                .slot
++                .compare_exchange(self.id, 0, Ordering::AcqRel, Ordering::Relaxed);
++        }
++    }
++}
++
++fn boost_maker_in(
++    p: &Pending,
++    locks: &[Mutex<()>],
++    boosted: &[AtomicBool],
++    raise: impl FnOnce(usize) -> bool,
++) -> bool {
++    let id = p.maker.load(Ordering::Acquire);
++    let Some(idx) = id.checked_sub(1).map(|v| v as usize).filter(|&i| i < locks.len()) else {
++        return false;
++    };
++    let _guard = locks[idx].lock().unwrap_or_else(|e| e.into_inner());
++    if p.maker.load(Ordering::Acquire) != id || boosted[idx].load(Ordering::Acquire) {
++        return false;
++    }
++    if raise(idx) {
++        boosted[idx].store(true, Ordering::Release);
++        true
++    } else {
++        false
++    }
++}
++
++/// Raises a below-normal/EcoQoS pipeline worker to `THREAD_PRIORITY_NORMAL` when
++/// a title draw/dispatch thread blocks waiting for the PSO it is compiling (Clancy `boost_maker`).
++fn boost_maker(p: &Pending) {
++    if !boost_maker_enabled() {
++        return;
++    }
++    let raised = boost_maker_in(p, &PRIORITY_LOCKS, &WORKER_BOOSTED, |idx| {
++        let handle = WORKER_HANDLES[idx].load(Ordering::Acquire);
++        if handle == 0 {
++            return false;
++        }
++        #[cfg(windows)]
++        unsafe {
++            use windows_sys::Win32::System::Threading::{
++                SetThreadInformation, SetThreadPriority, THREAD_POWER_THROTTLING_CURRENT_VERSION,
++                THREAD_POWER_THROTTLING_EXECUTION_SPEED, THREAD_POWER_THROTTLING_STATE,
++                THREAD_PRIORITY_NORMAL, ThreadPowerThrottling,
++            };
++            let h = handle as windows_sys::Win32::Foundation::HANDLE;
++            let state = THREAD_POWER_THROTTLING_STATE {
++                Version: THREAD_POWER_THROTTLING_CURRENT_VERSION,
++                ControlMask: THREAD_POWER_THROTTLING_EXECUTION_SPEED,
++                StateMask: 0,
++            };
++            let _ = SetThreadInformation(
++                h,
++                ThreadPowerThrottling,
++                (&raw const state).cast(),
++                size_of::<THREAD_POWER_THROTTLING_STATE>() as u32,
++            );
++            SetThreadPriority(h, THREAD_PRIORITY_NORMAL) != 0
++        }
++        #[cfg(not(windows))]
++        {
++            false
++        }
++    });
++    if raised {
++        MAKER_BOOSTS.fetch_add(1, Ordering::Relaxed);
++    }
++}
++
++struct WorkerHandleGuard(usize);
++
++impl WorkerHandleGuard {
++    fn register(index: usize) -> Self {
++        #[cfg(windows)]
++        if index < MAX_BOOST_WORKERS {
++            use windows_sys::Win32::Foundation::{DUPLICATE_SAME_ACCESS, DuplicateHandle, HANDLE};
++            use windows_sys::Win32::System::Threading::{GetCurrentProcess, GetCurrentThread};
++            let mut dup: HANDLE = std::ptr::null_mut();
++            // SAFETY: duplicating own pseudo-handle into a real handle for priority boost.
++            let ok = unsafe {
++                let proc = GetCurrentProcess();
++                DuplicateHandle(proc, GetCurrentThread(), proc, &mut dup, 0, 0, DUPLICATE_SAME_ACCESS)
++            };
++            if ok != 0 && !dup.is_null() {
++                WORKER_HANDLES[index].store(dup as usize, Ordering::Release);
++            }
++        }
++        Self(index)
++    }
++}
++
++impl Drop for WorkerHandleGuard {
++    fn drop(&mut self) {
++        if self.0 < MAX_BOOST_WORKERS {
++            let _guard = PRIORITY_LOCKS[self.0].lock().unwrap_or_else(|e| e.into_inner());
++            let handle = WORKER_HANDLES[self.0].swap(0, Ordering::AcqRel);
++            WORKER_BOOSTED[self.0].store(false, Ordering::Release);
++            #[cfg(windows)]
++            if handle != 0 {
++                // SAFETY: handle was created by DuplicateHandle in `register`.
++                unsafe { windows_sys::Win32::Foundation::CloseHandle(handle as windows_sys::Win32::Foundation::HANDLE) };
++            }
++        }
++    }
++}
++
++fn after_made(worker: usize, current_bulk: &mut Option<bool>) {
++    if worker < MAX_BOOST_WORKERS && WORKER_BOOSTED[worker].load(Ordering::Acquire) {
++        let _guard = PRIORITY_LOCKS[worker].lock().unwrap_or_else(|e| e.into_inner());
++        WORKER_BOOSTED[worker].store(false, Ordering::Release);
++        *current_bulk = None;
++        sync_worker_priority(bulk_building(), current_bulk);
++    }
++}
++
+ /// Starts the workers ([`worker_count`]) on first use.
+ fn workers() -> bool {
+     static RUNNING: OnceLock<bool> = OnceLock::new();
+@@ -2348,6 +2540,7 @@ fn workers() -> bool {
+             let spawned = std::thread::Builder::new()
+                 .name(format!("larp-pipelines-{i}"))
+                 .spawn(move || {
++                    let _handle_guard = WorkerHandleGuard::register(i);
+                     crate::host::disable_thread_power_throttling();
+                     // Blob persistence must never block a worker delivering a draw.
+                     let mut current_bulk = None;
+@@ -2372,8 +2565,12 @@ fn workers() -> bool {
+                         };
+                         let began = Instant::now();
+                         BUSY.fetch_add(1, Ordering::Relaxed);
+-                        p.make();
++                        {
++                            let _making = Making::new(&p.maker, worker_id(i));
++                            p.make_caught();
++                        }
+                         BUSY.fetch_sub(1, Ordering::Relaxed);
++                        after_made(i, &mut current_bulk);
+                         let ns = |d: Duration| u64::try_from(d.as_nanos()).unwrap_or(u64::MAX);
+                         WORKER_NS[0].fetch_add(ns(began - asked), Ordering::Relaxed);
+                         WORKER_NS[1].fetch_add(ns(began.elapsed()), Ordering::Relaxed);
+@@ -2540,6 +2737,71 @@ mod tests {
+         assert!(!headroom_allows_preload(Some((8 * GIB, 3 * GIB)), PRELOAD_UNSEEN_FLOOR_BYTES));
+         assert!(headroom_allows_preload(None, PRELOAD_UNSEEN_FLOOR_BYTES));
+     }
++
++    #[test]
++    fn s02_make_with_panic_publishes_terminal_none_and_wakes_waiter() {
++        let p = Arc::new(Pending::new(Vec::new(), None));
++        let waiter_p = Arc::clone(&p);
++        let ready = Arc::new(std::sync::Barrier::new(2));
++        let waiter_ready = Arc::clone(&ready);
++        let waiter = std::thread::spawn(move || {
++            waiter_ready.wait();
++            until_made(&waiter_p, Duration::from_secs(2));
++            waiter_p.made.get().is_some_and(Option::is_none)
++        });
++        ready.wait();
++        std::thread::sleep(Duration::from_millis(10));
++        p.make_with(|_| {
++            let _ = super::super::blobs::unless_on_disk(true, || -> Option<()> {
++                panic!("synthetic compiler panic");
++            });
++        });
++        assert!(waiter.join().unwrap());
++        assert!(p.made.get().is_some_and(Option::is_none));
++        // Thread-local warm-only flag must be cleared after panic containment.
++        assert!(!super::super::blobs::passed_over());
++    }
++
++    #[test]
++    fn s02_boost_maker_raises_active_worker_once_and_ignores_finished_or_reassigned() {
++        assert!(parse_boost_maker(None));
++        assert!(parse_boost_maker(Some("1")));
++        assert!(!parse_boost_maker(Some("0")));
++        assert!(!parse_boost_maker(Some("off")));
++
++        let locks = [Mutex::new(()), Mutex::new(())];
++        let boosted = [AtomicBool::new(false), AtomicBool::new(false)];
++        let p = Pending::new(Vec::new(), None);
++        // Idle pipeline (maker == 0) never boosts.
++        assert!(!boost_maker_in(&p, &locks, &boosted, |_| true));
++
++        // Active worker 1 is boosted exactly once; concurrent waiters do not re-boost.
++        p.maker.store(worker_id(1), Ordering::Release);
++        {
++            let _guard = Making::new(&p.maker, worker_id(1));
++            let mut calls = 0usize;
++            assert!(boost_maker_in(&p, &locks, &boosted, |idx| {
++                assert_eq!(idx, 1);
++                calls += 1;
++                true
++            }));
++            assert!(!boost_maker_in(&p, &locks, &boosted, |_| {
++                calls += 1;
++                true
++            }));
++            assert_eq!(calls, 1);
++            assert!(boosted[1].load(Ordering::Acquire));
++        }
++        // Dropping `Making` clears maker so late waiters never boost an idle worker.
++        assert_eq!(p.maker.load(Ordering::Acquire), 0);
++        boosted[1].store(false, Ordering::Release);
++        assert!(!boost_maker_in(&p, &locks, &boosted, |_| true));
++
++        // Reassigning maker to worker 0 prevents an old worker 1 guard from clearing it.
++        p.maker.store(worker_id(0), Ordering::Release);
++        drop(Making::new(&p.maker, worker_id(1)));
++        assert_eq!(p.maker.load(Ordering::Acquire), worker_id(0));
++    }
+ }
+ 
+ pub(super) use resident::created_cost;
+diff --git a/crates/larp-gpu/src/pipeline/manifest.rs b/crates/larp-gpu/src/pipeline/manifest.rs
+index 85dfe55..27d807e 100644
+--- a/crates/larp-gpu/src/pipeline/manifest.rs
++++ b/crates/larp-gpu/src/pipeline/manifest.rs
+@@ -52,7 +52,7 @@ const RECORD: usize = 32;
+ /// Variables of these names change nothing a blob's name follows from:
+ /// runtime knobs, logging, UI/presentation toggles, stall and crash
+ /// diagnostics, and this switch itself.
+-const RUNTIME_ONLY: [&str; 52] = [
++const RUNTIME_ONLY: [&str; 54] = [
+     "LARP_UPLOAD_ARENA_SHARED",
+     "LARP_UPLOAD_ARENA_AHEAD",
+     "LARP_HEAP_GROW_ONE",
+@@ -105,6 +105,8 @@ const RUNTIME_ONLY: [&str; 52] = [
+     "LARP_MMCSS_RELAY",
+     "LARP_ALIAS_TILED",
+     "LARP_LATEWARP_PATH",
++    "LARP_PSO_BIND_TRACE_US",
++    "LARP_S02_BOOST_MAKER",
+ ];
+ /// Nor do those with these prefixes.
+ const RUNTIME_ONLY_PREFIXES: [&str; 3] = ["LARP_PRELOAD_", "LARP_LOG_", "LARP_FRAME_WARP"];

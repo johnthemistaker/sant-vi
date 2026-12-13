@@ -1,0 +1,9 @@
+
+running 1 test
+test pipeline::replay::replay ... adapter=NVIDIA GeForce RTX 5060 Ti
+ORDER [55905, 368799, 60545, 92176, 62608, 61495, 59346, 61732, 92525, 50482, 71871, 58199]
+RESULT n=12 lead=650 hits=12 waste=0 salt=93375511 init_us=256948 create_us=73 barrier_us=6 before=0 issued=0 demand_us=1096613 wait_us=1095683 p50=61495 p95=368799 p99=368799 max=368799 repeated_ns=1200 submit_us=1747243 fence_us=1749512 end_us=1749576 driver_us=622154 front_us=425076 work_us=1050984 calls=12 made=12 loaded=0 passed=0 local0=13467648 local1=13467648 local2=13598720 local3=13598720 shared0=25133056 shared1=25133056 shared2=26722304 shared3=26722304 budget=7469006848 hash=e4d0e6a7236d9652c1dc6c66e897f8ce5421b43994678fef7b8d788313cb1deb
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 2.01s
+

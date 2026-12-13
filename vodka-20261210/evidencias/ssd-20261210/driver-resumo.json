@@ -1,0 +1,29 @@
+[
+  {
+    "root": "C:\\Users\\joaop\\AppData\\Local\\NVIDIA\\DXCache",
+    "deleted": 79,
+    "deletedBytes": 11304206336.0,
+    "skipped": 7,
+    "protected": 19,
+    "protectedBytes": 4295655424.0,
+    "changed": 0
+  },
+  {
+    "root": "C:\\Users\\joaop\\AppData\\Local\\NVIDIA\\GLCache",
+    "deleted": 40,
+    "deletedBytes": 24380650.0,
+    "skipped": 0,
+    "protected": 0,
+    "protectedBytes": null,
+    "changed": 0
+  },
+  {
+    "root": "C:\\Users\\joaop\\AppData\\Local\\D3DSCache",
+    "deleted": 141,
+    "deletedBytes": 22641677056.0,
+    "skipped": 0,
+    "protected": 16,
+    "protectedBytes": 4938030664.0,
+    "changed": 0
+  }
+]

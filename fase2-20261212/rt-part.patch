@@ -1,0 +1,83 @@
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index db3925d..3707b8c 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -1864,6 +1864,8 @@ const DIRTY_SCRATCH: u16 = 1 << 10;
+ const DIRTY_CARD_FILLS: u16 = 1 << 11;
+ const DIRTY_CARD_DECLARED: u16 = 1 << 12;
+ const DIRTY_CARD_CLOSED: u16 = 1 << 13;
++const DIRTY_RT_READ: u16 = 1 << 14;
++const DIRTY_RT_WRITE: u16 = 1 << 15;
+ 
+ /// A host command list, recorded from allocators of the threads that open
+ /// it (`crate::allocators`).
+@@ -4327,6 +4329,9 @@ struct Touch {
+     card: FastSet<usize>,
+     /// The host copies the fills of [`fill_late`] read in the preludes.
+     fills: FastSet<usize>,
++    /// The submission's accesses to layer-owned RT structures and position arrays.
++    rt_read: bool,
++    rt_write: bool,
+     /// The value of its host queue's fence signalled last before its
+     /// lists: its marks (the signals behind its groups,
+     /// [`Host::send_groups`]) and its fence are above it, and no other
+@@ -4345,7 +4350,10 @@ impl Touch {
+             to.entry(shadow).or_default().push((from, end));
+         };
+         for list in runs {
+-            if list.has_dirty(DIRTY_NAMED) {
++            let dirty = list.dirty.load(Ordering::Relaxed);
++            t.rt_read |= dirty & DIRTY_RT_READ != 0;
++            t.rt_write |= dirty & DIRTY_RT_WRITE != 0;
++            if dirty & DIRTY_NAMED != 0 {
+                 for (&key, n) in list.named.lock().unwrap_or_else(|e| e.into_inner()).iter() {
+                     t.textures.entry(key).or_insert(TexUse { write: false, bracket: false }).write |= n.write;
+                 }
+@@ -4477,6 +4485,9 @@ fn meet(a: &Touch, b: &Touch) -> Shared {
+     if !a.card.is_empty() && !b.card.is_empty() {
+         s.order = true;
+     }
++    if (a.rt_write && (b.rt_read || b.rt_write)) || (b.rt_write && a.rt_read) {
++        s.order = true;
++    }
+     s.held = a.held.iter().any(|k| b.names(*k)) || b.held.iter().any(|k| a.names(*k));
+     s
+ }
+@@ -11236,6 +11327,14 @@ impl HostList {
+         self.dirty.load(Ordering::Relaxed) & bit != 0
+     }
+ 
++    pub(crate) fn note_rt_read(&self) {
++        self.mark_dirty(DIRTY_RT_READ);
++    }
++
++    pub(crate) fn note_rt_write(&self) {
++        self.mark_dirty(DIRTY_RT_WRITE);
++    }
++
+     /// What the list kept for its last recording goes. Only after the
+     /// list's last submission finished.
+     fn clear(&self) {
+@@ -16451,6 +16550,22 @@ mod lazy_touch_and_submit_tests {
+     use super::*;
+     use std::sync::atomic::AtomicUsize;
+ 
++    #[test]
++    fn rt_writes_order_cross_queue_hazards() {
++        let none = Touch::default();
++        let read = Touch { rt_read: true, ..Touch::default() };
++        let write = Touch { rt_write: true, ..Touch::default() };
++        let both = Touch { rt_read: true, rt_write: true, ..Touch::default() };
++        for (a, b) in [(&read, &write), (&write, &write), (&both, &read), (&both, &write)] {
++            assert!(meet(a, b).order);
++            assert!(meet(b, a).order);
++        }
++        for (a, b) in [(&read, &read), (&read, &none), (&write, &none), (&none, &none)] {
++            assert!(!meet(a, b).order);
++            assert!(!meet(b, a).order);
++        }
++    }
++
+     fn linear_push_declared(out: &mut Vec<(usize, Vec<(usize, usize)>)>, key: usize, range: (usize, usize)) {
+         match out.iter_mut().find(|(k, _)| *k == key) {
+             Some((_, ranges)) => {

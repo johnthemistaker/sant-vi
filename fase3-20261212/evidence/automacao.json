@@ -1,0 +1,517 @@
+[
+  {
+    "run": "s3-replay01",
+    "profile": "30",
+    "method": "d3052f4123655a309be2e336f231d10893da80bae606fd84398c1a40ced5623f",
+    "vision": "8285322122ef88feba351bc36f292fdcdc025000cc31cf96cacd06e3fcb437b2",
+    "tape": "289c2e0aae2628359b889fe825297cd557da9536b4d678f3c05faa4b89384d9c",
+    "sha256": "9577830a5ac017ab9a662acf9e0877a8141b9cdf1ef4bcb04411eda02480a6dd",
+    "drs": [
+      "4016e878529fe92d28f9919c1d0862341db22e8762ba8a6d15c74168e9345917",
+      "ba2a5a7cd871f9a03d5c12c190b375501af7eacf5d9568021beb6cf6f83098d9"
+    ],
+    "min_free": 9935269888,
+    "ok": false,
+    "reason": "wrong_deck",
+    "points": [],
+    "verified": 0,
+    "captures": 69,
+    "correction": 0,
+    "approach": []
+  },
+  {
+    "run": "s3-replay02",
+    "profile": "30",
+    "method": "b8675867b6c511d4150e9e2391b00ab3689c93c8a0342099f1c17907dde8d2f0",
+    "vision": "8285322122ef88feba351bc36f292fdcdc025000cc31cf96cacd06e3fcb437b2",
+    "tape": "289c2e0aae2628359b889fe825297cd557da9536b4d678f3c05faa4b89384d9c",
+    "sha256": "9577830a5ac017ab9a662acf9e0877a8141b9cdf1ef4bcb04411eda02480a6dd",
+    "drs": [
+      "4016e878529fe92d28f9919c1d0862341db22e8762ba8a6d15c74168e9345917",
+      "ba2a5a7cd871f9a03d5c12c190b375501af7eacf5d9568021beb6cf6f83098d9"
+    ],
+    "min_free": 9907519488,
+    "ok": false,
+    "reason": "wrong_cross",
+    "points": [],
+    "verified": 0,
+    "captures": 54,
+    "correction": 171,
+    "approach": [
+      "deck_exit",
+      "parking"
+    ]
+  },
+  {
+    "run": "s3-replay03",
+    "profile": "30",
+    "method": "98111250bd9a79aaf71f7ea8bae1e3ce84459b7a37762c477a97f40c1cd00697",
+    "vision": "8285322122ef88feba351bc36f292fdcdc025000cc31cf96cacd06e3fcb437b2",
+    "tape": "289c2e0aae2628359b889fe825297cd557da9536b4d678f3c05faa4b89384d9c",
+    "sha256": "9577830a5ac017ab9a662acf9e0877a8141b9cdf1ef4bcb04411eda02480a6dd",
+    "drs": [
+      "4016e878529fe92d28f9919c1d0862341db22e8762ba8a6d15c74168e9345917",
+      "ba2a5a7cd871f9a03d5c12c190b375501af7eacf5d9568021beb6cf6f83098d9"
+    ],
+    "min_free": 9876471808,
+    "ok": false,
+    "reason": "Object of type bool is not JSON serializable",
+    "points": [],
+    "verified": 0,
+    "captures": 35,
+    "correction": 0,
+    "approach": [
+      "deck_exit"
+    ]
+  },
+  {
+    "run": "s3-replay04",
+    "profile": "30",
+    "method": "863744862ea2dbe8e6777232fa957a18a764fe4be1662f71b23978530c073a1e",
+    "vision": "8285322122ef88feba351bc36f292fdcdc025000cc31cf96cacd06e3fcb437b2",
+    "tape": "289c2e0aae2628359b889fe825297cd557da9536b4d678f3c05faa4b89384d9c",
+    "sha256": "9577830a5ac017ab9a662acf9e0877a8141b9cdf1ef4bcb04411eda02480a6dd",
+    "drs": [
+      "4016e878529fe92d28f9919c1d0862341db22e8762ba8a6d15c74168e9345917",
+      "ba2a5a7cd871f9a03d5c12c190b375501af7eacf5d9568021beb6cf6f83098d9"
+    ],
+    "min_free": 4921610240,
+    "ok": false,
+    "reason": "raw_tail_incomplete",
+    "points": [
+      [
+        "caixa",
+        68,
+        51,
+        75.7706799999869
+      ],
+      [
+        "palmeiras",
+        93,
+        59,
+        99.75224089999392
+      ],
+      [
+        "NW3",
+        119,
+        69,
+        124.57925859998795
+      ],
+      [
+        "pilares",
+        147,
+        79,
+        151.0949980000005
+      ],
+      [
+        "curva",
+        185,
+        94,
+        190.52839429999585
+      ]
+    ],
+    "verified": 110,
+    "captures": 185,
+    "correction": 2124,
+    "approach": [
+      "cross",
+      "deck_exit",
+      "parking",
+      "workshop"
+    ],
+    "partial": "s3-replay04-partial.json"
+  },
+  {
+    "run": "s3-replay05",
+    "profile": "30",
+    "method": "cc5582eb74ad038187d70ac9d6f035b6cc9b55d349a671c4abf0dbb65dda144e",
+    "vision": "8285322122ef88feba351bc36f292fdcdc025000cc31cf96cacd06e3fcb437b2",
+    "tape": "289c2e0aae2628359b889fe825297cd557da9536b4d678f3c05faa4b89384d9c",
+    "sha256": "9577830a5ac017ab9a662acf9e0877a8141b9cdf1ef4bcb04411eda02480a6dd",
+    "drs": [
+      "4016e878529fe92d28f9919c1d0862341db22e8762ba8a6d15c74168e9345917",
+      "ba2a5a7cd871f9a03d5c12c190b375501af7eacf5d9568021beb6cf6f83098d9"
+    ],
+    "min_free": 8627126272,
+    "ok": false,
+    "reason": "wrong_cross",
+    "points": [],
+    "verified": 0,
+    "captures": 57,
+    "correction": 134,
+    "approach": [
+      "deck_exit",
+      "parking"
+    ]
+  },
+  {
+    "run": "s3-replay06",
+    "profile": "30",
+    "method": "b89f9ad20d55eb8720baa371a9ee9d862d23081a633f385b19ae2c7bea51034c",
+    "vision": "8285322122ef88feba351bc36f292fdcdc025000cc31cf96cacd06e3fcb437b2",
+    "tape": "289c2e0aae2628359b889fe825297cd557da9536b4d678f3c05faa4b89384d9c",
+    "sha256": "9577830a5ac017ab9a662acf9e0877a8141b9cdf1ef4bcb04411eda02480a6dd",
+    "drs": [
+      "4016e878529fe92d28f9919c1d0862341db22e8762ba8a6d15c74168e9345917",
+      "ba2a5a7cd871f9a03d5c12c190b375501af7eacf5d9568021beb6cf6f83098d9"
+    ],
+    "min_free": 9035456512,
+    "ok": false,
+    "reason": "exit_obstacle",
+    "points": [],
+    "verified": 0,
+    "captures": 36,
+    "correction": 0,
+    "approach": [
+      "deck_exit"
+    ]
+  },
+  {
+    "run": "s3-replay07",
+    "profile": "30",
+    "method": "59554030d3ff29ba4e5c4df25cb0cce9da260ca76ea1276a7a9099f509f36fa1",
+    "vision": "8285322122ef88feba351bc36f292fdcdc025000cc31cf96cacd06e3fcb437b2",
+    "tape": "289c2e0aae2628359b889fe825297cd557da9536b4d678f3c05faa4b89384d9c",
+    "sha256": "9577830a5ac017ab9a662acf9e0877a8141b9cdf1ef4bcb04411eda02480a6dd",
+    "drs": [
+      "4016e878529fe92d28f9919c1d0862341db22e8762ba8a6d15c74168e9345917",
+      "ba2a5a7cd871f9a03d5c12c190b375501af7eacf5d9568021beb6cf6f83098d9"
+    ],
+    "min_free": 8996757504,
+    "ok": true,
+    "reason": "finish",
+    "points": [
+      [
+        "caixa",
+        72,
+        50,
+        89.03441219999513
+      ],
+      [
+        "palmeiras",
+        92,
+        59,
+        111.75986089999788
+      ],
+      [
+        "NW3",
+        112,
+        69,
+        132.68668470000557
+      ],
+      [
+        "pilares",
+        136,
+        79,
+        155.5729854999954
+      ],
+      [
+        "curva",
+        171,
+        95,
+        189.7264223999955
+      ]
+    ],
+    "verified": 113,
+    "captures": 171,
+    "correction": 1088,
+    "approach": [
+      "cross",
+      "deck_exit",
+      "parking",
+      "workshop"
+    ],
+    "menu": 19.31790518760681,
+    "start": 83.2628710269928,
+    "clock": {
+      "33333": 5
+    },
+    "image": "f6ef653268e166fc57c11149d8453dd67154727a3bb7f462ae2fb35d9af1a097",
+    "refused": 0,
+    "frames": 2236,
+    "seconds": 100.617106,
+    "fps": 22.22286138899682,
+    "p95": 56.805,
+    "p99": 65.735,
+    "worst": 90.543,
+    "gt100": 0,
+    "gt500": 0,
+    "gt1000": 0,
+    "wait": 0,
+    "local_median": 6960,
+    "local_peak": 6975,
+    "margin": 101,
+    "over": 0,
+    "samples": 9,
+    "drops": 0,
+    "notsent": 12.089,
+    "prep": 12.9,
+    "gpu": 31.4,
+    "stalls": [],
+    "over_target": 9,
+    "tex_range": [
+      1054,
+      1205
+    ],
+    "geo_range": [
+      1260,
+      1272
+    ],
+    "gates": {
+      "caixa": "b05c17e35b54cc90a5f9e0847300461c7ad8916995b3e564a3d28bc2968cd255",
+      "palmeiras": "5a73f3e8a3d60462d2811ae4c87e20c5c155769d73a4a2d30a58dbaaeef6540c",
+      "NW3": "3574a174521dbb61428d9026338f2f94c8dfcd2c11469ad18c399a88e00dfad0",
+      "pilares": "e693cf5fbd3faece65931771bb4cf081a6af53c20ae6d8f4df945430a2e43677",
+      "curva": "74f44085fb0a6c24fb22e2a2e00527891e242abf1f744f8649133ea8404b3e24"
+    },
+    "sample_all": {
+      "frames": 4492,
+      "seconds": 195.744775,
+      "fps": 22.948249831955923,
+      "worst": 4724.713,
+      "gt100": 1,
+      "gt500": 1,
+      "gt1000": 1
+    },
+    "keys": {
+      "7db39ad51d3f5708dfaddfd55aacc030": {
+        "create": [],
+        "wait": []
+      },
+      "96b4e003e421e555793e5532fe7bfd21": {
+        "create": [
+          "2026-12-12T14:56:34.183882Z  INFO larp_gpu::pipeline::make::resident: S3 create key=96b4e003e421e555793e5532fe7bfd21 base=7db39ad51d3f5708dfaddfd55aacc030 quad=true compute=false ahead=true us=21587 cached_us=17907 cold_us=0 rejected=0 ready=true frame=249"
+        ],
+        "wait": []
+      },
+      "2568748d730fe79c90a88f4c20588a01": {
+        "create": [],
+        "wait": []
+      },
+      "c751840bab82d1f63d80c84350e9b21f": {
+        "create": [],
+        "wait": []
+      },
+      "4f19bc6cff3eb36d7a55ef3de174da8f": {
+        "create": [
+          "2026-12-12T14:56:34.166243Z  INFO larp_gpu::pipeline::make::resident: S3 create key=4f19bc6cff3eb36d7a55ef3de174da8f base=4f19bc6cff3eb36d7a55ef3de174da8f quad=false compute=false ahead=true us=25068 cached_us=17707 cold_us=0 rejected=0 ready=true frame=249"
+        ],
+        "wait": []
+      },
+      "b6a4aae3ce05a1cfb235b9ee951b2f7e": {
+        "create": [
+          "2026-12-12T14:56:34.208163Z  INFO larp_gpu::pipeline::make::resident: S3 create key=b6a4aae3ce05a1cfb235b9ee951b2f7e base=b6a4aae3ce05a1cfb235b9ee951b2f7e quad=false compute=false ahead=true us=32089 cached_us=27012 cold_us=0 rejected=0 ready=true frame=250"
+        ],
+        "wait": []
+      },
+      "1575f599e53edab13662f564a1b939dd": {
+        "create": [],
+        "wait": []
+      },
+      "13f7e292f1720c3f0b461b959a72216f": {
+        "create": [],
+        "wait": []
+      },
+      "10199eec0965590cb71d34fc058c4b13": {
+        "create": [],
+        "wait": []
+      }
+    }
+  },
+  {
+    "run": "s3-replay08",
+    "profile": "30",
+    "method": "59554030d3ff29ba4e5c4df25cb0cce9da260ca76ea1276a7a9099f509f36fa1",
+    "vision": "8285322122ef88feba351bc36f292fdcdc025000cc31cf96cacd06e3fcb437b2",
+    "tape": "289c2e0aae2628359b889fe825297cd557da9536b4d678f3c05faa4b89384d9c",
+    "sha256": "9577830a5ac017ab9a662acf9e0877a8141b9cdf1ef4bcb04411eda02480a6dd",
+    "drs": [
+      "4016e878529fe92d28f9919c1d0862341db22e8762ba8a6d15c74168e9345917",
+      "ba2a5a7cd871f9a03d5c12c190b375501af7eacf5d9568021beb6cf6f83098d9"
+    ],
+    "min_free": 5841793024,
+    "ok": true,
+    "reason": "finish",
+    "points": [
+      [
+        "caixa",
+        67,
+        50,
+        79.53024259999802
+      ],
+      [
+        "palmeiras",
+        89,
+        59,
+        100.76715799998783
+      ],
+      [
+        "NW3",
+        111,
+        69,
+        122.1955825999903
+      ],
+      [
+        "pilares",
+        134,
+        79,
+        144.35101639998902
+      ],
+      [
+        "curva",
+        172,
+        94,
+        181.0197662999999
+      ]
+    ],
+    "verified": 115,
+    "captures": 172,
+    "correction": 1060,
+    "approach": [
+      "cross",
+      "deck_exit",
+      "parking",
+      "workshop"
+    ],
+    "menu": 17.098931789398193,
+    "start": 77.86803388595581,
+    "clock": {
+      "33333": 5
+    },
+    "image": "f6ef653268e166fc57c11149d8453dd67154727a3bb7f462ae2fb35d9af1a097",
+    "refused": 0,
+    "frames": 2267,
+    "seconds": 101.401136,
+    "fps": 22.35675150621587,
+    "p95": 54.847,
+    "p99": 61.067,
+    "worst": 78.089,
+    "gt100": 0,
+    "gt500": 0,
+    "gt1000": 0,
+    "wait": 0,
+    "local_median": 6893.0,
+    "local_peak": 6910,
+    "margin": 148,
+    "over": 0,
+    "samples": 10,
+    "drops": 0,
+    "notsent": 12.2265,
+    "prep": 12.649999999999999,
+    "gpu": 30.259999999999998,
+    "stalls": [],
+    "over_target": 10,
+    "tex_range": [
+      1025,
+      1230
+    ],
+    "geo_range": [
+      1268,
+      1284
+    ],
+    "gates": {
+      "caixa": "afb24863ffa14ec099d8f25bd4f14fbf4620bf97fda74c395cf6536f72c7c56c",
+      "palmeiras": "8da9716dbab5c62b4ddda1ec219eee9502e02a4a2173b7c0a52892c16ef07327",
+      "NW3": "2c4d2a79587db0e820c629e78e63d6eb99635644ed7379204399a5ac8b2e5d5f",
+      "pilares": "751831c261ba1018e1630c8e17b8c7fda23b16ca057f4f97979b0efbfe38548d",
+      "curva": "a6a3486f8b217c2a777ef5d5f278d347d6b769957b41ba2df6903d2a041b4d2f"
+    },
+    "sample_all": {
+      "frames": 4490,
+      "seconds": 189.233547,
+      "fps": 23.727293977108616,
+      "worst": 83.71,
+      "gt100": 0,
+      "gt500": 0,
+      "gt1000": 0
+    },
+    "keys": {
+      "7db39ad51d3f5708dfaddfd55aacc030": {
+        "create": [],
+        "wait": []
+      },
+      "96b4e003e421e555793e5532fe7bfd21": {
+        "create": [
+          "2026-12-12T15:02:33.828621Z  INFO larp_gpu::pipeline::make::resident: S3 create key=96b4e003e421e555793e5532fe7bfd21 base=7db39ad51d3f5708dfaddfd55aacc030 quad=true compute=false ahead=true us=21850 cached_us=20540 cold_us=0 rejected=0 ready=true frame=194"
+        ],
+        "wait": []
+      },
+      "2568748d730fe79c90a88f4c20588a01": {
+        "create": [],
+        "wait": []
+      },
+      "c751840bab82d1f63d80c84350e9b21f": {
+        "create": [],
+        "wait": []
+      },
+      "4f19bc6cff3eb36d7a55ef3de174da8f": {
+        "create": [
+          "2026-12-12T15:02:33.815121Z  INFO larp_gpu::pipeline::make::resident: S3 create key=4f19bc6cff3eb36d7a55ef3de174da8f base=4f19bc6cff3eb36d7a55ef3de174da8f quad=false compute=false ahead=true us=20377 cached_us=18361 cold_us=0 rejected=0 ready=true frame=194"
+        ],
+        "wait": []
+      },
+      "b6a4aae3ce05a1cfb235b9ee951b2f7e": {
+        "create": [
+          "2026-12-12T15:02:33.850022Z  INFO larp_gpu::pipeline::make::resident: S3 create key=b6a4aae3ce05a1cfb235b9ee951b2f7e base=b6a4aae3ce05a1cfb235b9ee951b2f7e quad=false compute=false ahead=true us=34848 cached_us=29325 cold_us=0 rejected=0 ready=true frame=195"
+        ],
+        "wait": []
+      },
+      "1575f599e53edab13662f564a1b939dd": {
+        "create": [],
+        "wait": []
+      },
+      "13f7e292f1720c3f0b461b959a72216f": {
+        "create": [],
+        "wait": []
+      },
+      "10199eec0965590cb71d34fc058c4b13": {
+        "create": [],
+        "wait": []
+      }
+    }
+  },
+  {
+    "run": "sant-control-replay09",
+    "profile": "30",
+    "method": "59554030d3ff29ba4e5c4df25cb0cce9da260ca76ea1276a7a9099f509f36fa1",
+    "vision": "8285322122ef88feba351bc36f292fdcdc025000cc31cf96cacd06e3fcb437b2",
+    "tape": "289c2e0aae2628359b889fe825297cd557da9536b4d678f3c05faa4b89384d9c",
+    "sha256": "01aeac7fd9c03f8f7db258f1d45cc44ec7d57c5eb87ba55afcef05ba64cb4cdd",
+    "drs": [
+      "4016e878529fe92d28f9919c1d0862341db22e8762ba8a6d15c74168e9345917",
+      "ba2a5a7cd871f9a03d5c12c190b375501af7eacf5d9568021beb6cf6f83098d9"
+    ],
+    "min_free": 6630264832,
+    "ok": false,
+    "reason": "exit_obstacle",
+    "points": [],
+    "verified": 0,
+    "captures": 37,
+    "correction": 0,
+    "approach": [
+      "deck_exit"
+    ]
+  },
+  {
+    "run": "sant-control-replay10",
+    "profile": "30",
+    "method": "59554030d3ff29ba4e5c4df25cb0cce9da260ca76ea1276a7a9099f509f36fa1",
+    "vision": "8285322122ef88feba351bc36f292fdcdc025000cc31cf96cacd06e3fcb437b2",
+    "tape": "289c2e0aae2628359b889fe825297cd557da9536b4d678f3c05faa4b89384d9c",
+    "sha256": "01aeac7fd9c03f8f7db258f1d45cc44ec7d57c5eb87ba55afcef05ba64cb4cdd",
+    "drs": [
+      "4016e878529fe92d28f9919c1d0862341db22e8762ba8a6d15c74168e9345917",
+      "ba2a5a7cd871f9a03d5c12c190b375501af7eacf5d9568021beb6cf6f83098d9"
+    ],
+    "min_free": 6838829056,
+    "ok": false,
+    "reason": "parking_obstacle",
+    "points": [],
+    "verified": 0,
+    "captures": 51,
+    "correction": 0,
+    "approach": [
+      "deck_exit"
+    ]
+  }
+]

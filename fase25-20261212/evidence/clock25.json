@@ -1,0 +1,146 @@
+[
+ {
+  "rep": 1,
+  "mode": 0,
+  "rows": 212814,
+  "lost": 73962,
+  "wall_us": 239214,
+  "worker_median_us": 421,
+  "worker_p99_us": 571
+ },
+ {
+  "rep": 1,
+  "mode": 1,
+  "rows": 286776,
+  "lost": 0,
+  "wall_us": 244594,
+  "worker_median_us": 425,
+  "worker_p99_us": 566
+ },
+ {
+  "rep": 2,
+  "mode": 1,
+  "rows": 286776,
+  "lost": 0,
+  "wall_us": 239723,
+  "worker_median_us": 436,
+  "worker_p99_us": 544
+ },
+ {
+  "rep": 2,
+  "mode": 0,
+  "rows": 223047,
+  "lost": 63729,
+  "wall_us": 236698,
+  "worker_median_us": 413,
+  "worker_p99_us": 521
+ },
+ {
+  "rep": 3,
+  "mode": 0,
+  "rows": 223369,
+  "lost": 63407,
+  "wall_us": 239467,
+  "worker_median_us": 421,
+  "worker_p99_us": 579
+ },
+ {
+  "rep": 3,
+  "mode": 1,
+  "rows": 286776,
+  "lost": 0,
+  "wall_us": 239654,
+  "worker_median_us": 440,
+  "worker_p99_us": 589
+ },
+ {
+  "rep": 4,
+  "mode": 1,
+  "rows": 286776,
+  "lost": 0,
+  "wall_us": 238662,
+  "worker_median_us": 434,
+  "worker_p99_us": 671
+ },
+ {
+  "rep": 4,
+  "mode": 0,
+  "rows": 227206,
+  "lost": 59570,
+  "wall_us": 237207,
+  "worker_median_us": 432,
+  "worker_p99_us": 533
+ },
+ {
+  "rep": 5,
+  "mode": 0,
+  "rows": 223407,
+  "lost": 63369,
+  "wall_us": 250367,
+  "worker_median_us": 416,
+  "worker_p99_us": 577
+ },
+ {
+  "rep": 5,
+  "mode": 1,
+  "rows": 286776,
+  "lost": 0,
+  "wall_us": 240096,
+  "worker_median_us": 416,
+  "worker_p99_us": 555
+ },
+ {
+  "rep": 6,
+  "mode": 1,
+  "rows": 286776,
+  "lost": 0,
+  "wall_us": 241181,
+  "worker_median_us": 463,
+  "worker_p99_us": 555
+ },
+ {
+  "rep": 6,
+  "mode": 0,
+  "rows": 225416,
+  "lost": 61360,
+  "wall_us": 238165,
+  "worker_median_us": 424,
+  "worker_p99_us": 536
+ },
+ {
+  "rep": 7,
+  "mode": 0,
+  "rows": 223746,
+  "lost": 63030,
+  "wall_us": 238752,
+  "worker_median_us": 419,
+  "worker_p99_us": 555
+ },
+ {
+  "rep": 7,
+  "mode": 1,
+  "rows": 286776,
+  "lost": 0,
+  "wall_us": 239699,
+  "worker_median_us": 406,
+  "worker_p99_us": 723
+ },
+ {
+  "rep": 8,
+  "mode": 1,
+  "rows": 286776,
+  "lost": 0,
+  "wall_us": 240090,
+  "worker_median_us": 419,
+  "worker_p99_us": 701
+ },
+ {
+  "rep": 8,
+  "mode": 0,
+  "rows": 224954,
+  "lost": 61822,
+  "wall_us": 238719,
+  "worker_median_us": 395,
+  "worker_p99_us": 558
+ }
+]

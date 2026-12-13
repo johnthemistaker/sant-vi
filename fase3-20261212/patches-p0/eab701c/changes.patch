@@ -1,0 +1,1771 @@
+diff --git a/crates/larp-gpu/src/draw.rs b/crates/larp-gpu/src/draw.rs
+index cbff5d5..070d77c 100644
+--- a/crates/larp-gpu/src/draw.rs
++++ b/crates/larp-gpu/src/draw.rs
+@@ -3086,6 +3086,13 @@ impl State {
+         }
+     }
+ 
++    #[cfg(test)]
++    pub(crate) fn s3_roots(&self) -> String {
++        let tables = self.table_slots.each_ref().map(|entries|
++            entries.iter().map(|t| (t.table,t.described,t.used,t.built.made,t.built.prior)).collect::<Vec<_>>());
++        format!("{:?} {:?} {:?}", self.graphics, self.compute, tables)
++    }
++
+     fn roots(&mut self, compute: bool) -> &mut Vec<Root> {
+         if compute {
+             &mut self.compute
+diff --git a/crates/larp-gpu/src/heapfeed.rs b/crates/larp-gpu/src/heapfeed.rs
+index a0bd74c..c2ddfc9 100644
+--- a/crates/larp-gpu/src/heapfeed.rs
++++ b/crates/larp-gpu/src/heapfeed.rs
+@@ -1245,6 +1245,8 @@ fn build_skip_ranges(
+     out.truncate(write + 1);
+ }
+ 
++mod components;
++
+ /// Partitions `writes` in-place into:
+ /// - `writes` (clean): small writes strictly disjoint from every large write in
+ ///   `queued` AND from every write moved to `overlap_out`. These commute with
+@@ -1260,22 +1262,42 @@ fn partition_overlapping_small_writes(
+     small_max: u64,
+     overlap_out: &mut Vec<ShardedSmallWrite>,
+     conflict_seqs: &mut Vec<u64>,
++) {
++    partition_ranges(queued.iter().map(|q|(q.at,q.at.saturating_add(q.len),q.seq)), writes,
++        small_min, small_max, overlap_out, conflict_seqs, components::enabled());
++}
++
++fn partition_ranges(
++    queued: impl ExactSizeIterator<Item=(u64,u64,u64)> + Clone,
++    writes: &mut Vec<ShardedSmallWrite>,
++    small_min:u64, small_max:u64, overlap_out:&mut Vec<ShardedSmallWrite>,
++    conflict_seqs:&mut Vec<u64>, indexed:bool,
+ ) {
+     overlap_out.clear();
+     conflict_seqs.clear();
+-    if queued.is_empty() || writes.is_empty() {
+-        return;
++    if queued.len()==0 || writes.is_empty() {return;}
++    if indexed && writes.len()>=64 && queued.len()>=8 {
++        // Avoid sorting or allocating when the two bounding ranges are disjoint.
++        let mut valid=true;
++        let mut possible=false;
++        for (lo,hi,_) in queued.clone() {
++            valid &= lo<hi;
++            possible |= lo<small_max && hi>small_min;
++        }
++        if !possible {return;}
++        if valid && writes.iter().all(|w| w.len>0 && w.at.checked_add(u64::from(w.len)).is_some()) {
++            components::split(writes,queued,overlap_out,conflict_seqs);
++            return;
++        }
+     }
+     // First pass: check exact byte overlap (pad = 0) against large writes.
+     let mut conflict_spans: Vec<(u64, u64)> = Vec::new();
+-    for q in queued {
+-        let lo = q.at;
+-        let hi = q.at.saturating_add(q.len);
++    for (lo,hi,seq) in queued {
+         if lo >= small_max || hi <= small_min {
+             continue;
+         }
+         if writes.iter().any(|w| w.at < hi && w.at + u64::from(w.len) > lo) {
+-            conflict_seqs.push(q.seq);
++            conflict_seqs.push(seq);
+             conflict_spans.push((lo, hi));
+         }
+     }
+diff --git a/crates/larp-gpu/src/heapfeed/components.rs b/crates/larp-gpu/src/heapfeed/components.rs
+new file mode 100644
+index 0000000..7430376
+--- /dev/null
++++ b/crates/larp-gpu/src/heapfeed/components.rs
+@@ -0,0 +1,265 @@
++//! Keep exact chronological conflict boundaries without rescanning transitive overlaps.
++use super::ShardedSmallWrite as Write;
++use std::sync::OnceLock;
++
++pub(super) fn enabled() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    *ON.get_or_init(|| std::env::var_os("LARP_S3_FEED_INDEX").is_some_and(|v| v == "1"))
++}
++
++#[derive(Default)]
++struct Component {
++    begin: u64,
++    end: u64,
++    // Number of conflicting large ranges beginning / ending at this component.
++    add: usize,
++    sub: usize,
++}
++
++/// A connected component of strictly overlapping small writes has no holes.
++/// A large write hits a component iff it directly overlaps at least one member.
++/// Mark consecutive components with a difference array. Do not connect two
++/// large writes through each other: epochs are bounded only by direct conflicts.
++pub(super) fn split(
++    writes: &mut Vec<Write>,
++    large: impl Iterator<Item = (u64, u64, u64)>,
++    overlaps: &mut Vec<Write>,
++    boundaries: &mut Vec<u64>,
++) {
++    writes.sort_unstable_by_key(|w| (w.at, w.seq));
++    let mut parts: Vec<Component> = Vec::with_capacity(writes.len());
++    for w in writes.iter() {
++        let end = w.at + u64::from(w.len);
++        if let Some(p) = parts.last_mut()
++            && w.at < p.end
++        {
++            p.end = p.end.max(end);
++        } else {
++            parts.push(Component {
++                begin: w.at,
++                end,
++                ..Default::default()
++            });
++        }
++    }
++    for (lo, hi, seq) in large {
++        let first = parts.partition_point(|p| p.end <= lo);
++        if first == parts.len() || parts[first].begin >= hi {
++            continue;
++        }
++        let end = first + parts[first..].partition_point(|p| p.begin < hi);
++        parts[first].add += 1;
++        if let Some(p) = parts.get_mut(end) {
++            p.sub += 1;
++        }
++        boundaries.push(seq);
++    }
++    if boundaries.is_empty() {
++        return;
++    }
++    boundaries.sort_unstable();
++    boundaries.dedup();
++    let mut count = parts[0].add;
++    let mut index = 0;
++    writes.retain(|w| {
++        if w.at >= parts[index].end {
++            index += 1;
++            count -= parts[index].sub;
++            count += parts[index].add;
++        }
++        if count != 0 {
++            overlaps.push(*w);
++        }
++        count == 0
++    });
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    fn reference(
++        w: &mut Vec<Write>,
++        large: &[(u64, u64, u64)],
++        out: &mut Vec<Write>,
++        b: &mut Vec<u64>,
++    ) {
++        let mut ranges = vec![];
++        for &(lo, hi, seq) in large {
++            if w.iter().any(|x| x.at < hi && x.at + u64::from(x.len) > lo) {
++                b.push(seq);
++                ranges.push((lo, hi));
++            }
++        }
++        b.sort_unstable();
++        b.dedup();
++        loop {
++            let n = out.len();
++            w.retain(|x| {
++                let end = x.at + u64::from(x.len);
++                if ranges.iter().any(|&(a, z)| x.at < z && end > a) {
++                    out.push(*x);
++                    ranges.push((x.at, end));
++                    false
++                } else {
++                    true
++                }
++            });
++            if n == out.len() {
++                break;
++            }
++        }
++    }
++    fn fixture(n: usize, seed: u64, mode: usize) -> (Vec<Write>, Vec<(u64, u64, u64)>) {
++        let mut state = seed;
++        let mut rand = || {
++            state = state.wrapping_mul(6364136223846793005).wrapping_add(1);
++            state >> 32
++        };
++        let mut w = Vec::new();
++        for i in 0..n {
++            let (at, len) = match mode {
++                0 => ((n - i) as u64 * 4, 5),
++                1 => (rand() % 64, 64),
++                2 => ((rand() % 8192) * 64, 32),
++                _ => (rand() % 4096, 1 + (rand() % 72) as u16),
++            };
++            w.push(Write {
++                at,
++                len,
++                seq: i as u64,
++                scratch_off: i as u32,
++                shard: (i % 8) as u8,
++            });
++        }
++        let mut large = vec![];
++        for i in 0..(n / 8).max(1) {
++            let x = match mode {
++                0 => 4,
++                1 => 0,
++                2 => (rand() % 8192) * 64 + 32,
++                4 => 1000000,
++                _ => rand() % 4096,
++            };
++            large.push((x, x + if mode == 0 { 1 } else { 32 }, i as u64 / 2));
++        }
++        (w, large)
++    }
++    #[test]
++    fn components_equal_the_transitive_reference() {
++        for seed in 0..1400 {
++            let (mut w, q) = fixture(1 + seed as usize % 157, seed, seed as usize % 4);
++            let mut a = w.clone();
++            let mut oa = vec![];
++            let mut ob = vec![];
++            let mut ba = vec![];
++            let mut bb = vec![];
++            reference(&mut a, &q, &mut oa, &mut ba);
++            split(&mut w, q.iter().copied(), &mut ob, &mut bb);
++            for v in [&mut a, &mut w, &mut oa, &mut ob] {
++                v.sort_unstable_by_key(|x| x.seq);
++            }
++            assert_eq!((a, oa, ba), (w, ob, bb), "seed={seed}");
++        }
++    }
++    #[test]
++    #[ignore = "isolated CPU overlap benchmark"]
++    fn s3_component_bench() {
++        for mode in 0..5 {
++            for n in [64, 322, 1611] {
++                if mode == 0 && n > 322 {
++                    continue;
++                }
++                for rep in 0..10 {
++                    let (w, q) = fixture(n, rep + 1, mode);
++                    for opt in [rep % 2 == 0, rep % 2 != 0] {
++                        let mut w = w.clone();
++                        let mut out = vec![];
++                        let mut b = vec![];
++                        let lo = w.iter().map(|x| x.at).min().unwrap();
++                        let hi = w.iter().map(|x| x.at + x.len as u64).max().unwrap();
++                        let t = std::time::Instant::now();
++                        super::super::partition_ranges(
++                            q.iter().copied(),
++                            &mut w,
++                            lo,
++                            hi,
++                            &mut out,
++                            &mut b,
++                            opt,
++                        );
++                        w.sort_unstable_by_key(|x| (x.at, x.seq));
++                        out.sort_unstable_by_key(|x| x.seq);
++                        let ns = t.elapsed().as_nanos();
++                        println!(
++                            "COMPONENT {mode} {n} {rep} {opt} {ns} {} {} {}",
++                            w.len(),
++                            out.len(),
++                            b.len()
++                        );
++                    }
++                }
++            }
++        }
++    }
++
++    #[test]
++    fn s3_coalesced_bytes_and_barriers() {
++        for n in [63, 64, 65, 322] {
++            for large in [7, 8, 9] {
++                for seed in 1..31 {
++                    let (writes, mut queued) = fixture(n, seed, 3);
++                    queued.resize(large, (2200, 2300, 420));
++                    let image = |opt| {
++                        let mut clean = writes.clone();
++                        let mut conflict = vec![];
++                        let mut borders = vec![];
++                        super::super::partition_ranges(
++                            queued.iter().copied(),
++                            &mut clean,
++                            0,
++                            8192,
++                            &mut conflict,
++                            &mut borders,
++                            opt,
++                        );
++                        let mut bytes = vec![0u8; 8192];
++                        let mut ops: Vec<_> = conflict
++                            .iter()
++                            .map(|w| (w.seq, 1, w.at, w.at + w.len as u64))
++                            .collect();
++                        ops.extend(queued.iter().map(|&(a, b, s)| (s, 0, a, b)));
++                        ops.sort_unstable();
++                        for (seq, kind, a, b) in ops {
++                            bytes[a as usize..b as usize].fill((seq * 2 + kind) as u8);
++                        }
++                        let mut blocks = vec![];
++                        super::super::coalesce_spans_into(
++                            &mut clean,
++                            0,
++                            &[(1500, 1600)],
++                            64,
++                            1024,
++                            2048,
++                            &mut blocks,
++                        );
++                        let mut order: Vec<_> = clean.iter().collect();
++                        order.sort_unstable_by_key(|w| w.seq);
++                        for w in order {
++                            bytes[w.at as usize..w.at as usize + w.len as usize]
++                                .fill((w.seq * 2 + 1) as u8);
++                        }
++                        (
++                            bytes,
++                            borders,
++                            blocks
++                                .iter()
++                                .map(|b| (b.start, b.end, b.count, b.has_overlap))
++                                .collect::<Vec<_>>(),
++                        )
++                    };
++                    assert_eq!(image(false), image(true));
++                }
++            }
++        }
++    }
++}
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index 93e49aa..02dc739 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -422,10 +422,21 @@ struct CopySpan {
+ fn copy_spans(places: impl ExactSizeIterator<Item = (usize, u64, u64)>) -> Vec<CopySpan> {
+     let mut starts = Vec::with_capacity(places.len());
+     starts.extend(places.enumerate().filter_map(|(index, (buffer, at, len))| {
+-        (len != 0).then_some((buffer, at, index, at + len))
++        if len == 0 { return None; }
++        // An unrepresentable interval must never prove disjointness.
++        let end = at.checked_add(len).expect("overflow in host upload destination");
++        Some((buffer, at, index, end))
+     }));
+     starts.sort_unstable();
+     let mut spans: Vec<CopySpan> = Vec::with_capacity(starts.len());
++    // Mixed destinations often miss the small interleaved fast path even
++    // when the sort proves them disjoint. No priority queue in that case.
++    if starts.len() >= 32 && copy_stream::skip_disjoint()
++        && starts.windows(2).all(|p| p[0].0 != p[1].0 || p[0].3 <= p[1].1)
++    {
++        spans.extend(starts.into_iter().map(|(_,from,copy,to)| CopySpan{copy,from,to}));
++        return spans;
++    }
+     let mut active = std::collections::BinaryHeap::new();
+     for buffer in starts.chunk_by(|a, b| a.0 == b.0) {
+         let mut next = buffer.iter().peekable();
+diff --git a/crates/larp-gpu/src/host/copy_stream.rs b/crates/larp-gpu/src/host/copy_stream.rs
+index 6ad4d7d..885609e 100644
+--- a/crates/larp-gpu/src/host/copy_stream.rs
++++ b/crates/larp-gpu/src/host/copy_stream.rs
+@@ -172,3 +172,63 @@ mod tests {
+         assert_eq!(sent, [(12, 24, 48, 2), (14, 26, 56, 4)]);
+     }
+ }
++
++pub(super) fn skip_disjoint() -> bool {
++    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
++    *ON.get_or_init(|| std::env::var_os("LARP_S3_COPY_ORDER").is_some_and(|v| v == "1"))
++}
++
++#[cfg(test)]
++mod s3_copy_tests {
++    use super::*;
++    #[test]
++    fn s3_many_buffers_match_serial_uploads(){
++        for seed in 0..120usize {
++            let n=if seed<6 {31+seed/2} else {35+seed*3};
++            let mut expect=vec![None;32*2048];
++            let mut got=expect.clone();
++            let rows:Vec<_>=(0..n).map(|i|{
++                let buffer=(i*13+seed)%32;
++                let at=if seed%2==0{(i/32)*32}else{(i*17+seed)%48};
++                let len=if seed%11==0{0}else{1+(i*11)%31};
++                for j in 0..len{expect[buffer*2048+at+j]=Some((i,j));}
++                (buffer,at as u64,len as u64)
++            }).collect();
++            for s in super::copy_spans(rows.iter().copied()){
++                let (buf,start,_)=rows[s.copy];
++                for j in s.from..s.to {
++                    assert!(got[buf*2048+j as usize].replace((s.copy,(j-start)as usize)).is_none());
++                }
++            }
++            assert_eq!(got,expect);
++        }
++    }
++    #[test]
++    #[ignore="CPU, recorded size trace only"]
++    fn s3_copy_trace(){
++        let fixture=std::fs::read_to_string(std::env::var_os("SANT_S3_COPY_SIZES").unwrap()).unwrap();
++        let counts:Vec<usize>=fixture.lines().map(|s|s.parse().unwrap()).collect();
++        assert!(counts.len()>3000 && counts.iter().all(|&n|n<=5000));
++        for pattern in 0..3 {
++            let mut digest=blake3::Hasher::new();
++            let mut elapsed=0u128;
++            let mut per_batch=Vec::new();
++            for &n in &counts {
++                let lookup=|i:usize|Upload{
++                    to:if pattern==0 {0}else{i%16},
++                    from:i%5,
++                    at:match pattern{0=>(i*32)as u64,1=>((n-i)*32)as u64,_=>((i*13)%347)as u64},
++                    offset:i as u64*32,len:24,class:0};
++                let t=std::time::Instant::now();
++                let plan=prepare(n,lookup);
++                let mut sum=0u64;
++                plan.emit(lookup,|idx,d,s,l|sum=sum.rotate_left(9)^(idx as u64)^d.rotate_left(7)^s.rotate_left(17)^l);
++                let ns=t.elapsed().as_nanos();
++                elapsed+=ns;per_batch.push(ns);
++                digest.update(&sum.to_le_bytes());
++            }
++            per_batch.sort_unstable();
++            println!("COPY_REPLAY {} {pattern} {} {elapsed} {} {} {}",skip_disjoint(),counts.len(),per_batch[counts.len()*99/100],per_batch.last().unwrap(),digest.finalize());
++        }
++    }
++}
+diff --git a/crates/larp-gpu/src/list/thin.rs b/crates/larp-gpu/src/list/thin.rs
+index 0b536ef..10a45f2 100644
+--- a/crates/larp-gpu/src/list/thin.rs
++++ b/crates/larp-gpu/src/list/thin.rs
+@@ -58,6 +58,7 @@ use windows::Win32::Graphics::Direct3D12::D3D12_VIEWPORT;
+ /// Words after which a stream is handed to the translating threads (384:
+ /// the best of 128, 384, 1024 and 4096 at a heavy spot).
+ const CHUNK: usize = 384;
++mod bindings;
+ 
+ fn chunk() -> usize {
+     CHUNK
+@@ -1488,7 +1489,16 @@ extern "system" fn copy_texture_region_x(
+ fn translate(list: This, stream: &[u64], abandoned: &AtomicBool) -> (u64, bool) {
+     let (mut i, mut calls, mut closed) = (0, 0, false);
+     let mut skip = abandoned.load(Acquire);
++    let grouped = bindings::enabled();
++    let mut merged = 0;
+     while i < stream.len() {
++        if grouped && !skip && let Some((n, count)) = bindings::prefix(&stream[i..], calls) {
++            with_state(list, |_, state| bindings::apply(&stream[i..i+n], state));
++            i += n;
++            calls += count;
++            merged += count - 1;
++            continue;
++        }
+         let (op, len) = (stream[i] & 0xffff, (stream[i] >> 16) as usize);
+         let w = &stream[i + 1..(i + 1 + len).min(stream.len())];
+         i += 1 + len;
+@@ -1610,6 +1620,9 @@ fn translate(list: This, stream: &[u64], abandoned: &AtomicBool) -> (u64, bool)
+             _ => {}
+         }
+     }
++    if merged > 0 && crate::timeline::on() {
++        crate::timeline::event("binding_runs",0,[list as u64,calls,merged,0,0,0]);
++    }
+     (calls, closed)
+ }
+ 
+diff --git a/crates/larp-gpu/src/list/thin/bindings.rs b/crates/larp-gpu/src/list/thin/bindings.rs
+new file mode 100644
+index 0000000..3e0e694
+--- /dev/null
++++ b/crates/larp-gpu/src/list/thin/bindings.rs
+@@ -0,0 +1,234 @@
++//! Decode runs of copied root arguments under one back-list state lock.
++//! Never batch across a draw, barrier, pipeline switch or abandonment poll.
++use super::{COMPUTE_CONSTANTS, GRAPHICS_CONSTANTS, Plain, ROOT_VIEW, TABLE};
++use crate::draw::State;
++
++pub(super) fn enabled() -> bool {
++    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
++    *ON.get_or_init(|| {
++        !cfg!(feature = "diagnostics")
++            && std::env::var_os("LARP_S3_BIND_RUNS").is_some_and(|v| v == "1")
++    })
++}
++
++const CC: u64 = Plain::COMPUTE_CONSTANT as u64;
++const GC: u64 = Plain::GRAPHICS_CONSTANT as u64;
++const CV: u64 = Plain::COMPUTE_VIEW as u64;
++const GV: u64 = Plain::GRAPHICS_VIEW as u64;
++#[inline]
++fn size(stream: &[u64]) -> Option<usize> {
++    let &header = stream.first()?;
++    let n = (header >> 16) as usize;
++    if n >= stream.len() {
++        return None;
++    }
++    match header & 65535 {
++        ROOT_VIEW | TABLE | CC | GC if n == 3 => Some(4),
++        CV | GV if n == 2 => Some(3),
++        COMPUTE_CONSTANTS | GRAPHICS_CONSTANTS
++            if n >= 2
++                && stream[2] <= u32::MAX as u64
++                && n == 2 + (stream[2] as usize).div_ceil(2) =>
++        {
++            Some(1 + n)
++        }
++        _ => None,
++    }
++}
++
++#[inline]
++pub(super) fn prefix(stream: &[u64], calls: u64) -> Option<(usize, u64)> {
++    // The original decoder polls *before* every 64th operation.
++    let room = 63 - (calls & 63);
++    if room < 2 {
++        return None;
++    }
++    let mut end = size(stream)?;
++    let mut count = 1;
++    while count < room && count < 24 {
++        let Some(n) = size(&stream[end..]) else { break };
++        end += n;
++        count += 1;
++    }
++    (count >= 2).then_some((end, count))
++}
++
++#[inline]
++pub(super) fn apply(mut stream: &[u64], s: &mut State) {
++    while let Some(&header) = stream.first() {
++        let len = (header >> 16) as usize;
++        let op = header & 65535;
++        let (a, tail) = stream[1..].split_at(len);
++        let lo = a[0] as u32;
++        let hi = (a[0] >> 32) as u32;
++        match op {
++            ROOT_VIEW => s.set_view(lo & 1 != 0, hi, a[1], a[2]),
++            TABLE => s.set_table_noted(lo & 1 != 0, hi, a[1], (lo & 2 != 0).then_some(a[2])),
++            CC | GC => s.set_constants(op == CC, lo, &[a[1] as u32], a[2] as u32),
++            CV | GV => s.set_view(op == CV, lo, a[1], 0),
++            COMPUTE_CONSTANTS | GRAPHICS_CONSTANTS => {
++                let count = a[1] as usize;
++                // Defend the unsafe slice locally even if a future caller bypasses prefix.
++                assert!(count <= u32::MAX as usize && count.div_ceil(2) <= a.len() - 2);
++                // SAFETY: u64 storage is aligned for u32 and includes all count words.
++                let values = unsafe { std::slice::from_raw_parts(a[2..].as_ptr().cast(), count) };
++                s.set_constants(op == COMPUTE_CONSTANTS, lo, values, hi);
++            }
++            _ => unreachable!("only validated binding records"),
++        }
++        stream = tail;
++    }
++}
++#[cfg(test)]
++mod tests {
++    use super::*;
++    fn push(v: &mut Vec<u64>, op: u64, a: &[u64]) {
++        v.push(op | ((a.len() as u64) << 16));
++        v.extend_from_slice(a)
++    }
++    #[test]
++    fn boundaries_and_packed_arguments() {
++        let mut v = vec![];
++        push(&mut v, ROOT_VIEW, &[(4 << 32) | 1, 0x100000055, 200]);
++        push(&mut v, GC, &[1, 77, 1]);
++        push(
++            &mut v,
++            GRAPHICS_CONSTANTS,
++            &[1 | (2 << 32), 3, 3 | (4 << 32), 5],
++        );
++        push(&mut v, CC, &[0, 15, 3]);
++        push(&mut v, CV, &[1, 9876]);
++        push(&mut v, TABLE, &[2 | (2 << 32), 412, 128]);
++        let end = v.len();
++        for boundary in [
++            super::super::CLOSE,
++            super::super::RESET,
++            super::super::BARRIER,
++            Plain::DRAW as u64,
++            Plain::SET_PIPELINE as u64,
++        ] {
++            v.truncate(end);
++            push(&mut v, boundary, &[0, 0, 0]);
++            push(&mut v, CC, &[3, 4, 0]);
++            assert_eq!(prefix(&v, 0), Some((end, 6)));
++        }
++        assert_eq!(prefix(&v, 61), Some((8, 2)));
++        assert_eq!(prefix(&v, 62), None);
++        assert_eq!(prefix(&v, 63), None);
++        assert!(size(&[COMPUTE_CONSTANTS | (2 << 16), 0, 3]).is_none());
++        let mut fast = State::default();
++        apply(&v[..end], &mut fast);
++        let mut expected = State::default();
++        expected.set_view(true, 4, 0x100000055, 200);
++        expected.set_constants(false, 1, &[77], 1);
++        expected.set_constants(false, 1, &[3, 4, 5], 2);
++        expected.set_constants(true, 0, &[15], 3);
++        expected.set_view(true, 1, 9876, 0);
++        expected.set_table_noted(false, 2, 412, Some(128));
++        assert_eq!(fast.s3_roots(), expected.s3_roots());
++    }
++    #[test]
++    #[ignore = "isolated CPU binding replay"]
++    fn s3_binding_bench() {
++        use std::{hint::black_box, sync::Mutex, time::Instant};
++        for width in [1, 2, 6, 16] {
++            let mut v = vec![];
++            for i in 0..width {
++                push(&mut v, GC, &[i % 4, 17 + i, i % 3]);
++            }
++            push(&mut v, Plain::DRAW as u64, &[]);
++            for rep in 0..12 {
++                for on in [rep % 2 == 1, rep % 2 == 0] {
++                    let state = Mutex::new(State::default());
++                    let start = Instant::now();
++                    for _ in 0..12000 {
++                        let v = black_box(&v);
++                        if let Some((end, _)) = if on { prefix(v, 0) } else { None } {
++                            apply(&v[..end], &mut state.lock().unwrap());
++                        } else {
++                            for op in v[..v.len() - 1].chunks_exact(4) {
++                                state.lock().unwrap().set_constants(
++                                    false,
++                                    op[1] as u32,
++                                    &[op[2] as u32],
++                                    op[3] as u32,
++                                );
++                            }
++                        }
++                    }
++                    let elapsed = start.elapsed().as_nanos();
++                    println!(
++                        "BIND_RUN {width} {rep} {on} {elapsed} {}",
++                        blake3::hash(state.lock().unwrap().s3_roots().as_bytes())
++                    );
++                }
++            }
++        }
++    }
++
++    #[test]
++    fn s3_layout_and_abandonment_boundaries() {
++        for compute in [false, true] {
++            for n in [0usize, 1, 2, 3, 7, 8, 9] {
++                let mut v = Vec::new();
++                let mut expected = State::default();
++                for (handle, note) in [
++                    (441, Some(820)),
++                    (441, None),
++                    (441, Some(824)),
++                    (442, None),
++                    (441, Some(856)),
++                ] {
++                    push(
++                        &mut v,
++                        TABLE,
++                        &[
++                            (3 << 32) | compute as u64 | ((note.is_some() as u64) << 1),
++                            handle,
++                            note.unwrap_or(0),
++                        ],
++                    );
++                    expected.set_table_noted(compute, 3, handle, note);
++                }
++                let words: Vec<u32> = (0..n as u32).map(|i| 0x33330001 + i).collect();
++                let mut args = vec![2 | (1 << 32), n as u64];
++                for w in words.chunks(2) {
++                    args.push(u64::from(w[0]) | (u64::from(w.get(1).copied().unwrap_or(0)) << 32));
++                }
++                push(
++                    &mut v,
++                    if compute {
++                        COMPUTE_CONSTANTS
++                    } else {
++                        GRAPHICS_CONSTANTS
++                    },
++                    &args,
++                );
++                expected.set_constants(compute, 2, &words, 1);
++                let mut got = State::default();
++                apply(&v, &mut got);
++                assert_eq!(got.s3_roots(), expected.s3_roots());
++                for pos in 0..130 {
++                    if let Some((_, steps)) = prefix(&v, pos) {
++                        assert!(
++                            steps >= 2
++                                && steps <= 24
++                                && pos / 64 == (pos + steps) / 64
++                                && (pos + steps) % 64 != 0
++                        );
++                    } else {
++                        assert!(pos % 64 >= 62);
++                    }
++                }
++            }
++        }
++    }
++    #[test]
++    #[should_panic]
++    fn malformed_payload_never_reaches_unsafe_slice() {
++        apply(
++            &[COMPUTE_CONSTANTS | (2 << 16), 0, 10],
++            &mut State::default(),
++        );
++    }
++}
+diff --git a/crates/larp-gpu/src/pipeline/blobs.rs b/crates/larp-gpu/src/pipeline/blobs.rs
+index 8dd836f..64cadf5 100644
+--- a/crates/larp-gpu/src/pipeline/blobs.rs
++++ b/crates/larp-gpu/src/pipeline/blobs.rs
+@@ -154,6 +154,7 @@ fn vkd3d_host() -> Option<&'static str> {
+ pub(crate) fn save_created() {
+     static CREATED_SAVE_LOCK: Mutex<()> = Mutex::new(());
+     let _guard = CREATED_SAVE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
++    super::make::feedback::checkpoint();
+     match super::created::save() {
+         Some(Ok((new, listed))) if new > 0 => {
+             tracing::debug!(new, listed, "pipeline creations: listed for the next start")
+@@ -1087,7 +1088,7 @@ pub(crate) fn save_soon() {
+         return;
+     }
+     let written = COUNTS.written.load(Relaxed);
+-    if !super::created::waiting() && WRITTEN.load(Relaxed) == written {
++    if !super::make::feedback::dirty() && !super::created::waiting() && WRITTEN.load(Relaxed) == written {
+         return;
+     }
+     LAST.store(now, Relaxed);
+diff --git a/crates/larp-gpu/src/pipeline/make.rs b/crates/larp-gpu/src/pipeline/make.rs
+index 7ab300d..7b1b5cc 100644
+--- a/crates/larp-gpu/src/pipeline/make.rs
++++ b/crates/larp-gpu/src/pipeline/make.rs
+@@ -36,6 +36,7 @@ use std::time::{Duration, Instant};
+ 
+ use super::Shader;
+ mod resident;
++pub(super) mod feedback;
+ use super::host::{GraphicsState, HostPipeline};
+ 
+ /// Startup preload priority tiers for graphics pipelines kept resident in RAM.
+@@ -46,6 +47,7 @@ const TIER_DRAWN: u8 = 1;
+ const TIER_NO_DEPTH_SHADOW: u8 = 2;
+ /// Remaining non-depth-tested graphics pipelines (lighting, post-FX, UI, decals).
+ const TIER_NO_DEPTH_OTHER: u8 = 3;
++const TIER_FAMILY:u8=4;
+ 
+ /// `LARP_PRELOAD_NO_DEPTH` policy for keeping non-async graphics pipelines
+ /// resident in RAM during startup to eliminate mid-gameplay draw stalls.
+@@ -311,11 +313,19 @@ impl Pending {
+         }
+     }
+ 
++    fn mark_family(&self) {
++        // Never demote a concurrent confirmed creation. A sibling may
++        // materialize a blob, but never claims speculative RAM retention.
++        let _=self.preload_tier.fetch_update(Ordering::AcqRel,Ordering::Acquire,|t|
++            (t!=TIER_DRAWN).then_some(TIER_FAMILY));
++    }
++
+     fn should_preload_keep(&self) -> bool {
+         if self.computes() {
+             return false;
+         }
+         let tier = self.preload_tier();
++        if tier==TIER_FAMILY {return false;}
+         (tier != TIER_NONE && preload_allowed_for(tier))
+             || (self.asked.load(Ordering::Relaxed) == u64::MAX && extra_retention(self.base.is_some()))
+     }
+@@ -692,6 +702,7 @@ pub(crate) fn ready(p: &Arc<Pending>) -> Option<&HostPipeline> {
+         if p.asked.load(Ordering::Relaxed) == u64::MAX {
+             let frame = crate::frame::current();
+             if p.asked.compare_exchange(u64::MAX, frame, Ordering::Relaxed, Ordering::Relaxed).is_ok() {
++                feedback::observe(p,0,0,0);
+                 if !p.computes() {
+                     super::created::note_drawn(&p.key);
+                 }
+@@ -715,6 +726,7 @@ pub(crate) fn ready(p: &Arc<Pending>) -> Option<&HostPipeline> {
+             super::created::note_quad(&base.key);
+         }
+     }
++    let timing=feedback::enabled().then(Instant::now);
+     start(p, REQUESTED);
+     if p.shaders.iter().any(|shader| shader.cull) {
+         wait_for(p, frame);
+@@ -732,6 +744,7 @@ pub(crate) fn ready(p: &Arc<Pending>) -> Option<&HostPipeline> {
+             wait_lasting(p, frame);
+         }
+     }
++    if let Some(t)=timing {feedback::observe(p,0,0,t.elapsed().as_micros() as u64);}
+     p.made.get()?.as_ref()
+ }
+ 
+diff --git a/crates/larp-gpu/src/pipeline/make/feedback.rs b/crates/larp-gpu/src/pipeline/make/feedback.rs
+new file mode 100644
+index 0000000..0e61162
+--- /dev/null
++++ b/crates/larp-gpu/src/pipeline/make/feedback.rs
+@@ -0,0 +1,624 @@
++//! Opt-in, private cost journal. Only successful demand can teach a new key.
++//! Never deserialize shader state or a driver blob from this file.
++use super::{
++    Pending,
++    resident::{Choice, Plan},
++};
++use std::{
++    collections::{BTreeMap, HashMap},
++    io::{Read, Write},
++    path::PathBuf,
++    sync::{
++        Mutex, OnceLock,
++        atomic::{
++            AtomicBool,
++            Ordering::{AcqRel, Acquire, Release},
++        },
++    },
++};
++
++type Id = (String, bool);
++type Rows = BTreeMap<Id, Cost>;
++const LIMIT: usize = 4096;
++const EXTRA: usize = 96;
++const MAX_BYTES: u64 = 512 * 1024;
++#[derive(Default, Clone, Copy, Debug, PartialEq)]
++struct Cost {
++    cached: u64,
++    cold: u64,
++    wait: u64,
++    sessions: u32,
++}
++impl Cost {
++    fn score(&self) -> u64 {
++        // Driver time often lies *inside* a wait, never sum the two.
++        self.wait.max(self.cold).max(self.cached) * (4 + u64::from(self.sessions.min(4)))
++    }
++}
++
++struct Journal {
++    path: PathBuf,
++    epoch: String,
++    prior: Rows,
++    seen: Mutex<Rows>,
++    staged: Mutex<Rows>,
++    // Keep an exclusive Windows handle until process exit. A second runtime
++    // in this campaign can still run, but must not rewrite the first journal.
++    _owner: std::fs::File,
++    dirty: AtomicBool,
++}
++static JOURNAL: OnceLock<Option<Journal>> = OnceLock::new();
++
++fn hex(s: &str, n: usize) -> bool {
++    s.len() == n
++        && s.bytes()
++            .all(|c| c.is_ascii_digit() || (b'a'..=b'f').contains(&c))
++}
++fn decode(raw: &str, epoch: &str) -> Option<Rows> {
++    let (head, body) = raw.split_once('\n')?;
++    if raw.len() > MAX_BYTES as usize
++        || head != format!("S3C1 {epoch} {}", blake3::hash(body.as_bytes()).to_hex())
++    {
++        return None;
++    }
++    let mut rows = Rows::new();
++    for l in body.lines() {
++        let mut f = l.split_ascii_whitespace();
++        let key = f.next()?;
++        let quad = match f.next()? {
++            "0" => false,
++            "1" => true,
++            _ => return None,
++        };
++        let cost = Cost {
++            cached: f.next()?.parse().ok()?,
++            cold: f.next()?.parse().ok()?,
++            wait: f.next()?.parse().ok()?,
++            sessions: f.next()?.parse().ok()?,
++        };
++        if !hex(key, 32)
++            || f.next().is_some()
++            || cost.sessions == 0
++            || cost.cached.max(cost.cold).max(cost.wait) > 120_000_000
++            || rows.len() >= LIMIT
++            || rows.insert((key.into(), quad), cost).is_some()
++        {
++            return None;
++        }
++    }
++    Some(rows)
++}
++fn encode(rows: &Rows, epoch: &str) -> String {
++    use std::fmt::Write;
++    let mut body = String::new();
++    for ((k, q), v) in rows {
++        writeln!(
++            body,
++            "{k} {} {} {} {} {}",
++            *q as u8, v.cached, v.cold, v.wait, v.sessions
++        )
++        .unwrap();
++    }
++    format!(
++        "S3C1 {epoch} {}\n{body}",
++        blake3::hash(body.as_bytes()).to_hex()
++    )
++}
++fn open() -> Option<Journal> {
++    let epoch = std::env::var("LARP_S3_COST_EPOCH").ok()?;
++    if !hex(&epoch, 64) {
++        return None;
++    }
++    let path = super::super::blobs::dir()?.join(format!("s3-cost-{epoch}.txt"));
++    use std::os::windows::fs::OpenOptionsExt;
++    let owner = std::fs::OpenOptions::new()
++        .write(true)
++        .create(true)
++        .truncate(false)
++        .share_mode(0)
++        .open(path.with_extension("owner"))
++        .ok()?;
++    let prior = match std::fs::File::open(&path) {
++        Ok(file) => {
++            let mut raw = String::new();
++            file.take(MAX_BYTES + 1).read_to_string(&mut raw).ok()?;
++            let data = decode(&raw, &epoch);
++            if data.is_none() {
++                tracing::warn!("S3: invalid journal, preserving file and static plan");
++            }
++            data?
++        }
++        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Rows::new(),
++        Err(_) => return None,
++    };
++    Some(Journal {
++        path,
++        epoch,
++        prior,
++        seen: Mutex::new(Rows::new()),
++        staged: Mutex::new(Rows::new()),
++        _owner: owner,
++        dirty: AtomicBool::new(false),
++    })
++}
++
++fn rank(plan: &mut Plan, prior: &Rows) {
++    let mut order: Vec<_> = prior.iter().filter(|(_, v)| v.score() >= 200_000).collect();
++    order.sort_by_key(|(k, c)| (std::cmp::Reverse(c.score()), *k));
++    // Reserve an ordered prefix for measured demand. Never remove a
++    // static selection and do not let the prefix grow without bound.
++    for v in plan.values_mut() {
++        for x in [&mut v.base, &mut v.quad].into_iter().flatten() {
++            *x += EXTRA;
++        }
++    }
++    let mut room = EXTRA;
++    for (index, ((key, quad), _)) in order.into_iter().take(EXTRA).enumerate() {
++        let old = plan.get(key).copied().unwrap_or_default();
++        // dispatch implicitly queues the base of a quad. Budget it once.
++        let added = usize::from(old.base.is_none() && old.quad.is_none())
++            + usize::from(*quad && old.quad.is_none());
++        if added > room {
++            continue;
++        }
++        room -= added;
++        let c = plan.entry(key.clone()).or_default();
++        if *quad {
++            c.quad = Some(index);
++        } else {
++            c.base = Some(index);
++        }
++    }
++}
++pub(super) fn restore(plan: &mut Plan) {
++    if let Some(j) = JOURNAL.get_or_init(open) {
++        rank(plan, &j.prior);
++    }
++}
++
++fn record(rows: &mut Rows, id: Id, v: Cost) -> bool {
++    if rows.len() >= LIMIT && !rows.contains_key(&id) {
++        let Some((weak, c)) = rows.iter().min_by_key(|(_, c)| c.score()) else {
++            return false;
++        };
++        if c.score() >= v.score() {
++            return false;
++        }
++        let weak = weak.clone();
++        rows.remove(&weak);
++    }
++    let e = rows.entry(id).or_default();
++    e.cached = e.cached.max(v.cached);
++    e.cold = e.cold.max(v.cold);
++    e.wait = e.wait.max(v.wait);
++    true
++}
++
++pub(super) fn enabled() -> bool {
++    JOURNAL.get().is_some_and(Option::is_some)
++}
++
++/// A fast prebuilt hit still confirms its original driver cost. When a
++/// bounded wait ends before publication, retain it only until success.
++/// The same lock protects both directions of the demand/publication race.
++pub(super) fn observe(p: &Pending, cached: u64, cold: u64, wait: u64) {
++    let Some(Some(j)) = JOURNAL.get() else { return };
++    let id = (
++        p.base.as_deref().unwrap_or(p).key().to_owned(),
++        p.base.is_some(),
++    );
++    let mut staged = j.staged.lock().unwrap_or_else(|e| e.into_inner());
++    let mut cost = staged.remove(&id).unwrap_or_default();
++    cost.cached = cost.cached.max(cached.min(120_000_000));
++    cost.cold = cost.cold.max(cold.min(120_000_000));
++    cost.wait = cost.wait.max(wait.min(120_000_000));
++    if cost.cached.max(cost.cold).max(cost.wait) < 20_000 {
++        return;
++    }
++    if p.made.get().is_some_and(Option::is_none) {
++        return;
++    }
++    if p.asked.load(Acquire) == u64::MAX || p.made.get().is_none() {
++        record(&mut staged, id, cost);
++        return;
++    }
++    drop(staged);
++    if record(
++        &mut j.seen.lock().unwrap_or_else(|e| e.into_inner()),
++        id,
++        cost,
++    ) {
++        j.dirty.store(true, Release);
++    }
++}
++fn combine(old: &Rows, seen: &Rows) -> Rows {
++    let mut combined = old.clone();
++    // At most once per new session, never once per checkpoint.
++    for (id, c) in &mut combined {
++        if !seen.contains_key(id) {
++            c.cached = c.cached * 7 / 8;
++            c.cold = c.cold * 7 / 8;
++            c.wait = c.wait * 7 / 8;
++            c.sessions = c.sessions.saturating_sub(1).max(1);
++        }
++    }
++    for (k, v) in seen {
++        let e = combined.entry(k.clone()).or_default();
++        e.cached = e.cached.max(v.cached);
++        e.cold = e.cold.max(v.cold);
++        e.wait = e.wait.max(v.wait);
++        e.sessions = e.sessions.saturating_add(1);
++    }
++    if combined.len() > LIMIT {
++        let mut v: Vec<_> = combined.into_iter().collect();
++        v.sort_by_key(|(_, c)| std::cmp::Reverse(c.score()));
++        combined = v.into_iter().take(LIMIT).collect();
++    }
++    combined
++}
++pub(in crate::pipeline) fn dirty() -> bool {
++    JOURNAL
++        .get()
++        .and_then(Option::as_ref)
++        .is_some_and(|j| j.dirty.load(Acquire))
++}
++/// Called only under the existing save serializer. Checkpoint from the
++/// immutable start snapshot to count a key at most once per process.
++pub(in crate::pipeline) fn checkpoint() {
++    let Some(Some(j)) = JOURNAL.get() else { return };
++    if !j.dirty.swap(false, AcqRel) {
++        return;
++    }
++    let snapshot = j.seen.lock().unwrap_or_else(|e| e.into_inner()).clone();
++    let rows = combine(&j.prior, &snapshot);
++    if let Err(error) = atomic_write(&j.path, encode(&rows, &j.epoch).as_bytes(), |_| Ok(())) {
++        j.dirty.store(true, Release);
++        tracing::warn!(%error,"S3 cost checkpoint failed");
++    }
++}
++
++fn atomic_write(
++    path: &std::path::Path,
++    bytes: &[u8],
++    after: impl FnOnce(&std::path::Path) -> std::io::Result<()>,
++) -> std::io::Result<()> {
++    use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
++    static SERIAL: AtomicU64 = AtomicU64::new(0);
++    let (tmp, mut f) = loop {
++        let tmp = path.with_extension(format!(
++            "{}.{}.partial",
++            std::process::id(),
++            SERIAL.fetch_add(1, Relaxed)
++        ));
++        match std::fs::File::create_new(&tmp) {
++            Ok(f) => break (tmp, f),
++            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
++            Err(e) => return Err(e),
++        }
++    };
++    let result = (move |tmp: &std::path::Path| {
++        f.write_all(bytes)?;
++        f.sync_data()?;
++        drop(f);
++        after(tmp)?;
++        std::fs::rename(tmp, path)
++    })(&tmp);
++    if result.is_err() {
++        let _ = std::fs::remove_file(tmp);
++    }
++    result
++}
++
++// Family expansion is separate from the exact-key journal. Anchor it only
++// in observed demand, never in work created by speculation itself.
++pub(super) fn has_families() -> bool {
++    std::env::var_os("LARP_S3_FAMILIES").is_some_and(|s| s == "1")
++        && JOURNAL
++            .get()
++            .and_then(Option::as_ref)
++            .is_some_and(|j| !j.prior.is_empty())
++}
++pub(super) fn relatives(
++    list: &[super::super::created::Listed],
++    keys: &[String],
++    plan: &Plan,
++    drawn: &std::collections::HashSet<String>,
++    quads: &std::collections::HashSet<String>,
++) -> HashMap<usize, Choice> {
++    let mut out = HashMap::new();
++    let Some(Some(j)) = JOURNAL.get() else {
++        return out;
++    };
++    if j.prior.is_empty() {
++        return out;
++    }
++    let mut slow = HashMap::new();
++    for ((key, quad), cost) in &j.prior {
++        if cost.score() < 2_000_000 {
++            continue;
++        }
++        let x = slow.entry(key.as_str()).or_insert((0u64, false));
++        x.0 = x.0.max(cost.score());
++        x.1 |= *quad;
++    }
++    let mut families = HashMap::new();
++    for (row, key) in list.iter().zip(keys) {
++        if matches!(&row.shaders[..], [("compute", _)]) || row.shaders.is_empty() {
++            continue;
++        }
++        if let Some(&(score, quad)) = slow.get(key.as_str()) {
++            let entry = families
++                .entry(row.shaders.as_slice())
++                .or_insert((0u64, false, Vec::new()));
++            entry.0 = entry.0.max(score);
++            entry.1 |= quad;
++        }
++    }
++    for (i, row) in list.iter().enumerate() {
++        if let Some((_, _, ids)) = families.get_mut(row.shaders.as_slice())
++            && ids.len() <= 8
++        {
++            ids.push(i);
++        }
++    }
++    let mut groups: Vec<_> = families.into_values().filter(|x| x.2.len() <= 8).collect();
++    groups.sort_unstable_by_key(|x| (std::cmp::Reverse(x.0), x.2[0]));
++    let mut budget = 32;
++    let mut unique = std::collections::HashSet::new();
++    for (_, quad, ids) in groups {
++        for i in ids {
++            if budget == 0 {
++                return out;
++            }
++            let key = &keys[i];
++            if drawn.contains(key)
++                || quads.contains(key)
++                || plan.contains_key(key)
++                || !unique.insert(key)
++            {
++                continue;
++            }
++            let mut c = Choice {
++                base: Some(usize::MAX),
++                quad: None,
++            };
++            budget -= 1;
++            if quad && budget > 0 {
++                c.quad = Some(usize::MAX);
++                budget -= 1;
++            }
++            out.insert(i, c);
++        }
++    }
++    out
++}
++#[cfg(test)]
++mod tests {
++    use super::*;
++    #[test]
++    fn s3_history_is_bounded_versioned_and_idempotent() {
++        let epoch = "a".repeat(64);
++        let key = "b".repeat(32);
++        let obs = Rows::from([(
++            (key.clone(), true),
++            Cost {
++                wait: 5_000_000,
++                cached: 4_900_000,
++                cold: 0,
++                sessions: 0,
++            },
++        )]);
++        let prior = combine(&Rows::new(), &obs);
++        let raw = encode(&prior, &epoch);
++        assert_eq!(decode(&raw, &epoch), Some(prior.clone()));
++        assert!(decode(&raw, "bad").is_none());
++        assert!(decode(&(raw.clone() + "!"), &epoch).is_none());
++        let dup = raw.split_once('\n').unwrap().1.repeat(2);
++        assert!(
++            decode(
++                &format!(
++                    "S3C1 {epoch} {}\n{dup}",
++                    blake3::hash(dup.as_bytes()).to_hex()
++                ),
++                &epoch
++            )
++            .is_none()
++        );
++        let one = combine(&prior, &obs);
++        assert_eq!(one, combine(&prior, &obs));
++        assert_eq!(one[&(key.clone(), true)].sessions, 2);
++        let mut p = Plan::from([(
++            key.clone(),
++            Choice {
++                base: Some(1),
++                quad: None,
++            },
++        )]);
++        rank(&mut p, &prior);
++        assert_eq!(p[&key].quad, Some(0));
++        assert_eq!(p[&key].base, Some(EXTRA + 1));
++        assert_eq!(p[&key].base_rank(), Some(0));
++        let many: Rows = (0..LIMIT + 40)
++            .map(|i| {
++                (
++                    (format!("{i:032x}"), false),
++                    Cost {
++                        wait: 50_000 + i as u64,
++                        sessions: 1,
++                        ..Cost::default()
++                    },
++                )
++            })
++            .collect();
++        let kept = combine(&many, &Rows::new());
++        assert_eq!(kept.len(), LIMIT);
++        let mut p = Plan::new();
++        rank(&mut p, &kept);
++        assert_eq!(p.len(), EXTRA);
++        assert_eq!(p[&format!("{:032x}", LIMIT + 39)].base, Some(0));
++    }
++}
++
++#[cfg(test)]
++#[test]
++#[ignore = "metadata-only real index and journal, isolated directory"]
++fn s3_private_catalog() {
++    use super::super::{blobs, created};
++    let dir = std::path::PathBuf::from(std::env::var_os("SANT_S3_FIXTURE").unwrap());
++    assert!(dir.is_absolute() && dir.ends_with("offline-plan"));
++    blobs::use_pipeline_cache(dir.clone());
++    let list = created::list();
++    let loaded = created::containers();
++    let keys: Vec<_> = list.iter().map(|row| row.key()).collect();
++    let plan = super::resident::plan().expect("verified catalog");
++    let mut found = std::collections::BTreeSet::new();
++    for (k, row) in keys.iter().zip(&list) {
++        let Some(c) = plan.get(k) else { continue };
++        assert!(row.shaders.iter().all(|(_, key)| loaded.contains_key(key)));
++        if c.base.is_some() {
++            found.insert((k.clone(), false));
++        }
++        if c.quad.is_some() {
++            assert!(!matches!(&row.shaders[..], [("compute", _)]));
++            found.insert((k.clone(), true));
++        }
++    }
++    let count: usize = plan
++        .values()
++        .map(|c| usize::from(c.base.is_some()) + usize::from(c.quad.is_some()))
++        .sum();
++    assert_eq!(list.len(), 83560);
++    assert_eq!(count, 3926);
++    assert_eq!(found.len(), count);
++    let approach = "b281512e131e4f4fba657bf70ab0bc49".to_owned();
++    let bridge = "10199eec0965590cb71d34fc058c4b13".to_owned();
++    assert!(found.contains(&(approach.clone(), false)) && found.contains(&(bridge.clone(), false)));
++    let j = JOURNAL.get().unwrap().as_ref().unwrap();
++    assert_eq!(j.prior.len(), 2);
++    assert_eq!(plan[&approach].base, Some(1));
++    assert_eq!(plan[&bridge].base, Some(0));
++    let mut omitted = plan.clone();
++    let sibling = "a7267e5b7a32d851029bd4fbc52ef523";
++    omitted.remove(sibling);
++    let family = relatives(
++        &list,
++        &keys,
++        &omitted,
++        &std::collections::HashSet::new(),
++        &std::collections::HashSet::new(),
++    );
++    assert!(family.keys().any(|i| keys[*i] == sibling));
++    assert!(family.len() <= 32);
++    let skip = relatives(
++        &list,
++        &keys,
++        &omitted,
++        &Default::default(),
++        &std::collections::HashSet::from([sibling.to_owned()]),
++    );
++    assert!(!skip.keys().any(|i| keys[*i] == sibling));
++    assert!(family.values().all(|c| c.base == Some(usize::MAX)));
++    assert!(open().is_none(), "exclusive writer");
++    assert!(j.path.starts_with(&dir));
++    use std::os::windows::fs::OpenOptionsExt;
++    let original = std::fs::read(&j.path).unwrap();
++    let exclusive = std::fs::OpenOptions::new().read(true).share_mode(0).open(&j.path).unwrap();
++    j.dirty.store(true, Release);
++    checkpoint();
++    assert!(dirty(), "failed rename must be retried");
++    drop(exclusive);
++    assert_eq!(std::fs::read(&j.path).unwrap(),original);
++    checkpoint();
++    assert!(!dirty());
++    assert!(!dir.read_dir().unwrap().flatten().any(|e|e.path().extension().is_some_and(|x|x=="partial")));
++    let mut rows = j.seen.lock().unwrap();
++    rows.insert(
++        (bridge.clone(), false),
++        Cost {
++            wait: 100000,
++            ..Cost::default()
++        },
++    );
++    drop(rows);
++    for _ in 0..2 {
++        j.dirty.store(true, Release);
++        checkpoint();
++        assert!(!dirty());
++        let read = decode(&std::fs::read_to_string(&j.path).unwrap(), &j.epoch).unwrap();
++        assert_eq!(read[&(bridge.clone(), false)].sessions, 2);
++    }
++    println!(
++        "S3_CATALOG rows={} keys={} containers={} family={} restored_priority=ok disk_roundtrip=ok",
++        list.len(),
++        count,
++        loaded.len(),
++        family.len()
++    );
++}
++
++#[cfg(test)]
++#[test]
++fn s3_retry_and_rename() {
++    let root = std::env::temp_dir().join(format!(
++        "s3-checkpoint-{}-{}",
++        std::process::id(),
++        std::time::SystemTime::now()
++            .duration_since(std::time::UNIX_EPOCH)
++            .unwrap()
++            .as_nanos()
++    ));
++    std::fs::create_dir(&root).unwrap();
++    let path = root.join("cost.txt");
++    atomic_write(&path, b"old", |_| Ok(())).unwrap();
++    assert!(
++        atomic_write(&path, b"bad", |_| Err(std::io::Error::other(
++            "synthetic failure"
++        )))
++        .is_err()
++    );
++    assert!(atomic_write(&root, b"bad", |_| Ok(())).is_err());
++    assert_eq!(std::fs::read(&path).unwrap(), b"old");
++    atomic_write(&path, b"new", |_| Ok(())).unwrap();
++    assert_eq!(std::fs::read(&path).unwrap(), b"new");
++    assert_eq!(std::fs::read_dir(&root).unwrap().count(), 1);
++    std::fs::remove_file(path).unwrap();
++    std::fs::remove_dir(root).unwrap();
++}
++#[cfg(test)]
++#[test]
++fn s3_late_expensive_request_and_pair_limit() {
++    let mut rows = Rows::new();
++    for i in 0..LIMIT {
++        record(
++            &mut rows,
++            (format!("{i:032x}"), true),
++            Cost {
++                cold: 60000,
++                sessions: 1,
++                ..Cost::default()
++            },
++        );
++    }
++    let key = ("e".repeat(32), true);
++    assert!(record(
++        &mut rows,
++        key.clone(),
++        Cost {
++            wait: 4700948,
++            sessions: 1,
++            ..Cost::default()
++        }
++    ));
++    assert!(rows.contains_key(&key));
++    assert_eq!(rows.len(), LIMIT);
++    let mut p = Plan::new();
++    rank(&mut p, &rows);
++    assert_eq!(p.len() * 2, EXTRA);
++    assert_eq!(p[&key.0].quad, Some(0));
++    let p = Pending::new(vec![], None);
++    p.mark_family();
++    assert!(!p.should_preload_keep());
++    p.mark_preload_drawn();
++    p.mark_family();
++    assert_eq!(p.preload_tier(), super::TIER_DRAWN);
++}
+diff --git a/crates/larp-gpu/src/pipeline/make/resident.rs b/crates/larp-gpu/src/pipeline/make/resident.rs
+index adba75d..0569824 100644
+--- a/crates/larp-gpu/src/pipeline/make/resident.rs
++++ b/crates/larp-gpu/src/pipeline/make/resident.rs
+@@ -9,7 +9,12 @@ pub(super) struct Choice {
+     pub base: Option<usize>,
+     pub quad: Option<usize>,
+ }
+-type Plan = HashMap<String, Choice>;
++impl Choice {
++    pub(super) fn base_rank(self) -> Option<usize> {
++        self.base.into_iter().chain(self.quad).min()
++    }
++}
++pub(super) type Plan = HashMap<String, Choice>;
+ fn parse(text: &str) -> Option<Plan> {
+     let (head, body) = text.split_once('\n')?;
+     if head.strip_prefix("SANT3 ")? != blake3::hash(body.as_bytes()).to_hex().as_str() {
+@@ -50,7 +55,10 @@ pub(super) fn plan() -> Option<&'static Plan> {
+         if parsed.is_none() {
+             tracing::warn!("Sant-VI 3: invalid plan, retaining native lazy policy");
+         }
+-        parsed
++        parsed.map(|mut plan| {
++            feedback::restore(&mut plan);
++            plan
++        })
+     })
+     .as_ref()
+ }
+@@ -69,17 +77,27 @@ pub(super) fn dispatch(
+     let t = Instant::now();
+     let mut selected = Vec::new();
+     let mut matched = 0;
++    let learned_keys = feedback::has_families().then(||
++        list.iter().map(|row| row.key()).collect::<Vec<_>>());
++    let relatives = learned_keys.as_ref().map(|keys| feedback::relatives(list, keys, plan, drawn, quads));
++    if let Some(extra) = &relatives {
++        tracing::info!(siblings = extra.len(), "S3: bounded family preloads");
++    }
+     for (i, row) in list.iter().enumerate() {
+-        let key = row.key();
++        let fresh;
++        let key = if let Some(keys) = &learned_keys {
++            &keys[i]
++        } else {
++            fresh = row.key();
++            &fresh
++        };
+         let compute = matches!(row.shaders.as_slice(), [("compute", _)]);
+-        let c = plan.get(&key).copied().unwrap_or_default();
+-        let base = c
+-            .base
+-            .or(c.quad)
+-            .or_else(|| (drawn.contains(&key) || quads.contains(&key) || (compute && all_compute())).then_some(usize::MAX));
++        let c = plan.get(key).or_else(|| relatives.as_ref()?.get(&i)).copied().unwrap_or_default();
++        let base = c.base_rank()
++            .or_else(|| (drawn.contains(key) || quads.contains(key) || (compute && all_compute())).then_some(usize::MAX - 1));
+         let quad = c
+             .quad
+-            .or_else(|| quads.contains(&key).then_some(usize::MAX));
++            .or_else(|| quads.contains(key).then_some(usize::MAX - 1));
+         matched += usize::from(c.base.is_some()) + usize::from(c.quad.is_some());
+         if let Some(rank) = base {
+             selected.push((rank, i, false));
+@@ -91,7 +109,7 @@ pub(super) fn dispatch(
+     selected.sort_unstable();
+     let mut counts = [0usize; 3];
+     let mut missing = 0;
+-    for (_, i, quad) in selected {
++    for (rank, i, quad) in selected {
+         let row = &list[i];
+         let shaders: Option<Vec<_>> = row
+             .shaders
+@@ -106,13 +124,23 @@ pub(super) fn dispatch(
+             missing += 1;
+             continue;
+         };
++        // Intrinsic bake and cull priorities are not evidence of use.
++        // Let their normal creation path decide retention, never a family guess.
++        if rank==usize::MAX && shaders.iter().any(|s|
++            s.cull || crate::draw::BAKE_PIXEL_SHADERS.contains(&s.hash.as_str())) {
++            continue;
++        }
+         let base = shared(Pending::new(shaders, row.graphics()));
+         let p = if quad {
+             shared(Pending::quad_of(&base))
+         } else {
+             base
+         };
+-        p.mark_preload_drawn();
++        if rank == usize::MAX {
++            p.mark_family();
++        } else {
++            p.mark_preload_drawn();
++        }
+         counts[if p.computes() {
+             0
+         } else if quad {
+@@ -172,6 +200,9 @@ impl Drop for Creation<'_> {
+     fn drop(&mut self) {
+         let v = COST.replace(self.previous);
+         let us = self.start.elapsed().as_micros() as u64;
++        if feedback::enabled() {
++            feedback::observe(self.p, v.cached, v.cold, 0);
++        }
+         if us >= 20000 || v.rejections != 0 || crate::timeline::on() {
+             let base = self.p.base.as_deref().unwrap_or(self.p);
+             tracing::info!(key=%self.p.key,base=%base.key,quad=self.p.base.is_some(),compute=self.p.computes(),ahead=self.queued,us,cached_us=v.cached,cold_us=v.cold,rejected=v.rejections,ready=self.p.made.get().is_some_and(Option::is_some),frame=crate::frame::current(),"S3 create");
+diff --git a/crates/larp-gpu/src/watch.rs b/crates/larp-gpu/src/watch.rs
+index 426dc20..543045d 100644
+--- a/crates/larp-gpu/src/watch.rs
++++ b/crates/larp-gpu/src/watch.rs
+@@ -497,22 +497,13 @@ pub(crate) fn kept() -> bool {
+     KEPT.load(Ordering::Acquire)
+ }
+ 
+-fn merge_page_intervals(intervals: &mut Vec<(usize, usize)>) {
+-    if intervals.is_empty() {
+-        return;
+-    }
+-    intervals.sort_unstable_by_key(|&(a, b)| (a, b));
+-    let mut write = 0;
+-    for i in 1..intervals.len() {
+-        let (first, last) = intervals[i];
+-        if first <= intervals[write].1 {
+-            intervals[write].1 = intervals[write].1.max(last);
+-        } else {
+-            write += 1;
+-            intervals[write] = (first, last);
+-        }
+-    }
+-    intervals.truncate(write + 1);
++fn merge_page_intervals(intervals: &mut Vec<(usize,usize)>) {
++    sweep::merge(intervals);
++}
++mod sweep;
++fn use_sweep() -> bool {
++    static ON:std::sync::OnceLock<bool>=std::sync::OnceLock::new();
++    *ON.get_or_init(||std::env::var_os("LARP_S3_WATCH_SWEEP").is_some_and(|v|v=="1"))
+ }
+ 
+ #[inline]
+@@ -612,14 +603,30 @@ fn ask_ahead_ranges(ranges: &[(usize, usize)], allow_singletons: bool) -> Vec<(u
+     }
+     merge_page_intervals(&mut covered);
+     if allow_singletons {
+-        // A failed batch can leave uncovered ranges when it splits down
+-        // to individual pieces. Ask about those once for the submission.
+-        for (first, last) in pieces {
+-            if !ahead_contains(&covered, first, last) && ask_kernel(first, last) {
+-                covered.push((first, last));
+-                merge_page_intervals(&mut covered);
++        let fast = pieces.len() >= 32 && use_sweep();
++        let begin=crate::timeline::now();
++        let mut attempts=0u64;
++        let mut hits=0u64;
++        let mut ask=|first,last| {
++            let ok=ask_kernel(first,last);
++            attempts+=1;
++            hits+=u64::from(ok);
++            ok
++        };
++        if fast {
++            sweep::singletons(&mut covered,&pieces,&mut ask);
++        } else {
++            for &(first, last) in &pieces {
++                if !ahead_contains(&covered, first, last) && ask(first, last) {
++                    covered.push((first, last));
++                    merge_page_intervals(&mut covered);
++                }
+             }
+         }
++        if begin!=0 {
++            crate::timeline::event("watch_singletons",begin,
++                [pieces.len() as u64,attempts,hits,u64::from(fast),covered.len() as u64,0]);
++        }
+     }
+     covered
+ }
+@@ -673,7 +680,12 @@ pub(crate) fn ask_ahead_done() {
+ pub(crate) fn ask_once(ranges: &[(usize, usize)]) {
+     let _zone = larp_tracy::zone!("write watch: one asking");
+     ask_once_end();
++    let start = crate::timeline::now();
+     let covered = ask_ahead_ranges(ranges, true);
++    if start != 0 {
++        crate::timeline::event("watch_batch",start,[ranges.len() as u64,covered.len() as u64,
++            0,0,0,0]);
++    }
+     let final_now = ASKED.fetch_add(1, Ordering::AcqRel) + 1;
+     let mut ahead = AHEAD.write().unwrap_or_else(|e| e.into_inner());
+     ahead.ranges = covered;
+diff --git a/crates/larp-gpu/src/watch/sweep.rs b/crates/larp-gpu/src/watch/sweep.rs
+new file mode 100644
+index 0000000..d2f56ae
+--- /dev/null
++++ b/crates/larp-gpu/src/watch/sweep.rs
+@@ -0,0 +1,132 @@
++//! Maintain the right edge of the covered component during the sorted
++//! singleton pass. The order and arguments of every kernel reset matter.
++type Range = (usize, usize);
++
++pub(super) fn merge(ranges: &mut Vec<Range>) {
++    if ranges.is_empty() {
++        return;
++    }
++    ranges.sort_unstable();
++    let mut write = 0;
++    for i in 1..ranges.len() {
++        let (a, b) = ranges[i];
++        if a <= ranges[write].1 {
++            ranges[write].1 = ranges[write].1.max(b);
++        } else {
++            write += 1;
++            ranges[write] = (a, b);
++        }
++    }
++    ranges.truncate(write + 1);
++}
++
++pub(super) fn singletons(
++    covered: &mut Vec<Range>,
++    pieces: &[Range],
++    mut ask: impl FnMut(usize, usize) -> bool,
++) {
++    let known = covered.len();
++    let mut cursor = 0;
++    let mut end = 0;
++    for &(first, last) in pieces {
++        // All prior new ranges start at or before first. Only their
++        // furthest end can matter. Include original ranges touching
++        // that end, including ranges starting beyond the current first.
++        while cursor < known && covered[cursor].0 <= first.max(end) {
++            end = end.max(covered[cursor].1);
++            cursor += 1;
++        }
++        if end < last && ask(first, last) {
++            end = last;
++            covered.push((first, last));
++        }
++    }
++    if covered.len() != known {
++        merge(covered);
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    fn legacy(
++        covered: &mut Vec<Range>,
++        pieces: &[Range],
++        mut ask: impl FnMut(usize, usize) -> bool,
++    ) {
++        for &(a, b) in pieces {
++            let i = covered.partition_point(|&(x, _)| x <= a);
++            if (i == 0 || covered[i - 1].1 < b) && ask(a, b) {
++                covered.push((a, b));
++                merge(covered);
++            }
++        }
++    }
++    #[test]
++    fn s3_reset_order_and_final_union() {
++        for seed in 1..=4096u64 {
++            let mut state = seed;
++            let mut next = || {
++                state = state.wrapping_mul(6364136223846793005).wrapping_add(1);
++                let at = (state >> 32) as usize % 4096;
++                (at, at + 1 + ((state >> 17) as usize % 127))
++            };
++            let mut old: Vec<_> = (0..seed % 43).map(|_| next()).collect();
++            let mut runs: Vec<_> = (0..seed % 173).map(|_| next()).collect();
++            runs.extend([(0, 2), (2, 8), (7, 15), (7, 15), (12, 24), (23, 42)]);
++            runs.sort_unstable();
++            merge(&mut old);
++            let mut new = old.clone();
++            let mut left = vec![];
++            let mut right = vec![];
++            let ok = |i: usize| ((i as u64 * 13 + seed) % 5) > 1;
++            legacy(&mut old, &runs, |a, b| {
++                left.push((a, b));
++                ok(left.len())
++            });
++            singletons(&mut new, &runs, |a, b| {
++                right.push((a, b));
++                ok(right.len())
++            });
++            assert_eq!((old, left), (new, right), "seed {seed}");
++        }
++    }
++    #[test]
++    #[ignore = "CPU interval bookkeeping, no kernel calls"]
++    fn s3_watch_bench() {
++        use std::hint::black_box;
++        for n in [8, 32, 128, 512] {
++            for shape in 0..4 {
++                let v: Vec<_> = (0..n).map(|i| (i * 4, i * 4 + 1)).collect();
++                let initial = match shape {
++                    0 => vec![],
++                    1 => vec![(0, 4 * n)],
++                    2 => v.iter().step_by(3).copied().collect(),
++                    _ => vec![],
++                };
++                for rep in 0..12 {
++                    for fast in [rep % 2 == 1, rep % 2 == 0] {
++                        let iterations = 32768 / n;
++                        let start = std::time::Instant::now();
++                        let mut digest = 0u64;
++                        for _ in 0..iterations {
++                            let mut x = black_box(initial.clone());
++                            let ask = |a: usize, b: usize| {
++                                digest = digest.rotate_left(7) ^ (a as u64) ^ ((b as u64) << 29);
++                                black_box(shape != 3 && (shape != 2 || a % 5 != 0))
++                            };
++                            if fast {
++                                singletons(&mut x, black_box(&v), ask)
++                            } else {
++                                legacy(&mut x, black_box(&v), ask)
++                            }
++                            digest = digest.wrapping_add(black_box(x.len() as u64));
++                        }
++                        let elapsed = start.elapsed().as_nanos();
++                        println!("WATCH {shape} {n} {rep} {fast} {elapsed} {iterations} {digest}");
++                    }
++                }
++            }
++        }
++    }
++}

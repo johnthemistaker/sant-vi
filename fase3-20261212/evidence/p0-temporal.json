@@ -1,0 +1,277 @@
+[
+ {
+  "session": "s3-diag",
+  "observations": [
+   {
+    "base": "1575f599e53edab13662f564a1b939dd",
+    "quad": false,
+    "us": 4076272,
+    "planned": false,
+    "seen": false,
+    "known": true,
+    "size": 4,
+    "family": false,
+    "small": false
+   },
+   {
+    "base": "13f7e292f1720c3f0b461b959a72216f",
+    "quad": false,
+    "us": 4071312,
+    "planned": false,
+    "seen": false,
+    "known": true,
+    "size": 4,
+    "family": false,
+    "small": false
+   }
+  ]
+ },
+ {
+  "session": "s3-rua",
+  "observations": [
+   {
+    "base": "5679649fa87520da3d7a3d3e675219cb",
+    "quad": false,
+    "us": 1501093,
+    "planned": false,
+    "seen": false,
+    "known": false,
+    "size": 0,
+    "family": false,
+    "small": false
+   },
+   {
+    "base": "7afdc9ad9877fe1cc738d8b2ade2afbb",
+    "quad": false,
+    "us": 2071395,
+    "planned": false,
+    "seen": false,
+    "known": false,
+    "size": 0,
+    "family": false,
+    "small": false
+   },
+   {
+    "base": "ed4f98701e3ffa0a14fcc84a3caed4ae",
+    "quad": false,
+    "us": 1942454,
+    "planned": false,
+    "seen": false,
+    "known": false,
+    "size": 0,
+    "family": false,
+    "small": false
+   },
+   {
+    "base": "54ec49381c0d802e49b5c7382d4bf3b1",
+    "quad": false,
+    "us": 534326,
+    "planned": false,
+    "seen": false,
+    "known": true,
+    "size": 1,
+    "family": false,
+    "small": false
+   },
+   {
+    "base": "1b05c06d894f7293cf7b97063d2231af",
+    "quad": false,
+    "us": 2308258,
+    "planned": false,
+    "seen": false,
+    "known": false,
+    "size": 0,
+    "family": false,
+    "small": false
+   },
+   {
+    "base": "1acc3a33218b197815d0dc7dafef6068",
+    "quad": false,
+    "us": 855172,
+    "planned": false,
+    "seen": false,
+    "known": true,
+    "size": 2,
+    "family": false,
+    "small": false
+   },
+   {
+    "base": "1acc3a33218b197815d0dc7dafef6068",
+    "quad": true,
+    "us": 927410,
+    "planned": false,
+    "seen": false,
+    "known": true,
+    "size": 2,
+    "family": false,
+    "small": false
+   },
+   {
+    "base": "950a84619dd87c5a12484f8f99cc88f8",
+    "quad": false,
+    "us": 1199871,
+    "planned": false,
+    "seen": false,
+    "known": false,
+    "size": 0,
+    "family": false,
+    "small": false
+   },
+   {
+    "base": "8aa794368399eeab710ddc3571e7e6f5",
+    "quad": false,
+    "us": 1499339,
+    "planned": false,
+    "seen": false,
+    "known": false,
+    "size": 0,
+    "family": false,
+    "small": false
+   },
+   {
+    "base": "9618704e34f7554f0fb470c3af78e7cc",
+    "quad": false,
+    "us": 653541,
+    "planned": false,
+    "seen": false,
+    "known": false,
+    "size": 0,
+    "family": false,
+    "small": false
+   },
+   {
+    "base": "30ee8a03f35d558a84f364c35ad01ec5",
+    "quad": false,
+    "us": 1296594,
+    "planned": false,
+    "seen": false,
+    "known": true,
+    "size": 2,
+    "family": false,
+    "small": false
+   },
+   {
+    "base": "abae6655a4488c472f975eae301ad2c4",
+    "quad": false,
+    "us": 792069,
+    "planned": false,
+    "seen": false,
+    "known": true,
+    "size": 2,
+    "family": false,
+    "small": false
+   }
+  ]
+ },
+ {
+  "session": "s3-rua2",
+  "observations": [
+   {
+    "base": "7db39ad51d3f5708dfaddfd55aacc030",
+    "quad": false,
+    "us": 7052266,
+    "planned": false,
+    "seen": false,
+    "known": true,
+    "size": 2,
+    "family": false,
+    "small": false
+   },
+   {
+    "base": "7db39ad51d3f5708dfaddfd55aacc030",
+    "quad": true,
+    "us": 963339,
+    "planned": false,
+    "seen": false,
+    "known": true,
+    "size": 2,
+    "family": false,
+    "small": false
+   },
+   {
+    "base": "2568748d730fe79c90a88f4c20588a01",
+    "quad": false,
+    "us": 589754,
+    "planned": false,
+    "seen": false,
+    "known": true,
+    "size": 6,
+    "family": false,
+    "small": false
+   },
+   {
+    "base": "c751840bab82d1f63d80c84350e9b21f",
+    "quad": false,
+    "us": 1300228,
+    "planned": false,
+    "seen": false,
+    "known": true,
+    "size": 4,
+    "family": false,
+    "small": false
+   },
+   {
+    "base": "4f19bc6cff3eb36d7a55ef3de174da8f",
+    "quad": false,
+    "us": 2663652,
+    "planned": false,
+    "seen": false,
+    "known": true,
+    "size": 2,
+    "family": false,
+    "small": false
+   },
+   {
+    "base": "b6a4aae3ce05a1cfb235b9ee951b2f7e",
+    "quad": false,
+    "us": 3580472,
+    "planned": false,
+    "seen": false,
+    "known": true,
+    "size": 4,
+    "family": false,
+    "small": false
+   }
+  ]
+ },
+ {
+  "session": "s3-confirm40",
+  "observations": []
+ },
+ {
+  "session": "s3-replay04",
+  "observations": [
+   {
+    "base": "10199eec0965590cb71d34fc058c4b13",
+    "quad": false,
+    "us": 4709215,
+    "planned": false,
+    "seen": false,
+    "known": true,
+    "size": 2,
+    "family": false,
+    "small": false
+   }
+  ]
+ },
+ {
+  "session": "s3-replay07",
+  "observations": [
+   {
+    "base": "b281512e131e4f4fba657bf70ab0bc49",
+    "quad": false,
+    "us": 4700850,
+    "planned": false,
+    "seen": false,
+    "known": true,
+    "size": 4,
+    "family": false,
+    "small": false
+   }
+  ]
+ },
+ {
+  "session": "s3-replay08",
+  "observations": []
+ }
+]

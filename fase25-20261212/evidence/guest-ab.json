@@ -1,0 +1,2882 @@
+[
+ {
+  "n": 2,
+  "rep": 0,
+  "record_us": 59,
+  "returned_us": 4173,
+  "total_us": 4336,
+  "writes": 196,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 19,
+  "rep": 0,
+  "record_us": 426,
+  "returned_us": 2809,
+  "total_us": 3093,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 32,
+  "rep": 0,
+  "record_us": 323,
+  "returned_us": 2552,
+  "total_us": 2915,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 2,
+  "rep": 1,
+  "record_us": 33,
+  "returned_us": 153,
+  "total_us": 223,
+  "writes": 196,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 19,
+  "rep": 1,
+  "record_us": 115,
+  "returned_us": 267,
+  "total_us": 610,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 32,
+  "rep": 1,
+  "record_us": 134,
+  "returned_us": 3489,
+  "total_us": 3857,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 2,
+  "rep": 2,
+  "record_us": 14,
+  "returned_us": 100,
+  "total_us": 145,
+  "writes": 196,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 19,
+  "rep": 2,
+  "record_us": 88,
+  "returned_us": 282,
+  "total_us": 577,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 32,
+  "rep": 2,
+  "record_us": 112,
+  "returned_us": 2708,
+  "total_us": 3039,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 2,
+  "rep": 3,
+  "record_us": 21,
+  "returned_us": 74,
+  "total_us": 171,
+  "writes": 196,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 19,
+  "rep": 3,
+  "record_us": 79,
+  "returned_us": 236,
+  "total_us": 467,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 32,
+  "rep": 3,
+  "record_us": 97,
+  "returned_us": 2775,
+  "total_us": 3112,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 2,
+  "rep": 4,
+  "record_us": 13,
+  "returned_us": 91,
+  "total_us": 185,
+  "writes": 196,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 19,
+  "rep": 4,
+  "record_us": 79,
+  "returned_us": 244,
+  "total_us": 503,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 32,
+  "rep": 4,
+  "record_us": 111,
+  "returned_us": 2530,
+  "total_us": 2893,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 2,
+  "rep": 5,
+  "record_us": 31,
+  "returned_us": 131,
+  "total_us": 218,
+  "writes": 196,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 19,
+  "rep": 5,
+  "record_us": 85,
+  "returned_us": 254,
+  "total_us": 480,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 32,
+  "rep": 5,
+  "record_us": 93,
+  "returned_us": 2312,
+  "total_us": 2568,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 2,
+  "rep": 6,
+  "record_us": 10,
+  "returned_us": 49,
+  "total_us": 212,
+  "writes": 196,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 19,
+  "rep": 6,
+  "record_us": 71,
+  "returned_us": 195,
+  "total_us": 421,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 32,
+  "rep": 6,
+  "record_us": 108,
+  "returned_us": 2424,
+  "total_us": 2728,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 2,
+  "rep": 7,
+  "record_us": 13,
+  "returned_us": 55,
+  "total_us": 81,
+  "writes": 196,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 19,
+  "rep": 7,
+  "record_us": 61,
+  "returned_us": 191,
+  "total_us": 404,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 32,
+  "rep": 7,
+  "record_us": 110,
+  "returned_us": 2588,
+  "total_us": 2902,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 2,
+  "rep": 8,
+  "record_us": 30,
+  "returned_us": 109,
+  "total_us": 144,
+  "writes": 196,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 19,
+  "rep": 8,
+  "record_us": 78,
+  "returned_us": 193,
+  "total_us": 384,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 32,
+  "rep": 8,
+  "record_us": 108,
+  "returned_us": 2624,
+  "total_us": 2929,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 2,
+  "rep": 9,
+  "record_us": 12,
+  "returned_us": 67,
+  "total_us": 93,
+  "writes": 196,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 19,
+  "rep": 9,
+  "record_us": 67,
+  "returned_us": 203,
+  "total_us": 407,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 32,
+  "rep": 9,
+  "record_us": 88,
+  "returned_us": 2031,
+  "total_us": 2303,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 2,
+  "rep": 10,
+  "record_us": 10,
+  "returned_us": 47,
+  "total_us": 71,
+  "writes": 196,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 19,
+  "rep": 10,
+  "record_us": 63,
+  "returned_us": 133,
+  "total_us": 318,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 32,
+  "rep": 10,
+  "record_us": 74,
+  "returned_us": 2601,
+  "total_us": 2953,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 2,
+  "rep": 11,
+  "record_us": 20,
+  "returned_us": 112,
+  "total_us": 142,
+  "writes": 196,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 19,
+  "rep": 11,
+  "record_us": 72,
+  "returned_us": 203,
+  "total_us": 396,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 32,
+  "rep": 11,
+  "record_us": 132,
+  "returned_us": 1980,
+  "total_us": 2218,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 1
+ },
+ {
+  "n": 2,
+  "rep": 0,
+  "record_us": 54,
+  "returned_us": 3741,
+  "total_us": 3851,
+  "writes": 196,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 19,
+  "rep": 0,
+  "record_us": 350,
+  "returned_us": 2074,
+  "total_us": 2330,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 32,
+  "rep": 0,
+  "record_us": 202,
+  "returned_us": 2419,
+  "total_us": 2835,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 2,
+  "rep": 1,
+  "record_us": 20,
+  "returned_us": 121,
+  "total_us": 152,
+  "writes": 196,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 19,
+  "rep": 1,
+  "record_us": 106,
+  "returned_us": 372,
+  "total_us": 685,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 32,
+  "rep": 1,
+  "record_us": 211,
+  "returned_us": 2233,
+  "total_us": 2754,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 2,
+  "rep": 2,
+  "record_us": 29,
+  "returned_us": 144,
+  "total_us": 210,
+  "writes": 196,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 19,
+  "rep": 2,
+  "record_us": 81,
+  "returned_us": 287,
+  "total_us": 707,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 32,
+  "rep": 2,
+  "record_us": 125,
+  "returned_us": 1928,
+  "total_us": 2318,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 2,
+  "rep": 3,
+  "record_us": 23,
+  "returned_us": 123,
+  "total_us": 164,
+  "writes": 196,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 19,
+  "rep": 3,
+  "record_us": 98,
+  "returned_us": 213,
+  "total_us": 437,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 32,
+  "rep": 3,
+  "record_us": 172,
+  "returned_us": 1996,
+  "total_us": 2434,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 2,
+  "rep": 4,
+  "record_us": 24,
+  "returned_us": 98,
+  "total_us": 205,
+  "writes": 196,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 19,
+  "rep": 4,
+  "record_us": 84,
+  "returned_us": 278,
+  "total_us": 606,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 32,
+  "rep": 4,
+  "record_us": 109,
+  "returned_us": 1678,
+  "total_us": 2066,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 2,
+  "rep": 5,
+  "record_us": 36,
+  "returned_us": 115,
+  "total_us": 146,
+  "writes": 196,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 19,
+  "rep": 5,
+  "record_us": 93,
+  "returned_us": 939,
+  "total_us": 1424,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 32,
+  "rep": 5,
+  "record_us": 134,
+  "returned_us": 2177,
+  "total_us": 2654,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 2,
+  "rep": 6,
+  "record_us": 23,
+  "returned_us": 110,
+  "total_us": 146,
+  "writes": 196,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 19,
+  "rep": 6,
+  "record_us": 76,
+  "returned_us": 231,
+  "total_us": 554,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 32,
+  "rep": 6,
+  "record_us": 138,
+  "returned_us": 2266,
+  "total_us": 2692,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 2,
+  "rep": 7,
+  "record_us": 29,
+  "returned_us": 94,
+  "total_us": 133,
+  "writes": 196,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 19,
+  "rep": 7,
+  "record_us": 119,
+  "returned_us": 217,
+  "total_us": 434,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 32,
+  "rep": 7,
+  "record_us": 105,
+  "returned_us": 2621,
+  "total_us": 2963,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 2,
+  "rep": 8,
+  "record_us": 21,
+  "returned_us": 100,
+  "total_us": 144,
+  "writes": 196,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 19,
+  "rep": 8,
+  "record_us": 79,
+  "returned_us": 220,
+  "total_us": 499,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 32,
+  "rep": 8,
+  "record_us": 107,
+  "returned_us": 1728,
+  "total_us": 2129,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 2,
+  "rep": 9,
+  "record_us": 18,
+  "returned_us": 101,
+  "total_us": 140,
+  "writes": 196,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 19,
+  "rep": 9,
+  "record_us": 81,
+  "returned_us": 232,
+  "total_us": 496,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 32,
+  "rep": 9,
+  "record_us": 118,
+  "returned_us": 1894,
+  "total_us": 2328,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 2,
+  "rep": 10,
+  "record_us": 18,
+  "returned_us": 112,
+  "total_us": 155,
+  "writes": 196,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 19,
+  "rep": 10,
+  "record_us": 82,
+  "returned_us": 207,
+  "total_us": 495,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 32,
+  "rep": 10,
+  "record_us": 120,
+  "returned_us": 2218,
+  "total_us": 2928,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 2,
+  "rep": 11,
+  "record_us": 17,
+  "returned_us": 102,
+  "total_us": 144,
+  "writes": 196,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 19,
+  "rep": 11,
+  "record_us": 76,
+  "returned_us": 195,
+  "total_us": 405,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 32,
+  "rep": 11,
+  "record_us": 104,
+  "returned_us": 1705,
+  "total_us": 2077,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 1
+ },
+ {
+  "n": 2,
+  "rep": 0,
+  "record_us": 60,
+  "returned_us": 2979,
+  "total_us": 3074,
+  "writes": 196,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 19,
+  "rep": 0,
+  "record_us": 239,
+  "returned_us": 1818,
+  "total_us": 2062,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 32,
+  "rep": 0,
+  "record_us": 188,
+  "returned_us": 1531,
+  "total_us": 1849,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 2,
+  "rep": 1,
+  "record_us": 14,
+  "returned_us": 68,
+  "total_us": 116,
+  "writes": 196,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 19,
+  "rep": 1,
+  "record_us": 99,
+  "returned_us": 192,
+  "total_us": 393,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 32,
+  "rep": 1,
+  "record_us": 98,
+  "returned_us": 1631,
+  "total_us": 2187,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 2,
+  "rep": 2,
+  "record_us": 22,
+  "returned_us": 107,
+  "total_us": 186,
+  "writes": 196,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 19,
+  "rep": 2,
+  "record_us": 71,
+  "returned_us": 245,
+  "total_us": 490,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 32,
+  "rep": 2,
+  "record_us": 102,
+  "returned_us": 2081,
+  "total_us": 2534,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 2,
+  "rep": 3,
+  "record_us": 35,
+  "returned_us": 123,
+  "total_us": 153,
+  "writes": 196,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 19,
+  "rep": 3,
+  "record_us": 68,
+  "returned_us": 171,
+  "total_us": 431,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 32,
+  "rep": 3,
+  "record_us": 96,
+  "returned_us": 1768,
+  "total_us": 2134,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 2,
+  "rep": 4,
+  "record_us": 16,
+  "returned_us": 92,
+  "total_us": 120,
+  "writes": 196,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 19,
+  "rep": 4,
+  "record_us": 74,
+  "returned_us": 189,
+  "total_us": 410,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 32,
+  "rep": 4,
+  "record_us": 93,
+  "returned_us": 1581,
+  "total_us": 1870,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 2,
+  "rep": 5,
+  "record_us": 10,
+  "returned_us": 48,
+  "total_us": 85,
+  "writes": 196,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 19,
+  "rep": 5,
+  "record_us": 72,
+  "returned_us": 123,
+  "total_us": 277,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 32,
+  "rep": 5,
+  "record_us": 75,
+  "returned_us": 1996,
+  "total_us": 2323,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 2,
+  "rep": 6,
+  "record_us": 10,
+  "returned_us": 58,
+  "total_us": 95,
+  "writes": 196,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 19,
+  "rep": 6,
+  "record_us": 63,
+  "returned_us": 178,
+  "total_us": 417,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 32,
+  "rep": 6,
+  "record_us": 112,
+  "returned_us": 1668,
+  "total_us": 1931,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 2,
+  "rep": 7,
+  "record_us": 8,
+  "returned_us": 55,
+  "total_us": 76,
+  "writes": 196,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 19,
+  "rep": 7,
+  "record_us": 77,
+  "returned_us": 138,
+  "total_us": 322,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 32,
+  "rep": 7,
+  "record_us": 77,
+  "returned_us": 1614,
+  "total_us": 1943,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 2,
+  "rep": 8,
+  "record_us": 11,
+  "returned_us": 57,
+  "total_us": 91,
+  "writes": 196,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 19,
+  "rep": 8,
+  "record_us": 61,
+  "returned_us": 228,
+  "total_us": 389,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 32,
+  "rep": 8,
+  "record_us": 78,
+  "returned_us": 1556,
+  "total_us": 1863,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 2,
+  "rep": 9,
+  "record_us": 20,
+  "returned_us": 95,
+  "total_us": 134,
+  "writes": 196,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 19,
+  "rep": 9,
+  "record_us": 70,
+  "returned_us": 219,
+  "total_us": 368,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 32,
+  "rep": 9,
+  "record_us": 82,
+  "returned_us": 2329,
+  "total_us": 2651,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 2,
+  "rep": 10,
+  "record_us": 12,
+  "returned_us": 58,
+  "total_us": 90,
+  "writes": 196,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 19,
+  "rep": 10,
+  "record_us": 77,
+  "returned_us": 184,
+  "total_us": 343,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 32,
+  "rep": 10,
+  "record_us": 95,
+  "returned_us": 1841,
+  "total_us": 2209,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 2,
+  "rep": 11,
+  "record_us": 12,
+  "returned_us": 62,
+  "total_us": 103,
+  "writes": 196,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 19,
+  "rep": 11,
+  "record_us": 69,
+  "returned_us": 188,
+  "total_us": 360,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 32,
+  "rep": 11,
+  "record_us": 86,
+  "returned_us": 1628,
+  "total_us": 1945,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 2
+ },
+ {
+  "n": 2,
+  "rep": 0,
+  "record_us": 70,
+  "returned_us": 4465,
+  "total_us": 4590,
+  "writes": 196,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 19,
+  "rep": 0,
+  "record_us": 320,
+  "returned_us": 1937,
+  "total_us": 2235,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 32,
+  "rep": 0,
+  "record_us": 184,
+  "returned_us": 2254,
+  "total_us": 2854,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 2,
+  "rep": 1,
+  "record_us": 25,
+  "returned_us": 146,
+  "total_us": 182,
+  "writes": 196,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 19,
+  "rep": 1,
+  "record_us": 104,
+  "returned_us": 287,
+  "total_us": 606,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 32,
+  "rep": 1,
+  "record_us": 107,
+  "returned_us": 1970,
+  "total_us": 2368,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 2,
+  "rep": 2,
+  "record_us": 16,
+  "returned_us": 151,
+  "total_us": 183,
+  "writes": 196,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 19,
+  "rep": 2,
+  "record_us": 81,
+  "returned_us": 255,
+  "total_us": 606,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 32,
+  "rep": 2,
+  "record_us": 117,
+  "returned_us": 2266,
+  "total_us": 2590,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 2,
+  "rep": 3,
+  "record_us": 13,
+  "returned_us": 78,
+  "total_us": 108,
+  "writes": 196,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 19,
+  "rep": 3,
+  "record_us": 81,
+  "returned_us": 192,
+  "total_us": 481,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 32,
+  "rep": 3,
+  "record_us": 112,
+  "returned_us": 2004,
+  "total_us": 2457,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 2,
+  "rep": 4,
+  "record_us": 35,
+  "returned_us": 106,
+  "total_us": 144,
+  "writes": 196,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 19,
+  "rep": 4,
+  "record_us": 129,
+  "returned_us": 223,
+  "total_us": 448,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 32,
+  "rep": 4,
+  "record_us": 101,
+  "returned_us": 1617,
+  "total_us": 2022,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 2,
+  "rep": 5,
+  "record_us": 18,
+  "returned_us": 86,
+  "total_us": 121,
+  "writes": 196,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 19,
+  "rep": 5,
+  "record_us": 72,
+  "returned_us": 179,
+  "total_us": 408,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 32,
+  "rep": 5,
+  "record_us": 105,
+  "returned_us": 2357,
+  "total_us": 2782,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 2,
+  "rep": 6,
+  "record_us": 20,
+  "returned_us": 115,
+  "total_us": 175,
+  "writes": 196,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 19,
+  "rep": 6,
+  "record_us": 79,
+  "returned_us": 1169,
+  "total_us": 1457,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 32,
+  "rep": 6,
+  "record_us": 130,
+  "returned_us": 2854,
+  "total_us": 3276,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 2,
+  "rep": 7,
+  "record_us": 18,
+  "returned_us": 130,
+  "total_us": 165,
+  "writes": 196,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 19,
+  "rep": 7,
+  "record_us": 75,
+  "returned_us": 221,
+  "total_us": 483,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 32,
+  "rep": 7,
+  "record_us": 110,
+  "returned_us": 3565,
+  "total_us": 4045,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 2,
+  "rep": 8,
+  "record_us": 21,
+  "returned_us": 148,
+  "total_us": 188,
+  "writes": 196,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 19,
+  "rep": 8,
+  "record_us": 76,
+  "returned_us": 235,
+  "total_us": 553,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 32,
+  "rep": 8,
+  "record_us": 110,
+  "returned_us": 3012,
+  "total_us": 3721,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 2,
+  "rep": 9,
+  "record_us": 20,
+  "returned_us": 124,
+  "total_us": 162,
+  "writes": 196,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 19,
+  "rep": 9,
+  "record_us": 88,
+  "returned_us": 306,
+  "total_us": 627,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 32,
+  "rep": 9,
+  "record_us": 146,
+  "returned_us": 3548,
+  "total_us": 4051,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 2,
+  "rep": 10,
+  "record_us": 19,
+  "returned_us": 98,
+  "total_us": 135,
+  "writes": 196,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 19,
+  "rep": 10,
+  "record_us": 78,
+  "returned_us": 201,
+  "total_us": 467,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 32,
+  "rep": 10,
+  "record_us": 106,
+  "returned_us": 6070,
+  "total_us": 6469,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 2,
+  "rep": 11,
+  "record_us": 19,
+  "returned_us": 101,
+  "total_us": 130,
+  "writes": 196,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 19,
+  "rep": 11,
+  "record_us": 73,
+  "returned_us": 184,
+  "total_us": 439,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 32,
+  "rep": 11,
+  "record_us": 108,
+  "returned_us": 5456,
+  "total_us": 6121,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 2
+ },
+ {
+  "n": 2,
+  "rep": 0,
+  "record_us": 71,
+  "returned_us": 4062,
+  "total_us": 4189,
+  "writes": 196,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 19,
+  "rep": 0,
+  "record_us": 321,
+  "returned_us": 2416,
+  "total_us": 2673,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 32,
+  "rep": 0,
+  "record_us": 212,
+  "returned_us": 2030,
+  "total_us": 2532,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 2,
+  "rep": 1,
+  "record_us": 24,
+  "returned_us": 124,
+  "total_us": 162,
+  "writes": 196,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 19,
+  "rep": 1,
+  "record_us": 114,
+  "returned_us": 258,
+  "total_us": 545,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 32,
+  "rep": 1,
+  "record_us": 154,
+  "returned_us": 1986,
+  "total_us": 2421,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 2,
+  "rep": 2,
+  "record_us": 19,
+  "returned_us": 91,
+  "total_us": 131,
+  "writes": 196,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 19,
+  "rep": 2,
+  "record_us": 80,
+  "returned_us": 284,
+  "total_us": 565,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 32,
+  "rep": 2,
+  "record_us": 110,
+  "returned_us": 2026,
+  "total_us": 2504,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 2,
+  "rep": 3,
+  "record_us": 34,
+  "returned_us": 102,
+  "total_us": 139,
+  "writes": 196,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 19,
+  "rep": 3,
+  "record_us": 80,
+  "returned_us": 230,
+  "total_us": 447,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 32,
+  "rep": 3,
+  "record_us": 107,
+  "returned_us": 2043,
+  "total_us": 2450,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 2,
+  "rep": 4,
+  "record_us": 19,
+  "returned_us": 115,
+  "total_us": 154,
+  "writes": 196,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 19,
+  "rep": 4,
+  "record_us": 78,
+  "returned_us": 218,
+  "total_us": 478,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 32,
+  "rep": 4,
+  "record_us": 101,
+  "returned_us": 1884,
+  "total_us": 2429,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 2,
+  "rep": 5,
+  "record_us": 21,
+  "returned_us": 102,
+  "total_us": 149,
+  "writes": 196,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 19,
+  "rep": 5,
+  "record_us": 78,
+  "returned_us": 208,
+  "total_us": 495,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 32,
+  "rep": 5,
+  "record_us": 105,
+  "returned_us": 2041,
+  "total_us": 2447,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 2,
+  "rep": 6,
+  "record_us": 18,
+  "returned_us": 94,
+  "total_us": 121,
+  "writes": 196,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 19,
+  "rep": 6,
+  "record_us": 73,
+  "returned_us": 208,
+  "total_us": 450,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 32,
+  "rep": 6,
+  "record_us": 101,
+  "returned_us": 2080,
+  "total_us": 2517,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 2,
+  "rep": 7,
+  "record_us": 20,
+  "returned_us": 119,
+  "total_us": 157,
+  "writes": 196,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 19,
+  "rep": 7,
+  "record_us": 79,
+  "returned_us": 320,
+  "total_us": 618,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 32,
+  "rep": 7,
+  "record_us": 112,
+  "returned_us": 2160,
+  "total_us": 2584,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 2,
+  "rep": 8,
+  "record_us": 23,
+  "returned_us": 101,
+  "total_us": 141,
+  "writes": 196,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 19,
+  "rep": 8,
+  "record_us": 80,
+  "returned_us": 223,
+  "total_us": 484,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 32,
+  "rep": 8,
+  "record_us": 100,
+  "returned_us": 2274,
+  "total_us": 2673,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 2,
+  "rep": 9,
+  "record_us": 17,
+  "returned_us": 84,
+  "total_us": 139,
+  "writes": 196,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 19,
+  "rep": 9,
+  "record_us": 73,
+  "returned_us": 171,
+  "total_us": 452,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 32,
+  "rep": 9,
+  "record_us": 109,
+  "returned_us": 2110,
+  "total_us": 2524,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 2,
+  "rep": 10,
+  "record_us": 19,
+  "returned_us": 115,
+  "total_us": 148,
+  "writes": 196,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 19,
+  "rep": 10,
+  "record_us": 75,
+  "returned_us": 740,
+  "total_us": 996,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 32,
+  "rep": 10,
+  "record_us": 122,
+  "returned_us": 1999,
+  "total_us": 2460,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 2,
+  "rep": 11,
+  "record_us": 22,
+  "returned_us": 112,
+  "total_us": 151,
+  "writes": 196,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 19,
+  "rep": 11,
+  "record_us": 76,
+  "returned_us": 184,
+  "total_us": 472,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 32,
+  "rep": 11,
+  "record_us": 110,
+  "returned_us": 2156,
+  "total_us": 2625,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 3
+ },
+ {
+  "n": 2,
+  "rep": 0,
+  "record_us": 68,
+  "returned_us": 4797,
+  "total_us": 5042,
+  "writes": 196,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 19,
+  "rep": 0,
+  "record_us": 245,
+  "returned_us": 4863,
+  "total_us": 5277,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 32,
+  "rep": 0,
+  "record_us": 208,
+  "returned_us": 2592,
+  "total_us": 3093,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 2,
+  "rep": 1,
+  "record_us": 24,
+  "returned_us": 165,
+  "total_us": 206,
+  "writes": 196,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 19,
+  "rep": 1,
+  "record_us": 122,
+  "returned_us": 291,
+  "total_us": 561,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 32,
+  "rep": 1,
+  "record_us": 193,
+  "returned_us": 3477,
+  "total_us": 3839,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 2,
+  "rep": 2,
+  "record_us": 21,
+  "returned_us": 93,
+  "total_us": 151,
+  "writes": 196,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 19,
+  "rep": 2,
+  "record_us": 80,
+  "returned_us": 234,
+  "total_us": 528,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 32,
+  "rep": 2,
+  "record_us": 109,
+  "returned_us": 2070,
+  "total_us": 2563,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 2,
+  "rep": 3,
+  "record_us": 45,
+  "returned_us": 160,
+  "total_us": 203,
+  "writes": 196,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 19,
+  "rep": 3,
+  "record_us": 84,
+  "returned_us": 434,
+  "total_us": 717,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 32,
+  "rep": 3,
+  "record_us": 130,
+  "returned_us": 2798,
+  "total_us": 3252,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 2,
+  "rep": 4,
+  "record_us": 20,
+  "returned_us": 106,
+  "total_us": 172,
+  "writes": 196,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 19,
+  "rep": 4,
+  "record_us": 124,
+  "returned_us": 330,
+  "total_us": 642,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 32,
+  "rep": 4,
+  "record_us": 110,
+  "returned_us": 2227,
+  "total_us": 2647,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 2,
+  "rep": 5,
+  "record_us": 24,
+  "returned_us": 92,
+  "total_us": 212,
+  "writes": 196,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 19,
+  "rep": 5,
+  "record_us": 87,
+  "returned_us": 214,
+  "total_us": 543,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 32,
+  "rep": 5,
+  "record_us": 112,
+  "returned_us": 7565,
+  "total_us": 7911,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 2,
+  "rep": 6,
+  "record_us": 26,
+  "returned_us": 119,
+  "total_us": 184,
+  "writes": 196,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 19,
+  "rep": 6,
+  "record_us": 88,
+  "returned_us": 277,
+  "total_us": 591,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 32,
+  "rep": 6,
+  "record_us": 121,
+  "returned_us": 1971,
+  "total_us": 2396,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 2,
+  "rep": 7,
+  "record_us": 20,
+  "returned_us": 94,
+  "total_us": 137,
+  "writes": 196,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 19,
+  "rep": 7,
+  "record_us": 79,
+  "returned_us": 208,
+  "total_us": 466,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 32,
+  "rep": 7,
+  "record_us": 114,
+  "returned_us": 3316,
+  "total_us": 3727,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 2,
+  "rep": 8,
+  "record_us": 31,
+  "returned_us": 173,
+  "total_us": 214,
+  "writes": 196,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 19,
+  "rep": 8,
+  "record_us": 78,
+  "returned_us": 234,
+  "total_us": 461,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 32,
+  "rep": 8,
+  "record_us": 119,
+  "returned_us": 6394,
+  "total_us": 6805,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 2,
+  "rep": 9,
+  "record_us": 22,
+  "returned_us": 181,
+  "total_us": 231,
+  "writes": 196,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 19,
+  "rep": 9,
+  "record_us": 95,
+  "returned_us": 239,
+  "total_us": 544,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 32,
+  "rep": 9,
+  "record_us": 115,
+  "returned_us": 3086,
+  "total_us": 3568,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 2,
+  "rep": 10,
+  "record_us": 21,
+  "returned_us": 108,
+  "total_us": 144,
+  "writes": 196,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 19,
+  "rep": 10,
+  "record_us": 85,
+  "returned_us": 208,
+  "total_us": 468,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 32,
+  "rep": 10,
+  "record_us": 108,
+  "returned_us": 3435,
+  "total_us": 3924,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 2,
+  "rep": 11,
+  "record_us": 22,
+  "returned_us": 96,
+  "total_us": 137,
+  "writes": 196,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 19,
+  "rep": 11,
+  "record_us": 81,
+  "returned_us": 235,
+  "total_us": 482,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 32,
+  "rep": 11,
+  "record_us": 116,
+  "returned_us": 1831,
+  "total_us": 2270,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 3
+ },
+ {
+  "n": 2,
+  "rep": 0,
+  "record_us": 53,
+  "returned_us": 2787,
+  "total_us": 2899,
+  "writes": 196,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 19,
+  "rep": 0,
+  "record_us": 265,
+  "returned_us": 1663,
+  "total_us": 1870,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 32,
+  "rep": 0,
+  "record_us": 230,
+  "returned_us": 2113,
+  "total_us": 2638,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 2,
+  "rep": 1,
+  "record_us": 25,
+  "returned_us": 131,
+  "total_us": 171,
+  "writes": 196,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 19,
+  "rep": 1,
+  "record_us": 126,
+  "returned_us": 241,
+  "total_us": 505,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 32,
+  "rep": 1,
+  "record_us": 139,
+  "returned_us": 1796,
+  "total_us": 2125,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 2,
+  "rep": 2,
+  "record_us": 16,
+  "returned_us": 110,
+  "total_us": 192,
+  "writes": 196,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 19,
+  "rep": 2,
+  "record_us": 86,
+  "returned_us": 232,
+  "total_us": 547,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 32,
+  "rep": 2,
+  "record_us": 131,
+  "returned_us": 2017,
+  "total_us": 2336,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 2,
+  "rep": 3,
+  "record_us": 19,
+  "returned_us": 95,
+  "total_us": 145,
+  "writes": 196,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 19,
+  "rep": 3,
+  "record_us": 81,
+  "returned_us": 290,
+  "total_us": 551,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 32,
+  "rep": 3,
+  "record_us": 107,
+  "returned_us": 5478,
+  "total_us": 5901,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 2,
+  "rep": 4,
+  "record_us": 19,
+  "returned_us": 194,
+  "total_us": 256,
+  "writes": 196,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 19,
+  "rep": 4,
+  "record_us": 83,
+  "returned_us": 241,
+  "total_us": 512,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 32,
+  "rep": 4,
+  "record_us": 117,
+  "returned_us": 2095,
+  "total_us": 2529,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 2,
+  "rep": 5,
+  "record_us": 43,
+  "returned_us": 127,
+  "total_us": 162,
+  "writes": 196,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 19,
+  "rep": 5,
+  "record_us": 90,
+  "returned_us": 188,
+  "total_us": 384,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 32,
+  "rep": 5,
+  "record_us": 98,
+  "returned_us": 1859,
+  "total_us": 2180,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 2,
+  "rep": 6,
+  "record_us": 18,
+  "returned_us": 79,
+  "total_us": 110,
+  "writes": 196,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 19,
+  "rep": 6,
+  "record_us": 76,
+  "returned_us": 144,
+  "total_us": 399,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 32,
+  "rep": 6,
+  "record_us": 95,
+  "returned_us": 1970,
+  "total_us": 2282,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 2,
+  "rep": 7,
+  "record_us": 17,
+  "returned_us": 78,
+  "total_us": 114,
+  "writes": 196,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 19,
+  "rep": 7,
+  "record_us": 78,
+  "returned_us": 171,
+  "total_us": 384,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 32,
+  "rep": 7,
+  "record_us": 105,
+  "returned_us": 2034,
+  "total_us": 2356,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 2,
+  "rep": 8,
+  "record_us": 16,
+  "returned_us": 90,
+  "total_us": 120,
+  "writes": 196,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 19,
+  "rep": 8,
+  "record_us": 71,
+  "returned_us": 180,
+  "total_us": 350,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 32,
+  "rep": 8,
+  "record_us": 92,
+  "returned_us": 1481,
+  "total_us": 1831,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 2,
+  "rep": 9,
+  "record_us": 11,
+  "returned_us": 65,
+  "total_us": 97,
+  "writes": 196,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 19,
+  "rep": 9,
+  "record_us": 69,
+  "returned_us": 166,
+  "total_us": 463,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 32,
+  "rep": 9,
+  "record_us": 105,
+  "returned_us": 1679,
+  "total_us": 1995,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 2,
+  "rep": 10,
+  "record_us": 28,
+  "returned_us": 84,
+  "total_us": 115,
+  "writes": 196,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 19,
+  "rep": 10,
+  "record_us": 51,
+  "returned_us": 162,
+  "total_us": 370,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 32,
+  "rep": 10,
+  "record_us": 128,
+  "returned_us": 1738,
+  "total_us": 2001,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 2,
+  "rep": 11,
+  "record_us": 14,
+  "returned_us": 64,
+  "total_us": 89,
+  "writes": 196,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 19,
+  "rep": 11,
+  "record_us": 87,
+  "returned_us": 167,
+  "total_us": 327,
+  "writes": 1862,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 32,
+  "rep": 11,
+  "record_us": 93,
+  "returned_us": 1433,
+  "total_us": 1702,
+  "writes": 3136,
+  "mode": 1,
+  "pair": 4
+ },
+ {
+  "n": 2,
+  "rep": 0,
+  "record_us": 56,
+  "returned_us": 2847,
+  "total_us": 2929,
+  "writes": 196,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 19,
+  "rep": 0,
+  "record_us": 284,
+  "returned_us": 1522,
+  "total_us": 1747,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 32,
+  "rep": 0,
+  "record_us": 259,
+  "returned_us": 1601,
+  "total_us": 1948,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 2,
+  "rep": 1,
+  "record_us": 18,
+  "returned_us": 83,
+  "total_us": 103,
+  "writes": 196,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 19,
+  "rep": 1,
+  "record_us": 119,
+  "returned_us": 211,
+  "total_us": 417,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 32,
+  "rep": 1,
+  "record_us": 126,
+  "returned_us": 1641,
+  "total_us": 1946,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 2,
+  "rep": 2,
+  "record_us": 16,
+  "returned_us": 79,
+  "total_us": 109,
+  "writes": 196,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 19,
+  "rep": 2,
+  "record_us": 102,
+  "returned_us": 201,
+  "total_us": 425,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 32,
+  "rep": 2,
+  "record_us": 96,
+  "returned_us": 1657,
+  "total_us": 2035,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 2,
+  "rep": 3,
+  "record_us": 15,
+  "returned_us": 75,
+  "total_us": 97,
+  "writes": 196,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 19,
+  "rep": 3,
+  "record_us": 78,
+  "returned_us": 205,
+  "total_us": 394,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 32,
+  "rep": 3,
+  "record_us": 115,
+  "returned_us": 2028,
+  "total_us": 2382,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 2,
+  "rep": 4,
+  "record_us": 16,
+  "returned_us": 66,
+  "total_us": 95,
+  "writes": 196,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 19,
+  "rep": 4,
+  "record_us": 74,
+  "returned_us": 197,
+  "total_us": 416,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 32,
+  "rep": 4,
+  "record_us": 102,
+  "returned_us": 1454,
+  "total_us": 1795,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 2,
+  "rep": 5,
+  "record_us": 21,
+  "returned_us": 91,
+  "total_us": 175,
+  "writes": 196,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 19,
+  "rep": 5,
+  "record_us": 85,
+  "returned_us": 234,
+  "total_us": 443,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 32,
+  "rep": 5,
+  "record_us": 86,
+  "returned_us": 1344,
+  "total_us": 1619,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 2,
+  "rep": 6,
+  "record_us": 13,
+  "returned_us": 56,
+  "total_us": 82,
+  "writes": 196,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 19,
+  "rep": 6,
+  "record_us": 60,
+  "returned_us": 197,
+  "total_us": 383,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 32,
+  "rep": 6,
+  "record_us": 99,
+  "returned_us": 1228,
+  "total_us": 1515,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 2,
+  "rep": 7,
+  "record_us": 12,
+  "returned_us": 51,
+  "total_us": 82,
+  "writes": 196,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 19,
+  "rep": 7,
+  "record_us": 58,
+  "returned_us": 170,
+  "total_us": 410,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 32,
+  "rep": 7,
+  "record_us": 87,
+  "returned_us": 1849,
+  "total_us": 2187,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 2,
+  "rep": 8,
+  "record_us": 18,
+  "returned_us": 100,
+  "total_us": 139,
+  "writes": 196,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 19,
+  "rep": 8,
+  "record_us": 74,
+  "returned_us": 169,
+  "total_us": 363,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 32,
+  "rep": 8,
+  "record_us": 94,
+  "returned_us": 1657,
+  "total_us": 2010,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 2,
+  "rep": 9,
+  "record_us": 15,
+  "returned_us": 75,
+  "total_us": 116,
+  "writes": 196,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 19,
+  "rep": 9,
+  "record_us": 74,
+  "returned_us": 183,
+  "total_us": 420,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 32,
+  "rep": 9,
+  "record_us": 91,
+  "returned_us": 1806,
+  "total_us": 2150,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 2,
+  "rep": 10,
+  "record_us": 13,
+  "returned_us": 63,
+  "total_us": 102,
+  "writes": 196,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 19,
+  "rep": 10,
+  "record_us": 118,
+  "returned_us": 203,
+  "total_us": 411,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 32,
+  "rep": 10,
+  "record_us": 88,
+  "returned_us": 1416,
+  "total_us": 1808,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 2,
+  "rep": 11,
+  "record_us": 14,
+  "returned_us": 69,
+  "total_us": 96,
+  "writes": 196,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 19,
+  "rep": 11,
+  "record_us": 77,
+  "returned_us": 179,
+  "total_us": 394,
+  "writes": 1862,
+  "mode": 0,
+  "pair": 4
+ },
+ {
+  "n": 32,
+  "rep": 11,
+  "record_us": 148,
+  "returned_us": 1697,
+  "total_us": 2030,
+  "writes": 3136,
+  "mode": 0,
+  "pair": 4
+ }
+]

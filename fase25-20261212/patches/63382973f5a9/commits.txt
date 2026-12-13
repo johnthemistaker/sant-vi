@@ -1,0 +1,16 @@
+778bce9cb916323b290b51398d6eb7548261de90 PSO: separate DXIL, foreground demand and ranked retention with per-session cost feedback
+2eb58e2d9cc046f4027cd34a1be35371812943b8 Pacing: reconcile B40 display interval, trace actual event waits and preserve slow transitions
+dd4cddcbf8d1ad1f47a7865e6c4f5f786d447290 Telemetry: drain bounded batches and encode TSV off producers, wait for flush only on exit
+e085515f3c35a3df66e816d4f534c0dd21edcddd Ownership: retire invalidated mirrors on takeover and distinguish a new owner from a mixed read
+9fcafd0f693f8d0b2f3eb6905f17f3209e5c1b00 Trace blocking submission stages and index copy dependencies and flight coverage
+d053266e7558d93dfe3c9d5f4fef71a743d3a0a0 Track streaming allocations by heap and evacuate bounded complete texture blocks
+dd6201529bad5995c8163a2223ed3c1a52b7efe7 Place geometry in live chunks and recycle empty tile heaps across compatible classes
+d9392c2bf04afb75af1a3cfaf4066b11fe4267db Offer bounded first-bind hints from retained thin recordings without a draw wait
+3e97edd8efdb92f288688eb39281f0d1a118382a Add an intermediate private scratch size with staged table and GPU readback coverage
+4f0cbad59877a14b5f2f497a788fc307b8ed02e6 Stop first-bind probes before exceeding the in-world hint shelf
+2618993cc43f4e57a8897cede46d230b77fd54a6 Exercise genuine deferred guest lists with ordered writes and relay completion
+1f8256a1df27738c2c8f72b35d49dde787088b2a Keep numbered mirrors coherent and trace owner takeover without detaching backing
+c40358fe90f8432de4eabcddc216084cc1ab36a2 Throttle only unclaimed bulk jobs, serialize quad translation and trim independently of checkpoints
+cdd2d98f238bec7c9e7e07da72c320ac813d488f Rotate native streaming candidates and prioritize occupancy within each page
+bc97babd168e2e9b2baf57c90ea811d8584a8c8a Replace fabricated backing masks with real sparse span lifecycle and GPU verification
+63382973f5a96e9acad91c9e2114c83e41ebe7fd Test simultaneous quad probes, fallback serialization and live non-origin clock events

@@ -1,0 +1,664 @@
+{
+  "name": "sant-control-02",
+  "start": 1797075372.14892,
+  "world_s": 67.99924802780151,
+  "sample_s": 109.75016593933105,
+  "actions": [
+    "0 ok=True",
+    "1 ok=True",
+    "2 ok=True",
+    "3 ok=True"
+  ],
+  "exit": {
+    "start": "2026-12-12T08:36:12.134920-03:00",
+    "end": "2026-12-12T08:39:05.292758-03:00",
+    "exit": 1,
+    "reason": "close",
+    "free_min": 23438213120,
+    "before": [
+      "fea00170c6f3ca7c12cacdffa8ae911b4934fa88c58781f8c5f6f6b853749ca0",
+      "ba2a5a7cd871f9a03d5c12c190b375501af7eacf5d9568021beb6cf6f83098d9"
+    ],
+    "after": [
+      "fea00170c6f3ca7c12cacdffa8ae911b4934fa88c58781f8c5f6f6b853749ca0",
+      "ba2a5a7cd871f9a03d5c12c190b375501af7eacf5d9568021beb6cf6f83098d9"
+    ]
+  },
+  "errors": [
+    [
+      1234,
+      "2026-12-12T11:39:02.636708Z ERROR larp_gpu::host: present: game window handle is no longer valid; exiting hwnd=HWND(0x6e0614)"
+    ]
+  ],
+  "clock": [
+    "2026-12-12T11:36:18.806550Z  INFO larp_gpu::frame: frame interval: asked by the title interval=33.333ms asked_us=33333 clock_us=33333 profile=30 frame=0",
+    "2026-12-12T11:36:19.315971Z  INFO larp_gpu::frame: frame interval: asked by the title interval=33.333ms asked_us=33333 clock_us=33333 profile=30 frame=1",
+    "2026-12-12T11:36:19.634965Z  INFO larp_gpu::frame: frame interval: asked by the title interval=33.333ms asked_us=33333 clock_us=33333 profile=30 frame=2",
+    "2026-12-12T11:36:21.470370Z  INFO larp_gpu::frame: frame interval: asked by the title interval=33.333ms asked_us=33333 clock_us=33333 profile=30 frame=55",
+    "2026-12-12T11:36:21.504906Z  INFO larp_gpu::frame: frame interval: asked by the title interval=33.333ms asked_us=33333 clock_us=33333 profile=30 frame=56"
+  ],
+  "creates": 0,
+  "complete": true,
+  "world": {
+    "frames": 1981,
+    "seconds": 98.708666,
+    "fps": 20.069159885110796,
+    "p50": 33.629,
+    "p95": 63.917,
+    "p99": 321.999,
+    "worst": 4932.307,
+    "gt100": 48,
+    "gt500": 12,
+    "gt1000": 8,
+    "pso50_s": 28.657085418701172,
+    "pso_longest": 4.583011150360107,
+    "memory": [
+      [
+        6341,
+        7038,
+        1082
+      ],
+      [
+        6628,
+        7038,
+        1233
+      ],
+      [
+        6738,
+        7038,
+        1236
+      ],
+      [
+        6715,
+        7038,
+        1237
+      ],
+      [
+        6715,
+        7038,
+        1238
+      ],
+      [
+        6701,
+        7038,
+        1238
+      ],
+      [
+        6720,
+        7038,
+        1240
+      ],
+      [
+        6724,
+        7038,
+        1240
+      ],
+      [
+        6759,
+        7041,
+        1240
+      ],
+      [
+        6766,
+        7038,
+        1239
+      ]
+    ],
+    "blocks": [
+      [
+        4.2,
+        960,
+        0,
+        0
+      ],
+      [
+        10.6,
+        9813,
+        0,
+        0
+      ],
+      [
+        8.8,
+        8684,
+        0,
+        0
+      ],
+      [
+        5.6,
+        443,
+        0,
+        0
+      ],
+      [
+        8.5,
+        6178,
+        0,
+        0
+      ],
+      [
+        7.7,
+        6173,
+        0,
+        0
+      ],
+      [
+        7.7,
+        6148,
+        0,
+        0
+      ],
+      [
+        7.9,
+        6176,
+        0,
+        0
+      ],
+      [
+        8.0,
+        6264,
+        0,
+        0
+      ],
+      [
+        7.6,
+        6378,
+        0,
+        0
+      ],
+      [
+        9.4,
+        6468,
+        0,
+        0
+      ],
+      [
+        8.5,
+        6979,
+        0,
+        0
+      ],
+      [
+        8.7,
+        4144,
+        0,
+        0
+      ],
+      [
+        7.6,
+        5044,
+        0,
+        0
+      ],
+      [
+        7.6,
+        2631,
+        0,
+        0
+      ],
+      [
+        11.4,
+        7103,
+        0,
+        0
+      ],
+      [
+        13.3,
+        8899,
+        0,
+        0
+      ],
+      [
+        9.8,
+        7752,
+        0,
+        0
+      ]
+    ],
+    "zones": [
+      [
+        1.2,
+        49.613
+      ],
+      [
+        27.55,
+        62.063
+      ],
+      [
+        25.17,
+        61.338
+      ],
+      [
+        9.07,
+        70.899
+      ],
+      [
+        23.11,
+        42.046
+      ],
+      [
+        22.2,
+        11.864
+      ],
+      [
+        22.15,
+        9.567
+      ],
+      [
+        22.34,
+        9.129
+      ],
+      [
+        22.53,
+        8.794
+      ],
+      [
+        22.5,
+        9.228
+      ],
+      [
+        22.8,
+        29.922
+      ],
+      [
+        21.68,
+        55.069
+      ],
+      [
+        20.1,
+        39.875
+      ],
+      [
+        18.84,
+        16.296
+      ],
+      [
+        15.57,
+        15.179
+      ],
+      [
+        21.09,
+        25.857
+      ],
+      [
+        22.99,
+        24.536
+      ],
+      [
+        25.17,
+        28.97
+      ]
+    ],
+    "local_peak": [
+      6766,
+      7038,
+      1239
+    ],
+    "over": 0,
+    "local_median": 6717.5,
+    "shared_peak": 1240,
+    "draws": 6221.0,
+    "prepare": 8.25,
+    "drops": 0,
+    "graphics": 22.27,
+    "notSent": 27.4135,
+    "nlogged": 0,
+    "slow100": 0,
+    "rejected": 0,
+    "psowaits2": 0,
+    "worst_create": [],
+    "samples": 10
+  },
+  "sample": {
+    "frames": 1322,
+    "seconds": 59.322616,
+    "fps": 22.284924184732514,
+    "p50": 33.537,
+    "p95": 61.306,
+    "p99": 293.839,
+    "worst": 2920.918,
+    "gt100": 30,
+    "gt500": 5,
+    "gt1000": 3,
+    "pso50_s": 14.774815559387207,
+    "pso_longest": 3.2696659564971924,
+    "memory": [
+      [
+        6715,
+        7038,
+        1238
+      ],
+      [
+        6701,
+        7038,
+        1238
+      ],
+      [
+        6720,
+        7038,
+        1240
+      ],
+      [
+        6724,
+        7038,
+        1240
+      ],
+      [
+        6759,
+        7041,
+        1240
+      ],
+      [
+        6766,
+        7038,
+        1239
+      ]
+    ],
+    "blocks": [
+      [
+        7.9,
+        6176,
+        0,
+        0
+      ],
+      [
+        8.0,
+        6264,
+        0,
+        0
+      ],
+      [
+        7.6,
+        6378,
+        0,
+        0
+      ],
+      [
+        9.4,
+        6468,
+        0,
+        0
+      ],
+      [
+        8.5,
+        6979,
+        0,
+        0
+      ],
+      [
+        8.7,
+        4144,
+        0,
+        0
+      ],
+      [
+        7.6,
+        5044,
+        0,
+        0
+      ],
+      [
+        7.6,
+        2631,
+        0,
+        0
+      ],
+      [
+        11.4,
+        7103,
+        0,
+        0
+      ],
+      [
+        13.3,
+        8899,
+        0,
+        0
+      ],
+      [
+        9.8,
+        7752,
+        0,
+        0
+      ]
+    ],
+    "zones": [
+      [
+        22.34,
+        9.129
+      ],
+      [
+        22.53,
+        8.794
+      ],
+      [
+        22.5,
+        9.228
+      ],
+      [
+        22.8,
+        29.922
+      ],
+      [
+        21.68,
+        55.069
+      ],
+      [
+        20.1,
+        39.875
+      ],
+      [
+        18.84,
+        16.296
+      ],
+      [
+        15.57,
+        15.179
+      ],
+      [
+        21.09,
+        25.857
+      ],
+      [
+        22.99,
+        24.536
+      ],
+      [
+        25.17,
+        28.97
+      ]
+    ],
+    "local_peak": [
+      6766,
+      7038,
+      1239
+    ],
+    "over": 0,
+    "local_median": 6722.0,
+    "shared_peak": 1240,
+    "draws": 6378,
+    "prepare": 8.5,
+    "drops": 0,
+    "graphics": 22.34,
+    "notSent": 24.536,
+    "nlogged": 0,
+    "slow100": 0,
+    "rejected": 0,
+    "psowaits2": 0,
+    "worst_create": [],
+    "samples": 6
+  },
+  "initial": {
+    "nlogged": 0,
+    "slow100": 0,
+    "rejected": 0,
+    "psowaits2": 0,
+    "worst_create": []
+  },
+  "status": [],
+  "ready": null,
+  "details": [
+    "2026-12-12T11:36:18.453962Z  INFO larp_gpu::host: host device: wave lanes min=32 max=32",
+    "2026-12-12T11:36:18.536235Z  INFO larp_gpu::host: host device: D3D12 device made",
+    "2026-12-12T11:36:18.806550Z  INFO larp_gpu::frame: frame interval: asked by the title interval=33.333ms asked_us=33333 clock_us=33333 profile=30 frame=0",
+    "2026-12-12T11:36:18.852697Z  INFO larp_gpu::host: host device: mesh shaders supported=true",
+    "2026-12-12T11:36:19.315971Z  INFO larp_gpu::frame: frame interval: asked by the title interval=33.333ms asked_us=33333 clock_us=33333 profile=30 frame=1",
+    "2026-12-12T11:36:19.634965Z  INFO larp_gpu::frame: frame interval: asked by the title interval=33.333ms asked_us=33333 clock_us=33333 profile=30 frame=2",
+    "2026-12-12T11:36:19.640573Z  INFO larp_gpu::host: host device: depth bounds test supported=true",
+    "2026-12-12T11:36:21.470370Z  INFO larp_gpu::frame: frame interval: asked by the title interval=33.333ms asked_us=33333 clock_us=33333 profile=30 frame=55",
+    "2026-12-12T11:36:21.504906Z  INFO larp_gpu::frame: frame interval: asked by the title interval=33.333ms asked_us=33333 clock_us=33333 profile=30 frame=56",
+    "2026-12-12T11:36:22.826401Z  INFO larp_gpu::sparse: tiled resources on the host device: ray tracing's structure memory and positions' pool are reserved buffers, mapped where they are used; the buffers of streamed geometry too from tier 2 tier=4",
+    "2026-12-12T11:36:23.472799Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=134152192 largest_free=134152192",
+    "2026-12-12T11:36:24.968540Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=129957888 largest_free=129957888",
+    "2026-12-12T11:36:25.972622Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=129957888 largest_free=129957888",
+    "2026-12-12T11:36:26.972642Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=129957888 largest_free=129957888",
+    "2026-12-12T11:36:28.005917Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=129957888 largest_free=129957888",
+    "2026-12-12T11:36:29.039234Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=129957888 largest_free=129957888",
+    "2026-12-12T11:36:30.072501Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=129957888 largest_free=129957888",
+    "2026-12-12T11:36:31.072540Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 1233: alias pool, shared 569, texture objects 175, fed graphics heap 174, streamed textures 122 (kept mip textures 0), bind scratch, tables 16, geometry pieces 4, title memory copies 1, ray tracing 0; free in the layer's heaps there 169 (of it in the streamed textures' heaps 45); in the PC's memory 348: upload, staging 128, diagnostics 78, read-backs 14, ray tracing 0; free in the layer's heaps there 128; the system's count: the card's own memory in use 1624 of a budget of 7123, the PC's shared with the card in use 403 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 390; the title's write-combined heap: 1103 of 3840 handed out, its largest allocation 229, committed for it 1112 (at most 1155), 0 pages committed for an access outside an allocation, 0 commits refused, 16.5 commits (0.016 ms) and 0.0 decommits (0.001 ms) a frame; the card's budget: target 6677 of a budget of 7123, the use under it by 5053; by class: cache 169, placeable 18, the title's streaming 126, required 1310 (what no pool names is with the required); the streamed textures' heaps: 10 blocks (168 MB pooled), 0 MB in heaps of one texture; since the last line: 0 of 61 looks over the target, 0 kept textures dropped for it (0 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 469 streamed textures placed 186 on 4 KiB, 9 MB less than at 64 KiB",
+    "2026-12-12T11:36:31.072585Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=129957888 largest_free=129957888",
+    "2026-12-12T11:36:32.105782Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=129957888 largest_free=129957888",
+    "2026-12-12T11:36:33.105893Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=129957888 largest_free=129957888",
+    "2026-12-12T11:36:34.139244Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=129957888 largest_free=129957888",
+    "2026-12-12T11:36:35.139254Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=129957888 largest_free=129957888",
+    "2026-12-12T11:36:36.172473Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=129957888 largest_free=129957888",
+    "2026-12-12T11:36:37.172497Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=129957888 largest_free=129957888",
+    "2026-12-12T11:36:38.172697Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=129957888 largest_free=129957888",
+    "2026-12-12T11:36:39.205767Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=129957888 largest_free=129957888",
+    "2026-12-12T11:36:40.238996Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=129957888 largest_free=129957888",
+    "2026-12-12T11:36:41.239780Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 1301: alias pool, shared 569, texture objects 243, fed graphics heap 174, streamed textures 122 (kept mip textures 0), bind scratch, tables 16, geometry pieces 4, title memory copies 1, ray tracing 0; free in the layer's heaps there 169 (of it in the streamed textures' heaps 45); in the PC's memory 348: upload, staging 128, diagnostics 78, read-backs 14, ray tracing 0; free in the layer's heaps there 128; the system's count: the card's own memory in use 1691 of a budget of 7123, the PC's shared with the card in use 403 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 390; the title's write-combined heap: 1103 of 3840 handed out, its largest allocation 229, committed for it 1112 (at most 1155), 0 pages committed for an access outside an allocation, 0 commits refused, 0.0 commits (0.000 ms) and 0.0 decommits (0.000 ms) a frame; the card's budget: target 6677 of a budget of 7123, the use under it by 4985; by class: cache 169, placeable 18, the title's streaming 126, required 1377 (what no pool names is with the required); the streamed textures' heaps: 10 blocks (168 MB pooled), 0 MB in heaps of one texture; since the last line: 0 of 12 looks over the target, 0 kept textures dropped for it (0 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 0 streamed textures placed 0 on 4 KiB, 0 MB less than at 64 KiB",
+    "2026-12-12T11:36:41.239840Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=129957888 largest_free=129957888",
+    "2026-12-12T11:36:42.272446Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=129957888 largest_free=129957888",
+    "2026-12-12T11:36:43.305570Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=129957888 largest_free=129957888",
+    "2026-12-12T11:36:44.305588Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=129957888 largest_free=129957888",
+    "2026-12-12T11:36:45.338894Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=129957888 largest_free=129957888",
+    "2026-12-12T11:36:46.338945Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=129957888 largest_free=129957888",
+    "2026-12-12T11:36:47.372216Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=129957888 largest_free=129957888",
+    "2026-12-12T11:36:48.405527Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=129957888 largest_free=129957888",
+    "2026-12-12T11:36:49.438847Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=129957888 largest_free=129957888",
+    "2026-12-12T11:36:50.438844Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=129957888 largest_free=129957888",
+    "2026-12-12T11:36:51.472133Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 1333: alias pool, shared 569, texture objects 243, fed graphics heap 174, streamed textures 159 (kept mip textures 0), title memory copies 17, bind scratch, tables 16, geometry pieces 4, ray tracing 0; free in the layer's heaps there 148 (of it in the streamed textures' heaps 24); in the PC's memory 348: upload, staging 128, diagnostics 78, read-backs 14, ray tracing 0; free in the layer's heaps there 128; the system's count: the card's own memory in use 1724 of a budget of 7123, the PC's shared with the card in use 403 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 390; the title's write-combined heap: 1111 of 3840 handed out, its largest allocation 229, committed for it 1120 (at most 1155), 0 pages committed for an access outside an allocation, 0 commits refused, 0.6 commits (0.001 ms) and 0.0 decommits (0.000 ms) a frame; the card's budget: target 6677 of a budget of 7123, the use under it by 4953; by class: cache 148, placeable 34, the title's streaming 163, required 1378 (what no pool names is with the required); the streamed textures' heaps: 11 blocks (184 MB pooled), 0 MB in heaps of one texture; since the last line: 0 of 15 looks over the target, 0 kept textures dropped for it (0 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 71 streamed textures placed 60 on 4 KiB, 3 MB less than at 64 KiB",
+    "2026-12-12T11:36:51.472188Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=129957888 largest_free=129957888",
+    "2026-12-12T11:36:52.505450Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=129957888 largest_free=129957888",
+    "2026-12-12T11:36:53.505595Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=129957888 largest_free=129957888",
+    "2026-12-12T11:36:54.538808Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=129957888 largest_free=129957888",
+    "2026-12-12T11:36:55.572088Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=129957888 largest_free=129957888",
+    "2026-12-12T11:36:56.596079Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=129957888 largest_free=129957888",
+    "2026-12-12T11:36:57.605960Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=125763584 largest_free=125763584",
+    "2026-12-12T11:36:58.638739Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=125763584 largest_free=125763584",
+    "2026-12-12T11:36:59.672035Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=125763584 largest_free=125763584",
+    "2026-12-12T11:37:00.672103Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=125763584 largest_free=125763584",
+    "2026-12-12T11:37:01.672209Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 1405: alias pool, shared 569, texture objects 243, streamed textures 205 (kept mip textures 0), fed graphics heap 174, title memory copies 17, bind scratch, tables 16, geometry pieces 8, ray tracing 0; free in the layer's heaps there 170 (of it in the streamed textures' heaps 50); in the PC's memory 348: upload, staging 128, diagnostics 78, read-backs 14, ray tracing 0; free in the layer's heaps there 128; the system's count: the card's own memory in use 1796 of a budget of 7123, the PC's shared with the card in use 403 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 390; the title's write-combined heap: 1111 of 3840 handed out, its largest allocation 229, committed for it 1121 (at most 1155), 0 pages committed for an access outside an allocation, 0 commits refused, 0.7 commits (0.001 ms) and 0.0 decommits (0.000 ms) a frame; the card's budget: target 6677 of a budget of 7123, the use under it by 4881; by class: cache 170, placeable 34, the title's streaming 213, required 1378 (what no pool names is with the required); the streamed textures' heaps: 19 blocks (256 MB pooled), 0 MB in heaps of one texture; since the last line: 0 of 25 looks over the target, 0 kept textures dropped for it (0 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 15160 streamed textures placed 15152 on 4 KiB, 885 MB less than at 64 KiB",
+    "2026-12-12T11:37:01.672255Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=125763584 largest_free=125763584",
+    "2026-12-12T11:37:02.705425Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=125763584 largest_free=125763584",
+    "2026-12-12T11:37:03.705455Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=125763584 largest_free=125763584",
+    "2026-12-12T11:37:04.738690Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=125763584 largest_free=125763584",
+    "2026-12-12T11:37:05.738697Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=125763584 largest_free=125763584",
+    "2026-12-12T11:37:06.739399Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=121569280 largest_free=121569280",
+    "2026-12-12T11:37:07.772184Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=121569280 largest_free=121569280",
+    "2026-12-12T11:37:08.805444Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=121569280 largest_free=121569280",
+    "2026-12-12T11:37:09.838542Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=121569280 largest_free=121569280",
+    "2026-12-12T11:37:10.839015Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=134217728 heap_free=92209152 largest_free=92209152",
+    "2026-12-12T11:37:11.841198Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 1609: alias pool, shared 569, streamed textures 301 (kept mip textures 0), texture objects 216, geometry pieces 180, fed graphics heap 174, title memory copies 24, bind scratch, tables 16, ray tracing 0; free in the layer's heaps there 126 (of it in the streamed textures' heaps 50); in the PC's memory 604: upload, staging 176, diagnostics 78, read-backs 14, ray tracing 0; free in the layer's heaps there 336; the system's count: the card's own memory in use 2001 of a budget of 7123, the PC's shared with the card in use 660 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 391; the title's write-combined heap: 1136 of 3840 handed out, its largest allocation 229, committed for it 1148 (at most 1155), 0 pages committed for an access outside an allocation, 0 commits refused, 2.2 commits (0.003 ms) and 0.1 decommits (0.000 ms) a frame; the card's budget: target 6677 of a budget of 7123, the use under it by 4676; by class: cache 126, placeable 41, the title's streaming 480, required 1351 (what no pool names is with the required); the streamed textures' heaps: 26 blocks (352 MB pooled), 0 MB in heaps of one texture; since the last line: 0 of 149 looks over the target, 0 kept textures dropped for it (0 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 4800 streamed textures placed 4676 on 4 KiB, 247 MB less than at 64 KiB",
+    "2026-12-12T11:37:11.841242Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=268435456 heap_free=79626240 largest_free=75497472",
+    "2026-12-12T11:37:12.845771Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=536870912 heap_free=4128768 largest_free=4128768",
+    "2026-12-12T11:37:13.876627Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=939524096 heap_free=117374976 largest_free=113246208",
+    "2026-12-12T11:37:14.906374Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=939524096 heap_free=117374976 largest_free=113246208",
+    "2026-12-12T11:37:15.939268Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=939524096 heap_free=117374976 largest_free=113246208",
+    "2026-12-12T11:37:16.946292Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=1073741824 heap_free=104792064 largest_free=100663296",
+    "2026-12-12T11:37:17.975679Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=1073741824 heap_free=29294592 largest_free=25165824",
+    "2026-12-12T11:37:19.006837Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=0 pool_peak=0 held=0 refused=0 heap_bytes=1342177280 heap_free=46071808 largest_free=41943040",
+    "2026-12-12T11:37:20.014284Z  INFO larp_gpu::dlss: DLSS: feature made render=1280x720 output=1920x1080 perf_quality=2 preset=\"K\" flags=0x4b ray_reconstruction=false",
+    "2026-12-12T11:37:22.521857Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 5624: streamed textures 1327 (kept mip textures 277), geometry pieces 1228, texture objects 1072, title memory copies 737, alias pool, shared 569, ray tracing 197, fed graphics heap 174, bind scratch, tables 60, sharpening 16; free in the layer's heaps there 240 (of it in the streamed textures' heaps 128); in the PC's memory 865: upload, staging 432, diagnostics 82, read-backs 15, ray tracing 1, bind scratch, tables 0; free in the layer's heaps there 332; the system's count: the card's own memory in use 6341 of a budget of 7038, the PC's shared with the card in use 1082 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 716; the title's write-combined heap: 1146 of 3840 handed out, its largest allocation 229, committed for it 1159 (at most 1159), 0 pages committed for an access outside an allocation, 0 commits refused, 4.4 commits (0.010 ms) and 0.3 decommits (0.003 ms) a frame; the card's budget: target 6598 of a budget of 7038, the use under it by 257; by class: cache 517, placeable 797, the title's streaming 2277, required 2747 (what no pool names is with the required); the streamed textures' heaps: 117 blocks (1456 MB pooled), 0 MB in heaps of one texture; since the last line: 0 of 240 looks over the target, 6326 kept textures dropped for it (335 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 38414 streamed textures placed 36552 on 4 KiB, 1859 MB less than at 64 KiB",
+    "2026-12-12T11:37:22.521943Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=990 indexed=193 triangles=2100388 expanded=75634820 payload=55196124 pool_live=55266064 pool_peak=55266064 held=55574528 refused=0 heap_bytes=1610612736 heap_free=116916224 largest_free=19398656",
+    "2026-12-12T11:37:24.191879Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=768 indexed=143 triangles=2285280 expanded=82284652 payload=65821580 pool_live=120109408 pool_peak=130184352 held=131072000 refused=0 heap_bytes=1879048192 heap_free=196542464 largest_free=126156800",
+    "2026-12-12T11:37:25.203729Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=131 indexed=3 triangles=118378 expanded=4266228 payload=4182556 pool_live=119588736 pool_peak=130184352 held=125829120 refused=0 heap_bytes=1879048192 heap_free=214695936 largest_free=126156800",
+    "2026-12-12T11:37:30.947089Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=136 indexed=6 triangles=118657 expanded=4275760 payload=4027432 pool_live=120258768 pool_peak=130184352 held=125829120 refused=0 heap_bytes=1879048192 heap_free=205783040 largest_free=126156800",
+    "2026-12-12T11:37:31.963377Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=124 indexed=6 triangles=172079 expanded=6199960 payload=5417552 pool_live=120793152 pool_peak=130184352 held=126877696 refused=0 heap_bytes=1879048192 heap_free=188612608 largest_free=126156800",
+    "2026-12-12T11:37:32.994876Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 5877: geometry pieces 1240, streamed textures 1076 (kept mip textures 0), texture objects 1072, title memory copies 735, alias pool, shared 569, ray tracing 357, fed graphics heap 174, bind scratch, tables 113, sharpening 16; free in the layer's heaps there 521 (of it in the streamed textures' heaps 347); in the PC's memory 1055: upload, staging 400, diagnostics 117, read-backs 23, bind scratch, tables 22, ray tracing 1; free in the layer's heaps there 490; the system's count: the card's own memory in use 6628 of a budget of 7038, the PC's shared with the card in use 1233 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 751; the title's write-combined heap: 1146 of 3840 handed out, its largest allocation 229, committed for it 1159 (at most 1159), 0 pages committed for an access outside an allocation, 0 commits refused, 2.5 commits (0.018 ms) and 2.2 decommits (0.030 ms) a frame; the card's budget: target 6598 of a budget of 7038, the use over it by 29; by class: cache 521, placeable 849, the title's streaming 2316, required 2941 (what no pool names is with the required); the streamed textures' heaps: 115 blocks (1424 MB pooled), 0 MB in heaps of one texture; since the last line: 90 of 96 looks over the target, 4492 kept textures dropped for it (872 MB), 16 textures placed in a heap made past it, 0 given a heap of their own; of 1922 streamed textures placed 1343 on 4 KiB, 63 MB less than at 64 KiB",
+    "2026-12-12T11:37:32.994977Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=84 indexed=7 triangles=156987 expanded=5656412 payload=5402428 pool_live=120828960 pool_peak=130184352 held=127926272 refused=0 heap_bytes=1879048192 heap_free=181993472 largest_free=126156800",
+    "2026-12-12T11:37:34.005306Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=125 indexed=6 triangles=168450 expanded=6069884 payload=5832664 pool_live=119422416 pool_peak=130184352 held=127926272 refused=0 heap_bytes=1879048192 heap_free=184221696 largest_free=126156800",
+    "2026-12-12T11:37:35.231405Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=96 indexed=3 triangles=127034 expanded=4577720 payload=4482060 pool_live=118754432 pool_peak=130184352 held=127926272 refused=0 heap_bytes=1879048192 heap_free=182190080 largest_free=126156800",
+    "2026-12-12T11:37:36.239924Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=117 indexed=4 triangles=189349 expanded=6822008 payload=6483088 pool_live=116430768 pool_peak=130184352 held=127926272 refused=0 heap_bytes=1879048192 heap_free=186843136 largest_free=126156800",
+    "2026-12-12T11:37:37.256578Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=92 indexed=2 triangles=148560 expanded=5353528 payload=5332344 pool_live=115444304 pool_peak=130184352 held=126877696 refused=0 heap_bytes=1879048192 heap_free=187695104 largest_free=126156800",
+    "2026-12-12T11:37:38.783018Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=326 indexed=59 triangles=525362 expanded=18919328 payload=13648600 pool_live=128864944 pool_peak=130184352 held=132120576 refused=0 heap_bytes=1879048192 heap_free=158203904 largest_free=126156800",
+    "2026-12-12T11:37:40.149437Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=128864944 pool_peak=130184352 held=132120576 refused=0 heap_bytes=1879048192 heap_free=175112192 largest_free=126156800",
+    "2026-12-12T11:37:41.173652Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=0 indexed=0 triangles=0 expanded=0 payload=0 pool_live=128864944 pool_peak=130184352 held=132120576 refused=0 heap_bytes=1879048192 heap_free=175112192 largest_free=126156800",
+    "2026-12-12T11:37:45.731488Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 5950: geometry pieces 1192, streamed textures 1096 (kept mip textures 0), texture objects 1073, title memory copies 731, alias pool, shared 569, ray tracing 463, fed graphics heap 174, bind scratch, tables 136, sharpening 16; free in the layer's heaps there 496 (of it in the streamed textures' heaps 391); in the PC's memory 1073: upload, staging 352, diagnostics 118, bind scratch, tables 33, read-backs 29, ray tracing 2; free in the layer's heaps there 537; the system's count: the card's own memory in use 6738 of a budget of 7038, the PC's shared with the card in use 1236 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 788; the title's write-combined heap: 1146 of 3840 handed out, its largest allocation 229, committed for it 1159 (at most 1159), 0 pages committed for an access outside an allocation, 0 commits refused, 3.9 commits (0.035 ms) and 2.4 decommits (0.023 ms) a frame; the card's budget: target 6598 of a budget of 7038, the use over it by 130; by class: cache 496, placeable 867, the title's streaming 2288, required 3077 (what no pool names is with the required); the streamed textures' heaps: 119 blocks (1488 MB pooled), 0 MB in heaps of one texture; since the last line: 152 of 152 looks over the target, 10045 kept textures dropped for it (518 MB), 5 textures placed in a heap made past it, 0 given a heap of their own; of 7350 streamed textures placed 6418 on 4 KiB, 315 MB less than at 64 KiB",
+    "2026-12-12T11:37:45.731545Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=1048 indexed=201 triangles=1865463 expanded=67176700 payload=48486140 pool_live=160547424 pool_peak=160547424 held=161480704 refused=0 heap_bytes=1879048192 heap_free=109903872 largest_free=26083328",
+    "2026-12-12T11:37:47.074347Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=1156 indexed=166 triangles=2937679 expanded=105779044 payload=79469948 pool_live=108058928 pool_peak=160547424 held=161480704 refused=0 heap_bytes=1879048192 heap_free=111214592 largest_free=35520512",
+    "2026-12-12T11:37:48.142412Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=627 indexed=139 triangles=2222774 expanded=80036748 payload=48096044 pool_live=106271168 pool_peak=160547424 held=141557760 refused=0 heap_bytes=1879048192 heap_free=155058176 largest_free=35520512",
+    "2026-12-12T11:37:49.486584Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=760 indexed=215 triangles=2588151 expanded=93193272 payload=55614344 pool_live=104118976 pool_peak=160547424 held=139460608 refused=0 heap_bytes=1879048192 heap_free=160366592 largest_free=35520512",
+    "2026-12-12T11:37:50.522701Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=987 indexed=290 triangles=3121715 expanded=112406696 payload=68172300 pool_live=98570256 pool_peak=160547424 held=139460608 refused=0 heap_bytes=1879048192 heap_free=171835392 largest_free=35520512",
+    "2026-12-12T11:37:51.523635Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=988 indexed=292 triangles=3122787 expanded=112445296 payload=68193484 pool_live=98509024 pool_peak=160547424 held=138412032 refused=0 heap_bytes=1879048192 heap_free=206176256 largest_free=35520512",
+    "2026-12-12T11:37:52.538945Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=992 indexed=290 triangles=3122406 expanded=112431656 payload=68197260 pool_live=98544832 pool_peak=160547424 held=135266304 refused=0 heap_bytes=1879048192 heap_free=209125376 largest_free=35520512",
+    "2026-12-12T11:37:53.546183Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=1027 indexed=304 triangles=3231919 expanded=116374968 payload=70580416 pool_live=98549392 pool_peak=160547424 held=135266304 refused=0 heap_bytes=1879048192 heap_free=208797696 largest_free=35520512",
+    "2026-12-12T11:37:54.554475Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=1023 indexed=302 triangles=3230464 expanded=116322540 payload=70545404 pool_live=98543920 pool_peak=160547424 held=135266304 refused=0 heap_bytes=1879048192 heap_free=207159296 largest_free=35520512",
+    "2026-12-12T11:37:55.649954Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=788 indexed=232 triangles=2478068 expanded=89230304 payload=54130436 pool_live=98615264 pool_peak=160547424 held=135266304 refused=0 heap_bytes=1879048192 heap_free=206766080 largest_free=35520512",
+    "2026-12-12T11:37:56.663500Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 5926: geometry pieces 1160, texture objects 1076, streamed textures 1011 (kept mip textures 0), title memory copies 728, alias pool, shared 569, ray tracing 397, fed graphics heap 174, bind scratch, tables 150, sharpening 16; free in the layer's heaps there 641 (of it in the streamed textures' heaps 444); in the PC's memory 1089: upload, staging 352, diagnostics 118, read-backs 39, bind scratch, tables 39, ray tracing 2; free in the layer's heaps there 536; the system's count: the card's own memory in use 6715 of a budget of 7038, the PC's shared with the card in use 1237 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 789; the title's write-combined heap: 1146 of 3840 handed out, its largest allocation 229, committed for it 1159 (at most 1159), 0 pages committed for an access outside an allocation, 0 commits refused, 2.6 commits (0.032 ms) and 2.2 decommits (0.022 ms) a frame; the card's budget: target 6598 of a budget of 7038, the use over it by 116; by class: cache 641, placeable 878, the title's streaming 2171, required 3024 (what no pool names is with the required); the streamed textures' heaps: 117 blocks (1456 MB pooled), 0 MB in heaps of one texture; since the last line: 238 of 238 looks over the target, 6046 kept textures dropped for it (425 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 2893 streamed textures placed 2145 on 4 KiB, 95 MB less than at 64 KiB",
+    "2026-12-12T11:37:56.663558Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=1048 indexed=302 triangles=3253233 expanded=117142660 payload=71365524 pool_live=98649696 pool_peak=160547424 held=135266304 refused=0 heap_bytes=1879048192 heap_free=206241792 largest_free=35520512",
+    "2026-12-12T11:37:57.671756Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=1021 indexed=294 triangles=3151478 expanded=113478692 payload=69209464 pool_live=98591952 pool_peak=160547424 held=135266304 refused=0 heap_bytes=1879048192 heap_free=207355904 largest_free=35520512",
+    "2026-12-12T11:37:58.673269Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=984 indexed=283 triangles=3045770 expanded=109672356 payload=66918872 pool_live=98647616 pool_peak=160547424 held=135266304 refused=0 heap_bytes=1879048192 heap_free=207486976 largest_free=35520512",
+    "2026-12-12T11:37:59.673973Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=1050 indexed=300 triangles=3257220 expanded=117286200 payload=71526480 pool_live=98647616 pool_peak=160547424 held=135266304 refused=0 heap_bytes=1879048192 heap_free=207486976 largest_free=35520512",
+    "2026-12-12T11:38:00.706026Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=1090 indexed=315 triangles=3369657 expanded=121334872 payload=74001164 pool_live=98699712 pool_peak=160547424 held=135266304 refused=0 heap_bytes=1879048192 heap_free=207618048 largest_free=35520512",
+    "2026-12-12T11:38:01.724122Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=1031 indexed=303 triangles=3238402 expanded=116608440 payload=70817472 pool_live=98668656 pool_peak=160547424 held=135266304 refused=0 heap_bytes=1879048192 heap_free=207552512 largest_free=35520512",
+    "2026-12-12T11:38:02.743582Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=1064 indexed=317 triangles=3364482 expanded=121148252 payload=73544824 pool_live=98509472 pool_peak=160547424 held=135266304 refused=0 heap_bytes=1879048192 heap_free=206307328 largest_free=35520512",
+    "2026-12-12T11:38:03.749153Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=1040 indexed=320 triangles=3613876 expanded=130127736 payload=79978256 pool_live=98450128 pool_peak=160547424 held=135266304 refused=0 heap_bytes=1879048192 heap_free=204603392 largest_free=35520512",
+    "2026-12-12T11:38:04.750092Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=1006 indexed=309 triangles=3412166 expanded=122865000 payload=75391060 pool_live=99684816 pool_peak=160547424 held=135266304 refused=0 heap_bytes=1879048192 heap_free=203620352 largest_free=35520512",
+    "2026-12-12T11:38:05.775240Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=1024 indexed=308 triangles=3373446 expanded=121471112 payload=73986932 pool_live=98503744 pool_peak=160547424 held=135266304 refused=0 heap_bytes=1879048192 heap_free=203358208 largest_free=35520512",
+    "2026-12-12T11:38:06.776953Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 5925: geometry pieces 1160, texture objects 1075, streamed textures 1004 (kept mip textures 0), title memory copies 728, alias pool, shared 569, ray tracing 399, fed graphics heap 174, bind scratch, tables 151, sharpening 16; free in the layer's heaps there 645 (of it in the streamed textures' heaps 451); in the PC's memory 1097: upload, staging 363, diagnostics 119, read-backs 46, bind scratch, tables 40, ray tracing 2; free in the layer's heaps there 524; the system's count: the card's own memory in use 6715 of a budget of 7038, the PC's shared with the card in use 1238 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 790; the title's write-combined heap: 1146 of 3840 handed out, its largest allocation 229, committed for it 1159 (at most 1159), 0 pages committed for an access outside an allocation, 0 commits refused, 2.1 commits (0.028 ms) and 2.1 decommits (0.024 ms) a frame; the card's budget: target 6598 of a budget of 7038, the use over it by 117; by class: cache 645, placeable 879, the title's streaming 2164, required 3026 (what no pool names is with the required); the streamed textures' heaps: 117 blocks (1456 MB pooled), 0 MB in heaps of one texture; since the last line: 250 of 250 looks over the target, 1054 kept textures dropped for it (255 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 1045 streamed textures placed 497 on 4 KiB, 20 MB less than at 64 KiB",
+    "2026-12-12T11:38:06.777027Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=1053 indexed=306 triangles=3272902 expanded=117851220 payload=71659144 pool_live=98496640 pool_peak=160547424 held=135266304 refused=0 heap_bytes=1879048192 heap_free=203554816 largest_free=35520512",
+    "2026-12-12T11:38:07.782550Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=1007 indexed=282 triangles=3148228 expanded=113361948 payload=68577020 pool_live=97847824 pool_peak=160547424 held=135266304 refused=0 heap_bytes=1879048192 heap_free=204472320 largest_free=35520512",
+    "2026-12-12T11:38:08.805202Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=1015 indexed=263 triangles=3098405 expanded=111568352 payload=68639844 pool_live=98328528 pool_peak=160547424 held=135266304 refused=0 heap_bytes=1879048192 heap_free=204865536 largest_free=35520512",
+    "2026-12-12T11:38:09.806085Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=1072 indexed=284 triangles=3279166 expanded=118077032 payload=72152812 pool_live=97707456 pool_peak=160547424 held=135266304 refused=0 heap_bytes=1879048192 heap_free=204734464 largest_free=35520512",
+    "2026-12-12T11:38:10.812862Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=1010 indexed=279 triangles=3456725 expanded=124468956 payload=76282948 pool_live=98398496 pool_peak=160547424 held=135266304 refused=0 heap_bytes=1879048192 heap_free=202964992 largest_free=35520512",
+    "2026-12-12T11:38:11.838981Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=1070 indexed=291 triangles=3482569 expanded=125400264 payload=76718912 pool_live=97719792 pool_peak=160547424 held=135266304 refused=0 heap_bytes=1879048192 heap_free=205389824 largest_free=35520512",
+    "2026-12-12T11:38:12.841083Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=972 indexed=263 triangles=3051204 expanded=109868220 payload=66947276 pool_live=97719792 pool_peak=160547424 held=135266304 refused=0 heap_bytes=1879048192 heap_free=207028224 largest_free=35520512",
+    "2026-12-12T11:38:13.852839Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=964 indexed=274 triangles=3126164 expanded=112567032 payload=68149240 pool_live=97672192 pool_peak=160547424 held=135266304 refused=0 heap_bytes=1879048192 heap_free=208207872 largest_free=35520512",
+    "2026-12-12T11:38:14.869945Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=985 indexed=274 triangles=3143687 expanded=113198244 payload=68780452 pool_live=97733264 pool_peak=160547424 held=135266304 refused=0 heap_bytes=1879048192 heap_free=219480064 largest_free=35520512",
+    "2026-12-12T11:38:15.873086Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=990 indexed=264 triangles=3094029 expanded=111410512 payload=68182388 pool_live=98925360 pool_peak=160547424 held=135266304 refused=0 heap_bytes=1879048192 heap_free=218234880 largest_free=35520512",
+    "2026-12-12T11:38:16.874153Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 5909: geometry pieces 1148, texture objects 1075, streamed textures 1002 (kept mip textures 0), title memory copies 727, alias pool, shared 569, ray tracing 399, fed graphics heap 174, bind scratch, tables 152, sharpening 16; free in the layer's heaps there 643 (of it in the streamed textures' heaps 437); in the PC's memory 1103: upload, staging 363, diagnostics 119, read-backs 51, bind scratch, tables 40, ray tracing 2; free in the layer's heaps there 524; the system's count: the card's own memory in use 6701 of a budget of 7038, the PC's shared with the card in use 1238 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 791; the title's write-combined heap: 1146 of 3840 handed out, its largest allocation 229, committed for it 1159 (at most 1159), 0 pages committed for an access outside an allocation, 0 commits refused, 2.2 commits (0.029 ms) and 2.1 decommits (0.021 ms) a frame; the card's budget: target 6598 of a budget of 7038, the use over it by 102; by class: cache 643, placeable 880, the title's streaming 2150, required 3027 (what no pool names is with the required); the streamed textures' heaps: 116 blocks (1440 MB pooled), 0 MB in heaps of one texture; since the last line: 216 of 216 looks over the target, 1139 kept textures dropped for it (195 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 1243 streamed textures placed 816 on 4 KiB, 36 MB less than at 64 KiB",
+    "2026-12-12T11:38:16.874231Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=1033 indexed=271 triangles=3179804 expanded=114499332 payload=70100836 pool_live=98682080 pool_peak=160547424 held=135266304 refused=0 heap_bytes=1879048192 heap_free=216465408 largest_free=35520512",
+    "2026-12-12T11:38:17.914466Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=1086 indexed=305 triangles=3420833 expanded=123176952 payload=74094084 pool_live=97817216 pool_peak=160547424 held=135266304 refused=0 heap_bytes=1879048192 heap_free=216924160 largest_free=35520512",
+    "2026-12-12T11:38:18.941158Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=1038 indexed=291 triangles=3302832 expanded=118927872 payload=71514056 pool_live=97818592 pool_peak=160547424 held=135266304 refused=0 heap_bytes=1879048192 heap_free=218300416 largest_free=35520512",
+    "2026-12-12T11:38:19.951139Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=997 indexed=284 triangles=3199122 expanded=115193556 payload=69395252 pool_live=98137744 pool_peak=160547424 held=135266304 refused=0 heap_bytes=1879048192 heap_free=220594176 largest_free=35520512",
+    "2026-12-12T11:38:23.473112Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=349 indexed=106 triangles=1270927 expanded=45762680 payload=27506636 pool_live=99950688 pool_peak=160547424 held=135266304 refused=0 heap_bytes=1879048192 heap_free=214106112 largest_free=35520512",
+    "2026-12-12T11:38:24.612618Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=227 indexed=72 triangles=967810 expanded=34847952 payload=21358228 pool_live=105715776 pool_peak=160547424 held=138412032 refused=0 heap_bytes=1879048192 heap_free=198115328 largest_free=35520512",
+    "2026-12-12T11:38:25.639592Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=927 indexed=317 triangles=3684749 expanded=132677228 payload=80093048 pool_live=100039312 pool_peak=160547424 held=138412032 refused=0 heap_bytes=1879048192 heap_free=200802304 largest_free=35520512",
+    "2026-12-12T11:38:28.500057Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 5915: geometry pieces 1148, texture objects 1079, streamed textures 1038 (kept mip textures 2), title memory copies 729, alias pool, shared 569, ray tracing 417, fed graphics heap 174, bind scratch, tables 152, sharpening 16; free in the layer's heaps there 590 (of it in the streamed textures' heaps 401); in the PC's memory 1104: upload, staging 363, diagnostics 119, read-backs 53, bind scratch, tables 40, ray tracing 2; free in the layer's heaps there 525; the system's count: the card's own memory in use 6720 of a budget of 7038, the PC's shared with the card in use 1240 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 805; the title's write-combined heap: 1146 of 3840 handed out, its largest allocation 229, committed for it 1159 (at most 1159), 0 pages committed for an access outside an allocation, 0 commits refused, 2.5 commits (0.052 ms) and 2.2 decommits (0.022 ms) a frame; the card's budget: target 6598 of a budget of 7038, the use over it by 122; by class: cache 593, placeable 881, the title's streaming 2183, required 3062 (what no pool names is with the required); the streamed textures' heaps: 116 blocks (1440 MB pooled), 0 MB in heaps of one texture; since the last line: 141 of 141 looks over the target, 2431 kept textures dropped for it (224 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 2798 streamed textures placed 2291 on 4 KiB, 104 MB less than at 64 KiB",
+    "2026-12-12T11:38:28.500128Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=752 indexed=246 triangles=2969803 expanded=106933940 payload=64477284 pool_live=101529088 pool_peak=160547424 held=136314880 refused=0 heap_bytes=1879048192 heap_free=197394432 largest_free=35520512",
+    "2026-12-12T11:38:29.511846Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=952 indexed=326 triangles=4105449 expanded=147823396 payload=88028412 pool_live=100161248 pool_peak=160547424 held=136314880 refused=0 heap_bytes=1879048192 heap_free=212795392 largest_free=35520512",
+    "2026-12-12T11:38:30.530648Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=884 indexed=298 triangles=3695077 expanded=133047972 payload=81162880 pool_live=100752688 pool_peak=160547424 held=136314880 refused=0 heap_bytes=1879048192 heap_free=211943424 largest_free=35520512",
+    "2026-12-12T11:38:31.531934Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=919 indexed=315 triangles=3859056 expanded=138952480 payload=86305276 pool_live=101888592 pool_peak=160547424 held=136314880 refused=0 heap_bytes=1879048192 heap_free=209518592 largest_free=35520512",
+    "2026-12-12T11:38:33.421570Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=827 indexed=257 triangles=3063052 expanded=110291700 payload=66820564 pool_live=100152080 pool_peak=160547424 held=136314880 refused=0 heap_bytes=1879048192 heap_free=211681280 largest_free=35520512",
+    "2026-12-12T11:38:34.541867Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=648 indexed=204 triangles=2245944 expanded=80870380 payload=48822408 pool_live=100592656 pool_peak=160547424 held=136314880 refused=0 heap_bytes=1879048192 heap_free=214827008 largest_free=35520512",
+    "2026-12-12T11:38:35.572035Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=746 indexed=240 triangles=2800680 expanded=100843164 payload=60700664 pool_live=103749584 pool_peak=160547424 held=139460608 refused=0 heap_bytes=1879048192 heap_free=202178560 largest_free=35520512",
+    "2026-12-12T11:38:36.587539Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=879 indexed=285 triangles=3178941 expanded=114464568 payload=69563888 pool_live=101099680 pool_peak=160547424 held=139460608 refused=0 heap_bytes=1879048192 heap_free=205979648 largest_free=35520512",
+    "2026-12-12T11:38:37.605000Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=1058 indexed=334 triangles=3926901 expanded=141395640 payload=87002344 pool_live=101073920 pool_peak=160547424 held=138412032 refused=0 heap_bytes=1879048192 heap_free=209977344 largest_free=35520512",
+    "2026-12-12T11:38:38.617171Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 5914: geometry pieces 1148, texture objects 1079, streamed textures 1007 (kept mip textures 0), title memory copies 728, alias pool, shared 569, ray tracing 403, fed graphics heap 174, bind scratch, tables 152, sharpening 16; free in the layer's heaps there 634 (of it in the streamed textures' heaps 432); in the PC's memory 1107: upload, staging 363, diagnostics 120, read-backs 54, bind scratch, tables 40, ray tracing 2; free in the layer's heaps there 525; the system's count: the card's own memory in use 6724 of a budget of 7038, the PC's shared with the card in use 1240 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 810; the title's write-combined heap: 1146 of 3840 handed out, its largest allocation 229, committed for it 1159 (at most 1159), 0 pages committed for an access outside an allocation, 0 commits refused, 2.5 commits (0.077 ms) and 2.1 decommits (0.027 ms) a frame; the card's budget: target 6598 of a budget of 7038, the use over it by 125; by class: cache 634, placeable 881, the title's streaming 2155, required 3053 (what no pool names is with the required); the streamed textures' heaps: 116 blocks (1440 MB pooled), 0 MB in heaps of one texture; since the last line: 206 of 206 looks over the target, 3296 kept textures dropped for it (358 MB), 0 textures placed in a heap made past it, 0 given a heap of their own; of 3560 streamed textures placed 2975 on 4 KiB, 137 MB less than at 64 KiB",
+    "2026-12-12T11:38:38.617238Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=892 indexed=274 triangles=3081599 expanded=110959052 payload=67289228 pool_live=100846912 pool_peak=160547424 held=137363456 refused=0 heap_bytes=1879048192 heap_free=211681280 largest_free=35520512",
+    "2026-12-12T11:38:39.642946Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=1018 indexed=324 triangles=3570337 expanded=128556756 payload=77379572 pool_live=100858560 pool_peak=160547424 held=137363456 refused=0 heap_bytes=1879048192 heap_free=210108416 largest_free=35520512",
+    "2026-12-12T11:38:40.672072Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=922 indexed=318 triangles=3534777 expanded=127274400 payload=75686400 pool_live=103209440 pool_peak=160547424 held=139460608 refused=0 heap_bytes=1879048192 heap_free=201064448 largest_free=35520512",
+    "2026-12-12T11:38:41.705059Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=907 indexed=312 triangles=3286005 expanded=118318216 payload=69176712 pool_live=103195456 pool_peak=160547424 held=139460608 refused=0 heap_bytes=1879048192 heap_free=201392128 largest_free=35520512",
+    "2026-12-12T11:38:42.705178Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=894 indexed=300 triangles=3213018 expanded=115690396 payload=68150956 pool_live=103234912 pool_peak=160547424 held=137363456 refused=0 heap_bytes=1879048192 heap_free=212074496 largest_free=35520512",
+    "2026-12-12T11:38:43.705359Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=869 indexed=294 triangles=3188259 expanded=114798572 payload=67276508 pool_live=103249184 pool_peak=160547424 held=137363456 refused=0 heap_bytes=1879048192 heap_free=211746816 largest_free=35520512",
+    "2026-12-12T11:38:45.428180Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=740 indexed=240 triangles=2752580 expanded=99111040 payload=58049736 pool_live=102896608 pool_peak=160547424 held=137363456 refused=0 heap_bytes=1879048192 heap_free=210239488 largest_free=35520512",
+    "2026-12-12T11:38:46.489304Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=718 indexed=216 triangles=2419506 expanded=87119312 payload=51854948 pool_live=98643648 pool_peak=160547424 held=137363456 refused=0 heap_bytes=1879048192 heap_free=211681280 largest_free=35520512",
+    "2026-12-12T11:38:47.508564Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=598 indexed=186 triangles=2044721 expanded=73624660 payload=43817868 pool_live=98320656 pool_peak=160547424 held=136314880 refused=0 heap_bytes=1879048192 heap_free=213319680 largest_free=35520512",
+    "2026-12-12T11:38:48.511735Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=907 indexed=264 triangles=3055713 expanded=110027808 payload=66185084 pool_live=98684656 pool_peak=160547424 held=135266304 refused=0 heap_bytes=1879048192 heap_free=216924160 largest_free=35520512",
+    "2026-12-12T11:38:49.519519Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 5948: streamed textures 1180 (kept mip textures 4), geometry pieces 1148, texture objects 1080, title memory copies 745, alias pool, shared 569, ray tracing 397, fed graphics heap 174, bind scratch, tables 152, sharpening 16; free in the layer's heaps there 483 (of it in the streamed textures' heaps 275); in the PC's memory 1109: upload, staging 363, diagnostics 120, read-backs 56, bind scratch, tables 40, ray tracing 2; free in the layer's heaps there 525; the system's count: the card's own memory in use 6759 of a budget of 7041, the PC's shared with the card in use 1240 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 811; the title's write-combined heap: 1146 of 3840 handed out, its largest allocation 229, committed for it 1159 (at most 1159), 0 pages committed for an access outside an allocation, 0 commits refused, 2.7 commits (0.066 ms) and 2.1 decommits (0.022 ms) a frame; the card's budget: target 6601 of a budget of 7041, the use over it by 158; by class: cache 487, placeable 898, the title's streaming 2324, required 3050 (what no pool names is with the required); the streamed textures' heaps: 117 blocks (1456 MB pooled), 0 MB in heaps of one texture; since the last line: 224 of 224 looks over the target, 4640 kept textures dropped for it (499 MB), 1 textures placed in a heap made past it, 0 given a heap of their own; of 4755 streamed textures placed 3518 on 4 KiB, 151 MB less than at 64 KiB",
+    "2026-12-12T11:38:49.519602Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=835 indexed=244 triangles=2802124 expanded=100897536 payload=61035340 pool_live=98649936 pool_peak=160547424 held=135266304 refused=0 heap_bytes=1879048192 heap_free=217317376 largest_free=35520512",
+    "2026-12-12T11:38:50.521579Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=828 indexed=279 triangles=3068988 expanded=110506856 payload=67535104 pool_live=100973136 pool_peak=160547424 held=138412032 refused=0 heap_bytes=1879048192 heap_free=201850880 largest_free=35520512",
+    "2026-12-12T11:38:51.547145Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=943 indexed=314 triangles=3823930 expanded=137690968 payload=85354464 pool_live=102782400 pool_peak=160547424 held=138412032 refused=0 heap_bytes=1879048192 heap_free=201916416 largest_free=35520512",
+    "2026-12-12T11:38:52.582858Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=890 indexed=252 triangles=3263510 expanded=117511188 payload=72229572 pool_live=101313136 pool_peak=160547424 held=137363456 refused=0 heap_bytes=1879048192 heap_free=208928768 largest_free=35520512",
+    "2026-12-12T11:38:53.607065Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=359 indexed=109 triangles=1338427 expanded=48193060 payload=29231712 pool_live=101214352 pool_peak=160547424 held=136314880 refused=0 heap_bytes=1879048192 heap_free=211877888 largest_free=35520512",
+    "2026-12-12T11:38:54.861656Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=836 indexed=234 triangles=2741082 expanded=98700780 payload=60431664 pool_live=101631392 pool_peak=160547424 held=136314880 refused=0 heap_bytes=1879048192 heap_free=210370560 largest_free=35520512",
+    "2026-12-12T11:38:55.882533Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=627 indexed=230 triangles=2588247 expanded=93193320 payload=57325696 pool_live=107266592 pool_peak=160547424 held=139460608 refused=0 heap_bytes=1879048192 heap_free=201457664 largest_free=35520512",
+    "2026-12-12T11:38:56.885646Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=632 indexed=226 triangles=2494801 expanded=89830384 payload=54106152 pool_live=109188528 pool_peak=160547424 held=139460608 refused=0 heap_bytes=1879048192 heap_free=199098368 largest_free=35520512",
+    "2026-12-12T11:38:57.931622Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=719 indexed=256 triangles=2858945 expanded=102941740 payload=61748936 pool_live=112646512 pool_peak=160547424 held=142606336 refused=0 heap_bytes=1879048192 heap_free=193855488 largest_free=35520512",
+    "2026-12-12T11:38:58.939411Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=550 indexed=198 triangles=2172273 expanded=78215832 payload=47149060 pool_live=116022208 pool_peak=160547424 held=142606336 refused=0 heap_bytes=1879048192 heap_free=192610304 largest_free=35520512",
+    "2026-12-12T11:38:59.968758Z  INFO larp_gpu::hostmem: the layer's memory on the host device, MB: on the card 5947: streamed textures 1160 (kept mip textures 7), geometry pieces 1148, texture objects 1078, title memory copies 746, alias pool, shared 569, ray tracing 423, fed graphics heap 174, bind scratch, tables 152, sharpening 16; free in the layer's heaps there 477 (of it in the streamed textures' heaps 295); in the PC's memory 1107: upload, staging 379, diagnostics 119, read-backs 56, bind scratch, tables 40, ray tracing 2; free in the layer's heaps there 508; the system's count: the card's own memory in use 6766 of a budget of 7038, the PC's shared with the card in use 1239 of 15444; on the card and in no pool (the runtime's and the driver's, DLSS's, the swap chain, pipelines, descriptor heaps): 818; the title's write-combined heap: 1146 of 3840 handed out, its largest allocation 229, committed for it 1159 (at most 1159), 0 pages committed for an access outside an allocation, 0 commits refused, 3.1 commits (0.032 ms) and 2.2 decommits (0.020 ms) a frame; the card's budget: target 6598 of a budget of 7038, the use over it by 167; by class: cache 485, placeable 898, the title's streaming 2300, required 3081 (what no pool names is with the required); the streamed textures' heaps: 117 blocks (1456 MB pooled), 0 MB in heaps of one texture; since the last line: 206 of 206 looks over the target, 4573 kept textures dropped for it (619 MB), 1 textures placed in a heap made past it, 0 given a heap of their own; of 8275 streamed textures placed 7213 on 4 KiB, 338 MB less than at 64 KiB",
+    "2026-12-12T11:38:59.968841Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=398 indexed=146 triangles=1565284 expanded=56360844 payload=33501868 pool_live=115349808 pool_peak=160547424 held=144703488 refused=0 heap_bytes=1879048192 heap_free=191037440 largest_free=35520512",
+    "2026-12-12T11:39:01.231436Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=557 indexed=208 triangles=2385271 expanded=85885240 payload=51600496 pool_live=121377056 pool_peak=160547424 held=145752064 refused=0 heap_bytes=1879048192 heap_free=190119936 largest_free=35520512",
+    "2026-12-12T11:39:02.356150Z  INFO larp_gpu::rt: Sant-VI RT positions and DEFAULT heap bytes enabled=true copies=291 indexed=75 triangles=868447 expanded=31270768 payload=20521404 pool_live=127729904 pool_peak=160547424 held=146800640 refused=0 heap_bytes=1879048192 heap_free=180551680 largest_free=35520512"
+  ]
+}

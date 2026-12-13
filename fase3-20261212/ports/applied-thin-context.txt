@@ -1,0 +1,9 @@
+diff a/crates/larp-gpu/src/list/thin.rs b/crates/larp-gpu/src/list/thin.rs	(rejected hunks)
+@@ -766,6 +768,7 @@ pub(crate) fn submitted_as(this: This) -> This {
+ /// and lets the submitting thread steal & translate any queued recording in
+ /// the batch before ever sleeping on a condvar.
+ pub(crate) fn submitted(lists: &[This]) -> Vec<This> {
++    let _timing = crate::timeline::span("thin",lists.len() as u64,0);
+     let mut out = Vec::with_capacity(lists.len());
+     let mut slots: Vec<Option<Arc<Recording>>> = Vec::with_capacity(lists.len());
+     let mut pending: Vec<Arc<Recording>> = Vec::new();

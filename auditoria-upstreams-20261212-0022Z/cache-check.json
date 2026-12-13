@@ -1,0 +1,15 @@
+{
+  "total": 3529,
+  "bytes": 383325982,
+  "invalid": [],
+  "unique_payloads": 3529,
+  "hdr": [
+    [
+      "bc1b592843ac4a478a37e0ed60f26108",
+      3529
+    ]
+  ],
+  "delta": 370,
+  "prior_changed": 0,
+  "metadata_sha256": "59a84566388897637a99a3c1bdf952ddd67ce82a1a8b650085dcece3048cb825"
+}

@@ -1,0 +1,146 @@
+{
+  "captured_utc": "2026-12-13T11:20:42.342861+00:00",
+  "caveat": "seed32 created-pipelines.bin, drawn-pipelines.txt and quad-pipelines.txt were read read-only from C:/Sant-VI-dev/manual-5c6e86d/partida/cache/pipelines (a live installation on C:). Exact SHA-256 and mtime are recorded here and drawn/quad text inputs are snapshotted into 02-pso-r2/data/ for frozen reproducibility. fase32-20261212/offline-plan and auditoria-32-20261212 are frozen archives on S:.",
+  "live_c_inputs": {
+    "created-pipelines.bin": {
+      "path": "C:/Sant-VI-dev/manual-5c6e86d/partida/cache/pipelines/created-pipelines.bin",
+      "origin_class": "live_c_readonly",
+      "size_bytes": 54681217,
+      "mtime_utc": "2026-12-12T20:56:08.881317+00:00",
+      "sha256": "8e808e7e7dd23e254052387a8c94f7ffd1f6f406e72c833c295c46bd82a39227",
+      "note": "source of catalog_seed_88588.tsv (88,588 records)"
+    },
+    "created-shaders.bin": {
+      "path": "C:/Sant-VI-dev/manual-5c6e86d/partida/cache/pipelines/created-shaders.bin",
+      "origin_class": "live_c_readonly",
+      "size_bytes": 197255076,
+      "mtime_utc": "2026-12-12T20:56:08.877304+00:00",
+      "sha256": "af94a109dbfc652f4c4a129059054f29bc1f913d280ad02f248bafc0ec83658d",
+      "note": "source of 19,060 shader containers for seed32"
+    },
+    "drawn-pipelines.txt": {
+      "path": "C:/Sant-VI-dev/manual-5c6e86d/partida/cache/pipelines/drawn-pipelines.txt",
+      "origin_class": "live_c_readonly",
+      "size_bytes": 111903,
+      "mtime_utc": "2026-12-12T20:57:29.937944+00:00",
+      "sha256": "1715a1f43b43bc81385235ebc9a672417e9857ff0d7dad641e40079479caba41",
+      "note": "snapshotted to data/seed32-drawn-pipelines.txt"
+    },
+    "quad-pipelines.txt": {
+      "path": "C:/Sant-VI-dev/manual-5c6e86d/partida/cache/pipelines/quad-pipelines.txt",
+      "origin_class": "live_c_readonly",
+      "size_bytes": 14388,
+      "mtime_utc": "2026-12-12T20:55:28.026304+00:00",
+      "sha256": "efec6e563b033c659edd563f0afc1382431db43459ba63d8aa954ed0b62f6297",
+      "note": "snapshotted to data/seed32-quad-pipelines.txt"
+    }
+  },
+  "frozen_snapshots_in_r2": {
+    "seed32-drawn-pipelines.txt": {
+      "path": "S:/Sant-VI-dev/engenharia/02-pso-r2/data/seed32-drawn-pipelines.txt",
+      "origin_class": "r2_snapshot",
+      "size_bytes": 111903,
+      "mtime_utc": "2026-12-12T20:57:29.937944+00:00",
+      "sha256": "1715a1f43b43bc81385235ebc9a672417e9857ff0d7dad641e40079479caba41",
+      "note": ""
+    },
+    "seed32-quad-pipelines.txt": {
+      "path": "S:/Sant-VI-dev/engenharia/02-pso-r2/data/seed32-quad-pipelines.txt",
+      "origin_class": "r2_snapshot",
+      "size_bytes": 14388,
+      "mtime_utc": "2026-12-12T20:55:28.026304+00:00",
+      "sha256": "efec6e563b033c659edd563f0afc1382431db43459ba63d8aa954ed0b62f6297",
+      "note": ""
+    },
+    "catalog_seed_88588.tsv": {
+      "path": "S:/Sant-VI-dev/engenharia/02-pso-r2/data/catalog_seed_88588.tsv",
+      "origin_class": "r2_snapshot",
+      "size_bytes": 17506833,
+      "mtime_utc": "2026-12-13T10:04:42.637200+00:00",
+      "sha256": "920944cce0a5b528e463d15097d6b2347514b5c32810b72387f98129553dc87c",
+      "note": "copied from 02-pso/data/catalog_seed_88588.tsv"
+    },
+    "catalog_31.tsv": {
+      "path": "S:/Sant-VI-dev/engenharia/02-pso-r2/data/catalog_31.tsv",
+      "origin_class": "r2_snapshot",
+      "size_bytes": 17505076,
+      "mtime_utc": "2026-12-13T10:04:47.446877+00:00",
+      "sha256": "b51ee442fc9d81b80f13ca5501e0bed11de08516004c3f702f60cb5ca6985945",
+      "note": "copied from 02-pso/data/catalog_31.tsv"
+    }
+  },
+  "frozen_archives_s": {
+    "offline-plan/created-pipelines.bin": {
+      "path": "S:/Sant-VI-dev/fase32-20261212/offline-plan/created-pipelines.bin",
+      "origin_class": "frozen_archive_s",
+      "size_bytes": 54675814,
+      "mtime_utc": "2026-12-12T17:14:47.212862+00:00",
+      "sha256": "7c096982e5478b87b8d1c389a8c7652cceb5f650823ae898134b64973474d132",
+      "note": ""
+    },
+    "offline-plan/resident.s3": {
+      "path": "S:/Sant-VI-dev/fase32-20261212/offline-plan/resident.s3",
+      "origin_class": "frozen_archive_s",
+      "size_bytes": 137481,
+      "mtime_utc": "2026-12-12T18:58:30.584894+00:00",
+      "sha256": "453470afe322002ccd965cedf6b7790facfa58688ada591c1076ec6814b78e42",
+      "note": ""
+    },
+    "offline-plan/drawn-pipelines.txt": {
+      "path": "S:/Sant-VI-dev/fase32-20261212/offline-plan/drawn-pipelines.txt",
+      "origin_class": "frozen_archive_s",
+      "size_bytes": 107066,
+      "mtime_utc": "2026-12-12T19:37:10.691088+00:00",
+      "sha256": "c2392f4f8de5033859b7e5bdbb898e0c93cd5a2b7d141bd608c416e5e151209a",
+      "note": ""
+    },
+    "offline-plan/quad-pipelines.txt": {
+      "path": "S:/Sant-VI-dev/fase32-20261212/offline-plan/quad-pipelines.txt",
+      "origin_class": "frozen_archive_s",
+      "size_bytes": 13838,
+      "mtime_utc": "2026-12-12T19:37:10.691590+00:00",
+      "sha256": "8184904f3c3b4e1c926185beca629c7ee74f07830f4793aba07633a59c691639",
+      "note": ""
+    },
+    "auditoria-32/resident.s3": {
+      "path": "S:/Sant-VI-dev/engenharia/auditoria-32-20261212/resident.s3",
+      "origin_class": "frozen_archive_s",
+      "size_bytes": 137481,
+      "mtime_utc": "2026-12-12T23:40:58.599441+00:00",
+      "sha256": "453470afe322002ccd965cedf6b7790facfa58688ada591c1076ec6814b78e42",
+      "note": ""
+    },
+    "auditoria-32/slow-psos.csv": {
+      "path": "S:/Sant-VI-dev/engenharia/auditoria-32-20261212/slow-psos.csv",
+      "origin_class": "frozen_archive_s",
+      "size_bytes": 9416,
+      "mtime_utc": "2026-12-12T23:40:59.289002+00:00",
+      "sha256": "14af3709e2c4f7bd1c2ad588ee97e418bec0bc268dcc1a15f12710291ee4292f",
+      "note": ""
+    },
+    "auditoria-32/parsed.json": {
+      "path": "S:/Sant-VI-dev/engenharia/auditoria-32-20261212/parsed.json",
+      "origin_class": "frozen_archive_s",
+      "size_bytes": 15360882,
+      "mtime_utc": "2026-12-12T23:38:46.486305+00:00",
+      "sha256": "776cd12cf6627c8b79b7ef404d72c6d5e778761dd7363ca9cd0b1cc0879ed5a0",
+      "note": ""
+    },
+    "auditoria-32/blocos.csv": {
+      "path": "S:/Sant-VI-dev/engenharia/auditoria-32-20261212/blocos.csv",
+      "origin_class": "frozen_archive_s",
+      "size_bytes": 185074,
+      "mtime_utc": "2026-12-12T23:40:59.301240+00:00",
+      "sha256": "a02aa8a0e31aad3b1053a8bdf39ae26bad35a00f07412046ef43c23976bc0dce",
+      "note": ""
+    },
+    "train-31/pso-52.csv": {
+      "path": "S:/Sant-VI-dev/analises/20261212-1558-97d2813/pso-52.csv",
+      "origin_class": "frozen_archive_s",
+      "size_bytes": 9026,
+      "mtime_utc": "2026-12-12T19:16:49.552512+00:00",
+      "sha256": "fd53004c07ee88a00981461e3e0e7adbcebdcfdfc36637b4f3dc617776db4b88",
+      "note": "Fase 3.1 cold compile durations for prospective calibration"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tempo de envio de PSOs</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:var(--font-sans,system-ui);color:var(--foreground,CanvasText);font-size:14px}
+p{margin:0;line-height:1.45}.intro{font-weight:600}.muted,.name span{font-size:12px;color:var(--muted-foreground,GrayText)}
+.name{display:flex;align-items:baseline;justify-content:space-between;gap:0 8px;flex-wrap:wrap;margin:13px 0 3px}
+.name strong{font-weight:550;font-size:13px}.bar{display:grid;grid-template-columns:14px 1fr 82px;gap:6px;align-items:center;height:19px;font-size:12px}
+.bar>div{background:var(--secondary,ButtonFace);height:10px;border-radius:3px}.bar i{display:block;height:10px;border-radius:3px;background:currentColor}
+.A b,.A i{color:var(--chart-4,slategray)}.B b,.B i{color:var(--chart-2,teal)}
+output{text-align:right;font-variant-numeric:tabular-nums}.foot{margin-top:10px}
+</style><body><main><p class="intro">PSOs em D3D12 · Tempo mediano até o envio</p>
+<p class="muted">Ensaio sintético na RTX 5060 Ti. A usa a política anterior e B usa o catálogo.</p><div class="name"><strong>Entrada tardia no 3D</strong><span>6/6 pares com redução</span></div><div class="bar A"><b>A</b><div><i style="width:94.123%"></i></div><output>1.694,2 ms</output></div><div class="bar B"><b>B</b><div><i style="width:44.956%"></i></div><output>809,2 ms</output></div><div class="name"><strong>Blobs já disponíveis</strong><span>6/6 pares com redução</span></div><div class="bar A"><b>A</b><div><i style="width:85.984%"></i></div><output>1.547,7 ms</output></div><div class="bar B"><b>B</b><div><i style="width:57.561%"></i></div><output>1.036,1 ms</output></div><div class="name"><strong>Gravação sem retenção</strong><span>1/6 pares com redução</span></div><div class="bar A"><b>A</b><div><i style="width:63.422%"></i></div><output>1.141,6 ms</output></div><div class="bar B"><b>B</b><div><i style="width:63.386%"></i></div><output>1.140,9 ms</output></div><p class="muted foot">Cada cenário tem seis pares em ordem alternada. A terceira série desativa a retenção em B. O tempo inclui a espera programada do ensaio.</p></main></body></html>

@@ -1,0 +1,2 @@
+PASS tape, shift, stalls, stationary, missing, reversed, wrong scene [['caixa', 50, 50, 107.185345], ['palmeiras', 59, 59, 126.988052], ['NW3', 69, 69, 149.522819], ['pilares', 79, 79, 180.252881], ['curva', 94, 94, 213.85570700000002]]
+OFFLINE OK 30903 ABTGGTBA

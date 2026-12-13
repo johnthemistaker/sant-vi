@@ -1,0 +1,1 @@
+origin/main	88d765f726	2026-12-11	Reduce texture streaming stalls and avoid initializing the GPU on CPU fence waits

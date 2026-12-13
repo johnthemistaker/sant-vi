@@ -1,0 +1,9 @@
+data	acao	origem	destino	bytes	verificacao
+2026-12-10T13:28:10	copiar-zip	C:\Users\joaop\Projetos\Sant-VI\forks\clancy-1.6.2	S:\Backup-Sant-VI\20261210\fork-clancy-1.6.2.zip	275973581	276 arquivos conferidos por SHA-256 no destino (6 s); origem mantida (cópia independente)
+2026-12-10T13:28:18	copiar-zip	C:\Users\joaop\Projetos\Sant-VI\forks\vodka-0.4.8	S:\Backup-Sant-VI\20261210\fork-vodka-0.4.8.zip	11694769	71 arquivos conferidos por SHA-256 no destino (1 s); origem mantida (cópia independente)
+2026-12-10T13:30:13	copiar-zip	C:\Users\joaop\Projetos\CNF-v1.2.4\cache-sombra	S:\Backup-Sant-VI\20261210\cnf-1.2.4-cache-sombra.zip	1112252993	19403 arquivos conferidos por SHA-256 no destino (114 s); origem mantida (cópia independente)
+2026-12-10T13:31:06	copiar-zip	C:\Users\joaop\Projetos\CNF-v1.2.4\origem	S:\Backup-Sant-VI\20261210\cnf-1.2.4-origem.zip	134225430	4 arquivos conferidos por SHA-256 no destino (3 s); origem mantida (cópia independente)
+2026-12-10T13:31:13	copiar-zip	C:\Users\joaop\Projetos\Sant-VI\laboratorio\origem	S:\Backup-Sant-VI\20261210\cnf-1.2.3-agua-origem.zip	160879449	4 arquivos conferidos por SHA-256 no destino (3 s); origem mantida (cópia independente)
+2026-12-10T13:32:17	copiar-zip	C:\Users\joaop\Projetos\Sant-VI\laboratorio\medicoes	S:\Backup-Sant-VI\20261210\cnf-1.2.3-agua-medicoes.zip	3458151046	14976 arquivos conferidos por SHA-256 no destino (59 s); origem mantida (cópia independente)
+2026-12-10T13:42:21	copiar-zip	C:\Users\joaop\Projetos\Sant-VI\forks\larpcity-1.3.0	S:\Backup-Sant-VI\20261210\fork-larpcity-1.3.0.zip	255773418	273 arquivos conferidos por SHA-256 no destino (6 s); origem mantida (cópia independente)
+2026-12-10T13:42:36	copiar-zip	C:\Users\joaop\Projetos\Sant-VI\laboratorio\pacote-oficial	S:\Backup-Sant-VI\20261210\cnf-1.2.3-agua-pacote-oficial.zip	245584455	265 arquivos conferidos por SHA-256 no destino (9 s); origem mantida (cópia independente)

@@ -1,0 +1,22 @@
+{
+ "name": "20261212-174050-332887-gpu-B",
+ "end": {
+  "start": "2026-12-12T17:40:50.702746-03:00",
+  "end": "2026-12-12T17:58:01.364014-03:00",
+  "exit": 0,
+  "reason": "exited",
+  "free_min": 43656212480,
+  "before": [
+   "4016e878529fe92d28f9919c1d0862341db22e8762ba8a6d15c74168e9345917",
+   "ba2a5a7cd871f9a03d5c12c190b375501af7eacf5d9568021beb6cf6f83098d9"
+  ],
+  "after": [
+   "4016e878529fe92d28f9919c1d0862341db22e8762ba8a6d15c74168e9345917",
+   "ba2a5a7cd871f9a03d5c12c190b375501af7eacf5d9568021beb6cf6f83098d9"
+  ]
+ },
+ "notes": "Interferência externa informada por João. Uso qualitativo apenas. Fora do A/B.",
+ "save": "partida/data/7952987A/saves/0009000000000001/00000000-0000-0000-0000-00007952987a/SARC0015~f3ad35e1a05a7da0/v398/manifest",
+ "free": 43391778816,
+ "size": 3542013454
+}

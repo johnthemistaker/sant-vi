@@ -1,0 +1,132 @@
+origin/ExzoTikStyle/restore-pr-1874	d93890c613	2026-12-11	docs: document test-only LARP_TEST_GBV env var
+origin/ExzoTikStyle/restore-pr-3310	db8fa4a691	2026-12-12	test(gpu): register set_ps_keep_waterfall_default in pipeline_sources
+origin/ExzoTikStyle/restore-pr-3699	4b67556e44	2026-12-11	fix(gpu/build): use vars_os when scanning CARGO_FEATURE_ env vars
+origin/ExzoTikStyle/restore-pr-3860	8fe644ec5d	2026-12-11	fix(gpu/build): use env::vars_os when scanning CARGO_FEATURE_* flags
+origin/ExzoTikStyle/restore-pr-4536	df5576863e	2026-12-12	Merge main (c2f2cc121): keep opt-in HOIST=128, LICM=256, and GUARDED=512
+origin/ExzoTikStyle/restore-pr-4539	a36e2723cc	2026-12-11	fix(shader/lower): remove arbitrary depth-8 cap in composite slot_word resolution
+origin/ExzoTikStyle/restore-pr-759	aa6a8abb4f	2026-12-12	Merge main (c2f2cc121): preserve GUARDED=512 and ps_keep_waterfall alongside NATIVE_F16=1024
+origin/agent/cli-dred-flag-20261207	f44660944a	2026-12-07	feat(cli): add --dred to enable D3D12 diagnostics
+origin/agent/collect-logs-cmd-20261206	e0bb93e086	2026-12-06	fix(windows): preserve Unicode archive paths in PowerShell 5.1
+origin/agent/community-rights-notice-20261207	49d65040f3	2026-12-07	Document independent compatibility and rights policy
+origin/agent/compare-memory-samples-20261208	55b8da79ba	2026-12-11	Merge remote-tracking branch 'upstream/main' into agent/gpt6-20261211-3109-review-fix
+origin/agent/dstorage-available-ram-20261208	09e19acab4	2026-12-08	perf(dstorage): cap default workers by available RAM
+origin/agent/dstorage-stats-reservoir-20261208	21b354d9a7	2026-12-08	test(dstorage): run sample cap test in workspace
+origin/agent/dxbc-signature-count-guard-20261207	11fa6ffa5d	2026-12-07	fix(shader): bound untrusted DXBC signature counts
+origin/agent/flat-uav-barrier-20261207	e60de8a562	2026-12-07	fix(shader): fence flat global writes at barriers
+origin/agent/frame-cap-15-20-20261208	c3c5b579db	2026-12-08	feat(settings): expose low FPS caps in F10
+origin/agent/host-ram-floor-auto-20261208	75d3ed4b13	2026-12-08	perf(larp-gpu): scale host RAM shadow floor
+origin/agent/indirect-report-20261207	23028c8cac	2026-12-07	tools: decode indirect GPU arguments from captures
+origin/agent/issue-2132-dred-launchers-20261207	ae52dff931	2026-12-07	feat(windows): add one-click D3D12 DRED launchers
+origin/agent/issue-2511-borderless-height-20261207	b5a55b2fa5	2026-12-07	fix(window): use physical pixels for borderless sizing
+origin/agent/issue2558-build-manifest-20261207	f57afc2d39	2026-12-07	Add build identity to diagnostic archives
+origin/agent/loader-owned-prepare-20261208	b2012204cf	2026-12-08	perf(loader): reuse owned PE buffers while mapping DLLs
+origin/agent/marker-utf16-reuse-20261207	fa9009b51d	2026-12-07	perf(gpu): reuse UTF-16 scratch for DRED markers
+origin/agent/memory-capped-preload-presets-20261208	e843821de5	2026-12-08	fix(pipeline): cap named preload modes by RAM
+origin/agent/memory-hotpath-20261206	368a7628a2	2026-12-07	fix(gpu): invalidate shared card snapshot after unwind
+origin/agent/memory-log-correlation-20261208	0fb148040c	2026-12-08	tools: correlate memory samples with play.log events
+origin/agent/memory-pressure-sampler-20261208	c0a72dafcb	2026-12-11	style(measure): format Windows sampler with Ruff
+origin/agent/memory-private-working-set-20261208	b34a2eb0ee	2026-12-11	Merge remote-tracking branch 'refs/remotes/upstream/agent/memory-pressure-sampler-20261208' into agent/memory-private-working-set-20261208
+origin/agent/mips-kept-queue-20261207	5bf6f764a1	2026-12-07	test(gpu/mips): cover same-frame retirement guard
+origin/agent/nvprofile-onceclick-20261207	3fea2809ce	2026-12-07	fix(launcher): make shader heap setup safe and reversible
+origin/agent/perf-frame-data-20261207	b1d4dd8bf6	2026-12-07	perf(gpu): reuse per-slot rectangle input layouts
+origin/agent/perf-stage-ready-reuse-20261207	61182cf732	2026-12-07	perf: reuse descriptor retirement scratch buffer
+origin/agent/residency-low-vram-default-20261208	2c83d1b67a	2026-12-08	gpu: gate WDDM priorities by dedicated VRAM
+origin/agent/right-stick-keyboard-1168-20261206	ae74890048	2026-12-07	test(prompts): cover right-stick keyboard keycaps
+origin/agent/session-memory-hotpath-20261208	93df351ce3	2026-12-08	perf(heap-events): reuse card range scratch on frame flips
+origin/agent/spare-state-pool-cap-20261208	fd7811978b	2026-12-08	perf(gpu): cap recycled draw-state pool
+origin/agent/stream-budget-6gb-cap-20261208	acae2aadeb	2026-12-08	fix(pager): cap auto stream budget on 6 GiB cards
+origin/agent/streamed-inline-chunks-20261208	152bfb18e4	2026-12-08	perf(larp-gpu): inline small streamed placement chunks
+origin/chore/codeowners-tiers	958f23575a	2026-12-10	chore(codeowners): keep Cargo.toml in tier 1 (feature changes alter the build without touching Cargo.lock)
+origin/ci/comment-guard-gaps	88bfd2aa0f	2026-12-10	ci(security): extend the comment guard to every place text is posted, and scan added PR lines
+origin/ci/release-integrity	18822cb824	2026-12-10	ci(release-integrity): tab-separated fields, check mutable releases only, warn on missing digests
+origin/docs/qa-regression-guide	b438075fbc	2026-12-07	docs(qa): add regression field guide (with AMD RGP/RGD) and PR template QA fields
+origin/docs/v1.2.0-rdna1	00f15c5258	2026-12-07	docs: RDNA 1: separate the mesh-shader gap from current software support (review)
+origin/feat/agents-and-pr-goal-board	10946b77cf	2026-12-07	chore(review): add .agents reviewer suite and per-goal PR Pros/Cons board
+origin/feat/crash-minidump	dd62ac0ebb	2026-12-07	crash: park the dump thread ahead of the crash and bound the wait
+origin/feat/frame-report-gpu-busy-main-20261207	9bce6e66ef	2026-12-07	feat(frame-report): report GPU time and busy distribution
+origin/feat/legion-go2-phase3a-linux	f2022e52af	2026-12-07	fix(gpu): preserve TLAS source UAV barrier, remove inline UMA copies, and make Presenting.event optional
+origin/feat/measure-report-compare-20261207	94c0d5cf06	2026-12-07	tools(measure): compare performance reports
+origin/feat/shader-replacement-audit-20261207-1945	b6ab4dbb34	2026-12-07	tools: audit shader replacement packages
+origin/fix/6051-linux-zip-executable-mode-20261212	a8dc4d8eb2	2026-12-12	Merge branch 'main' of https://github.com/larpcity/larp into HEAD
+origin/fix/advisor-heap-command-full-path	23ad8d9c66	2026-12-08	advisor: build the heap fix command in Rust, safe for cmd and PowerShell
+origin/fix/audio-spatial-init-success-log-3794	ee4f8a9fc7	2026-12-11	Merge upstream/main and preserve audio success coalescing
+origin/fix/diag-env-flags	d1da4dc8e8	2026-12-07	fix(gpu): treat LARP_*=0/off/false/no as disabled for diagnostic switches
+origin/fix/queue-suspend-resume	d21b2a83ab	2026-12-06	queue: test that suspend returns once the flights have landed
+origin/fix/streamline-fg-reject-reasons	c420134372	2026-12-08	Streamline FG: count and log why a frame is not given to Streamline
+origin/fix/texture-d3d12-dimension-limits-20261207	dc45c3f1d2	2026-12-07	fix(texture): enforce D3D12 dimension and mip limits
+origin/fix/triggers-per-side	e18a44d964	2026-12-06	gameinput: an effect on one trigger leaves the other to SetRumble's level
+origin/fj-pr/5585	6262014d95	2026-12-11	test(dlss): cover Ultra Quality render dimensions
+origin/gh-readonly-queue/main/pr-1426-e11e7e9878d7761c5980b583434d3a07e55276af	71dd750a05	2026-12-07	fix(shader_replace): warn when the replacement folder gives no usable shader (#1426)
+origin/gh-readonly-queue/main/pr-3056-12419e16a756f32221921412e3e1a50045021037	d05f66c161	2026-12-12	perf(dstorage): bound wait-sample memory (#3056)
+origin/gh-readonly-queue/main/pr-6033-7605b3868d2c578261e27321228b8d444e4f516d	6b0c188b3c	2026-12-12	feat(gpu): add Reflex 2 camera ABI groundwork (#6033)
+origin/gh-readonly-queue/main/pr-6050-d05f66c161af2925a246346c0ea8a33e738d3d87	7605b3868d	2026-12-12	perf(gpu): add intermediate scratch chunk tier (#6050)
+origin/integrate/v1.2.0-amd-main	1234fa094d	2026-12-07	Merge main (v1.2.0 final: #1507, #1525, docs) into amd-test
+origin/linux-test	851fa4748e	2026-12-11	docs(linux): clarify cold startup and prompts for late-connected controllers (#609)
+origin/linux/merge-into-main	4413133b0b	2026-12-11	linux merge: fix tests and docs after bringing the Linux line into main
+origin/merge/pr-1291	c1baa41396	2026-12-07	Merge PR #1291 (LARP_COPY_MEMO) with docs table resolved
+origin/perf/dstorage-merge-amd	ebae6bbc5f	2026-12-07	fix(dstorage): a merged run writes each read's status as soon as it has run
+origin/perf/shader-rcp-vecload-and-opt	7ea11af579	2026-12-08	perf(shader): optimize RCP and vector loads
+origin/perf/view-index-hash-20261206	0fcc42104d	2026-12-06	perf(gpu): index views by compact hashes
+origin/release/amd-v1.2.4	1c9c236d31	2026-12-08	Merge pull request #3219 from erdtreefaithful/backport/amd-1.2.4-sparse-unmap-fence
+origin/release/amd-v1.3.0	5abf5e3396	2026-12-09	fg: say that the FSR/DLSS runtime is missing when frame generation is not there (#4191)
+origin/release/amd-v1.3.1	87f901788e	2026-12-11	gpu: the frame-generation size warning names a size LARP_RESOLUTION takes (rebuild of #3867) (#5951)
+origin/release/arc-v1.3.0	77a1099ed8	2026-12-09	feat(gpu): say why Arc A-series is refused for SV_Barycentrics; LARP_ALLOW_NO_BARYCENTRICS
+origin/release/arc-v1.3.1	64ee528d30	2026-12-11	gpu: the frame-generation size warning names a size LARP_RESOLUTION takes (rebuild of #3867) (#5951)
+origin/release/v1.3.1	01a5913403	2026-12-11	gpu: the frame-generation size warning names a size LARP_RESOLUTION takes (rebuild of #3867) (#5951)
+origin/stack/frame-rate-uncap-3480	7484957852	2026-12-07	frame: LARP_FRAME_RATE=uncap and rates above 60 drive larp's frame clock
+origin/test/rc3-candidate	d0b5a76e3d	2026-12-09	larp-gpu: log the process and system commit in the memory lines
+origin/zeref/blobs-nonblocking-writer-budget	78557630b5	2026-12-09	fix(gpu): pace blob-only warm-ups to the writer budget and retry budget skips
+origin/zeref/blobs-parallel-writer-and-dir-cache	8b9645e711	2026-12-08	Merge remote-tracking branch 'refs/remotes/larpcity/main' into HEAD
+origin/zeref/blobs-sharded-disk-index	414f9cdf3e	2026-12-07	fix(pipeline): gate DiskIndex on !on_wine() and add index gating test
+origin/zeref/descriptor-host-sparse-kept-store	cc6b42c74c	2026-12-07	Merge larpcity/main (d9645637) into zeref/descriptor-host-sparse-kept-store
+origin/zeref/descriptor-stage-host-cleanup	f2deb4d7fb	2026-12-07	perf(gpu): add stage thread-churn diagnostics and clean host heap drop tests
+origin/zeref/feat-crowd-traffic-draw-sliders	e02bc010dc	2026-12-10	fix(hooks): stop a population detour group at its first failure
+origin/zeref/feat-live-cpu-perf-toggles	9bdcc7156f	2026-12-09	Merge origin/main into zeref/feat-live-cpu-perf-toggles
+origin/zeref/fg-flicker-vrr-hudless	3a8d41ebae	2026-12-07	Merge larpcity/main (d9645637) into zeref/fg-flicker-vrr-hudless
+origin/zeref/fg-hdr10-pq-and-planes	0cc36eccad	2026-12-07	fix(gpu): refine HDR10 PQ luminance range, MVFG tests, and plane blend notes
+origin/zeref/fg-hudless-capture	ffdf40843e	2026-12-07	fix(gpu): address review feedback on HUDless ring and bar coverage
+origin/zeref/fg-streamline-handoff-reactive-mask	0c1f756067	2026-12-09	Merge origin/main into zeref/fg-streamline-handoff-reactive-mask
+origin/zeref/fix-nvidia-616-shadow-regression-1201	37ad2eeffc	2026-12-06	fix(gpu,shaders): scope 191ecaed66eea3b1 OOM workaround to Blackwell via -Od sidecar (#1201)
+origin/zeref/fix-purple-outlines-577-shaders	d167c5fad6	2026-12-08	test(gpu): scope c4183d3c has_obj check to void main
+origin/zeref/fix-purple-outlines-dlss-nis-nan-guards	cf8bdcac85	2026-12-09	test(gpu): drop NIS HLSL mirror and string-contract tests, relax compile warning check
+origin/zeref/fix-recset-16bit-overflow-guard	6dfbc6ce89	2026-12-10	fix(hooks): always compact a near-full record set and kill only type-0x1a records
+origin/zeref/gpu-barriers-dedup-kept	47cb78d7ff	2026-12-07	fix(gpu/barriers): recompute orders_indirect after host_access promotes to ACCESS_COMMON
+origin/zeref/gpu-clear-uav-and-discard-resource	798d3a96b9	2026-12-09	Merge origin/main into zeref/gpu-clear-uav-and-discard-resource
+origin/zeref/gpu-scratch-and-cache-caps	373fad7364	2026-12-09	fix(gpu): only trim CardWork fetch readback when no plan, result or flight is outstanding
+origin/zeref/gpu-shadow-chunked-wide-workers	e4deb5ede1	2026-12-09	Merge origin/main into zeref/gpu-shadow-chunked-wide-workers
+origin/zeref/hle-xgamesave-pruning-and-locking	724d1f6a0a	2026-12-07	Merge larpcity/main into zeref/hle-xgamesave-pruning-and-locking
+origin/zeref/hle-xmem-and-host-locking	3d5ae94847	2026-12-07	Merge larpcity/main (2502e452) into zeref/hle-xmem-and-host-locking
+origin/zeref/host-cache-plan-and-describe	20cbfd5610	2026-12-07	test(pipeline): cover Translated::plan sharing and trim host.rs EOF
+origin/zeref/host-root-signature-cache	0fba142456	2026-12-07	Merge larpcity/main (709f8639) into zeref/host-root-signature-cache
+origin/zeref/host-safe-stamp-retirement	bd5ee2937c	2026-12-09	Merge larpcity/main (9135afc) into zeref/host-safe-stamp-retirement
+origin/zeref/live-f10-controls-mode-and-handoff	e0bbe4d863	2026-12-09	fix(input): resolve the live MnK gate through the loaded store and pin Auto + enabled=0
+origin/zeref/loader-console-insn-decode-cache	d4211d3c51	2026-12-09	Merge origin/main into zeref/loader-console-insn-decode-cache
+origin/zeref/mvfg-flicker-and-tonemap-fix	ec98a1c7bc	2026-12-09	test(gpu): drop MVFG Rust-copy tests and baseline timing harness
+origin/zeref/overhaul-untested-menu-and-graphics-presets	ae2d716269	2026-12-07	Merge larpcity/main (b5493a32) into zeref/overhaul-untested-menu-and-graphics-presets
+origin/zeref/perf-cpu-recording-and-shadow-hotpaths	5c43fe6606	2026-12-07	perf(gpu,app): deduplicate draw state, batch barrier tracking, and expand TLS caches
+origin/zeref/perf-gpu-descriptor-heaps-slot-feedback	5e316698e7	2026-12-09	Merge origin/main into zeref/perf-gpu-descriptor-heaps-slot-feedback
+origin/zeref/perf-gpu-fed-heap-scatter	de1f589181	2026-12-09	Merge remote-tracking branch 'upstream/main' into pr-2883-fix
+origin/zeref/perf-gpu-queues-barriers-card-mvfg	785c3c7e8f	2026-12-09	fix(gpu): keep value waits between held runs and order first hashes before card copies
+origin/zeref/perf-pipeline-batched-listed-reads	e02c4ab225	2026-12-08	perf(gpu/pipeline): parallel ListedShaders indexing and batched listed/manifest reads
+origin/zeref/perf-pipeline-lockfree-fast-paths	02cce7ecbf	2026-12-09	Merge origin/main into zeref/perf-pipeline-lockfree-fast-paths
+origin/zeref/perf-pipeline-locks-lpt-shader-queue	ab6f0116d4	2026-12-09	Merge origin/main into zeref/perf-pipeline-locks-lpt-shader-queue
+origin/zeref/perf-pipeline-packfile-mmap-blobs	ef4d2896e7	2026-12-08	fix(gpu/pipeline): v2 packfile blake3 verification, PackKey hashing, sync_data recovery, and pack.lock fallback
+origin/zeref/perf-ram-placed-textures-shader-keys-tables	240a8fa038	2026-12-09	Merge origin/main into zeref/perf-ram-placed-textures-shader-keys-tables
+origin/zeref/perf-shader-cache-vsh2-zero-inflate	09bfc88fad	2026-12-09	Merge origin/main into zeref/perf-shader-cache-vsh2-zero-inflate
+origin/zeref/perf-shader-lower-flat-vecs-gfx10-inline	f3217debbe	2026-12-09	Merge origin/main into zeref/perf-shader-lower-flat-vecs-gfx10-inline
+origin/zeref/perf-shader-wave-base-scalar-lds-atomic	d2e46a632f	2026-12-09	fix(shader): put wave_base's prologue before the block lowering emits into
+origin/zeref/perf-shaders-rt-skip-procedural-shadow-loads	b0f6362469	2026-12-08	perf(shaders): add RAY_FLAG_SKIP_PROCEDURAL_PRIMITIVES and vectorize trace_shadow_rays loads
+origin/zeref/perf-streaming-dstorage-texevents-overlay-frame	6f93247b79	2026-12-08	perf(gpu,hle,formats): eliminate streaming scratch churn, overlay stalls, pacing jitter, and lock holds
+origin/zeref/perf-stutter-reaper-sweep-watch	57522c1486	2026-12-08	perf(gpu): batch reaper COM drops, bound queued entries/bytes, and reuse drain scratch
+origin/zeref/perf-texture-mip-tail-strips	273e0eb464	2026-12-09	fix(formats/texture): keep bytes_from's whole size for an empty mip suffix
+origin/zeref/perf-vram-hostlist-pools-slab-freelist	8de2313af3	2026-12-08	perf(gpu): pool HostList buffers, free-list ownedslab, stage upload arenas, and trim allocators
+origin/zeref/pipeline-single-pass-store-flags	78cee98e60	2026-12-10	fix(gpu/pipeline): set builder_spilled in the test Shader added by #4434
+origin/zeref/prewarm-cli	2e255c9ebe	2026-12-07	Merge larpcity/main (b5493a32) into zeref/prewarm-cli
+origin/zeref/saves-dir-setting	a8bdb696bf	2026-12-10	Merge remote-tracking branch 'origin/main' into pr3139
+origin/zeref/shader-cubearray-d16-cvt-lowering	fa53260bd1	2026-12-07	fix(gpu,shader): update cube replacement shaders to TextureCubeArray and harden host bounds tests
+origin/zeref/shader-rayquery-proceed-limit	e393eca6fe	2026-12-09	Merge origin/main into zeref/shader-rayquery-proceed-limit
+origin/zeref/shadow-snapshot-pool-cap	1c5260e3ff	2026-12-06	perf(gpu): cap shadow snapshot pool at 64 MiB and drop outside lock
+origin/zeref/staging-sweeper-idle-arena-cap	fa5559525a	2026-12-07	perf(gpu/staging): extract GRACE_MS and revert unrelated reformatting
+origin/zeref/texevents-coarsest-block-aligned-mip	51ed112800	2026-12-07	perf(gpu): extract shape_with and pin unaligned_ok wiring in texevents
+origin/zeref/ultrawide-resolutions-and-overlays	189a3269eb	2026-12-08	feat(ultrawide): add <=4K native ultrawide presets and generalize activation gate
+origin/zeref/untested-menu-layout-and-batch-settings	d6f0746843	2026-12-08	test(settings): tighten layout validator and fallback placement tests

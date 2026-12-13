@@ -1,0 +1,17 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8">
+<style>
+:root{color-scheme:light dark;font:14px/1.45 var(--font-sans,system-ui);color:var(--foreground,CanvasText)}
+body{margin:0}p{margin:0 0 12px}small{font-size:12px;color:var(--muted-foreground,GrayText)}
+.row{display:grid;grid-template-columns:minmax(140px,35%) 1fr 48px;gap:10px;align-items:center;margin:10px 0}
+.bar{height:13px;background:color-mix(in srgb,var(--foreground,CanvasText) 9%, transparent);border-radius:3px}
+.bar span{display:block;background:var(--chart-2,#239376);height:13px;border-radius:3px}
+.old span{background:var(--chart-1,#9a7930)}
+b{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:450px){.row{grid-template-columns:121px 1fr 40px;font-size:12px;gap:7px}}
+</style>
+<body>
+<p><strong>PSOs prontos no primeiro uso, em 19 casos de pelo menos 500 ms</strong></p>
+<div class="row"><div>Descarte por quantidade</div><div class="bar old"><span style="width:26.316%"></span></div><b>5/19</b></div>
+<div class="row"><div>Por custo e tamanho</div><div class="bar"><span style="width:94.737%"></span></div><b>18/19</b></div>
+<small>Simulação retrospectiva com a sessão 09 da Fase 2. Mesmo catálogo de 88 receitas, manutenção a cada segundo e pressão de memória observada. A própria rota serviu de treino.</small>
+</body></html>

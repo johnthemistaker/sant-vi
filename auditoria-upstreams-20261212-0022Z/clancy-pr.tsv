@@ -1,0 +1,12 @@
+audit/101	a787d2f43e	2026-12-09	README: describe the Intel Arc fork, its fixes and known issues
+audit/274	5697e25985	2026-12-10	Map mouse with mouse and keyboard on 1.7.0: the map gets the window's mouse, its clicks press the pad
+audit/291	91b3e7624e	2026-12-10	XeSS frame generation: hold the tagged depth and motion vectors until the present's list ran, the HUD-less picture in exactly COPY_SOURCE around the tag, presents() without the lock, fewer 'generating failed' lines (from larp-amd's pull request 639)
+audit/31	e3d647705f	2026-12-08	perf(gpu/descriptor): lock-free atomic cache for typed_store format stride
+audit/32	01eb436f79	2026-12-08	perf(formats/bcpack): stack plain history, thread-local bc7 history, and u16 anchor bitmask
+audit/328	496483b13f	2026-12-10	feat(rt): port DXR 1.2 probe and GPU Opacity Micromaps (OMM) onto v1.7.3
+audit/33	a70f5b49e3	2026-12-08	perf(hle/dstorage): reuse thread-local scratch buffers in decompression
+audit/335	f3b51723c6	2026-12-10	fix(shader): add opt-in CLANCY_CLAMP_HDR NaN guard and FP16 clamp for exports and image stores
+audit/34	a7710c22d3	2026-12-08	perf(gpu/barriers): deduplicate identical global barriers and collapse FULL-subsumed batches
+audit/35	81fe4ac2db	2026-12-08	perf(gpu/mips): O(1) Store::trim going_bytes and binary-searched placed_pages
+audit/450	8fb0c0ab2d	2026-12-11	firstperson: port native view-mode cycle, head-bone vehicle camera, and settings to Clancy
+audit/474	2bcce362d9	2026-12-11	Object detail distance: held through the session, where the title's LOD start-up put 1.0 back on entering the world (from larpcity/larp pull request 1937)

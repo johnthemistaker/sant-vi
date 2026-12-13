@@ -1,0 +1,797 @@
+{
+  "revision": "8edf6cd3ff1791dbccec1f91b7935e17ca3a5d57",
+  "upstream": "9ce1d887eb00ee79cb7f100540f69634b7e74a04",
+  "referenceWithMeter": "f4c40ca5d014bdbc7ee6045b78c571f339e52db0",
+  "console": "series-x",
+  "streamBudget": 2800,
+  "texture": "Full",
+  "common": {
+    "LARP_LAZY_PIPELINES": "1",
+    "LARP_WAIT_PIPELINES": "1",
+    "LARP_QUAD_VARIANT_WAIT": "1",
+    "LARP_TITLE_PRESENT_RAW": "1",
+    "LARP_MEM_LOG": "1",
+    "LARP_CARD_TIMES": "1",
+    "LARP_RESOLUTION": "1920x1080",
+    "LARP_LOG": "info",
+    "LARP_SHADER_REPLACE": "C:/Sant-VI-dev/pso-20261211/candidata/bin/shader-replace",
+    "LARP_DLSS_PATH": "C:/Sant-VI-dev/pso-20261211/candidata/bin/dlss",
+    "LARP_STREAMLINE_DIR": "C:/Sant-VI-dev/pso-20261211/candidata/bin/streamline",
+    "LARP_XESS_PATH": "C:/Users/joaop/Projetos/Lancador/sdk/intel/xefg-3.0.2"
+  },
+  "candidateOnly": {
+    "LARP_PSO_AHEAD": "1",
+    "LARP_PSO_SEED": "C:/Sant-VI-dev/pso-20261211/candidata/first-use-seed.txt",
+    "LARP_PSO_READ_AHEAD": "1"
+  },
+  "off": {
+    "LARP_PSO_AHEAD": "0"
+  },
+  "xess2": {
+    "LARP_UPSCALER": "xess",
+    "LARP_XESS_FG": "2",
+    "LARP_FRAME_GENERATION": "off"
+  },
+  "files": [
+    {
+      "name": "bin/bindings.ini",
+      "sha256": "E8E5CC000A42E822A9934F84888126DDE2CE518D5196888A74F2D5EBE98ACEB6"
+    },
+    {
+      "name": "bin/D3D12\\D3D12Core.dll",
+      "sha256": "70A6D47D335B4A15180544C01A35B84474522A369DC582D85FE057313A3AEAA0"
+    },
+    {
+      "name": "bin/D3D12\\d3d12SDKLayers.dll",
+      "sha256": "3140822F550003D322B0A0681E0C40AF7364C561296A1D7EEB96B3258C9CD32D"
+    },
+    {
+      "name": "bin/dlss\\nvngx_dlss.dll",
+      "sha256": "D00B5B0AB29C3CA101B70C3A5ECB3A01B7EF33766A3383A28A18623083E6123E"
+    },
+    {
+      "name": "bin/dlss\\nvngx_dlssd.dll",
+      "sha256": "B49435AE346F227FEAFE7BBE937D88277EA0EE7323975EC06488F377FDB46CEE"
+    },
+    {
+      "name": "bin/dlss\\nvngx_dlssg.dll",
+      "sha256": "8D59D49B36410DD6B62FEF2503A5871D347415BD85D943FA0848563A95DD50C7"
+    },
+    {
+      "name": "bin/shader-replace\\002e93a6cc2aa355.compute.dxil",
+      "sha256": "23FBFD33F35E4E2831007471BDEF178B8E01D23C39F322FC49FD3D4847F3FECC"
+    },
+    {
+      "name": "bin/shader-replace\\002e93a6cc2aa355.compute.interface",
+      "sha256": "6966A9BF74AF8A97BD952C3130005F3454DD7BBD10531DCB146C7825EF1FA9B4"
+    },
+    {
+      "name": "bin/shader-replace\\002e93a6cc2aa355.compute.views",
+      "sha256": "0694D3CF4D668885086090694E2DF4E54ACD1B50EC8FABA2C91B3738DA7BC890"
+    },
+    {
+      "name": "bin/shader-replace\\02737aba304c298a.compute.dxil",
+      "sha256": "717704957CE5BC1260ED5B0D7A2D6759F1E7CF2A24D8CE981349A2AA1F86DC41"
+    },
+    {
+      "name": "bin/shader-replace\\02737aba304c298a.compute.views",
+      "sha256": "5CE5D266ED52F99F228D49938D7B7CE23511AAC1B999D70EF44DA85C6875DAC6"
+    },
+    {
+      "name": "bin/shader-replace\\07c93bfb77fecebb.compute.dxil",
+      "sha256": "EC73513FD40D29B9FE082F28E0B9669C7BDD379F7A8D7F9108AB5658DAFE3A47"
+    },
+    {
+      "name": "bin/shader-replace\\07c93bfb77fecebb.compute.interface",
+      "sha256": "5E27D940FCF62C283B5940330170041D732A099B5198BE6E5400B9C504D07553"
+    },
+    {
+      "name": "bin/shader-replace\\07c93bfb77fecebb.compute.views",
+      "sha256": "DEF182A6ECCC4E230EFBAF5463DA4A40246A70B6C93B20AC5D0B555C10354979"
+    },
+    {
+      "name": "bin/shader-replace\\07fb4c723c4241ed.compute.dxil",
+      "sha256": "CE0CDABF5CFDB9036CDB796EA97632234D589E599A437350A10DA375BC6807A4"
+    },
+    {
+      "name": "bin/shader-replace\\0873f80dd84a3c5c.compute.dxil",
+      "sha256": "6462618B21F85CAD930E2FF9F0F09151ACFDA0134322CA9C59EB88ABE49A23FB"
+    },
+    {
+      "name": "bin/shader-replace\\0873f80dd84a3c5c.compute.views",
+      "sha256": "DCCF0AD09AE51BAA5E15B6336ED72FF4A5E480EE2F0669B3011AF419F1B98402"
+    },
+    {
+      "name": "bin/shader-replace\\08e50a381bf0a55d.compute.dxil",
+      "sha256": "8F998B4220066541B686538048877F5CB968E414C1466B12F989B01950EAB25F"
+    },
+    {
+      "name": "bin/shader-replace\\08e50a381bf0a55d.compute.views",
+      "sha256": "F40EBDDBA940798F8261F5FA5D2DD8CF55D44ACF88462AE315874FF92292D0B3"
+    },
+    {
+      "name": "bin/shader-replace\\0908c3a85098c08c.compute.dxil",
+      "sha256": "8C2FE4DAC7FF3D25EA021FF9180E9F3995EE96ECE42853D78D69CEE33DEB16F6"
+    },
+    {
+      "name": "bin/shader-replace\\0e64f14fae060d04.compute.dxil",
+      "sha256": "8D8DBB6054B0C1BD6BF24DC61B0238C6473378940078171561DB17171416DC94"
+    },
+    {
+      "name": "bin/shader-replace\\0e64f14fae060d04.compute.interface",
+      "sha256": "BED308A782CC550EEC2139E6A168F1201505B37232A5C4C8783C153DD0A4C4D5"
+    },
+    {
+      "name": "bin/shader-replace\\0e64f14fae060d04.compute.views",
+      "sha256": "07A6A56EF8081FEDB054154ABC5CAA90DEBFE3DB377E2CE1DBCB694E95F736CA"
+    },
+    {
+      "name": "bin/shader-replace\\0f9382de73901605.compute.dxil",
+      "sha256": "463A908C4D4B0E6A6EEA9BA3D712B6B8D1EE53A08922B0A215E6F5B6A7B5D9DC"
+    },
+    {
+      "name": "bin/shader-replace\\0f9382de73901605.compute.views",
+      "sha256": "CD835A6F6753C9E4EDC8C671E444C5BE1012A85F81BAF7639278B6D9259A72EB"
+    },
+    {
+      "name": "bin/shader-replace\\0fa0a1fcb90a8d21.compute.dxil",
+      "sha256": "C77225F506C4B292E47F38247AF3E15BBD54C1C45434A49C2207A41F891DE676"
+    },
+    {
+      "name": "bin/shader-replace\\0fa0a1fcb90a8d21.compute.views",
+      "sha256": "DA249B45F77F4BEC799B31F06DB0C1763697C90305970E0C272B056541A00D7C"
+    },
+    {
+      "name": "bin/shader-replace\\1250dc0656b3c091.compute.dxil",
+      "sha256": "1F3CCD52EC2410D679D327A257CC652F4ADBE89B1AD9CA2585EAF2D323234198"
+    },
+    {
+      "name": "bin/shader-replace\\1250dc0656b3c091.compute.views",
+      "sha256": "DE73EAA758FAD2C0E4A55E0D39A3D5F29932C0FC0D3899E7A1B2FEABA2C36670"
+    },
+    {
+      "name": "bin/shader-replace\\136986812880cead.compute.dxil",
+      "sha256": "8F2E21A8C094E5FB2A80F25F538EDED5E589EB4E798FA453226D5FCAC74D69DD"
+    },
+    {
+      "name": "bin/shader-replace\\17829ac71aab4e8d.compute.dxil",
+      "sha256": "B55732C13A2772C315A1DECBA02280781C14AF5360DAC84F93B36D71EF6C0526"
+    },
+    {
+      "name": "bin/shader-replace\\17829ac71aab4e8d.compute.views",
+      "sha256": "755BE56BD17CA178DF03D5068A82E7F871E97553F6C9E0F93ED046D3606BCAA4"
+    },
+    {
+      "name": "bin/shader-replace\\191ecaed66eea3b1.compute.dxil",
+      "sha256": "5929CABE0ADDE76808773AE1E41E738D75B1CFB5BBF00722BDC54437E5E64EC7"
+    },
+    {
+      "name": "bin/shader-replace\\1aa247ed3653b616.compute.dxil",
+      "sha256": "390FFEC10220D516BFD2AA332AD335EF0F5F6582A26103CC7EA283ABB41088C7"
+    },
+    {
+      "name": "bin/shader-replace\\1d7b30217b395cd8.vertex.dxil",
+      "sha256": "CC69B6928517E9B4BDF8A5FCCB047F037FEC2E36516641E670B59078F34000C8"
+    },
+    {
+      "name": "bin/shader-replace\\1f1fbd86759b3da2.compute.dxil",
+      "sha256": "A2AC4F6301FCC7590C01706E127DE36E83E2CBE91638C5FA0552542BCA62BEF4"
+    },
+    {
+      "name": "bin/shader-replace\\221925bf9ed4e06e.compute.dxil",
+      "sha256": "4F354D92A23C340425EA2BB92F013ED7783B382E183F2CB3B1280EEC5463FF5A"
+    },
+    {
+      "name": "bin/shader-replace\\221925bf9ed4e06e.compute.views",
+      "sha256": "E990425751E47790BF2CB141915968E58618F37954592C3634A953274B171E2C"
+    },
+    {
+      "name": "bin/shader-replace\\22f3f0f74693bff9.compute.dxil",
+      "sha256": "1932D4A3E215764CDEA167B6AACE90D490259F2AC6AD24C52234749E97FD663A"
+    },
+    {
+      "name": "bin/shader-replace\\22f3f0f74693bff9.compute.views",
+      "sha256": "257B11F2C30B0EDEEE9606422E3D0C02F6C10469DB7B9E707DD3C5D12EBC7090"
+    },
+    {
+      "name": "bin/shader-replace\\23f70fe3863757dc.vertex.dxil",
+      "sha256": "CC69B6928517E9B4BDF8A5FCCB047F037FEC2E36516641E670B59078F34000C8"
+    },
+    {
+      "name": "bin/shader-replace\\2561af9577c47289.compute.dxil",
+      "sha256": "E23B8CEB1BE7337E717EBF50F3F2EB07F9244EFB3B44743F1D5F82C56124B25D"
+    },
+    {
+      "name": "bin/shader-replace\\25ebc92075b62822.vertex.dxil",
+      "sha256": "CC69B6928517E9B4BDF8A5FCCB047F037FEC2E36516641E670B59078F34000C8"
+    },
+    {
+      "name": "bin/shader-replace\\2d0cace65bc05bb2.pixel.dxil",
+      "sha256": "9F3361DC7F8F0A4E2C8678CA8C0250C9F94CB63F49998C124717E24ADB44F781"
+    },
+    {
+      "name": "bin/shader-replace\\2dc364df5d3278b8.compute.dxil",
+      "sha256": "0950FDAF68617D025DCE8FEBB4541FA497A45734B2E2919ADD9A8CB63C1A3C1B"
+    },
+    {
+      "name": "bin/shader-replace\\306e8053bb5c7b83.compute.dxil",
+      "sha256": "0C82B7069EA017570AAFCDB133781DA43967E9E67D902D64A79B47D63249BD6F"
+    },
+    {
+      "name": "bin/shader-replace\\306e8053bb5c7b83.compute.views",
+      "sha256": "559C0DC4C830EB3D4D08BCC072EDD826633972A4D6E44E99D4C0436D274B221F"
+    },
+    {
+      "name": "bin/shader-replace\\32ed072b9f845048.compute.dxil",
+      "sha256": "A0B703A22CFFC14320370C9734D17EBC6BD09A63D04B7AAB3E5C9A555C6B1DA5"
+    },
+    {
+      "name": "bin/shader-replace\\32ed072b9f845048.compute.views",
+      "sha256": "FD77E535EBD0D5B9FF4979196D2648489921E3D2DFE803EBB327F0327DE49D71"
+    },
+    {
+      "name": "bin/shader-replace\\34fb51b8a0312e82.compute.dxil",
+      "sha256": "C9B8A4587C45E341E9C50FCE9B7F8622F8FA3D421B9F19B278C8572D0075ADFA"
+    },
+    {
+      "name": "bin/shader-replace\\3592426e3e9142d8.compute.dxil",
+      "sha256": "F6D72E98040E0FA45EA754FC439B18A67ACB16DE01CD9A1F2AC68B0BC1DCADC5"
+    },
+    {
+      "name": "bin/shader-replace\\3592426e3e9142d8.compute.views",
+      "sha256": "A68D650B56DC0C9E07602D5956BF2A01D938E40254231DC3771727634B3D08E0"
+    },
+    {
+      "name": "bin/shader-replace\\36f04a4ed0ad1d9b.compute.dxil",
+      "sha256": "C736BA9C4A07A444F31D66EE1EEF915DB85974F967C52D8F26464551B8A6C1CA"
+    },
+    {
+      "name": "bin/shader-replace\\36f04a4ed0ad1d9b.compute.views",
+      "sha256": "9F7D6E95EA1400B4DF9BB9795394DEDF86EE5E64A3C9E9335EFB9AB1BE4BA45B"
+    },
+    {
+      "name": "bin/shader-replace\\381ef16494cc782d.compute.dxil",
+      "sha256": "18C54B305DE26CB61F5D0F6AD90B4F7B87E56A5069AFFEBA2EFA68D27997C4DE"
+    },
+    {
+      "name": "bin/shader-replace\\381ef16494cc782d.compute.views",
+      "sha256": "81AEC84EF1AD0581D8176FFB27F2A625181FE34339918FA1A31140BBC3AA995D"
+    },
+    {
+      "name": "bin/shader-replace\\3adb6fc86da11a5b.compute.dxil",
+      "sha256": "91353E5E908C91AACFC5E3F549BB5ACABA181CC7597DAA1AE7F1A006984F0B8D"
+    },
+    {
+      "name": "bin/shader-replace\\3adb6fc86da11a5b.compute.views",
+      "sha256": "9A7D6F30C5E89433516BCF11DC51F94955C97702DAE1ED276DD78B860BBC3F32"
+    },
+    {
+      "name": "bin/shader-replace\\3d121c93c7f9a057.compute.dxil",
+      "sha256": "3D713B94D23A4E83375C10D204F12F693A1C3DBA7CE3436BD15F76102FBE8F6B"
+    },
+    {
+      "name": "bin/shader-replace\\3d121c93c7f9a057.compute.views",
+      "sha256": "39BD22BEEB4C3B6DFAA66FF3DC6B478AD8A2DD0C3B4FDE249DC38D1798DBBBBE"
+    },
+    {
+      "name": "bin/shader-replace\\41d9434155880e8a.compute.dxil",
+      "sha256": "F98D8561D3397C4BBFB7D9D00CAD14A2A9E01CD9F98F45A61AB99E086D99899E"
+    },
+    {
+      "name": "bin/shader-replace\\41d9434155880e8a.compute.views",
+      "sha256": "C3A36E4999F2FA3C5F1A5836D523B9A617403BA7E40A1C8849F2BDE9C2F3E069"
+    },
+    {
+      "name": "bin/shader-replace\\43ce3255529b200a.compute.dxil",
+      "sha256": "7BEF9F9ABBAD6C360AB2FC66542B2C207D7BF9C137A39464F79CB523E568EB92"
+    },
+    {
+      "name": "bin/shader-replace\\43ce3255529b200a.compute.views",
+      "sha256": "950EB83D8833D2D9ACE127D29A81100451D974B85CAF1A12CD3C9CDA020207BF"
+    },
+    {
+      "name": "bin/shader-replace\\43e24028d4a1faef.pixel.dxil",
+      "sha256": "B7F53287388442B38791F2F0DCE49928A8E702737780E4D24E890A2F00C38952"
+    },
+    {
+      "name": "bin/shader-replace\\43fc2af1f70920f1.pixel.dxil",
+      "sha256": "455C0EBB809077FE97ED1B967E4C68F505CD52DE75643C5678441EF79DB3DD09"
+    },
+    {
+      "name": "bin/shader-replace\\456f02b52910aabc.pixel.dxil",
+      "sha256": "9B97013E412691A9773B9D77A6E414C8B87622D1BD7ADC0963048BD1D80E3328"
+    },
+    {
+      "name": "bin/shader-replace\\47c46db387f30d7e.compute.dxil",
+      "sha256": "434A458E49263DB7E86B6BA61664B58ECAA36E5E7737F5E51D35F6326953E020"
+    },
+    {
+      "name": "bin/shader-replace\\47c46db387f30d7e.compute.views",
+      "sha256": "060FA5C40FCF96C6E182D1FAF2F86309E30D496D0A2B9A2BC4D99F86F90D0BA2"
+    },
+    {
+      "name": "bin/shader-replace\\4e816e1ef600ddcf.compute.dxil",
+      "sha256": "C232D4AD6225E4BCB44B192019A98D8CC4BD3D850B1BADD0279170D49DFD0CBB"
+    },
+    {
+      "name": "bin/shader-replace\\4e816e1ef600ddcf.compute.views",
+      "sha256": "8CFD2807FF00C3EC4D7E7EEAC31AC2E2F60D720D7E126A84EA4381B4167D18DC"
+    },
+    {
+      "name": "bin/shader-replace\\51ada146938b49a2.compute.dxil",
+      "sha256": "417A8048EB6CABE2D8E92E0544D983FDF44E3DC42ACEB685A08BFFEEE6BBCB10"
+    },
+    {
+      "name": "bin/shader-replace\\51ada146938b49a2.compute.views",
+      "sha256": "DCCF0AD09AE51BAA5E15B6336ED72FF4A5E480EE2F0669B3011AF419F1B98402"
+    },
+    {
+      "name": "bin/shader-replace\\534b3645dd344ab2.compute.dxil",
+      "sha256": "257CE4368E3C14EF627F3742FC84DA3D2B3BC5DCE503EA719F2CCB868111F055"
+    },
+    {
+      "name": "bin/shader-replace\\534b3645dd344ab2.compute.views",
+      "sha256": "438A1CDB9F3964B50EFFC31DEC12A5856C493D50BD919E023AE981F6EEE15399"
+    },
+    {
+      "name": "bin/shader-replace\\559d9f0184e15fe3.compute.dxil",
+      "sha256": "75031B21F5D03FB243218D467AF4F40DD5C0825DD76CE45A764391E08FDAA180"
+    },
+    {
+      "name": "bin/shader-replace\\559d9f0184e15fe3.compute.views",
+      "sha256": "EB8231D2DC6B47F5878DBA9E47EBDEDFCA2D9098C8F73D0D1F351EFFD825D790"
+    },
+    {
+      "name": "bin/shader-replace\\5bd95fdec765c0d6.mesh.dxil",
+      "sha256": "FC464EB46A418A3B94D2A6D166F792EE3282E426FC8142A85273691E13744E1A"
+    },
+    {
+      "name": "bin/shader-replace\\5f13c9550dc4ab39.compute.dxil",
+      "sha256": "CF45AA5CE4682CC6D060B6293A07D569138F4712C827FE27B2059049EB9EC6FA"
+    },
+    {
+      "name": "bin/shader-replace\\5f13c9550dc4ab39.compute.views",
+      "sha256": "3369E75620AB7BC3534E6E47DF2DC0C04177EF81795B969A182A17CD50EC2799"
+    },
+    {
+      "name": "bin/shader-replace\\645f920002a6a43f.compute.dxil",
+      "sha256": "6FC0AAABCF05BD0B8E3E74EE529B12492F44DCAB8792424DEE293EFEE417F42D"
+    },
+    {
+      "name": "bin/shader-replace\\645f920002a6a43f.compute.views",
+      "sha256": "2212F5068355D78F487BD3CEF85FA88228656504306E7A69DE30B790B6693549"
+    },
+    {
+      "name": "bin/shader-replace\\64ea0f3428db6a24.pixel.dxil",
+      "sha256": "C358EA2A9C3423F7CC15E2093C3FAA76E671D63A1C6F78471836A15EFB067648"
+    },
+    {
+      "name": "bin/shader-replace\\6539386abadf88c7.pixel.dxil",
+      "sha256": "EEDE0AACB9015A353E5818863C7E72ED029227159BECCE78A291B19019E47679"
+    },
+    {
+      "name": "bin/shader-replace\\6871d6e4b3ac9a10.compute.dxil",
+      "sha256": "F8413FD5EFAFC3055ABA1C6F06E315F3E8EC3D240523239729D18E6CB66129F8"
+    },
+    {
+      "name": "bin/shader-replace\\693d1d787d4a22eb.compute.dxil",
+      "sha256": "B2AF581EAB02508304EABC62A4C6BEC7FE66B8EDCDEFF373D18F0FC84768EBBA"
+    },
+    {
+      "name": "bin/shader-replace\\693d1d787d4a22eb.compute.views",
+      "sha256": "3110BC3C3D0A6B2A78599F0FD0A476DA24417E9F7DDD08CA7890D584210D67E1"
+    },
+    {
+      "name": "bin/shader-replace\\6d7fe7745ab9c6d8.compute.dxil",
+      "sha256": "D0305BE8EAD7C4813B31F897BA68A8594C5B0B6CC293130A592129C20D152B22"
+    },
+    {
+      "name": "bin/shader-replace\\6d7fe7745ab9c6d8.compute.views",
+      "sha256": "0BECC4DDA929ECAE4474756EAB4EB6F1490DF9C5512CF67AFCD3956DB236AC05"
+    },
+    {
+      "name": "bin/shader-replace\\72c739b61097456d.vertex.dxil",
+      "sha256": "CC69B6928517E9B4BDF8A5FCCB047F037FEC2E36516641E670B59078F34000C8"
+    },
+    {
+      "name": "bin/shader-replace\\7c1419b5888b6d38.compute.dxil",
+      "sha256": "91EFA433D6C6D4F8DFDC64F6D43CD6A56503F08F5541B543999D259EB94216AF"
+    },
+    {
+      "name": "bin/shader-replace\\7c649c422f6208e4.pixel.dxil",
+      "sha256": "C341207FFE65247DEAA85313A78D1CF6E4488C2266A4F272D92C9BAF75942CF5"
+    },
+    {
+      "name": "bin/shader-replace\\7ec122fc9eedf367.compute.dxil",
+      "sha256": "61BD3A8FBD572D082781E20B4ED1093B86AE7437498A90FA2B0EA1354E81B639"
+    },
+    {
+      "name": "bin/shader-replace\\7ec122fc9eedf367.compute.views",
+      "sha256": "B6B2ED92E901BF81A8A688CDE2CAA07EC55B37F09CDB3887FD0E33C59FBE30F7"
+    },
+    {
+      "name": "bin/shader-replace\\813783478ebb80e6.compute.dxil",
+      "sha256": "60D1E1E67AA65197FBD30007FF79299B9F996550FEC408926CBE9DE6E517F681"
+    },
+    {
+      "name": "bin/shader-replace\\813783478ebb80e6.compute.views",
+      "sha256": "A5B0A7EF1DA45CDE0399B4EAFF2C654E2C3DD583B5571698ABE014867B2D18FA"
+    },
+    {
+      "name": "bin/shader-replace\\881646f629ed5b13.compute.dxil",
+      "sha256": "28B3A972307FCBD4504158FCC49348081AAE9F6594797A7D996897F04AC16434"
+    },
+    {
+      "name": "bin/shader-replace\\881646f629ed5b13.compute.views",
+      "sha256": "FF9E5C562D38E404780E46B3DA5757695D3939524F32087EABA5875F23A824F7"
+    },
+    {
+      "name": "bin/shader-replace\\8e5d070d8d4793ea.compute.dxil",
+      "sha256": "9EF1160A9353BCC4BD8361133AE15E136371944EA23B13082BC5B5077B540C1C"
+    },
+    {
+      "name": "bin/shader-replace\\8e5d070d8d4793ea.compute.views",
+      "sha256": "A81F22F176A967040B0CF3218035A6033B7D8BD52F5312CB840A65E0A6623426"
+    },
+    {
+      "name": "bin/shader-replace\\926c46bab3b86bd6.compute.dxil",
+      "sha256": "D867A1C8BC04AB99A2EEAFD1FD5EEB189460DA7B20A8AB70B676D085EDD412FA"
+    },
+    {
+      "name": "bin/shader-replace\\940c2635dc1312f4.compute.dxil",
+      "sha256": "C69C882BD153DFADA6482F4B996D18926021A4B8096E166E1BBEF52E9A425B0C"
+    },
+    {
+      "name": "bin/shader-replace\\96ccb14ef981fd85.compute.dxil",
+      "sha256": "77C24FF3097A4DFC1DA6FEE4F47E3C2FB3A44527103545D913E920AA2C5B4414"
+    },
+    {
+      "name": "bin/shader-replace\\96ccb14ef981fd85.compute.interface",
+      "sha256": "25677F5D15A51A38A087EF2BEB41D4466366F3B941ED3AA2156753C18452D154"
+    },
+    {
+      "name": "bin/shader-replace\\96ccb14ef981fd85.compute.views",
+      "sha256": "C169B8C3C33F97D77CBE8DF831BF2571FFB8859AD72F345A0F603F37ED197C7D"
+    },
+    {
+      "name": "bin/shader-replace\\9701445db7a7e2f9.compute.dxil",
+      "sha256": "CCC82DD424D382343186A16D0D402DB886E93EBE1F836740213E3F0205EF2EEA"
+    },
+    {
+      "name": "bin/shader-replace\\9701445db7a7e2f9.compute.views",
+      "sha256": "1E9A33983FCABB6CBD822FEB4C5060D66D1CFA9CBF01DB4BB8B84687CBD0CD42"
+    },
+    {
+      "name": "bin/shader-replace\\9ac4b1d124bf5473.compute.dxil",
+      "sha256": "65E21F14BAB9A34635C3F00D5DB98CAA3C53E04BC52C904470490776A3EEB327"
+    },
+    {
+      "name": "bin/shader-replace\\9ac4b1d124bf5473.compute.views",
+      "sha256": "DFE1E22D022D76D22A95529637510E5BBD9D40FA6D9E657C217BA37736560196"
+    },
+    {
+      "name": "bin/shader-replace\\9ad3577822ed8af2.compute.dxil",
+      "sha256": "75FC0DCC67F7359B4157F0F79E91FC8B3A7E03AC52EE87949A9E9C577DBBD51A"
+    },
+    {
+      "name": "bin/shader-replace\\9ad3577822ed8af2.compute.views",
+      "sha256": "17D3659C4770899D12DEF69CA7B7795156439BACAE4C65DF6FF1A0669914F745"
+    },
+    {
+      "name": "bin/shader-replace\\a10179ab7eda0dc3.compute.dxil",
+      "sha256": "B8F5F9BCF479824B1C1B5048E3C82E74FD054E95841475D6ECC51B676F0A406B"
+    },
+    {
+      "name": "bin/shader-replace\\a1b20bc47e3c9597.compute.dxil",
+      "sha256": "2450640C3E8A6A7FF27FF53F2C3A15FDCB5592EE3950D38729D71EF6B7C92DB2"
+    },
+    {
+      "name": "bin/shader-replace\\a1b20bc47e3c9597.compute.views",
+      "sha256": "60A0AE625445F43508FC832A5C00C06C16F7D4DC029F5A442962A9FF39AA54AE"
+    },
+    {
+      "name": "bin/shader-replace\\a1bf269d5b19f025.compute.dxil",
+      "sha256": "27A395FE3DDCC7129E8AE51D14346F27636036DDBA2C831E1A11E196D44423D5"
+    },
+    {
+      "name": "bin/shader-replace\\a25ed0e3d4d521ba.compute.dxil",
+      "sha256": "EAC80916DAF5F2E219ABA86BD6FFD70C66C7A930180B407D244274B8C6A05214"
+    },
+    {
+      "name": "bin/shader-replace\\a41f0b553a07e79d.compute.dxil",
+      "sha256": "271293723B9E8C9FCA3CCC4C9DEFF310C46AFBA681A5559EC92290CF234D0AF5"
+    },
+    {
+      "name": "bin/shader-replace\\a41f0b553a07e79d.compute.views",
+      "sha256": "1EF7A318A7708B89DACD840F5DAEFD0B86B8079C3025B8AC75E6325CA52025DB"
+    },
+    {
+      "name": "bin/shader-replace\\a74a0746279f960d.compute.dxil",
+      "sha256": "CD7D38A8E34344B0D5EB39B8710E958B5D8E975937551463B54D3427918CCC0F"
+    },
+    {
+      "name": "bin/shader-replace\\a74a0746279f960d.compute.views",
+      "sha256": "36D34A66E2A89BB7E188A36582918C12D393A00448F8AA86EF84FE0153457B9E"
+    },
+    {
+      "name": "bin/shader-replace\\a96bb7e19625fc8d.compute.dxil",
+      "sha256": "6B3F6FA9DFC887F741F67ED20C82DA71B95457631602878171E8424922F4FEDD"
+    },
+    {
+      "name": "bin/shader-replace\\a96bb7e19625fc8d.compute.views",
+      "sha256": "953D7D99DAF34C87389230AFF6D16BB19965C5714440F69F70D828FE566F4B9C"
+    },
+    {
+      "name": "bin/shader-replace\\aeb93e0888250bd3.compute.dxil",
+      "sha256": "4F8F8C4EBEF1F79DEA2A24A715FEBDEAEE031A052A1A3D18FA55F6D944465AEA"
+    },
+    {
+      "name": "bin/shader-replace\\aeb93e0888250bd3.compute.views",
+      "sha256": "36D34A66E2A89BB7E188A36582918C12D393A00448F8AA86EF84FE0153457B9E"
+    },
+    {
+      "name": "bin/shader-replace\\afeea48bbb9913ad.compute.dxil",
+      "sha256": "19ED5FD53C318692E1FC7BC121892E03EF598590310980CACBE477B866EC0448"
+    },
+    {
+      "name": "bin/shader-replace\\afeea48bbb9913ad.compute.views",
+      "sha256": "1D8B63B9C006CAEC74BD5A99D07B43D3AFA4855BEEAF0887E136664B25FD22A7"
+    },
+    {
+      "name": "bin/shader-replace\\b0f711280e298008.compute.dxil",
+      "sha256": "BF722C645A4DA8F8EC00C86320D6BAB66C0ABEDE9E68201F785EFA34A41B61E4"
+    },
+    {
+      "name": "bin/shader-replace\\b0f711280e298008.compute.views",
+      "sha256": "CF1CFAA12817A72745B6DA9133CE4C9983CAEE0B6B2287B8AA0AC7CED54411DC"
+    },
+    {
+      "name": "bin/shader-replace\\b1317a69b11072be.compute.dxil",
+      "sha256": "0AA7F0D41606B890FBFFFF0AAB3EC777B89DC6228468D9C2601B32FA1553A8E3"
+    },
+    {
+      "name": "bin/shader-replace\\b1e1f8b58b12a8bb.compute.dxil",
+      "sha256": "C037F432833E5B56213CAA3A5FA0E89E3AEEE68D1915068BAC708C524B473137"
+    },
+    {
+      "name": "bin/shader-replace\\b1e1f8b58b12a8bb.compute.views",
+      "sha256": "59F7C3690E7F50A83E608C39038F4410B8FBA6A11AE1DC55F973A86B1D4F22C9"
+    },
+    {
+      "name": "bin/shader-replace\\b1eb5db361c10621.compute.dxil",
+      "sha256": "6EF6A2ABFAAA9DE4B3AB5044CC8D1FDC6829EBAEE6ECFD4D8349AEDD02A19BCE"
+    },
+    {
+      "name": "bin/shader-replace\\b58eb3ca6ee46427.compute.dxil",
+      "sha256": "8E30F415DF2283D1E7761B907550AE9FF6DB27EF09CB12A4AAD8D222076CD84D"
+    },
+    {
+      "name": "bin/shader-replace\\b58eb3ca6ee46427.compute.views",
+      "sha256": "A68D650B56DC0C9E07602D5956BF2A01D938E40254231DC3771727634B3D08E0"
+    },
+    {
+      "name": "bin/shader-replace\\b8f3f7979d6bbc50.compute.dxil",
+      "sha256": "BB6A0C16EC509927230F369EC1357D452DAB06BB41C6F2221254439EA72E460E"
+    },
+    {
+      "name": "bin/shader-replace\\b96880482a17f632.compute.dxil",
+      "sha256": "58850D35D2D38B9F68B32CB3B11980FE99EF53E8DC4C7FEBD587661AE5C2232D"
+    },
+    {
+      "name": "bin/shader-replace\\be1e7049f0bd75d0.compute.dxil",
+      "sha256": "CB9696C6A4683016DDA166F310DB8D77F9BD485EE01C882A39EBC3E8CD67EADD"
+    },
+    {
+      "name": "bin/shader-replace\\be1e7049f0bd75d0.compute.views",
+      "sha256": "220E6D1292FB91D352972A030AAAB3FE1AA947AECF88A556DE88013BB402695D"
+    },
+    {
+      "name": "bin/shader-replace\\be59cd593738e557.compute.dxil",
+      "sha256": "CD0CC7D7EEBF60A5990B0966E780FE29F64F210F43BB459F7BEAFE2C60C772B5"
+    },
+    {
+      "name": "bin/shader-replace\\be59cd593738e557.compute.views",
+      "sha256": "AABAF83916B7BA0DF5302F9275D0A4AE4F0C11DE99CE6A3DD3C24CDB7F6DA018"
+    },
+    {
+      "name": "bin/shader-replace\\c07823591d4c66c0.compute.dxil",
+      "sha256": "9E4006284143382922B2644586B248E4B363850713C71A898AEFED09DB4C6B62"
+    },
+    {
+      "name": "bin/shader-replace\\c2d3fdeffa839418.compute.dxil",
+      "sha256": "5769812C79DFE6013B068BF9CE721003E9D3082A7CEBB731A7C766B1D0F1FF35"
+    },
+    {
+      "name": "bin/shader-replace\\c2d3fdeffa839418.compute.views",
+      "sha256": "BC9CBA98501220AAB033617AA1A82D34DF6E7C3CE62891C2A106B956B5D9DF4D"
+    },
+    {
+      "name": "bin/shader-replace\\c3f65a5eb6b8cbb3.pixel.dxil",
+      "sha256": "1294AF1FC5F21C6B7B3A36AA3F425CE86584D916D1F83138B42573C843471200"
+    },
+    {
+      "name": "bin/shader-replace\\c4183d3cbee28e8e.compute.dxil",
+      "sha256": "D6F6892321191E78974422F41C4EBA557357043705AA8772B293C51B3A4EA3FB"
+    },
+    {
+      "name": "bin/shader-replace\\c44697c4f620d86e.compute.dxil",
+      "sha256": "CB9696C6A4683016DDA166F310DB8D77F9BD485EE01C882A39EBC3E8CD67EADD"
+    },
+    {
+      "name": "bin/shader-replace\\c44697c4f620d86e.compute.views",
+      "sha256": "220E6D1292FB91D352972A030AAAB3FE1AA947AECF88A556DE88013BB402695D"
+    },
+    {
+      "name": "bin/shader-replace\\ca91c1392fd098a4.compute.dxil",
+      "sha256": "B7B10CE45F054AC86F7D5E4C524D55E67A01D48D0C2B350028C74867930DC70E"
+    },
+    {
+      "name": "bin/shader-replace\\ca91c1392fd098a4.compute.views",
+      "sha256": "0D558D0D5B03276D37EBD62D074564F12B80B01ACD57715DDF09D2FE5338F30E"
+    },
+    {
+      "name": "bin/shader-replace\\caf96a3229145fa6.compute.dxil",
+      "sha256": "FEED89DD705E4D041F46E688C748A56A0597A36DE34E21262EAF180F7EECC93C"
+    },
+    {
+      "name": "bin/shader-replace\\caf96a3229145fa6.compute.views",
+      "sha256": "157563441E3F0547AEAFD7FCFD46D77BF24ECFF93B8EA67D0564B701447A2F20"
+    },
+    {
+      "name": "bin/shader-replace\\d3c330847c597f3c.compute.dxil",
+      "sha256": "B196EA9DA16D79F8669F2D38A8E82A7369BA243D256C89C695481E771C6CC09A"
+    },
+    {
+      "name": "bin/shader-replace\\d50c03da6d935d87.compute.dxil",
+      "sha256": "04B49CB90AD78491BE59D04952ABC188F7D3899F99829CB695341975CE7F9D73"
+    },
+    {
+      "name": "bin/shader-replace\\d50c03da6d935d87.compute.views",
+      "sha256": "7EF577D66712AA1179396624AD5DC4103D117EE22E2A63710F37737E358B7F80"
+    },
+    {
+      "name": "bin/shader-replace\\d5f6125b52723fc9.compute.dxil",
+      "sha256": "B7B10CE45F054AC86F7D5E4C524D55E67A01D48D0C2B350028C74867930DC70E"
+    },
+    {
+      "name": "bin/shader-replace\\d5f6125b52723fc9.compute.views",
+      "sha256": "15CE69F9B71202D83B3048B7BF6308EC8A2C4098858804A56935CF54859769BD"
+    },
+    {
+      "name": "bin/shader-replace\\d72397c79be4bd1a.compute.dxil",
+      "sha256": "52F924E575A9C07D64ECA5CAB66EE4A07C3CDFC62A974258465FA3FFF1C154D0"
+    },
+    {
+      "name": "bin/shader-replace\\dbdbf36298727135.compute.dxil",
+      "sha256": "5650E45CD1B3FFFF4622750C93C10238EE3FC56B8591CBB5708E957A92B60C0D"
+    },
+    {
+      "name": "bin/shader-replace\\dbdbf36298727135.compute.interface",
+      "sha256": "9B8F516FC98E901B055893712D5806BB4AB8550315E24A0F9098A0D2D1D12DC5"
+    },
+    {
+      "name": "bin/shader-replace\\dbdbf36298727135.compute.views",
+      "sha256": "EC1D216BF4128D1C3D74126BF2194CDCFC591CB677CE8B28E6051B5AF8A4F8C4"
+    },
+    {
+      "name": "bin/shader-replace\\e4a9f58e3acfcf7b.compute.dxil",
+      "sha256": "F5F1DA0EBA05718141FACFAF45EA900FCC1A233F7D27169CB8C7ED8250454BC0"
+    },
+    {
+      "name": "bin/shader-replace\\e732a8b4bea4c0dd.vertex.dxil",
+      "sha256": "67F19AA35C77E3AEC39491FDBF38565296837B30422FADC7446E2FE439082DBC"
+    },
+    {
+      "name": "bin/shader-replace\\e8c962358d862e3f.compute.dxil",
+      "sha256": "D2D694B92BF77319C8734300411F64F600607A62417B23C36378DA911BA40614"
+    },
+    {
+      "name": "bin/shader-replace\\e8c962358d862e3f.compute.views",
+      "sha256": "F0813CDAE4D06A4F837E9302CA1738F4205843138F75688CA9F74B510D03FFE2"
+    },
+    {
+      "name": "bin/shader-replace\\e9c39e7efe3c508d.compute.dxil",
+      "sha256": "5A201898BF3D7EB68E2BE76C56797E6FAB17ED4376B09DE23FAEF0E2085FEE8E"
+    },
+    {
+      "name": "bin/shader-replace\\e9c39e7efe3c508d.compute.views",
+      "sha256": "0DC50CD9EBD53CBF1627DF3F7C4B3AE62F90E3DDA065B1FCF6A8B41129787BD3"
+    },
+    {
+      "name": "bin/shader-replace\\eae3498e6553afa8.compute.dxil",
+      "sha256": "28E2D8DE7F754012C678D2FB01D4F98197F3B2A2F2E17742BB7FDF10D6E709CA"
+    },
+    {
+      "name": "bin/shader-replace\\ecbdc68c0c21db6f.compute.dxil",
+      "sha256": "9A06085F1F4E6D55E6C842EB594B0E81B4FED132F7B750E991399568F7235F94"
+    },
+    {
+      "name": "bin/shader-replace\\f0c91b4d2578f5bf.compute.dxil",
+      "sha256": "6551BC0526C8EDD503E5F71A92DBB5BD49FCA7DBD0237F37BCBCCD2D6542FBE8"
+    },
+    {
+      "name": "bin/shader-replace\\f22a76fcb967ee59.compute.dxil",
+      "sha256": "38B6EB31BD119D232C5A5D9784CE0356C1688D5FA49C76E2196A9AEC76E05A56"
+    },
+    {
+      "name": "bin/shader-replace\\f22a76fcb967ee59.compute.views",
+      "sha256": "B7684CBC57897C4DFFA4FA9A78878AB217DA8B1F41A36294ADC7383915543D7B"
+    },
+    {
+      "name": "bin/shader-replace\\f607780aa8e502d0.compute.dxil",
+      "sha256": "C855F6AFE093ED3F5D86126AF72669027E672F0624C27CFCC92E3BA13F0B7F83"
+    },
+    {
+      "name": "bin/shader-replace\\f607780aa8e502d0.compute.views",
+      "sha256": "C7C66B35DA4AD9482A3305119455E7685D0898106E492358A4663DD1267F721A"
+    },
+    {
+      "name": "bin/shader-replace\\f656e96a62bb116b.compute.dxil",
+      "sha256": "53A4D46AB8162AFF49FE1757F93365A8859CCCAF1D0C42D1A2AA3F9AF6306757"
+    },
+    {
+      "name": "bin/shader-replace\\f656e96a62bb116b.compute.views",
+      "sha256": "AC53950BF1FA8F2F7808DE8923E794B0F57D9AFEE22E78C75C59E91B81A1877B"
+    },
+    {
+      "name": "bin/shader-replace\\f76abe011ea678b3.compute.dxil",
+      "sha256": "463A908C4D4B0E6A6EEA9BA3D712B6B8D1EE53A08922B0A215E6F5B6A7B5D9DC"
+    },
+    {
+      "name": "bin/shader-replace\\f76abe011ea678b3.compute.views",
+      "sha256": "3B1B5DBA8EC8E207E232CE3952A748ACDA5C7D0E7E38D4145772CDDC14749FBC"
+    },
+    {
+      "name": "bin/shader-replace\\f841ad74ec6e7367.mesh.dxil",
+      "sha256": "8D0EE3FABC1226DE5B959856CDC15AFDF25EA975D5EF9BEEC5C22B545E8A6292"
+    },
+    {
+      "name": "bin/shader-replace\\fb515ca95d694c18.compute.dxil",
+      "sha256": "616AFE7303EAE7F4FDF6B73C4507589872D2E9A5C46B8225644EC79195A578C6"
+    },
+    {
+      "name": "bin/shader-replace\\fb515ca95d694c18.compute.views",
+      "sha256": "BD80B02EBB430507D2E48411F2FFAC5AADF8275DBED9C41A9017690730448902"
+    },
+    {
+      "name": "bin/shader-replace\\ffd9788ba9fec033.compute.dxil",
+      "sha256": "709660F7E5AE36DD14028C3A200ECF4FF57AF608EB63EEBDFA9775F5E19B1FE3"
+    },
+    {
+      "name": "bin/shader-replace\\ffd9788ba9fec033.compute.views",
+      "sha256": "B062BCBAE0784633E844C091168CCC1A0ABD39A49CED1E243CE3B8761EAE179E"
+    },
+    {
+      "name": "bin/streamline\\nvngx_dlssg.dll",
+      "sha256": "8D59D49B36410DD6B62FEF2503A5871D347415BD85D943FA0848563A95DD50C7"
+    },
+    {
+      "name": "bin/streamline\\sl.common.dll",
+      "sha256": "38EEA3B4209AFC455636EA372B5933D65FCC13BECEC6C84D101DCFC4D8648F75"
+    },
+    {
+      "name": "bin/streamline\\sl.dlss_g.dll",
+      "sha256": "3ED9538DF724993BEA8A050195A6A78B9C8C8A566D5B05ADE477AAB3C390E90F"
+    },
+    {
+      "name": "bin/streamline\\sl.interposer.dll",
+      "sha256": "B1D7395AEBD7B9722841D64DCF7433680020B6A8E421F851C16D5BA0C2182EDF"
+    },
+    {
+      "name": "bin/streamline\\sl.pcl.dll",
+      "sha256": "5698C38E722318681F215C9FE68E45B9BEDD51378ACC699D8EEE26E961E57770"
+    },
+    {
+      "name": "bin/streamline\\sl.reflex.dll",
+      "sha256": "443577E869352436FF7EC8F4D9C90418D3E95368436CE219261E0F4F07A38122"
+    },
+    {
+      "name": "bin/vodka.exe",
+      "sha256": "7D716EA01102A3B0C18FBB2CBC139498084E10A175EB3C47A3EDBA1613AE5329"
+    },
+    {
+      "name": "first-use-seed.txt",
+      "sha256": "4C1B85D603E7AF8800093F00D6DE116C8D50D938863EA3995C587C857D45992A"
+    }
+  ]
+}

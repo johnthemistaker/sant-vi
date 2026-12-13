@@ -1,0 +1,22 @@
+414ff8e1ec647e484c56040938ab37596eac889e P0-A: trace PSO identity, phase clocks, publication and physical pool occupancy
+cb19e540241bb92c391e3527aebf4ef5373e3923 P0-A: bound sized mirrors by the taken gap and recheck true reach on reuse (44218d210, ec760fe)
+951e3ada994e5da567478c5aa7fbe1c9ad19d89e P0-A: check both R3 request ranges across ownership changes on a standalone device
+f3e9bf04c56e077248b6a24e6e5e46200792e624 P0-A: bypass all DRS write paths at device initialization for private A/B
+0fab0c1244aeb9497ba7a09b680f9f30ff23be73 P0-A: validate packed RT indices and order cross-queue RT writes (05788f5, 5507)
+71e6dc0763c42562903b87a91ec6a7272ac34ae0 P0-A: fence first discard on provably disjoint fresh placed targets (6944a2d, 848fdc1)
+2a4d1022e61ea388938222fd43ba22d54b48ad23 P0-B: resolve signed recipe offsets with demand-first shared PSOs and independent bounded retention
+20bed8cb4407f79cb5157dc166772ca3b4d326c8 P0-C: segregate fixed RT and optional geometry tiles within one DEFAULT spare limit
+5b9a33da0f06fd807572213b3758928decc24b84 P0-C: port held_fit and gate one-MiB geometry chunks separately (15e0c6869)
+a3d996db00084fdfb3390e14b2c627045231999f P0-C: relocate mapped geometry transactionally behind COPY, never AS (15e0c6869)
+03d55d895c02b33840b4da5bc1c97bd1d624eb11 P0-C: reuse fully overwritten intermediate buffers (754d68ffb) and measure loose duplication
+0b54ab8303a4223772d7dc283c98623b9e95144e P0-C test: release temporary tile descriptors before comparing physical residency
+d5b2a6ece8bf1dc68a900ec495cbfd10d5a257f1 P0-C: share only overwritten stencil transfer scratch with explicit queue hazard tracking
+096a2b54bc16febf6d5a3ffce7bf07367ca369c3 Sant-VI P0-C: relocate complete streaming textures within existing pools after earlier readers retire
+9ec71146fe4e7d895be6eacc20b8e0299149d897 Sant-VI P0-C: trace distinct texture owners and test copy churn with mapped geometry
+d8d3a1017b7ecf9be5f7ae757492e5ed1a3d09d8 Sant-VI P1: test official frame-rate field and trace effective clock requests across resets
+7ca0e0d70d6510c549d54b61371bf8d0c7061e6c Sant-VI P1: correlate CPU preparation and per-list GPU spans, COPY waits, group fences and RT zones
+4a1c319c4c9711b122a7e9871a958f41f809e0ac Sant-VI P1: stage invalidation under lock and retire shadows after unlocking (Clancy 6edd7e2)
+287eee6affe42e9035f3809c78b789874ba49b4f Sant-VI P1: compact upload conflicts by disjoint component with a bounded sweep (Vodka #435)
+2602a1bb44dd6bac018ea61e586d3510cc138a7e Sant-VI P1: batch adjacent root updates between polls and inline short barrier groups (Vodka #438)
+72f9fef1e5e6d2996649fe5706265bf3d9029b82 Sant-VI P1: optional submission FIFO with ordered signals, drain points and tracing (c0014e1)
+9d90fec28b803b53b115f2bcd6a392302dd454e8 P1 tests: measure retirement with competing readers and pathological upload ranges

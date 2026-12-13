@@ -1,0 +1,187 @@
+diff --git a/crates/larp-shader/src/emit/bitcode/opt.rs b/crates/larp-shader/src/emit/bitcode/opt.rs
+index 43e7b2c..fa93448 100644
+--- a/crates/larp-shader/src/emit/bitcode/opt.rs
++++ b/crates/larp-shader/src/emit/bitcode/opt.rs
+@@ -13196,3 +13196,117 @@ mod pr3145_tests {
+         assert!(has_sat, "med3(x, 0.0, 1.0) should fold to Saturate(x)");
+     }
+ }
++
++// Restrict contraction to scalar i32 in one block. Both instructions and
++// UMad produce the low 32 bits, including on overflow. Do not extend the
++// lifetime of either multiplicand across a long stretch of instructions.
++#[cfg(test)]
++impl Module {
++    pub(crate) fn s32_contract_integer_addresses(&mut self) -> usize {
++        let ty = self.int(32);
++        let mut uses = vec![0u8; self.insts.len()];
++        for block in &self.blocks {
++            for &i in block.phis.iter().chain(&block.body) {
++                for_each_operand(&self.insts[i as usize].op, |v| {
++                    if let V::Inst(j) = v {
++                        uses[j as usize] = uses[j as usize].saturating_add(1);
++                    }
++                });
++            }
++            if let Some(Term::CondBr(V::Inst(j), _, _)) = block.term {
++                uses[j as usize] = uses[j as usize].saturating_add(1);
++            }
++        }
++        let mut merged = 0;
++        let mut decl = None;
++        for b in 0..self.blocks.len() {
++            for pos in 1..self.blocks[b].body.len() {
++                let i = self.blocks[b].body[pos] as usize;
++                if self.insts[i].ty != ty { continue; }
++                let Op::Bin(Bin::Add, l, r) = self.insts[i].op else {continue};
++                for (product, addend) in [(l,r),(r,l)] {
++                    let V::Inst(j)=product else {continue};
++                    if uses[j as usize]!=1 || self.insts[j as usize].ty!=ty ||
++                        !self.blocks[b].body[pos.saturating_sub(8)..pos].contains(&j){ continue; }
++                    let Op::Bin(Bin::Mul,x,y)=self.insts[j as usize].op else {continue};
++                    let (function,opcode)=*decl.get_or_insert_with(||{
++                        let sig=self.func_ty(ty,vec![ty;4]);
++                        let V::Func(f)=self.function("dx.op.tertiary.i32",sig,Some(Attr::ReadNone),false) else {unreachable!()};
++                        (f,self.i32(49))
++                    });
++                    self.insts[i].op=Op::Call(function,vec![opcode,x,y,addend]);
++                    merged+=1;
++                    break;
++                }
++            }
++        }
++        if merged>0 { self.drop_dead(); }
++        merged
++    }
++}
++
++#[cfg(test)]
++#[test]
++fn s32_integer_only() {
++    for (extra,swap) in [(false,false),(false,true),(true,false)] {
++        let mut m=Module::default();
++        let b=m.new_block();
++        let ty=m.int(32);
++        let out=m.global("o",ty,3);
++        let x=m.load(b,out);
++        let y=m.i32(0xfffffffbu32);
++        let product=m.bin(b,Bin::Mul,x,y);
++        let sum=if swap {m.bin(b,Bin::Add,y,product)} else {m.bin(b,Bin::Add,product,y)};
++        if extra {m.store(b,out,product);}
++        m.store(b,out,sum);m.terminate(b,Term::Ret);
++        assert_eq!(m.s32_contract_integer_addresses(),usize::from(!extra));
++        assert_eq!(m.s32_contract_integer_addresses(),0);
++    }
++    let mut seed=0xffff_ffffu32;
++    for _ in 0..100000 {
++        let x=seed;
++        let y=x.rotate_left(13)^0x9305baf1;
++        let z=x.swap_bytes();
++        assert_eq!(x.wrapping_mul(y).wrapping_add(z),(u64::from(x)*u64::from(y)+u64::from(z))as u32);
++        seed=seed.wrapping_mul(1664525).wrapping_add(1013904223);
++    }
++}
++
++// Issue a scalar read-only load earlier inside the same basic block.
++// Leave all consumers in place. No load crosses another read, a call,
++// synchronization, control flow, side effect or its operand definitions.
++#[cfg(test)]
++impl Module {
++    pub(crate) fn s32_issue_scalar_srv(&mut self) -> usize {
++        let mut changes=0;
++        for b in 0..self.blocks.len() {
++            let mut earliest=0usize;
++            for pos in 0..self.blocks[b].body.len() {
++                let i=self.blocks[b].body[pos];
++                let Some((_,args,_))=self.raw_srv_load(i) else {
++                    if !matches!(self.insts[i as usize].op,
++                        Op::Bin(..)|Op::Cast(..)|Op::Cmp(..)|Op::Select(..)|Op::Extract(..)){
++                        earliest=pos+1;
++                    }
++                    continue;
++                };
++                let mut at=pos;
++                if args.get(4).is_some_and(|&mask| self.int_value(mask)==Some(1)){
++                    while at>earliest.max(pos.saturating_sub(12)) {
++                        let prev=self.blocks[b].body[at-1];
++                        if args.contains(&V::Inst(prev)){break;}
++                        at-=1;
++                    }
++                    if pos-at>=3 {
++                        self.blocks[b].body[at..=pos].rotate_right(1);
++                        changes+=1;
++                    }
++                }
++                // Conservatively protect the old position too. No crossing
++                // of consecutive reads even after the first moved.
++                earliest=pos+1;
++            }
++        }
++        changes
++    }
++}
+diff --git a/crates/larp-shader/src/emit/mod.rs b/crates/larp-shader/src/emit/mod.rs
+index ecbf0c6..aad8315 100644
+--- a/crates/larp-shader/src/emit/mod.rs
++++ b/crates/larp-shader/src/emit/mod.rs
+@@ -1423,3 +1423,41 @@ fn signature(part: &[u8]) -> Result<Vec<container::SigElement>, ShaderError> {
+     }
+     Ok(out)
+ }
++
++#[cfg(test)]
++#[test]
++#[ignore="CPU DXIL validation, private shader corpus"]
++fn s32_mesh_corpus(){
++    let root=std::path::PathBuf::from(std::env::var_os("S32_DXIL").unwrap());
++    assert!(root.is_absolute() && root.ends_with("mesh-corpus"));
++    set_host_max_wave(32);set_host_nvidia(true);set_view_heap_limit(999999);set_view_title_limit(606782);
++    let mut validator=validator::Validator::load(validator::Validator::default_path().as_deref()).unwrap();
++    let switch=|key| {
++        let v=std::env::var(key).unwrap();
++        assert!(matches!(v.as_str(),"0"|"1"));
++        v
++    };
++    let mode=format!("u{}-i{}",switch("LARP_S32_UMAD"),switch("LARP_S32_ISSUE"));
++    let mut count=0;
++    for f in std::fs::read_dir(&root).unwrap(){
++        let p=f.unwrap().path();
++        if p.extension().is_some_and(|s|s=="container"){
++            let src=std::fs::read(&p).unwrap();
++            let key=p.file_stem().unwrap().to_str().unwrap();
++            assert_eq!(key,&blake3::hash(&src).to_hex().as_str()[..16]);
++            let mut shader=translate(&src).unwrap();
++            let bytes=shader.dxil.len();
++            validator.validate(&mut shader.dxil).unwrap();
++            let dst=p.with_extension(format!("{mode}.dxil"));
++            if dst.exists() {
++                assert_eq!(std::fs::read(dst).unwrap(),shader.dxil,"non-deterministic output for {mode}");
++            } else {
++                use std::io::Write;
++                std::fs::File::create_new(dst).unwrap().write_all(&shader.dxil).unwrap();
++            }
++            println!("S32_DXIL {key} {mode} {bytes}");
++            count+=1;
++        }
++    }
++    assert!(count>=6);
++}
+diff --git a/crates/larp-shader/src/emit/shader.rs b/crates/larp-shader/src/emit/shader.rs
+index 1f4b215..99697aa 100644
+--- a/crates/larp-shader/src/emit/shader.rs
++++ b/crates/larp-shader/src/emit/shader.rs
+@@ -869,6 +869,14 @@ impl Shader {
+         let passes = super::shader_opt() & super::bitcode::opt::MODULE;
+         if passes != 0 {
+             self.m.optimise(passes);
++            #[cfg(test)]
++            if self.mesh.is_some() && std::env::var_os("LARP_S32_UMAD").is_some_and(|v| v=="1") {
++                self.m.s32_contract_integer_addresses();
++            }
++            #[cfg(test)]
++            if self.mesh.is_some() && std::env::var_os("LARP_S32_ISSUE").is_some_and(|v| v=="1") {
++                self.m.s32_issue_scalar_srv();
++            }
+             let used = self.m.usage();
+             for (flag, used) in [
+                 (flags::ROVS, used.rovs),

@@ -1,0 +1,47 @@
+{
+  "0": {
+    "submitted": 0,
+    "single_locks": 0,
+    "batch_locks": 0,
+    "single_told": 0,
+    "batch_told": 0,
+    "slots": 0,
+    "no_change": 100
+  },
+  "1": {
+    "submitted": 100,
+    "single_locks": 100,
+    "batch_locks": 100,
+    "single_told": 56,
+    "batch_told": 56,
+    "slots": 279,
+    "no_change": 44
+  },
+  "4": {
+    "submitted": 400,
+    "single_locks": 400,
+    "batch_locks": 100,
+    "single_told": 196,
+    "batch_told": 178,
+    "slots": 629,
+    "no_change": 6
+  },
+  "32": {
+    "submitted": 3200,
+    "single_locks": 3200,
+    "batch_locks": 100,
+    "single_told": 629,
+    "batch_told": 356,
+    "slots": 875,
+    "no_change": 0
+  },
+  "256": {
+    "submitted": 25600,
+    "single_locks": 25600,
+    "batch_locks": 100,
+    "single_told": 751,
+    "batch_told": 346,
+    "slots": 858,
+    "no_change": 0
+  }
+}

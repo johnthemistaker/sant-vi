@@ -1,0 +1,19 @@
+{
+  "cumulative": {
+    "original": 3742,
+    "sant-control-02": 3746,
+    "sant-control-warm": 3747,
+    "s3-cold32": 3760,
+    "s3-tiled": 3765,
+    "s3-plain": 3769,
+    "s3-64": 3770,
+    "s3-128": 3770,
+    "s3-direct": 3770,
+    "s3-detile": 3776,
+    "s3-compact": 3778,
+    "s3-40": 3821,
+    "s3-diag": 3827
+  },
+  "not_in_index": 2,
+  "resident_sha256": "102796da603eb4161086a6afb0a062c2ff5721c00537969c68a67220b3cdba96"
+}

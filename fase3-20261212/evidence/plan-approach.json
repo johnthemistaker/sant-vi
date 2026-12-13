@@ -1,0 +1,13 @@
+{
+  "sha256": "453470afe322002ccd965cedf6b7790facfa58688ada591c1076ec6814b78e42",
+  "original": "4137d817149d7e68dced1d85c537b1b08cf0ef2d292d1659ea42d6064f634aae",
+  "expanded": 3926,
+  "verify": [
+    "10199eec0965590cb71d34fc058c4b13",
+    "b281512e131e4f4fba657bf70ab0bc49"
+  ],
+  "added": [
+    "b281512e131e4f4fba657bf70ab0bc49"
+  ],
+  "event": "2026-12-12T14:58:54.755644Z  INFO larp_gpu::pipeline::make::resident: S3 create key=b281512e131e4f4fba657bf70ab0bc49 base=b281512e131e4f4fba657bf70ab0bc49 quad=false compute=false ahead=false us=4700850 cached_us=0 cold_us=4638730 rejected=0 ready=true frame=3924"
+}

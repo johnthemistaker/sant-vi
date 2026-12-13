@@ -1,0 +1,374 @@
+diff --git a/crates/larp-gpu/src/heapfeed.rs b/crates/larp-gpu/src/heapfeed.rs
+index 0def7f1..bcdb65f 100644
+--- a/crates/larp-gpu/src/heapfeed.rs
++++ b/crates/larp-gpu/src/heapfeed.rs
+@@ -82,15 +82,57 @@ pub(crate) fn mapped_heap_allowed(upload_heaps: bool) -> bool {
+ /// for the bytes of those decided before ([`direct`]).
+ /// Nothing with `LARP_HEAP_DIRECT` and `LARP_OBJECT_DIRECT` off (two loads).
+ pub(crate) fn cut(number: u64) {
+-    if direct::in_use() {
+-        let epoch = {
+-            let _feed = feed();
+-            direct::cut_locked(number)
+-        };
+-        direct::wait_written(epoch);
+-    } else if crate::bufobj::direct_wanted() {
+-        direct::cut_locked(number);
++    let heap = direct::in_use();
++    let obj = crate::bufobj::direct_wanted();
++    if !heap && !obj {
++        return;
+     }
++    // The heap's cut, under the feed's lock while heap-direct writes are
++    // decided there (without them the numbering alone still moves, as
++    // before, since object-direct stamps read it).
++    let epoch = if heap {
++        let _feed = feed();
++        direct::cut_locked(number)
++    } else {
++        direct::cut_locked(number)
++    };
++    // P2: a second epoch bump serialized against object-direct closes (under
++    // `OWNED_SENDS`), so the waits below cannot miss one in flight.
++    let obj_epoch = if obj { Some(crate::shadow::cut_objdirect_epoch()) } else { None };
++    direct::wait_written(epoch);
++    if let Some(obj_epoch) = obj_epoch {
++        direct::wait_written(obj_epoch);
++    }
++}
++
++/// Submission `number`'s lists were handed to the card (`Host::submit`,
++/// right after `send_groups` / `send_lists`, on every path past [`cut`]
++/// via a guard): closes the post-cut window ([`direct`]).
++pub(crate) fn executed(number: u64) {
++    direct::executed(number);
++}
++
++/// Whether a cut submission has not been handed to the card yet: writes in
++/// place must fall back to their queued copies meanwhile ([`direct`]).
++pub(crate) fn post_cut() -> bool {
++    direct::post_cut()
++}
++
++/// The cut's second epoch bump for object-direct closes
++/// (`crate::shadow`, which holds `OWNED_SENDS` across it).
++pub(crate) fn bump_direct_epoch() -> u64 {
++    direct::bump_epoch_locked()
++}
++
++/// An object-direct close enters the shared write epoch: `n` writes decided
++/// (call with `OWNED_SENDS` held, before dropping it).
++pub(crate) fn direct_write_enter(n: usize) -> u64 {
++    direct::writing(n)
++}
++
++/// The `n` writes of `epoch` entered by [`direct_write_enter`] have landed.
++pub(crate) fn direct_write_done(epoch: u64, n: usize) {
++    direct::written(epoch, n)
+ }
+ 
+ /// The newest host submission past its cut ([`cut`]): a write in place now
+@@ -2015,15 +2057,25 @@ pub fn written(address: usize, len: usize, event: Event) {
+                 count(REFUSED + 1, (passed - kept) as u64);
+             }
+         }
+-        let direct_epoch = (!in_place.is_empty()).then(|| direct::writing(in_place.len()));
++        // `LARP_HEAP_DIRECT`: the memcpy order taken while the feed's lock
++        // is still held (P1: concurrent announcements' bytes land in
++        // decision order, never interleaved), the epoch entered under it
++        // too so the cut waits for these bytes.
++        let direct = if in_place.is_empty() {
++            None
++        } else {
++            Some((direct::write_order(), direct::writing(in_place.len())))
++        };
+         drop(feed);
+         count(HELD_US, held.elapsed().as_micros() as u64);
+-        // `LARP_HEAP_DIRECT`: the bytes taken in place, with no lock held.
+-        if let Some(direct_epoch) = direct_epoch {
++        // `LARP_HEAP_DIRECT`: the bytes taken in place, with no feed lock
++        // held but serialized against each other in announcement order.
++        if let Some((order, direct_epoch)) = direct {
+             for &(from, dst, len) in &in_place {
+                 take(from, dst, len);
+             }
+             direct::written(direct_epoch, in_place.len());
++            drop(order);
+             in_place.clear();
+         }
+         // Made for a range that came out otherwise: dropped unlocked.
+diff --git a/crates/larp-gpu/src/heapfeed/direct.rs b/crates/larp-gpu/src/heapfeed/direct.rs
+index 1caeabf..8b22d71 100644
+--- a/crates/larp-gpu/src/heapfeed/direct.rs
++++ b/crates/larp-gpu/src/heapfeed/direct.rs
+@@ -176,6 +176,23 @@ static MARKS: OnceLock<Marks> = OnceLock::new();
+ /// feed's lock.
+ static CUT: AtomicU64 = AtomicU64::new(0);
+ 
++/// The newest host submission whose lists were handed to the card
++/// ([`executed`], fired from `Host::submit` right after `send_groups` /
++/// `send_lists`, on every path past the cut via a guard). P0 (#5707): a
++/// write in place decided while `CUT > EXECUTED` would be stamped
++/// `CUT + 1` ("first seen by N+1") yet land in card memory ahead of
++/// submission N's GPU reads, tearing across them; while the window is open
++/// every write falls back to its queued copy instead.
++static EXECUTED: AtomicU64 = AtomicU64::new(0);
++
++/// Serializes the card-buffer memcpys of writes decided in place, in
++/// announcement order. P1 (#5707): concurrent `written` calls otherwise race
++/// each other's write-combining stores over overlapping ranges. Taken while
++/// the feed's lock is still held (so memcpy order matches decision order)
++/// and released after the bytes land and drain; never the reverse order
++/// (the feed's lock is never acquired while this is held).
++static WRITE_ORDER: std::sync::Mutex<()> = std::sync::Mutex::new(());
++
+ /// Raised at each cut, under the feed's lock; writes in place decided under
+ /// it are counted in [`WRITING`] by its parity until their bytes are written.
+ static EPOCH: AtomicU64 = AtomicU64::new(0);
+@@ -197,10 +214,23 @@ pub(super) fn start(heap_len: usize) {
+     let _ = MARKS.set(Marks::new(heap_len));
+ }
+ 
++/// Whether a cut submission has not been handed to the card yet (P0,
++/// #5707): writes in place must fall back to their queued copies meanwhile.
++pub(super) fn post_cut() -> bool {
++    CUT.load(Acquire) != EXECUTED.load(Acquire)
++}
++
+ /// Heap offsets `[from, to)` (`from < to`): whether they may be written in
+ /// place now. Under the feed's lock. Counted.
+ pub(super) fn may(from: usize, to: usize) -> bool {
+     let Some(m) = MARKS.get() else { return false };
++    // P0: decided after a cut but before its execute, a write stamped
++    // `CUT + 1` would land ahead of that submission's GPU reads.
++    if post_cut() {
++        COUNTS[4].fetch_add(1, Relaxed);
++        COUNTS[5].fetch_add((to - from) as u64, Relaxed);
++        return false;
++    }
+     let verdict = m.check(from, to, crate::host::finished(), CUT.load(Relaxed));
+     let bytes = (to - from) as u64;
+     match verdict {
+@@ -283,6 +313,30 @@ pub(super) fn cut_now() -> u64 {
+     CUT.load(Relaxed)
+ }
+ 
++/// Submission `number`'s lists were handed to the card: from here on a write
++/// decided in place is first seen by a later submission, so the post-cut
++/// window closes. Fired on every path past the cut (a guard in
++/// `Host::submit`); `fetch_max` so a stale fire can never move it back.
++pub(super) fn executed(number: u64) {
++    EXECUTED.fetch_max(number, Relaxed);
++}
++
++/// The cut's second epoch bump, for object-direct closes: call while holding
++/// `OWNED_SENDS` (`crate::shadow`), after [`cut_locked`]. Closes enter their
++/// write epoch under that same lock, so one is either counted in an epoch
++/// the cut waits for or enters the next one (decided after the cut, hence
++/// covered by the [`post_cut`] gate). Returns the waited epoch.
++pub(super) fn bump_epoch_locked() -> u64 {
++    EPOCH.fetch_add(1, Relaxed)
++}
++
++/// The card-buffer memcpy order of writes decided in place (P1, #5707):
++/// take while the feed's lock is still held, hold across the bytes landing
++/// and draining. Never acquire the feed's lock while this is held.
++pub(super) fn write_order() -> std::sync::MutexGuard<'static, ()> {
++    WRITE_ORDER.lock().unwrap_or_else(|e| e.into_inner())
++}
++
+ /// Waits until the writes in place of `epoch` (decided before its cut) have
+ /// their bytes in the card buffer: a short spin, then yields. The feed's
+ /// lock is not held.
+@@ -439,4 +493,33 @@ mod tests {
+         assert!(!mapped_heap_allowed(false));
+         assert!(mapped_heap_allowed(true));
+     }
++
++    #[test]
++    fn post_cut_window_and_epoch_wait() {
++        use std::sync::atomic::Ordering::Relaxed;
++        // P0: CUT past EXECUTED reads as post-cut until the execute fires.
++        // (Kept in one test so no other test can interleave on the globals.)
++        let cut = super::CUT.load(Relaxed).max(super::EXECUTED.load(Relaxed)) + 1;
++        super::cut_locked(cut);
++        assert!(super::post_cut(), "a cut without an execute must read as post-cut");
++        super::executed(cut);
++        assert!(!super::post_cut(), "the execute must close the window");
++        // P2: the shared epoch carries an in-flight write past a cut: the
++        // cut's waited epoch is the entered one, and its wait blocks until
++        // the bytes land. (This is the exact pattern `objdirect::written`
++        // and `heapfeed::cut` use.)
++        let epoch = super::writing(1);
++        let waited = super::cut_locked(super::CUT.load(Relaxed) + 1);
++        assert_eq!(waited, epoch);
++        std::thread::scope(|s| {
++            let waiter = s.spawn(|| super::wait_written(waited));
++            std::thread::sleep(std::time::Duration::from_millis(20));
++            assert!(!waiter.is_finished(), "the cut must wait for the entered write's bytes");
++            super::written(epoch, 1);
++            waiter.join().unwrap();
++        });
++        // Leave no trace: close the second cut's window again.
++        super::executed(super::CUT.load(Relaxed));
++        assert!(!super::post_cut());
++    }
+ }
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index b10fee7..81e8973 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -6606,6 +6606,35 @@ fn prepend_batch<T>(prefix: &mut Vec<T>, target: &mut Vec<T>, ends: &mut [usize]
+     }
+ }
+ 
++/// P0 (#5707): fires `heapfeed::executed` for a cut submission once its
++/// lists are handed to the card, on every path past `heapfeed::cut` (else
++/// `EXECUTED` would stick below `CUT` and direct writes would fall back
++/// forever). Fire explicitly after the execute; the drop is only a backstop
++/// (`fail` aborts instead of returning, so it never fires on failure).
++struct CutExecuted {
++    number: u64,
++    fired: bool,
++}
++
++impl CutExecuted {
++    fn executed(number: u64) -> Self {
++        Self { number, fired: false }
++    }
++
++    fn fire(&mut self) {
++        if !self.fired {
++            self.fired = true;
++            crate::heapfeed::executed(self.number);
++        }
++    }
++}
++
++impl Drop for CutExecuted {
++    fn drop(&mut self) {
++        self.fire();
++    }
++}
++
+ impl Host {
+     /// Whether the host runs mesh shaders at shader model 6.6 (translated
+     /// mesh shaders need both); logged once.
+@@ -10387,6 +10416,9 @@ impl Host {
+         // queued heap copies and object uploads, cut this submission so writes
+         // in place decided before it land before the GPU sees it.
+         crate::heapfeed::cut(this_submission);
++        // P0: `EXECUTED` must reach this cut on every path past it; fired
++        // after the execute below, with the drop as backstop.
++        let mut cut_executed = CutExecuted::executed(this_submission);
+         // Signal after the copy uploads so the fence can complete during
+         // tile mapping and the rest of submission preparation.
+         self.signal_copies();
+@@ -10481,6 +10513,7 @@ impl Host {
+                 }
+                 self.send_groups(&mut submitted, queue, &lists, &ends)
+             });
++            cut_executed.fire();
+             self.card_sent(queue);
+             lists.clear();
+             SUBMIT_LISTS.set(lists);
+@@ -10660,6 +10693,7 @@ impl Host {
+             }
+             let _ = (i, started);
+         }
++        cut_executed.fire();
+         crate::cardzones::layers_unread();
+         FINISHED.store(this_submission, Ordering::Release);
+         let gpu = prepared.elapsed();
+diff --git a/crates/larp-gpu/src/shadow.rs b/crates/larp-gpu/src/shadow.rs
+index bc327c4..0e55803 100644
+--- a/crates/larp-gpu/src/shadow.rs
++++ b/crates/larp-gpu/src/shadow.rs
+@@ -4623,6 +4623,16 @@ pub(crate) fn owned_sends(number: u64) -> Vec<OwnedSend> {
+     sends
+ }
+ 
++/// `heapfeed::cut`'s second epoch bump for object-direct closes: under
++/// `OWNED_SENDS`, so a close entering its write epoch under the same lock
++/// (`objdirect::written`) is either counted in an epoch the cut waits for
++/// or enters the next one (decided after the cut, hence covered by the
++/// post-cut gate). `heapfeed::cut` calls this after its own cut.
++pub(crate) fn cut_objdirect_epoch() -> u64 {
++    let _sends = OWNED_SENDS.lock().unwrap_or_else(|e| e.into_inner());
++    crate::heapfeed::bump_direct_epoch()
++}
++
+ fn insert_entry<S>(
+     map: &mut BTreeMap<(u64, usize), Entry<S>>,
+     key: (u64, usize),
+diff --git a/crates/larp-gpu/src/shadow/objdirect.rs b/crates/larp-gpu/src/shadow/objdirect.rs
+index 4ffccbc..f16209c 100644
+--- a/crates/larp-gpu/src/shadow/objdirect.rs
++++ b/crates/larp-gpu/src/shadow/objdirect.rs
+@@ -10,12 +10,15 @@
+ //! while one waits for a take; and the first submission that can see the
+ //! newest write in place, numbered by the host submissions' cut
+ //! (`crate::heapfeed::direct_cut`). A close's upload is queued as before
+-//! while a queued upload of the copy has not run or a submission in flight
+-//! is the first to see the copy's newest write in place. The decision is
+-//! made under `OWNED_SENDS` (so in order with the uploads queued around it);
+-//! the bytes are written under the copy's own lock with `OWNED_SENDS` let
+-//! go, inside the close's call, so before any title submission that comes
+-//! after the close.
++//! while a queued upload of the copy has not run, while a submission in
++//! flight is the first to see the copy's newest write in place, or while a
++//! cut submission has not been handed to the card yet (`post_cut`). The
++//! decision is made under `OWNED_SENDS` (so in order with the uploads queued
++//! around it); the close enters the shared write epoch under it too, and the
++//! bytes are written under the copy's own lock with `OWNED_SENDS` let go,
++//! inside the close's call, so before any title submission that comes after
++//! the close. `heapfeed::cut` waits for the epoch, bumping it under the same
++//! lock, so it cannot miss an in-flight close.
+ //!
+ //! PCIe safety: the copy's mapping is write-combined card memory. It is only
+ //! ever written (title memory is read beside it, never the card back, not
+@@ -84,6 +87,14 @@ pub(super) fn written(shadow: &Arc<Shadow>) -> bool {
+     let len = shadow.len as usize;
+     let sends = OWNED_SENDS.lock().unwrap_or_else(|e| e.into_inner());
+     let (finished, cut) = (crate::host::finished(), crate::heapfeed::direct_cut());
++    // A cut submission not yet handed to the card: a write stamped `cut + 1`
++    // now would land in card memory ahead of that submission's GPU reads.
++    if crate::heapfeed::post_cut() {
++        drop(sends);
++        COUNTS[2].fetch_add(1, Relaxed);
++        COUNTS[3].fetch_add(len as u64, Relaxed);
++        return false;
++    }
+     if !crate::heapfeed::direct_may_write(d.marks[0].load(Relaxed), d.marks[1].load(Relaxed), finished, cut) {
+         drop(sends);
+         COUNTS[2].fetch_add(1, Relaxed);
+@@ -91,6 +102,10 @@ pub(super) fn written(shadow: &Arc<Shadow>) -> bool {
+         return false;
+     }
+     d.marks[1].fetch_max(cut + 1, Relaxed);
++    // Enter the shared write epoch while `OWNED_SENDS` is still held, so
++    // `heapfeed::cut` (which bumps it under the same lock) cannot miss this
++    // close when it waits for the bytes.
++    let epoch = crate::heapfeed::direct_write_enter(1);
+     #[cfg(feature = "diagnostics")]
+     check::written(shadow);
+     let writing = d.lock.lock().unwrap_or_else(|e| e.into_inner());
+@@ -116,15 +131,9 @@ pub(super) fn written(shadow: &Arc<Shadow>) -> bool {
+         }
+         crate::bufobj::sent(object, crate::bufobj::Sent::Close, into);
+     }
+-    // (Drains the write-combining buffers before the lock goes.)
+-    #[cfg(target_arch = "x86_64")]
+-    // SAFETY: `SFENCE` only orders the CPU's own stores; no memory is
+-    // touched.
+-    unsafe {
+-        std::arch::x86_64::_mm_sfence()
+-    };
+-    #[cfg(not(target_arch = "x86_64"))]
+-    std::sync::atomic::fence(std::sync::atomic::Ordering::SeqCst);
++    // (Drains the write-combining buffers before the lock goes, and leaves
++    // the shared write epoch the cut waits for.)
++    crate::heapfeed::direct_write_done(epoch, 1);
+     drop(writing);
+     COUNTS[0].fetch_add(1, Relaxed);
+     COUNTS[1].fetch_add(len as u64, Relaxed);

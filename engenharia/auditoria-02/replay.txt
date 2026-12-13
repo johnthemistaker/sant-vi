@@ -1,0 +1,25 @@
+select_sum_ms 14739.2875 5744.018 10 10
+wall_ms 17857.9855 7754.745 10 10
+
+=== MODE_A_ALL8_COLD ===
+Scenario                                     |    Union(s)  Sav% |  >500   >1s |    Max(ms) | HoldAdd PreW_done ExRAM InWorld
+----------------------------------------------------------------------------------------------------------------------------
+overrun 84 6 2090.0
+overrun 121 6 2417.0
+overrun 329 6 1416.0
+overrun 127 6 1883.0
+overrun 72 6 758.0
+overrun 243 6 1047.0
+PW-6w: M1B PreWorld 6w (0s hold, 0 RAM)      | 34.10/42.88 20.5% | 20/20 11/11 | 4114/9280 |    0.0s      329p     0    0.0s
+
+=== MODE_B1_CHAIN_0175fa2 (B->UI1->UI2->UIW->U->I) ===
+Scenario                                     |    Union(s)  Sav% |  >500   >1s |    Max(ms) | HoldAdd PreW_done ExRAM InWorld
+----------------------------------------------------------------------------------------------------------------------------
+overrun 329 6 1416.0
+PW-6w: M1B PreWorld 6w (0s hold, 0 RAM)      | 16.22/24.96 35.0% | 11/11  6/ 6 | 3642/9280 |    0.0s      646p     0    0.0s
+
+=== MODE_B2_CHAIN_REFLEX (R1->R2) ===
+Scenario                                     |    Union(s)  Sav% |  >500   >1s |    Max(ms) | HoldAdd PreW_done ExRAM InWorld
+----------------------------------------------------------------------------------------------------------------------------
+overrun 84 6 2090.0
+PW-6w: M1B PreWorld 6w (0s hold, 0 RAM)      | 14.29/17.91 20.2% |  9/ 9  5/ 5 | 4114/7212 |    0.0s      641p     0    0.0s

@@ -1,0 +1,146 @@
+{
+ "rows": [
+  {
+   "name": "observed",
+   "union_removed_us": 0,
+   "fixed_time_ceiling": 21.696980132868944
+  },
+  {
+   "name": "f2-selected",
+   "union_removed_us": 295685,
+   "fixed_time_ceiling": 21.723587054434216
+  },
+  {
+   "name": "fit09",
+   "union_removed_us": 21868285,
+   "fixed_time_ceiling": 23.85813021127973
+  },
+  {
+   "name": "all",
+   "union_removed_us": 39587756,
+   "fixed_time_ceiling": 25.952749180220383
+  }
+ ],
+ "no_wait": [
+  {
+   "frame": 2716,
+   "duration": 1044380,
+   "concurrent_publications": []
+  },
+  {
+   "frame": 2740,
+   "duration": 124992,
+   "concurrent_publications": []
+  },
+  {
+   "frame": 4448,
+   "duration": 117503,
+   "concurrent_publications": []
+  },
+  {
+   "frame": 4456,
+   "duration": 103596,
+   "concurrent_publications": []
+  },
+  {
+   "frame": 4462,
+   "duration": 111669,
+   "concurrent_publications": []
+  },
+  {
+   "frame": 4474,
+   "duration": 109721,
+   "concurrent_publications": []
+  },
+  {
+   "frame": 4788,
+   "duration": 111284,
+   "concurrent_publications": []
+  },
+  {
+   "frame": 4960,
+   "duration": 224561,
+   "concurrent_publications": []
+  },
+  {
+   "frame": 4965,
+   "duration": 239876,
+   "concurrent_publications": []
+  },
+  {
+   "frame": 5091,
+   "duration": 259912,
+   "concurrent_publications": []
+  },
+  {
+   "frame": 5269,
+   "duration": 133504,
+   "concurrent_publications": []
+  },
+  {
+   "frame": 5332,
+   "duration": 145106,
+   "concurrent_publications": []
+  },
+  {
+   "frame": 5334,
+   "duration": 142326,
+   "concurrent_publications": []
+  },
+  {
+   "frame": 5338,
+   "duration": 247009,
+   "concurrent_publications": []
+  },
+  {
+   "frame": 5340,
+   "duration": 418382,
+   "concurrent_publications": []
+  },
+  {
+   "frame": 5342,
+   "duration": 256628,
+   "concurrent_publications": []
+  },
+  {
+   "frame": 5346,
+   "duration": 149661,
+   "concurrent_publications": []
+  },
+  {
+   "frame": 7029,
+   "duration": 115094,
+   "concurrent_publications": []
+  },
+  {
+   "frame": 7032,
+   "duration": 246281,
+   "concurrent_publications": []
+  },
+  {
+   "frame": 7034,
+   "duration": 636340,
+   "concurrent_publications": []
+  },
+  {
+   "frame": 7036,
+   "duration": 564871,
+   "concurrent_publications": []
+  },
+  {
+   "frame": 7038,
+   "duration": 572342,
+   "concurrent_publications": []
+  },
+  {
+   "frame": 7040,
+   "duration": 270085,
+   "concurrent_publications": []
+  },
+  {
+   "frame": 7042,
+   "duration": 148178,
+   "concurrent_publications": []
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+944a3dcac4e76d2731707100672a71cd35a4df38 Refill remaining PSO slots from verifiable recipes after static priorities and trace first demand
+f0565e14605910ac7daad68fdc272be47c9001f6 Test bounded guard snapshots and mixed upload runs independently
+727b3ed8cf264193268dd0d2620a49fa1d7295f5 Sample submit stages and link selected mesh and pixel zones to GPU timestamps
+11f3657c697d1bee6072c0e82520088cfbe80ad7 Evaluate bounded best fit inside the selected DEFAULT heap without relocation
+97d2813b38e83783ab881efd0e60b31ac5276c5d Distinguish native promotions and sync timing, compare both span paths explicitly

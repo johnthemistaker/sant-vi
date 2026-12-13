@@ -1,0 +1,145 @@
+{
+ "revision": "a1f94effe3a94254f6b2d21b64c8bfaf08408ef4",
+ "base": "0175fa27aa00da84991a54cf769c4db64be707a0",
+ "exe": "af21393fcff1c1cfc68af148d9926cab0a91dac72f75b09581d88fce377b8298",
+ "patch": "da82916d401e6f16e17aa183463f8eceae58b73a3ecda68d0ff6b2f708bfc07c",
+ "test": "c7b634073f7b32256b54e779e6d16cacb3ee4c7102971b19b7f1a845e0eefed1",
+ "package": 202,
+ "variants_verified": 204,
+ "original": 31935,
+ "private": 63444,
+ "common": {
+  "other": 11,
+  "blob": 5627,
+  "shader": 26050,
+  "data": 33
+ },
+ "local": {
+  "rows": [
+   {
+    "size": "512x256",
+    "yaw": "1.5",
+    "x": "256",
+    "far": "250",
+    "near": "250",
+    "hud": "ff0000ff",
+    "fence": "1"
+   },
+   {
+    "size": "1920x1080",
+    "yaw": "-1.5",
+    "x": "960",
+    "far": "985",
+    "near": "985",
+    "hud": "ff0000ff",
+    "fence": "2"
+   },
+   {
+    "size": "1920x1080",
+    "yaw": "0.75",
+    "x": "960",
+    "far": "947",
+    "near": "947",
+    "hud": "ff0000ff",
+    "fence": "3"
+   },
+   {
+    "size": "768x384",
+    "yaw": "-1.5",
+    "x": "384",
+    "far": "393",
+    "near": "393",
+    "hud": "ff0000ff",
+    "fence": "4"
+   },
+   {
+    "size": "512x256",
+    "yaw": "1.5",
+    "x": "256",
+    "far": "250",
+    "near": "250",
+    "hud": "ff0000ff",
+    "fence": "5"
+   }
+  ],
+  "module": "C:\\Sant-VI-dev\\reflex-32\\Jogar\\bin\\latewarp\\nvngx_latewarp.dll",
+  "sha256": "4cd075c1602458f731480db39c8c84965fb15c36e77c5ecc3304a6c199a893d2",
+  "log": "b4b48decae36d2530ad8c80a80a172e8954dcbf92e9e23a3a45eed849cbabe61"
+ },
+ "stage": {
+  "rows": [
+   {
+    "size": "512x256",
+    "yaw": "1.5",
+    "x": "256",
+    "far": "250",
+    "near": "250",
+    "hud": "ff0000ff",
+    "fence": "1"
+   },
+   {
+    "size": "1920x1080",
+    "yaw": "-1.5",
+    "x": "960",
+    "far": "985",
+    "near": "985",
+    "hud": "ff0000ff",
+    "fence": "2"
+   },
+   {
+    "size": "1920x1080",
+    "yaw": "0.75",
+    "x": "960",
+    "far": "947",
+    "near": "947",
+    "hud": "ff0000ff",
+    "fence": "3"
+   },
+   {
+    "size": "768x384",
+    "yaw": "-1.5",
+    "x": "384",
+    "far": "393",
+    "near": "393",
+    "hud": "ff0000ff",
+    "fence": "4"
+   },
+   {
+    "size": "512x256",
+    "yaw": "1.5",
+    "x": "256",
+    "far": "250",
+    "near": "250",
+    "hud": "ff0000ff",
+    "fence": "5"
+   }
+  ],
+  "module": "S:\\Sant-VI-dev\\reflex-0175fa2\\bin\\a1f94ef\\latewarp\\nvngx_latewarp.dll",
+  "sha256": "4cd075c1602458f731480db39c8c84965fb15c36e77c5ecc3304a6c199a893d2",
+  "log": "c186f8849da448dc7fb993ac17bf091339163935cbe85d0f4f6804478e46cd88"
+ },
+ "controls": {
+  "01": {
+   "cmd": "01 - Controle B - Reflex Boost - 40 FPS.cmd",
+   "warp": "0",
+   "samples": 8,
+   "frames": "48",
+   "epoch": "89c4194be2d2d5a75099a216b9ac75c54b87587f394d149643f309bbee3e3150",
+   "journal": 1999
+  },
+  "02": {
+   "cmd": "02 - B - Reflex Boost + Frame Warp EXP - 40 FPS.cmd",
+   "warp": "1",
+   "samples": 8,
+   "frames": "48",
+   "epoch": "14c565986a3ffb8f3786c52629cb317a0dc801ae5ba8eb9688062c7193266b27",
+   "journal": 1999
+  }
+ },
+ "free": 17299787776,
+ "drs": [
+  "4016e878529fe92d28f9919c1d0862341db22e8762ba8a6d15c74168e9345917",
+  "ba2a5a7cd871f9a03d5c12c190b375501af7eacf5d9568021beb6cf6f83098d9"
+ ],
+ "test_markers_absent": true
+}

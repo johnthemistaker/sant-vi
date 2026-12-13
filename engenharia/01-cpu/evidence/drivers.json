@@ -1,0 +1,172 @@
+{
+  "B": {
+    "blocks": 30,
+    "rows": 106,
+    "matched": 30,
+    "frames": 4075.0,
+    "corr_ns": {
+      "entries": -0.1411,
+      "placed": -0.1327,
+      "draw": 0.0288,
+      "retaken": 0.1881,
+      "emptied": -0.3884,
+      "exe": 0.0157
+    },
+    "sums": {
+      "calls": 28077.0,
+      "small_calls": 28007.0,
+      "split_calls": 70.0,
+      "targets_missed": 0.0,
+      "later_groups_waited_for_flights": 0.0,
+      "unmatched": 0.0,
+      "read_refresh": 0.0,
+      "read_fill": 0.0,
+      "read_host": 0.0,
+      "read_copy": 0.0,
+      "title_write": 0.0,
+      "run": 0.0
+    },
+    "weighted": {
+      "plan_check_ms_per_frame": 0.001,
+      "sent_early_per_frame": 0.01721,
+      "ms_gained_per_frame": 0.01764,
+      "groups_per_frame": 0.03469
+    }
+  },
+  "UI2": {
+    "blocks": 32,
+    "rows": 75,
+    "matched": 32,
+    "frames": 4529.0,
+    "corr_ns": {
+      "entries": 0.4008,
+      "placed": 0.3514,
+      "draw": 0.4879,
+      "retaken": 0.6882,
+      "emptied": -0.2198,
+      "exe": 0.4022
+    },
+    "sums": {
+      "calls": 32137.0,
+      "small_calls": 32003.0,
+      "split_calls": 134.0,
+      "targets_missed": 0.0,
+      "later_groups_waited_for_flights": 0.0,
+      "unmatched": 0.0,
+      "read_refresh": 0.0,
+      "read_fill": 0.0,
+      "read_host": 0.0,
+      "read_copy": 0.0,
+      "title_write": 0.0,
+      "run": 0.0
+    },
+    "weighted": {
+      "plan_check_ms_per_frame": 0.00213,
+      "sent_early_per_frame": 0.02988,
+      "ms_gained_per_frame": 0.02182,
+      "groups_per_frame": 0.05939
+    }
+  },
+  "UIW": {
+    "blocks": 27,
+    "rows": 101,
+    "matched": 27,
+    "frames": 3724.0,
+    "corr_ns": {
+      "entries": -0.0032,
+      "placed": 0.0131,
+      "draw": -0.0,
+      "retaken": 0.4425,
+      "emptied": -0.3759,
+      "exe": 0.2166
+    },
+    "sums": {
+      "calls": 25922.0,
+      "small_calls": 25917.0,
+      "split_calls": 5.0,
+      "targets_missed": 0.0,
+      "later_groups_waited_for_flights": 0.0,
+      "unmatched": 0.0,
+      "read_refresh": 0.0,
+      "read_fill": 0.0,
+      "read_host": 0.0,
+      "read_copy": 0.0,
+      "title_write": 0.0,
+      "run": 0.0
+    },
+    "weighted": {
+      "plan_check_ms_per_frame": 0.00019,
+      "sent_early_per_frame": 0.0015,
+      "ms_gained_per_frame": 0.00038,
+      "groups_per_frame": 0.00263
+    }
+  },
+  "U": {
+    "blocks": 29,
+    "rows": 204,
+    "matched": 29,
+    "frames": 3850.0,
+    "corr_ns": {
+      "entries": 0.1663,
+      "placed": 0.1354,
+      "draw": 0.1932,
+      "retaken": 0.2989,
+      "emptied": -0.512,
+      "exe": 0.4337
+    },
+    "sums": {
+      "calls": 27067.0,
+      "small_calls": 27039.0,
+      "split_calls": 28.0,
+      "targets_missed": 0.0,
+      "later_groups_waited_for_flights": 0.0,
+      "unmatched": 0.0,
+      "read_refresh": 0.0,
+      "read_fill": 0.0,
+      "read_host": 0.0,
+      "read_copy": 0.0,
+      "title_write": 0.0,
+      "run": 0.0
+    },
+    "weighted": {
+      "plan_check_ms_per_frame": 0.00062,
+      "sent_early_per_frame": 0.00738,
+      "ms_gained_per_frame": 0.00754,
+      "groups_per_frame": 0.01441
+    }
+  },
+  "I": {
+    "blocks": 20,
+    "rows": 79,
+    "matched": 20,
+    "frames": 2636.0,
+    "corr_ns": {
+      "entries": -0.4892,
+      "placed": -0.3987,
+      "draw": -0.0498,
+      "retaken": 0.1664,
+      "emptied": -0.3066,
+      "exe": -0.1294
+    },
+    "sums": {
+      "calls": 18168.0,
+      "small_calls": 17999.0,
+      "split_calls": 169.0,
+      "targets_missed": 0.0,
+      "later_groups_waited_for_flights": 0.0,
+      "unmatched": 0.0,
+      "read_refresh": 0.0,
+      "read_fill": 0.0,
+      "read_host": 0.0,
+      "read_copy": 0.0,
+      "title_write": 0.0,
+      "run": 0.0
+    },
+    "weighted": {
+      "plan_check_ms_per_frame": 0.00579,
+      "sent_early_per_frame": 0.06402,
+      "ms_gained_per_frame": 0.07919,
+      "groups_per_frame": 0.12851
+    }
+  }
+}

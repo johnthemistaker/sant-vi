@@ -1,0 +1,619 @@
+diff --git a/crates/larp-gpu/src/cardzones.rs b/crates/larp-gpu/src/cardzones.rs
+index a4335c4..d9e5524 100644
+--- a/crates/larp-gpu/src/cardzones.rs
++++ b/crates/larp-gpu/src/cardzones.rs
+@@ -488,6 +488,7 @@ fn behind_name(behind: u8) -> &'static str {
+ /// the queue ahead of them (`WAIT_` bits).
+ #[derive(Clone, Copy, Default)]
+ pub(crate) struct Sending {
++    link: crate::timeline::Context,
+     submission: u64,
+     clock: u64,
+     behind: u8,
+@@ -498,6 +499,7 @@ impl Sending {
+     fn now(host: &crate::host::Host, queue: usize) -> Self {
+         static SUBMISSIONS: AtomicU64 = AtomicU64::new(0);
+         Sending {
++            link: crate::timeline::context(),
+             submission: SUBMISSIONS.fetch_add(1, Ordering::Relaxed) + 1,
+             clock: host.queue_clock(queue).map_or(0, |(now, _)| now),
+             behind: WAITS[queue].swap(0, Ordering::Relaxed),
+@@ -508,7 +510,7 @@ impl Sending {
+ thread_local! {
+     /// How the submission this thread prepares was sent, from its first
+     /// lists' send on.
+-    static SENT: Cell<Sending> = const { Cell::new(Sending { submission: 0, clock: 0, behind: 0 }) };
++    static SENT: Cell<Sending> = const { Cell::new(Sending { link: crate::timeline::Context::EMPTY, submission: 0, clock: 0, behind: 0 }) };
+ }
+ 
+ /// Before lists of the submission this thread prepares go to host queue
+@@ -613,7 +615,7 @@ pub(crate) fn layers_landed(layers: &mut Vec<Layer>, run: usize, sent: Sending)
+     let n = layers.iter().take_while(|l| l.at.unwrap_or(0) <= run).count();
+     let done: Vec<Layer> = layers.drain(..n).collect();
+     for layer in &done {
+-        landed_on(layer.queue, &layer.zones, if layer.ahead { layer.sent } else { sent });
++        landed_on(layer.queue, &layer.zones, if layer.ahead { layer.sent } else { sent },0);
+     }
+     SPARE.lock().unwrap_or_else(|e| e.into_inner()).extend(done);
+ }
+@@ -659,11 +661,11 @@ pub(crate) fn landed(queue: usize, list: &HostList, sent: Sending) {
+     if !on() {
+         return;
+     }
+-    landed_on(queue, &list.zones, sent);
++    landed_on(queue, &list.zones, sent,list.id());
+ }
+ 
+ /// [`landed`] for a list whose marks are `zones`.
+-fn landed_on(queue: usize, zones: &OnList, sent: Sending) {
++fn landed_on(queue: usize, zones: &OnList, sent: Sending,list_id:u64) {
+     let m = zones.marks();
+     let Some(stamps) = m.stamps.as_ref().filter(|_| m.closed == m.marks.len() + 1) else {
+         return;
+@@ -673,6 +675,18 @@ fn landed_on(queue: usize, zones: &OnList, sent: Sending) {
+     let t = unsafe { std::slice::from_raw_parts(stamps.at, m.closed + usize::from(m.probed)) };
+     if times() {
+         sum(queue, &m.marks, t);
++        if crate::timeline::on(){
++            for (k,mark) in m.marks.iter().enumerate() {
++                let code=match mark.name.as_ref() {
++                    "layer: position copies for the builds"=>1,
++                    "layer: ray-tracing structure builds"=>2,
++                    "layer: streamed texture compaction"=>3,
++                    "layer: relocate geometry"=>4,
++                    _=>continue,
++                };
++                crate::timeline::emit_for("gpu_zone",sent.link,0,[list_id,queue as u64,code,t[k],t[k+1],sent.submission]);
++            }
++        }
+         // The list's end: its close, or behind the read-back a close that
+         // measured it took first, so that the time to the next list holds
+         // one read-back as any list's does.
+@@ -682,6 +696,7 @@ fn landed_on(queue: usize, zones: &OnList, sent: Sending) {
+             end = end.max(t[m.closed]);
+         }
+         SPANS[queue].lock().unwrap_or_else(|e| e.into_inner()).spans.push(Span {
++            list_id,
+             start: t[0],
+             end,
+             sent,
+@@ -747,6 +762,7 @@ const BETWEEN: &str = "between lists";
+ /// A list landed on a host queue: its first and last timestamp, how it was
+ /// sent, and the name of its last mark.
+ struct Span {
++    list_id:u64,
+     start: u64,
+     end: u64,
+     sent: Sending,
+@@ -816,12 +832,20 @@ const SENT_LATE_MS: u64 = 1;
+ /// sending thread before the call that sends, so what the host's own
+ /// queueing of the call takes counts as time the queue had the list.
+ /// `late`: [`SENT_LATE_MS`] in the queue's ticks.
+-fn between(queue: usize, late: u64) -> Gaps {
++fn cut_gap(reach:u64, start:u64, clock:u64)->(u64,u64) {
++    let cut=clock.clamp(reach,start);
++    (cut-reach,start-cut)
++}
++
++fn between(queue: usize, late: u64, hz:u64) -> Gaps {
+     let mut spans = SPANS[queue].lock().unwrap_or_else(|e| e.into_inner());
+     let mut landed = std::mem::take(&mut spans.spans);
+     landed.sort_unstable_by_key(|s| s.start);
+     let mut gaps = Gaps::default();
+     for s in landed {
++        if crate::timeline::on() {
++            crate::timeline::emit_for("gpu_list",s.sent.link,0,[s.list_id,queue as u64,s.start,s.end,s.sent.clock,s.sent.submission]);
++        }
+         if spans.reach != 0 && s.start > spans.reach {
+             let gap = s.start - spans.reach;
+             gaps.all.add(gap);
+@@ -832,7 +856,11 @@ fn between(queue: usize, late: u64) -> Gaps {
+                 gaps.unknown.add(gap);
+                 0
+             } else {
+-                let cut = s.sent.clock.clamp(spans.reach, s.start);
++                let (not_sent,queued) = cut_gap(spans.reach,s.start,s.sent.clock);
++                let cut = spans.reach + not_sent;
++                if crate::timeline::on() {
++                    crate::timeline::emit_for("gap",s.sent.link,0,[s.list_id,queue as u64,not_sent,queued,u64::from(s.sent.behind),hz]);
++                }
+                 gaps.unsent.add(cut - spans.reach);
+                 gaps.sent.add(s.start - cut);
+                 let behind = usize::from(s.sent.behind & 7);
+@@ -883,7 +911,8 @@ pub(crate) fn report() {
+     let mut stood: Vec<String> = Vec::new();
+     for queue in 0..2 {
+         let hz = crate::host::host().and_then(|h| h.queue_clock(queue)).map(|(_, hz)| hz).filter(|&hz| hz != 0);
+-        let gaps = between(queue, hz.map_or(0, |hz| hz * SENT_LATE_MS / 1000));
++        let gaps = between(queue, hz.map_or(0, |hz| hz * SENT_LATE_MS / 1000),hz.unwrap_or(0));
++        crate::timeline::event("frequency",0,[queue as u64,hz.unwrap_or(0),0,0,0,0]);
+         let Some(sums) = SUMS[queue].lock().unwrap_or_else(|e| e.into_inner()).take() else {
+             continue;
+         };
+@@ -1018,3 +1047,11 @@ pub(crate) fn program(stage: &str, hash: &str) -> Cow<'static, str> {
+         None => Cow::Owned(format!("{stage} {hash}")),
+     }
+ }
++
++#[cfg(test)]
++#[test]
++fn f2_gap_only_splits_known_inter_submission_ticks() {
++    assert_eq!(cut_gap(100,400,80),(0,300));
++    assert_eq!(cut_gap(100,400,177),(77,223));
++    assert_eq!(cut_gap(100,400,500),(300,0));
++}
+diff --git a/crates/larp-gpu/src/frame.rs b/crates/larp-gpu/src/frame.rs
+index 297c92c..6af4e37 100644
+--- a/crates/larp-gpu/src/frame.rs
++++ b/crates/larp-gpu/src/frame.rs
+@@ -88,6 +88,7 @@ pub(crate) extern "system" fn set_interval(
+         0 => SIXTIETH,
+         us => Duration::from_micros(u64::from(us)),
+     };
++    crate::timeline::event("interval",0,[length as u64,interval.as_nanos() as u64,0,0,0,0]);
+     tracing::info!(?interval, asked_us=length, frame=current(), "frame interval: asked by the title");
+     if crate::f2::on() {
+         let requested = std::env::var("LARP_FRAME_RATE").unwrap_or_default();
+@@ -212,6 +213,7 @@ pub(crate) extern "system" fn wait(
+         let frame = FRAME.fetch_add(1, Ordering::Relaxed) + 1;
+         // The title's frame as it begins one: the origin event's new token.
+         larp_tracy::frame_mark_named!("title frame (origin event)");
++        crate::timeline::event("origin",0,[frame,tick,wait.as_micros() as u64,kind as u64,flags as u64,0]);
+         crate::host::tick();
+         crate::stall::start();
+         crate::reflex::submit_begin();
+diff --git a/crates/larp-gpu/src/heapfeed.rs b/crates/larp-gpu/src/heapfeed.rs
+index 367b571..05d414f 100644
+--- a/crates/larp-gpu/src/heapfeed.rs
++++ b/crates/larp-gpu/src/heapfeed.rs
+@@ -2991,6 +2991,7 @@ pub(crate) fn send(number: u64, send: impl FnOnce(&[CopyUp<&ID3D12Resource>])) {
+     thread_local! {
+         static SPARE: std::cell::RefCell<Vec<Queued>> = const { std::cell::RefCell::new(Vec::new()) };
+     }
++    let _feed_span=crate::timeline::span("heapfeed",number,0);
+     let mut queued = SPARE.take();
+     let mut made = None;
+     let (mut guard, held) = loop {
+@@ -3141,6 +3142,9 @@ pub(crate) fn send(number: u64, send: impl FnOnce(&[CopyUp<&ID3D12Resource>])) {
+         SPARE.set(queued);
+         return;
+     }
++    if crate::timeline::on() {
++        crate::timeline::event("feed_ready",0,[number,queued.len() as u64,queued.iter().map(|q|q.len).sum(),0,0,0]);
++    }
+     if crate::cardzones::times() {
+         lie(&queued);
+     }
+diff --git a/crates/larp-gpu/src/host.rs b/crates/larp-gpu/src/host.rs
+index fae53f1..3a9361b 100644
+--- a/crates/larp-gpu/src/host.rs
++++ b/crates/larp-gpu/src/host.rs
+@@ -7435,6 +7435,7 @@ impl Host {
+     /// and write (the upload buffers and the destinations) is the caller's
+     /// to keep until then.
+     pub(crate) fn copy_send<R: std::borrow::Borrow<ID3D12Resource>>(&self, number: u64, copies: &[CopyUp<R>]) {
++        let _copy_span=crate::timeline::span("copy_send",number,copies.len() as u64);
+         let _zone = larp_tracy::zone!("copy_send");
+         if copies.is_empty() {
+             return;
+@@ -7488,6 +7489,7 @@ impl Host {
+                 fail(format_args!("the copy queue's fence could not be signalled ({e})"));
+             }
+             self.copy_sent.store(value, Ordering::Release);
++            crate::timeline::event("copy_signal",0,[value,0,0,0,0,0]);
+             COPY_COUNTS[COPY_SIGNAL_COUNT].fetch_add(1, Ordering::Relaxed);
+         }
+     }
+@@ -7520,6 +7522,7 @@ impl Host {
+             fail(format_args!("a host queue could not be told to wait for the copy queue ({e})"));
+         }
+         COPY_WAITS[1].fetch_add(1, Ordering::Relaxed);
++        crate::timeline::event("copy_wait",0,[queue as u64,value,0,0,0,0]);
+         crate::cardzones::behind(queue, crate::cardzones::WAIT_COPY);
+     }
+ 
+@@ -9464,6 +9467,7 @@ impl Host {
+         // SAFETY: our queue and its fence.
+         unsafe { self.queues[queue].Signal(&self.fences[queue], value) }?;
+         self.signalled[queue].store(value, Ordering::Release);
++        crate::timeline::event("fence",0,[queue as u64,value,0,0,0,0]);
+         Ok(value)
+     }
+ 
+@@ -9513,6 +9517,7 @@ impl Host {
+         ends: &[usize],
+     ) -> windows::core::Result<(Vec<u64>, u64)> {
+         let actions = plan_group_actions(ends);
++        crate::timeline::event("prepared",0,[queue as u64,lists.len() as u64,ends.len() as u64,0,0,0]);
+         let mut marks = Vec::with_capacity(ends.len());
+         let mut start = 0;
+         for action in actions {
+@@ -10029,6 +10034,7 @@ impl Host {
+         unique: bool,
+         submitted: Option<std::sync::MutexGuard<'a, [u64; 2]>>,
+     ) -> Option<(std::sync::MutexGuard<'a, [u64; 2]>, Sent)> {
++        let trace_start=crate::timeline::now();
+         sendprep::begin();
+         let queue = if late { queue } else { crate::queues::GRAPHICS };
+         // Diagnostics, with the fed heap's check: the lists' host queue,
+@@ -10048,6 +10054,7 @@ impl Host {
+         let mut submitted = submitted.unwrap_or_else(|| self.submitted.lock().unwrap_or_else(|e| e.into_inner()));
+         #[cfg(feature = "diagnostics")]
+         let locked = std::time::Instant::now();
++        let trace_locked=crate::timeline::now();
+         crate::cardmem::placeline::mover();
+         crate::submitzones::to(crate::submitzones::Place::Plan);
+         let was_working = working(true);
+@@ -10112,6 +10119,10 @@ impl Host {
+         // The title's freed view slots whose lists have finished go back to its pool.
+         crate::slotfree::send();
+         let this_submission = STARTED.fetch_add(1, Ordering::AcqRel) + 1;
++        let _sant_submission=crate::timeline::submission(this_submission,queue,runs.len(),trace_start,trace_locked,own);
++        if crate::timeline::on(){
++            for (i,l) in runs.iter().enumerate(){crate::timeline::event("list",0,[l.id(),i as u64,queue as u64,late as u64,after[0],after[1]]);}
++        }
+         // The graphics queue's work of this submission (its sends, and its
+         // lists if they run there) goes behind a compute flight the title's
+         // value waits before it wait for. Otherwise it waits for compute
+@@ -10619,6 +10630,7 @@ impl Host {
+                 }));
+                 // Each write counts from the signal behind its list's group.
+                 let mark = marks.get(group).copied().unwrap_or(fence);
++                crate::timeline::event("group",0,[list.id(),group as u64,mark,queue as u64,0,0]);
+                 writes.extend(deferred.writes.iter().map(|&(at, what, bytes)| (at, what, bytes, mark)));
+                 group += usize::from(deferred.ends_at_write);
+             }
+@@ -11254,6 +11266,7 @@ impl HostList {
+     }
+ 
+     fn prepare_close(&self) {
++        let _sant_close=crate::timeline::span("close",self.id(),0);
+         if self.has_dirty(DIRTY_SCRATCH) && table_page::staged() {
+             // SAFETY: all table recording has finished, the list still owns the
+             // chunks, and even a deferred native close passes here before parking.
+diff --git a/crates/larp-gpu/src/host/sendprep.rs b/crates/larp-gpu/src/host/sendprep.rs
+index 00a76ec..a63cbe5 100644
+--- a/crates/larp-gpu/src/host/sendprep.rs
++++ b/crates/larp-gpu/src/host/sendprep.rs
+@@ -444,6 +444,7 @@ impl Drop for Clear {
+ /// once, sent ahead ([`super::late`]): `false` with the switch off (the
+ /// caller sends them as before), else they are sent here.
+ pub(crate) fn execute(host: &super::Host, lists: &[This], queue: usize) -> bool {
++    let _sant=crate::timeline::span("sendprep",lists.len() as u64,queue as u64);
+     let m = mode();
+     if m == OFF {
+         return false;
+@@ -459,11 +460,13 @@ pub(crate) fn execute(host: &super::Host, lists: &[This], queue: usize) -> bool
+         add(SMALL, 1);
+         return false;
+     }
++    let _plan_start=crate::timeline::now();
+     let planning = Instant::now();
+     let mut submitted = Some(host.submitted.lock().unwrap_or_else(|e| e.into_inner()));
+     let plan = plan_with(lists, threshold);
+     add(PLAN_US, planning.elapsed().as_micros() as u64);
+     let groups = plan.bounds.len() - 1;
++    crate::timeline::event("plan",_plan_start,[groups as u64,queue as u64,lists.len() as u64,0,0,0]);
+     if groups == 1 {
+         return false;
+     }
+diff --git a/crates/larp-gpu/src/lib.rs b/crates/larp-gpu/src/lib.rs
+index 52318bc..33fbd17 100644
+--- a/crates/larp-gpu/src/lib.rs
++++ b/crates/larp-gpu/src/lib.rs
+@@ -80,6 +80,7 @@ mod drivercache;
+ pub mod dxgi;
+ pub mod fence;
+ pub(crate) mod f2;
++pub(crate) mod timeline;
+ pub mod frame;
+ pub mod hdr;
+ mod finals;
+diff --git a/crates/larp-gpu/src/list/thin.rs b/crates/larp-gpu/src/list/thin.rs
+index dd67045..243f1fa 100644
+--- a/crates/larp-gpu/src/list/thin.rs
++++ b/crates/larp-gpu/src/list/thin.rs
+@@ -621,7 +621,9 @@ impl Recording {
+                 self.moved.notify_all();
+             }
+             // (A global table is read under [`reading`], at each draw.)
++            let at=crate::timeline::now();
+             let (_calls, closed) = translate(back, &chunk, &self.abandoned);
++            if at!=0 {crate::timeline::event("thin_chunk",at,[back as u64,chunk.len() as u64,_calls,u64::from(closed),0,0]);}
+             prev = Some((chunk, closed));
+         }
+     }
+@@ -766,6 +768,7 @@ pub(crate) fn submitted_as(this: This) -> This {
+ /// and lets the submitting thread steal & translate any queued recording in
+ /// the batch before ever sleeping on a condvar.
+ pub(crate) fn submitted(lists: &[This]) -> Vec<This> {
++    let _timing = crate::timeline::span("thin",lists.len() as u64,0);
+     let mut out = Vec::with_capacity(lists.len());
+     let mut slots: Vec<Option<Arc<Recording>>> = Vec::with_capacity(lists.len());
+     let mut pending: Vec<Arc<Recording>> = Vec::new();
+@@ -787,6 +790,7 @@ pub(crate) fn submitted(lists: &[This]) -> Vec<This> {
+         }
+     }
+     if !pending.is_empty() {
++        let _pending = crate::timeline::span("thin_pending",pending.len() as u64,0);
+         // Promote every queued recording in this blocking submission to the
+         // front of `READY` (preserving batch order) and immediately claim one
+         // for this thread if available.
+@@ -855,6 +859,7 @@ pub(crate) fn submitted(lists: &[This]) -> Vec<This> {
+             Some(recording) => {
+                 let back = recording.back();
+                 if !back.is_null() {
++                    crate::timeline::event("thin_back",0,[back as u64,i as u64,0,0,0,0]);
+                     final_out.push(back);
+                 }
+             }
+diff --git a/crates/larp-gpu/src/pipeline.rs b/crates/larp-gpu/src/pipeline.rs
+index 59ac175..e75c5fa 100644
+--- a/crates/larp-gpu/src/pipeline.rs
++++ b/crates/larp-gpu/src/pipeline.rs
+@@ -1121,6 +1121,7 @@ pub fn save_pipeline_cache() {
+     make::ahead::shutdown();
+     blobs::end();
+     blobs::save_created();
++    crate::timeline::flush();
+ }
+ 
+ /// The diagnostics report's line of the pipeline blobs (`blobs::report`).
+diff --git a/crates/larp-gpu/src/queue.rs b/crates/larp-gpu/src/queue.rs
+index 4ce6a55..ed7fe7c 100644
+--- a/crates/larp-gpu/src/queue.rs
++++ b/crates/larp-gpu/src/queue.rs
+@@ -709,6 +709,7 @@ extern "system" fn execute(this: This, count: u32, lists: *const This) {
+     if lists.is_null() {
+         return;
+     }
++    let _sant_call = crate::timeline::call("execute",this as u64,u64::from(count));
+     let _timed = crate::framewaits::call(crate::framewaits::Call::Execute);
+     if let Some(host) = crate::host::host() {
+         // SAFETY: the title passes `count` lists.
+@@ -808,6 +809,7 @@ extern "system" fn signal2_x(
+ /// Markers and events only matter to profilers.
+ extern "system" fn marker(_: This) {}
+ extern "system" fn signal(this: This, fence: This, value: u64) -> HRESULT {
++    let _sant = crate::timeline::call("title_signal",fence as u64,value);
+     if fence.is_null() {
+         return E_INVALIDARG;
+     }
+@@ -834,6 +836,7 @@ extern "system" fn signal(this: This, fence: This, value: u64) -> HRESULT {
+ /// ([`Held`]) until a signal or a list's bottom-of-pipe write gets the
+ /// fence there.
+ extern "system" fn wait(this: This, fence: This, value: u64) -> HRESULT {
++    let _sant = crate::timeline::call("title_wait",fence as u64,value);
+     if fence.is_null() {
+         return E_INVALIDARG;
+     }
+@@ -1007,6 +1010,7 @@ extern "system" fn present(
+     plane_parameters: *const Plane,
+     _parameters: *const u8,
+ ) -> HRESULT {
++    let _sant_present = crate::timeline::call("present",u64::from(planes),0);
+     larp_tracy::title_thread_name("title: presents");
+     let _zones = crate::submitzones::enter(crate::submitzones::Place::Present);
+     let _timed = crate::framewaits::call(crate::framewaits::Call::Present);
+diff --git a/crates/larp-gpu/src/rt.rs b/crates/larp-gpu/src/rt.rs
+index f8ff4c1..2b09bf1 100644
+--- a/crates/larp-gpu/src/rt.rs
++++ b/crates/larp-gpu/src/rt.rs
+@@ -3419,6 +3419,7 @@ mod indexed_table_tests {
+ 
+ /// [`record`] on the host list `l`; whether a pass of ours ran.
+ fn record_jobs(ready: &Ready, l: &HostList, mut jobs: Vec<Job>, rehydrate: bool) -> bool {
++    let _sant_rt=crate::timeline::span("rt_record",l.id(),jobs.len() as u64);
+     let _zone = larp_tracy::zone!("ray tracing: host structure builds recorded");
+     let Ok(l4) = l.list.cast::<ID3D12GraphicsCommandList4>() else { return false };
+     place_transforms(l, &mut jobs);
+diff --git a/crates/larp-gpu/src/timeline.rs b/crates/larp-gpu/src/timeline.rs
+new file mode 100644
+index 0000000..c199875
+--- /dev/null
++++ b/crates/larp-gpu/src/timeline.rs
+@@ -0,0 +1,204 @@
++//! Optional bounded per-list recording. No wait in producers. GPU clocks
++//! are kept separate from the monotonic host time used by f2 and scopes.
++use std::{
++    cell::Cell,
++    io::{BufWriter, Write},
++    sync::{
++        OnceLock,
++        atomic::{AtomicU64, Ordering::Relaxed},
++        mpsc,
++    },
++    time::{Duration, Instant},
++};
++type Fields = [u64; 6];
++#[derive(Clone, Copy, Default)]
++pub(crate) struct Context {
++    pub call: u64,
++    pub submission: u64,
++    pub frame: u64,
++}
++impl Context {
++    pub const EMPTY: Self = Self {
++        call: 0,
++        submission: 0,
++        frame: 0,
++    };
++}
++thread_local! {static CURRENT: Cell<Context> = const {Cell::new(Context::EMPTY)};}
++static WRITER: OnceLock<Option<mpsc::SyncSender<Message>>> = OnceLock::new();
++static DROPPED: AtomicU64 = AtomicU64::new(0);
++enum Message {
++    Row(&'static str, Context, u64, u64, u32, Fields),
++    Flush(mpsc::Sender<()>),
++}
++fn init() -> Option<mpsc::SyncSender<Message>> {
++    let path = std::env::var_os("LARP_TIMELINE_PATH")?;
++    let f = match std::fs::File::create_new(path) {
++        Ok(f) => f,
++        Err(e) => {
++            tracing::warn!(error=%e,"Sant-VI timeline file unavailable");
++            return None;
++        }
++    };
++    let (tx, rx) = mpsc::sync_channel(8192);
++    std::thread::Builder::new().name("sant-timeline".into()).spawn(move||{
++    let mut out=BufWriter::with_capacity(256*1024,f);
++    let mut since=Instant::now();
++    if writeln!(out,"event\tframe\tcall\tsubmission\tstart_us\tend_us\ttid\ta\tb\tc\td\te\tf\tdropped").is_err(){return;}
++    loop {
++        match rx.recv_timeout(Duration::from_millis(200)){
++          Ok(Message::Row(kind,x,t0,t1,thread,[a,b,c,d,e,f]))=>{
++            if writeln!(out,"{kind}\t{}\t{}\t{}\t{t0}\t{t1}\t{thread}\t{a}\t{b}\t{c}\t{d}\t{e}\t{f}\t{}",x.frame,x.call,x.submission,DROPPED.load(Relaxed)).is_err(){break;}
++          }
++          Ok(Message::Flush(done))=>{if out.flush().is_err(){break;}let _=done.send(());}
++          Err(mpsc::RecvTimeoutError::Timeout)=>{}
++          Err(mpsc::RecvTimeoutError::Disconnected)=>break,
++        }
++        if since.elapsed()>=Duration::from_millis(200){
++           if out.flush().is_err(){break;}
++           since=Instant::now();
++        }
++    }
++ }).ok()?;
++    Some(tx)
++}
++#[inline]
++pub(crate) fn on() -> bool {
++    WRITER.get_or_init(init).is_some()
++}
++#[inline]
++pub(crate) fn now() -> u64 {
++    if on() { crate::f2::us() } else { 0 }
++}
++pub(crate) fn context() -> Context {
++    if !on() {
++        return Context::EMPTY;
++    }
++    let mut x = CURRENT.get();
++    if x.frame == 0 {
++        x.frame = crate::frame::current();
++    }
++    x
++}
++pub(crate) fn emit_for(kind: &'static str, x: Context, at: u64, args: Fields) {
++    let Some(Some(tx)) = WRITER.get() else { return };
++    let end = crate::f2::us();
++    let msg = Message::Row(
++        kind,
++        x,
++        if at == 0 { end } else { at },
++        end,
++        crate::host::thread_id(),
++        args,
++    );
++    if tx.try_send(msg).is_err() {
++        DROPPED.fetch_add(1, Relaxed);
++    }
++}
++pub(crate) fn event(kind: &'static str, at: u64, args: Fields) {
++    if on() {
++        emit_for(kind, context(), at, args)
++    }
++}
++pub(crate) struct Scope(&'static str, Context, u64, Fields, Option<Context>);
++impl Drop for Scope {
++    fn drop(&mut self) {
++        emit_for(self.0, self.1, self.2, self.3);
++        if let Some(old) = self.4 {
++            CURRENT.set(old)
++        }
++    }
++}
++pub(crate) fn span(kind: &'static str, a: u64, b: u64) -> Option<Scope> {
++    if !on() {
++        return None;
++    }
++    Some(Scope(kind, context(), now(), [a, b, 0, 0, 0, 0], None))
++}
++pub(crate) fn call(kind: &'static str, a: u64, b: u64) -> Option<Scope> {
++    if !on() {
++        return None;
++    }
++    let x = Context {
++        call: crate::f2::id(),
++        submission: 0,
++        frame: crate::frame::current(),
++    };
++    Some(Scope(
++        kind,
++        x,
++        now(),
++        [a, b, 0, 0, 0, 0],
++        Some(CURRENT.replace(x)),
++    ))
++}
++pub(crate) fn submission(
++    n: u64,
++    queue: usize,
++    count: usize,
++    start: u64,
++    locked: u64,
++    own: bool,
++) -> Option<Scope> {
++    if !on() {
++        return None;
++    }
++    let x = Context {
++        submission: n,
++        ..context()
++    };
++    Some(Scope(
++        "submit",
++        x,
++        start,
++        [queue as u64, count as u64, locked, now(), own as u64, 0],
++        Some(CURRENT.replace(x)),
++    ))
++}
++pub(crate) fn flush() {
++    let Some(Some(tx)) = WRITER.get() else { return };
++    let (done, wait) = mpsc::channel();
++    if tx.try_send(Message::Flush(done)).is_ok() {
++        let _ = wait.recv_timeout(Duration::from_millis(500));
++    }
++    tracing::info!(lost = DROPPED.load(Relaxed), "Sant-VI timeline end");
++}
++
++#[cfg(test)]
++#[test]
++#[ignore = "fresh private timeline file per invocation"]
++fn synthetic_timeline() {
++    assert!(on());
++    let mut workers = vec![];
++    for i in 0..4 {
++        workers.push(std::thread::spawn(move || {
++            for k in 1..=64 {
++                assert_eq!(context().call, 0);
++                let _call = call("execute", i, 1);
++                let c = context().call;
++                let n = i * 64 + k;
++                {
++                    let _submit = submission(n, 0, 1, now(), now(), false);
++                    assert_eq!(context().submission, n);
++                    event("list", 0, [n, 0, 0, 0, 0, 0]);
++                    {
++                        let _nested = call("nested", 0, 0);
++                        assert_ne!(c, context().call);
++                    }
++                    assert_eq!(context().call, c);
++                    event("fence", 0, [0, n, 0, 0, 0, 0]);
++                }
++                assert_eq!(context().submission, 0);
++            }
++        }));
++    }
++    for worker in workers {
++        worker.join().unwrap();
++    }
++    flush();
++    assert_eq!(DROPPED.load(Relaxed), 0);
++    let path = std::env::var_os("LARP_TIMELINE_PATH").unwrap();
++    let body = std::fs::read_to_string(path).unwrap();
++    assert_eq!(body.lines().count(), 1 + 4 * 64 * 5);
++    assert!(body.lines().all(|s| s.split('\t').count() == 14));
++}

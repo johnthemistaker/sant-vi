@@ -1,0 +1,1998 @@
+{
+  "logs/config.json": [
+    2506,
+    "4fae15046211b49696d808b492f3cdccbe0a85c2cbd865c56d8044401bec197a"
+  ],
+  "logs/events.log": [
+    15028,
+    "e95c49e25a0f1f8407a42278193020f9b98388d2d789d0c238e5f512a41f9834"
+  ],
+  "logs/exit.json": [
+    491,
+    "ad33203d39e69e034163a22aea2a6cccb5d4e74fcdaa4a7393737fe081b00459"
+  ],
+  "logs/latest.jpg": [
+    20948,
+    "6c1a98e07be19b9c48f6f91015a602d7c431506594dca61d07c211a7d825feda"
+  ],
+  "logs/play.err": [
+    3354088,
+    "61f9bf9045696832de14386a557c3622e3086e371997f8109d836d9d96a1bcf3"
+  ],
+  "logs/play.log": [
+    3588,
+    "76a174980b6b396481dd8571629e63b826ff403fc52fe7ad0d0810efe5bce998"
+  ],
+  "logs/rua0001.jpg": [
+    20191,
+    "51d842039a6bac7ff3d6fb233a2e6456a6ea284305ea661cb7b93165f55e2910"
+  ],
+  "logs/rua0001.png": [
+    642575,
+    "a67af3533c5b91ef790ed156b42e554a3323c9b1e5fa3f938c64bfd941961d25"
+  ],
+  "logs/rua0002.jpg": [
+    20109,
+    "1b6dea08642206e460d5dffcb870630a6e8df72766399ee54a13b8578110ce58"
+  ],
+  "logs/rua0002.png": [
+    640301,
+    "1485f3eedfd139dda56c9b1d63d39f0fa8083e0c56fb40a173fdbcefa55b5127"
+  ],
+  "logs/rua0003.jpg": [
+    20248,
+    "73ac3caf8a075206cbf364035310e86e3d44bcaf009350ad4929bf102061b305"
+  ],
+  "logs/rua0003.png": [
+    642839,
+    "f640c50916b0d2856738130f12e10f06074ebd9407a406ade29e8ee7f5ada2a0"
+  ],
+  "logs/rua0004.jpg": [
+    20307,
+    "e3ff5bd9622623e50b470de108b543442df40f2030f56fd0bc358fd827806677"
+  ],
+  "logs/rua0004.png": [
+    642885,
+    "5a442ba7c60589e641d5a03f062746e55025967756bc40062509bd9f2edde3b9"
+  ],
+  "logs/rua0005.jpg": [
+    20400,
+    "6ff7b5952183f59dc97b6c3536673915534d1bb2a403542e7a990fe940e07529"
+  ],
+  "logs/rua0005.png": [
+    645153,
+    "1154d3ad2a3b60d164591ec76b5494be528b454ecd1ff6c6a395988bbe737fbb"
+  ],
+  "logs/rua0006.jpg": [
+    20211,
+    "8ba7933b8b707ac37860a596b1cc5b5f6510cc3bcc4f7d3d2530b7991bcb98c2"
+  ],
+  "logs/rua0006.png": [
+    638715,
+    "4a48fe49d4b86506db693f837d66dd57c40e627cfcbae5cb32a74575c5b06099"
+  ],
+  "logs/rua0007.jpg": [
+    21027,
+    "9366e99bbc5c860e4f5b9336475cb920a009a79e02aed63bf11f62c0aef90a7c"
+  ],
+  "logs/rua0007.png": [
+    672110,
+    "1db23c9025e7b3c52094ac311f8df40850915d9a08ec825bb5232bfb80993028"
+  ],
+  "logs/rua0008.jpg": [
+    20138,
+    "c1461d2b5771d9fc3a07f683dd9dd7de0700fecff386ef9696ed087d7041f889"
+  ],
+  "logs/rua0008.png": [
+    708543,
+    "01bb7ea519a21577079d251cf518884a2a6c1bf64426117777aec8aa88ecf1e0"
+  ],
+  "logs/rua0009.jpg": [
+    20051,
+    "9e887d5380e81f5a7e68e011a8c855411fd4b01393c5f16d762839926d2011d0"
+  ],
+  "logs/rua0009.png": [
+    692814,
+    "bf94ae12e17a1ad3708b7be0b8ccc6af3d4e2b582b14067e148e55a66ab66eea"
+  ],
+  "logs/rua0010.jpg": [
+    17476,
+    "3037e0358fee4ec2c6fe156243e98a01cc40d579333b0c80ba16685bd34ef7c5"
+  ],
+  "logs/rua0010.png": [
+    643312,
+    "9d90704f7e9ea6c73673126eea8529492e3003c5aea1455e1edddfa82a411f34"
+  ],
+  "logs/rua0011.jpg": [
+    16528,
+    "8d63a9d720c01930b09e93bfca1645c872fe4837615597002138f5fe0cf94969"
+  ],
+  "logs/rua0011.png": [
+    628015,
+    "ffbf3ea14e07128c69ac957a07a1effac9b7a6a265b1352b10b5b8a7a3509e8b"
+  ],
+  "logs/rua0012.jpg": [
+    16353,
+    "2972d4ffbde474d8dabee11fd492d2a3095748ce17cce84e3b4838d71c76b696"
+  ],
+  "logs/rua0012.png": [
+    625647,
+    "449a54f131e16d310f6cb88faf71693e89061e3494be69b9e744a10b81d1b92b"
+  ],
+  "logs/rua0013.jpg": [
+    15623,
+    "a964ae3318cb5db7a605eb6956d56ccf3245f0987e9b143b7b8908e8e9e5658f"
+  ],
+  "logs/rua0013.png": [
+    636952,
+    "858956fb91abd5153b9c4ac51be5919556405d9ab787ddf8a2946f12266191ef"
+  ],
+  "logs/rua0014.jpg": [
+    16484,
+    "f7884be1d2faf1888caa3e798deded23ac49165e75872ded9ec731c68c4f42bf"
+  ],
+  "logs/rua0014.png": [
+    630679,
+    "edcbf80cca0fc749f3696bce78f53be57c91fb9e2a88d5e7e97b77ec1e555aa6"
+  ],
+  "logs/rua0015.jpg": [
+    15543,
+    "a9f1ee11e3468cb449db17da7c9f030812a2b48c55c24a2fe5a6b7f46a2d1c7b"
+  ],
+  "logs/rua0015.png": [
+    631480,
+    "cf028bde94d4765767fb7d5cdb4d95a676aa140d39b5a84e352ba0038148e983"
+  ],
+  "logs/rua0016.jpg": [
+    16267,
+    "34e0934c3a10c1166a1659d95eb8e4cfe6bfdb6abbf46ccc6197c19e946c80db"
+  ],
+  "logs/rua0016.png": [
+    661988,
+    "0714015b194183c492d6305a1aa6da9476f8d523867a1e0f4f21ed68011b5e7a"
+  ],
+  "logs/rua0017.jpg": [
+    16439,
+    "49c18f0b3efc139a918ce638d70727d6b71fb085f511073fa7d331096e2cb562"
+  ],
+  "logs/rua0017.png": [
+    669857,
+    "aa05e1f5d3a1b22d4b52d929757bd2c5ff86c0691e816c132dc0cf43b376c791"
+  ],
+  "logs/rua0018.jpg": [
+    16489,
+    "ae9f12b8497037f0f6a8b83bd9511c022bb67c3d831904fd12725b0fdcb7c004"
+  ],
+  "logs/rua0018.png": [
+    670656,
+    "c10d14e51b85ae2f3bcd494084c6d13c54721b73da7e565645bb0bb660aff772"
+  ],
+  "logs/rua0019.jpg": [
+    17798,
+    "2988161545e30546b004746406570760fe41e10c4605803cc47ef9d6ae04b626"
+  ],
+  "logs/rua0019.png": [
+    658063,
+    "057c73174398c3406b0197c692378b498881ed11a2f7aa259846f1db796d2f75"
+  ],
+  "logs/rua0020.jpg": [
+    15340,
+    "8fedf09baecbc08558ffacd23d6e515468b7d1633bf4c9ac19e86b014698c027"
+  ],
+  "logs/rua0020.png": [
+    602637,
+    "223288b6d7f4820c9cbbc54beaccefc12e6ae2b5b6bfaff1b0545dbe8555c0a7"
+  ],
+  "logs/rua0021.jpg": [
+    14847,
+    "4dd3601dc9de3ebfe51d059299e0b3662123090fd8200e8f087fe6ab86ab1e71"
+  ],
+  "logs/rua0021.png": [
+    590244,
+    "6310ecfc2cad779dac8eaf44412934fa4534a257c3e86c0c0acc9b7a2dfc828d"
+  ],
+  "logs/rua0022.jpg": [
+    15124,
+    "5a8ffb283fcc325d11133dbd9a021e5e111423bee755c3cd7d4b9b2843bdff8e"
+  ],
+  "logs/rua0022.png": [
+    588621,
+    "4deb4eee6d0f6d8c72cd91c4b68b3de0a25bb79dc19af62dea7675dd34a2fc0d"
+  ],
+  "logs/rua0023.jpg": [
+    14805,
+    "84ac6c7f295016f08f5b84b27b7c4ea65c9c9807a36bb4a2d579da1828b98f3a"
+  ],
+  "logs/rua0023.png": [
+    573846,
+    "7f35e0e43e8e37bb250b95727ecf2482c6c3d5460c78b677cd1b4ff6c853fabc"
+  ],
+  "logs/rua0024.jpg": [
+    15938,
+    "7198a6aea8645137aff9aac4a7cc2380752593fcfc500cb1356631bec8c417c8"
+  ],
+  "logs/rua0024.png": [
+    602055,
+    "feb469167e5cb1ebd5f54dc56928f8002b6b602cedc4d240db578ffb4fd70400"
+  ],
+  "logs/rua0025.jpg": [
+    13431,
+    "81b5c92044bd9b88053c3c3112c4dc09ad6bc2c9109b841cf0e687556fa495dc"
+  ],
+  "logs/rua0025.png": [
+    572234,
+    "36d8212ee4ed161221f4e2f7b4477ef824c36ff3a33431773d4d4d652c219965"
+  ],
+  "logs/rua0026.jpg": [
+    13188,
+    "bb885337974de9878b0aac6d70802b25b4ebeb8925c1e98287e2d3a7e6851ab5"
+  ],
+  "logs/rua0026.png": [
+    570763,
+    "b1f60f13b15f981774f846a3a11e3234a18d7db27c70393d023b9ed59b4169de"
+  ],
+  "logs/rua0027.jpg": [
+    15500,
+    "66b05da94a740db11193662efdda34059141d7fc30ebae03b0667ccd6cab33e9"
+  ],
+  "logs/rua0027.png": [
+    644002,
+    "62b11ebe3242300b0bdad025c2fd174125c5e3b4e988daa16f346f5e296b99db"
+  ],
+  "logs/rua0028.jpg": [
+    16092,
+    "c5998b3e68c9e52c0b2d336e182e47bdbcb4725bbf1e6a2c0678f75090902a50"
+  ],
+  "logs/rua0028.png": [
+    662862,
+    "d52126762ae09b48118730a5b7b6940f8217269bd32e88754c2eed122973caf2"
+  ],
+  "logs/rua0029.jpg": [
+    16059,
+    "83eee164a6680eb2a6b525c5b45e7580b760c743cff11c044cc6bae7496792d2"
+  ],
+  "logs/rua0029.png": [
+    667411,
+    "390c1cb4a45fbac8d9f46279512d52a5ee2501a4d4f6d3bde5b23ccbef4e1565"
+  ],
+  "logs/rua0030.jpg": [
+    16045,
+    "d352c1557e9ab402ed0235c35a354b7f2f4f4d4654e6cf0955a5a452fe4c5302"
+  ],
+  "logs/rua0030.png": [
+    665193,
+    "455886254716e17cdddd3f1f48e6340f40a13de7bc429a78703f445aa7b74228"
+  ],
+  "logs/rua0031.jpg": [
+    15708,
+    "003b07d0902d03796952c4228d9979ab06d18a74d17ec6fb1d36479ee94ff9a3"
+  ],
+  "logs/rua0031.png": [
+    664340,
+    "6abc44972ed68d8b31017bbd51e2f3cadcbb2595b6fc85a62a86b5916686c8d7"
+  ],
+  "logs/rua0032.jpg": [
+    15549,
+    "5d6b9bde5a713169e1d00fbafdd2d326a282e3b5dc497f4e6db3e04a8c526497"
+  ],
+  "logs/rua0032.png": [
+    643128,
+    "20b9c4376607d83e739df7d1de9dae4d9204a71e00c415f8e5ed97ea8949fc65"
+  ],
+  "logs/rua0033.jpg": [
+    17917,
+    "0a4afb86dcee62d1bca581fb0a366aee4524524b89fbc56634f91dc5d4ca8c7c"
+  ],
+  "logs/rua0033.png": [
+    645611,
+    "037b5d06e64de838287ff13d4d721148567d5b75fb216a5907804eb01b00e2a4"
+  ],
+  "logs/rua0034.jpg": [
+    17992,
+    "fa1bfddc0bead95833955eb3d8673c31f825d14cb73769dd3a3822e0e94a8289"
+  ],
+  "logs/rua0034.png": [
+    693126,
+    "b61c07187abfd4c3de61c2527d4c1b3af91ad5a6e06bef0be35a4ee7d49e1959"
+  ],
+  "logs/rua0035.jpg": [
+    18515,
+    "b683603a15685f9887c2f73fb12af9735f1afbb1d1b878cb701ed1d11ea38954"
+  ],
+  "logs/rua0035.png": [
+    701190,
+    "e9d872017f1198e91e91444cd4bcd25e26b7777bd17a87221dde947c1f1e8f9e"
+  ],
+  "logs/rua0036.jpg": [
+    17159,
+    "595bc8832bc24e0a599b464a219b1643ae7b6b406507b52a7215269d8e168536"
+  ],
+  "logs/rua0036.png": [
+    673634,
+    "b0b8a526b8676bfbf0acbbdbaf60ee3125991c54a9f0d713d71f5653b0e49790"
+  ],
+  "logs/rua0037.jpg": [
+    16101,
+    "ce21a618c9bfda808a35e4385177273429f1318a579cb06d933199f7fc713c27"
+  ],
+  "logs/rua0037.png": [
+    640578,
+    "666db7d961c8d57cccefb78c205f1b885cc6d9f6b43873cb1293c84e524c5089"
+  ],
+  "logs/rua0038.jpg": [
+    16618,
+    "d2e6948bb2cf4401cd01977a3cc4a061b15e3260e9f2cd6bb712c8c0d694d2ff"
+  ],
+  "logs/rua0038.png": [
+    624443,
+    "d97fad993eba860fef651ea4da6a8aa194943e94d779bab214653e2bd35cbd75"
+  ],
+  "logs/rua0039.jpg": [
+    16889,
+    "7daa70177845b48a97c1fa18e1904540a091b90dfddfaeacfbba1886072cdb06"
+  ],
+  "logs/rua0039.png": [
+    665683,
+    "f7f9b59ad81a6acd3bd7d7581a5f31960e19b292d4282e4f8057181ae0457d0b"
+  ],
+  "logs/rua0040.jpg": [
+    16240,
+    "efc130e64821ef334eec7b755be3f9706e3f264167e8bab4e7f86ab2c47edeef"
+  ],
+  "logs/rua0040.png": [
+    711500,
+    "b0a063c0a5343158038c882b1f9e9d899f1e93a977bbe64733da7bc7d1becfc4"
+  ],
+  "logs/rua0041.jpg": [
+    18546,
+    "0ed056cd1b49cc28d6bc77b4e8ea2eb56dc05ca78df7b45f1006f461f65c19b0"
+  ],
+  "logs/rua0041.png": [
+    755219,
+    "101cba5a76dad8b769de336b271f4b9a740e0f94e94e121b5bbc609ce73f37a8"
+  ],
+  "logs/rua0042.jpg": [
+    15281,
+    "545b313c13d100c2f74ac098b03937a2dea60bf047778ce39e13945a19082484"
+  ],
+  "logs/rua0042.png": [
+    619461,
+    "030d65c4c95b915267f847178007290aba38ff736b66424e0fd888ef93570a08"
+  ],
+  "logs/rua0043.jpg": [
+    14002,
+    "d69859300925004f9ff3356e57cb8b4604f8b482569a1449db507bae216574af"
+  ],
+  "logs/rua0043.png": [
+    582206,
+    "a937f45de40bdfdc814af5c4c4ca597038fb69fc51b41dae68df1a896777490c"
+  ],
+  "logs/rua0044.jpg": [
+    14804,
+    "355f0971c829732b2ba920b42e5630f4bb3079c0e6c1a1a3ffae98845d397ae1"
+  ],
+  "logs/rua0044.png": [
+    606538,
+    "89386986512701fd64987e8c85b919f709288d6a99a9001fbb94fcf28e79b103"
+  ],
+  "logs/rua0045.jpg": [
+    14784,
+    "73d712715bbfa223cebc2e29882a2506296b545029133fdc9ee61378ba5f0f80"
+  ],
+  "logs/rua0045.png": [
+    570632,
+    "e4280914426b20df307681bb15c3eaeab7eb7bda9cc29384bd2c27b493dbcac7"
+  ],
+  "logs/rua0046.jpg": [
+    14948,
+    "80fb9d21bf968091b5b8b92a5b904cec2a5c50a98f1b9db0f7e39e8b7d280385"
+  ],
+  "logs/rua0046.png": [
+    586443,
+    "f542416fd800ab63ccde778ea213ce52c99bc00d3406968bbb502255296bd350"
+  ],
+  "logs/rua0047.jpg": [
+    16982,
+    "c1087a070cbe2fc6f1009a1d47ef21cad416007ed126f6696f4526db3ef03c1c"
+  ],
+  "logs/rua0047.png": [
+    672346,
+    "eebbaf98eab4bd7bb92a2ef53f725b8b7411b3d85c0e7f93d5eb9758e858f0d1"
+  ],
+  "logs/rua0048.jpg": [
+    16446,
+    "66836118e6331d2a713e9ff2de6eb0cf0e3f010422e65833bbfffdbfd8dbf8a3"
+  ],
+  "logs/rua0048.png": [
+    638477,
+    "4e0d2cf6db7a6f6602514d2d58eb0b26581456355991ca003fdb88c2893be13e"
+  ],
+  "logs/rua0049.jpg": [
+    17260,
+    "fecc26fc3ac9ffe1f18b44302f9565c8ba977b3a05963bd579f53c9652788189"
+  ],
+  "logs/rua0049.png": [
+    655002,
+    "a54d811dd449531b2035743568c45b005cdeda9ecc9da57a687b28ae93b3bf97"
+  ],
+  "logs/rua0050.jpg": [
+    16456,
+    "9b9bbb018e9ecd3c2ae7dee0580826c1325aaf167125734788a74b08f2c4c600"
+  ],
+  "logs/rua0050.png": [
+    638225,
+    "5901f6cf17e6e22cc4dc36323dba8a4725825ce0e70200f3c67d64fa32a14828"
+  ],
+  "logs/rua0051.jpg": [
+    16972,
+    "4298e586ae322b36f863f59650b7dea57a9dc8246a118c4544675b423cb5a061"
+  ],
+  "logs/rua0051.png": [
+    656313,
+    "1b0e8ee4f513154fe386e3ce18c907adb1b7457377abe686b3a8448b7e1368a3"
+  ],
+  "logs/rua0052.jpg": [
+    16225,
+    "1a91b042e3ee58fc808e767128bb5d9f89e422641801c03de7eb9a86da3cf426"
+  ],
+  "logs/rua0052.png": [
+    654409,
+    "1e431ee0b9780e00147d84e1bdb034fa7dbf25d48e6350ef214377db1b3e8ed3"
+  ],
+  "logs/rua0053.jpg": [
+    16309,
+    "29eb71459a3758ddfce7321bef57c89810d8661d9304fe1945f9b961ba5e050e"
+  ],
+  "logs/rua0053.png": [
+    665999,
+    "c3578bb686f848bea0e790072c7a9c4931e55128319fd0dbffd7ac1ce7cfb628"
+  ],
+  "logs/rua0054.jpg": [
+    16874,
+    "0195888fa68925b554bafded88b906285c619eb692efbce29f3a9a89476460ac"
+  ],
+  "logs/rua0054.png": [
+    692272,
+    "9ae58bb5c69a2966f316c7328bf0eff2bba868f2a4df0b8133c000a6c0715237"
+  ],
+  "logs/rua0055.jpg": [
+    16881,
+    "1a2f413f6713a834f5d5268705176f666cdde7d3c5c043ddc2c191912278716c"
+  ],
+  "logs/rua0055.png": [
+    694370,
+    "846ee3969820a5b55f0e0e6d806c0547ac28d72a4c27f650319246b44c610910"
+  ],
+  "logs/rua0056.jpg": [
+    17176,
+    "cab9ea6c7a2cf727da2ed90c2ba550bae4af5028d8d054ad0bbd5072175d4243"
+  ],
+  "logs/rua0056.png": [
+    671997,
+    "ca14509367212ee8d9953e4794c8fef581c7190ddea1fb1b685041299ea76564"
+  ],
+  "logs/rua0057.jpg": [
+    16661,
+    "2d01d6f62b4614ecc62786dda70ee98143edc66231cd6c0e2ec2b3b8ee982da3"
+  ],
+  "logs/rua0057.png": [
+    677538,
+    "434c182914648e18d294710a58e4feabff7c4aaa3465d7ae2d096f6252aad719"
+  ],
+  "logs/rua0058.jpg": [
+    17268,
+    "0873ab7a4a919cd11ee17f6190a3bcf46f6fe6da8f5d0bf8196d19b200b6543c"
+  ],
+  "logs/rua0058.png": [
+    683776,
+    "1c78c20822220d6b1540adf08042433fe66fd1ed3c9e0a4cab4ea4b5777d2a38"
+  ],
+  "logs/rua0059.jpg": [
+    18884,
+    "286dd9eed183f6a9796abd76f046da5e956b0c730b3dd15ff512301232097423"
+  ],
+  "logs/rua0059.png": [
+    719873,
+    "17e6d3eb9f7b831cc6cc7f452c82fcac3b9d6f6f12115bc01d1e5219126abdeb"
+  ],
+  "logs/rua0060.jpg": [
+    18730,
+    "0b0623a31c167a2d1a76f24bb671ad883e890cfbeb4efb563fc43290b9506c25"
+  ],
+  "logs/rua0060.png": [
+    711766,
+    "03517a68efdeac3de57a0bd23afdb3a955d8a31013374ddd94fb5f583f542fb1"
+  ],
+  "logs/rua0061.jpg": [
+    18347,
+    "65254f2b19cf57bf29e13598262d599257b99b996177800c7c356f1aba1aae8f"
+  ],
+  "logs/rua0061.png": [
+    700174,
+    "5eea7bac81a817d64102ceec2555d5919ea33631932c640af5d981758f7ad22f"
+  ],
+  "logs/rua0062.jpg": [
+    18504,
+    "b7a710371cd3bb6079dfb9a29c273b304cbc758fd2912feb1a747eed3d9a28b4"
+  ],
+  "logs/rua0062.png": [
+    695962,
+    "4c05e5c4f8c4c48e0d4854543fb857c816877cb78abd15c9142bd063f1e3c4de"
+  ],
+  "logs/rua0063.jpg": [
+    17555,
+    "070b65e7378fc304437205dafdb9f404a7970667871a6c89e7871163f0b47a4e"
+  ],
+  "logs/rua0063.png": [
+    691558,
+    "ff9a4fe17ed945aa45f9e4036559192e297abd24344cb6e6b2a38420f5da1923"
+  ],
+  "logs/rua0064.jpg": [
+    17156,
+    "34177db34148fd3fe3ec74f97d291e52c8dc4113c63b0ae63e53aeacb32eec11"
+  ],
+  "logs/rua0064.png": [
+    680036,
+    "9612283ff92c869be8f39ebc7a4abf4106b8f32e601e9641f306be841827825c"
+  ],
+  "logs/rua0065.jpg": [
+    16438,
+    "ba1c0ca48edce8843c0a757ec8d4b891fd34ba33c294af6973f7af04254f2f6d"
+  ],
+  "logs/rua0065.png": [
+    665147,
+    "1f5150494ed26cbd57f1eec06e15b194b0b2a093965eb41f3deec8c8e33e1ea5"
+  ],
+  "logs/rua0066.jpg": [
+    14753,
+    "b8deb838818baa6822adadb9612bab10cbf4e6923d18671435c9162f4271f6a8"
+  ],
+  "logs/rua0066.png": [
+    628992,
+    "b6c01e681904dd3585aab9e77dc17c4b5b80e54d0a396d26ab3f774ef7598b0c"
+  ],
+  "logs/rua0067.jpg": [
+    19382,
+    "ed25c17c6711d277ebb8755a9e782290ea310d44c9065fe5cc2c519b8e267640"
+  ],
+  "logs/rua0067.png": [
+    708601,
+    "8a178192f9b34b5b7de53799a364137cb7d6efde99f032132963a24f04343962"
+  ],
+  "logs/rua0068.jpg": [
+    19628,
+    "9f6d66d0328fca62d4a2bed33390d7fd54165e51f86162c5e4ac0b46a3bd8b6f"
+  ],
+  "logs/rua0068.png": [
+    667227,
+    "c2be4a0c63052987f59d43fcca65de1d375c049519e8b811389963ed16b486da"
+  ],
+  "logs/rua0069.jpg": [
+    19154,
+    "38ae19661b69cac603404c6d96b3b4d3f6debcee4caa42931df2bd66659f68a2"
+  ],
+  "logs/rua0069.png": [
+    663259,
+    "0c8c948e11c7df49842248e29a99e018d63a6c9939bf99ae8120e791cc1e39b0"
+  ],
+  "logs/rua0070.jpg": [
+    18421,
+    "d246d3c35293434b276935d9790d6cf8f0c6dd359acf39b57dfdbc42b8f954af"
+  ],
+  "logs/rua0070.png": [
+    671043,
+    "18f5dd12167b3d16bc2b6c5b6e8fa186f5afddd4d5e1cd03db18c77274307fd2"
+  ],
+  "logs/rua0071.jpg": [
+    17839,
+    "8e6e154945e27e645b65e3e9417c1fafd6512165f71e9b0050f4f65c09304763"
+  ],
+  "logs/rua0071.png": [
+    667788,
+    "dd3522d31269b32c9d00c9ccabc70592819ef035077916d1614365f8e86939b0"
+  ],
+  "logs/rua0072.jpg": [
+    18509,
+    "1585f26e500259f78ee7e638f53848f207dfb37b221f58cd6d2ad9919735399a"
+  ],
+  "logs/rua0072.png": [
+    666566,
+    "bf6d56c3c849b903405c1623133b765faee523d62027e86b7f105e973f9178b2"
+  ],
+  "logs/rua0073.jpg": [
+    17543,
+    "2910960331279cd5463ee7765d269add4548db782be77f60e9f3ecfc3f23a944"
+  ],
+  "logs/rua0073.png": [
+    647837,
+    "2df8aa0c7a54a5c2ee18b63c36cd9edddcb735cdd993857951a665b39b6a69db"
+  ],
+  "logs/rua0074.jpg": [
+    18675,
+    "0e0a91ada8796b5a192b4e93f17c653ed32f3b89aa8cd1f851e28dbd9b5d6289"
+  ],
+  "logs/rua0074.png": [
+    693796,
+    "275b41226017c5f9f227b48b10ff832999390c258de6e9f2b341fe888ad31050"
+  ],
+  "logs/rua0075.jpg": [
+    16993,
+    "3287ca61c84f430c671b6cc8257abce10e40c510ce5dc650d6237c5dcc248076"
+  ],
+  "logs/rua0075.png": [
+    680778,
+    "5d572b9f30f18692612a396ed05d04f219a4901670f2f1d33b7d9b574908d0f5"
+  ],
+  "logs/rua0076.jpg": [
+    16910,
+    "414f69d98e6f5c113ef26053b0b022d4c04946edf7866282aba0f9cd90e1375d"
+  ],
+  "logs/rua0076.png": [
+    681656,
+    "8e7af28d7f3cdbb232047241daf39c31c4f970db165be210e91f2f385e31f77d"
+  ],
+  "logs/rua0077.jpg": [
+    16994,
+    "c31caca5fad297882eed95c9960069ff7865932617bb5e8d28bd5cf9913f2b6e"
+  ],
+  "logs/rua0077.png": [
+    674710,
+    "d91141cd8ecbc663dd23adfdf872a5fccded8feb1daa0ee09eab030dd0daae85"
+  ],
+  "logs/rua0078.jpg": [
+    16300,
+    "ed8773be44e73082b3b2c6d5d83b2dfe373b11c7556fc5328948acb9a6c2bd8a"
+  ],
+  "logs/rua0078.png": [
+    646470,
+    "abe86e9549f30472978124397ea2ce60b030b3808f4d61fefee2eb5391c79411"
+  ],
+  "logs/rua0079.jpg": [
+    17231,
+    "8500d98bd3c060781b55976e92a52185e92628be3dd0539e522f23f3bd24ce5a"
+  ],
+  "logs/rua0079.png": [
+    672188,
+    "77909eda88601ffb9b69e14c3ecb40a58507a9632fa841edb29b85e62d835c90"
+  ],
+  "logs/rua0080.jpg": [
+    17634,
+    "e6ef6c8d7ff3063bae18a89090a96414287781bcffd137160e2b8aafde9be1e7"
+  ],
+  "logs/rua0080.png": [
+    688641,
+    "4f55081ecc323f99d10ab0fad896010cf8d13935ece2def88d54364418fd20c7"
+  ],
+  "logs/rua0081.jpg": [
+    17216,
+    "26aa4413ec693ecb526fc54faac4f66fcd69c422683b6d5d8d51b716fb613584"
+  ],
+  "logs/rua0081.png": [
+    681388,
+    "4be37d6e29610cb8e01242c6df2f8909f77ce358031f64bce381f08f6cb4d319"
+  ],
+  "logs/rua0082.jpg": [
+    18012,
+    "fa3f85aa85954c3848c5e49340e577c8a4a392865a1e2d8926b3d2c29dd9f725"
+  ],
+  "logs/rua0082.png": [
+    708976,
+    "78797d0066417a8873f3c1ed7aa6f95e9512820529f08be4d55f59a00523b8a8"
+  ],
+  "logs/rua0083.jpg": [
+    17805,
+    "f26b7e373b3f4f27d8c83bfa021aedf89c519d4d5712d8f871543c8643ea6530"
+  ],
+  "logs/rua0083.png": [
+    692120,
+    "496d413408dfed54173cfc04818f8f947cb418775e7839f1359aff533c22aeeb"
+  ],
+  "logs/rua0084.jpg": [
+    17344,
+    "e47020753fbc5e4a589a30b577447732e6f47ad0bb8b7c3df3b4bee525a4e801"
+  ],
+  "logs/rua0084.png": [
+    681004,
+    "daa01f7784f30e662f7b7c086afd05e0630779b3b3a0ac0d56ec17f3d243d60d"
+  ],
+  "logs/rua0085.jpg": [
+    17470,
+    "808d5b4fb766d5ce755c03f85b91d342fc446a444526c0088182c405cefff48c"
+  ],
+  "logs/rua0085.png": [
+    686138,
+    "d6fc9826103240f375d26182ed3783b4e46254951a2cf5d8c3cd7be58fa7372c"
+  ],
+  "logs/rua0086.jpg": [
+    17017,
+    "d296ee2430a3069f7f7d606fbc2602f2e817cae41cd7e332a8d9b52edfbbeb3e"
+  ],
+  "logs/rua0086.png": [
+    680457,
+    "3415bf35d5c729501108d27f8cf9ebbab4bd4208722d8b0fc5889e5bf5c57c17"
+  ],
+  "logs/rua0087.jpg": [
+    16606,
+    "e0dbeaf5e06590253053038f4d29373a7d34e43da1a052131a4600d71cda96b4"
+  ],
+  "logs/rua0087.png": [
+    674894,
+    "85e304d80d6df88eccd36205139846b8a727c55bddac8793d6d6d733b1dcd0fa"
+  ],
+  "logs/rua0088.jpg": [
+    16878,
+    "0290ceb0855d13652cb689b9d97dd9fa74494874f288229571b82505d4117e8a"
+  ],
+  "logs/rua0088.png": [
+    672497,
+    "3c01d6c3a594f78ee037cc30d4d93ab8d5936332c73697e62df0c89f23334ace"
+  ],
+  "logs/rua0089.jpg": [
+    15068,
+    "31b74021bb860ae38005a8a48dc1a881fbc63fda2669b553970e685238ff7211"
+  ],
+  "logs/rua0089.png": [
+    609335,
+    "9da22f11d7588fc58f908b4e59020ee4d89253be1015612ba0020cf946dd5f1e"
+  ],
+  "logs/rua0090.jpg": [
+    15254,
+    "92f553deb2f5d0205b00c3f493ef4bb800d0d7037c4bef22cc23bfd03d23b5b9"
+  ],
+  "logs/rua0090.png": [
+    604675,
+    "87a06bf0f5b59607fe27f13caef98b7c737be1aecfdb22f7f0f65f19d331213d"
+  ],
+  "logs/rua0091.jpg": [
+    15522,
+    "28bd47640ad50888b9f39164096ae89fcc633ca8f9b15a61bea3fe375efb6ff3"
+  ],
+  "logs/rua0091.png": [
+    611890,
+    "1981485643c5188bb876c7e8813f468d24af8bd9ef39a3fd87f93d57d0f0711c"
+  ],
+  "logs/rua0092.jpg": [
+    16257,
+    "a5e9577d075728aaeb1b599da1c62ddb55df9a99b12238483690743bec9f1d31"
+  ],
+  "logs/rua0092.png": [
+    638468,
+    "ea97d372ef56fb72846f261aea35964a15f19794f0bb671d3a05ddff1c1c75d6"
+  ],
+  "logs/rua0093.jpg": [
+    17213,
+    "0155ac61a6fe8fe442c127aab397a3628069f2ae4924ac86df21abe2565e0f4c"
+  ],
+  "logs/rua0093.png": [
+    654532,
+    "b1475a83ea8a8a70f7edd80f93bca5da8cae01e1537c4feb6efe19b5834f2e1f"
+  ],
+  "logs/rua0094.jpg": [
+    17669,
+    "b78343da8f594eb3fff2ad682a8a7e0d79d7691fd268069296dfa24eb8e100f8"
+  ],
+  "logs/rua0094.png": [
+    673501,
+    "35f2705b4b77d28c6d9a6128986591bb29a1ac3498a42344e06ccb21172908df"
+  ],
+  "logs/rua0095.jpg": [
+    17845,
+    "6758ab1dcf9f8f2fe750218437e5453de826b9b1cee8a9b90aa8c7c72c4e0265"
+  ],
+  "logs/rua0095.png": [
+    679336,
+    "823cee7100883573818ae23a0790029161e18096f8f010df5f449cfbf9a165db"
+  ],
+  "logs/rua0096.jpg": [
+    17665,
+    "848361fcc7f0779430386202d74bf35585c28c6d7167e5f3833d3921a479d3ff"
+  ],
+  "logs/rua0096.png": [
+    676706,
+    "63643c8f363cbdf710d94d84f052f121bb87dd0528fd25a37a0a31fbff2dfdce"
+  ],
+  "logs/rua0097.jpg": [
+    17795,
+    "c3e0a69c401c5d32b31bc2d38ba4b775576488d65ade7eb745d757327860c53d"
+  ],
+  "logs/rua0097.png": [
+    683359,
+    "7f93724fc7d23a160e96a034dc957e514e1e0948ab01d817956c97b29e33e6b5"
+  ],
+  "logs/rua0098.jpg": [
+    17850,
+    "0de0c66f2cd9dd1f768dbe4264663ddb8748ad00f4586867ff7fd83d7afa96fc"
+  ],
+  "logs/rua0098.png": [
+    683709,
+    "04b56ee881c0dd43c80e0cdfb32bb93957daaeeedff5a23d8d75800a71cb78b2"
+  ],
+  "logs/rua0099.jpg": [
+    17621,
+    "d4deebab0d5a3b5a9f0bd8b6fc69ed6eed13a4dde3b627913f3241948a67f8d5"
+  ],
+  "logs/rua0099.png": [
+    685407,
+    "afd5b36d4418cfa0f73907165c0e49f9c8d47ff7b469372d52e6f92e55c312f0"
+  ],
+  "logs/rua0100.jpg": [
+    17782,
+    "37f5cd5c8a457dd88ddbedf90da133fb834f7fc6740e5313c4a19f61b1a712a6"
+  ],
+  "logs/rua0100.png": [
+    674641,
+    "6cb7d13297895c78b8256d4cfd68831d35b5f9c35782e8778184d63f1ba1c3d5"
+  ],
+  "logs/rua0101.jpg": [
+    18057,
+    "a302a14b99e097af7477ce5c7c87e67cc895e5baa5fcd8baeca8f140b94ff134"
+  ],
+  "logs/rua0101.png": [
+    678681,
+    "b99f296351fcf92592ef90cb55df819def37b312abd93fa878568700d45c1b6d"
+  ],
+  "logs/rua0102.jpg": [
+    17800,
+    "bdd8837d299016da79bec6c8690b818223e8b6f91b4ef18e6b5db166b9dfb70e"
+  ],
+  "logs/rua0102.png": [
+    678262,
+    "6c1cd4d2bfcc775ec4161bb581b4db228b387a1ad5fdfa745a9be94ebdd7ef43"
+  ],
+  "logs/rua0103.jpg": [
+    17612,
+    "6498cfad3c0934ae30e228959fdb2995e6fd331a42c89ac22b3926d583bacc50"
+  ],
+  "logs/rua0103.png": [
+    666884,
+    "8677ef1316e792a2cbb372f590195ef2da5c46af021b28792a2b99aedd110e53"
+  ],
+  "logs/rua0104.jpg": [
+    16232,
+    "2871896b106c7090923335b9c840809c41bb5725515e3cfab70c7df67ef55f09"
+  ],
+  "logs/rua0104.png": [
+    687689,
+    "2c7f3b4b28c79ff609abdcd0b29ca390b0c299f977c4613111eb33662aec9fd6"
+  ],
+  "logs/rua0105.jpg": [
+    12501,
+    "2c4571408e6130ad5d64fc329395689e4e6c7dd16f74ac2a9d978e202c681733"
+  ],
+  "logs/rua0105.png": [
+    490245,
+    "211afd29695e6f500447155843dac65d54fb4dcf9975b7664ec35ccbd210232a"
+  ],
+  "logs/rua0106.jpg": [
+    14657,
+    "9b373129f69a7cb7d47e02ff41ae1cf67c05a8b5ab1d1d17b57f15915768a4c6"
+  ],
+  "logs/rua0106.png": [
+    578975,
+    "cccaecbde9b2232014e1681e8e2da9311e2899d4f1deb1ceed3ccedadbfc815c"
+  ],
+  "logs/rua0107.jpg": [
+    14964,
+    "4a57ceb25f671a1fde3da1bf1c7913301868e64e1a20cbfb441a850cc19eca32"
+  ],
+  "logs/rua0107.png": [
+    602069,
+    "93709335d494603618b68a2012bcf5dad08cc0329c3fe10d0ada3b4361f3209b"
+  ],
+  "logs/rua0108.jpg": [
+    16165,
+    "96fe10ade9ecd40daf9c428de552cfe534bf1283db105ed207364dc187a7e39c"
+  ],
+  "logs/rua0108.png": [
+    694398,
+    "cfa56a9490f0a9ff80c94bd53133d732b82e7f70f4cc9fa451f7cfa2252c9fb0"
+  ],
+  "logs/rua0109.jpg": [
+    12304,
+    "458d99d4c47b763a49155b2c2a6f162a71513a52cb0894676489f928e1e4cf94"
+  ],
+  "logs/rua0109.png": [
+    509882,
+    "4bcc61723180479bd0b37f10bdcec48fdffcc98a63b5569776cb47b0433a65a1"
+  ],
+  "logs/rua0110.jpg": [
+    16362,
+    "1b19176659c010ef37854362a027fcb05fcc4406c720c01502a554bdd4d8d545"
+  ],
+  "logs/rua0110.png": [
+    669020,
+    "452e3aff60b8387f70b90f016174a3a49f687c7ae456e01dc5c62d77f14e3387"
+  ],
+  "logs/rua0111.jpg": [
+    15319,
+    "6f42279bb3dce471b85f8b7568e942b68063717551fb2fc32570e6d717938bc5"
+  ],
+  "logs/rua0111.png": [
+    661083,
+    "fa9b8c069abbd5c7a27e5f2d648fab34d16fdb6274bd9958f8a58ceee63b8cf8"
+  ],
+  "logs/rua0112.jpg": [
+    16526,
+    "0870940140a7094f38ccccc72854b5db3887fe89e400d0826d0c7beb9e847eeb"
+  ],
+  "logs/rua0112.png": [
+    645981,
+    "fb370a28f4ae23a53056170f7e9a8e7cd6bbb5965a971ba5751b795cd25783fb"
+  ],
+  "logs/rua0113.jpg": [
+    18871,
+    "601320e760bbf0185f217a0206537d6c2d670f65542850522017af376b7e22c9"
+  ],
+  "logs/rua0113.png": [
+    686996,
+    "a92edb720da81af98f09a730cc095241382cc94cecff172d0b00c451cae49543"
+  ],
+  "logs/rua0114.jpg": [
+    18433,
+    "50eaeb31a30834b5b87fbb4a8de4506b812291c9af29a71b7cea571e744e0ee7"
+  ],
+  "logs/rua0114.png": [
+    681894,
+    "d5061954a613d6a56eaa731d28395ab021f8d7609be203c10bb6a2acbab2b607"
+  ],
+  "logs/rua0115.jpg": [
+    18619,
+    "706f6484f9857dd8b02a9fae8efc483e091b8be2d7c6cfc145e5b37c7b216688"
+  ],
+  "logs/rua0115.png": [
+    703621,
+    "404ee1bcdfbe2fcfcde82998f4116ec9f0d0bae99e7697350e56c892c46b42b3"
+  ],
+  "logs/rua0116.jpg": [
+    17482,
+    "3d70bd2b0ef34872c65ea3f2828e12d57a9d77dfb31152f6f41a6213feed6f17"
+  ],
+  "logs/rua0116.png": [
+    686815,
+    "28241777c62ef6db6e1e7fd070a7f7f70797441a103a023669f1fe9ead0d62e8"
+  ],
+  "logs/rua0117.jpg": [
+    20817,
+    "7458ee32b9aca805f1149077f5c90f939da8b6f80372c393c2364ee80ef1777a"
+  ],
+  "logs/rua0117.png": [
+    765051,
+    "9a2c2f764baceb3c2704645254459190d00dc05bc643a8d99a2e1dd931d54315"
+  ],
+  "logs/rua0118.jpg": [
+    20059,
+    "38e2d8b290f636bdb92652ff6c402fe5f31875e1bd0d01c820d3237ff59c3970"
+  ],
+  "logs/rua0118.png": [
+    751487,
+    "3b9609dc14a58924e96fa63cfbcfe43fe4a6b82f1be05900902e4b7c3f6b441f"
+  ],
+  "logs/rua0119.jpg": [
+    19991,
+    "4ba6b28ce2b19165a85df813f89fb088736b10823298baec3e32536938012c4b"
+  ],
+  "logs/rua0119.png": [
+    733671,
+    "e0f53ace7ba4a1ad5994b4fc7a1e5411debe35caa2b436f5c548d6152284b962"
+  ],
+  "logs/rua0120.jpg": [
+    18755,
+    "9cc346da173423227ad83dcfc72f6a15e4bbc2c967daa8539e37e3801f156943"
+  ],
+  "logs/rua0120.png": [
+    708040,
+    "0327bdb3c18e7786eae0b1e0781ae22b4420114ccd1e9fe2c3c3c8ec369edf0d"
+  ],
+  "logs/rua0121.jpg": [
+    15771,
+    "f9dd79c33d2dc64916061a5f2735adf3fa9fd7be71852841d05a73fb53af15f0"
+  ],
+  "logs/rua0121.png": [
+    612919,
+    "c301f683dd6fb25798d318018ff1488e0b7147ddd857277ff3a7a0a14a16389c"
+  ],
+  "logs/rua0122.jpg": [
+    16614,
+    "63c65aa70fd6b088746c06998f7f5847e4f3ae7b37524d0a80d40b2656e664eb"
+  ],
+  "logs/rua0122.png": [
+    640787,
+    "447565961d741fe02159fea3627dbf5e56b1a353f1563a52600fcb8c42b5700c"
+  ],
+  "logs/rua0123.jpg": [
+    15698,
+    "1cda8c20ddedd626dd0c98f2823d0068ec85e2b80ac7ddd625e3a1d4e02b39d5"
+  ],
+  "logs/rua0123.png": [
+    637676,
+    "ebdbf2e59ff41e0d5f07814246cf9e03b48213e306632e374573f5d5a7d673ca"
+  ],
+  "logs/rua0124.jpg": [
+    16722,
+    "0b4a73c4a850bd182d94a7eab01f990be14f1d5266b3248fd253f136c5e23d8c"
+  ],
+  "logs/rua0124.png": [
+    648088,
+    "6e14c0a4440abce15e019e09c53cac9b1aed482ff459450a355208ffe7e81df9"
+  ],
+  "logs/rua0125.jpg": [
+    18551,
+    "3bc425b5d8d30883aa48cdf092b79d6758c46194bd1e2c36a695718fd87001dd"
+  ],
+  "logs/rua0125.png": [
+    687709,
+    "327334481195537a625acfdd1ba1b3d329b17177e23b7a43a1edb95238d4bac4"
+  ],
+  "logs/rua0126.jpg": [
+    16296,
+    "c98b8d1b168e1badf062e7dd1da5a32111237a232e72da02697a49345cea9fbe"
+  ],
+  "logs/rua0126.png": [
+    613573,
+    "42093dd6d32f4d08f81a8d9373d37304fdf1841a2fd5155b6a3448d021b3ec8d"
+  ],
+  "logs/rua0127.jpg": [
+    16253,
+    "59fca867c6ac23e9329e1fe4dcc7be9e82cf4bdeebb3c9397e20e408672bd2e5"
+  ],
+  "logs/rua0127.png": [
+    610800,
+    "7c5c02b393b6a25030b1e5d68fd4f5fb3adc1815f4d0093dd1865f875082fe1e"
+  ],
+  "logs/rua0128.jpg": [
+    16426,
+    "6596428b3a5b84998dde23ffe21b9b0d6138d2b51dd176368f11d76c1e3fe694"
+  ],
+  "logs/rua0128.png": [
+    625201,
+    "ccbc1256c8dfb4dc68e6247d37f2be74f3b7aae9ec3c3516473d2e6fe6d75c2b"
+  ],
+  "logs/rua0129.jpg": [
+    16451,
+    "d34998f99970bfadbfee88107f5a5eee748091d51efb6a2d90f3a3a8e237f5a2"
+  ],
+  "logs/rua0129.png": [
+    627481,
+    "8a5ea31e6ee854265298d3368992ceff5036cab2b88a1e6d645b3fe797ff6487"
+  ],
+  "logs/rua0130.jpg": [
+    16475,
+    "e9a97738967a62e267b4bfaad45b78fba64301e738450f2b0d8cc717008a60ee"
+  ],
+  "logs/rua0130.png": [
+    628577,
+    "cfe97255e6fca1b94f36242c4cb5d1d3d9b73364f945ac351ed3962e05b4dc00"
+  ],
+  "logs/rua0131.jpg": [
+    16474,
+    "9be2b80a3b7abcbc0d27dfb23f10e3769351ab90b5c60a18da8b8292a8c6ddc0"
+  ],
+  "logs/rua0131.png": [
+    627767,
+    "c8fbacdac9942091c6d8f73dcf7530f55812756e9cd7e4f3a5cf8a0cebdc5425"
+  ],
+  "logs/rua0132.jpg": [
+    16457,
+    "886acdd3e3d5d8c692b1846bdf8368b4b9a07c03e5592be7d2ef64c9ab1d8df3"
+  ],
+  "logs/rua0132.png": [
+    628080,
+    "1766f3fb02ccc55df2c43d23f59baac2586f9a2f69d00bd04ce5fe3958d4bf37"
+  ],
+  "logs/rua0133.jpg": [
+    16410,
+    "8575f6098732b68926dc5ba2e7956aa14ac10cdb659136f35e40226a976463bd"
+  ],
+  "logs/rua0133.png": [
+    627097,
+    "2b6f912062185c63050d83fbd411e2f321ca3ef25066899d739417778b61dce5"
+  ],
+  "logs/rua0134.jpg": [
+    16371,
+    "6e4b0f474696032c5240d92caaf54076923314a253dc746d3c8179e9ab938735"
+  ],
+  "logs/rua0134.png": [
+    627302,
+    "544c3c314db8fbfe425fbba738dbb7ea6d70dc008dc60b535430e5d3634fc819"
+  ],
+  "logs/rua0135.jpg": [
+    16399,
+    "a1c48daf59865c9b2a4daf42d23720b1cb8e1b7d64fef0b8c18297585689bd2c"
+  ],
+  "logs/rua0135.png": [
+    628357,
+    "b93f1347583ba430e0c173c0f78443e325117f0c19974c9ff69adfbc03d55cc4"
+  ],
+  "logs/rua0136.jpg": [
+    16433,
+    "52e69a05f6bd82f333b93023fbb9724c3f2e3c24b3ad6681c3eba3e6ff0b97d3"
+  ],
+  "logs/rua0136.png": [
+    628021,
+    "d21ceb9b09eba60b9f4918c7a956ba682ebc5a37a767948304d65d88d8326dfd"
+  ],
+  "logs/rua0137.jpg": [
+    16481,
+    "69fb0405c1f811661528aab5e9f066031bba56c6d493454709937b7bbb7efe4e"
+  ],
+  "logs/rua0137.png": [
+    628825,
+    "e3cd77314c37f19e16a69c70e560683ff4df2d48d0adb795c077125008b7d416"
+  ],
+  "logs/rua0138.jpg": [
+    16477,
+    "778b7b689b8cab22b877907718fab8b4a01c55124580927192a40592a3ce75b4"
+  ],
+  "logs/rua0138.png": [
+    629803,
+    "6f1987ab2d78e732d85b7fbba36c5a939143c4334a490797491612c02e757ec5"
+  ],
+  "logs/rua0139.jpg": [
+    16493,
+    "46d4fcb3d3dddc501ad864f6a541fd05b888823c8f7a35b637c078832a868157"
+  ],
+  "logs/rua0139.png": [
+    629920,
+    "058b06e667de398b328e98ef03b4e2ced9247678b0d9d77a81b6378de03cb7f2"
+  ],
+  "logs/rua0140.jpg": [
+    16804,
+    "ecb40a46a43f327818e3939285db6779bda7f71d2e236a5ed001028749609b59"
+  ],
+  "logs/rua0140.png": [
+    632625,
+    "72381628bbeadd76a85ec13dfc56211f38333c0365a055246529e2ccbeba5345"
+  ],
+  "logs/rua0141.jpg": [
+    17167,
+    "85530da494c776b4894eec9e5f5834c137ff851703eccd052f52113f18ed7cb1"
+  ],
+  "logs/rua0141.png": [
+    644197,
+    "a8d7d90bca529b30ef472f778624e20fdd8372d5aa7ddcdbf361c4e7da7d2372"
+  ],
+  "logs/rua0142.jpg": [
+    16415,
+    "aa6031248f9630b48330b659f3a35d56742f94b0427617a2ea3bd7d133a2ea75"
+  ],
+  "logs/rua0142.png": [
+    627176,
+    "fa4dc27b4909b1993e4c1735072debcb56378b0952ae233b5ad85404ea9f1006"
+  ],
+  "logs/rua0143.jpg": [
+    16573,
+    "7e0676abd2a046120fa0e5bd9c63dfc0843e208672aeff7cb39995b8da4ed90e"
+  ],
+  "logs/rua0143.png": [
+    629036,
+    "5a7d2813b21ea8f4b836f2bec6720d349b96a0eeb959248dda82f4ea12a10279"
+  ],
+  "logs/rua0144.jpg": [
+    16648,
+    "70d2f543f94d2251e6cd85c4039107664e1c06f1fbb982db9960096fd95df677"
+  ],
+  "logs/rua0144.png": [
+    634570,
+    "78ce5422fc19b67bb9dd9cbdad74681499c845aaede11f668245a05ad16a8a03"
+  ],
+  "logs/rua0145.jpg": [
+    16928,
+    "52b84b9a4a8b8e2e8dff07b33d63ca49b9d038f24e9d5b490182c6949c014eda"
+  ],
+  "logs/rua0145.png": [
+    636782,
+    "a2b227236596e76a7eac6b27ecbb76aac9cc7605f6a08e9d65611748783404c0"
+  ],
+  "logs/rua0146.jpg": [
+    16698,
+    "de6c52f0bc53bc9817df2245d1a6e0e35fe7f1b5bc57d943dd9c56ac48c48a9f"
+  ],
+  "logs/rua0146.png": [
+    630368,
+    "50260b5957e3158660c8b9830ed3c8fb17f3ddcc54ee250d5bca385b0afbb2a2"
+  ],
+  "logs/rua0147.jpg": [
+    16552,
+    "5ae2038afe129aec89ad5b9b8a46315856a5dfd7ddb6a0bded4462bfaef0d988"
+  ],
+  "logs/rua0147.png": [
+    625389,
+    "e3e84255fd70221ad516a8d19f0d1ecaf650dd6e130cf41ee057053e5f3ec1aa"
+  ],
+  "logs/rua0148.jpg": [
+    16436,
+    "15ad9b98b7b92b400f29406145fa44cc20e5af461f236e7bfcabc33b37fa17a3"
+  ],
+  "logs/rua0148.png": [
+    628158,
+    "6298528ff00b7ff31ba264e8978dffd815528cc5e61f96ad3901ed1b928db742"
+  ],
+  "logs/rua0149.jpg": [
+    16400,
+    "73d14bdf531e6a36e3314df1ec4df74b7323fe92498216ce97dd38efa4f32580"
+  ],
+  "logs/rua0149.png": [
+    629444,
+    "8dc170d2aad2050e56bf544b3f19fa8c153c98c3eb4afe4027fca3a1ed153e35"
+  ],
+  "logs/rua0150.jpg": [
+    16391,
+    "588973b2bb0c211f220f84e9e024ba825eb76b8956a200727bcdfdba33b9d155"
+  ],
+  "logs/rua0150.png": [
+    627832,
+    "d4bf7b1649abbd6bc2b15129874dc60f3a4ebe0b8695aa931078e68b241f8bde"
+  ],
+  "logs/rua0151.jpg": [
+    16413,
+    "c96c179b8d61cfbb66cca92f8e5d588b9da952a627184ff69b174dab1960e165"
+  ],
+  "logs/rua0151.png": [
+    628742,
+    "cd66441df9a904fcf3022406c54998cfea3aee1657a5b8cbe5cdda999f5b40f0"
+  ],
+  "logs/rua0152.jpg": [
+    16395,
+    "33b287e31c08658b4bdf8da64fdacda49ad0fa6f9dcbe5bcda721efc31b4f461"
+  ],
+  "logs/rua0152.png": [
+    628594,
+    "b1f1423dcbf9c4765678b27a0841b1ea1ea48cece00ceff6baa4642696b9a4ce"
+  ],
+  "logs/rua0153.jpg": [
+    16536,
+    "cd43dda5c0ec0dc957bf0d73ff018907fdd3a2cac38de3329d309f7c40218e4e"
+  ],
+  "logs/rua0153.png": [
+    628911,
+    "b6ca2b65f7874f561d46d97af292aec013c9ebd0245a9e7029b7d410fd619e77"
+  ],
+  "logs/rua0154.jpg": [
+    16439,
+    "101cdb19951242a890b4137885eee1e256f01d58db044930819468eaf11dbab1"
+  ],
+  "logs/rua0154.png": [
+    628951,
+    "c59acb415398739ba755163ee554a51fdb74eaea0ebfac3c6cb75930dae0d9da"
+  ],
+  "logs/rua0155.jpg": [
+    16407,
+    "ff0698f2a146bc6fc74d7e4f43a75206b481bfc2b3525f163b5a1b011aa8ad21"
+  ],
+  "logs/rua0155.png": [
+    627958,
+    "07e668e16229826db985accff35c4a531a21268f52b338b253e2c5491ee19e1e"
+  ],
+  "logs/rua0156.jpg": [
+    16424,
+    "a475ad26d9bb8e59c24e5fba51a229c73489568339711dcd4b64da33882bf2b2"
+  ],
+  "logs/rua0156.png": [
+    626956,
+    "9c99393fec79a35ee961def9fc9e2ccbbba31e5e67c32209dcb978fef6e1f79a"
+  ],
+  "logs/rua0157.jpg": [
+    16318,
+    "a01c33860dcb91374717e0223586b8b811c9d1098975980071287682de80faf2"
+  ],
+  "logs/rua0157.png": [
+    625495,
+    "af91e7357755a72dd73a6cd11742ed2fdfbf1dc26f1d321b18fbe39891cb5dfd"
+  ],
+  "logs/rua0158.jpg": [
+    16341,
+    "b39cf743a689038387959754b0109bab8419521ee59e41093e9be75f0abdf986"
+  ],
+  "logs/rua0158.png": [
+    625124,
+    "bfbc3c66f1012e15c098bb6373c74494e0e4a5105401fc34322fab425cc7fd3c"
+  ],
+  "logs/rua0159.jpg": [
+    16402,
+    "6b3dbae9e41b7bd65418dcf02acda09b9b24f2ff42bd522db858c0fc965104cf"
+  ],
+  "logs/rua0159.png": [
+    627587,
+    "a898d21b7edbe85b1a1c369c9c4296a806b151db829824462f4fa2e43447e59f"
+  ],
+  "logs/rua0160.jpg": [
+    16479,
+    "b5a96c643705e8c4cc465304c675c3accc3844907c139216a19157206706c030"
+  ],
+  "logs/rua0160.png": [
+    628738,
+    "08b6cdbcb4e8115f5e142496209f4808593bd7c36eb6081a593ad392b6ce9912"
+  ],
+  "logs/rua0161.jpg": [
+    16525,
+    "dc13bac5fcfc717b51b7bdeb63e7d4dbe655cd175466e7ce6bfd0b5bb2646b97"
+  ],
+  "logs/rua0161.png": [
+    629170,
+    "29f461e0046de95ddea061dcf3301cde4a657f1e37d0ffd9929d49110cb2c9c4"
+  ],
+  "logs/rua0162.jpg": [
+    16528,
+    "16dcd3ac9b66a019dd45f300bc3bb950dd1a5e582ba9adac41636391f173cfb8"
+  ],
+  "logs/rua0162.png": [
+    628222,
+    "5c3f3af04d9fe204cf18818ec0575a3e7efc1db0b5857a3e0ff3b683ce63f4c4"
+  ],
+  "logs/rua0163.jpg": [
+    16544,
+    "b85c8e4fcab2af0f9f9e5d894fb751554fcfa184c09f0f736f373e20eb695cac"
+  ],
+  "logs/rua0163.png": [
+    628247,
+    "57d9fe48a80b2d8dc1210fb32c111d28320b78bb54b39945d1f4478777a00b74"
+  ],
+  "logs/rua0164.jpg": [
+    16427,
+    "9bec4991120aff43e4744f761767477dbdec6b0dd2800ad4db7aa52fb53bda07"
+  ],
+  "logs/rua0164.png": [
+    626723,
+    "81785ec02b380e8ee16a0e3f5cbf11a9cf9e6c2c1114ba6c65350437a639d6f1"
+  ],
+  "logs/rua0165.jpg": [
+    16349,
+    "88628ea37dcb7b730c468aa1454751027e058aa2ecb7267b9f521411e0f2e48b"
+  ],
+  "logs/rua0165.png": [
+    625229,
+    "1cd9f17054f4e85af3169de0d8605a68c600bb3fde8dfbb76142cff187a2f320"
+  ],
+  "logs/rua0166.jpg": [
+    16642,
+    "5f11afa142ff5d2d9254b70905efe1db1aa6c1e82268e29b8d3cc6c897be1dd2"
+  ],
+  "logs/rua0166.png": [
+    629340,
+    "100739d50a791b6139474445369491d591bebf2b6d5b1069df32bdeaa922131e"
+  ],
+  "logs/rua0167.jpg": [
+    16380,
+    "acd52045f497a55590568c3362a7faf77450862dabe540d408e5fcdc58107908"
+  ],
+  "logs/rua0167.png": [
+    622764,
+    "0dbba690c07327d003d6f38f589d8df6980e3cffdd38449d9c1267b7c3af81f7"
+  ],
+  "logs/rua0168.jpg": [
+    16269,
+    "453903bf74d55be943a98099395e708d6467e1de49bfefa1da3781e217ef365c"
+  ],
+  "logs/rua0168.png": [
+    621933,
+    "6a3f298fd8f016cddcd8c76c3ed10797cae03421d44a19ec46a8f33693f27b07"
+  ],
+  "logs/rua0169.jpg": [
+    16206,
+    "a7fa4f0ceb6aad17e381c115f33937f5a7f748691fbfbdf69fbdade9c3daf674"
+  ],
+  "logs/rua0169.png": [
+    620825,
+    "58cee57f8c41b53739b89066fcd5ba5cb7e93b4faab8d57d49b8ffedab9de465"
+  ],
+  "logs/rua0170.jpg": [
+    16132,
+    "b2dac4278c49fc2e5297a563ea0b2522f2e654bf63e2e7c49ec3864451ed9083"
+  ],
+  "logs/rua0170.png": [
+    619935,
+    "e4340527fd77e74dad5ba378e3ec695011d046ef1c934bd044b70d07a789b73d"
+  ],
+  "logs/rua0171.jpg": [
+    16102,
+    "443d4a60b6b326b3cd2ba4689cb729989df50bc4ca7f13ceb61650e90375003e"
+  ],
+  "logs/rua0171.png": [
+    619987,
+    "b2e1eea5c5dab68238f6c0df17284950698f496c853ac87f01ca2cd1d2b7f8f5"
+  ],
+  "logs/rua0172.jpg": [
+    16203,
+    "685021dbe48597bd948b1bae28dbf0c70a301dac34b2fe073c99597b90a9199d"
+  ],
+  "logs/rua0172.png": [
+    620519,
+    "948a24349c0a9e748fc6ed6a13e696782b3cf2022d5c5893d5d0249184000a96"
+  ],
+  "logs/rua0173.jpg": [
+    16097,
+    "349af92244688f5cb3c72ef7b1d59f3fe2b1e50142bfe61b327e2f83ae916abb"
+  ],
+  "logs/rua0173.png": [
+    617637,
+    "3b87f1602c2bde9f0a403c1f4f1a0f16f29ab65fd268af9955d076e4d6d8bcd7"
+  ],
+  "logs/rua0174.jpg": [
+    15970,
+    "14177373308e6f08307198865df32ee9f952df00697a950ff31d15ecf44bdd76"
+  ],
+  "logs/rua0174.png": [
+    614279,
+    "d45715661ec25470a6e51409bda499023742af98ed4c4d3c623056453bdb27e6"
+  ],
+  "logs/rua0175.jpg": [
+    15993,
+    "3825dfbb14f4f4e82fb9200b3aa9652dcf4f2967590bd5ba9654886310208d7b"
+  ],
+  "logs/rua0175.png": [
+    616267,
+    "914281832d3078215df856115e1afe6fa8d9dc419f167a91d4c80cf8cbf5202e"
+  ],
+  "logs/rua0176.jpg": [
+    15924,
+    "f1f9dda238976b9b3dddffdaaf502e10e72422227c542105d3bfb0386a6604fd"
+  ],
+  "logs/rua0176.png": [
+    616363,
+    "b14b638f86cc452b6a54f310d2b3d166b5ec068fcba7dc5d69db67f497e16600"
+  ],
+  "logs/rua0177.jpg": [
+    15915,
+    "1487235abbf113f590e4039bc6f15f21401fbb4febd45e497b24d3a04aa5cdf6"
+  ],
+  "logs/rua0177.png": [
+    616633,
+    "c3c2cf5534e72d4136635cfa415b58de52aa0446be191dc72be56a8fd79d61f3"
+  ],
+  "logs/rua0178.jpg": [
+    15917,
+    "6d44ed12d4ba8f7fe4bb32a1477300104cfabbf64e568b717928c26bd816aafe"
+  ],
+  "logs/rua0178.png": [
+    616824,
+    "3bb6bd481a2066d87a0f3a68085d8489703405fb86a239907871de3adb5adba7"
+  ],
+  "logs/rua0179.jpg": [
+    15941,
+    "2d9fd7799bfc95bc992c0e28dc3cbb2621c3e14f5e53381e39b6da996486c32f"
+  ],
+  "logs/rua0179.png": [
+    616677,
+    "f3377ae76bdb8e7c9446e51e579541e332137a7c4d291521e83344fc30ee78ee"
+  ],
+  "logs/rua0180.jpg": [
+    15867,
+    "5d038298fe1d203536f2de8ccf996bd82a3ad8cc897e5bb0c9a49db6d2fb6da8"
+  ],
+  "logs/rua0180.png": [
+    615305,
+    "dd82ca756b26910ad85e20827c7546da02058471a034e9e8d2e3e157a4e500ea"
+  ],
+  "logs/rua0181.jpg": [
+    15852,
+    "19213254a90b9280575e2f28f809819e377e2c2653f67419bd45ece029bcd07b"
+  ],
+  "logs/rua0181.png": [
+    615121,
+    "9ff1233feaae7fa1352100da5a522a322d895ea996612a2da66decc1eaadc59d"
+  ],
+  "logs/rua0182.jpg": [
+    15733,
+    "c1e2d372d46f8510b501815c49810c765ec8177b82f42168482ea3211f041031"
+  ],
+  "logs/rua0182.png": [
+    614442,
+    "c9e41ca5956cbeb0bb9df0a355d5e5fa22f974ad7081016ff9a4e7e6f7de23db"
+  ],
+  "logs/rua0183.jpg": [
+    15718,
+    "c1c186a7df2a8318c9bd28d5f3945a4e11fc996b32adfac7cc7527be0bce04d9"
+  ],
+  "logs/rua0183.png": [
+    612673,
+    "aaf4041dc7fcef82a624f177dfab0e6dce06ef7dff4f144edbcabbe051187541"
+  ],
+  "logs/rua0184.jpg": [
+    15581,
+    "f6d8b425b871153ad57d63ca628ae7b41122dfa10069e60d671feef87f270d96"
+  ],
+  "logs/rua0184.png": [
+    611938,
+    "b5524cbbde3adee3016103c1ad6810655cabb1a4a5d905ee5d719266ccca35ef"
+  ],
+  "logs/rua0185.jpg": [
+    15601,
+    "fc4e11d0b80c714d0e435d7d5eaca12db29471b053ec1c5f256144b38e4ad544"
+  ],
+  "logs/rua0185.png": [
+    611480,
+    "c2acd38701342cf73977d6c13946d3d02bf7a9f55a64eb4421f55dfe4a0beb33"
+  ],
+  "logs/rua0186.jpg": [
+    15624,
+    "9e6c5cd17391fb56040cd623c64295d661ba7db272b0138b7ddb3fdcbfcc2e29"
+  ],
+  "logs/rua0186.png": [
+    611865,
+    "c7eccb7efb0eb932c0689d22a2f61bd564fae7da45372290fd5a76d90a6469c3"
+  ],
+  "logs/rua0187.jpg": [
+    15547,
+    "781768b72922805f5c988fe2b00c422c3567307e380914d5e4f4ac2fdb07b4ec"
+  ],
+  "logs/rua0187.png": [
+    610319,
+    "73ec58c3348cab7aeb1c49845f9fa4efc75b7020050b0bfd710dd90c3fe4be0b"
+  ],
+  "logs/rua0188.jpg": [
+    15489,
+    "5e1e69034e03c971203475dde7e17878fb1e81643f14a093e2cb9677a37e8d6e"
+  ],
+  "logs/rua0188.png": [
+    608933,
+    "39e181e2385e1b43a3c223829c63592d54c89a9cec2b1ac1c853083d60d7500e"
+  ],
+  "logs/rua0189.jpg": [
+    15575,
+    "6417a524fa4ddd550bfbb2340229586e13844d803c7693f6ddc58b5f8320e074"
+  ],
+  "logs/rua0189.png": [
+    609942,
+    "a1082d3e313271adebfbb92ddfc2d0957f62750fdf62418375fdde4a7744b9d9"
+  ],
+  "logs/rua0190.jpg": [
+    15548,
+    "81f7fac649fc62f2ed5980e03080791519b7d21d8d74e45c097e14d5f0e62d5c"
+  ],
+  "logs/rua0190.png": [
+    609404,
+    "94c8aded46fcd0cdfe14e35baf3d73515991518bd4ebebdee88d7c8987d3b17b"
+  ],
+  "logs/rua0191.jpg": [
+    15646,
+    "f807182d2fb82a2a3523bcae154ed636fa9b11a642830541194af32490157fcc"
+  ],
+  "logs/rua0191.png": [
+    611116,
+    "eb6026ce4b6b21e25563afbe90166715515e870ab5e4e70e17d8604f082c84bb"
+  ],
+  "logs/rua0192.jpg": [
+    15638,
+    "01524fbe780d818b0e316507144019a6fc2f1ba4e61e6024576072395b486e71"
+  ],
+  "logs/rua0192.png": [
+    611821,
+    "a79bbbb7c45385f6afdd4cfb6493261876302a3485244cacd5ca6959d0634b82"
+  ],
+  "logs/rua0193.jpg": [
+    15925,
+    "6136d62be22e70128a6bd28e522bf9a896388d1c8acf809ad3db4b0c6bf167a5"
+  ],
+  "logs/rua0193.png": [
+    611695,
+    "242d55e6f0ebd371d05c31ac7d422245037ce8b8ac49718aacbe00b9831348d3"
+  ],
+  "logs/rua0194.jpg": [
+    15910,
+    "b9519e62d924b20fa3da06c2ab7e9beb6638c87c031559ccf0c0b39311fb20e4"
+  ],
+  "logs/rua0194.png": [
+    610756,
+    "b914e0e8151b0acc656a665ae92aa74720e222576d744f028c23918638a4fc67"
+  ],
+  "logs/rua0195.jpg": [
+    15890,
+    "426214e6d770358fdf22ff59dec51d3d38a2d9acdce02b86ad3341df02d65437"
+  ],
+  "logs/rua0195.png": [
+    610909,
+    "171826099760db71434ac277803730edd1868df343492433827e4f422402f8a5"
+  ],
+  "logs/rua0196.jpg": [
+    16119,
+    "4ff58f53e3738fd0ae2dad189946af984b3bf62040884f45458921e057648617"
+  ],
+  "logs/rua0196.png": [
+    614607,
+    "e2b318bb4cdb52c6fae8562463e0560237ccd153d4ba797264b2c1a464f4ca95"
+  ],
+  "logs/rua0197.jpg": [
+    15934,
+    "739b796dc8287e623f4e3102beea915c9392855680147f53f5b5adadbb1e87f4"
+  ],
+  "logs/rua0197.png": [
+    605281,
+    "f22d3dd986845639e8ebc4b394e907d9799b786294644f1c248543998bba3a8c"
+  ],
+  "logs/rua0198.jpg": [
+    15809,
+    "606b5757b7cddec3d651c8330c857017f6342d4da0c1660c43891dc6023eedf3"
+  ],
+  "logs/rua0198.png": [
+    606718,
+    "03b49c0a57def8d9b18a14c4621068941418100ddbfb16b5cc805cd9256780ae"
+  ],
+  "logs/rua0199.jpg": [
+    15802,
+    "e94ff4944b29928d805bd66a512e7c96399c5f11384aea77e8d9167175325cf8"
+  ],
+  "logs/rua0199.png": [
+    607419,
+    "fbecc9e223101faf04dc7bd28e4861bd324c2d345f8ef5fe8572b62193387886"
+  ],
+  "logs/rua0200.jpg": [
+    15760,
+    "b35cbc90af12f60227cedc684a40328baa403a625e9d87bb13dab7424f3185e5"
+  ],
+  "logs/rua0200.png": [
+    608204,
+    "1c262fbb22a3ba6f0bf914bc37ff11b61f579a224d41ce10c038828cf6f48451"
+  ],
+  "logs/rua0201.jpg": [
+    15682,
+    "4a984feb92e9f1dd2430a47d11d2798713bdaca83a73a6a7bce04b297c397c60"
+  ],
+  "logs/rua0201.png": [
+    607803,
+    "7099c817d805b869290f922f9315cf88a777b5163ff69a01c4aa81faa7e6b472"
+  ],
+  "logs/rua0202.jpg": [
+    15384,
+    "504de0545067fd82f539c475f9a7439c2f2b3f68fe5cd572a6932964a7f687d3"
+  ],
+  "logs/rua0202.png": [
+    606616,
+    "6746663e377d46492f428d525038c55beb2908fcc1ecfb6daf5ff6d72eedd60f"
+  ],
+  "logs/rua0203.jpg": [
+    15379,
+    "a2649833b4a507cde087cb572044afb6d041882a78864e19594fecb4c275d7bd"
+  ],
+  "logs/rua0203.png": [
+    605392,
+    "9bd08c2b24bd7c902a4603262403cd66f83d4d7f543efcc2086370119c7b2a2e"
+  ],
+  "logs/rua0204.jpg": [
+    15329,
+    "34c49589a3ccb6451925c3cd3ca2bc9e8406c246e9a08a5dcf8d3c9c50ebb8a2"
+  ],
+  "logs/rua0204.png": [
+    604153,
+    "f86f51cb05b3011268581337367291c433f1cc75becd255960ce074610643c9c"
+  ],
+  "logs/rua0205.jpg": [
+    15244,
+    "7ca1969fe9bc1ccbb53c504ff0be9490389397aa2956dc582e8211c526161bb1"
+  ],
+  "logs/rua0205.png": [
+    604294,
+    "55cfd5b3ce173919adebadadcfdd403d17f58d8676b61310100a975757104a52"
+  ],
+  "logs/rua0206.jpg": [
+    15214,
+    "296ba0a2d4d249de06770baa87bff2c565287020789aceb5c9669e9812df5a89"
+  ],
+  "logs/rua0206.png": [
+    604712,
+    "a7c19c045ec723e132014c460e9e4d6b8ba76672e9c1d4bcd96bbf53dfd0b72b"
+  ],
+  "logs/rua0207.jpg": [
+    15177,
+    "b45ed4cad63c96029805d624f56d756b31f10124b29fbb6ff504f4dd1c0ef2f4"
+  ],
+  "logs/rua0207.png": [
+    603745,
+    "247759d84d2c18fe1274e1170b37747b66338640573d5a7d8e42feee063e3579"
+  ],
+  "logs/rua0208.jpg": [
+    15093,
+    "46c5be7cd0350d08054bce822713f82e952e437a431d526fc0d1074ebde2e8fa"
+  ],
+  "logs/rua0208.png": [
+    603004,
+    "f4d2c04253c0cd07185717c03c25e21bdaee89c2bbeabe048c7d1bf3104ad520"
+  ],
+  "logs/rua0209.jpg": [
+    15076,
+    "fcc04ad28aeff139b95889fd17e05d71aba8816ba40d6b02f800e36dde3127b4"
+  ],
+  "logs/rua0209.png": [
+    602456,
+    "f84f98e06289be4fa618290a9d4139cd7fcbbc05a1067d07b28b1c1d84587174"
+  ],
+  "logs/rua0210.jpg": [
+    15099,
+    "728f55b4481274841a2fb3b1955ee91ecb99382bae25d2d2ae4c01dce4b6df98"
+  ],
+  "logs/rua0210.png": [
+    602225,
+    "b3884dec17e8cdbe81543d245735720a7d2551ca1b58452c6d138b52239d7cf6"
+  ],
+  "logs/rua0211.jpg": [
+    15027,
+    "200c7c42b607d23d62e1eeb80da4c7a3524e6b10918c880111a739f792bad88d"
+  ],
+  "logs/rua0211.png": [
+    601501,
+    "19910715be4d0347d781e254ef823eac17df81674e2891601acfb21b406693f2"
+  ],
+  "logs/rua0212.jpg": [
+    15057,
+    "6c265c967a022794e69a20e1d57b116ed1490433f234ab03aa6f3ba01c7683e2"
+  ],
+  "logs/rua0212.png": [
+    602543,
+    "1f7dd1321f6dc962ee8d6ebc116c1766b04df06e1e818a61830a2b1773175cf1"
+  ],
+  "logs/rua0213.jpg": [
+    15064,
+    "2fbe23d01409c9e4bf3dbc3e24a2ca9f3d4c1c1c9736c7046ee23ca8aac1ffd4"
+  ],
+  "logs/rua0213.png": [
+    601887,
+    "f850b154194344c2f4becd30a17b8eba62c572d80e311f6c16ab385a9a165130"
+  ],
+  "logs/rua0214.jpg": [
+    15249,
+    "c797fea9a1a8bfecf3e4fde6a2f1db5e289ac0ef195905631b5b9c62f4e6cc8d"
+  ],
+  "logs/rua0214.png": [
+    603709,
+    "e1d587427d31ee3c14a79b35c59b53f8bceef65abb608a8219f3aa74e79284d9"
+  ],
+  "logs/rua0215.jpg": [
+    15378,
+    "ee1667a79a001d6b20a066e101c439420d0323631b30b3787aa0727643ebc983"
+  ],
+  "logs/rua0215.png": [
+    611967,
+    "02739ba94ebaca96238d3592c4511c66971cb35bc99a94401805ecaf42364c77"
+  ],
+  "logs/rua0216.jpg": [
+    14943,
+    "015b2fbd21a6ada07a0d5530374531567dafb33f66491fa034a95a944860dffa"
+  ],
+  "logs/rua0216.png": [
+    598472,
+    "f727de62591ba04d2c931c4c6bf613e71051ad42a3c6ebdfd0fad3cb05d3546d"
+  ],
+  "logs/rua0217.jpg": [
+    14957,
+    "39a4a32c2a81a76e76ce37a0a4a970955e22d39ec416699b2d55e6e1194446d9"
+  ],
+  "logs/rua0217.png": [
+    600545,
+    "861d679d1c4d286c0e434a1cfb89144c16936795316a7b941c7977196488ec5b"
+  ],
+  "logs/rua0218.jpg": [
+    14938,
+    "1020ee0d3b386e48d0d3291fdea312cd3e6bb75c76d9de26347fb0f4df4ae8cd"
+  ],
+  "logs/rua0218.png": [
+    599799,
+    "87d8dc304a70b30bb29a56a43cc78c6059ec6300c0366f11870ed6dd0ddeacb8"
+  ],
+  "logs/rua0219.jpg": [
+    14857,
+    "ffc1ad22cdf9879ef5162b5e4b555d90992ebf27d3e624b15c34e78876d5aa66"
+  ],
+  "logs/rua0219.png": [
+    597273,
+    "f250b23ec68e9b9a0dfed803fc5a0e5fd380590c2c556bb1c86054c5ff56fc80"
+  ],
+  "logs/rua0220.jpg": [
+    14911,
+    "499236373db2d0605b90623126fcb64a12e7713aa48e14ab05d7067a9a9d9e6b"
+  ],
+  "logs/rua0220.png": [
+    598635,
+    "f9836cd68d25140911b12a2cc79c27dcf7efe5bf947069c904fd0be001f2fe3c"
+  ],
+  "logs/rua0221.jpg": [
+    14928,
+    "51ab0d98dd81cd7a2508820ec2c8d0ac7340d867fa50bf871b381a9e227adba0"
+  ],
+  "logs/rua0221.png": [
+    598558,
+    "e4a477e19a45f234c44b550a3045f22e8f18078e470c2da9d0904b7b1161e981"
+  ],
+  "logs/rua0222.jpg": [
+    14894,
+    "6b65c4b599bb0015cf0a5baaf26cd0c2932b1ebe849ff790d00b32390bd9f119"
+  ],
+  "logs/rua0222.png": [
+    595241,
+    "cc3022b0324cfdf9f13fd3c59a174ed40b343668783796a112089c0998ad13da"
+  ],
+  "logs/rua0223.jpg": [
+    14783,
+    "e4554cd6bad0cd78108f751da234bad4b61b1b4f351c162ac157ae7cc241d73c"
+  ],
+  "logs/rua0223.png": [
+    595927,
+    "99e1f440fb8464b357995ee3bef7d6a0c09ae51756529c7f608d1389072e254a"
+  ],
+  "logs/rua0224.jpg": [
+    14810,
+    "db21ff5c5fe71e9c543cc50b7208c6424c61f31010ae13d3cd3cc869abbc70e5"
+  ],
+  "logs/rua0224.png": [
+    596072,
+    "eca4877b61759281741f90f5428631009a01d20281fa1370645f80f5d715f4f0"
+  ],
+  "logs/rua0225.jpg": [
+    14768,
+    "dc3b6784b21e31332b54e5eaf89a0bf3c6a491a67d67dbda9df47c41e6e5d8a6"
+  ],
+  "logs/rua0225.png": [
+    596211,
+    "04aaf7d21baa2b610e953372e821038eb3ac9f2f346d0ad8346fb0079d2a5e47"
+  ],
+  "logs/rua0226.jpg": [
+    14915,
+    "b540ee740e568789d18e474ce60d292dba5b4100575318701aaa4d42421bf27e"
+  ],
+  "logs/rua0226.png": [
+    597930,
+    "b8a4173ce6826b6c693119b09c801a245581de3ba2718785d1b9c0a069aa244d"
+  ],
+  "logs/rua0227.jpg": [
+    14608,
+    "d2b21a0c93007315e718d1d2d41f60c61c1b3e3b009a74521d73283c03f7ed79"
+  ],
+  "logs/rua0227.png": [
+    592062,
+    "d844192301c9418a63ac02dfc1167ad3684223afb2d0ce60bd7d927ed1fc9e12"
+  ],
+  "logs/rua0228.jpg": [
+    14717,
+    "942aa297c0a620345ac48bd052addeae644ee24c56040451057c1fd474428263"
+  ],
+  "logs/rua0228.png": [
+    593671,
+    "b6e8a8611db2b8e3adef76adc897ed6426197b66ba52e3064964a648ddf707de"
+  ],
+  "logs/rua0229.jpg": [
+    14640,
+    "d9596373be408dfad7e372462c6458008495f50e07764e45696d4dbb2336592e"
+  ],
+  "logs/rua0229.png": [
+    594361,
+    "c7fffe0ed354f51f46438d8734d2242e1e9bdb267323ddbcbc85b5a2534973ca"
+  ],
+  "logs/rua0230.jpg": [
+    14646,
+    "c8bfe814a908465b2d1c4ea86096df4a382163e754ba6809805742aac74636de"
+  ],
+  "logs/rua0230.png": [
+    594004,
+    "5241eada9df5028fe3c7ff70262874cf96f1976a0b1d7d22edfe7f2971294571"
+  ],
+  "logs/rua0231.jpg": [
+    14588,
+    "c649a7ad4cabe10366b2d8bda67a4e7ebe4314ec9eafe03e99f8abf7a8025cc9"
+  ],
+  "logs/rua0231.png": [
+    593915,
+    "36161e3d01f04eaf7c1cea469bf199736185cbdd352b6908b66c29a2a3fb85de"
+  ],
+  "logs/rua0232.jpg": [
+    14526,
+    "3c16018077d686f6d6ee72115386ea5da90ab793120fd8af16f67d666275d2e3"
+  ],
+  "logs/rua0232.png": [
+    593512,
+    "e12f12690efae37e7274827ca6ea848c33180f3da011d66e39c1d4bc71a55be1"
+  ],
+  "logs/rua0233.jpg": [
+    14528,
+    "c822e43f3664095dd0cc0f74f36d1260a4ba64764234521290dd6b0115697e24"
+  ],
+  "logs/rua0233.png": [
+    592149,
+    "4bda206a021f534e4944c83a8bca8e9a3746fcf3cc04b0b4a88335c036110af7"
+  ],
+  "logs/rua0234.jpg": [
+    14511,
+    "b300690c7816e71939c2b87c6cb7f8d9bacb080dd84e61272bf0af8d92ec33b3"
+  ],
+  "logs/rua0234.png": [
+    591914,
+    "2ef436274d79657f3cebd1306080692ad94b18a8267d89a5c7b1ad8f72c89d01"
+  ],
+  "logs/rua0235.jpg": [
+    14436,
+    "818fbc4608187ddbcd308b2b510edaed1ad2a27d34d7128617a08b5784f89f6d"
+  ],
+  "logs/rua0235.png": [
+    591624,
+    "6cae0cb45f575ff7412b13320f566a5717acd3b219e6b04f2711e63b0d50a2be"
+  ],
+  "logs/rua0236.jpg": [
+    14413,
+    "9f91f8531f71241ba0548a03b375586608333605a9735905a15d3f07915570fc"
+  ],
+  "logs/rua0236.png": [
+    591135,
+    "fefc386cec4239c6b9ec2274d6937c724a7310d52dc6b3d8c1db76d436b266ed"
+  ],
+  "logs/rua0237.jpg": [
+    14346,
+    "070e8bd705b882696791e9fb7dcd6e17261f0ef2ac8c26e875005f34e5c34e56"
+  ],
+  "logs/rua0237.png": [
+    589216,
+    "c399b63e7aef0a2543e08fe78b4bc709e89fe77e5796550d7094f10cf3efb9e2"
+  ],
+  "logs/rua0238.jpg": [
+    14374,
+    "d8396bb13cd02dd937b766441763264b95fa8a0bf967e2ec3e5162b593790f70"
+  ],
+  "logs/rua0238.png": [
+    589598,
+    "5b93521afb8d8e2551b5229058390d2ee8b13c33509ea1ef9686ef1ba4ff5180"
+  ],
+  "logs/rua0239.jpg": [
+    14386,
+    "1b7116818300fc3d69d05c99a88fe48e3c3547dca23b3d2680c69e4af55c5465"
+  ],
+  "logs/rua0239.png": [
+    590530,
+    "ac1e16128857c3065dc32e0bd7a702195c2fcfe502f389e046f3e28fdd6aca7d"
+  ],
+  "logs/rua0240.jpg": [
+    14352,
+    "a24abb570f84a5d8b9b40ca68d6f2779707349e9531af810b7dde350fff8a12d"
+  ],
+  "logs/rua0240.png": [
+    589120,
+    "0d2dcb8f20c9056a9c05bc804cc48661820a820272a590c5031a09f6cb1e2410"
+  ],
+  "logs/rua0241.jpg": [
+    14265,
+    "bf0114a18a7ef0d099f1002b47a4368c7e18e446b9a73feff4829ce77976b368"
+  ],
+  "logs/rua0241.png": [
+    587581,
+    "5fdbdcce99e11c00186f70ccb440e559da211a505d225c0430857744775bfbfb"
+  ],
+  "logs/rua0242.jpg": [
+    14297,
+    "a20560b0756432bd513b07f3be56abf8859c245110f98bf5ddf4f0d27c18549f"
+  ],
+  "logs/rua0242.png": [
+    588203,
+    "5bc23a414a02f9f7eb16f02358f2b8051bb5094d49e0123a7a1ce535886de519"
+  ],
+  "logs/rua0243.jpg": [
+    14468,
+    "51e1436516238ed9d78edcedbeee276d8cc939988986137bfa10f934fa97c367"
+  ],
+  "logs/rua0243.png": [
+    592537,
+    "45449bc7af5497c5fcb3226a4fe62ea2d23ec913cfc50afb9e9595f4c61a519d"
+  ],
+  "logs/rua0244.jpg": [
+    20948,
+    "6c1a98e07be19b9c48f6f91015a602d7c431506594dca61d07c211a7d825feda"
+  ],
+  "logs/rua0244.png": [
+    788159,
+    "a6e9a8b90fe52126c28fb220b7dc6cf504a50a2770d2b164a8e32028d52e8f54"
+  ],
+  "logs/start.png": [
+    640864,
+    "2a62015da078f9557b52ff079e192598cdab260797e2b557b182bd2c2eb3e542"
+  ],
+  "logs/status-0035.png": [
+    11240,
+    "8eecb8514ad790537cb8ea8c3efae8b4cc23a14676da2bc9b56acf73ea7876a0"
+  ],
+  "logs/status-0080.png": [
+    752866,
+    "f282f912f2b86e6a4607a0ccb8e9d0af30ca6555dcdd86bb05f64da13e6c13a4"
+  ],
+  "logs/status-0125.png": [
+    1587,
+    "ab8e8df20a9954fd2b59bdac0d78be2a1b5ecd27c6b9679f6fb0d264d8f04a92"
+  ],
+  "logs/timeline.tsv": [
+    2458636342,
+    "febaafd12b3fd77487efa6a1152404c172dcfe8a324b3c487525cb7ccd61fb3d"
+  ]
+}

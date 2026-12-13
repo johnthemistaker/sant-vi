@@ -1,0 +1,11 @@
+Reverted only the test registration for base-ab.exe. No profile/setting creation or deletion.
+hashes after ['fea00170c6f3ca7c12cacdffa8ae911b4934fa88c58781f8c5f6f6b853749ca0', '4585c1c78261c58ce3cdc327ce16fbf40ac747e81dd48781b0a17896e301159e']
+C:\Sant-VI-dev\pso-20261211\ahead-ab.exe -166
+C:\Sant-VI-dev\pso-20261211\base-ab.exe -166
+C:\Sant-VI-dev\pso-20261211\control.exe in_larp= False app= control.exe predef= 1 value= -160
+C:\Sant-VI-dev\pso-20261211\identity.exe -166
+C:\Sant-VI-dev\pso-20261211\paced-ab.exe -166
+C:\Sant-VI-dev\pso-20261211\stage-ab.exe -166
+C:\Sant-VI-dev\pso-20261211\trial.exe -166
+S:\Sant-VI-dev\pso-20261211\target\release\deps\larp_gpu-88b6559415f011d8.exe in_larp= True app= larp_gpu-88b6559415f011d8.exe predef= 0 value= 0x40000000
+C:\Users\joaop\Projetos\Sant-VI\forks\vodka-0.5.2\bin\vodka.exe in_larp= True app= vodka.exe predef= 0 value= 0x40000000
