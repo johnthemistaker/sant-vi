@@ -390,7 +390,7 @@ export const keybindGroups: KeybindGroupMeta[] = [
     title: 'Menus & D-Pad',
     actions: [
       { key: 'Menu', label: 'Pause Menu', pad: 'Menu', description: 'Opens the game pause menu and map.' },
-      { key: 'View', label: 'Change Camera', pad: 'View', description: 'Cycles camera distance and first-person view.' },
+      { key: 'View', label: 'Change Camera', pad: 'View', description: 'Cycles camera distance.' },
       { key: 'DpadUp', label: 'D-Pad Up / Phone', pad: 'D-Up', description: 'Opens phone / navigates up.' },
       { key: 'DpadDown', label: 'D-Pad Down', pad: 'D-Down', description: 'Character wheel / radar zoom.' },
       { key: 'DpadLeft', label: 'D-Pad Left', pad: 'D-Left', description: 'Left contextual action / radio.' },

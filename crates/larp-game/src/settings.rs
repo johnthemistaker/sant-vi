@@ -273,7 +273,7 @@ pub struct Setting {
 impl Setting {
     /// Parsed and preserved in settings.ini, never listed by either settings UI.
     pub const fn ini_only(&self) -> bool {
-        matches!(self.target, Target::FrameWarp)
+        matches!(self.target, Target::FrameWarp | Target::FirstPerson)
     }
 
 
@@ -548,8 +548,8 @@ pub const SETTINGS: &[Setting] = &[
     Setting {
         key: "first_person",
         page: Page::Picture,
-        label: "First-person view",
-        about: "Switches to the character's view on foot and while driving. F7 also toggles it. Game build 1.0.2.1 only.",
+        label: "",
+        about: "",
         target: Target::FirstPerson,
         choices: SWITCH,
         when: When::Now,

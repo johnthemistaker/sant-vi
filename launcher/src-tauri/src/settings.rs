@@ -266,6 +266,19 @@ mod tests {
     use super::*;
 
     #[test]
+    fn camera_is_private_and_survives_unrelated_edits() {
+        let text = "[picture]\nfirst_person = on ; legacy\n";
+        assert_eq!(definitions().len(), SETTINGS.len() - 2);
+        assert!(definitions().iter().all(|d| d.key != "first_person"));
+        assert!(!parse(text).contains_key("first_person"));
+        let changes = Values::from([("reflex".into(), "on".into())]);
+        let after = rewrite(text, &changes).unwrap();
+        assert!(after.contains("first_person = on ; legacy"));
+        assert_eq!(rewrite(&after, &changes).unwrap(), after);
+        assert!(rewrite(text, &Values::from([("first_person".into(), "off".into())])).is_err());
+    }
+
+    #[test]
     fn ini_only_warp_is_preserved_but_unavailable_to_the_launcher() {
         let text = "[picture]\nframe_warp = on ; local experiment\n";
         assert!(definitions().iter().all(|d| d.key != "frame_warp"));

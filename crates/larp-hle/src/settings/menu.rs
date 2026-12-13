@@ -592,7 +592,10 @@ fn change(s: &mut State, o: usize, to: Pick) {
     s.file.set(def.key, text, def.page);
     let saved = match save(&s.path, &s.file.text()) {
         Ok(()) => format!("written to {}", s.path.display()),
-        Err(e) => format!("not written to {} ({e})", s.path.display()),
+        Err(e) => {
+            tracing::warn!("settings: failed to write {} ({e})", s.path.display());
+            format!("not written to {} ({e})", s.path.display())
+        }
     };
     let opt = &mut s.opts[o];
     let when = match opt.when(s.live) {
@@ -609,6 +612,9 @@ fn change(s: &mut State, o: usize, to: Pick) {
         }
         When::Start(why) => format!("at the next start ({why})"),
     };
+    if def.ini_only() {
+        return;
+    }
     println!(
         "settings       menu: {} {} -> {}, {when}; {saved}",
         def.key,
@@ -712,7 +718,6 @@ fn setting_label(def: &Setting) -> &'static str {
         "frame_warp" => "Reflex 2 Frame Warp",
         "texture_detail" => "Texturas",
         "depth_of_field" => "Profundidade de campo",
-        "first_person" => "Visão em primeira pessoa",
         "vignette" => "Vinheta",
         "aim_vignette" => "Vinheta de mira e velocidade",
         "dark_edges" => "Bordas escuras",
@@ -744,10 +749,9 @@ fn setting_help(def: &Setting) -> &'static str {
         "frame_generation" => "Insere de um a três quadros entre os quadros do jogo (2x a 4x). FSR suporta 2x. XeSS suporta 2x em NVIDIA/AMD e até 4x em Intel Arc. Requer reconstrução com DLSS, FSR ou XeSS.",
         "frame_generator" => "Escolhe DLSS, FSR ou XeSS para gerar quadros. XeSS precisa de libxess_fg.dll e libxell.dll na pasta xess.",
         "reflex" => "Em placas NVIDIA, o driver adia o início de cada quadro até a GPU poder processá-lo, reduzindo o atraso dos comandos. Boost também mantém a GPU no clock mais alto.",
-        "frame_warp" => "Experimental. Reflex 2 Frame Warp requer nvngx_latewarp.dll em dlss/ ou streamline/. Ajusta o quadro 3D à mira mais recente antes de exibi-lo e preserva o HUD. Funciona melhor em primeira pessoa, com FPS alto e sem geração de quadros. Desligado por padrão.",
+        "frame_warp" => "Experimental. Reflex 2 Frame Warp requer nvngx_latewarp.dll em dlss/ ou streamline/. Ajusta o quadro 3D à mira mais recente antes de exibi-lo e preserva o HUD. Funciona melhor com FPS alto e sem geração de quadros. Desligado por padrão.",
         "texture_detail" => "Usa texturas carregadas um ou dois níveis abaixo dos que o jogo solicita, em qualquer distância. Cada nível a menos poupa cerca de 3/4 da memória das texturas mais próximas. Veja a VRAM no F9.",
         "depth_of_field" => "Experimental. Desligado remove o desfoque de profundidade de campo e mantém tudo em foco.",
-        "first_person" => "Usa a visão da personagem a pé e ao dirigir. F7 também alterna a opção. Apenas na versão 1.0.2.1 do jogo.",
         "vignette" => "Experimental. Desligado mantém os cantos claros e deixa o passe final um pouco mais lento.",
         "aim_vignette" => "Experimental, apenas na versão 1.0.2.1. Desligado remove a vinheta escura ao mirar ou se mover rápido. A exposição permanece como está.",
         "dark_edges" => "Experimental e parcial. Religue se aparecerem blocos quadrados. Desligado mantém claras as bordas superior, inferior e laterais.",
@@ -1034,6 +1038,58 @@ mod tests {
             let def = larp_game::settings::SETTINGS.iter().find(|s| s.key == key).expect(key);
             assert!(setting_help(def).starts_with("Experimental"), "{key}");
         }
+    }
+
+    #[test]
+    fn hidden_camera_keeps_legacy_state_and_hotkey() {
+        let _camera = crate::firstperson::TEST_CAMERA.lock().unwrap();
+        let path = std::env::temp_dir().join(format!("sant-camera-{}.ini", std::process::id()));
+        let original = "[picture]\nfirst_person = 1 ; saved\nunknown = keep\n";
+        assert!(!super::super::file::default_text().contains("first_person"));
+        std::fs::write(&path, original).unwrap();
+        super::super::load(path.clone());
+        assert!(crate::firstperson::on());
+        assert_eq!(std::fs::read_to_string(&path).unwrap(), original);
+        let press = |key| {
+            input(key, true);
+            input(0, false);
+        };
+        press(TOGGLE);
+        {
+            let mut guard = state();
+            let s = guard.as_mut().unwrap();
+            let list = on_page(s, 0);
+            assert_eq!(list.len(), 27);
+            assert!(list.iter().all(|&i| s.opts[i].def.target != Target::FirstPerson));
+            assert_eq!(on_page(s, 1).len() + list.len(), s.opts.len() - 3);
+            act_on(s, UP);
+            assert_eq!(s.menu.cursor[0], list.len() - 1);
+            act_on(s, DOWN);
+            assert_eq!(s.menu.cursor[0], 0);
+            act_on(s, PREV_PAGE);
+            assert_eq!(s.menu.page, CONTROLS_PAGE);
+            s.menu.rebind = Some(Rebind { control_idx: 0, wait_release: true });
+        }
+        assert!(input_with_keys(FIRST_PERSON, true, &[0x76]));
+        input(0, false);
+        assert!(input_with_keys(BACK, true, &[0x1b]));
+        input(0, false);
+        assert!(crate::firstperson::on());
+        input(FIRST_PERSON, true);
+        input(FIRST_PERSON, true);
+        input(0, false);
+        assert!(!crate::firstperson::on());
+        press(TOGGLE);
+        press(FIRST_PERSON);
+        assert!(crate::firstperson::on());
+        let saved = std::fs::read_to_string(&path).unwrap();
+        assert!(saved.contains("unknown = keep"));
+        assert_eq!(saved.matches("first_person").count(), 1);
+        assert!(saved.contains("first_person = on"));
+        press(FIRST_PERSON);
+        assert!(!crate::firstperson::on());
+        *state() = None;
+        std::fs::remove_file(path).unwrap();
     }
 
     #[test]

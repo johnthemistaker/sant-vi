@@ -1,6 +1,5 @@
 //! The title's first-person view, which no control of its reaches
-//! (`larp_game::hooks::FirstPerson`): the settings' `first_person`, its
-//! row of the menu, or F7.
+//! (`larp_game::hooks::FirstPerson`): the saved `first_person` key or F7.
 //!
 //! The title's own test for that view is true when its view mode is 2; its
 //! camera selector then picks the first-person camera. While the option is
@@ -53,11 +52,15 @@ pub unsafe fn selecting(mode: *mut u32) {
 }
 
 #[cfg(test)]
+pub(crate) static TEST_CAMERA: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
+#[cfg(test)]
 mod tests {
     use super::*;
 
     #[test]
     fn holds_first_person_and_gives_the_titles_mode_back() {
+        let _camera = TEST_CAMERA.lock().unwrap();
         let mut mode = 1u32;
         // SAFETY: a u32 of the test's own.
         let mut select = || unsafe {

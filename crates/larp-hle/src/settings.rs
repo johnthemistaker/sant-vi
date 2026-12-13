@@ -408,11 +408,12 @@ pub fn load(path: PathBuf) {
     }
     let set: Vec<String> = opts
         .iter()
-        .filter(|o| o.wanted.is_some())
+        .filter(|o| !o.def.ini_only() && o.wanted.is_some())
         .map(|o| format!("{}={}", o.def.key, o.text(o.wanted)))
         .collect();
     let fixed: Vec<String> = opts
         .iter()
+        .filter(|o| !o.def.ini_only())
         .filter_map(|o| {
             o.env
                 .as_ref()
@@ -428,7 +429,7 @@ pub fn load(path: PathBuf) {
             format!(
                 "{} of {} options set: {}",
                 set.len(),
-                opts.iter().filter(|o| !o.def.at_launch()).count(),
+                opts.iter().filter(|o| !o.def.at_launch() && !o.def.ini_only()).count(),
                 set.join(", ")
             )
         },
@@ -1184,6 +1185,7 @@ mod tests {
 
     #[test]
     fn ray_reconstruction_changes_live_and_saves_from_picture_menu() {
+        let _camera = crate::firstperson::TEST_CAMERA.lock().unwrap();
         let def = SETTINGS.iter().find(|setting| setting.target == Target::RayReconstruction).unwrap();
         let path = std::env::temp_dir().join(format!("larp-rr-menu-{}.ini", std::process::id()));
         let contents = "[picture]\nray_reconstruction = off\n";
