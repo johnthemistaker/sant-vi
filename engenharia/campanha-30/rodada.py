@@ -38,6 +38,40 @@ def phases(lines,frames):
         count+=1
     return dict(submissions=count,ms={k:v/1000/frames for k,v in totals.items()})
 
+def lane(lines,lo,hi):
+    # 08e3148 reports counters for a five-second block divided by the very
+    # last one-second bucket. Undo the division and use the raw interval count.
+    # A fixed build with matching denominators has a scale of exactly one.
+    blocks=[]
+    count=None
+    pending=None
+    for line in lines:
+        if "times between presents over" in line:
+            count=int(re.search(r'times between presents over (\d+) frames',line)[1])
+            pending=None
+        elif "flow per frame:" in line:
+            pending=line
+        elif "submit ahead (LARP_SUBMIT_AHEAD), a frame over" in line and count:
+            t=dt.datetime.fromisoformat(line.split()[0]).timestamp()
+            if not lo<=t<hi:
+                continue
+            reported=int(re.search(r'a frame over (\d+) frames',line)[1])
+            factor=reported/count
+            block=dict(count=count,reported=reported)
+            for k,pattern in [('present',r'([\d.]+) ms waiting at present'),('fence',r'([\d.]+) at a fence'),
+                            ('full',r'([\d.]+) for room in a full line'),('calls',r'([\d.]+) title submissions'),
+                            ('service',r'([\d.]+) ms running them'),('drains',r'waiting at present \(([\d.]+)\)')]:
+                block[k]=float(re.search(pattern,line)[1])*factor
+            if pending:
+                for k,f in [('join','join_ms'),('batches','batches'),('pending','pending_at_title'),('at_worker','pending_at_worker')]:
+                    block[k]=float(re.search(f+r'=([\d.]+)',pending)[1])*factor
+            blocks.append(block)
+            count=None
+            pending=None
+    if not blocks:
+        return {}
+    return {key:statistics.median(b[key] for b in blocks) for key in blocks[0] if key not in ('count','reported')}
+
 def inspect_run(log, arm, digest, flags):
     cfg=load(log/"config.json")
     check(cfg["arm"]==arm and cfg["sha256"]==digest and cfg["auto"],"binário ou braço")
@@ -79,10 +113,12 @@ def inspect_run(log, arm, digest, flags):
     data=route(log,extended=True)
     data.update(prep=m["prep"],execute=med(r'ExecuteCommandLists ([\d.]+)'),boot_menu=m["boot_menu_s"],
                 seed=cfg["seed"],correction=result["correction"],pso=m["wait"],
-                join=med(r'join_ms=([\d.]+)'),pending=med(r'pending_at_title=([\d.]+)'),
-                at_worker=med(r'pending_at_worker=([\d.]+)'),batches=med(r'flow per frame: batches=([\d.]+)'),
-                present=med(r'([\d.]+) ms waiting at present'),fence=med(r'([\d.]+) at a fence'),
-                full=med(r'([\d.]+) for room in a full line'),vram_peak=m["local_peak"])
+                join=None,batches=None,pending=None,at_worker=None,present=None,fence=None,full=None,
+                present_title=med(r'the present ([\d.]+) \('),vram_peak=m["local_peak"],
+                excluded_dram=m.get("excluded_dram_samples",0),sensor_samples=m.get("sensor_samples"))
+    data.update(lane(lines,lo,hi))
+    if arm in ('D','F'):
+        check(data['present'] is not None,'sem blocos completos de envio')
     check(all(data[k] is not None for k in ("gpu","notSent","execute","draws","prep")),"telemetria")
     if arm=="W":
         data["phases"]=phases(measured,data["route"]["frames"])
@@ -115,9 +151,9 @@ def summarize(root,order):
             top=sorted(parts["ms"].items(),key=lambda kv:-kv[1])[:5]
             text.append(f"  sondagem de {parts['submissions']} submissões, ms/quadro — "+", ".join(f"{k} {n:.2f}" for k,n in top))
         if v["join"] is not None:
-            text.append(f"  pendentes {v['pending']} na entrega, {v['at_worker']} na retirada, junção {v['join']} ms")
+            text.append(f"  pendentes {v['pending']:.2f} na entrega, {v['at_worker']:.2f} na retirada, junção {v['join']:.3f} ms")
         if v["present"] is not None:
-            text.append(f"  esperas em ms — present {v['present']}, fence {v['fence']}, fila cheia {v['full']}")
+            text.append(f"  esperas em ms — present {v['present']:.3f}, fence {v['fence']:.3f}, fila cheia {v['full']:.3f}")
     if complete:
         for x,y in (("D","B"),("F","D"),("F","B")):
             def pair(a):

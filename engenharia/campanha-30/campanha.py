@@ -77,8 +77,14 @@ def build():
  compile(routecode,'route.py','exec')
  files['suporte/route.py']=routecode.encode()
  s=sub(s,"not mon.failed and not read(logs/'gpu-fim.json')['partial'] and","not mon.failed and read(logs/'gpu-fim.json')['samples']>0 and")
- s=sub(s," check(rows and all(r['foreground']=='1' for r in rows),'focus')"," check(rows and all(r['foreground']=='1' for r in rows),'focus')\\n check(all(not r['gpm_errors'] and r['power_instant_w'] for r in rows),'incomplete sensors in route')".replace('\\\\n','\\n'))
- s=s.replace(chr(92)+"n check(all(not r['gpm_errors']",chr(10)+" check(all(not r['gpm_errors']")
+ s=sub(s," times=[lo]+[int(r['unix_us'])for r in rows]+[hi]",''' # Preserve all raw rows. Only a sparse failed DRAM counter can be missing.
+ check(all(r['power_instant_w'] and r['gpm_errors'] in ('','dram_bw_pct=0') for r in rows),'incomplete sensors in route')
+ size=len(rows)
+ rows=[r for r in rows if not r['gpm_errors']]
+ report['sensor_samples']=size
+ report['excluded_dram_samples']=size-len(rows)
+ check(len(rows)*100>=98*size,'insufficient complete sensors')
+ times=[lo]+[int(r['unix_us'])for r in rows]+[hi]''')
  files['suporte/verify.py']=s.encode()
  compile(s,'verify.py','exec');compile(ss,'session.py','exec')
  scope={'profile':load(kit/'suporte/profile.json'),'check':check}

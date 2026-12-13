@@ -1,0 +1,25 @@
+COMPLETA | 11 tentativas registradas, 7 válidas incluindo aquecimento
+0 W aquecimento rejeitada por partial_gpu (20261213-142854-736046-W)
+0 W aquecimento rejeitada por partial_gpu (20261213-143616-524804-W)
+0 W aquecimento | 20.44 FPS | >33,33 98.5% | >25 99.2% | p95/p99 60.16/72.39 ms | >100/500/1000 0/0/0 | janelas <30 100.0% | com aproximação >100 3 | GPU 33.80 sem envio 12.38 prep 14.40 execute 21.70 ms | draws 12707 | VRAM 6878 MiB
+  sondagem de 10225 submissões, ms/quadro — uploads 5.39, order 4.96, steps_flush 4.33, async_issue_us 1.47, slots 0.49
+1 B | 21.95 FPS | >33,33 98.1% | >25 99.9% | p95/p99 55.19/61.71 ms | >100/500/1000 0/0/0 | janelas <30 100.0% | com aproximação >100 3 | GPU 30.86 sem envio 12.40 prep 14.00 execute 20.19 ms | draws 11760 | VRAM 6760 MiB
+2 D | 21.56 FPS | >33,33 97.6% | >25 99.5% | p95/p99 57.23/64.80 ms | >100/500/1000 1/0/0 | janelas <30 100.0% | com aproximação >100 5 | GPU 31.85 sem envio 12.21 prep 14.80 execute 4.78 ms | draws 11850 | VRAM 6823 MiB
+  esperas em ms — present 6.012, fence 0.000, fila cheia 0.000
+3 F | 21.47 FPS | >33,33 98.3% | >25 99.7% | p95/p99 57.26/63.64 ms | >100/500/1000 0/0/0 | janelas <30 100.0% | com aproximação >100 4 | GPU 32.32 sem envio 12.85 prep 14.80 execute 0.09 ms | draws 12022 | VRAM 6943 MiB
+  pendentes 32.48 na entrega, 17.32 na retirada, junção 2.523 ms
+  esperas em ms — present 8.923, fence 0.000, fila cheia 0.000
+4 F rejeitada por short_quality (20261213-150342-794560-F)
+4 F | 22.07 FPS | >33,33 98.1% | >25 99.8% | p95/p99 55.16/61.55 ms | >100/500/1000 0/0/0 | janelas <30 100.0% | com aproximação >100 2 | GPU 32.56 sem envio 10.14 prep 14.60 execute 0.10 ms | draws 11778 | VRAM 6882 MiB
+  pendentes 35.50 na entrega, 17.60 na retirada, junção 2.617 ms
+  esperas em ms — present 8.472, fence 0.000, fila cheia 0.000
+5 D rejeitada por exit_obstacle (20261213-151355-157150-D)
+5 D | 21.81 FPS | >33,33 97.9% | >25 99.9% | p95/p99 57.45/62.63 ms | >100/500/1000 1/0/0 | janelas <30 100.0% | com aproximação >100 5 | GPU 31.32 sem envio 12.50 prep 14.30 execute 5.30 ms | draws 11369 | VRAM 6869 MiB
+  esperas em ms — present 6.467, fence 0.000, fila cheia 0.000
+6 B | 22.41 FPS | >33,33 98.5% | >25 100.0% | p95/p99 54.15/60.91 ms | >100/500/1000 0/0/0 | janelas <30 100.0% | com aproximação >100 4 | GPU 31.43 sem envio 10.49 prep 13.70 execute 19.46 ms | draws 11863 | VRAM 6897 MiB
+D − B (1) | +0.81 ms | p95 +2.04 ms | p99 +3.08 ms | atrasos -0.44 pp | sem envio -0.19 ms | draws +0.8%
+D − B (2) | +1.22 ms | p95 +3.31 ms | p99 +1.72 ms | atrasos -0.58 pp | sem envio +2.01 ms | draws -4.2%
+F − D (1) | +0.20 ms | p95 +0.03 ms | p99 -1.16 ms | atrasos +0.73 pp | sem envio +0.64 ms | draws +1.4%
+F − D (2) | -0.53 ms | p95 -2.29 ms | p99 -1.09 ms | atrasos +0.16 pp | sem envio -2.36 ms | draws +3.6%
+F − B (1) | +1.01 ms | p95 +2.07 ms | p99 +1.93 ms | atrasos +0.28 pp | sem envio +0.45 ms | draws +2.2%
+F − B (2) | +0.69 ms | p95 +1.02 ms | p99 +0.63 ms | atrasos -0.43 pp | sem envio -0.34 ms | draws -0.7%

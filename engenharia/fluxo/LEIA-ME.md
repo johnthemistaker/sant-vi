@@ -1,6 +1,6 @@
 # Fluxo · decisão experimental
 
-Base f8ebe4b preservada em 03a-submissao. Candidata no ramo local sant/fluxo. O jogo continua sem validação deste protótipo. Não há ganho de FPS medido.
+Base f8ebe4b preservada em 03a-submissao. Candidata no ramo local sant/fluxo. [Comparação em jogo concluída](RESULTADO.md). Não promover. O restante desta nota registra o desenho do experimento anterior à coleta.
 
 ## O que muda
 

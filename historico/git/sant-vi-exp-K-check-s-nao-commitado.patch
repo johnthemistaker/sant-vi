@@ -1,0 +1,1728 @@
+diff --git a/d3d12/crates/leonida-gpu/src/copystat.rs b/d3d12/crates/leonida-gpu/src/copystat.rs
+index 365b2a6f9..a6e96eba4 100644
+--- a/d3d12/crates/leonida-gpu/src/copystat.rs
++++ b/d3d12/crates/leonida-gpu/src/copystat.rs
+@@ -765,6 +765,36 @@ fn log_memory_map(light: bool) {
+     );
+ }
+ 
++/// The two texture registries are sampled together, independently of the
++/// other memory lines. Five preserves one sample per existing meter report.
++fn texture_census_due() -> bool {
++    static EVERY: std::sync::OnceLock<u64> = std::sync::OnceLock::new();
++    static NEXT: AtomicU64 = AtomicU64::new(0);
++    let every = *EVERY.get_or_init(|| {
++        std::env::var("LEONIDA_TEXTURE_CENSUS_EVERY_S")
++            .ok()
++            .and_then(|s| s.parse::<u64>().ok())
++            .filter(|&s| s != 0)
++            .unwrap_or(5)
++    });
++    every == 5 || claim_census(crate::host::now_ms(), every.saturating_mul(1000), &NEXT)
++}
++
++fn claim_census(now: u64, period: u64, next: &AtomicU64) -> bool {
++    use std::sync::atomic::Ordering::Relaxed;
++    next.fetch_update(Relaxed, Relaxed, |due| (now >= due).then(|| now.saturating_add(period))).is_ok()
++}
++
++#[cfg(test)]
++#[test]
++fn texture_census_sixty_second_interval() {
++    let next = AtomicU64::new(0);
++    assert!(claim_census(250, 60_000, &next));
++    assert!(!claim_census(60_249, 60_000, &next));
++    assert!(claim_census(60_250, 60_000, &next));
++    assert!(!claim_census(60_250, 60_000, &next));
++}
++
+ /// Logs where the memory is: the process and the PC, then what this crate
+ /// holds by kind (alive now), then the host buffers made since the start.
+ fn log_memory() {
+@@ -778,8 +808,11 @@ fn log_memory() {
+     let made: Vec<u64> = crate::host::MADE.iter().map(|m| m.load(Relaxed)).collect();
+     let windows = crate::shadow::windows();
+     let stagings = crate::texture::let_go();
+-    let census = crate::resource::census();
+-    let kinds: Vec<u64> = crate::resource::KINDS.iter().map(|k| k.load(Relaxed)).collect();
++    let texture_census = texture_census_due().then(|| {
++        let census = crate::resource::census();
++        let kinds = crate::resource::KINDS.each_ref().map(|k| k.load(Relaxed));
++        (census, kinds)
++    });
+     let card = crate::host::host()
+         .and_then(|h| h.video_memory())
+         .unwrap_or_default();
+@@ -823,30 +856,32 @@ fn log_memory() {
+         mb(kept[4]),
+         mb(kept[5]),
+     );
+-    tracing::info!(
+-        "memory of textures: {} title textures have no host copy yet ({:.0} MB of title memory); \
+-         host copies the host renders to or writes: {} alive {:.0} MB; host copies the title \
+-         fills: {} alive {:.0} MB ({} of them placed), {} let go {:.0} MB and {} made again \
+-         {:.0} MB since the start; {} host copies made in all; passes that made none for lack of \
+-         room: {}; the card: {:.0} MB in use of a budget of {:.0} MB, {:.0} MB of the PC's memory \
+-         shared with it in use",
+-        census[2],
+-        mb(census[3]),
+-        census[0],
+-        mb(census[1]),
+-        census[4],
+-        mb(census[5]),
+-        census[6],
+-        kinds[2],
+-        mb(kinds[3]),
+-        kinds[4],
+-        mb(kinds[5]),
+-        kinds[6],
+-        crate::draw::HEAP_TEXTURES_FULL.load(Relaxed),
+-        mb(card[1]),
+-        mb(card[0]),
+-        mb(card[3]),
+-    );
++    if let Some((census, kinds)) = texture_census {
++        tracing::info!(
++            "memory of textures: {} title textures have no host copy yet ({:.0} MB of title memory); \
++             host copies the host renders to or writes: {} alive {:.0} MB; host copies the title \
++             fills: {} alive {:.0} MB ({} of them placed), {} let go {:.0} MB and {} made again \
++             {:.0} MB since the start; {} host copies made in all; passes that made none for lack of \
++             room: {}; the card: {:.0} MB in use of a budget of {:.0} MB, {:.0} MB of the PC's memory \
++             shared with it in use",
++            census[2],
++            mb(census[3]),
++            census[0],
++            mb(census[1]),
++            census[4],
++            mb(census[5]),
++            census[6],
++            kinds[2],
++            mb(kinds[3]),
++            kinds[4],
++            mb(kinds[5]),
++            kinds[6],
++            crate::draw::HEAP_TEXTURES_FULL.load(Relaxed),
++            mb(card[1]),
++            mb(card[0]),
++            mb(card[3]),
++        );
++    }
+     {
+         let [textures, staging] = crate::pool::memory();
+         let [uploads, shared, uploads_held, shared_held] = crate::pool::small::memory();
+@@ -872,22 +907,24 @@ fn log_memory() {
+             crate::resource::MADE_AFTER_NO_ROOM.load(Relaxed),
+         );
+     }
+-    let targets = crate::resource::targets_census();
+-    tracing::info!(
+-        "host copies the sweep never lets go: {} the host renders to or writes {:.0} MB ({} of them placed {:.0} MB);          of them {} have title memory that is not mapped now {:.0} MB, {} were not used for 30 s and are held by no          list and no slot {:.0} MB, {} are both {:.0} MB; and {} copies of textures the title fills that the host          copied into {:.0} MB",
+-        targets[0],
+-        mb(targets[1]),
+-        targets[10],
+-        mb(targets[11]),
+-        targets[2],
+-        mb(targets[3]),
+-        targets[4],
+-        mb(targets[5]),
+-        targets[6],
+-        mb(targets[7]),
+-        targets[8],
+-        mb(targets[9]),
+-    );
++    if texture_census.is_some() {
++        let targets = crate::resource::targets_census();
++        tracing::info!(
++            "host copies the sweep never lets go: {} the host renders to or writes {:.0} MB ({} of them placed {:.0} MB);          of them {} have title memory that is not mapped now {:.0} MB, {} were not used for 30 s and are held by no          list and no slot {:.0} MB, {} are both {:.0} MB; and {} copies of textures the title fills that the host          copied into {:.0} MB",
++            targets[0],
++            mb(targets[1]),
++            targets[10],
++            mb(targets[11]),
++            targets[2],
++            mb(targets[3]),
++            targets[4],
++            mb(targets[5]),
++            targets[6],
++            mb(targets[7]),
++            targets[8],
++            mb(targets[9]),
++        );
++    }
+     tracing::info!(
+         "memory let go since the start: {} windows outside buffers {:.0} MB, {} staging buffers \
+          {:.0} MB; of the windows alive, {:.0} MB lie between the lowest and highest address \
+@@ -976,14 +1013,20 @@ fn log_memory() {
+     // what host lists cost, the card's share that is the layer's own or
+     // the title's no more, and which big blocks are ours.
+     let lists: Vec<u64> = crate::host::LISTS.iter().map(|l| l.load(Relaxed)).collect();
++    let texture_details = texture_census.map_or_else(
++        || "texture census deferred by LEONIDA_TEXTURE_CENSUS_EVERY_S".to_owned(),
++        |(census, _)| format!(
++            "twins of depth textures: {:.0} MB; host copies of placed textures whose title memory is not mapped any more \
++             (estimate): {:.0} MB, of them still shown by a descriptor slot {:.0} MB",
++            mb(census[7]), mb(census[8]), mb(census[9]),
++        ),
++    );
+     tracing::info!(
+         "memory, more: views named whole in their records since the start: {} constant buffer \
+          views, {} views of placed memory; of the view table's entries {} are constant buffer \
+          views and {} views of placed memory; shapes of placed views kept: {}; host lists: {} \
+          made by the host, {} preludes made for them, private bytes grew {:.0} MB while \
+-         lists were made; twins of depth textures: {:.0} MB; host copies of \
+-         placed textures whose title memory is not mapped any more (estimate): {:.0} MB, of \
+-         them still shown by a descriptor slot {:.0} MB; the pipeline library's mapped file \
++         lists were made; {texture_details}; the pipeline library's mapped file \
+          let go from memory so far: {:.0} MB; our own blocks of 32 MB and more, in MB: {}",
+         views[6],
+         views[7],
+@@ -993,9 +1036,6 @@ fn log_memory() {
+         lists[0],
+         lists[1],
+         lists[2] as i64 as f64 / (1 << 20) as f64,
+-        mb(census[7]),
+-        mb(census[8]),
+-        mb(census[9]),
+         mb(kept[6]),
+         big_blocks(),
+     );
+diff --git a/d3d12/crates/leonida-gpu/src/descriptor.rs b/d3d12/crates/leonida-gpu/src/descriptor.rs
+index 98ef0046d..8d5021d6b 100644
+--- a/d3d12/crates/leonida-gpu/src/descriptor.rs
++++ b/d3d12/crates/leonida-gpu/src/descriptor.rs
+@@ -2668,7 +2668,7 @@ mod tests {
+     #[test]
+     fn renderer_whole_records_recovers_readable_slots_with_safecopy() {
+         use windows_sys::Win32::System::Memory::{
+-            MEM_COMMIT, MEM_RELEASE, MEM_RESERVE, PAGE_NOACCESS, PAGE_READWRITE,
++            MEM_COMMIT, MEM_DECOMMIT, MEM_RELEASE, MEM_RESERVE, PAGE_NOACCESS, PAGE_READWRITE,
+             VirtualAlloc, VirtualFree, VirtualProtect,
+         };
+         let page = crate::watch::PAGE;
+@@ -2715,7 +2715,11 @@ mod tests {
+             protect(base, page, PAGE_NOACCESS);
+             assert_eq!(read(start, 3, &[(1, 1)], &[boundary]), [(1, true), (2, true)]);
+             assert_eq!(read(start, 1, &[(1, 1)], &[boundary]), []);
+-            protect(base, page, PAGE_READWRITE);
++            // SAFETY: the first page is decommitted and committed again in our reservation.
++            unsafe {
++                assert_ne!(VirtualFree(memory, page, MEM_DECOMMIT), 0);
++                assert_eq!(VirtualAlloc(memory, page, MEM_COMMIT, PAGE_READWRITE), memory);
++            }
+             // A new mark after remapping must make the whole record eligible again.
+             write(start, 3);
+             assert_eq!(read(start, 3, &[(0, 1), (1, 1)], &[]), [(0, false), (1, false)]);
+diff --git a/d3d12/crates/leonida-gpu/src/descriptor/host.rs b/d3d12/crates/leonida-gpu/src/descriptor/host.rs
+index 25f4938d0..ef9e0de50 100644
+--- a/d3d12/crates/leonida-gpu/src/descriptor/host.rs
++++ b/d3d12/crates/leonida-gpu/src/descriptor/host.rs
+@@ -315,6 +315,9 @@ pub(crate) struct HostHeap {
+     /// pass (`u8::MAX` before its first pass), so each view heap remakes its own
+     /// placed `R9G9B9E5` slots when `LEONIDA_AB` flips `LEONIDA_ALIAS_CAST`.
+     last_cast_on: std::sync::atomic::AtomicU8,
++    /// Drop the diagnostic associations before releasing their COM references.
++    #[cfg(feature = "diagnostics")]
++    retained: retention::Slots,
+     /// The host resource each slot views, held while the slot does: shaders
+     /// index heaps directly, so a slot the title has not rewritten since it
+     /// released the resource may still be read, and a freed host resource
+@@ -324,8 +327,6 @@ pub(crate) struct HostHeap {
+     /// waited for most (5.6 % of their time, profile waits-1: each descriptor
+     /// made for a draw takes it, and lets go of what the slot held under it).
+     kept: Box<[Mutex<Option<ID3D12Resource>>]>,
+-    #[cfg(feature = "diagnostics")]
+-    retained: retention::Slots,
+     /// Where the search for free dynamic slots starts, and which are taken
+     /// (by lists not yet reset).
+     next: Mutex<(u32, DynamicBits)>,
+@@ -8701,6 +8702,7 @@ void BY_FLOATS_OR_NOT(uint3 id : SV_DispatchThreadID) {
+         use windows_sys::Win32::System::Memory::{MEM_COMMIT, MEM_RELEASE, MEM_RESERVE, PAGE_READWRITE, VirtualAlloc, VirtualFree};
+         use windows::core::Interface;
+         assert_eq!(keep_shown(), 2);
++        crate::frame::test_advance();
+         let heap = HostHeap::new(false, 4).unwrap();
+         let desc = [3u32, 0, 0, 0, 256, 0, 256, 0x9_0001, 98, 1, 0, 0x105, 0, 0];
+         let size = crate::resource::placed_bytes(&desc).unwrap() as usize;
+diff --git a/d3d12/crates/leonida-gpu/src/descriptor/host/retention.rs b/d3d12/crates/leonida-gpu/src/descriptor/host/retention.rs
+index 473f7b707..25207db02 100644
+--- a/d3d12/crates/leonida-gpu/src/descriptor/host/retention.rs
++++ b/d3d12/crates/leonida-gpu/src/descriptor/host/retention.rs
+@@ -41,15 +41,20 @@ impl Slots {
+         };
+         let raw = resource.as_raw() as usize;
+         let mut total = TOTAL.lock().unwrap_or_else(|e| e.into_inner());
+-        let total = total.get_or_insert_with(Totals::default);
+-        let (refs, _) = total.copies.entry(raw).or_insert_with(|| {
+-            let bytes = super::host().map_or(0, |host| {
++        let mut estimate = 0;
++        if !total.as_ref().is_some_and(|t| t.copies.contains_key(&raw)) {
++            drop(total);
++            estimate = super::host().map_or(0, |host| {
+                 // SAFETY: the resource and host device are live.
+                 let size = unsafe { host.device.GetResourceAllocationInfo(0, &[resource.GetDesc()]) }.SizeInBytes;
+                 if size == u64::MAX { 0 } else { size }
+             });
+-            total.bytes += bytes;
+-            (0, bytes)
++            total = TOTAL.lock().unwrap_or_else(|e| e.into_inner());
++        }
++        let total = total.get_or_insert_with(Totals::default);
++        let (refs, _) = total.copies.entry(raw).or_insert_with(|| {
++            total.bytes += estimate;
++            (0, estimate)
+         });
+         *refs += 1;
+         ACTIVE.fetch_add(1, Relaxed);
+diff --git a/d3d12/crates/leonida-gpu/src/host.rs b/d3d12/crates/leonida-gpu/src/host.rs
+index be6cca95d..2238cb9ce 100644
+--- a/d3d12/crates/leonida-gpu/src/host.rs
++++ b/d3d12/crates/leonida-gpu/src/host.rs
+@@ -203,7 +203,10 @@ pub(crate) fn moment() -> u64 {
+ /// for seconds, and at many frames per second not for many frames. (A title
+ /// that never waits for frames has no frame count: nothing is then idle.)
+ pub(crate) fn long_ago(moment: u64, ms: u64, frames: u64) -> bool {
+-    let now = self::moment();
++    long_ago_at(moment, ms, frames, self::moment())
++}
++
++pub(crate) fn long_ago_at(moment: u64, ms: u64, frames: u64, now: u64) -> bool {
+     let tenths = (now & 0xffff_ffff).saturating_sub(moment & 0xffff_ffff);
+     (now >> 32).saturating_sub(moment >> 32) >= frames && tenths * 100 >= ms
+ }
+@@ -574,6 +577,7 @@ fn sweep() {
+             .compare_exchange(last, now, Ordering::Relaxed, Ordering::Relaxed)
+             .is_err()
+     {
++        crate::resource::resume_texture_sweep();
+         return;
+     }
+     #[cfg(feature = "diagnostics")]
+diff --git a/d3d12/crates/leonida-gpu/src/resource.rs b/d3d12/crates/leonida-gpu/src/resource.rs
+index 9a9d6fe20..d16b8f4c8 100644
+--- a/d3d12/crates/leonida-gpu/src/resource.rs
++++ b/d3d12/crates/leonida-gpu/src/resource.rs
+@@ -1298,6 +1298,10 @@ type Made = (std::sync::Arc<HostTexture>, Option<std::sync::Arc<Twin>>);
+ 
+ #[cfg(windows)]
+ pub(crate) mod reuse;
++#[cfg(windows)]
++mod sweep;
++#[cfg(all(windows, feature = "diagnostics"))]
++mod census_walk;
+ 
+ /// A title texture's host side. The host copy is made when something first
+ /// uses the texture, not when the title creates it: the title
+@@ -1346,6 +1350,8 @@ struct Hosted {
+     /// Written with `made` whatever the switch says: it may be turned
+     /// while the title runs.
+     made_base: std::sync::atomic::AtomicU32,
++    /// Generation available to the budgeted full-table scanner.
++    sweep_serial: std::sync::atomic::AtomicU64,
+     /// The next host copy takes the place of one with fewer levels.
+     grown: std::sync::atomic::AtomicBool,
+ }
+@@ -1356,6 +1362,26 @@ const NO_COPY: u32 = u32::MAX;
+ 
+ #[cfg(windows)]
+ impl Hosted {
++    fn new(state: u32, clear: Option<[u32; 5]>) -> Self {
++        Self {
++            made: std::sync::RwLock::new(None),
++            state,
++            clear,
++            used: std::sync::atomic::AtomicU64::new(0),
++            returned: std::sync::atomic::AtomicU32::new(0),
++            eviction: std::sync::atomic::AtomicU64::new(0),
++            refused: std::sync::atomic::AtomicBool::new(false),
++            no_room: std::sync::atomic::AtomicU64::new(0),
++            gone: std::sync::atomic::AtomicBool::new(false),
++            remade: std::sync::atomic::AtomicU32::new(0),
++            placed: std::sync::atomic::AtomicBool::new(false),
++            wanted: std::sync::atomic::AtomicU32::new(u32::MAX),
++            made_base: std::sync::atomic::AtomicU32::new(NO_COPY),
++            sweep_serial: std::sync::atomic::AtomicU64::new(0),
++            grown: std::sync::atomic::AtomicBool::new(false),
++        }
++    }
++
+     // The caller holds made's lock. Only the thread that advances used can
+     // observe a gap. A concurrent, later return may publish before this one.
+     fn note_shared_use(&self, now: u64) {
+@@ -1397,7 +1423,15 @@ impl Hosted {
+     /// Takes the host copy out, if there is one; `made` is its lock held
+     /// alone ([`Hosted::alone`]). The word is written after `made`, under
+     /// that lock.
+-    fn take(&self, made: &mut std::sync::RwLockWriteGuard<'_, Option<Made>>) -> Option<Made> {
++    fn take(&self, at: usize, made: &mut std::sync::RwLockWriteGuard<'_, Option<Made>>) -> Option<Made> {
++        if made.as_ref().is_some_and(|(host, _)| host.filled) {
++            if sweep::indexed() {
++                sweep::remove(at);
++            }
++            if sweep::budget().is_some() {
++                self.sweep_serial.store(0, std::sync::atomic::Ordering::Release);
++            }
++        }
+         let copy = made.take();
+         self.made_base.store(NO_COPY, std::sync::atomic::Ordering::Release);
+         copy
+@@ -1566,7 +1600,7 @@ pub(crate) fn want_level(this: This, first: u32) {
+     crate::texture::unstage(this);
+     r.host.grown.store(true, Relaxed);
+     HELD[2].fetch_add(1, Relaxed);
+-    if let Some(old) = r.host.take(&mut made) {
++    if let Some(old) = r.host.take(this as usize, &mut made) {
+         REPLACED.lock().unwrap_or_else(|e| e.into_inner()).push((crate::host::moment(), old));
+     }
+ }
+@@ -1606,6 +1640,18 @@ fn textures() -> std::sync::MutexGuard<'static, std::collections::BTreeSet<usize
+     TEXTURES.lock().unwrap_or_else(|e| e.into_inner())
+ }
+ 
++/// Called with HOST_WRITTEN held, during publication or the first GPU write.
++#[cfg(windows)]
++pub(crate) fn update_sweep_index(at: usize, serial: Option<u64>) {
++    if sweep::indexed() {
++        if let Some(serial) = serial {
++            sweep::insert(at, serial);
++        } else {
++            sweep::remove(at);
++        }
++    }
++}
++
+ /// Diagnostics: the title textures whose memory overlaps `[at, at + bytes)`: (handle, address, width, height,
+ /// format, written by the card as a target or store (not filled from title memory)). For the upscale probe: which
+ /// textures share the memory of the upscale's output, through which later passes may read it.
+@@ -2140,7 +2186,14 @@ fn hosted(this: This, make: bool) -> Option<Made> {
+             host.rebuild = reuse::rebuilt(evicted, host.bytes, requested_ms, started);
+         }
+         KINDS[6].fetch_add(1, Relaxed);
++        let (filled, serial) = (host.filled, host.serial);
+         r.host.put(&mut made, (std::sync::Arc::new(host), twin));
++        if filled && sweep::budget().is_some() {
++            r.host.sweep_serial.store(serial, std::sync::atomic::Ordering::Release);
++        }
++        if filled && sweep::indexed() {
++            crate::texture::index_if_title_filled(this as usize, serial);
++        }
+         // Slots the title wrote with views of it while it had no host copy
+         // are made before the next submission runs.
+         crate::descriptor::texture_made(this as usize);
+@@ -2679,6 +2732,11 @@ fn sweep_batch(all: &std::collections::BTreeSet<usize>, from: usize, limit: usiz
+     batch.take(limit).copied()
+ }
+ 
++#[cfg(windows)]
++pub(crate) fn resume_texture_sweep() {
++    sweep::resume();
++}
++
+ /// Lets go of the host copies of textures the title fills that nothing
+ /// names any more: placed textures were never released (one host texture
+ /// per address and description ever viewed: 18,639 of them, 2.5 GB, after
+@@ -2788,6 +2846,25 @@ pub(crate) fn let_go_idle() {
+     // and the first one.
+     let (mut went, mut bytes, mut first) = (0u64, 0u64, None);
+     let began = std::time::Instant::now();
++    if sweep::indexed() || sweep::budget().is_some() {
++        let emergency = stable_floor.is_some()
++            || (!stable && commit_floor_times(commit_floor(), idle_ms, most, IDLE_FRAMES).is_some());
++        if most != u64::MAX && !emergency {
++            let policy = sweep::Policy {
++                ms: idle_ms,
++                frames,
++                stable,
++                favour: !stable && favour_reused(),
++                retain: reuse::retention(),
++                reason,
++            };
++            let (went, bytes, first) = sweep::advance(Some((policy, most)));
++            report_soft_sweep(soft_plan, soft, bytes, went);
++            report_sweep(began, went, bytes, first);
++            return;
++        }
++        sweep::reset();
++    }
+     let all = textures();
+     // With a limit, the longest idle first.
+     let mut by_age: Vec<(u64, usize)> = Vec::new();
+@@ -2865,17 +2942,7 @@ pub(crate) fn let_go_idle() {
+             first.get_or_insert(at);
+         }
+     }
+-    if let Some((filled, above_line, need)) = soft_plan {
+-        tracing::info!(
+-            soft_mb = soft >> 20,
+-            filled_mb = filled >> 20,
+-            queue_above_stop_mb = above_line >> 20,
+-            requested_mb = need >> 20,
+-            freed_mib = bytes as f64 / (1u64 << 20) as f64,
+-            copies = went,
+-            "texture soft sweep (LEONIDA_TEXTURE_SOFT_MB)"
+-        );
+-    }
++    report_soft_sweep(soft_plan, soft, bytes, went);
+     // With little left to commit ([`commit_floor`]): every copy out of use
+     // by the floor's shorter time goes too, whatever room the card has. None
+     // that a list or a slot holds, as above.
+@@ -2902,12 +2969,38 @@ pub(crate) fn let_go_idle() {
+         COMMIT_FLOOR[1].fetch_add(copies, Relaxed);
+         COMMIT_FLOOR[2].fetch_add(freed, Relaxed);
+     }
+-    if trace {
++    report_sweep(began, went, bytes, first);
++}
++
++#[cfg(windows)]
++fn report_soft_sweep(soft_plan: Option<(u64, u64, u64)>, soft: u64, bytes: u64, went: u64) {
++    if let Some((filled, above_line, need)) = soft_plan {
++        tracing::info!(
++            soft_mb = soft >> 20,
++            filled_mb = filled >> 20,
++            queue_above_stop_mb = above_line >> 20,
++            requested_mb = need >> 20,
++            freed_mib = bytes as f64 / (1u64 << 20) as f64,
++            copies = went,
++            "texture soft sweep (LEONIDA_TEXTURE_SOFT_MB)"
++        );
++    }
++}
++
++#[cfg(windows)]
++fn report_sweep(began: std::time::Instant, went: u64, bytes: u64, first: Option<usize>) {
++    use std::sync::atomic::Ordering::Relaxed;
++    if reuse::tracing() {
+         reuse::report();
+     }
+     SWEPT_US[0].fetch_add(1, Relaxed);
+     SWEPT_US[1].fetch_add(began.elapsed().as_micros() as u64, Relaxed);
+     SWEPT_US[2].fetch_max(began.elapsed().as_micros() as u64, Relaxed);
++    sweep_trail(went, bytes, first);
++}
++
++#[cfg(windows)]
++fn sweep_trail(went: u64, bytes: u64, first: Option<usize>) {
+     if went > 0 {
+         crate::host::trail(|| {
+             format!(
+@@ -2924,14 +3017,25 @@ pub(crate) fn let_go_idle() {
+ /// bytes, if it went.
+ #[cfg(windows)]
+ fn let_go_of(r: &Resource, ms: u64, frames: u64, reason: Option<reuse::Reason>) -> Option<u64> {
++    let_go_of_generation(r, ms, frames, reason, None, None)
++}
++
++#[cfg(windows)]
++fn let_go_of_generation(
++    r: &Resource, ms: u64, frames: u64, reason: Option<reuse::Reason>, serial: Option<u64>, as_of: Option<u64>,
++) -> Option<u64> {
+     use std::sync::atomic::Ordering::Relaxed;
+     let at = std::ptr::from_ref(r) as usize;
++    let old_enough = |used| {
++        if let Some(now) = as_of {
++            crate::host::long_ago_at(used, ms, frames, now)
++        } else {
++            crate::host::long_ago(used, ms, frames)
++        }
++    };
+     // (Without its lock first: most were used lately or have none.)
+     let used = r.host.used.load(Relaxed);
+-    if used == 0
+-        || !fills(&r.desc)
+-        || !crate::host::long_ago(used, ms, frames)
+-    {
++    if used == 0 || !fills(&r.desc) || !old_enough(used) {
+         return None;
+     }
+     let gone = {
+@@ -2940,7 +3044,8 @@ fn let_go_of(r: &Resource, ms: u64, frames: u64, reason: Option<reuse::Reason>)
+         // taking.
+         let mut made = r.host.alone();
+         let idle = made.as_ref().is_some_and(|(host, _)| {
+-            crate::host::long_ago(r.host.used.load(Relaxed), ms, frames)
++            serial.is_none_or(|expected| host.serial == expected)
++                && old_enough(r.host.used.load(Relaxed))
+                 && sweep_unreferenced(host)
+                 && !crate::texture::host_wrote(at)
+         });
+@@ -2956,7 +3061,7 @@ fn let_go_of(r: &Resource, ms: u64, frames: u64, reason: Option<reuse::Reason>)
+                 let (host, _) = made.as_ref().expect("idle copy present");
+                 r.host.eviction.store(reuse::evicted(reason, host.bytes), Relaxed);
+             }
+-            r.host.take(&mut made)
++            r.host.take(at, &mut made)
+         } else {
+             None
+         }
+@@ -2971,6 +3076,9 @@ fn let_go_of(r: &Resource, ms: u64, frames: u64, reason: Option<reuse::Reason>)
+ 
+ #[cfg(all(windows, test))]
+ pub(crate) fn sweep_one_for_test(this: This) -> Option<u64> {
++    if sweep::indexed() {
++        return sweep::serial(this as usize).and_then(|serial| sweep::test_commit(this as usize, serial));
++    }
+     let_go_of(resource(this), 0, 0, None)
+ }
+ 
+@@ -3161,17 +3269,16 @@ pub(crate) static SWEPT_US: [std::sync::atomic::AtomicU64; 3] = [const { std::sy
+ pub(crate) fn targets_census() -> [u64; 12] {
+     use std::sync::atomic::Ordering::Relaxed;
+     let mut c = [0u64; 12];
+-    let all = textures();
+-    for &at in all.iter() {
++    texture_census_walk(|at| {
+         // SAFETY: as in `let_go_idle`.
+         let r = unsafe { &*(at as *const Resource) };
+         let made = r.host.shared();
+         let Some((host, twin)) = made.as_ref() else {
+-            continue;
++            return;
+         };
+         let copied_into = host.filled && crate::texture::host_wrote(at);
+         if host.filled && !copied_into {
+-            continue;
++            return;
+         }
+         let bytes = host.bytes + twin.as_ref().map_or(0, |t| t.colour.bytes);
+         let mut add = |i: usize| {
+@@ -3180,7 +3287,7 @@ pub(crate) fn targets_census() -> [u64; 12] {
+         };
+         if copied_into {
+             add(8);
+-            continue;
++            return;
+         }
+         add(0);
+         let placed = r.host.placed.load(Relaxed);
+@@ -3201,7 +3308,7 @@ pub(crate) fn targets_census() -> [u64; 12] {
+         if placed {
+             add(10);
+         }
+-    }
++    });
+     c
+ }
+ 
+@@ -3222,8 +3329,7 @@ pub(crate) fn census() -> [u64; 10] {
+     const EVERY: u64 = 16;
+     let mut count = [0u64; 10];
+     let mut placed_filled = 0u64;
+-    let all = textures();
+-    for &at in all.iter() {
++    texture_census_walk(|at| {
+         // SAFETY: as in `let_go_idle`.
+         let r = unsafe { &*(at as *const Resource) };
+         let made = r.host.shared();
+@@ -3254,10 +3360,18 @@ pub(crate) fn census() -> [u64; 10] {
+                 count[3] += footprint(&r.desc).map_or(0, |f| f.size);
+             }
+         }
+-    }
++    });
+     count
+ }
+ 
++#[cfg(all(windows, feature = "diagnostics"))]
++fn texture_census_walk(visit: impl FnMut(usize)) {
++    static SLICED: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
++    let sliced = *SLICED.get_or_init(|| crate::switch::on("LEONIDA_TEXTURE_CENSUS_SLICED"));
++    let batch = if sliced { census_walk::BATCH } else { usize::MAX };
++    census_walk::walk(&TEXTURES, batch, visit, |_| {});
++}
++
+ /// Host textures alive (the title's and the twins) and the bytes the host
+ /// gives them, for the memory line.
+ #[cfg(windows)]
+@@ -3775,24 +3889,8 @@ fn hand_out_resource(
+         heap_flags,
+         backing,
+         #[cfg(windows)]
+-        host: Hosted {
+-            made: std::sync::RwLock::new(None),
+-            state,
+-            // SAFETY: the title passes a whole clear value (the format,
+-            // then color or depth and stencil: 5 words) or null.
+-            clear: (!clear.is_null()).then(|| unsafe { clear.cast::<[u32; 5]>().read_unaligned() }),
+-            used: std::sync::atomic::AtomicU64::new(0),
+-            returned: std::sync::atomic::AtomicU32::new(0),
+-            eviction: std::sync::atomic::AtomicU64::new(0),
+-            refused: std::sync::atomic::AtomicBool::new(false),
+-            no_room: std::sync::atomic::AtomicU64::new(0),
+-            gone: std::sync::atomic::AtomicBool::new(false),
+-            remade: std::sync::atomic::AtomicU32::new(0),
+-            placed: std::sync::atomic::AtomicBool::new(false),
+-            wanted: std::sync::atomic::AtomicU32::new(u32::MAX),
+-            made_base: std::sync::atomic::AtomicU32::new(NO_COPY),
+-            grown: std::sync::atomic::AtomicBool::new(false),
+-        },
++        // SAFETY: a non-null clear value is five words from the caller.
++        host: Hosted::new(state, (!clear.is_null()).then(|| unsafe { clear.cast::<[u32; 5]>().read_unaligned() })),
+     });
+     // The host copy waits for the texture's first use ([`Hosted`]).
+     #[cfg(windows)]
+@@ -3828,7 +3926,13 @@ impl Drop for Resource {
+         if self.desc.dimension != BUFFER {
+             let address = std::ptr::from_ref::<Resource>(self) as usize;
+             crate::texback::released(address);
+-            textures().remove(&address);
++            {
++                let mut all = textures();
++                if fills(&self.desc) && sweep::indexed() {
++                    sweep::remove(address);
++                }
++                all.remove(&address);
++            }
+             if !fills(&self.desc) {
+                 let mut targets = TARGETS_AT.lock().unwrap_or_else(|e| e.into_inner());
+                 let at = self.data() as u64;
+@@ -4948,7 +5052,7 @@ mod tests {
+         };
+         // As `hosted` leaves a texture the card had no room for just now:
+         // not asked again yet, but still waited for (not refused).
+-        r.host.take(&mut r.host.alone());
++        r.host.take(std::ptr::from_ref(r) as usize, &mut r.host.alone());
+         r.host.no_room.store(crate::host::moment().max(1), Relaxed);
+         either(&|| {
+             assert!(hosted(image, true).is_none(), "asked again only after NO_ROOM_AGAIN_MS");
+@@ -4961,7 +5065,7 @@ mod tests {
+         assert_eq!(r.host.no_room.load(Relaxed), 0);
+         assert!(!waits_for_room(image));
+         // Refused: never again.
+-        r.host.take(&mut r.host.alone());
++        r.host.take(std::ptr::from_ref(r) as usize, &mut r.host.alone());
+         r.host.no_room.store(0, Relaxed);
+         r.host.refused.store(true, Relaxed);
+         either(&|| {
+@@ -6355,6 +6459,9 @@ float4 lit() : SV_Target { return 1.0; }
+             next();
+             let copy = host_copy(texture).unwrap();
+             assert_eq!((copy.base, said()), (2, 2));
++            if sweep::indexed() {
++                assert_eq!(sweep::serial(texture as usize), Some(copy.serial));
++            }
+             // Levels it has: the same copy.
+             for first in [2, 5, 3] {
+                 next();
+@@ -6368,12 +6475,23 @@ float4 lit() : SV_Target { return 1.0; }
+             next();
+             want_level(texture, 1);
+             assert_eq!((r.host.wanted.load(Relaxed), said()), (1, NO_COPY));
++            if sweep::indexed() {
++                assert_eq!(sweep::serial(texture as usize), None);
++            }
+             next();
+             assert!(host_waits(texture) && made_copy(texture).is_none());
+             next();
+             let more = host_copy(texture).unwrap();
+             assert_eq!((more.base, said()), (earlier, earlier));
+             assert!(more.serial != copy.serial && more.grown.load(Relaxed));
++            if sweep::indexed() {
++                // Release the Arc of the new copy so the generation check,
++                // rather than its reference count, blocks the stale candidate.
++                let new_serial = more.serial;
++                drop(more);
++                assert_eq!(sweep::serial(texture as usize), Some(new_serial));
++                assert_eq!(sweep::test_commit(texture as usize, copy.serial), None);
++            }
+             // The whole of it, after which nothing asks for more.
+             for _ in 0..2 {
+                 next();
+@@ -6389,6 +6507,92 @@ float4 lit() : SV_Target { return 1.0; }
+         crate::descriptor::LIST_LOCK_FAST_TEST.set(None);
+     }
+ 
++
++    #[cfg(windows)]
++    #[test]
++    #[ignore = "isolated D3D12 sweep-index lifecycle"]
++    fn indexed_sweep_survives_drop_and_recycled_title_va() {
++        use std::sync::Barrier;
++        use std::time::Duration;
++        use windows_sys::Win32::System::Memory::{
++            MEM_COMMIT, MEM_RELEASE, MEM_RESERVE, PAGE_READWRITE, VirtualAlloc, VirtualFree,
++        };
++        assert!(sweep::indexed(), "set LEONIDA_TEXTURE_SWEEP_INDEX=1");
++        assert!(crate::host::host().is_some(), "D3D12 required");
++        while crate::host::moment() == 0 {
++            std::thread::sleep(Duration::from_millis(10));
++        }
++        // SAFETY: one private page lives through both title objects.
++        let va = unsafe { VirtualAlloc(std::ptr::null(), 4096, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE) };
++        assert!(!va.is_null());
++        let make = || {
++            let mut image = std::ptr::null();
++            assert_eq!(
++                hand_out_resource(
++                    texture(4, 4, 28, 1), PROPERTIES, 0, Backing::Address(va.cast()), 0,
++                    std::ptr::null(), &RESOURCE_IIDS[0], &mut image,
++                ),
++                S_OK
++            );
++            assert_eq!(resource(image).data(), va.cast());
++            let copy = host_copy(image).unwrap();
++            assert_eq!(sweep::serial(image as usize), Some(copy.serial));
++            (image as usize, copy.serial)
++        };
++
++        for _ in 0..24 {
++            let (at, serial) = make();
++            let guard = textures();
++            let ready = Barrier::new(2);
++            std::thread::scope(|scope| {
++                scope.spawn(|| {
++                    ready.wait();
++                    assert_eq!(crate::object::release_boxed::<Resource>(at as This), 0);
++                });
++                ready.wait();
++                assert_eq!(sweep::serial(at), Some(serial));
++                drop(guard);
++                // Release races this guarded lookup. Either commit or Drop
++                // removes the entry, and neither can access freed memory.
++                let _ = sweep::test_commit(at, serial);
++            });
++            assert_eq!(sweep::serial(at), None);
++            assert_eq!(sweep::test_commit(at, serial), None);
++
++            let (again, new_serial) = make();
++            assert_ne!(serial, new_serial);
++            // Test stale generation against the recycled VA even when the
++            // allocator chose a different Resource address.
++            assert_eq!(sweep::test_commit(again, serial), None);
++            assert!(sweep::test_commit(again, new_serial).is_some());
++            assert_eq!(sweep::serial(again), None);
++            crate::object::release_boxed::<Resource>(again as This);
++        }
++        let (a, _) = make();
++        let (b, _) = make();
++        let used = crate::host::moment();
++        let a_copy = host_copy(a as This).unwrap();
++        let quota = a_copy.bytes;
++        assert!(quota > 0);
++        drop(a_copy);
++        for at in [a, b] {
++            resource(at as This).host.used.store(used, std::sync::atomic::Ordering::Relaxed);
++        }
++        let policy = sweep::Policy {
++            ms: 0, frames: 0, stable: false, favour: false, retain: false, reason: reuse::Reason::Sweep,
++        };
++        let (retired, bytes, first) = sweep::advance(Some((policy, quota)));
++        assert_eq!((retired, bytes, first), (1, quota, Some(a.min(b))));
++        assert_eq!(sweep::serial(a.min(b)), None);
++        assert!(sweep::serial(a.max(b)).is_some());
++        for at in [a, b] {
++            crate::object::release_boxed::<Resource>(at as This);
++        }
++
++        // SAFETY: VA is the original private allocation and is unreferenced.
++        assert_ne!(unsafe { VirtualFree(va, 0, MEM_RELEASE) }, 0);
++    }
++
+     /// The sweep lets a host copy go only while its title texture alone holds it, however the draws before
+     /// asked for it ([`TURNS`]): what they were handed is all that is held besides, and their asking is
+     /// noted. A copy let go is seen gone at once, and made again at the next use.
+@@ -6635,7 +6839,7 @@ float4 lit() : SV_Target { return 1.0; }
+         let image = filled_texture();
+         let (r, at) = (resource(image), image as usize);
+         // (It has one already with `LEONIDA_LAZY_TEXTURES=0`.)
+-        r.host.take(&mut r.host.alone());
++        r.host.take(std::ptr::from_ref(r) as usize, &mut r.host.alone());
+         let told = asked_while(r.host.alone(), at, |image| (host_waits(image), made_copy(image).is_some()));
+         assert_eq!(told, Some((lazy(), false)));
+         r.host.refused.store(true, Relaxed);
+diff --git a/d3d12/crates/leonida-gpu/src/resource/census_walk.rs b/d3d12/crates/leonida-gpu/src/resource/census_walk.rs
+new file mode 100644
+index 000000000..85f7c1dfb
+--- /dev/null
++++ b/d3d12/crates/leonida-gpu/src/resource/census_walk.rs
+@@ -0,0 +1,64 @@
++use std::collections::BTreeSet;
++use std::sync::Mutex;
++
++pub(super) const BATCH: usize = 4096;
++
++/// Visit entries under the registry lock in ascending address order. Between
++/// slices the only retained address is a numeric lower bound for BTreeSet.
++/// With an unchanged registry each address is visited exactly once.
++pub(super) fn walk(
++    registry: &Mutex<BTreeSet<usize>>,
++    batch: usize,
++    mut visit: impl FnMut(usize),
++    mut holding: impl FnMut(bool),
++) {
++    let mut from = 0;
++    loop {
++        let all = registry.lock().unwrap_or_else(|e| e.into_inner());
++        holding(true);
++        let mut seen = 0;
++        for &at in all.range(from..).take(batch) {
++            visit(at);
++            from = at + 1;
++            seen += 1;
++        }
++        holding(false);
++        drop(all);
++        if seen < batch {
++            return;
++        }
++        std::thread::yield_now();
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn cursor_keeps_address_order_across_reacquisition() {
++        let keys = Mutex::new([3, 7, 22, 31, 33, 40].into_iter().collect());
++        let mut actual = Vec::new();
++        let mut lengths = Vec::new();
++        let count = std::cell::Cell::new(0);
++        walk(
++            &keys,
++            2,
++            |at| {
++                assert!(
++                    keys.try_lock().is_err(),
++                    "visit runs under the registry guard"
++                );
++                actual.push(at);
++                count.set(count.get() + 1);
++            },
++            |held| {
++                if !held {
++                    lengths.push(count.replace(0));
++                }
++            },
++        );
++        assert_eq!(actual, [3, 7, 22, 31, 33, 40]);
++        assert_eq!(lengths, [2, 2, 2, 0]);
++    }
++}
+diff --git a/d3d12/crates/leonida-gpu/src/resource/reuse.rs b/d3d12/crates/leonida-gpu/src/resource/reuse.rs
+index 82c710db3..67c043b3c 100644
+--- a/d3d12/crates/leonida-gpu/src/resource/reuse.rs
++++ b/d3d12/crates/leonida-gpu/src/resource/reuse.rs
+@@ -26,7 +26,7 @@ pub(super) fn tracing() -> bool {
+     *ON.get_or_init(|| std::env::var_os("LEONIDA_TEXTURE_REUSE_TRACE").is_some_and(|v| v == "1"))
+ }
+ 
+-#[derive(Clone, Copy)]
++#[derive(Clone, Copy, PartialEq, Eq)]
+ pub(super) enum Reason {
+     Sweep,
+     Stable,
+diff --git a/d3d12/crates/leonida-gpu/src/resource/sweep.rs b/d3d12/crates/leonida-gpu/src/resource/sweep.rs
+new file mode 100644
+index 000000000..c16a88ccd
+--- /dev/null
++++ b/d3d12/crates/leonida-gpu/src/resource/sweep.rs
+@@ -0,0 +1,290 @@
++//! Experimental ranked texture sweep. The normal, unlimited and emergency
++//! walks stay in resource.rs.
++
++use super::{Resource, fills, idle_rank, reuse, textures};
++use std::cmp::Reverse;
++use std::collections::{BTreeMap, BTreeSet, BinaryHeap};
++use std::sync::atomic::Ordering::{Acquire, Relaxed};
++use std::sync::{Mutex, MutexGuard, OnceLock};
++use std::time::{Duration, Instant};
++
++/// Only the current, reconstructible copies. Values are HostTexture serials,
++/// not title VAs. The index is read with TEXTURES held and dropped before
++/// acquiring any Hosted::made lock.
++static LIVE: Mutex<BTreeMap<usize, u64>> = Mutex::new(BTreeMap::new());
++
++fn live() -> MutexGuard<'static, BTreeMap<usize, u64>> {
++    LIVE.lock().unwrap_or_else(|e| e.into_inner())
++}
++
++pub(super) fn indexed() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    *ON.get_or_init(|| crate::switch::on("LEONIDA_TEXTURE_SWEEP_INDEX"))
++}
++
++pub(super) fn insert(at: usize, serial: u64) {
++    live().insert(at, serial);
++}
++
++pub(super) fn remove(at: usize) {
++    live().remove(&at);
++}
++
++pub(super) fn budget() -> Option<Duration> {
++    static BUDGET: OnceLock<Option<Duration>> = OnceLock::new();
++    *BUDGET.get_or_init(|| {
++        let ms = std::env::var("LEONIDA_TEXTURE_SWEEP_BUDGET_MS")
++            .ok()?
++            .parse::<u64>()
++            .ok()?;
++        (ms != 0).then(|| Duration::from_millis(ms.min(1000)))
++    })
++}
++
++#[derive(Clone, Copy, PartialEq, Eq)]
++pub(super) struct Policy {
++    pub(super) ms: u64,
++    pub(super) frames: u64,
++    pub(super) stable: bool,
++    pub(super) favour: bool,
++    pub(super) retain: bool,
++    pub(super) reason: reuse::Reason,
++}
++
++impl Policy {
++    fn rank(self, r: &Resource, at: u64, frozen: bool) -> Option<u64> {
++        let used = r.host.used.load(Relaxed);
++        if used == 0 {
++            return None;
++        }
++        let remade = if self.stable || self.favour {
++            r.host.remade.load(Relaxed)
++        } else {
++            0
++        };
++        let (ms, frames) = self.age(remade != 0);
++        let now = if frozen { at } else { crate::host::moment() };
++        if !crate::host::long_ago_at(used, ms, frames, now) {
++            return None;
++        }
++        let rank = idle_rank(used, remade);
++        Some(if self.retain {
++            reuse::rank(rank, r.host.returned.load(Relaxed), at as u32)
++        } else {
++            rank
++        })
++    }
++
++    fn age(self, remade: bool) -> (u64, u64) {
++        if self.stable && remade {
++            (self.ms.max(20_000), self.frames.max(180))
++        } else {
++            (self.ms, self.frames)
++        }
++    }
++}
++
++// Rank and address are exactly the legacy sort key. The serial is only for
++// identity checks at commit; there is one entry per address in a walk.
++type Candidate = Reverse<(u64, usize, u64)>;
++
++#[derive(Default)]
++struct Walk {
++    from: usize,
++    scanned: bool,
++    ranked: BinaryHeap<Candidate>,
++}
++
++impl Walk {
++    fn scan(
++        &mut self,
++        source: impl Iterator<Item = (usize, u64)>,
++        deadline: Option<Instant>,
++        mut eligible: impl FnMut(usize, u64) -> Option<(u64, u64)>,
++    ) {
++        for (n, (at, serial)) in source.enumerate() {
++            if n % 32 == 0 && expired(deadline) {
++                return;
++            }
++            self.from = at + 1;
++            if let Some((rank, serial)) = eligible(at, serial) {
++                self.ranked.push(Reverse((rank, at, serial)));
++            }
++        }
++        self.scanned = true;
++    }
++}
++
++struct Sweep {
++    walk: Walk,
++    policy: Policy,
++    at: u64,
++    most: u64,
++    bytes: u64,
++}
++
++#[derive(Default)]
++struct State {
++    sweep: Option<Sweep>,
++    frame: Option<u64>,
++}
++
++static STATE: Mutex<State> = Mutex::new(State {
++    sweep: None,
++    frame: None,
++});
++static PENDING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
++
++fn state() -> MutexGuard<'static, State> {
++    STATE.lock().unwrap_or_else(|e| e.into_inner())
++}
++
++fn expired(deadline: Option<Instant>) -> bool {
++    deadline.is_some_and(|t| Instant::now() >= t)
++}
++
++pub(super) fn reset() {
++    if PENDING.swap(false, Relaxed) {
++        state().sweep = None;
++    }
++}
++
++pub(super) fn advance(plan: Option<(Policy, u64)>) -> (u64, u64, Option<usize>) {
++    let time = budget();
++    let began = Instant::now();
++    let deadline = time.map(|time| began + time);
++    let mut state = state();
++    if let Some((policy, most)) = plan {
++        if let Some(sweep) = state.sweep.as_mut().filter(|s| s.policy == policy) {
++            sweep.most = most;
++        } else {
++            state.sweep = Some(Sweep {
++                walk: Walk::default(),
++                policy,
++                at: crate::host::moment(),
++                most,
++                bytes: 0,
++            });
++        }
++    }
++    let frame = crate::frame::current();
++    if time.is_some() && state.frame == Some(frame) {
++        PENDING.store(state.sweep.is_some(), Relaxed);
++        return (0, 0, None);
++    }
++    state.frame = Some(frame);
++    let Some(sweep) = state.sweep.as_mut() else {
++        return (0, 0, None);
++    };
++    let all = textures();
++    if !sweep.walk.scanned {
++        let from = sweep.walk.from;
++        let policy = sweep.policy;
++        let now = sweep.at;
++        let eligible = |at, indexed_serial| {
++            // SAFETY: both sources are subsets of TEXTURES, held throughout
++            // this step. Drop removes the entry before freeing the Resource.
++            let r = unsafe { &*(at as *const Resource) };
++            let serial = if indexed_serial == 0 {
++                if !fills(&r.desc) {
++                    return None;
++                }
++                r.host.sweep_serial.load(Acquire)
++            } else {
++                indexed_serial
++            };
++            if serial == 0 {
++                return None;
++            }
++            Some((policy.rank(r, now, time.is_some())?, serial))
++        };
++        if indexed() {
++            let live = live();
++            sweep.walk.scan(
++                live.range(from..).map(|(&at, &serial)| (at, serial)),
++                deadline,
++                eligible,
++            );
++        } else {
++            sweep
++                .walk
++                .scan(all.range(from..).map(|&at| (at, 0)), deadline, eligible);
++        }
++    }
++
++    let trace = reuse::tracing().then_some(sweep.policy.reason);
++    let (mut copies, mut bytes, mut first) = (0, 0, None);
++    if sweep.walk.scanned {
++        while sweep.bytes < sweep.most && !expired(deadline) {
++            let Some(Reverse((_, at, serial))) = sweep.walk.ranked.pop() else {
++                break;
++            };
++            if let Some(gone) = commit(
++                &all,
++                at,
++                serial,
++                sweep.policy,
++                trace,
++                time.map(|_| sweep.at),
++            ) {
++                sweep.bytes += gone;
++                copies += 1;
++                bytes += gone;
++                first.get_or_insert(at);
++            }
++        }
++        if sweep.bytes >= sweep.most || sweep.walk.ranked.is_empty() {
++            state.sweep = None;
++        }
++    }
++    PENDING.store(state.sweep.is_some(), Relaxed);
++    (copies, bytes, first)
++}
++
++fn commit(
++    all: &MutexGuard<'_, BTreeSet<usize>>,
++    at: usize,
++    serial: u64,
++    policy: Policy,
++    trace: Option<reuse::Reason>,
++    as_of: Option<u64>,
++) -> Option<u64> {
++    // A saved candidate can outlive a resource and even its address.
++    // Membership is checked before dereferencing, serial under made.
++    if !all.contains(&at) {
++        return None;
++    }
++    // SAFETY: the caller holds the TEXTURES guard throughout this call.
++    let r = unsafe { &*(at as *const Resource) };
++    let (ms, frames) = policy.age(r.host.remade.load(Relaxed) != 0);
++    super::let_go_of_generation(r, ms, frames, trace, Some(serial), as_of)
++}
++
++#[cfg(test)]
++pub(super) fn serial(at: usize) -> Option<u64> {
++    live().get(&at).copied()
++}
++
++#[cfg(test)]
++pub(super) fn test_commit(at: usize, serial: u64) -> Option<u64> {
++    let policy = Policy {
++        ms: 0,
++        frames: 0,
++        stable: false,
++        favour: false,
++        retain: false,
++        reason: reuse::Reason::Sweep,
++    };
++    commit(&textures(), at, serial, policy, None, None)
++}
++
++/// Safe submission point, on the same serialized caller as the initial slice.
++pub(super) fn resume() {
++    if PENDING.load(Relaxed) {
++        let (copies, bytes, first) = advance(None);
++        super::sweep_trail(copies, bytes, first);
++    }
++}
++
++#[cfg(test)]
++mod tests;
+diff --git a/d3d12/crates/leonida-gpu/src/resource/sweep/tests.rs b/d3d12/crates/leonida-gpu/src/resource/sweep/tests.rs
+new file mode 100644
+index 000000000..9a238fe82
+--- /dev/null
++++ b/d3d12/crates/leonida-gpu/src/resource/sweep/tests.rs
+@@ -0,0 +1,380 @@
++use super::*;
++use crate::object::Object;
++use crate::resource::{Backing, HeapProperties, Hosted, RESOURCE_FUNCTIONS, ResourceDesc};
++use std::mem::{ManuallyDrop, size_of};
++
++#[test]
++fn ranked_cursor_finishes_resuming_in_legacy_order() {
++    let mut walk = Walk::default();
++    let entries = (1..=60).map(|at| (at, at as u64 + 100));
++    let rank = |at, serial| Some(((at % 5) as u64, serial));
++    let past = Some(Instant::now());
++    walk.scan(entries.clone(), past, rank);
++    assert_eq!(walk.from, 0);
++    assert!(!walk.scanned);
++    // Simulate the cursor after the first slice has consumed addresses 1–32.
++    walk.scan(entries.clone().take(32), None, rank);
++    walk.scanned = false;
++    assert_eq!(walk.from, 33);
++    walk.scan(entries.clone().skip_while(|&(at, _)| at < 33), None, rank);
++    assert!(walk.scanned);
++    let actual: Vec<_> = std::iter::from_fn(|| walk.ranked.pop().map(|Reverse(c)| c)).collect();
++    let mut expected: Vec<_> = entries
++        .map(|(at, serial)| ((at % 5) as u64, at, serial))
++        .collect();
++    expected.sort_unstable();
++    assert_eq!(actual, expected);
++}
++
++const NOW: u64 = (1_000 << 32) | 4_000;
++const QUOTA: u64 = 192 << 20;
++const RUNS: usize = 41;
++
++struct Fixture {
++    rows: Vec<ManuallyDrop<Resource>>,
++    all: Mutex<BTreeSet<usize>>,
++    indexed: Mutex<BTreeMap<usize, u64>>,
++}
++
++impl Fixture {
++    fn new(count: usize) -> Self {
++        let mut rows = Vec::with_capacity(count);
++        let mut all = BTreeSet::new();
++        let mut indexed = BTreeMap::new();
++        for i in 0..count {
++            let live = i * 7919 % count < 20_000;
++            let r = Resource {
++                object: Object::new(&RESOURCE_FUNCTIONS),
++                desc: ResourceDesc {
++                    dimension: 3,
++                    width: 256,
++                    height: 256,
++                    mip_levels: 9,
++                    depth_or_array_size: 1,
++                    format: 98,
++                    sample_count: 1,
++                    alignment: 0,
++                    sample_quality: 0,
++                    layout: 0,
++                    flags: 0,
++                },
++                heap: HeapProperties {
++                    kind: 1,
++                    cpu_pages: 0,
++                    pool: 0,
++                    creation_nodes: 0,
++                    visible_nodes: 0,
++                },
++                heap_flags: 0,
++                backing: Backing::Address(std::ptr::null_mut()),
++                host: Hosted::new(0, None),
++            };
++            if live || i % 3 == 0 {
++                let frames = 1_000 - (i * 97 % 600) as u64;
++                let tenths = 4_000 - (i * 181 % 750) as u64;
++                r.host.used.store((frames << 32) | tenths, Relaxed);
++            }
++            if live {
++                r.host.sweep_serial.store(i as u64 + 1, Relaxed);
++            }
++            if i % 11 == 0 {
++                r.host.remade.store(1 + (i % 9) as u32, Relaxed);
++            }
++            if i % 13 == 0 {
++                r.host.returned.store(3_900, Relaxed);
++            }
++            rows.push(ManuallyDrop::new(r));
++            // Real Resource stride and ordered keys. The rows own no
++            // registrations, allocations per row, or D3D12 objects.
++            let at = std::ptr::from_ref::<Resource>(&rows[i]) as usize;
++            all.insert(at);
++            if live && i % 17 != 0 {
++                indexed.insert(at, i as u64 + 1);
++            }
++        }
++        Self {
++            rows,
++            all: Mutex::new(all),
++            indexed: Mutex::new(indexed),
++        }
++    }
++
++    fn row_id(&self, at: usize) -> usize {
++        (at - self.rows.as_ptr() as usize) / size_of::<Resource>()
++    }
++
++    fn candidate(&self, rank: u64, at: usize) -> Option<(u64, usize, u64)> {
++        let i = self.row_id(at);
++        let serial = self.rows[i].host.sweep_serial.load(Acquire);
++        (serial != 0 && i % 17 != 0 && i % 3 != 0).then_some((rank, at, serial))
++    }
++
++    fn bytes(&self, at: usize) -> u64 {
++        (1 + (self.row_id(at) % 16) as u64) << 16
++    }
++
++    fn legacy(&self, policy: Policy, quota: u64) -> (Vec<(u64, usize, u64)>, Duration, Duration) {
++        let began = Instant::now();
++        let all = self.all.lock().unwrap();
++        let held = Instant::now();
++        let mut ranked = Vec::new();
++        for &at in all.iter() {
++            let row = &self.rows[self.row_id(at)];
++            if policy.retain && row.host.sweep_serial.load(Relaxed) == 0 {
++                continue;
++            }
++            if fills(&row.desc)
++                && let Some(rank) = policy.rank(row, NOW, true)
++            {
++                ranked.push((rank, at, 0));
++            }
++        }
++        ranked.sort_unstable();
++        let (mut selected, mut bytes) = (Vec::new(), 0);
++        for (rank, at, _) in ranked {
++            if bytes >= quota {
++                break;
++            }
++            if let Some(candidate) = self.candidate(rank, at) {
++                selected.push(candidate);
++                bytes += self.bytes(at);
++            }
++        }
++        let locked = held.elapsed();
++        drop(all);
++        (selected, began.elapsed(), locked)
++    }
++
++    fn experiment(
++        &self,
++        policy: Policy,
++        index: bool,
++        budget: Option<Duration>,
++        quota: u64,
++    ) -> (
++        Vec<(u64, usize, u64)>,
++        Duration,
++        Duration,
++        Vec<(Duration, Duration)>,
++    ) {
++        let mut walk = Walk::default();
++        let mut slices = Vec::new();
++        let (mut result, mut bytes) = (Vec::new(), 0);
++        let (mut total, mut total_locked) = (Duration::ZERO, Duration::ZERO);
++        loop {
++            let began = Instant::now();
++            let deadline = budget.map(|d| began + d);
++            let all = self.all.lock().unwrap();
++            let held = Instant::now();
++            if !walk.scanned {
++                let select = |at, serial| {
++                    let r = &self.rows[self.row_id(at)];
++                    let serial = if serial == 0 && fills(&r.desc) {
++                        r.host.sweep_serial.load(Acquire)
++                    } else {
++                        serial
++                    };
++                    if serial == 0 {
++                        return None;
++                    }
++                    Some((policy.rank(r, NOW, true)?, serial))
++                };
++                let from = walk.from;
++                if index {
++                    let live = self.indexed.lock().unwrap();
++                    walk.scan(live.range(from..).map(|(&a, &s)| (a, s)), deadline, select);
++                } else {
++                    walk.scan(all.range(from..).map(|&a| (a, 0)), deadline, select);
++                }
++            }
++            if walk.scanned {
++                while bytes < quota && !expired(deadline) {
++                    let Some(Reverse((rank, at, _))) = walk.ranked.pop() else {
++                        break;
++                    };
++                    if all.contains(&at)
++                        && let Some(candidate) = self.candidate(rank, at)
++                    {
++                        result.push(candidate);
++                        bytes += self.bytes(at);
++                    }
++                }
++            }
++            let locked = held.elapsed();
++            drop(all);
++            let elapsed = began.elapsed();
++            slices.push((elapsed, locked));
++            total += elapsed;
++            total_locked += locked;
++            if walk.scanned && (bytes >= quota || walk.ranked.is_empty()) {
++                return (result, total, total_locked, slices);
++            }
++        }
++    }
++}
++
++#[derive(Default)]
++struct Samples {
++    passes: Vec<(Duration, Duration)>,
++    slices: Vec<(Duration, Duration)>,
++}
++
++fn percentile(samples: &[(Duration, Duration)], lock: bool, p: usize) -> f64 {
++    let mut sorted: Vec<_> = samples
++        .iter()
++        .map(|&(wall, held)| if lock { held } else { wall })
++        .collect();
++    sorted.sort_unstable();
++    sorted[(p * sorted.len()).div_ceil(100) - 1].as_secs_f64() * 1_000.0
++}
++
++#[test]
++#[ignore = "synthetic sweep timings and full candidate-order comparison"]
++fn synthetic_ranked_sweep() {
++    println!(
++        "entradas,live,modo,passe_p50_ms,passe_p90_ms,textures_p50_ms,textures_p90_ms,fatia_p50_ms,fatia_p90_ms,lock_fatia_p50_ms,lock_fatia_p90_ms,fatias,ordem,quota_copias,quota_bytes"
++    );
++    for count in [37_000, 300_000, 900_000] {
++        let f = Fixture::new(count);
++        let index_live = f.indexed.lock().unwrap().len();
++        let mut policy = Policy {
++            ms: 6_000,
++            frames: 90,
++            stable: true,
++            favour: false,
++            retain: false,
++            reason: reuse::Reason::Sweep,
++        };
++        let modes = [
++            ("legado", false, None),
++            ("cursor", false, Some(Duration::from_millis(2))),
++            ("indice", true, None),
++            ("indice_cursor", true, Some(Duration::from_millis(2))),
++        ];
++        for rank in [false, true] {
++            policy.retain = rank;
++            let (expected, _, _) = f.legacy(policy, u64::MAX);
++            for &(_, index, budget) in &modes[1..] {
++                assert_eq!(f.experiment(policy, index, budget, u64::MAX).0, expected);
++            }
++        }
++        policy.retain = false;
++        let (expected, _, _) = f.legacy(policy, QUOTA);
++        let n = expected.len();
++        let bytes: u64 = expected.iter().map(|&(_, at, _)| f.bytes(at)).sum();
++        assert!(bytes >= QUOTA);
++        let mut samples: [Samples; 4] = std::array::from_fn(|_| Samples::default());
++        for run in 0..RUNS {
++            for offset in 0..modes.len() {
++                let arm = (run + offset) % modes.len();
++                let (_, index, budget) = modes[arm];
++                let (actual, pass, locked, slices) = if arm == 0 {
++                    let (actual, pass, locked) = f.legacy(policy, QUOTA);
++                    (actual, pass, locked, vec![(pass, locked)])
++                } else {
++                    f.experiment(policy, index, budget, QUOTA)
++                };
++                assert_eq!(actual, expected);
++                samples[arm].passes.push((pass, locked));
++                samples[arm].slices.extend(slices);
++            }
++        }
++        for ((name, _, _), sample) in modes.into_iter().zip(samples) {
++            let summary: Vec<_> = [&sample.passes, &sample.slices]
++                .iter()
++                .flat_map(|s| {
++                    [
++                        percentile(s, false, 50),
++                        percentile(s, false, 90),
++                        percentile(s, true, 50),
++                        percentile(s, true, 90),
++                    ]
++                })
++                .map(|v| format!("{v:.3}"))
++                .collect();
++            println!(
++                "{count},{index_live},{name},{},{},igual,{n},{bytes}",
++                summary.join(","),
++                sample.slices.len()
++            );
++        }
++    }
++}
++
++#[cfg(feature = "diagnostics")]
++#[test]
++#[ignore = "synthetic census lock timing with 900,000 wrappers"]
++fn synthetic_texture_census() {
++    use super::super::{census_walk, footprint};
++    const COUNT: usize = 900_000;
++    const RUNS: usize = 21;
++    let fixture = Fixture::new(COUNT);
++    let pass = |batch, targets| {
++        let start = Instant::now();
++        let mut acquired = start;
++        let mut slots = Vec::with_capacity(1 + COUNT / batch);
++        let mut tally = [0u64; 3];
++        census_walk::walk(
++            &fixture.all,
++            batch,
++            |at| {
++                let r = &fixture.rows[fixture.row_id(at)];
++                let _made = r.host.shared();
++                let live = r.host.sweep_serial.load(Relaxed) != 0;
++                if targets {
++                    tally[0] += u64::from(live && fixture.row_id(at) % 17 == 0);
++                } else if live {
++                    tally[0] += 1;
++                } else {
++                    tally[1] += 1;
++                    tally[2] += footprint(&r.desc).map_or(0, |f| f.size);
++                }
++            },
++            |held| {
++                if held {
++                    acquired = Instant::now();
++                } else {
++                    let elapsed = acquired.elapsed();
++                    slots.push((elapsed, elapsed));
++                }
++            },
++        );
++        (tally, start.elapsed(), slots)
++    };
++
++    println!(
++        "entradas,censo,modo,passe_p50_ms,passe_p90_ms,lock_total_p50_ms,lock_total_p90_ms,lock_continuo_p50_ms,lock_continuo_p90_ms,guardas,contagem"
++    );
++    for (census, targets) in [("geral", false), ("targets", true)] {
++        let mut samples: [Samples; 2] = std::array::from_fn(|_| Samples::default());
++        let expected = pass(usize::MAX, targets).0;
++        assert_eq!(pass(census_walk::BATCH, targets).0, expected);
++        for n in 0..RUNS {
++            for offset in 0..2 {
++                let arm = (n + offset) % 2;
++                let batch = if arm == 0 {
++                    usize::MAX
++                } else {
++                    census_walk::BATCH
++                };
++                let (tally, wall, slots) = pass(batch, targets);
++                assert_eq!(tally, expected);
++                let held: Duration = slots.iter().map(|&(_, held)| held).sum();
++                samples[arm].passes.push((wall, held));
++                samples[arm].slices.extend(slots);
++            }
++        }
++        for (mode, sample) in ["inteiro", "fatiado"].into_iter().zip(samples) {
++            println!(
++                "{COUNT},{census},{mode},{:.3},{:.3},{:.3},{:.3},{:.3},{:.3},{},igual",
++                percentile(&sample.passes, false, 50),
++                percentile(&sample.passes, false, 90),
++                percentile(&sample.passes, true, 50),
++                percentile(&sample.passes, true, 90),
++                percentile(&sample.slices, true, 50),
++                percentile(&sample.slices, true, 90),
++                sample.slices.len(),
++            );
++        }
++    }
++}
+diff --git a/d3d12/crates/leonida-gpu/src/texture.rs b/d3d12/crates/leonida-gpu/src/texture.rs
+index 643e8afc5..fedfc8210 100644
+--- a/d3d12/crates/leonida-gpu/src/texture.rs
++++ b/d3d12/crates/leonida-gpu/src/texture.rs
+@@ -1139,7 +1139,11 @@ static HOST_WRITTEN: Mutex<Option<std::collections::HashSet<usize>>> = Mutex::ne
+ pub(crate) fn host_written(resource: This) {
+     let new = {
+         let mut set = HOST_WRITTEN.lock().unwrap_or_else(|e| e.into_inner());
+-        set.get_or_insert_with(Default::default).insert(resource as usize)
++        let new = set.get_or_insert_with(Default::default).insert(resource as usize);
++        if new {
++            crate::resource::update_sweep_index(resource as usize, None);
++        }
++        new
+     };
+     // Diagnostics (run 177): where its title memory is, for placed views
+     // the title reads that memory through ([`placed_in_host_written`]).
+@@ -1156,6 +1160,14 @@ pub(crate) fn host_written(resource: This) {
+     }
+ }
+ 
++/// Publish a live copy while serialized with the first recorded GPU write.
++pub(crate) fn index_if_title_filled(at: usize, serial: u64) {
++    let written = HOST_WRITTEN.lock().unwrap_or_else(|e| e.into_inner());
++    if !written.as_ref().is_some_and(|set| set.contains(&at)) {
++        crate::resource::update_sweep_index(at, Some(serial));
++    }
++}
++
+ /// The title memory of textures the host copied into, by address: bytes
+ /// and description words 4, 6, 7 and 8 (width, height, layers and levels,
+ /// format).
+@@ -3335,6 +3347,15 @@ mod prelude_upload_tests {
+         assert!(!written_by_another(texture, writer) && !written_by_another(texture, reader));
+     }
+ 
++    #[test]
++    #[ignore = "isolated D3D12 byte readback after texture recreation"]
++    fn indexed_sweep_recreation_preserves_gpu_bytes() {
++        assert_eq!(std::env::var("LEONIDA_TEXTURE_SWEEP_INDEX").as_deref(), Ok("1"));
++        assert!(crate::host::host().is_some(), "D3D12 required");
++        assert!(prelude_upload() && upload_guard());
++        a_list_submitted_after_a_host_write_reads_the_write();
++    }
++
+     /// On the host: a list recorded a moment before another list's copy into
+     /// a texture, as on another recording thread, and submitted after it,
+     /// alone or behind it in one submission, reads what the copy wrote: its
+@@ -3454,6 +3475,10 @@ mod prelude_upload_tests {
+         let old_bytes = reads(&before, returning);
+         before.close();
+         host.execute(&[&before]);
++        while crate::host::moment() == 0 {
++            std::thread::sleep(std::time::Duration::from_millis(10));
++        }
++        assert_eq!(crate::resource::sweep_one_for_test(returning), None, "the completed list is still replayable");
+         drop(before);
+         let old_serial = crate::resource::made_copy(returning).unwrap().serial;
+         while crate::host::moment() == 0 {
+diff --git a/d3d12/crates/leonida-gpu/src/texture/ahead.rs b/d3d12/crates/leonida-gpu/src/texture/ahead.rs
+index 462c992a8..1c695aba2 100644
+--- a/d3d12/crates/leonida-gpu/src/texture/ahead.rs
++++ b/d3d12/crates/leonida-gpu/src/texture/ahead.rs
+@@ -386,7 +386,7 @@ impl Worker {
+             }
+         }
+         let mut issued = false;
+-        let result = self.copy_with(&jobs, value, guard, before_submit, || {
++        let result = self.copy_with(&jobs, value, guard || guarded, before_submit, || {
+             issued = true;
+             submitted();
+         });
+@@ -822,7 +822,8 @@ mod tests {
+         }
+ 
+         fn paint(&self, level: u32, byte: u8) {
+-            let layout = crate::resource::texture_layout(&BC7).unwrap();
++            let (_, desc) = crate::resource::texture_memory(self.title()).unwrap();
++            let layout = crate::resource::texture_layout(&desc).unwrap();
+             let width = 256usize >> level;
+             let pitch = width * 4;
+             let bytes = pitch * (width / 4);
+@@ -1013,7 +1014,8 @@ mod tests {
+     #[test]
+     #[ignore = "isolated D3D12 process with LEONIDA_UPLOAD_AHEAD_HANDOFF=1"]
+     fn stale_ahead_completion_cannot_expose_a_finer_copy() {
+-        assert!(handoff() && crate::resource::held_only());
++        assert!(crate::resource::held_only());
++        let guarded = handoff();
+         let texture = Texture::new();
+         let host = crate::host::host().unwrap();
+         let heap = crate::descriptor::host::HostHeap::new(false, 4).unwrap();
+@@ -1045,12 +1047,14 @@ mod tests {
+         let mut worker = Worker::new(&host.device, workers().unwrap().clone()).unwrap();
+         worker.run(vec![job], 1, false, || Ok(()), || {});
+         read_bc7(&texture, &coarse, 1, 0xa5);
+-        assert_eq!(heap.texture_slots_flip(), 0);
+-        assert!(!heap.texture_slot_made_from(0, handle));
+-        assert!(heap.texture_slots_due(crate::frame::current(), 4).0.iter().any(|&(index, _)| index == 0));
++        assert_eq!(heap.texture_slots_flip(), usize::from(!guarded));
++        assert_eq!(heap.texture_slot_made_from(0, handle), !guarded, "the slot must await the fine copy");
++        if guarded {
++            assert!(heap.texture_slots_due(crate::frame::current(), 4).0.iter().any(|&(index, _)| index == 0));
++        }
+ 
+         host.execute(&[&list]);
+-        assert_eq!(heap.texture_slots_flip(), 1);
++        assert_eq!(heap.texture_slots_flip(), usize::from(guarded));
+         assert!(heap.texture_slot_made_from(0, handle));
+         read_bc7(&texture, &fine, 0, 0x1b);
+         read_bc7(&texture, &fine, 1, 0xa5);
+diff --git a/d3d12/docs/switches.md b/d3d12/docs/switches.md
+index 04625e36e..b543bc677 100644
+--- a/d3d12/docs/switches.md
++++ b/d3d12/docs/switches.md
+@@ -565,6 +565,8 @@ and [how to measure frame rates](../../docs/measuring_fps.md) before trying one.
+ | `LEONIDA_TEXTURE_HASH_BACKOFF_AFTER` | see the code |  |  |  | `leonida-gpu/texture.rs` | Looks in a row that found a texture as it was before it backs off ([`hash_backoff`]; `LEONIDA_TEXTURE_HASH_BACKOFF_AFTER`, 4). |
+ | `LEONIDA_TEXTURE_HASH_BACKOFF_N` | see the code |  |  |  | `leonida-gpu/texture.rs` | One turn in this many for a quiet texture ([`hash_backoff`]; `LEONIDA_TEXTURE_HASH_BACKOFF_N`, 16). |
+ | `LEONIDA_TEXTURE_HOT` | see the code |  |  |  | `leonida-gpu/texture.rs` | `LEONIDA_TEXTURE_HOT=0`: every eighth frame only, as before. |
++| `LEONIDA_TEXTURE_CENSUS_EVERY_S` | 5 | | | | `leonida-gpu/copystat.rs` | Diagnostics only. Minimum seconds between the two texture registry census lines, at meter opportunities (try 60). The default takes one census per meter report, and the other memory lines keep their cadence. |
++| `LEONIDA_TEXTURE_CENSUS_SLICED` | 0 | | | | `leonida-gpu/resource.rs` | Diagnostics only. Release the texture registry lock after each 4,096 entries of both census walks. Counts match on an unchanged registry. Concurrent changes can appear at different times within a traversal. |
+ | `LEONIDA_TEXTURE_KEEP` | see the code |  |  |  | `leonida-gpu/host.rs` +1 | `LEONIDA_TEXTURE_KEEP=0`: [`vram_idle_ms`]' older rule, all that are idle; `=1`: that rule with its two longer times. |
+ | `LEONIDA_TEXTURE_NO_WAIT` | see the code |  | yes |  | `leonida-gpu/host/menu.rs` +3 | Whether a texture refresh that finds the runtime remapping title memory goes on without waiting for it (`LEONIDA_TEXTURE_NO_WAIT=1`; off by default). |
+ | `LEONIDA_TEXTURE_ONCE` | see the code |  |  |  | `leonida-gpu/texture.rs` | Whether a staging buffer made for one upload of a texture picked by index is filled without asking the write watch and the guards (`LEONIDA_TEXTURE_ONCE=0`: with, as before). |
+@@ -574,6 +576,8 @@ and [how to measure frame rates](../../docs/measuring_fps.md) before trying one.
+ | `LEONIDA_TEXTURE_STAGE_MB` | see the code |  |  |  | `leonida-gpu/draw.rs` | `LEONIDA_TEXTURE_STAGE_MB` sets it: a backlog of tens of thousands of textures (a scene's first minutes) then drains in fewer frames. |
+ | `LEONIDA_TEXTURE_STAGE_MS` | see the code |  |  |  | `leonida-gpu/draw.rs` |  |
+ | `LEONIDA_TEXTURE_SWEEP` | see the code |  |  |  | `leonida-gpu/resource.rs` | `LEONIDA_TEXTURE_SWEEP=0` lets nothing go. |
++| `LEONIDA_TEXTURE_SWEEP_BUDGET_MS` | 0 | | | | `leonida-gpu/resource/sweep.rs` | Experimental cooperative time budget for a ranked texture sweep, in ms (1–1000). Continues at safe submissions up to once per frame and starts retiring after ranking the full pass. Mutex waits and individual releases can exceed the budget. The unlimited walk and commit-floor reclamation keep their original cadence. |
++| `LEONIDA_TEXTURE_SWEEP_INDEX` | 0 | | | | `leonida-gpu/resource/sweep.rs` | Experimental startup switch. Rank only live, reconstructible host copies for quota-limited VRAM reclamation. The original unlimited and emergency commit-floor walks are preserved. Can be used with the cooperative budget. |
+ | `LEONIDA_THIN` | see the code |  | yes | yes | `leonida-gpu/draw.rs` +8 | List calls that only write down their arguments (`LEONIDA_THIN=1`); what they mean is worked out by threads of ours, beside the title's. |
+ | `LEONIDA_THIN_PARK` | off unless set and not `0` | yes |  | yes | `leonida-gpu/list/thin.rs` +1 | Whether thread `i` of the `threads` that translate takes no work now: with `LEONIDA_THIN_PARK` (off unless asked for; by turns under A/B) the last `LEONIDA_THIN_PARK_N` (2) of them sleep, so that one run measures fewer t... |
+ | `LEONIDA_THIN_PARK_N` | see the code |  |  |  | `leonida-gpu/list/thin.rs` | ..._PARK` (off unless asked for; by turns under A/B) the last `LEONIDA_THIN_PARK_N` (2) of them sleep, so that one run measures fewer threads against all of them.... |

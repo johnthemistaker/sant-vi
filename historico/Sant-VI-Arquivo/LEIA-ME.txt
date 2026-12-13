@@ -1,0 +1,49 @@
+Sant-VI-Arquivo no S: (SATA interno, Seagate ST500LM030, 500 GB), criado em 06/12/2026.
+
+A partir de 06/12/2026 este é o destino de arquivamento da Sant-VI, no lugar do D: (SSD em gabinete USB, rótulo
+"aposentado"). O D:\Sant-VI-Arquivo continua com o que foi arquivado até 06/12 às 01:46.
+
+Como as coisas chegam aqui:
+- Só por cópia conferida: zip sem compressão, com o SHA-256 de cada membro no manifesto <zip>.manifesto.tsv ao lado.
+- O zip é relido sem cache e a origem é relida sem cache antes de qualquer remoção do C:.
+- Divergência: a origem fica intacta e o zip vai para _incidentes\.
+
+Uso: é um HDD de 5400 rpm. Serve bem para arquivo e backup. Build e cache ativo do jogo ficam no C: (NVMe).
+
+Registro das movimentações: C:\ReC-relatorios\_work\sant-vi-ng-c2-impl-20261206\integridade\MOVIMENTACOES-C2.tsv
+e TRANSFERENCIAS-C2.md, na mesma pasta.
+
+Restaurar um zip:
+  python -I -c "import zipfile; zipfile.ZipFile(r'<zip>').extractall(r'<destino>')"
+e conferir pelo manifesto.
+
+Atualização de 06/12/2026 (lote F):
+- O João moveu esta pasta de S:\Sant-VI-Arquivo para S:\gta 6\Sant-VI-Arquivo (~09:35). Os registros antigos ainda
+  citam o caminho anterior; o conteúdo é o mesmo.
+- copia-independente-20261205.zip: a 2ª cópia, independente do D:, da evidência arquivada no D: em 05/12
+  (local-privado, 2026.11.28.01, local-int-02, upstream-41adb551). Saiu do C:. Assim o D: e o S: guardam uma cópia cada.
+- O lote F pôs no D:\Sant-VI-Arquivo, temporariamente, tudo o que não é mais testado (1ª geração, mandy-data,
+  referencias, baseline). Esse conteúdo vem para cá depois, por cópia conferida. O mapa está em D:\Sant-VI-Arquivo\LEIA-ME.txt.
+- Para trazer algo de volta: C:\Users\joaop\Projetos\Sant-VI\ferramentas\restaurar-versao-arquivada.py listar
+
+
+Limpeza e arquivamento de 07/12/2026
+- S:\gta 6\Sant-VI-Arquivo\cnf-versoes\CNF-v1.1.10.zip
+  Origem: C:\Users\joaop\Projetos\CNF-v1.1.10
+  1.401 arquivos conferidos. Manifesto: S:\gta 6\Sant-VI-Arquivo\cnf-versoes\CNF-v1.1.10.zip.manifesto.tsv
+Registro por arquivo: C:\ReC-relatorios\_work\disco-20261207\ACOES.tsv
+Para restaurar e verificar tamanho, SHA-256 e mtime:
+  python -I -X utf8 "C:\ReC-relatorios\_work\disco-20261207\restaurar.py" "<zip>" --destino "<pasta de destino>"
+Use --na-origem no lugar de --destino para recompor o caminho do manifesto. Os saves protegidos continuam no local original.
+
+
+- S:\gta 6\Sant-VI-Arquivo\cnf-versoes\CNF-v1.1.11.zip
+  Origem: C:\Users\joaop\Projetos\CNF-v1.1.11
+  94.874 arquivos conferidos. Manifesto: S:\gta 6\Sant-VI-Arquivo\cnf-versoes\CNF-v1.1.11.zip.manifesto.tsv
+- S:\gta 6\Sant-VI-Arquivo\cnf-versoes\CNF-v1.2.1.zip
+  Origem: C:\Users\joaop\Projetos\CNF-v1.2.1
+  94.802 arquivos conferidos. Manifesto: S:\gta 6\Sant-VI-Arquivo\cnf-versoes\CNF-v1.2.1.zip.manifesto.tsv
+Registro por arquivo: C:\ReC-relatorios\_work\disco-20261207\ACOES.tsv
+Para restaurar e verificar tamanho, SHA-256 e mtime:
+  python -I -X utf8 "C:\ReC-relatorios\_work\disco-20261207\restaurar.py" "<zip>" --destino "<pasta de destino>"
+Use --na-origem no lugar de --destino para recompor o caminho do manifesto. Os saves protegidos continuam no local original.

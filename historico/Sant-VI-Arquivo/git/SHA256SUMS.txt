@@ -1,0 +1,3 @@
+8401f5efe604a30c97bf19d8c13d12237705bfa7feca8f0b4e7776ed6036d662 */d/Sant-VI-Arquivo/git/Leonida-mandy-ref-20261205.bundle
+fbcd79ac78087fe1e63d876798e211bd77d0eb6bb29e5396a13ff4b956e8122a */d/Sant-VI-Arquivo/git/src-2026.11.27.5-custom-20261205-locais.bundle
+ba18794303a2ade6ea409efd8e73d5b43031de0395a6804bfa2693e5802538c5 */d/Sant-VI-Arquivo/git/pub-fork-20261205-completo.bundle

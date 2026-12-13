@@ -4,7 +4,11 @@
 
 Extrair o máximo de FPS base sustentado e regularidade na cidade. Primeiro marco de 30 estáveis, depois continuar. Qualidade fixa em todas as etapas, inclusive diagnóstico. Series X, saída 1920×1080, renderização 1280×720, DLSS Qualidade preset K, RT FP32 Full, iluminação alta, reflexos médios e todos os demais parâmetros do perfil preservados. Sem reduzir resolução, geometria, distância, mips, qualidade, iluminação ou quantidade de trabalho do título. Nunca descartar comandos. FG, RR e Frame Warp desligados. Usar telemetria e profiler para separar custos. O teto de 40 FPS do controle permanece nesta comparação. Se começar a limitar a medição, repetir os dois lados com o mesmo teto mais alto e a mesma imagem.
 
-## Por onde começar
+## Decisão após Fluxo
+
+[Seis passagens urbanas em 08e3148](fluxo/RESULTADO.md). Manter B. F reduziu a chamada de envio a 0,095 ms, enquanto a falta de comandos permaneceu em 11,50 ms contra 11,44 em B. Piorou médias e percentis nos dois pares contra B. Estacionar transferência de espera e ajustes de tradutores. Atacar preparação redundante de recursos por geração, começando pelas submissões de uma lista, e localizar o custo gráfico por passe em janela separada. A entrada em 3D continua custando 1,68–1,83 s. O contador de envio foi corrigido no código depois desta medição. Usar a recontagem indicada no relatório.
+
+## Hipóteses anteriores ao ensaio
 
 Na [bateria urbana](campanha-30/RELATORIO.md), B entregou 21,39 FPS, 46,75 ms por quadro e p95 de 58,40 ms. Faltam 13,42 ms na média e 25,07 ms no p95 para 30. Para 40 faltam 21,75 ms na média. A fila gráfica mediu 32,47 ms e o intervalo sem envio 11,54 ms. Mesmo retirar essa lacuna inteira, mantendo tudo mais constante, deixaria aproximadamente 35,21 ms. É um exercício de limite com agregados diferentes. Os 20,54 ms dentro de Execute medem a chamada do título, incluindo espera de tradução, preparação e envio. Sobrepõem-se a trabalho gráfico e a outras threads. Não os somar à lacuna nem atribuir ao driver.
 
@@ -12,7 +16,7 @@ Nas duas passagens B, os registros de preparação da CPU mostram 14,5 e 14,4 ms
 
 O runtime já traduz em paralelo durante a gravação, agrupa envios independentes e usa esperas de GPU para dependências conhecidas. O ponto serial evitável é a junção de todas as traduções na thread do título antes mesmo do envio antecipado. A última lista tardia da [03A](03a-submissao/RELATORIO.md) costuma ser curta. Ela pode refletir atraso do produtor. O protótipo só pode antecipar trabalho que já foi entregue. Se recuperar um quarto da lacuna sem deslocar a espera, seriam cerca de 2,9 ms. Confiança baixa no tamanho do ganho.
 
-## Primeiro experimento
+## Primeiro experimento concluído
 
 [Fluxo](fluxo/src/crates/larp-gpu/src/list/thin/flow.rs) transfere gerações fechadas para a fila ordenada, que conclui a tradução, separa os recursos e envia. O produtor pode continuar. Preservar ordem, multiplicidade, cortes de espera e vida útil. O protocolo real de reutilização de recursos pelo jogo ainda precisa de validação. Não promover a versão experimental.
 
