@@ -93,6 +93,7 @@ pub(crate) struct HostHeap {
     /// Of those and of the slots that left the set: the ones written since
     /// [`HostHeap::buffer_changes`] last took them.
     changed: Mutex<slots::Changes>,
+    probe_heap: u64,
     /// Diagnostics: per slot (the title's, then the dynamic ones), why the
     /// placed texture view it was last made from reads nothing
     /// (`crate::nullviews`; 0: it reads its texture, or is no such view).
@@ -517,6 +518,7 @@ impl HostHeap {
             shifts,
             buffers: Mutex::new(slots::Members::new(count, indexed)),
             changed: Mutex::new(slots::Changes::new(count, indexed)),
+            probe_heap: crate::feedprobe::new_heap(),
             #[cfg(feature = "diagnostics")]
             null_why: (0..if sampler { 0 } else { slots_end })
                 .map(|_| std::sync::atomic::AtomicU8::new(0))
@@ -1419,7 +1421,7 @@ impl HostHeap {
         let (slots, marks) = changed.take();
         drop(changed);
         if crate::feedprobe::enabled() {
-            crate::feedprobe::buffer_pass(marks, slots.len());
+            crate::feedprobe::buffer_pass(self.probe_heap, marks, &slots);
         }
         slots
     }

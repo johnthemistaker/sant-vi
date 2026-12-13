@@ -150,6 +150,7 @@ static FRAMES: AtomicU64 = AtomicU64::new(0);
 pub(crate) fn frame() {
     if times() {
         FRAMES.fetch_add(1, Ordering::Relaxed);
+        crate::feedprobe::frame();
     }
 }
 
@@ -872,7 +873,7 @@ fn between(queue: usize, late: u64, hz:u64) -> Gaps {
                     crate::timeline::emit_for("gap",s.sent.link,0,[s.list_id,queue as u64,not_sent,queued,u64::from(s.sent.behind),hz]);
                 }
                 if queue == crate::queues::GRAPHICS {
-                    crate::feedprobe::gap(s.sent.submission, not_sent, hz, s.sent.clock <= s.start);
+                    crate::feedprobe::gap(s.list_id, s.sent.submission, not_sent, hz, s.sent.clock <= s.start);
                 }
                 gaps.unsent.add(cut - spans.reach);
                 gaps.sent.add(s.start - cut);

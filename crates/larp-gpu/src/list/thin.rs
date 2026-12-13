@@ -799,12 +799,19 @@ pub(crate) fn for_external(this: This) -> This {
         return this;
     }
     let front = front(this);
+    let start = crate::timeline::now();
     front.hand_over();
     let Some(recording) = front.recording.clone() else {
         return std::ptr::null();
     };
+    let wait = crate::timeline::now();
     recording.wait(false);
-    recording.back()
+    let back = recording.back();
+    if start != 0 {
+        // The wait includes translation by this thread when it wins a claim.
+        crate::timeline::event("thin_external", start, [back as u64, wait, 0, 0, 0, 0]);
+    }
+    back
 }
 
 /// The list a submission of `this` will name in its place ([`submitted`]):
