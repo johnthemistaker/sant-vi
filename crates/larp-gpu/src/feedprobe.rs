@@ -22,6 +22,7 @@ pub(crate) fn now() -> u64 {
 #[derive(Clone, Copy, Default)]
 struct Batch {
     enter: u64,
+    closed: u64,
     last: u64,
     drained: u64,
     pending: u64,
@@ -44,8 +45,16 @@ pub(crate) fn begin() -> Option<Scope> {
         })))
     })
 }
-pub(crate) fn drained(last: u64, pending: usize, promoted: usize, slept: u64, stolen: usize) {
+pub(crate) fn drained(
+    closed: u64,
+    last: u64,
+    pending: usize,
+    promoted: usize,
+    slept: u64,
+    stolen: usize,
+) {
     if let Some(mut b) = CURRENT.get() {
+        b.closed = closed;
         b.last = last;
         b.drained = now();
         b.pending = pending as u64;
@@ -125,6 +134,13 @@ pub(crate) fn gap(id: u64, ticks: u64, hz: u64, valid: bool) {
     }
     let b = s.batch;
     let [pre, drain, tail, prep, error] = split(s, us);
+    // Subsets of pre, never additional savings. No front means no attribution.
+    if b.closed != 0 {
+        let closed = b.closed.min(b.enter);
+        let wait = overlap(closed, b.enter, s.after.saturating_sub(us), s.before);
+        SUM[12].fetch_add(pre.saturating_sub(wait), Relaxed);
+        SUM[14].fetch_add(wait, Relaxed);
+    }
     for (v, n) in SUM[1..].iter().zip([
         1,
         pre,
@@ -149,10 +165,9 @@ pub(crate) fn made() {
         SUM[15].fetch_add(256, Relaxed);
     }
 }
-pub(crate) fn contention(writer: bool, start: Instant) {
-    let i = if writer { 12 } else { 13 };
-    SUM[i].fetch_add(start.elapsed().as_nanos() as u64, Relaxed);
-    SUM[if writer { 14 } else { 16 }].fetch_add(1, Relaxed);
+pub(crate) fn contention(start: Instant) {
+    SUM[13].fetch_add(start.elapsed().as_nanos() as u64, Relaxed);
+    SUM[16].fetch_add(1, Relaxed);
 }
 pub(crate) fn report(frames: f64) {
     if !enabled() {
@@ -171,9 +186,9 @@ pub(crate) fn report(frames: f64) {
         stolen,
         slept,
         thin,
-        writer_ns,
+        before_last_close,
         made_ns,
-        retries,
+        closed_to_enter,
         attempts_approx,
         contended,
     ] = SUM.each_ref().map(|v| v.swap(0, Relaxed));
@@ -191,9 +206,9 @@ pub(crate) fn report(frames: f64) {
         stolen,
         slept,
         thin,
-        writer_ns,
+        before_last_close,
         made_ns,
-        retries,
+        closed_to_enter,
         attempts_approx,
         contended,
         "S01 graphics gap us; counts and wait totals conditional on gaps, descriptor ns global"
@@ -206,6 +221,7 @@ mod tests {
     fn s01_bounds_and_recycled_id() {
         let b = Batch {
             enter: 100,
+            closed: 80,
             last: 120,
             drained: 130,
             ..Batch::default()
@@ -232,7 +248,7 @@ mod tests {
         }
         if enabled() {
             let _scope = begin();
-            drained(0, 1, 0, 0, 0);
+            drained(0, 0, 1, 0, 0, 0);
             sent(1, now());
             sent(1 + CAP as u64, now());
             gap(1, 17, 1_000_000, true);

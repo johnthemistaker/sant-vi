@@ -192,6 +192,7 @@ pub(super) struct Front {
     // or its recording until CLOSE. A collision just takes another pin.
     pin_window: [usize; 8],
     pin_cache: bool,
+    closed_at: u64,
     closed: bool,
     submitted: bool,
     /// Blocks [`allocate_upload`] handed out while nothing was recorded (the
@@ -260,6 +261,7 @@ impl Front {
             std::env::var_os("LARP_S32_PIN_CACHE").is_some_and(|v|v=="1"));
         self.unrecorded.clear();
         self.closed = false;
+        self.closed_at = 0;
         self.submitted = false;
         self.retain(pipeline);
         self.put(RESET, &[pipeline as u64]);
@@ -351,6 +353,7 @@ impl Front {
         self.put(CLOSE, &[]);
         self.closed = true;
         self.hand_over();
+        if crate::feedprobe::enabled() { self.closed_at = crate::feedprobe::now(); }
     }
 }
 
@@ -827,6 +830,7 @@ pub(crate) fn submitted_as(this: This) -> This {
 pub(crate) fn submitted(lists: &[This]) -> Vec<This> {
     let _span=crate::timeline::span("thin",lists.len() as u64,0);
     let thin_t0 = std::time::Instant::now();
+    let mut latest_close = 0;
     let mut out = Vec::with_capacity(lists.len());
     let mut slots: Vec<Option<Arc<Recording>>> = Vec::with_capacity(lists.len());
     let mut pending: Vec<Arc<Recording>> = Vec::new();
@@ -838,6 +842,7 @@ pub(crate) fn submitted(lists: &[This]) -> Vec<This> {
         }
         let front = front(l);
         front.close();
+        latest_close = latest_close.max(front.closed_at);
         front.submitted = true;
         if let Some(recording) = front.recording.clone() {
             if !recording.done() {
@@ -934,7 +939,7 @@ pub(crate) fn submitted(lists: &[This]) -> Vec<This> {
             }
         }
     }
-    if trace { crate::feedprobe::drained(last, count, queued, slept, stolen); }
+    if trace { crate::feedprobe::drained(latest_close, last, count, queued, slept, stolen); }
     crate::host::note_hitch_us(crate::host::HITCH_THIN_WAIT, thin_t0.elapsed().as_micros() as u64);
     final_out
 }

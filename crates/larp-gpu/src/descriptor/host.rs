@@ -1841,7 +1841,7 @@ impl HostHeap {
             self.made.try_lock(index).unwrap_or_else(|| {
                 let at = std::time::Instant::now();
                 let guard = self.made.lock(index);
-                crate::feedprobe::contention(false, at);
+                crate::feedprobe::contention(at);
                 guard
             })
         } else {
