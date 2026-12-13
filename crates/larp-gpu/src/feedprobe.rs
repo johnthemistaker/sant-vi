@@ -169,6 +169,12 @@ pub(crate) fn contention(start: Instant) {
     SUM[13].fetch_add(start.elapsed().as_nanos() as u64, Relaxed);
     SUM[16].fetch_add(1, Relaxed);
 }
+static WRITTEN: AtomicU64 = AtomicU64::new(0);
+static DISTINCT: AtomicU64 = AtomicU64::new(0);
+pub(crate) fn buffer_pass(marks: u64, distinct: usize) {
+    WRITTEN.fetch_add(marks, Relaxed);
+    DISTINCT.fetch_add(distinct as u64, Relaxed);
+}
 pub(crate) fn report(frames: f64) {
     if !enabled() {
         return;
@@ -193,6 +199,8 @@ pub(crate) fn report(frames: f64) {
         contended,
     ] = SUM.each_ref().map(|v| v.swap(0, Relaxed));
     tracing::info!(
+        slot_marks = WRITTEN.swap(0, Relaxed),
+        slot_distinct = DISTINCT.swap(0, Relaxed),
         frames,
         unknown,
         hits,

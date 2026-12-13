@@ -10,6 +10,8 @@
 
 use std::sync::Mutex;
 
+mod slots;
+
 use windows::Win32::Graphics::Direct3D12::*;
 use windows::Win32::Graphics::Dxgi::Common::*;
 
@@ -87,10 +89,10 @@ pub(crate) struct HostHeap {
     /// (and its memory a host copy) only when something reads it: a draw
     /// through a table, or [`HostHeap::buffer_slots`] for shaders that pick
     /// buffers from the whole heap.
-    buffers: Mutex<std::collections::BTreeSet<u32>>,
+    buffers: Mutex<slots::Members>,
     /// Of those and of the slots that left the set: the ones written since
     /// [`HostHeap::buffer_changes`] last took them.
-    changed: Mutex<std::collections::HashSet<u32>>,
+    changed: Mutex<slots::Changes>,
     /// Diagnostics: per slot (the title's, then the dynamic ones), why the
     /// placed texture view it was last made from reads nothing
     /// (`crate::nullviews`; 0: it reads its texture, or is no such view).
@@ -477,6 +479,7 @@ impl HostHeap {
         let kept_len = if sampler { count } else { dynamic_base + SINGLES };
         // The dynamic slots that are never handed out.
         let fixed = if cfg!(feature = "diagnostics") && larp_shader::emit::loop_report() { 2 } else { 1 };
+        let indexed = !sampler && std::env::var_os("LARP_S01_SLOT_BITS").is_some_and(|s| s == "1");
         let h = HostHeap {
             heap,
             cpu,
@@ -512,8 +515,8 @@ impl HostHeap {
             too_long: std::sync::atomic::AtomicU32::new(u32::MAX),
             strides,
             shifts,
-            buffers: Mutex::default(),
-            changed: Mutex::default(),
+            buffers: Mutex::new(slots::Members::new(count, indexed)),
+            changed: Mutex::new(slots::Changes::new(count, indexed)),
             #[cfg(feature = "diagnostics")]
             null_why: (0..if sampler { 0 } else { slots_end })
                 .map(|_| std::sync::atomic::AtomicU8::new(0))
@@ -1392,7 +1395,7 @@ impl HostHeap {
     /// The title slots that hold buffer views.
     pub(crate) fn buffer_slots(&self) -> Vec<u32> {
         let buffers = self.buffers.lock().unwrap_or_else(|e| e.into_inner());
-        buffers.iter().copied().collect()
+        buffers.snapshot()
     }
 
     /// Up to `most` of the title slots that hold buffer views, from slot
@@ -1400,7 +1403,7 @@ impl HostHeap {
     #[cfg(feature = "diagnostics")]
     pub(crate) fn buffer_slots_from(&self, from: u32, most: usize) -> Vec<u32> {
         let buffers = self.buffers.lock().unwrap_or_else(|e| e.into_inner());
-        buffers.range(from..).take(most).copied().collect()
+        buffers.from(from, most)
     }
 
     /// How many title slots hold buffer views.
@@ -1413,7 +1416,12 @@ impl HostHeap {
     /// last call.
     pub(crate) fn buffer_changes(&self) -> Vec<u32> {
         let mut changed = self.changed.lock().unwrap_or_else(|e| e.into_inner());
-        std::mem::take(&mut *changed).into_iter().collect()
+        let (slots, marks) = changed.take();
+        drop(changed);
+        if crate::feedprobe::enabled() {
+            crate::feedprobe::buffer_pass(marks, slots.len());
+        }
+        slots
     }
 
     /// Whether title slot `index` is among those the next
@@ -1471,12 +1479,7 @@ impl HostHeap {
             return;
         }
         let mut buffers = self.buffers.lock().unwrap_or_else(|e| e.into_inner());
-        let was = if stride.is_some() {
-            buffers.insert(index);
-            true
-        } else {
-            buffers.remove(&index)
-        };
+        let was = buffers.update(index, stride.is_some());
         if let Some(mirror) = &self.mirror {
             mirror.set_buffer(index, stride.is_some());
         }
