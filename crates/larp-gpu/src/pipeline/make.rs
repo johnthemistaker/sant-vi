@@ -37,6 +37,7 @@ use std::time::{Duration, Instant};
 use super::Shader;
 mod resident;
 mod frontier;
+mod prewarm;
 pub(super) mod feedback;
 use super::host::{GraphicsState, HostPipeline};
 
@@ -50,6 +51,7 @@ const TIER_NO_DEPTH_SHADOW: u8 = 2;
 const TIER_NO_DEPTH_OTHER: u8 = 3;
 const TIER_FAMILY:u8=4;
 const TIER_FRONTIER:u8=5;
+const TIER_PREWARM:u8=6;
 
 /// `LARP_PRELOAD_NO_DEPTH` policy for keeping non-async graphics pipelines
 /// resident in RAM during startup to eliminate mid-gameplay draw stalls.
@@ -327,12 +329,18 @@ impl Pending {
             (t!=TIER_DRAWN).then_some(TIER_FAMILY));
     }
 
+    fn mark_prewarm(&self) {
+        let _ = self.preload_tier.fetch_update(Ordering::AcqRel, Ordering::Acquire, |t| {
+            (t != TIER_DRAWN && t != TIER_FAMILY && t != TIER_FRONTIER).then_some(TIER_PREWARM)
+        });
+    }
+
     fn should_preload_keep(&self) -> bool {
         if self.computes() {
             return false;
         }
         let tier = self.preload_tier();
-        if tier==TIER_FAMILY {return false;}
+        if tier==TIER_FAMILY || tier==TIER_PREWARM {return false;}
         (tier != TIER_NONE && preload_allowed_for(tier))
             || (self.asked.load(Ordering::Relaxed) == u64::MAX && extra_retention(self.base.is_some()))
     }
@@ -385,6 +393,14 @@ impl Pending {
         // release_if_unasked serializes with promotion and foreground claim.
         let extra=self.preload_tier()==TIER_FRONTIER;
         if extra && speculative && !frontier::room() && self.release_if_unasked(){
+            notify_done();
+            return;
+        }
+        if self.preload_tier() == TIER_PREWARM
+            && speculative
+            && !prewarm::room()
+            && self.release_if_unasked()
+        {
             notify_done();
             return;
         }
@@ -1314,6 +1330,33 @@ pub(crate) fn shared(p: Pending) -> Arc<Pending> {
     shared.get_or_insert_with(HashMap::new).entry(p.key.clone()).or_insert_with(|| Arc::new(p)).clone()
 }
 
+fn queue_prewarm(p: &Arc<Pending>) -> bool {
+    if p.warmed.load(Ordering::Relaxed)
+        || p.made.get().is_some()
+        || super::skipped_shader(&p.shaders).is_some()
+        || p.shaders.is_empty()
+    {
+        return false;
+    }
+    if !workers() {
+        return false;
+    }
+    let mut queue = QUEUE.lock().unwrap_or_else(|e| e.into_inner());
+    let added = queue.push_prewarm(p);
+    if added {
+        prewarm::set_pending(queue.prewarm.len() as u64);
+        AVAILABLE.notify_one();
+    }
+    added
+}
+
+fn clear_prewarm() -> usize {
+    let mut queue = QUEUE.lock().unwrap_or_else(|e| e.into_inner());
+    let dropped = queue.clear_prewarm();
+    prewarm::set_pending(0);
+    dropped
+}
+
 /// Hands `p` to the workers unless it is queued or made, or one of its
 /// shaders is skipped (`LARP_SKIP_PIPELINES`).
 fn queue(p: &Arc<Pending>) {
@@ -1540,6 +1583,15 @@ pub fn wait_until_all_made() {
     }
     AT_PHASES.store(false, Ordering::Relaxed);
     sync_driver_compiler_priority(false);
+    prewarm::mark_world_active();
+    let prewarm_cancelled = clear_prewarm();
+    if prewarm_cancelled > 0 {
+        tracing::info!(
+            cancelled = prewarm_cancelled,
+            "S02 pre-world warm-blob queue stopped cleanly on world entry"
+        );
+    }
+    AVAILABLE.notify_all();
     super::shed_dxil();
     tracing::info!(
         queued_at_its_start = waiting,
@@ -1715,11 +1767,13 @@ fn wait(p: &Pending, frame: u64) {
 
 /// Where a pipeline stands with the makers.
 const NOT_QUEUED: u8 = 0;
+/// Queued only in the non-blocking pre-world warm-blob lane (`WAITING` untouched).
+const PREWARM_QUEUED: u8 = 1;
 /// Listed, or created by the title, and asked for by nothing yet.
-const QUEUED: u8 = 1;
+const QUEUED: u8 = 2;
 /// A draw or dispatch asks for it now ([`ready`]): ahead of the queued.
-const REQUESTED: u8 = 2;
-const MAKING: u8 = 3;
+const REQUESTED: u8 = 3;
+const MAKING: u8 = 4;
 
 /// How far into the graphics lane [`Queue::pop`] looks for a pipeline
 /// whose new shaders no other worker is compiling: a material's variants
@@ -1739,6 +1793,9 @@ struct Queue {
     preload_other: VecDeque<Arc<Pending>>,
     queued: VecDeque<Arc<Pending>>,
     requested: VecDeque<Arc<Pending>>,
+    /// Non-blocking pre-world warm-blob candidates (`LARP_S02_PREWARM`).
+    /// Never increments `WAITING` and is drained/cleared on world entry.
+    prewarm: VecDeque<Arc<Pending>>,
     /// Every shader a popped pipeline had ([`Pending::stage_keys`]): the
     /// first pipeline with one has the driver compile it.
     started: BTreeSet<usize>,
@@ -1756,6 +1813,7 @@ impl Queue {
             preload_other: VecDeque::new(),
             queued: VecDeque::new(),
             requested: VecDeque::new(),
+            prewarm: VecDeque::new(),
             started: BTreeSet::new(),
             compiling: Vec::new(),
         }
@@ -1766,8 +1824,62 @@ impl Queue {
         self.compiling.retain(|&(w, _)| w != worker);
     }
 
+    fn push_prewarm(&mut self, p: &Arc<Pending>) -> bool {
+        if p.queue_state.load(Ordering::Relaxed) != NOT_QUEUED {
+            return false;
+        }
+        p.queue_state.store(PREWARM_QUEUED, Ordering::Relaxed);
+        self.prewarm.push_back(p.clone());
+        true
+    }
+
+    fn clear_prewarm(&mut self) -> usize {
+        let mut cleared = 0;
+        while let Some(p) = self.prewarm.pop_front() {
+            if p.queue_state
+                .compare_exchange(PREWARM_QUEUED, NOT_QUEUED, Ordering::AcqRel, Ordering::Relaxed)
+                .is_ok()
+            {
+                cleared += 1;
+            }
+        }
+        cleared
+    }
+
+    fn pop_prewarm(&mut self, worker: usize) -> Option<Arc<Pending>> {
+        self.done(worker);
+        while self
+            .prewarm
+            .front()
+            .is_some_and(|p| p.queue_state.load(Ordering::Relaxed) != PREWARM_QUEUED)
+        {
+            self.prewarm.pop_front();
+        }
+        let at = if self.compiling.is_empty() {
+            0
+        } else {
+            self.prewarm
+                .iter()
+                .take(GRAPHICS_SCAN)
+                .position(|p| {
+                    p.queue_state.load(Ordering::Relaxed) == PREWARM_QUEUED
+                        && !p.stage_keys().any(|k| self.compiling.iter().any(|&(_, c)| c == k))
+                })
+                .unwrap_or(0)
+        };
+        let p = self.prewarm.remove(at)?;
+        for key in p.stage_keys() {
+            if self.started.insert(key) {
+                self.compiling.push((worker, key));
+            }
+        }
+        p.queue_state.store(MAKING, Ordering::Relaxed);
+        p.maker.store(worker_id(worker), Ordering::Release);
+        Some(p)
+    }
+
     /// Queues a pipeline, or puts a queued one among those asked for.
-    /// Returns whether it is new to the queue, or `None` if nothing changed.
+    /// Returns whether it is new to `WAITING` (not previously `QUEUED`/`REQUESTED`), or `None` if nothing changed.
     fn push(&mut self, p: &Arc<Pending>, priority: u8) -> Option<bool> {
         let prev = p.queue_state.load(Ordering::Relaxed);
         if prev >= priority {
@@ -1786,7 +1898,7 @@ impl Queue {
                 _ => self.queued.push_back(p.clone()),
             }
         }
-        Some(prev == NOT_QUEUED)
+        Some(prev == NOT_QUEUED || prev == PREWARM_QUEUED)
     }
 
     fn pop_requested(&mut self, worker: usize) -> Option<Arc<Pending>> {
@@ -1937,27 +2049,48 @@ fn leaves(index: usize, steady: usize, holding: bool) -> bool {
     index >= steady && !holding
 }
 
-fn next(worker: usize, steady: usize) -> Option<Arc<Pending>> {
+fn leaves_with_prewarm(index: usize, steady: usize, holding: bool, prewarm_active: bool) -> bool {
+    index >= steady && !holding && !prewarm_active
+}
+
+fn prewarm_window_active() -> bool {
+    prewarm::enabled() && !holding_input() && !prewarm::world_active() && prewarm::has_pending()
+}
+
+fn next(worker: usize, steady: usize) -> Option<(Arc<Pending>, bool)> {
     let mut queue = QUEUE.lock().unwrap_or_else(|e| e.into_inner());
     let cap = in_world_worker_cap();
     let req_cap = in_world_requested_cap();
     loop {
-        if leaves(worker, steady, holding_input()) {
+        let holding = holding_input();
+        let prewarm_ok = prewarm::enabled() && !holding && !prewarm::world_active() && !queue.prewarm.is_empty();
+        if leaves_with_prewarm(worker, steady, holding, prewarm_ok) {
             queue.done(worker);
             return None;
         }
         // MiniXS #501: during gameplay (!bulk_building()), cap background QUEUED
         // workers to `in_world_worker_cap()` (2 on 6C/12T), while letting up to
-        // `req_cap` (4 on 6C/12T) drain on-screen REQUESTED pipelines quickly.
+        // `req_cap` (3-4 on 6C/12T) drain on-screen REQUESTED pipelines quickly.
         let popped = if bulk_building() || worker < cap {
-            queue.pop(worker)
+            queue.pop(worker).map(|p| (p, true))
         } else if worker < req_cap {
-            queue.pop_requested(worker)
+            queue.pop_requested(worker).map(|p| (p, true))
         } else {
             None
         };
-        if let Some(p) = popped {
-            return Some(p);
+        if let Some(item) = popped {
+            return Some(item);
+        }
+        if prewarm_ok && prewarm::room() {
+            if let Some(p) = queue.pop_prewarm(worker) {
+                prewarm::set_pending(queue.prewarm.len() as u64);
+                if queue.prewarm.is_empty() {
+                    AVAILABLE.notify_all();
+                }
+                return Some((p, false));
+            }
+            prewarm::set_pending(0);
+            AVAILABLE.notify_all();
         }
         queue = AVAILABLE.wait(queue).unwrap_or_else(|e| e.into_inner());
     }
@@ -2546,7 +2679,7 @@ fn workers() -> bool {
                     let mut current_bulk = None;
                     sync_worker_priority(bulk_building(), &mut current_bulk);
                     loop {
-                        if leaves(i, steady, holding_input()) {
+                        if leaves_with_prewarm(i, steady, holding_input(), prewarm_window_active()) {
                             QUEUE.lock().unwrap_or_else(|e| e.into_inner()).done(i);
                             WORKERS.fetch_sub(1, Ordering::Relaxed);
                             return;
@@ -2559,7 +2692,7 @@ fn workers() -> bool {
                             wait_for_commit_headroom(i);
                         }
                         let asked = Instant::now();
-                        let Some(p) = next(i, steady) else {
+                        let Some((p, counts_waiting)) = next(i, steady) else {
                             WORKERS.fetch_sub(1, Ordering::Relaxed);
                             return;
                         };
@@ -2574,7 +2707,9 @@ fn workers() -> bool {
                         let ns = |d: Duration| u64::try_from(d.as_nanos()).unwrap_or(u64::MAX);
                         WORKER_NS[0].fetch_add(ns(began - asked), Ordering::Relaxed);
                         WORKER_NS[1].fetch_add(ns(began.elapsed()), Ordering::Relaxed);
-                        finished();
+                        if counts_waiting {
+                            finished();
+                        }
                     }
                 });
             if let Err(e) = spawned {
@@ -2801,6 +2936,54 @@ mod tests {
         p.maker.store(worker_id(0), Ordering::Release);
         drop(Making::new(&p.maker, worker_id(1)));
         assert_eq!(p.maker.load(Ordering::Acquire), worker_id(0));
+    }
+
+    #[test]
+    fn s02_prewarm_queue_accounting_promotion_and_cancellation() {
+        let mut q = Queue::new();
+        let a = Arc::new(Pending::new(Vec::new(), None));
+        let b = Arc::new(Pending::new(Vec::new(), None));
+        a.mark_prewarm();
+        b.mark_prewarm();
+        // Warm-blob-only tier must never request resident retention.
+        assert!(!a.should_preload_keep());
+        assert_eq!(a.preload_tier(), TIER_PREWARM);
+        // Never demote TIER_DRAWN to TIER_PREWARM.
+        let d = Arc::new(Pending::new(Vec::new(), None));
+        d.mark_preload_drawn();
+        d.mark_prewarm();
+        assert_eq!(d.preload_tier(), TIER_DRAWN);
+
+        // Prewarm enqueue sets PREWARM_QUEUED and ignores duplicates.
+        assert!(q.push_prewarm(&a));
+        assert!(!q.push_prewarm(&a));
+        assert!(q.push_prewarm(&b));
+        assert_eq!(a.queue_state.load(Ordering::Relaxed), PREWARM_QUEUED);
+
+        // Promoting a prewarmed entry to REQUESTED counts as new to WAITING (`Some(true)`).
+        assert_eq!(q.push(&a, REQUESTED), Some(true));
+        assert_eq!(a.queue_state.load(Ordering::Relaxed), REQUESTED);
+        // Popping from requested yields `a` and marks MAKING; pop_prewarm skips `a` and yields `b`.
+        let popped_req = q.pop_requested(0).unwrap();
+        assert!(Arc::ptr_eq(&popped_req, &a));
+        assert_eq!(a.queue_state.load(Ordering::Relaxed), MAKING);
+        let popped_pw = q.pop_prewarm(1).unwrap();
+        assert!(Arc::ptr_eq(&popped_pw, &b));
+        assert_eq!(b.queue_state.load(Ordering::Relaxed), MAKING);
+        assert!(q.pop_prewarm(1).is_none());
+
+        // World-entry cancellation clears unstarted prewarm items back to NOT_QUEUED.
+        let c = Arc::new(Pending::new(Vec::new(), None));
+        assert!(q.push_prewarm(&c));
+        assert_eq!(q.clear_prewarm(), 1);
+        assert_eq!(c.queue_state.load(Ordering::Relaxed), NOT_QUEUED);
+        assert_eq!(q.clear_prewarm(), 0);
+
+        // Worker exit rule keeps burst workers alive during active prewarm window only.
+        assert!(!leaves_with_prewarm(4, 2, true, false));
+        assert!(leaves_with_prewarm(4, 2, false, false));
+        assert!(!leaves_with_prewarm(4, 2, false, true));
+        assert!(!leaves_with_prewarm(1, 2, false, false));
     }
 }
 

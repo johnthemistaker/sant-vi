@@ -79,8 +79,9 @@ pub(super) fn dispatch(
     let mut matched = 0;
     let families = feedback::has_families();
     let frontier_cap = frontier::limit();
+    let prewarm_cap = prewarm::limit();
     if frontier_cap>0 {frontier::begin(t);}
-    let learned_keys = (families || frontier_cap > 0 || feedback::refill_enabled()).then(||
+    let learned_keys = (families || frontier_cap > 0 || prewarm_cap > 0 || feedback::refill_enabled()).then(||
         list.iter().map(|row| row.key()).collect::<Vec<_>>());
     let expanded = learned_keys.as_ref().and_then(|keys| {
         feedback::supplement(plan, list, keys, containers, drawn, quads)
@@ -165,6 +166,29 @@ pub(super) fn dispatch(
             1
         }] += 1;
         queue(&p);
+    }
+    if prewarm_cap > 0 && let Some(keys) = &learned_keys {
+        let mut queued_prewarm = 0usize;
+        for i in prewarm::select(list, keys, plan, drawn, quads, containers, prewarm_cap) {
+            let row = &list[i];
+            if !row.shaders.iter().all(|(_, h)| containers.contains_key(h)) {
+                continue;
+            }
+            let shaders: Vec<_> = row
+                .shaders
+                .iter()
+                .map(|(stage, hash)| containers.get_mut(hash).expect("checked").resolve(stage))
+                .collect();
+            if shaders.iter().any(|s| s.cull || crate::draw::BAKE_PIXEL_SHADERS.contains(&s.hash.as_str())) {
+                continue;
+            }
+            let p = shared(Pending::new(shaders, row.graphics()));
+            p.mark_prewarm();
+            if queue_prewarm(&p) {
+                queued_prewarm += 1;
+            }
+        }
+        tracing::info!(prewarm_cap, queued = queued_prewarm, "S02 pre-world warm-blob candidates queued");
     }
     tracing::info!(
         listed = list.len(),
