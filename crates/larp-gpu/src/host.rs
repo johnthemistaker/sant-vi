@@ -4728,8 +4728,9 @@ enum Late {
     /// bytes, and the value of the flight's host queue fence from which the
     /// card has run everything before the write ([`Sent`]'s `writes`).
     Write(usize, crate::queue::Written, usize, u64),
-    /// A fence (its address) signalled behind the flights before it.
-    Signal(usize, u64),
+    /// The caller (including Held::Signal) can drop its last reference
+    /// as soon as we enqueue. Keep our own until publication completes.
+    Signal(crate::fence::FenceRef, u64),
 }
 
 struct Line {
@@ -5857,7 +5858,7 @@ pub(crate) fn late_signal(fence: usize, value: u64) -> bool {
     if line.line.is_empty() && !line.settling {
         return false;
     }
-    line.line.push(Late::Signal(fence, value));
+    line.line.push(Late::Signal(crate::fence::FenceRef::retain(fence as crate::object::This), value));
     LATE_STATS[14].fetch_add(1, Ordering::Relaxed);
     drop(line);
     // A signal alone (behind a settle under way) has no flight to wake
@@ -9385,7 +9386,7 @@ impl Host {
                     landed.push((flight.lists, flight.order));
                 }
                 Late::Write(at, what, bytes, _) => what.write(at as *mut u8, bytes),
-                Late::Signal(fence, value) => crate::fence::set(fence as crate::object::This, value),
+                Late::Signal(fence, value) => publish_late(fence, value),
             }
         }
         if last > 0 {
@@ -17365,4 +17366,29 @@ mod mips_retire_batch_tests {
         assert!(empty.is_empty());
         assert_eq!(empty_bytes, 0);
     }
+}
+
+fn publish_late(fence: crate::fence::FenceRef, value: u64) {
+    crate::fence::set(fence.as_this(), value);
+}
+
+#[test]
+#[ignore = "private process, uses the late flight line"]
+fn s03a_late_owner() {
+    use crate::{fence, object};
+    let mut f = std::ptr::null();
+    assert_eq!(fence::create(std::ptr::null(), 0, 0, &fence::FENCE_IIDS[0], &mut f), object::S_OK);
+    assert!(line().line.is_empty());
+    assert!(!late_signal(f as usize, 1));
+    line().settling = true;
+    assert!(late_signal(f as usize, 2));
+    line().settling = false;
+    assert_eq!(fence::release(f), 1);
+    let Late::Signal(owner, value) = line().line.pop().unwrap() else { panic!() };
+    let observer = fence::FenceRef::retain(owner.as_this());
+    assert_eq!(fence::value(observer.as_this()), 0);
+    publish_late(owner, value);
+    assert_eq!(fence::value(observer.as_this()), 2);
+    assert_eq!(object::add_ref(observer.as_this()), 2);
+    assert_eq!(object::release(observer.as_this()), 1);
 }
