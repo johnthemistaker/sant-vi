@@ -819,7 +819,13 @@ pub(crate) extern "system" fn create_list_x(
         return E_INVALIDARG;
     };
     tracing::debug!(?desc, "command lists: console command list made");
-    new_list(desc.kind, allocator, pipeline, iid, out)
+    let hr = new_list(desc.kind, allocator, pipeline, iid, out);
+    #[cfg(feature = "s03a")]
+    if hr == S_OK && !out.is_null() {
+        // SAFETY: successful hand_out populated the caller's slot.
+        crate::probe::event("s_create_x", 0, [unsafe { *out } as u64, desc.kind as u64, desc.flags as u64, 0, 0, 0]);
+    }
+    hr
 }
 
 /// `pipeline` is the list's initial pipeline (null: none), bound until the

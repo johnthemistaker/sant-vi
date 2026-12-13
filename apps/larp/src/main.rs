@@ -7,6 +7,8 @@ mod agility;
 mod census;
 mod copyback;
 mod heap_events;
+#[cfg(feature = "s03a")]
+mod submission;
 mod hooks;
 mod inspect;
 mod mips;

@@ -143,6 +143,8 @@ struct Fence {
     /// Signalled whenever [`set`] publishes a new fence value so null-event
     /// blocking callers of `SetEventOnCompletion` wake without lost signals.
     changed: Condvar,
+    #[cfg(feature = "s03a")]
+    generation: u64,
 }
 
 fn fence<'a>(this: This) -> &'a Fence {
@@ -165,7 +167,12 @@ pub(crate) extern "system" fn create(
         rewind_seq: AtomicU64::new(0),
         waiters: Mutex::new(Vec::new()),
         changed: Condvar::new(),
+        #[cfg(feature = "s03a")]
+        generation: crate::probe::id(),
     });
+    #[cfg(feature = "s03a")]
+    crate::probe::event("s_fence", 0, [(&*fence as *const Fence) as u64, fence.generation,
+        (&raw const fence.value) as u64, initial, flags as u64, 0]);
     object::hand_out(FENCE, fence, iid, &FENCE_IIDS, out)
 }
 
@@ -247,12 +254,20 @@ pub(super) extern "system" fn release(this: This) -> u32 {
 
 /// Owned COM reference to a [`Fence`], preventing use-after-free when a queue
 /// holds a `Wait` or `Signal` after the title releases its own reference (#3033).
-pub(crate) struct FenceRef(usize);
+pub(crate) struct FenceRef(usize, #[cfg(feature = "s03a")] crate::timeline::Context);
+
+#[cfg(feature = "s03a")]
+pub(crate) fn generation(this: This) -> u64 {
+    fence(this).generation
+}
 
 impl FenceRef {
+    #[cfg(feature = "s03a")]
+    pub(crate) fn origin(&self) -> crate::timeline::Context { self.1 }
+
     pub(crate) fn retain(this: This) -> Self {
         object::add_ref(this);
-        Self(this as usize)
+        Self(this as usize, #[cfg(feature = "s03a")] crate::timeline::context())
     }
 
     pub(crate) fn as_this(&self) -> This {
@@ -272,7 +287,16 @@ impl Drop for FenceRef {
 /// The title's call: the value.
 extern "system" fn completed(this: This) -> u64 {
     let _zone = larp_tracy::zone_fine!("fence: completed value");
-    fence(this).value.load(Ordering::Acquire)
+    let result = fence(this).value.load(Ordering::Acquire);
+    #[cfg(feature = "s03a")]
+    {
+        thread_local! { static SEEN: std::cell::Cell<(u64, u64)> = const { std::cell::Cell::new((0,0)) }; }
+        let key = (generation(this), result);
+        if SEEN.replace(key) != key {
+            crate::probe::event("s_poll", 0, [key.0, result, this as u64, 0, 0, 0]);
+        }
+    }
+    result
 }
 /// The value, for the layer's own looks.
 pub(crate) fn value(this: This) -> u64 {
@@ -318,6 +342,8 @@ impl Fence {
 
 extern "system" fn set_event_on_completion(this: This, value: u64, event: *mut c_void) -> HRESULT {
     let _zone = larp_tracy::zone!("fence: SetEventOnCompletion");
+    #[cfg(feature = "s03a")]
+    let _consumer = crate::probe::work(if event.is_null() { "s_block" } else { "s_register" }, generation(this), value);
     let fence = fence(this);
     if event.is_null() {
         return fence.wait_null_event_with(value, || {
@@ -396,7 +422,12 @@ pub(crate) fn set(this: This, value: u64) {
         // Publish `value` and select reached waiters under the same lock so a
         // concurrent D3D12 fence rewind can never let an older signal wake a
         // waiter registered after the rewind.
+        #[cfg(feature = "s03a")]
+        let _at = crate::probe::now();
         fence.value.store(value, Ordering::Release);
+        #[cfg(feature = "s03a")]
+        crate::probe::event("s_publish", _at, [this as u64, fence.generation, value, prev,
+            (&raw const fence.value) as u64, 0]);
         wake_address((&raw const fence.value).cast());
         {
             let list = waiters.as_mut().unwrap();

@@ -2012,6 +2012,11 @@ fn outside(from: usize, to: usize, skip: &[(usize, usize)]) -> OutsidePieces {
 /// its copy queued in one section of the lock, so a later copy of the same
 /// bytes holds later bytes.
 pub fn written(address: usize, len: usize, event: Event) {
+    #[cfg(feature = "s03a")]
+    let _announcement = match event {
+        Event::TransientKick | Event::TransientRelease | Event::TransientRetired => Some(crate::probe::work("s_bytes", len as u64, address as u64)),
+        _ => None,
+    };
     if len == 0 || !on() {
         return;
     }

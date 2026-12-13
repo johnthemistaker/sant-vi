@@ -246,6 +246,8 @@ pub(crate) fn submission(
 pub(crate) fn flush() {
     let Some(Some(tx)) = WRITER.get() else { return };
     let (done, wait) = mpsc::channel();
+    #[cfg(feature = "s03a")]
+    event("s_end", 0, [DROPPED.load(Relaxed), 0, 0, 0, 0, 0]);
     // Only shutdown may wait. A full producer queue must not lose the flush.
     let mut msg = Message::Flush(done);
     let start = Instant::now();

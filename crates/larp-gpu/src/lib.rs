@@ -223,3 +223,5 @@ fn enabled_by_default(name: &str) -> bool {
 }
 
 pub(crate) mod timeline;
+#[cfg(feature = "s03a")]
+pub mod probe;

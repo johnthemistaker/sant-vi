@@ -5859,6 +5859,8 @@ pub(crate) fn late_signal(fence: usize, value: u64) -> bool {
         return false;
     }
     line.line.push(Late::Signal(crate::fence::FenceRef::retain(fence as crate::object::This), value));
+    #[cfg(feature = "s03a")]
+    crate::probe::event("s_late", 0, [line.line.len() as u64, line.settling as u64, 0, 0, 0, 0]);
     LATE_STATS[14].fetch_add(1, Ordering::Relaxed);
     drop(line);
     // A signal alone (behind a settle under way) has no flight to wake
@@ -9374,6 +9376,8 @@ impl Host {
             match item {
                 Late::Run(mut flight) => {
                     last = flight.number;
+                    #[cfg(feature = "s03a")]
+                    crate::probe::event("s_landed", 0, [flight.number, flight.queue as u64, flight.fence, 0, 0, 0]);
                     for (run, &i) in flight.order.iter().enumerate() {
                         crate::cardzones::layers_landed(&mut flight.layers, run, flight.sent_at);
                         read_backs(flight.lists[i].host());
@@ -9616,7 +9620,10 @@ impl Host {
         // SAFETY: plain queries of our queue.
         unsafe {
             self.queues[queue].GetClockCalibration(&mut card, &mut ours).ok()?;
-            Some((card, self.queues[queue].GetTimestampFrequency().ok()?))
+            let hz = self.queues[queue].GetTimestampFrequency().ok()?;
+            #[cfg(feature = "s03a")]
+            crate::probe::clock(queue, card, ours, hz);
+            Some((card, hz))
         }
     }
 
@@ -17369,6 +17376,8 @@ mod mips_retire_batch_tests {
 }
 
 fn publish_late(fence: crate::fence::FenceRef, value: u64) {
+    #[cfg(feature = "s03a")]
+    let _call = crate::timeline::install(fence.origin());
     crate::fence::set(fence.as_this(), value);
 }
 

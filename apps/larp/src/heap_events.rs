@@ -666,11 +666,15 @@ unsafe fn kept_at_enqueue(t: &HeapEvents, image: usize, keeping: Keeping) -> Hel
 /// pages are final, and the pages its context retired and still holds
 /// ([`enqueue_pages`]); then the function.
 extern "system" fn enqueueing_lists(batch: usize, b: usize, c: usize) -> u64 {
+    #[cfg(feature = "s03a")]
+    let _work = larp_gpu::probe::work("s_enqueue", batch as u64, 0);
     // SAFETY: the function as it was.
     let original: extern "system" fn(usize, usize, usize) -> u64 = unsafe { original(ENQUEUE_LISTS) };
     if !heapfeed::on() {
         return original(batch, b, c);
     }
+    #[cfg(feature = "s03a")]
+    let _pages = larp_gpu::probe::work("s_pages", batch as u64, 0);
     if let Some((t, image)) = TABLE.get() {
         // SAFETY: the context of the keep-enqueue this call is nested in,
         // on this thread.
@@ -678,21 +682,29 @@ extern "system" fn enqueueing_lists(batch: usize, b: usize, c: usize) -> u64 {
         // SAFETY: the batch the title passed, alive for this call.
         unsafe { enqueue_pages(t, *image, batch, held) };
     }
+    #[cfg(feature = "s03a")]
+    drop(_pages);
     original(batch, b, c)
 }
 
 /// In place of `frame_gpuqueue_enqueue_batch(queue, batch, ...)`: the
 /// batch's freed pages are final; then the function.
 extern "system" fn enqueueing_batch(queue: usize, batch: usize, c: usize) -> u64 {
+    #[cfg(feature = "s03a")]
+    let _work = larp_gpu::probe::work("s_batch", batch as u64, 0);
     // SAFETY: the function as it was.
     let original: extern "system" fn(usize, usize, usize) -> u64 = unsafe { original(ENQUEUE_BATCH) };
     if !heapfeed::on() {
         return original(queue, batch, c);
     }
+    #[cfg(feature = "s03a")]
+    let _pages = larp_gpu::probe::work("s_pages", batch as u64, 0);
     if let Some((t, image)) = TABLE.get() {
         // SAFETY: the batch the title passed, alive for this call.
         unsafe { release_freed(t, *image, batch) };
     }
+    #[cfg(feature = "s03a")]
+    drop(_pages);
     original(queue, batch, c)
 }
 
@@ -701,6 +713,8 @@ extern "system" fn enqueueing_batch(queue: usize, batch: usize, c: usize) -> u64
 /// nothing goes up (no list reads them), and their marks are forgotten so
 /// that none outlives the release. Then the function.
 extern "system" fn discarding(queue: usize, batch: usize) -> u64 {
+    #[cfg(feature = "s03a")]
+    let _work = larp_gpu::probe::work("s_discard", batch as u64, 0);
     // SAFETY: the function as it was.
     let original: extern "system" fn(usize, usize) -> u64 = unsafe { original(DISCARD_BATCH) };
     if !heapfeed::on() {
@@ -723,6 +737,8 @@ extern "system" fn discarding(queue: usize, batch: usize) -> u64 {
 /// this thread for the nested `frame_gpuqueue_enqueue_lists`, which
 /// reports the kept page after the close and the trim; then the function.
 extern "system" fn kicking(cmdbuf: usize, token: usize, ctx: usize) -> u64 {
+    #[cfg(feature = "s03a")]
+    let _work = larp_gpu::probe::work("s_kick", cmdbuf as u64, 0);
     // SAFETY: the function as it was.
     let original: extern "system" fn(usize, usize, usize) -> u64 = unsafe { original(KICK) };
     if !heapfeed::on() {
@@ -737,6 +753,8 @@ extern "system" fn kicking(cmdbuf: usize, token: usize, ctx: usize) -> u64 {
 /// In place of `gctx_end_phase_submit(ctx)`: when the context's flag says
 /// it enqueues, as [`kicking`] for its page state; then the function.
 extern "system" fn phase_submitting(ctx: usize) -> u64 {
+    #[cfg(feature = "s03a")]
+    let _work = larp_gpu::probe::work("s_phase_submit", ctx as u64, 0);
     // SAFETY: the function as it was.
     let original: extern "system" fn(usize) -> u64 = unsafe { original(END_PHASE_SUBMIT) };
     if !heapfeed::on() {
@@ -760,6 +778,8 @@ extern "system" fn phase_submitting(ctx: usize) -> u64 {
 /// cursor fell beyond the trim meanwhile on the same page, those bytes too,
 /// counted, with the mark lowered to the cursor.
 extern "system" fn kicking_async(cmdbuf: usize, token: usize, cctx: usize) -> u64 {
+    #[cfg(feature = "s03a")]
+    let _work = larp_gpu::probe::work("s_async", cmdbuf as u64, 0);
     // SAFETY: the function as it was.
     let original: extern "system" fn(usize, usize, usize) -> u64 = unsafe { original(KICK_ASYNC) };
     if !heapfeed::on() {
@@ -1460,6 +1480,8 @@ unsafe fn without_unheld(vis: usize, original: extern "system" fn(usize) -> u64)
 /// of the view's CPU-path entities, each list whole (as many entries as the
 /// item's draw record says; the function fills a part).
 extern "system" fn view_finished(vis: usize) -> u64 {
+    #[cfg(feature = "s03a")]
+    let _work = larp_gpu::probe::work("s_job", vis as u64, 0);
     // SAFETY: the function as it was.
     let original: extern "system" fn(usize) -> u64 = unsafe { original(VIEW_FINISH) };
     // SAFETY: the view the title passed, at the entry of its finish job.

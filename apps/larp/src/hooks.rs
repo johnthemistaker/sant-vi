@@ -93,6 +93,8 @@ extern "system" fn fence_wait_detour(obj: *const c_void, expected: u64, desc: *c
     // SAFETY: the fence owns this aligned qword throughout the call.
     let value = unsafe { &*(addr as *const AtomicU64) };
     let mut observed = value.load(Ordering::Acquire);
+    #[cfg(feature = "s03a")]
+    let _consumer = larp_gpu::probe::work("s_addr", addr, expected);
     if observed == u64::MAX {
         return fallback();
     }
@@ -100,6 +102,8 @@ extern "system" fn fence_wait_detour(obj: *const c_void, expected: u64, desc: *c
         FAST_HITS.fetch_add(1, Ordering::Relaxed);
         return;
     }
+    #[cfg(feature = "s03a")]
+    let _blocked = larp_gpu::probe::work("s_unmet", addr, expected);
     for _ in 0..64 {
         std::hint::spin_loop();
         observed = value.load(Ordering::Acquire);
@@ -113,9 +117,13 @@ extern "system" fn fence_wait_detour(obj: *const c_void, expected: u64, desc: *c
     }
     loop {
         // SAFETY: `addr` is an aligned live fence qword and `observed` is a local u64.
+        #[cfg(feature = "s03a")]
+        let _park = larp_gpu::probe::work("s_park", addr, expected);
         let woken = unsafe {
             larp_hle::wait_on_address(addr as *const c_void, (&raw const observed).cast(), 8, FENCE_WAIT_TIMEOUT_MS)
         };
+        #[cfg(feature = "s03a")]
+        drop(_park);
         observed = value.load(Ordering::Acquire);
         if observed == u64::MAX {
             return fallback();
@@ -921,6 +929,8 @@ extern "system" fn phase_invoke(phase: usize) -> u64 {
     // SAFETY: the title's record of the phase, which it is about to read.
     let id = unsafe { ((phase + PHASE_ID.load(Ordering::Relaxed)) as *const u32).read_unaligned() };
     let names = PHASE_NAMES.get().and_then(|names| names.get(id as usize)).copied();
+    #[cfg(feature = "s03a")]
+    let _phase = larp_gpu::probe::work("s_phase", id as u64, phase as u64);
     let _zone = larp_tracy::Zone::named(names.map_or("title records a phase", |n| n.1));
     let before = larp_hle::cardzones::title_records(names.map(|n| n.0));
     let result = original(phase);
@@ -933,7 +943,11 @@ extern "system" fn phase_invoke(phase: usize) -> u64 {
 /// so the zones of the card's time are grouped by the phase whose work
 /// they are. Call before the title runs.
 pub fn render_phases(blake3_hex: &str, base: usize) {
-    if !larp_tracy::ON {
+    #[cfg(feature = "s03a")]
+    let observe = larp_gpu::probe::on();
+    #[cfg(not(feature = "s03a"))]
+    let observe = false;
+    if !larp_tracy::ON && !observe {
         return;
     }
     const WITHOUT: &str = "the zones of the card's time are not grouped by the title's phases";

@@ -180,6 +180,10 @@ fn release_refs(refs: Vec<usize>) {
 #[derive(Default)]
 pub(super) struct Front {
     recording: Option<Arc<Recording>>,
+    #[cfg(feature = "s03a")]
+    creation: u64,
+    #[cfg(feature = "s03a")]
+    finishing: bool,
     words: Vec<u64>,
     /// COM objects (`Pipeline`, `Resource`, `Heap`, `Signature`, ...) referenced
     /// by `words` that have been `AddRef`d on the title thread and will move
@@ -254,6 +258,12 @@ impl Front {
     pub(super) fn begin(&mut self, kind: u32, pipeline: This) {
         self.leave();
         let recording = Arc::new(Recording::new(kind));
+        #[cfg(feature = "s03a")]
+        {
+            if self.creation == 0 { self.creation = crate::probe::id(); }
+            self.finishing = false;
+            crate::probe::event("s_begin", 0, [recording.generation, self.creation, kind as u64, crate::probe::parent(), 0, 0]);
+        }
         self.recording = Some(recording);
         static PINS: OnceLock<bool> = OnceLock::new();
         self.pin_cache = *PINS.get_or_init(||
@@ -313,6 +323,11 @@ impl Front {
         let schedule = {
             let mut inner = held(&recording.inner);
             inner.chunks.push_back(words);
+            #[cfg(feature = "s03a")]
+            if self.finishing {
+                crate::probe::event("s_front", 0, [recording.generation, crate::probe::parent(), recording.handed.load(Acquire),
+                    inner.scheduled as u64, inner.chunks.len() as u64, self.creation]);
+            }
             if !refs.is_empty() {
                 if self.pin_cache && inner.refs.is_empty() {
                     std::mem::swap(&mut inner.refs, &mut refs);
@@ -340,7 +355,13 @@ impl Front {
             recording.clone().run_guarded();
             return;
         }
+        #[cfg(feature = "s03a")]
+        let ready_at = if self.finishing { crate::probe::now() } else { 0 };
         held(&READY).push_back(recording.clone());
+        #[cfg(feature = "s03a")]
+        if self.finishing {
+            crate::probe::event("s_ready", ready_at, [recording.generation, 0, 0, 0, 0, 0]);
+        }
         WORK.notify_one();
     }
 
@@ -348,6 +369,8 @@ impl Front {
         if self.closed {
             return;
         }
+        #[cfg(feature = "s03a")]
+        { self.finishing = true; }
         self.put(CLOSE, &[]);
         self.closed = true;
         self.hand_over();
@@ -483,6 +506,8 @@ pub(crate) struct Recording {
     abandoned: AtomicBool,
     /// Chunks handed over, and translated.
     handed: AtomicU64,
+    #[cfg(feature = "s03a")]
+    generation: u64,
     translated: AtomicU64,
 }
 
@@ -513,6 +538,8 @@ impl Recording {
             moved: Condvar::new(),
             abandoned: AtomicBool::new(false),
             handed: AtomicU64::new(0),
+            #[cfg(feature = "s03a")]
+            generation: crate::probe::id(),
             translated: AtomicU64::new(0),
         }
     }
@@ -581,6 +608,8 @@ impl Recording {
     /// completion with popping the next chunk under a single `self.inner` lock.
     fn run(self: &Arc<Self>) {
         let mut prev: Option<(Vec<u64>, bool)> = None;
+        #[cfg(feature = "s03a")]
+        crate::probe::event("s_service", 0, [self.generation, self.translated.load(Acquire), 0, 0, 0, 0]);
         let mut back: This = std::ptr::null();
         loop {
             let (chunk, wake_done) = {
@@ -600,6 +629,8 @@ impl Recording {
                             Vec::new()
                         };
                         self.done.store(true, Release);
+                        #[cfg(feature = "s03a")]
+                        crate::probe::event("s_done", 0, [self.generation, back as u64, 0, 0, 0, 0]);
                         drop(inner);
                         give_back(kept);
                         if !refs.is_empty() {
@@ -651,8 +682,12 @@ impl Recording {
             }
             // (A global table is read under [`reading`], at each draw.)
             let at=crate::timeline::now();
+            #[cfg(feature = "s03a")]
+            let stamp = (self.generation, self.translated.load(Acquire) + 1);
+            #[cfg(not(feature = "s03a"))]
+            let stamp = (0, 0);
             let (_calls, closed) = translate(back, &chunk, &self.abandoned);
-            if at!=0 {crate::timeline::event("thin_chunk",at,[back as u64,chunk.len() as u64,_calls,u64::from(closed),0,0]);}
+            if at!=0 {crate::timeline::event("thin_chunk",at,[back as u64,chunk.len() as u64,_calls,u64::from(closed),stamp.0,stamp.1]);}
             prev = Some((chunk, closed));
         }
     }
@@ -798,6 +833,8 @@ pub(crate) fn for_external(this: This) -> This {
     let Some(recording) = front.recording.clone() else {
         return std::ptr::null();
     };
+    #[cfg(feature = "s03a")]
+    let _external = crate::probe::work("s_external", recording.generation, this as u64);
     recording.wait(false);
     recording.back()
 }
@@ -835,6 +872,11 @@ pub(crate) fn submitted(lists: &[This]) -> Vec<This> {
             continue;
         }
         let front = front(l);
+        #[cfg(feature = "s03a")]
+        if let Some(rec) = &front.recording {
+            crate::probe::event("s_member", 0, [rec.generation, slots.len() as u64, l as u64,
+                front.creation, front.closed as u64, rec.done() as u64]);
+        }
         front.close();
         front.submitted = true;
         if let Some(recording) = front.recording.clone() {
@@ -1198,6 +1240,8 @@ fn record(handle: u64) -> [u64; RECORD] {
 // The methods that write their calls down.
 
 extern "system" fn list_close(this: This) -> HRESULT {
+    #[cfg(feature = "s03a")]
+    let _close = crate::probe::work("s_close", this as u64, front(this).recording.as_ref().map_or(0, |r| r.generation));
     front(this).close();
     S_OK
 }
@@ -1211,6 +1255,8 @@ extern "system" fn list_reset(this: This, allocator: This, pipeline: This) -> HR
     S_OK
 }
 extern "system" fn list_reset_x(this: This, allocator: This, pipeline: This, _flags: u32) -> HRESULT {
+    #[cfg(feature = "s03a")]
+    crate::probe::event("s_reset_x", 0, [this as u64, _flags as u64, 0, 0, 0, 0]);
     list_reset(this, allocator, pipeline)
 }
 

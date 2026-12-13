@@ -38,6 +38,8 @@ struct Queue {
     /// What the queue was given after a wait for a fence that had not been
     /// reached, in order; it runs when the fence gets there.
     held: std::sync::Mutex<VecDeque<Held>>,
+    #[cfg(feature = "s03a")]
+    generation: u64,
 }
 const _: () = assert!(std::mem::offset_of!(Queue, kind) == 0x10);
 
@@ -503,7 +505,11 @@ fn drain_held(all: bool) {
                     Some(_) => None,
                 };
                 match held.pop_front().expect("the queue holds the entry just checked") {
-                    Held::Wait(..) => {}
+                    Held::Wait(_f, _v) => {
+                        #[cfg(feature = "s03a")]
+                        crate::probe::event("s_qpass", 0, [q as u64, crate::fence::generation(_f.as_this()), _v,
+                            crate::fence::value(_f.as_this()), all as u64, _f.origin().call]);
+                    }
                     Held::Value(wait) => {
                         // The part behind the wait goes behind the write
                         // that meets it, on whichever host queue.
@@ -598,6 +604,8 @@ fn drain_held(all: bool) {
                     Held::Signal(fence, value) => {
                         #[cfg(test)]
                         progress::observe(q, value);
+                        #[cfg(feature = "s03a")]
+                        let _call = crate::timeline::install(fence.origin());
                         if !crate::host::late_signal(fence.addr(), value) {
                             crate::fence::set(fence.as_this(), value);
                         }
@@ -706,6 +714,8 @@ pub(crate) extern "system" fn create(
         kind: desc.kind,
         desc,
         held: Default::default(),
+        #[cfg(feature = "s03a")]
+        generation: crate::probe::id(),
     });
     object::hand_out(QUEUE, queue, iid, &QUEUE_IIDS, out)
 }
@@ -783,6 +793,8 @@ extern "system" fn execute(this: This, count: u32, lists: *const This) {
         return;
     }
     let _sant_call = crate::timeline::call("execute",this as u64,u64::from(count));
+    #[cfg(feature = "s03a")]
+    crate::probe::execute(this as u64, if this.is_null() { 0 } else { queue(this).generation });
     let _timed = crate::framewaits::call(crate::framewaits::Call::Execute);
     if let Some(host) = crate::host::host() {
         // SAFETY: the title passes `count` lists.
@@ -867,6 +879,8 @@ const _: () = assert!(std::mem::size_of::<Plane>() == 72);
 /// Submission tagged with the frame it belongs to `(count, lists, frame
 /// token, flags)`; frames are paced elsewhere, so it runs as a plain one.
 extern "system" fn execute_x(this: This, count: u32, lists: *const This, _token: u64, _flags: u32) {
+    #[cfg(feature = "s03a")]
+    if !lists.is_null() { crate::probe::variant(_token, _flags); }
     execute(this, count, lists);
 }
 /// Signal with sync settings for the top and bottom of the pipe; our
@@ -890,10 +904,19 @@ extern "system" fn signal(this: This, fence: This, value: u64) -> HRESULT {
     let _zones = crate::submitzones::enter(crate::submitzones::Place::Signal);
     let _timed = crate::framewaits::call(crate::framewaits::Call::Signal);
     crate::framewaits::signalled(fence as usize, value);
+    #[cfg(feature = "s03a")]
+    crate::probe::event("s_signal", 0, [this as u64, if this.is_null() { 0 } else { queue(this).generation },
+        crate::fence::generation(fence), crate::probe::item(), 0, 0]);
     if !this.is_null() && crate::submitahead::busy() {
         let (queue, fence) = (this as usize, crate::fence::FenceRef::retain(fence));
+        #[cfg(feature = "s03a")]
+        crate::probe::event("s_ahead", 0, [0; 6]);
         crate::submitahead::push_call(move || {
+            #[cfg(feature = "s03a")]
+            let _call = crate::timeline::install(fence.origin());
             let _ = signal_now(queue as This, fence.as_this(), value);
+            #[cfg(feature = "s03a")]
+            crate::probe::event("s_ahead_done", 0, [0; 6]);
         });
         return S_OK;
     }
@@ -903,6 +926,8 @@ extern "system" fn signal(this: This, fence: This, value: u64) -> HRESULT {
 fn signal_now(this: This, fence: This, value: u64) -> HRESULT {
     // A queue that waits signals after what it holds.
     if hold(this, || Held::Signal(crate::fence::FenceRef::retain(fence), value)) {
+        #[cfg(feature = "s03a")]
+        crate::probe::event("s_held", 0, [0; 6]);
         return S_OK;
     }
     // Behind the submissions sent to the card and not waited for: the
@@ -911,6 +936,8 @@ fn signal_now(this: This, fence: This, value: u64) -> HRESULT {
         return S_OK;
     }
     let _ = this;
+    #[cfg(feature = "s03a")]
+    crate::probe::event("s_immediate", 0, [0; 6]);
     crate::fence::signal(fence, value)
 }
 /// From here on the queue runs nothing it is given until `fence` reaches
@@ -929,7 +956,11 @@ extern "system" fn wait(this: This, fence: This, value: u64) -> HRESULT {
     let _timed = crate::framewaits::call(crate::framewaits::Call::Wait);
     if !this.is_null() && crate::submitahead::busy() {
         let (queue, fence) = (this as usize, crate::fence::FenceRef::retain(fence));
-        crate::submitahead::push_call(move || wait_now(queue as This, fence.as_this(), value));
+        crate::submitahead::push_call(move || {
+            #[cfg(feature = "s03a")]
+            let _call = crate::timeline::install(fence.origin());
+            wait_now(queue as This, fence.as_this(), value);
+        });
         return S_OK;
     }
     wait_now(this, fence, value);
@@ -939,6 +970,8 @@ extern "system" fn wait(this: This, fence: This, value: u64) -> HRESULT {
 fn wait_now(this: This, fence: This, value: u64) {
     if !this.is_null() {
         let now = crate::fence::value(fence);
+        #[cfg(feature = "s03a")]
+        crate::probe::event("s_qwait", 0, [this as u64, crate::fence::generation(fence), value, now, queue(this).generation, 0]);
         // Whether the title uses this at all (the first calls).
         {
             static CALLS: AtomicU64 = AtomicU64::new(0);
