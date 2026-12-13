@@ -152,9 +152,9 @@ pub(crate) unsafe fn execute(queue: &ID3D12CommandQueue, lists: &[Option<ID3D12C
     #[cfg(feature = "s03a")]
     let _at = crate::probe::now();
     gate(queue);
-    // SAFETY: the caller meets ExecuteCommandLists' requirements.
     #[cfg(feature = "s03a")]
     let _sent = crate::probe::now();
+    // SAFETY: the caller meets ExecuteCommandLists' requirements.
     unsafe { queue.ExecuteCommandLists(lists) };
     #[cfg(feature = "s03a")]
     crate::probe::event("s_native", _sent, [queue.as_raw() as u64, lists.len() as u64, _at, 0, 0, 0]);

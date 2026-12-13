@@ -325,7 +325,9 @@ impl Front {
             inner.chunks.push_back(words);
             #[cfg(feature = "s03a")]
             if self.finishing {
-                crate::probe::event("s_front", 0, [recording.generation, crate::probe::parent(), recording.handed.load(Acquire),
+                let index = recording.handed.load(Acquire);
+                recording.final_chunk.store(index, Release);
+                crate::probe::event("s_front", 0, [recording.generation, crate::probe::parent(), index,
                     inner.scheduled as u64, inner.chunks.len() as u64, self.creation]);
             }
             if !refs.is_empty() {
@@ -508,6 +510,8 @@ pub(crate) struct Recording {
     handed: AtomicU64,
     #[cfg(feature = "s03a")]
     generation: u64,
+    #[cfg(feature = "s03a")]
+    final_chunk: AtomicU64,
     translated: AtomicU64,
 }
 
@@ -540,6 +544,8 @@ impl Recording {
             handed: AtomicU64::new(0),
             #[cfg(feature = "s03a")]
             generation: crate::probe::id(),
+            #[cfg(feature = "s03a")]
+            final_chunk: AtomicU64::new(0),
             translated: AtomicU64::new(0),
         }
     }
@@ -609,7 +615,9 @@ impl Recording {
     fn run(self: &Arc<Self>) {
         let mut prev: Option<(Vec<u64>, bool)> = None;
         #[cfg(feature = "s03a")]
-        crate::probe::event("s_service", 0, [self.generation, self.translated.load(Acquire), 0, 0, 0, 0]);
+        if self.final_chunk.load(Acquire) != 0 {
+            crate::probe::event("s_service", 0, [self.generation, self.translated.load(Acquire), 0, 0, 0, 0]);
+        }
         let mut back: This = std::ptr::null();
         loop {
             let (chunk, wake_done) = {

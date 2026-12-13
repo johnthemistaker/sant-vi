@@ -121,6 +121,7 @@ fn s03a_writer() {
             std::thread::sleep(std::time::Duration::from_millis(3));
         }
     }
+    event("s_end", 0, [0; 6]);
     timeline::flush();
     samples.sort_unstable();
     println!(
