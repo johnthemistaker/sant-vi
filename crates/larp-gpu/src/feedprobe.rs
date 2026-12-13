@@ -113,7 +113,9 @@ fn split(s: Sample, gap: u64) -> [u64; 5] {
         overlap(b.enter, ready, lo, hi),
         overlap(ready, b.drained, lo, hi),
         overlap(b.drained, hi, lo, hi),
-        gap.min(s.after - s.before),
+        // The conservative interval also loses any prefix before the
+        // probe clock existed. Preserve that uncertainty in the total.
+        gap - hi.saturating_sub(lo),
     ]
 }
 // List identity and submission linkage are different dimensions. Keep both
@@ -362,8 +364,9 @@ mod tests {
         };
         assert_eq!(split(s, 80), [17, 20, 10, 30, 3]);
         assert_eq!(split(s, 2), [0, 0, 0, 0, 2]);
+        assert_eq!(split(s, 500), [100, 20, 10, 30, 340]);
         for last in [0, 100, 119, 130] {
-            for dt in 0..=120 {
+            for dt in 0..=500 {
                 let x = split(
                     Sample {
                         batch: Batch { last, ..b },
