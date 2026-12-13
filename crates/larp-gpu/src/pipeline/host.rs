@@ -8,6 +8,7 @@
 use std::borrow::Cow;
 use std::collections::HashMap;
 use std::ffi::{CStr, CString};
+use std::sync::atomic::{AtomicU8, Ordering::Relaxed};
 use std::sync::{Arc, OnceLock, RwLock};
 
 use larp_shader::emit::{ROOT_CBV_SPACE, SAMPLER_SPACE, USER_DATA_SPACE};
@@ -728,6 +729,63 @@ impl Stage {
     }
 }
 
+/// Allocated once per host PSO only when `LARP_PSO_BIND_TRACE_US > 0`.
+/// First use is scoped to `State::bind` (Vodka 0.7.0).
+pub(crate) struct BindTrace {
+    pub(crate) blob: String,
+    pub(crate) threshold_us: u64,
+    first: AtomicU8,
+}
+
+fn parse_bind_trace_us(raw: Option<&str>) -> u64 {
+    raw.and_then(|s| s.trim().parse().ok()).unwrap_or(0)
+}
+
+impl BindTrace {
+    fn new(blob: String) -> Option<Box<Self>> {
+        static US: OnceLock<u64> = OnceLock::new();
+        let us = *US.get_or_init(|| parse_bind_trace_us(std::env::var("LARP_PSO_BIND_TRACE_US").ok().as_deref()));
+        Self::with_threshold(blob, us)
+    }
+
+    fn with_threshold(blob: String, threshold_us: u64) -> Option<Box<Self>> {
+        (threshold_us != 0).then(|| {
+            Box::new(Self {
+                blob,
+                threshold_us,
+                first: AtomicU8::new(0),
+            })
+        })
+    }
+
+    /// Only the first caller marks completion so an overlapping shorter bind
+    /// cannot misclassify concurrent callers as repeats.
+    pub(crate) fn measure(&self, set_pipeline: impl FnOnce()) -> (&'static str, u64) {
+        const UNSEEN: u8 = 0;
+        const BINDING: u8 = 1;
+        const DONE: u8 = 2;
+        let previous = if self.first.load(Relaxed) == DONE {
+            DONE
+        } else {
+            self.first
+                .compare_exchange(UNSEEN, BINDING, Relaxed, Relaxed)
+                .unwrap_or_else(|state| state)
+        };
+        let start = std::time::Instant::now();
+        set_pipeline();
+        let elapsed_us = start.elapsed().as_micros() as u64;
+        let class = match previous {
+            UNSEEN => {
+                self.first.store(DONE, Relaxed);
+                "first"
+            }
+            BINDING => "concurrent_first",
+            _ => "repeat",
+        };
+        (class, elapsed_us)
+    }
+}
+
 pub(crate) struct HostPipeline {
     /// A compute pipeline (else graphics).
     pub(crate) compute: bool,
@@ -767,6 +825,8 @@ pub(crate) struct HostPipeline {
     pub(crate) card_name: std::sync::OnceLock<&'static str>,
     /// Precomputed `(root_param, dword_index)` for `USER_GROUP_BASE` on compute pipelines.
     pub(crate) group_base: Option<(u32, u32)>,
+    /// Opt-in first-bind timing state (`LARP_PSO_BIND_TRACE_US`), `None` by default.
+    pub(crate) bind_trace: Option<Box<BindTrace>>,
 }
 
 /// Logs a pipeline that gets no host pipeline, once per reason.
@@ -1183,6 +1243,7 @@ impl HostPipeline {
                 quad_stage: false,
                 card_name: std::sync::OnceLock::new(),
                 group_base,
+                bind_trace: BindTrace::new(name),
             });
         }
         let Some(g) = g else {
@@ -1217,10 +1278,13 @@ impl HostPipeline {
             let original = dxils[0].as_deref()?;
             let replaced = translation(ms, false, fallback)?.replaced;
             let pixel = code(1);
+            let mut effective_name = String::new();
             let made = super::mesh_variant::create(
                 &ms.hash, &ms.container, original, replaced, &root_blob,
                 code_bytes(&pixel), &state,
                 |bytes, name| {
+                    effective_name.clear();
+                    effective_name.push_str(name);
                     let bytecode = D3D12_SHADER_BYTECODE {
                         pShaderBytecode: bytes.as_ptr().cast(),
                         BytecodeLength: bytes.len(),
@@ -1271,6 +1335,7 @@ impl HostPipeline {
                 quad_stage: quad_stage.is_some(),
                 card_name: std::sync::OnceLock::new(),
                 group_base: None,
+                bind_trace: BindTrace::new(effective_name),
             });
         }
 
@@ -1364,7 +1429,8 @@ impl HostPipeline {
         // Before the host compiles it: a crash in the driver's compiler
         // leaves this line without the "made" line after it.
         tracing::trace!(?shaders, "host pipeline: creating");
-        let mut made = make(&desc, &name(rect_gs.as_ref()));
+        let mut final_name = name(rect_gs.as_ref());
+        let mut made = make(&desc, &final_name);
         if made.is_err() && super::blobs::passed_over() {
             // Its blob is on disk: not made now (`super::blobs::unless_on_disk`).
             return None;
@@ -1375,7 +1441,8 @@ impl HostPipeline {
             host.log_messages();
             desc.GS = D3D12_SHADER_BYTECODE::default();
             rect_gs = None;
-            made = make(&desc, &name(None));
+            final_name = name(None);
+            made = make(&desc, &final_name);
         }
         let pso = match made {
             Ok(pso) => pso,
@@ -1433,6 +1500,7 @@ impl HostPipeline {
             quad_stage: quad_stage.is_some(),
             card_name: std::sync::OnceLock::new(),
             group_base: None,
+            bind_trace: BindTrace::new(final_name),
             state: {
                 let (d, r, b) = (&g.depth, &g.rasterizer, &g.blend.RenderTarget[0]);
                 let face = |f: &D3D12_DEPTH_STENCILOP_DESC| {
@@ -2221,5 +2289,36 @@ mod tests {
         let after_null_layout = state.describe().to_owned();
         assert_ne!(after_null_layout, after_unknown);
         assert_eq!(after_null_layout, state.describe_legacy());
+    }
+
+    #[test]
+    fn s02_bind_trace_disabled_by_default_and_classifies_concurrent_first() {
+        assert_eq!(parse_bind_trace_us(None), 0);
+        assert_eq!(parse_bind_trace_us(Some("")), 0);
+        assert_eq!(parse_bind_trace_us(Some("bad")), 0);
+        assert_eq!(parse_bind_trace_us(Some("250")), 250);
+        assert!(BindTrace::with_threshold("blob0".into(), 0).is_none());
+
+        let trace = Arc::new(BindTrace::with_threshold("blob1".into(), 1).unwrap());
+        let entered = Arc::new(std::sync::Barrier::new(2));
+        let release = Arc::new(std::sync::Barrier::new(2));
+        let t1 = Arc::clone(&trace);
+        let e1 = Arc::clone(&entered);
+        let r1 = Arc::clone(&release);
+        let first_thread = std::thread::spawn(move || {
+            t1.measure(|| {
+                e1.wait();
+                r1.wait();
+            })
+            .0
+        });
+        entered.wait();
+        let (concurrent_class, _) = trace.measure(|| {});
+        release.wait();
+        let first_class = first_thread.join().unwrap();
+        let (repeat_class, _) = trace.measure(|| {});
+        assert_eq!(first_class, "first");
+        assert_eq!(concurrent_class, "concurrent_first");
+        assert_eq!(repeat_class, "repeat");
     }
 }
