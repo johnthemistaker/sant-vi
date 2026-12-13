@@ -3988,23 +3988,62 @@ fn neutral_for(view: &View, at: D3D12_CPU_DESCRIPTOR_HANDLE) -> Option<ID3D12Res
 /// cannot make: unordered access (to a buffer or a 2D texture) or a shader
 /// view. Writes to it are dropped, reads give zeros.
 pub(super) fn null_for(view: &View, at: D3D12_CPU_DESCRIPTOR_HANDLE) {
+    write_null(view, at, |r| crate::resource::buffer_bytes(r as crate::object::This).is_some());
+}
+
+// Like Vodka 0.7.0 (ad61e457), use the still owned D3D12 resource at retirement.
+// The title object in an old view can already be gone or its address reused.
+pub(super) fn null_for_retired(view: &View, at: D3D12_CPU_DESCRIPTOR_HANDLE, kept: &ID3D12Resource) {
+    write_null(view, at, |_| {
+        // SAFETY: Kept owns this reference through the descriptor write.
+        unsafe { kept.GetDesc().Dimension == D3D12_RESOURCE_DIMENSION_BUFFER }
+    });
+}
+
+fn null_buffer_kind(view: &View, is_buffer: impl FnOnce(usize) -> bool) -> bool {
+    match view {
+        View::Shader(r, desc) | View::Unordered(r, _, desc) => {
+            desc.is_some_and(|d| d[1] == 1) || is_buffer(*r)
+        }
+        View::Placed(_, resource, _) => resource[0] == 1,
+        _ => false,
+    }
+}
+
+#[cfg(test)]
+#[test]
+fn s01_old_srv_uav_use_the_retained_kind() {
+    for view in [View::Shader(usize::MAX, None), View::Unordered(usize::MAX, 0, None)] {
+        assert!(null_buffer_kind(&view, |_| true));
+        assert!(!null_buffer_kind(&view, |_| false));
+    }
+    let mut desc = [0; 10];
+    desc[1] = 1;
+    for view in [View::Shader(0, Some(desc)), View::Unordered(0, 0, Some(desc))] {
+        assert!(null_buffer_kind(&view, |_| panic!("explicit buffer")));
+    }
+    for uav in [false, true] {
+        for dim in 1..=4 {
+            let mut resource = [0; 14];
+            resource[0] = dim;
+            let view = View::Placed(uav, resource, [0; 16]);
+            assert_eq!(null_buffer_kind(&view, |_| panic!("placed")), dim == 1);
+        }
+    }
+}
+
+fn write_null(view: &View, at: D3D12_CPU_DESCRIPTOR_HANDLE, is_buffer: impl FnOnce(usize) -> bool) {
     let Some(host) = host() else { return };
-    let is_buffer = |r: &usize| crate::resource::buffer_bytes(*r as crate::object::This).is_some();
+    let buffer = null_buffer_kind(view, is_buffer);
     // Unordered views: whether a buffer, and the title's view dimension.
-    let (buffer, dimension) = match view {
-        View::Unordered(r, _, desc) => (
-            is_buffer(r) || desc.is_some_and(|d| d[1] == 1),
-            desc.map(|d| d[1]),
-        ),
-        View::Placed(true, resource, desc) => (resource[0] == 1, Some(desc[1])),
+    let dimension = match view {
+        View::Unordered(_, _, desc) => desc.map(|d| d[1]),
+        View::Placed(true, _, desc) => Some(desc[1]),
         // Shader views of buffers read nothing through a null buffer view:
         // a null 2D view where the shader expects a buffer is a mismatch
         // the hardware does not survive in general (GPU-based validation
         // reports it).
-        View::Shader(r, desc) if is_buffer(r) || desc.is_some_and(|d| d[1] == 1) => {
-            return null_buffer_view(at);
-        }
-        View::Placed(false, resource, _) if resource[0] == 1 => return null_buffer_view(at),
+        View::Shader(..) | View::Placed(false, ..) if buffer => return null_buffer_view(at),
         // Textures: a null view of the title's dimension (1D, arrays, 3D,
         // cubes), not always 2D.
         View::Shader(_, Some(desc)) => return null_like(desc, at),
