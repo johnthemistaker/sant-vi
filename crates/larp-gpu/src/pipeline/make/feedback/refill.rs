@@ -1,6 +1,6 @@
 //! Only the catalog reader may spend the remainder. It can prove availability
 //! without delaying live creation or changing the order of the existing plan.
-use super::super::super::created::Listed;
+use super::super::super::created::{Listed, StoredShader};
 use super::*;
 pub(super) static ROOM: OnceLock<usize> = OnceLock::new();
 
@@ -50,7 +50,7 @@ fn expand(
     room: usize,
     list: &[Listed],
     keys: &[String],
-    containers: &HashMap<String, Vec<u8>>,
+    containers: &HashMap<String, StoredShader>,
 ) -> (Plan, usize) {
     let demand: std::collections::HashSet<_> = rows.keys().map(|(k, _)| k.as_str()).collect();
     let mut usable = HashMap::new();
@@ -76,7 +76,7 @@ pub(in crate::pipeline::make) fn supplement(
     plan: &Plan,
     list: &[Listed],
     keys: &[String],
-    containers: &HashMap<String, Vec<u8>>,
+    containers: &HashMap<String, StoredShader>,
     drawn: &std::collections::HashSet<String>,
     quads: &std::collections::HashSet<String>,
 ) -> Option<Plan> {
@@ -264,7 +264,7 @@ mod tests {
         larp_shader::emit::set_host_max_wave(32);
         for k in read("S31_PROGRAMS").split_ascii_whitespace() {
             assert!(hex(k, 16));
-            let code = larp_shader::emit::translate(&containers[k]).expect("translate");
+            let code = larp_shader::emit::translate(containers[k].as_bytes()).expect("translate");
             std::fs::write(path("S31_DXIL").join(format!("{k}.dxil")), code.dxil).unwrap();
         }
     }

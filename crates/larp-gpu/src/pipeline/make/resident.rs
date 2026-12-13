@@ -70,7 +70,7 @@ pub(super) fn all_compute() -> bool {
 pub(super) fn dispatch(
     plan: &Plan,
     list: &[super::super::created::Listed],
-    containers: &HashMap<String, Vec<u8>>,
+    containers: &mut HashMap<String, super::super::created::StoredShader>,
     quads: &HashSet<String>,
     drawn: &HashSet<String>,
 ) {
@@ -128,19 +128,15 @@ pub(super) fn dispatch(
     let mut missing = 0;
     for (ordinal,(rank,i,quad)) in selected.into_iter().enumerate() {
         let row = &list[i];
-        let shaders: Option<Vec<_>> = row
-            .shaders
-            .iter()
-            .map(|(stage, hash)| {
-                containers
-                    .get(hash)
-                    .map(|bytes| super::super::shader(stage, bytes))
-            })
-            .collect();
-        let Some(shaders) = shaders else {
+        if !row.shaders.iter().all(|(_, hash)| containers.contains_key(hash)) {
             missing += 1;
             continue;
-        };
+        }
+        let shaders: Vec<_> = row
+            .shaders
+            .iter()
+            .map(|(stage, hash)| containers.get_mut(hash).expect("checked").resolve(stage))
+            .collect();
         // Intrinsic bake and cull priorities are not evidence of use.
         // Let their normal creation path decide retention, never a family guess.
         if rank==usize::MAX && shaders.iter().any(|s|
