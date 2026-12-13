@@ -1431,6 +1431,21 @@ mod tests {
     use super::*;
     use crate::emit::bitcode::{Bin, Term};
 
+    #[test]
+    fn legacy_signature_rechecks_late_interpolation_on_packed_pixel_rows() {
+        let mut shader = Shader::new(true);
+        let element = |col, cols| SigElement {
+            name: "TEXCOORD".into(), index: col as u32, kind: 0, comp: 9, interp: 2,
+            row: Some(2), col, cols, usage: 0, half: false,
+        };
+        shader.inputs = vec![element(0, 3), element(3, 1)];
+        assert!(!shader.legacy_signature());
+        shader.inputs[0].interp = 1;
+        assert!(shader.legacy_signature());
+        shader.inputs[1].row = Some(3);
+        assert!(!shader.legacy_signature());
+    }
+
     fn slow_op(
         s: &mut Shader,
         block: usize,

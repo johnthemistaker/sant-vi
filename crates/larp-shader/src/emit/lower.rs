@@ -406,6 +406,8 @@ pub(crate) struct Parts<'a> {
 }
 
 enum Stop {
+    /// Interpolation modes can be assigned late by vertex_input.
+    LegacySignature,
     /// A phi whose incoming value has no DXIL form was read: redo with it missing.
     Retry(Value, Why),
     /// Branches a stripped form left out (by block) with a meeting of the group behind
@@ -867,12 +869,16 @@ impl UniformJoins {
 pub(crate) fn lower(parts: &Parts) -> Result<Lowered, ShaderError> {
     let _zone = larp_tracy::zone!("shader: lower");
     let shared = Shared::of(parts);
+    let mut legacy = false;
     let mut bad = HashMap::new();
     let (mut ask, mut together, mut wavewise) = (HashSet::new(), HashSet::new(), HashSet::new());
     loop {
         // The kills are counted for the attempt that stands, not for each one tried.
         LIVE_QUADS.set([0; 2]);
-        match Lower::new(parts, &shared, &bad, &ask, &together, &wavewise).run() {
+        let mut lower = Lower::new(parts, &shared, &bad, &ask, &together, &wavewise);
+        lower.legacy_signature |= legacy;
+        match lower.run() {
+            Err(Stop::LegacySignature) => legacy = true,
             Ok(l) if l.mesh_class.is_some() && !super::meshexact::forced() => {
                 meshcounts::settled(parts, &l);
                 return Ok(l);
@@ -4582,6 +4588,12 @@ impl<'a> Lower<'a> {
             && self.free_phis.is_empty())
         {
             return Err(unsupported(0, "a join made after the joins were filled"));
+        }
+        // Some water pixel inputs get their final interpolation from
+        // attributeAtVertex. Retry once, before serializing anything, so
+        // the complete program uses the original lowering in that case.
+        if !self.legacy_signature && self.s.pixel && self.s.legacy_signature() {
+            return Err(Stop::LegacySignature);
         }
         let mesh_shape = self.mesh_shape_now();
         if LANE_PAIRS.get() {
