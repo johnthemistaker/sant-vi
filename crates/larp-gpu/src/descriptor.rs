@@ -1280,35 +1280,45 @@ pub(crate) fn writing(handle: u64) -> Writing {
 /// ([`Stripe`]).
 #[inline]
 pub(crate) fn read_record<const N: usize>(handle: u64) -> [u32; N] {
-    use std::sync::atomic::Ordering;
     let stripe = stripe(handle);
-    #[cfg(feature = "diagnostics")]
-    let mut again = false;
+    if let Some(words) = try_record(handle, stripe) {
+        return words;
+    }
+    retry_record(handle, stripe)
+}
+
+#[inline(always)]
+fn try_record<const N: usize>(handle: u64, stripe: &std::sync::atomic::AtomicU64) -> Option<[u32; N]> {
+    use std::sync::atomic::Ordering;
+    let before = stripe.load(Ordering::Acquire);
+    if before & (STRIPE_DONE - 1) == 0 {
+        let words = read_words::<N>(handle);
+        // The words are read before the stripe is read again. On x86-64 TSO
+        // loads are already ordered with respect to later loads, so a compiler
+        // fence suffices without emitting an extra barrier; other architectures
+        // use an acquire fence.
+        #[cfg(target_arch = "x86_64")]
+        std::sync::atomic::compiler_fence(Ordering::Acquire);
+        #[cfg(not(target_arch = "x86_64"))]
+        std::sync::atomic::fence(Ordering::Acquire);
+        if stripe.load(Ordering::Relaxed) == before {
+            return Some(words);
+        }
+    }
+    None
+}
+
+#[cold]
+fn retry_record<const N: usize>(handle: u64, stripe: &std::sync::atomic::AtomicU64) -> [u32; N] {
+    let retry = crate::feedprobe::enabled().then(std::time::Instant::now);
     loop {
-        let before = stripe.load(Ordering::Acquire);
-        if before & (STRIPE_DONE - 1) == 0 {
-            let words = read_words::<N>(handle);
-            // The words are read before the stripe is read again. On x86-64 TSO
-            // loads are already ordered with respect to later loads, so a compiler
-            // fence suffices without emitting an extra barrier; other architectures
-            // use an acquire fence.
-            #[cfg(target_arch = "x86_64")]
-            std::sync::atomic::compiler_fence(Ordering::Acquire);
-            #[cfg(not(target_arch = "x86_64"))]
-            std::sync::atomic::fence(Ordering::Acquire);
-            if stripe.load(Ordering::Relaxed) == before {
-                #[cfg(feature = "diagnostics")]
-                if again {
-                    RECORDS[READS_RETRIED].fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-                }
-                return words;
-            }
-        }
-        #[cfg(feature = "diagnostics")]
-        {
-            again = true;
-        }
         std::hint::spin_loop();
+        if let Some(words) = try_record(handle, stripe) {
+            #[cfg(feature = "diagnostics")]
+            RECORDS[READS_RETRIED].fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            if let Some(at) = retry { crate::feedprobe::contention(true, at); }
+            return words;
+        }
     }
 }
 

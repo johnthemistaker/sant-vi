@@ -521,7 +521,13 @@ pub(crate) fn sending(host: &crate::host::Host, queue: usize) {
         return;
     }
     if SENT.get().submission == 0 {
-        SENT.set(Sending::now(host, queue));
+        let before = (queue == crate::queues::GRAPHICS && crate::feedprobe::enabled())
+            .then(crate::feedprobe::now).unwrap_or(0);
+        let sent = Sending::now(host, queue);
+        if before != 0 {
+            crate::feedprobe::sent(sent.submission, before);
+        }
+        SENT.set(sent);
     } else {
         // A wait put between a submission's sends holds lists inside it,
         // not the next submission.
@@ -865,6 +871,9 @@ fn between(queue: usize, late: u64, hz:u64) -> Gaps {
                 if crate::timeline::on() {
                     crate::timeline::emit_for("gap",s.sent.link,0,[s.list_id,queue as u64,not_sent,queued,u64::from(s.sent.behind),hz]);
                 }
+                if queue == crate::queues::GRAPHICS {
+                    crate::feedprobe::gap(s.sent.submission, not_sent, hz, s.sent.clock <= s.start);
+                }
                 gaps.unsent.add(cut - spans.reach);
                 gaps.sent.add(s.start - cut);
                 let behind = usize::from(s.sent.behind & 7);
@@ -998,6 +1007,7 @@ pub(crate) fn report() {
         draws.join("; ")
     );
     crate::framewaits::report(frames);
+    crate::feedprobe::report(frames);
     crate::tablefill::report(frames);
     crate::descriptor::stage::ways::report(frames);
     if !stood.is_empty() {

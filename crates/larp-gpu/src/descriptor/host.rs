@@ -1836,7 +1836,17 @@ impl HostHeap {
             }
         }
         #[cfg(not(feature = "diagnostics"))]
-        let mut made = self.made.lock(index);
+        let mut made = if crate::feedprobe::enabled() {
+            crate::feedprobe::made();
+            self.made.try_lock(index).unwrap_or_else(|| {
+                let at = std::time::Instant::now();
+                let guard = self.made.lock(index);
+                crate::feedprobe::contention(false, at);
+                guard
+            })
+        } else {
+            self.made.lock(index)
+        };
         // For a draw, the wait is timed only when another thread holds
         // the lock.
         #[cfg(feature = "diagnostics")]

@@ -472,7 +472,8 @@ pub(crate) struct Recording {
     kind: u32,
     inner: Mutex<Inner>,
     /// Translated to its end.
-    done: AtomicBool,
+    // Zero until published, then 1 or a timestamp in the optional feed probe.
+    done: AtomicU64,
     /// Number of threads currently waiting on [`Self::moved`]; avoids calling
     /// `Condvar::notify_all()` on every chunk when no submitter is waiting.
     waiters: std::sync::atomic::AtomicU32,
@@ -507,7 +508,7 @@ impl Recording {
         Recording {
             kind,
             inner: Mutex::default(),
-            done: AtomicBool::new(false),
+            done: AtomicU64::new(0),
             waiters: std::sync::atomic::AtomicU32::new(0),
             back_ptr: std::sync::atomic::AtomicUsize::new(0),
             moved: Condvar::new(),
@@ -518,7 +519,7 @@ impl Recording {
     }
 
     fn done(&self) -> bool {
-        self.done.load(Acquire)
+        self.done.load(Acquire) != 0
     }
 
     /// The list of ours it went to (null: none yet).
@@ -599,7 +600,8 @@ impl Recording {
                         } else {
                             Vec::new()
                         };
-                        self.done.store(true, Release);
+                        let done = if crate::feedprobe::enabled() { crate::feedprobe::now() } else { 1 };
+                        self.done.store(done, Release);
                         drop(inner);
                         give_back(kept);
                         if !refs.is_empty() {
@@ -845,6 +847,9 @@ pub(crate) fn submitted(lists: &[This]) -> Vec<This> {
             slots.push(Some(recording));
         }
     }
+    let trace = crate::feedprobe::enabled();
+    let count = pending.len();
+    let (mut queued, mut slept, mut stolen) = (0, 0, 0);
     if !pending.is_empty() {
         let _pending = crate::timeline::span("thin_pending",pending.len() as u64,0);
         // Promote every queued recording in this blocking submission to the
@@ -863,6 +868,7 @@ pub(crate) fn submitted(lists: &[This]) -> Vec<This> {
                         promoted.push(r);
                     }
                 }
+                queued = promoted.len();
                 if let Some((first, rest)) = promoted.split_first() {
                     first_claimed = Some(first.clone());
                     for r in rest.iter().rev() {
@@ -872,6 +878,7 @@ pub(crate) fn submitted(lists: &[This]) -> Vec<This> {
             }
         }
         if let Some(rec) = first_claimed {
+            stolen += 1;
             rec.run_guarded();
         }
         // Drain all remaining incomplete recordings: prefer stealing any
@@ -893,6 +900,7 @@ pub(crate) fn submitted(lists: &[This]) -> Vec<This> {
                 found
             };
             if let Some(rec) = claimed {
+                stolen += 1;
                 rec.run_guarded();
                 continue;
             }
@@ -903,17 +911,21 @@ pub(crate) fn submitted(lists: &[This]) -> Vec<This> {
             let inner = held(&target.inner);
             if !target.done() {
                 target.waiters.fetch_add(1, AcqRel);
+                let at = trace.then(crate::feedprobe::now);
                 let res = target.moved.wait_timeout(inner, std::time::Duration::from_millis(1));
                 target.waiters.fetch_sub(1, Release);
                 drop(res);
+                if let Some(t) = at { slept += crate::feedprobe::now() - t; }
             }
         }
     }
+    let mut last = 0;
     let mut final_out = Vec::with_capacity(out.len());
     for (i, slot) in slots.into_iter().enumerate() {
         match slot {
             None => final_out.push(out[i]),
             Some(recording) => {
+                if trace { last = last.max(recording.done.load(Acquire)); }
                 let back = recording.back();
                 if !back.is_null() {
                     crate::timeline::event("thin_back",0,[back as u64,i as u64,0,0,0,0]);
@@ -922,6 +934,7 @@ pub(crate) fn submitted(lists: &[This]) -> Vec<This> {
             }
         }
     }
+    if trace { crate::feedprobe::drained(last, count, queued, slept, stolen); }
     crate::host::note_hitch_us(crate::host::HITCH_THIN_WAIT, thin_t0.elapsed().as_micros() as u64);
     final_out
 }
