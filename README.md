@@ -1,55 +1,65 @@
-# Sant-VI
+<h1 align="center">Sant-VI</h1>
 
-Runtime de compatibilidade que roda no PC, em Direct3D 12, a versão de Xbox Series de um título, a partir de uma cópia fornecida pelo próprio usuário. É um projeto próprio e privado. O objetivo é extrair o máximo de desempenho de um PC específico sem reduzir a qualidade da imagem.
+<p align="center">
+  Camada de compatibilidade para Xbox Series X|S no Windows x64, com renderização em Direct3D 12.
+</p>
 
-O Sant-VI começou em 10/12/2026 a partir da Vodka 0.6.1 e hoje segue um caminho próprio de engenharia. A origem e os créditos estão em [NOTICE](NOTICE).
+<p align="center">
+  <a href="#primeiros-passos">Primeiros passos</a> ·
+  <a href="#atalhos">Atalhos</a> ·
+  <a href="https://github.com/johnthemistaker/sant-vi/tree/sant/next-wave1">Sant-VI Next</a> ·
+  <a href="CHANGELOG.md">Histórico</a> ·
+  <a href="LICENSE">Licença</a>
+</p>
 
-**Este repositório não contém arquivos do jogo, código do jogo, saves, caches de shader ou de pipeline, capturas, nem material de SDK proprietário.** Nada disso deve entrar aqui.
+O Sant-VI traduz as chamadas do jogo para as APIs do Windows. Você pode escolher entre os perfis **Series X** e **Series S**, ajustar os gráficos durante a partida e acompanhar o tempo de renderização de cada quadro.
 
-## Estado atual
+> **Compatibilidade**
+>
+> O Sant-VI foi desenvolvido para a versão **1.0.2.1** do jogo no Xbox Series. Você precisa da sua própria cópia. Mantenha os arquivos do jogo, os saves e o cache fora da pasta do repositório.
 
-| | |
-|---|---|
-| Versão em desenvolvimento | **3.3.0-dev** (branch `main`) |
-| Perfil de referência | Series X, saída 1920×1080, DLSS Qualidade (preset K), ray tracing ligado |
-| Hardware alvo | RTX 5060 Ti 8 GB, Ryzen 5 8400F (6C/12T), 32 GB |
-| Última medição no jogo | 13/12/2026, trecho urbano denso (~12 mil desenhos por quadro): ~21,5 FPS, p95 ~56 ms |
-| Primeiro marco | 30 FPS estáveis (p95 perto de 33,3 ms), sem congelamentos |
+## Recursos
 
-Regras do projeto:
+- **Gráficos** — Renderização em Direct3D 12, ray tracing via DXR e reconstrução de imagem com DLSS, XeSS ou FSR.
+- **Desempenho** — Compilação paralela e reaproveitamento de shaders e pipelines entre sessões.
+- **Memória** — Gerenciamento de texturas e geometria conforme o orçamento de VRAM disponível.
 
-- Nunca reduzir qualidade gráfica ou resolução, nem para diagnóstico.
-- Geração de quadros (FG) fica fora das métricas de desempenho base.
-- Progresso se mede no jogo, pela distribuição dos tempos de quadro, não pela média nem por bancada isolada.
+A [Sant-VI Next](https://github.com/johnthemistaker/sant-vi/tree/sant/next-wave1) reúne as otimizações mais recentes de CPU, GPU e memória. Também inclui suporte experimental ao uso de Intel XeFG com NVIDIA Reflex 2 Frame Warp e DLSS Ray Reconstruction. Esses recursos dependem da GPU, do driver e das bibliotecas instaladas.
 
-## Versões
+## Primeiros passos
 
-| Versão | Commit | Branch | Observação |
-|---|---|---|---|
-| 3.0 | `ee54fe9` | `sant/fase3` | Primeira versão sobre a base Vodka 0.6.1 |
-| 3.1 | `97d2813` | `sant/fase31` | |
-| 3.2 | `5c6e86d` | `sant/fase32` | Instalação pessoal de referência |
-| 3.2 controle | `0175fa2` | `sant/32-mesh-experimental` | Controle técnico das frentes de engenharia |
-| 3.3.0-dev | `main` | `sant/01-base`, `sant/02-base-r2`, `sant/03a-submissao` | Frentes 01 (CPU), 02 (PSOs) e 03A (envio) |
+### Requisitos
 
-As tags `v3.0`, `v3.1` e `v3.2` marcam as versões publicadas. As tags `vodka-v0.6.0` e `vodka-v0.6.1` marcam a base herdada. O histórico está em [CHANGELOG.md](CHANGELOG.md).
+- Windows x64 e GPU compatível com Direct3D 12 e Shader Model 6.6.
+- Rust via rustup, na versão definida em [rust-toolchain.toml](rust-toolchain.toml).
+- Visual Studio Build Tools com C++ para x64, Windows SDK e DirectX Shader Compiler (`dxc`).
 
-## Como o repositório está organizado
+### Compilar e executar
 
-- `main`: a linha atual do Sant-VI.
-- `sant/*`: versões, controles e frentes de engenharia, com os mesmos commits usados nos relatórios.
-- `engenharia`: planos, relatórios, análises, evidências e scripts da engenharia (cópia de `S:\Sant-VI-dev`, sem dados do jogo nem do SDK privado).
-
-## Compilar
-
-Requer o Rust fixado em [rust-toolchain.toml](rust-toolchain.toml), as ferramentas de build do MSVC e o Windows SDK.
+Na raiz do repositório, abra o PowerShell e compile o Sant-VI. O segundo comando usa o [script de dependências](scripts/get-runtimes.ps1) para baixar e verificar o Direct3D 12 Agility SDK.
 
 ```powershell
-cargo build --release --locked
+cargo build --release --locked -p larp
+.\scripts\get-runtimes.ps1 -Destination .\target\release -Components D3D12
 ```
 
-O executável sai em `target\release\vodka.exe`. Por compatibilidade com scripts, caches e configurações já existentes, alguns identificadores internos herdados continuam iguais: o executável `vodka.exe`, as crates `larp-*` e as variáveis de ambiente `LARP_*`.
+Na mesma janela, execute o bloco abaixo e informe o caminho completo do executável do jogo quando solicitado.
 
-## Licença
+```powershell
+$sant = ".\target\release\vodka.exe"
+$jogo = Read-Host "Caminho completo de game_scarlett_master.exe"
+& $sant run $jogo --execute --console series-x
+```
 
-GPL-3.0-or-later. Veja [LICENSE](LICENSE) e [NOTICE](NOTICE). O código de terceiros mantém os avisos originais.
+Para usar o perfil Series S, troque `series-x` por `series-s`. O comando `& $sant config` mostra onde o Sant-VI armazena o cache e os dados persistentes.
+
+## Atalhos
+
+| Tecla | Função |
+| --- | --- |
+| **F9** | Alterna entre os modos compacto, detalhado e oculto do painel de desempenho. |
+| **F10** | Abre ou fecha o menu de configurações. |
+
+## Licença e créditos
+
+O Sant-VI é distribuído sob a licença [GPL-3.0-or-later](LICENSE). Consulte [NOTICE](NOTICE) para conhecer a origem do projeto, os colaboradores e os avisos de terceiros.
