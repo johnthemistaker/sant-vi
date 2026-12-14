@@ -218,10 +218,10 @@ pub(crate) fn load() {
         return;
     };
     let began = std::time::Instant::now();
-    let Some((identity, parent)) = identity_now(dir) else { return };
+    let Some((identity, parents)) = identity_now(dir) else { return };
     let path = dir.join(FILE);
     let (entries, found) = match std::fs::read(&path) {
-        Ok(bytes) => match decode(&bytes, &identity).or_else(|| parent.and_then(|prior| decode(&bytes, &prior))) {
+        Ok(bytes) => match decode(&bytes, &identity).or_else(|| decode_parent(&bytes, &parents)) {
             Some(entries) => (entries, "this build's"),
             None => (Entries::new(), "another build's, replaced at the next save"),
         },
@@ -474,7 +474,7 @@ impl Parts {
 }
 
 /// This run's identity, `None` (no manifest) if the executable cannot be read.
-fn identity_now(dir: &Path) -> Option<([u8; IDENTITY], Option<[u8; IDENTITY]>)> {
+fn identity_now(dir: &Path) -> Option<([u8; IDENTITY], Parents)> {
     let exe = match exe_hash() {
         Ok(exe) => exe,
         Err(e) => {
@@ -494,14 +494,20 @@ fn identity_now(dir: &Path) -> Option<([u8; IDENTITY], Option<[u8; IDENTITY]>)> 
         modules: [module("d3d12.dll"), module("D3D12Core.dll")],
         env: blob_env(std::env::vars_os()),
     };
-    Some(video_identity(&parts).unwrap_or_else(|| (parts.identity(), None)))
+    Some(video_identity(&parts).unwrap_or_else(|| (parts.identity(), [None; 2])))
+}
+
+type Parents = [Option<[u8; IDENTITY]>; 2];
+
+fn decode_parent(bytes: &[u8], parents: &Parents) -> Option<Entries> {
+    parents.iter().flatten().find_map(|id| decode(bytes, id))
 }
 
 /// Only a release built against the verified parent below may use
 /// its existing warm *index*. The native blob key and on-disk validation
 /// remain independent. Every descriptor input (including driver modules,
 /// shader options, replacements and sampler order) must match the parent.
-fn video_identity(parts: &Parts) -> Option<([u8; 32], Option<[u8; 32]>)> {
+fn video_identity(parts: &Parts) -> Option<([u8; 32], Parents)> {
     if option_env!("SANT_VIDEO_BASE") != Some("bafb5076c14e0b80e7fe11c1689f869877a97956") || parts.diagnostics {
         return None;
     }
@@ -539,8 +545,9 @@ fn video_identity(parts: &Parts) -> Option<([u8; 32], Option<[u8; 32]>)> {
     let known = blake3::Hash::from_hex("7678ad1a29104dcae46ad9e742fcae7cb776d4ebe6f8c4a1a27ea491a30f4094").ok()?;
     if candidate != *known.as_bytes() { return None; }
     // Write with THIS executable’s identity on the next normal save.
-    // Only the direct predecessor is readable. All descriptor inputs,
-    // per-blob checks and the new writer ID remain mandatory.
+    // A warm launch can leave the inherited index untouched. Wave 1C may
+    // therefore see either the original or the rewritten 1B index.
+    // Both pass through the same complete descriptor compatibility check.
     let parent = if vram && option_env!("SANT_WAVE1_BASE") == Some("bff2f56059ff8acf1b2131ad4d9c686aecc11186") {
         // No shader, root, sampler or pipeline descriptor changes. Only
         // accept the exact bff2f560 executable after all checks above.
@@ -555,8 +562,17 @@ fn video_identity(parts: &Parts) -> Option<([u8; 32], Option<[u8; 32]>)> {
     } else {
         candidate
     };
+    let wave1b = if vram
+        && option_env!("SANT_WAVE1_BASE") == Some("bff2f56059ff8acf1b2131ad4d9c686aecc11186")
+        && option_env!("SANT_WAVE1C_BASE") == Some("04982b546388b15bc5ca16c11e41bfb490541210")
+    {
+        prior.exe = *blake3::Hash::from_hex("0969d831095befc03b9b5d943260a7ea6c41948b836ba6f5cbecd66783cd14ba").ok()?.as_bytes();
+        Some(prior.identity())
+    } else {
+        None
+    };
     prior.exe = parts.exe;
-    Some((prior.identity(), Some(parent)))
+    Some((prior.identity(), [Some(parent), wave1b]))
 }
 
 /// The settings a translation runs with, matching `crate::shader_cache::build`.
@@ -896,8 +912,23 @@ fn video_cache_contract() {
                     let cp = folder.join(core);
                     if !cp.is_file() { continue; }
                     parts.modules = [file("d3d12.dll",&PathBuf::from(&system).join(sysdir).join(driver)),file("D3D12Core.dll",&cp)];
-                    if let Some((current,Some(id))) = video_identity(&parts) {
-                        let entries = decode(&raw,&id).expect("exact installed identity");
+                    if let Some((current, parents)) = video_identity(&parts) {
+                        let entries = decode_parent(&raw, &parents).expect("exact installed identity");
+                        if option_env!("SANT_WAVE1C_BASE").is_some() {
+                            let [Some(old), Some(updated)] = parents else { panic!("missing predecessor") };
+                            assert_ne!(old, updated);
+                            let mut copy = raw.clone();
+                            for id in [old, updated] {
+                                copy[MAGIC.len()..HEADER].copy_from_slice(&id);
+                                assert_eq!(decode_parent(&copy, &parents).as_ref(), Some(&entries));
+                            }
+                            copy[MAGIC.len()] ^= 1;
+                            assert!(decode_parent(&copy, &parents).is_none());
+                            let mut previous = parts.clone();
+                            previous.exe = *blake3::Hash::from_hex("0969d831095befc03b9b5d943260a7ea6c41948b836ba6f5cbecd66783cd14ba").unwrap().as_bytes();
+                            assert_eq!(video_identity(&previous).unwrap().0, updated);
+                            println!("Verified exact bff2f560 and 04982b54 identities, rejected mutation");
+                        }
                         assert!(decode(&raw,&current).is_none());
                         assert_eq!(&encode(&current, entries.iter().map(|(k,v)| (*k,*v)).collect())[HEADER..], &raw[HEADER..]);
                         println!("Matched {} entries, {driver}, {sysdir}, {}", entries.len(),cp.display());
@@ -906,7 +937,7 @@ fn video_cache_contract() {
                             let mut next=parts.clone();
                             next.env.retain(|(k,_)| k!=key.as_bytes());
                             next.env.push((key.as_bytes().to_vec(),val.as_bytes().to_vec()));
-                            assert_eq!(video_identity(&next),Some((current, Some(id))));
+                            assert_eq!(video_identity(&next),Some((current, parents)));
                         }
                         parts.translation[1]^=1;
                         assert!(video_identity(&parts).is_none());

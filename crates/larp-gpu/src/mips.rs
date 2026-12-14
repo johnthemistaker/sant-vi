@@ -1379,7 +1379,7 @@ fn make_early(weak: Weak<Hosted>) {
     make_early_of(
         &weak,
         |h| h.made().is_some() || h.unmade(),
-        || crate::texevents::early_undrained().0 >= EARLY_MOST,
+        || crate::texevents::early_undrained().0 >= EARLY_LIMIT.load(Relaxed),
         || add(EARLY_UNHELD, 1),
         |h| {
             add(EARLY_ALREADY, 1);
@@ -1405,6 +1405,33 @@ fn make_early(weak: Weak<Hosted>) {
 }
 
 const EARLY_MOST: u64 = 512;
+static EARLY_LIMIT: AtomicU64 = AtomicU64::new(EARLY_MOST);
+
+/// Backpressure for speculative allocation only. Every requested mip
+/// still follows the normal upload/drain path. Keep the normal window
+/// with ample room and never expand it beyond the existing queue.
+fn early_limit(figures: Option<crate::cardmem::Figures>) -> u64 {
+    let Some(f) = figures else { return EARLY_MOST };
+    if f.budget == 0 || f.budget >= 10 << 30 { return EARLY_MOST; }
+    if f.used >= f.target() { return 32; }
+    if f.target() - f.used <= 256 << 20 { return 192; }
+    EARLY_MOST
+}
+
+#[test]
+fn speculative_pressure_only_bounds_undrained_makes() {
+    use crate::cardmem::Figures;
+    let f = Figures { budget: 8 << 30, system: 8 << 30, used: 0 };
+    assert_eq!(early_limit(None), EARLY_MOST);
+    assert_eq!(early_limit(Some(f)), EARLY_MOST);
+    for (used, expected) in [(f.target() - (256 << 20), 192), (f.target() - 1, 192),
+        (f.target(), 32), (f.budget + 1, 32), (f.target() - (256 << 20) - 1, EARLY_MOST)] {
+        assert_eq!(early_limit(Some(Figures { used, ..f })), expected);
+    }
+    for budget in [0, 10 << 30, 16 << 30] {
+        assert_eq!(early_limit(Some(Figures { budget, used: budget, ..f })), EARLY_MOST);
+    }
+}
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum Given {
@@ -2173,6 +2200,7 @@ pub(crate) fn submission() {
     if LAST_TRIM_FRAME.load(Relaxed) == frame || LAST_TRIM_FRAME.swap(frame, Relaxed) == frame {
         return;
     }
+    EARLY_LIMIT.store(early_limit(crate::cardmem::figures()), Relaxed);
     with_mips(|m| m.store.trim());
     if compact_enabled() {
         check_compaction();

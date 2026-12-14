@@ -5502,7 +5502,8 @@ fn mirrored(start: u64, len: u64, card_only: bool) -> Option<Shadow> {
         // If placement fails, the caller still has a usable system shadow.
         on_card = Some(card_for(size, &mut spilled)?);
     }
-    let Some((buffer, data)) = host.shared_buffer(crate::hostmem::Pool::Copies, size) else {
+    let Some((buffer, data)) = crate::heaps::mirror(&host.device, size)
+        .or_else(|| host.shared_buffer(crate::hostmem::Pool::Copies, size)) else {
         if on_card.is_some() {
             CARD_BYTES[0].fetch_sub(size, Ordering::Relaxed);
         }

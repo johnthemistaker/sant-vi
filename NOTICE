@@ -18,6 +18,12 @@ até a versão 1.9.0), incluindo a contagem por lista, a retenção de recursos
 de ray tracing e ajustes de memória e streaming. As adaptações da Sant-VI
 mantêm a licença GPL-3.0-or-later.
 
+A Onda 1C adapta mecanismos de limpeza de descritores de Whiskey 0.1.1
+(frizzynero) via Rayunz/PIVO, v0.1.7, de gestão de memória de
+thelucyyferr/whiskey v0.5.0, de reaproveitamento de cópias mapeadas de
+Mandy v2.0.4 (clearfieldswimming.com/leonida/mandy) e de manutenção de
+cache de larp-more-better v0.5.0. Implementação adaptada para Sant-VI.
+
 A Vodka, por sua vez, deriva do larp e do VIctory e reúne contribuições de
 vários projetos. Os créditos da Vodka, reproduzidos sem alteração a partir do
 README dela, seguem abaixo. O README e o CHANGELOG originais da Vodka estão em

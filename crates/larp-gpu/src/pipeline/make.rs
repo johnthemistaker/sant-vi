@@ -957,7 +957,7 @@ fn wait_for(p: &Arc<Pending>, frame: u64) {
         let _noted = crate::stall::doing(crate::stall::Doing::PipelineMake, frame);
         make_here(p);
     } else if p.made.get().is_none() {
-        boost_maker(p);
+        boost_maker(p, true);
         let _noted = crate::stall::doing(crate::stall::Doing::PipelineWait, frame);
         let _waiter = DoneWaiter::enter();
         let (lock, done) = &DONE;
@@ -1263,7 +1263,7 @@ fn wait_lasting(p: &Arc<Pending>, frame: u64) {
     if !p.computes() && claim(p) {
         make_here(p);
     } else {
-        boost_maker(p);
+        boost_maker(p, false);
         bump(p);
         until_made(p, left);
     }
@@ -1747,7 +1747,7 @@ fn wait(p: &Pending, frame: u64) {
     if !p.computes() && claim(p) {
         make_here(p);
     } else {
-        boost_maker(p);
+        boost_maker(p, false);
         until_made(p, left);
     }
     let waited = started.elapsed().min(left);
@@ -2521,15 +2521,15 @@ fn worker_id(index: usize) -> u32 {
     }
 }
 
-/// Opt-in (`LARP_S02_BOOST_MAKER=1`, OFF by default): raises a below-normal/EcoQoS
-/// pipeline worker while a title draw/dispatch thread blocks waiting on the PSO it is making.
-fn parse_boost_maker(val: Option<&str>) -> bool {
-    val.is_some_and(|v| matches!(v.trim().to_ascii_lowercase().as_str(), "1" | "on" | "true" | "yes"))
+/// An explicit setting keeps its original meaning. Auto only borrows
+/// normal priority for a real blocking wait on a steady gameplay worker.
+/// Unlike a starvation queue, this never requires dropping a draw.
+fn parse_boost_maker(val: Option<&str>) -> Option<bool> {
+    val.map(|v| matches!(v.trim().to_ascii_lowercase().as_str(), "1" | "on" | "true" | "yes"))
 }
 
-fn boost_maker_enabled() -> bool {
-    static ON: OnceLock<bool> = OnceLock::new();
-    *ON.get_or_init(|| parse_boost_maker(std::env::var("LARP_S02_BOOST_MAKER").ok().as_deref()))
+fn automatic_boost(blocking: bool, bulk: bool, worker: usize, cap: usize) -> bool {
+    blocking && !bulk && worker < cap.min(2)
 }
 
 fn combine_boost_outcome(eco_ok: bool, prio_ok: bool) -> bool {
@@ -2604,12 +2604,17 @@ fn boost_maker_in(
 
 /// Raises a below-normal/EcoQoS pipeline worker to `THREAD_PRIORITY_NORMAL` when
 /// a title draw/dispatch thread blocks waiting for the PSO it is compiling (Clancy `boost_maker`).
-/// Opt-in (`LARP_S02_BOOST_MAKER=1`, OFF by default).
-fn boost_maker(p: &Pending) {
-    if !boost_maker_enabled() {
+/// In automatic mode the worker keeps its affinity and power policy.
+fn boost_maker(p: &Pending, blocking: bool) {
+    static SETTING: OnceLock<Option<bool>> = OnceLock::new();
+    let setting = *SETTING.get_or_init(|| parse_boost_maker(std::env::var("LARP_S02_BOOST_MAKER").ok().as_deref()));
+    if setting == Some(false) || (setting.is_none() && (!blocking || bulk_building())) {
         return;
     }
     let raised = boost_maker_in(p, &PRIORITY_LOCKS, &WORKER_BOOSTED, |idx| {
+        if setting.is_none() && !automatic_boost(blocking, bulk_building(), idx, in_world_worker_cap()) {
+            return false;
+        }
         let handle = WORKER_HANDLES[idx].load(Ordering::Acquire);
         if handle == 0 {
             return false;
@@ -2622,6 +2627,9 @@ fn boost_maker(p: &Pending) {
                 THREAD_PRIORITY_NORMAL, ThreadPowerThrottling,
             };
             let h = handle as windows_sys::Win32::Foundation::HANDLE;
+            if setting.is_none() {
+                return SetThreadPriority(h, THREAD_PRIORITY_NORMAL) != 0;
+            }
             let state = THREAD_POWER_THROTTLING_STATE {
                 Version: THREAD_POWER_THROTTLING_CURRENT_VERSION,
                 ControlMask: THREAD_POWER_THROTTLING_EXECUTION_SPEED,
@@ -2920,12 +2928,19 @@ mod tests {
     }
 
     #[test]
-    fn s02_boost_maker_default_off_and_explicit_opt_in() {
-        for off in [None, Some(""), Some("0"), Some("off"), Some("false"), Some("no"), Some("invalid")] {
-            assert!(!parse_boost_maker(off), "expected OFF for {off:?}");
+    fn s02_boost_maker_auto_only_at_blocking_gameplay_waits() {
+        assert_eq!(parse_boost_maker(None), None);
+        assert!(automatic_boost(true, false, 0, 1));
+        assert!(automatic_boost(true, false, 1, 8));
+        assert!(!automatic_boost(true, false, 2, 8));
+        assert!(!automatic_boost(true, false, 1, 1));
+        assert!(!automatic_boost(true, true, 0, 4));
+        assert!(!automatic_boost(false, false, 0, 4));
+        for off in [Some(""), Some("0"), Some("off"), Some("false"), Some("no"), Some("invalid")] {
+            assert_eq!(parse_boost_maker(off), Some(false), "expected OFF for {off:?}");
         }
         for on in [Some("1"), Some("on"), Some("TRUE"), Some(" yes ")] {
-            assert!(parse_boost_maker(on), "expected ON for {on:?}");
+            assert_eq!(parse_boost_maker(on), Some(true), "expected ON for {on:?}");
         }
     }
 

@@ -617,8 +617,23 @@ fn texture(desc: &D3D12_RESOURCE_DESC, state: D3D12_RESOURCE_STATES) -> Option<I
     }
 }
 
+/// Keep at least four pairs for the pipeline. Only the pool can issue a
+/// new reference to an idle pair, and its mutex is held during removal.
+fn take_cold_pair<T>(pool: &mut Vec<Arc<T>>) -> Option<Arc<T>> {
+    if pool.len() <= 4 { return None; }
+    let index = pool.iter().rposition(|pair| Arc::strong_count(pair) == 1)?;
+    Some(pool.swap_remove(index))
+}
+
+/// Called at most once a second under VRAM pressure. Do not compete with
+/// recording, wait for a fence, change the generation multiplier or drop a draw.
+pub(crate) fn trim_idle_inputs() {
+    let retired = COPIES.try_lock().ok().and_then(|mut pool| take_cold_pair(&mut pool));
+    drop(retired);
+}
+
 /// Reuses idle copies of the same shape, or makes a pair in a free slot.
-/// If all six are held by lists or presents, this frame skips generation.
+/// When every slot is held by a list or present, this frame skips generation.
 fn input_copies(depth: &ID3D12Resource, vectors: &ID3D12Resource) -> Option<Arc<InputCopies>> {
     let (depth_desc, depth_key) = describe(depth);
     let (vectors_desc, vectors_key) = describe(vectors);
@@ -2334,6 +2349,23 @@ mod tests {
         assert!(r.attempts > 0);
         assert!(!r.stalled(true, 2, false));
         assert_eq!(r.pause(now), Duration::from_secs(2));
+    }
+
+    #[test]
+    fn trimming_never_takes_flight_references_or_the_four_warm_pairs() {
+        let mut pool: Vec<_> = (0..COPY_SLOTS).map(Arc::new).collect();
+        let mut held = pool.clone();
+        assert!(super::take_cold_pair(&mut pool).is_none());
+        held.truncate(3);
+        while let Some(pair) = super::take_cold_pair(&mut pool) {
+            assert!(*pair >= 3);
+            assert_eq!(Arc::strong_count(&pair), 1);
+        }
+        assert_eq!(pool.len(), 4);
+        for active in held {
+            assert!(pool.iter().any(|item| Arc::ptr_eq(item, &active)));
+        }
+        assert!(super::take_cold_pair(&mut pool).is_none());
     }
 
     #[test]

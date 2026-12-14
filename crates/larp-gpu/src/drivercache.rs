@@ -5,7 +5,20 @@ use std::time::{Duration, Instant};
 
 /// Looks for views, then the thread ends.
 const LOOKS: u32 = 5;
-const PIECE: usize = 64 << 20;
+// Follow LMB's compilation-aware trimming policy without changing
+// mapped bytes, the disk cache or the application's working-set limit.
+const PIECE: usize = 8 << 20;
+
+fn yield_to_builds(mut active: impl FnMut() -> bool, mut pause: impl FnMut()) {
+    while active() { pause(); }
+}
+
+fn wait_for_compilers() {
+    // Only this idle maintenance worker sleeps. A queued but parked
+    // pipeline does not count as a running compilation.
+    yield_to_builds(|| crate::pipeline::host_counts()[2] != 0,
+        || std::thread::sleep(Duration::from_millis(25)));
+}
 const PAGE: usize = 4096;
 
 /// Seconds between looks and whether views are taken out; `None` off.
@@ -60,6 +73,7 @@ fn run(every: u64, trim: bool) {
     let mut done: Vec<CacheView> = Vec::new();
     for look in 1..=LOOKS {
         std::thread::sleep(Duration::from_secs(every));
+        if trim { wait_for_compilers(); }
         let t0 = Instant::now();
         let views = find();
         done.retain(|view| views.contains(view));
@@ -296,6 +310,8 @@ fn take_out(view: &CacheView) -> u64 {
     let end = view.base + view.len;
     let mut skipped = 0;
     while at < end {
+        // Revalidate ownership AFTER sleeping: the driver may have unmapped it.
+        wait_for_compilers();
         let n = PIECE.min(end - at);
         if !still_view(view.base, at)
             || !still_view(view.base, at + n - 1)
@@ -317,6 +333,16 @@ fn take_out(view: &CacheView) -> u64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn trimming_pauses_until_active_builds_finish() {
+        let mut samples = [true, true, false, true].into_iter();
+        let mut pauses = 0;
+        yield_to_builds(|| samples.next().unwrap(), || pauses += 1);
+        assert_eq!(pauses, 2);
+        assert_eq!(samples.next(), Some(true));
+        yield_to_builds(|| false, || panic!("idle trimmer must not wait"));
+    }
 
     #[test]
     fn names_the_driver_cache() {

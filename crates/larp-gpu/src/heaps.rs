@@ -100,10 +100,20 @@ pub(crate) enum Kind {
     /// Geometry streamed in small chunks. Keep its long-lived mappings
     /// out of the transient DEFAULT pool and out of the RT pool.
     GeometryTiles = 5,
+    /// CPU-visible mirrors only. Never mixed with title-owned or tiled memory.
+    Mirror = 6,
 }
 
 /// How many [`Kind`]s there are.
-const KINDS: usize = 6;
+const KINDS: usize = 7;
+// One host-only heap. No reservation until the first eligible request.
+const MIRROR_HEAP: u64 = 16 << 20;
+const MIRROR_MAX: u64 = 1 << 20;
+const HOST_MARGIN: u64 = 2 << 30;
+
+fn room_for_mirror(ram: Option<u64>, commit: Option<u64>, pressure: bool) -> bool {
+    !pressure && ram.is_some_and(|n| n >= HOST_MARGIN) && commit.is_some_and(|n| n >= HOST_MARGIN)
+}
 const GEOMETRY_HEAP: u64 = 8 << 20;
 pub(crate) const GEOMETRY_CHUNK: u64 = 1 << 20;
 
@@ -140,6 +150,7 @@ fn heap_size_of(kind: Kind) -> u64 {
     match kind {
         Kind::CardTilesFixed => FIXED_TILE_HEAP,
         Kind::GeometryTiles => GEOMETRY_HEAP,
+        Kind::Mirror => MIRROR_HEAP,
         _ => heap_size(),
     }
 }
@@ -261,16 +272,24 @@ fn trim_upload(empty: usize, since: Option<u64>, now: u64, pressure: bool) -> bo
 /// Trim one cold spare per tick, or all empty uploads under memory pressure.
 /// Freeing a heap can enter the driver, so release after unlocking the table.
 pub(crate) fn second() {
-    if !crate::perf_flags::upload_heap_retain() && !crate::perf_flags::heap_grow_one() {
-        return;
-    }
     let pressure = crate::host::host().and_then(|h| h.video_memory())
         .is_some_and(|[_, _, budget, used]| budget > 0 && used > budget / 4 * 3);
+    let pressure = pressure || !room_for_mirror(
+        crate::host::available_physical_ram(), crate::host::available_commit_headroom(), false,
+    );
     PRESSURE.store(pressure, Ordering::Relaxed);
+    // No mapped data or in-flight list may still refer to an empty mirror.
+    let now = crate::host::now_ms();
+    let spare = {
+        let mut all = pools();
+        all[Kind::Mirror as usize].heaps.iter_mut().find(|s| {
+            s.as_ref().is_some_and(|h| h.empty() && (pressure || spare_idle(h.empty_since, now)))
+        }).and_then(Option::take)
+    };
+    release(Kind::Mirror, spare);
     if !crate::perf_flags::upload_heap_retain() {
         return;
     }
-    let now = crate::host::now_ms();
     let mut retired = Vec::new();
     {
         let mut pools = pools();
@@ -285,33 +304,37 @@ pub(crate) fn second() {
             }
         }
     }
-    if !retired.is_empty() {
-        retire_uploads(retired);
+    for heap in retired {
+        release(Kind::Upload, Some(heap));
     }
 }
 
-/// Releasing a 128 MiB heap may block in the driver. Keep the sweep off the
-/// presentation thread, with a bounded backlog and a synchronous fallback.
-fn retire_uploads(heaps: Vec<Heap>) {
+/// Only hand an empty PC heap to a waiting worker. No queued batches.
+/// Under pressure or with an occupied worker, release on the caller.
+fn offload(kind: Kind, heap: Heap) -> Result<(), Heap> {
     use std::sync::{OnceLock, mpsc};
-    static REAPER: OnceLock<Option<mpsc::SyncSender<Vec<Heap>>>> = OnceLock::new();
-    let release_all = |batch: Vec<Heap>| {
-        for heap in batch {
-            release(Kind::Upload, Some(heap));
-        }
-    };
+    static REAPER: OnceLock<Option<mpsc::SyncSender<(Kind, Heap)>>> = OnceLock::new();
     let worker = REAPER.get_or_init(|| {
-        let (tx, rx) = mpsc::sync_channel(1);
-        std::thread::Builder::new().name("larp-upload-release".into())
-            .spawn(move || rx.into_iter().for_each(release_all)).ok().map(|_| tx)
+        let (tx, rx) = mpsc::sync_channel(0);
+        std::thread::Builder::new().name("sant-pc-heap-release".into()).spawn(move || {
+            use windows::Win32::System::Threading::{
+                GetCurrentThread, SetThreadPriority, THREAD_PRIORITY_BELOW_NORMAL,
+            };
+            // SAFETY: adjusts only the new worker's priority.
+            unsafe { let _ = SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_BELOW_NORMAL); }
+            for (kind, heap) in rx {
+                release_now(kind, heap);
+            }
+        }).ok().map(|_| tx)
     });
-    match worker {
-        Some(tx) => match tx.try_send(heaps) {
-            Ok(()) => {}
-            Err(mpsc::TrySendError::Full(batch) | mpsc::TrySendError::Disconnected(batch)) => release_all(batch),
-        },
-        None => release_all(heaps),
-    }
+    let Some(tx) = worker else { return Err(heap) };
+    tx.try_send((kind, heap)).map_err(|e| match e {
+        mpsc::TrySendError::Full((_, heap)) | mpsc::TrySendError::Disconnected((_, heap)) => heap,
+    })
+}
+
+fn asynchronous(kind: Kind, pressure: bool) -> bool {
+    !pressure && matches!(kind, Kind::Upload | Kind::ReadBack | Kind::Shared)
 }
 
 /// A piece of `len` bytes of a heap of `kind`: the heap, its number and the
@@ -328,23 +351,29 @@ fn retire_uploads(heaps: Vec<Heap>) {
 /// releases it before. Only misses serialize, and only within the same kind.
 #[track_caller]
 fn take(device: &ID3D12Device, kind: Kind, len: u64) -> Option<(ID3D12Heap, usize, u64)> {
-    let one = crate::perf_flags::heap_grow_one();
+    let one = kind == Kind::Mirror || crate::perf_flags::heap_grow_one();
     let pack = kind == Kind::Card && fit::enabled();
     let mut growth = None;
     loop {
         let mut pools = pools();
         let pool = &mut pools[kind as usize];
-        let fullest = pool
-            .heaps
-            .iter()
-            .enumerate()
-            .filter_map(|(i, h)| {
-                let h = h.as_ref()?;
-                if pack && h.free_bytes < len { return None; }
-                let (&at, &n) = h.free.iter().find(|&(_, &n)| n >= len)?;
-                Some((h.free_bytes, i, at, n))
-            })
-            .min_by_key(|&(free, ..)| free);
+        // The first heap wins equal occupancy, as in min_by_key.
+        // Skip fragmented maps that cannot improve the result.
+        let mut fullest = None;
+        let mut best = u64::MAX;
+        for (i, slot) in pool.heaps.iter().enumerate() {
+            let Some(h) = slot else { continue };
+            if h.free_bytes < len || h.free_bytes >= best {
+                continue;
+            }
+            if let Some((&at, &n)) = h.free.iter().find(|&(_, &n)| n >= len) {
+                best = h.free_bytes;
+                fullest = Some((best, i, at, n));
+                if best == len {
+                    break;
+                }
+            }
+        }
         if let Some((_, i, at, n)) = fullest
             && let Some(h) = pool.heaps[i].as_mut()
         {
@@ -363,6 +392,9 @@ fn take(device: &ID3D12Device, kind: Kind, len: u64) -> Option<(ID3D12Heap, usiz
             }
             return Some(result);
         }
+        if kind == Kind::Mirror && pool.heaps.iter().any(Option::is_some) {
+            return None;
+        }
         if pool.growth != Growth::Ready && !pool.growth.allowed(crate::host::now_ms()) {
             return None;
         }
@@ -373,6 +405,12 @@ fn take(device: &ID3D12Device, kind: Kind, len: u64) -> Option<(ID3D12Heap, usiz
         // heap or the GPU may have finished using a piece in the meantime.
         drop(pools);
         growth = Some(GROWTH[kind as usize].lock().unwrap_or_else(|e| e.into_inner()));
+    }
+    if kind == Kind::Mirror && !room_for_mirror(
+        crate::host::available_physical_ram(), crate::host::available_commit_headroom(),
+        PRESSURE.load(Ordering::Relaxed),
+    ) {
+        return None;
     }
     let made = grow(device, kind, len)?;
     drop(growth);
@@ -394,7 +432,7 @@ fn grow(device: &ID3D12Device, kind: Kind, len: u64) -> Option<(ID3D12Heap, usiz
             }
             Kind::Upload => D3D12_HEAP_PROPERTIES { Type: D3D12_HEAP_TYPE_UPLOAD, ..Default::default() },
             Kind::ReadBack => D3D12_HEAP_PROPERTIES { Type: D3D12_HEAP_TYPE_READBACK, ..Default::default() },
-            Kind::Shared => D3D12_HEAP_PROPERTIES {
+            Kind::Shared | Kind::Mirror => D3D12_HEAP_PROPERTIES {
                 Type: D3D12_HEAP_TYPE_CUSTOM,
                 CPUPageProperty: D3D12_CPU_PAGE_PROPERTY_WRITE_BACK,
                 MemoryPoolPreference: D3D12_MEMORY_POOL_L0,
@@ -480,10 +518,10 @@ fn put_back(kind: Kind, heap: usize, mut at: u64, mut len: u64) {
         if !h.empty() {
             return;
         }
-        if kind.on_card() || retain {
+        if kind.on_card() || retain || kind == Kind::Mirror {
             h.empty_since = Some(crate::host::now_ms());
         }
-        if retain && pool.heaps.iter().flatten().filter(|h| h.empty()).count() <= UPLOAD_LIMIT {
+        if retain && !PRESSURE.load(Ordering::Relaxed) && pool.heaps.iter().flatten().filter(|h| h.empty()).count() <= UPLOAD_LIMIT {
             return;
         }
         if pool.heaps.iter().enumerate().any(|(i, h)| i != heap && h.as_ref().is_some_and(Heap::empty)) {
@@ -497,11 +535,21 @@ fn put_back(kind: Kind, heap: usize, mut at: u64, mut len: u64) {
 }
 
 fn release(kind: Kind, released: Option<Heap>) {
-    if let Some(h) = released {
-        crate::hostmem::heap_of_pieces_gone(kind.place(), h.size);
-        COUNT[3].fetch_add(1, Ordering::Relaxed);
-        drop(h);
+    let Some(h) = released else { return };
+    if asynchronous(kind, PRESSURE.load(Ordering::Relaxed)) {
+        if let Err(h) = offload(kind, h) {
+            release_now(kind, h);
+        }
+    } else {
+        release_now(kind, h);
     }
+}
+
+fn release_now(kind: Kind, h: Heap) {
+    let size = h.size;
+    drop(h);
+    crate::hostmem::heap_of_pieces_gone(kind.place(), size);
+    COUNT[3].fetch_add(1, Ordering::Relaxed);
 }
 
 fn spare_idle(empty_since: Option<u64>, now: u64) -> bool {
@@ -515,6 +563,7 @@ pub(crate) fn trim_idle_card_spare() {
     if !crate::cardmem::tight_budget() || !crate::cardmem::figures().is_some_and(|f| f.used >= f.target()) {
         return;
     }
+    crate::dlssfg::trim_idle_inputs();
     let now = crate::host::now_ms();
     for kind in [Kind::Card, Kind::GeometryTiles, Kind::CardTilesFixed] {
         let released = {
@@ -533,6 +582,149 @@ pub(crate) fn trim_idle_card_spare() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn mirror_growth_and_reaper_have_independent_memory_limits() {
+        assert!(!Kind::Mirror.on_card());
+        assert_eq!(heap_size_of(Kind::Mirror), 16 * MIRROR_MAX);
+        assert!(room_for_mirror(Some(HOST_MARGIN), Some(HOST_MARGIN), false));
+        for low in [None, Some(0), Some(HOST_MARGIN - 1)] {
+            assert!(!room_for_mirror(low, Some(u64::MAX), false));
+            assert!(!room_for_mirror(Some(u64::MAX), low, false));
+        }
+        assert!(!room_for_mirror(Some(u64::MAX), Some(u64::MAX), true));
+        for kind in [Kind::Upload, Kind::ReadBack, Kind::Shared] {
+            assert!(asynchronous(kind, false));
+            assert!(!asynchronous(kind, true));
+        }
+        for kind in [Kind::Card, Kind::GeometryTiles, Kind::CardTilesFixed, Kind::Mirror] {
+            assert!(!asynchronous(kind, false));
+        }
+    }
+
+    #[test]
+    #[ignore = "standalone allocation and reuse test; WARP or explicit NVIDIA opt-in"]
+    fn wave1c_mirror_warp() {
+        use windows::Win32::Graphics::Direct3D::D3D_FEATURE_LEVEL_11_0;
+        use windows::Win32::Graphics::Dxgi::{CreateDXGIFactory1, IDXGIAdapter, IDXGIFactory4};
+        let mut device: Option<ID3D12Device> = None;
+        let hardware = std::env::var("SANT_TEST_NVIDIA").as_deref() == Ok("1");
+        let label = if hardware { "NVIDIA" } else { "WARP" };
+        // SAFETY: local adapter and output live through device creation.
+        unsafe {
+            let factory = CreateDXGIFactory1::<IDXGIFactory4>().unwrap();
+            let adapter = if hardware {
+                let a = (0..16).filter_map(|i| factory.EnumAdapters1(i).ok())
+                    .find(|a| a.GetDesc1().is_ok_and(|d| d.VendorId == 0x10de)).expect("NVIDIA adapter");
+                let desc = a.GetDesc1().unwrap();
+                eprintln!("adapter {}", String::from_utf16_lossy(&desc.Description).trim_end_matches('\0'));
+                a.cast::<IDXGIAdapter>().unwrap()
+            } else {
+                factory.EnumWarpAdapter::<IDXGIAdapter>().unwrap()
+            };
+            D3D12CreateDevice(&adapter, D3D_FEATURE_LEVEL_11_0, &mut device).unwrap();
+        }
+        let device = device.unwrap();
+        assert!(mirror(&device, 0).is_none());
+        assert!(mirror(&device, STEP + 1).is_none());
+        assert!(mirror(&device, MIRROR_MAX + STEP).is_none());
+        let free = || pools()[Kind::Mirror as usize].heaps[0].as_ref().unwrap().free_bytes;
+        let mut held = Vec::new();
+        for _ in 0..MIRROR_HEAP / MIRROR_MAX {
+            let (resource, ptr) = mirror(&device, MIRROR_MAX).unwrap();
+            // SAFETY: the whole 1 MiB mapped buffer is ours.
+            unsafe { ptr.write_bytes(0xa5, MIRROR_MAX as usize) };
+            held.push(resource);
+        }
+        assert_eq!(free(), 0);
+        let last = held[0].clone();
+        drop(held.remove(0));
+        assert!(mirror(&device, STEP).is_none());
+        drop(last);
+        assert_eq!(free(), MIRROR_MAX);
+        let (again, ptr) = mirror(&device, MIRROR_MAX).unwrap();
+        // SAFETY: the only free range has just been reused and is fully mapped.
+        assert!(unsafe { std::slice::from_raw_parts(ptr, MIRROR_MAX as usize) }.iter().all(|&v| v == 0));
+        drop(again);
+        drop(held);
+        assert_eq!(free(), MIRROR_HEAP);
+        let begin = std::time::Instant::now();
+        for i in 1..=2048 {
+            let bytes = (i % 16 + 1) * STEP;
+            let (buffer, ptr) = mirror(&device, bytes).unwrap();
+            // SAFETY: the first and last bytes lie in the new mapped range.
+            unsafe {
+                assert_eq!(*ptr, 0);
+                assert_eq!(*ptr.add(bytes as usize - 1), 0);
+                *ptr = 0xa5;
+                *ptr.add(bytes as usize - 1) = 0x5a;
+            }
+            drop(buffer);
+        }
+        let elapsed = begin.elapsed();
+        // WARP comparison. Model the original CPU-visible committed buffer,
+        // including Map, and touch exactly the same first and last bytes.
+        let props = D3D12_HEAP_PROPERTIES {
+            Type: D3D12_HEAP_TYPE_CUSTOM,
+            CPUPageProperty: D3D12_CPU_PAGE_PROPERTY_WRITE_BACK,
+            MemoryPoolPreference: D3D12_MEMORY_POOL_L0,
+            ..Default::default()
+        };
+        let mut times = [Vec::new(), Vec::new()];
+        let mut dirty_committed = 0;
+        for run in 0..10 {
+            let begin = std::time::Instant::now();
+            for i in 1..=512 {
+                let bytes = (i % 16 + 1) * STEP;
+                let (buffer, ptr) = if run % 2 == 0 {
+                    let desc = D3D12_RESOURCE_DESC {
+                        Dimension: D3D12_RESOURCE_DIMENSION_BUFFER, Width: bytes, Height: 1,
+                        DepthOrArraySize: 1, MipLevels: 1, SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
+                        Layout: D3D12_TEXTURE_LAYOUT_ROW_MAJOR, Flags: D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS,
+                        ..Default::default()
+                    };
+                    let mut buffer: Option<ID3D12Resource> = None;
+                    let mut data = std::ptr::null_mut();
+                    // SAFETY: WARP device and CPU-visible host allocation.
+                    unsafe {
+                        device.CreateCommittedResource(&props, D3D12_HEAP_FLAG_NONE, &desc,
+                            D3D12_RESOURCE_STATE_COMMON, None, &mut buffer).unwrap();
+                        let buffer = buffer.unwrap();
+                        buffer.Map(0, None, Some(&mut data)).unwrap();
+                        (buffer, data.cast::<u8>())
+                    }
+                } else {
+                    mirror(&device, bytes).unwrap()
+                };
+                assert!(!ptr.is_null());
+                // SAFETY: the mapped region covers both bytes.
+                unsafe {
+                    if run % 2 == 0 {
+                        dirty_committed += usize::from(*ptr != 0 || *ptr.add(bytes as usize - 1) != 0);
+                    } else {
+                        assert_eq!(*ptr, 0, "pooled start run={run} i={i}");
+                        assert_eq!(*ptr.add(bytes as usize - 1), 0, "pooled tail run={run} i={i}");
+                    }
+                    *ptr = 0xa5;
+                    *ptr.add(bytes as usize - 1) = 0x5a;
+                }
+                drop(buffer);
+            }
+            times[run % 2].push(begin.elapsed().as_micros());
+        }
+        eprintln!("{label} 512 allocations: [committed, pooled] us {times:?}, nonzero committed samples {dirty_committed}");
+        let removed = {
+            let mut pools = pools();
+            let heaps = &mut pools[Kind::Mirror as usize].heaps;
+            assert_eq!(heaps.len(), 1);
+            let h = heaps[0].take().unwrap();
+            assert!(h.empty());
+            assert_eq!(h.free, BTreeMap::from([(0, MIRROR_HEAP)]));
+            h
+        };
+        release_now(Kind::Mirror, removed);
+        eprintln!("{label} 2048 reuses in {elapsed:?}, one 16 MiB heap, all ranges returned");
+    }
 
     #[test]
     fn transient_memory_pressure_does_not_disable_a_pool_for_the_session() {
@@ -567,7 +759,7 @@ mod tests {
         assert!(Kind::CardTilesFixed.on_card() && Kind::Card.on_card());
         assert!(!Kind::Upload.on_card() && !Kind::ReadBack.on_card() && !Kind::Shared.on_card());
         assert!(matches!(Kind::CardTilesFixed.place(), crate::hostmem::Place::Card));
-        assert_eq!(Kind::GeometryTiles as usize, KINDS - 1);
+        assert_eq!(Kind::Mirror as usize, KINDS - 1);
         assert_eq!(heap_size_of(Kind::CardTilesFixed), FIXED_TILE_HEAP);
         assert_eq!(heap_size_of(Kind::Card), heap_size());
         // (LarpCity PR #5691: HEAP on a large card, SMALL_CARD_HEAP under 10 GiB.)
@@ -654,11 +846,39 @@ impl Piece {
         if left == 0 {
             // SAFETY: the last reference: made by `Box::into_raw` in `buffer`.
             let piece = unsafe { Box::from_raw(this.cast::<Piece>()) };
-            crate::hostmem::piece_back(piece.pool, piece.kind.place(), piece.len);
-            give(piece.kind, piece.heap, piece.at, piece.len);
+            // The last COM reference and all previously submitted GPU
+            // work must both be gone before a mapped range is zeroed.
+            if piece.kind == Kind::Mirror && crate::host::started() > crate::host::finished() {
+                crate::host::retire(piece);
+            }
         }
         left
     }
+}
+
+impl Drop for Piece {
+    fn drop(&mut self) {
+        crate::hostmem::piece_back(self.pool, self.kind.place(), self.len);
+        give(self.kind, self.heap, self.at, self.len);
+    }
+}
+
+/// Mandy-style small mapped copies. The full aligned range, including
+/// any padding read by views, must look like a new zeroed allocation.
+pub(crate) fn mirror(device: &ID3D12Device, size: u64) -> Option<(ID3D12Resource, *mut u8)> {
+    if size == 0 || size > MIRROR_MAX || !size.is_multiple_of(STEP) {
+        return None;
+    }
+    let resource = buffer(device, Kind::Mirror, crate::hostmem::Pool::Copies, size,
+        D3D12_RESOURCE_STATE_COMMON, D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS)?;
+    let mut ptr = std::ptr::null_mut();
+    // SAFETY: exclusive piece, not yet published. Map covers the whole buffer.
+    unsafe {
+        resource.Map(0, None, Some(&mut ptr)).ok()?;
+        if ptr.is_null() { return None; }
+        ptr.cast::<u8>().write_bytes(0, size as usize);
+    }
+    Some((resource, ptr.cast()))
 }
 
 /// A buffer of `size` bytes of `kind` for `pool`, placed in a heap of ours,
@@ -675,7 +895,7 @@ pub(crate) fn buffer(
     flags: D3D12_RESOURCE_FLAGS,
 ) -> Option<ID3D12Resource> {
     let len = size.max(1).next_multiple_of(STEP);
-    if len > MOST {
+    if len > MOST || (kind == Kind::Mirror && len > MIRROR_MAX) {
         return None;
     }
     let (heap, number, at) = take(device, kind, len)?;
