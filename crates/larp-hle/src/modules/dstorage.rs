@@ -36,6 +36,7 @@ use larp_gpu::mips::Destination;
 
 mod stats;
 mod store;
+mod reuse;
 
 use stats::{Phase, Served, Stamp};
 
@@ -1296,7 +1297,7 @@ fn unpack(request: &Request, bc: u8, tables: Option<&Tables>, source: &[u8], out
         Some(tables) => stats::timed(Phase::Unpack, || bcpack::decode(bc, source, out, tables))
             .map(|()| out.len())
             .map_err(|e| fail(request, INVALID_DATA, &e.to_string())),
-        None => inflate(source, out).map_err(|hr| fail(request, hr, "zlib")),
+        None => reuse::inflate(source, out).map_err(|hr| fail(request, hr, "zlib")),
     }
 }
 

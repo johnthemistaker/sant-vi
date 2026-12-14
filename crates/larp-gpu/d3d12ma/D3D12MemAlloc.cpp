@@ -4996,11 +4996,13 @@ bool BlockMetadata_TLSF::CreateAllocationRequest(
     // with the same result. In a pool of many heaps with fragmented free space every heap that could
     // not take a texture walked every free block it has, 15 ms a frame in a trace.
     UINT32 searchEnd = m_ListsCount;
+    // Clancy 8ae3a244: lower bins cannot hold allocSize, independently
+    // of the optional tighter upper bound.
+    const UINT32 lowest = GetListIndex(allocSize);
+    if (lowest > 0 && nextListIndex < lowest - 1)
+        nextListIndex = lowest - 1;
     if (g_LarpTlsfNarrowSearch.load(std::memory_order_relaxed))
     {
-        const UINT32 lowest = GetListIndex(allocSize);
-        if (nextListIndex + 1 < lowest)
-            nextListIndex = lowest - 1;
         UINT32 upperIndex = 0;
         if (FindFreeBlock(sizeForNextList, upperIndex) == NULL)
             searchEnd = D3D12MA_MIN(m_ListsCount, GetListIndex(sizeForNextList));

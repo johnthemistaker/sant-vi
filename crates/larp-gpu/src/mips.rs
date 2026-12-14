@@ -631,14 +631,39 @@ pub(crate) struct Mips {
     store: Store,
 }
 
-static MIPS: Mutex<Option<Mips>> = Mutex::new(None);
+static MIPS: std::sync::RwLock<Option<Mips>> = std::sync::RwLock::new(None);
+static KEPT_BYTES: AtomicU64 = AtomicU64::new(0);
+
+// Read probes neither start an upload nor mutate slot ownership. A missing
+// registry is indistinguishable from a registry with no registered handles.
+fn read_mips<R>(f: impl FnOnce(&Mips) -> R) -> R {
+    let g = MIPS.read().unwrap_or_else(|e| e.into_inner());
+    if let Some(m) = g.as_ref() { return f(m); }
+    drop(g);
+    with_mips(|m| f(m))
+}
+
+fn record_ref(m: &Mips, handle: u64) -> Result<&Record, usize> {
+    let (index, generation) = parts(handle).ok_or(UNKNOWN)?;
+    let slot = m.slots.get(index as usize).ok_or(UNKNOWN)?;
+    if generation == 0 { return Err(UNKNOWN); }
+    if slot.generation != generation { return Err(STALE); }
+    slot.record.as_ref().ok_or(STALE)
+}
+
+fn mip_record_ref(m: &Mips, handle: u64) -> Result<&Record, usize> {
+    record_ref(m, handle).and_then(|r| if r.loaded.is_some() { Err(OTHER_KIND) } else { Ok(r) })
+}
 
 fn with_mips<R>(f: impl FnOnce(&mut Mips) -> R) -> R {
     // Before the lock: start the make-ahead thread on the run's first call
     // into this module, never under `MIPS` or `OPS` (larpcity/larp#6457).
     let _ = ahead_maker();
-    let mut g = MIPS.lock().unwrap_or_else(|e| e.into_inner());
-    f(g.get_or_insert_with(Mips::default))
+    let mut g = MIPS.write().unwrap_or_else(|e| e.into_inner());
+    let m = g.get_or_insert_with(Mips::default);
+    let result = f(m);
+    KEPT_BYTES.store(m.store.kept_bytes, Relaxed);
+    result
 }
 
 /// Buffers registered and not landed: with none, a request's destination
@@ -864,7 +889,7 @@ pub fn set_levels(handle: u64, first: u32) {
 /// [`kept_check`], which reads it to compare). A handle not known reads, as
 /// before ([`read_into`] counts it).
 pub fn wants_reads(handle: u64) -> bool {
-    with_mips(|m| match mip_record(m, handle) {
+    read_mips(|m| match mip_record_ref(m, handle) {
         Ok(r) => kept_check() || !r.changes.back().is_some_and(|c| !c.issued && c.found),
         Err(_) => true,
     })
@@ -973,7 +998,7 @@ pub fn issued(handle: u64) {
 /// before it releases or drops: `tex_mip_release_ready_q`,
 /// `tex_mip_drop_ready_q` are true when this is false).
 pub fn reads_pending(handle: u64) -> bool {
-    with_mips(|m| match mip_record(m, handle) {
+    read_mips(|m| match mip_record_ref(m, handle) {
         Ok(r) => r.changes.iter().any(|c| c.open > 0),
         Err(kind) => {
             premise(kind, || format!("reads_pending({handle:#x})"));
@@ -1046,7 +1071,7 @@ pub(crate) fn view_of(resource: &[u32; 14], desc: &[u32; 16], slot: u64, via_dev
     let handle = u64::from(desc[10]) | u64::from(desc[11]) << 32;
     add(if via_device { VIEWS_DEVICE } else { VIEWS }, 1);
     let first = crate::resource::first_mip(desc);
-    with_mips(|m| match record(m, handle) {
+    read_mips(|m| match record_ref(m, handle) {
         Err(kind) => premise(kind, || format!("a view of {handle:#x} at slot {slot:#x}")),
         Ok(r) => {
             if crate::resource::placed_desc_key(resource) != r.key {
@@ -1102,7 +1127,7 @@ pub fn destination(at: usize, len: usize) -> Destination {
         return Destination::Title;
     }
     let end = at.saturating_add(len);
-    let found = with_mips(|m| {
+    let found = read_mips(|m| {
         let before = m.buffers.range(..=at).next_back().filter(|&(&a, b)| a + b.memory.len > at);
         let after = m.buffers.range(at..end).next().filter(|&(&a, _)| a > at);
         match (before, after) {
@@ -1895,7 +1920,7 @@ pub struct CpuImage {
 /// The plain image of level 0 kept for a handle handed out with
 /// [`Range::cpu_read`]; none while level 0 has not been detiled for it.
 pub fn cpu_image(handle: u64) -> Option<CpuImage> {
-    with_mips(|m| match mip_record(m, handle) {
+    read_mips(|m| match mip_record_ref(m, handle) {
         Ok(r) => r.cpu_image.clone(),
         Err(kind) => {
             premise(kind, || format!("cpu_image({handle:#x})"));
@@ -2128,10 +2153,9 @@ fn kept_cap() -> Option<u64> {
     })
 }
 
-/// The bytes of the kept textures (`crate::hostmem`'s line), under the
-/// handles' lock.
+/// Last committed count for memory telemetry. Never used for slot lifetime.
 pub(crate) fn kept_bytes() -> u64 {
-    with_mips(|m| m.store.kept_bytes)
+    KEPT_BYTES.load(Relaxed)
 }
 
 /// The store's look at the card's memory once per frame (`Host::mips_send`,
@@ -2273,10 +2297,11 @@ fn check_compaction() {
     };
     // Under pressure we can retry on the next tick if a worker is
     // publishing a change. Never stall a submission for optional upkeep.
-    if let Ok(mut guard) = MIPS.try_lock()
+    if let Ok(mut guard) = MIPS.try_write()
         && let Some(m) = guard.as_mut()
     {
         compact(m, selected, bounded);
+        KEPT_BYTES.store(m.store.kept_bytes, Relaxed);
     }
 }
 
@@ -2550,6 +2575,9 @@ struct Unsent {
 // SAFETY: detiling finishes before publication. The upload allocation is
 // dedicated or cut from an append-only arena, and the card only reads it.
 unsafe impl Send for Unsent {}
+// SAFETY: detile completes before publication. The retained buffer pins
+// immutable upload bytes. Only exclusive registry access can remove it.
+unsafe impl Sync for Unsent {}
 
 thread_local! {
     /// The loaded textures handed out on this thread since its last place
@@ -2738,7 +2766,7 @@ fn send_loaded_detile(handle: u64, job: LoadedDetile) -> Result<(), LoadedDetile
 
 fn run_loaded_detile(handle: u64, job: LoadedDetile) {
     let finished = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        if with_mips(|m| record(m, handle).is_ok()) {
+        if read_mips(|m| record_ref(m, handle).is_ok()) {
             let (upload, unsent) = loaded_detile(job.texture, &job.shape, &job.hosted, &job.snapshot.0);
             publish_loaded_detile(handle, &job.hosted, upload, unsent);
         }
@@ -2792,7 +2820,7 @@ fn loaded_detile(texture: usize, shape: &Arc<Shape>, hosted: &Arc<Hosted>, bytes
 
 /// Whether `handle` is a loaded handle that lives.
 pub fn is_loaded(handle: u64) -> bool {
-    with_mips(|m| record(m, handle).is_ok_and(|r| r.loaded.is_some()))
+    read_mips(|m| record_ref(m, handle).is_ok_and(|r| r.loaded.is_some()))
 }
 
 /// Whether the texture's memory field names loaded handle `handle`: true
@@ -3143,7 +3171,7 @@ pub fn level_image(handle: u64, level: u32) -> Option<CpuImage> {
 /// element.
 pub fn memory_start(handle: u64, len: usize) -> Option<Vec<u8>> {
     let _zone = larp_tracy::zone!("mips: a loaded texture's memory rebuilt");
-    let layout = with_mips(|m| match record(m, handle) {
+    let layout = read_mips(|m| match record_ref(m, handle) {
         Ok(r) if r.loaded.is_some() => r.shown.as_ref().map(|(_, shape, _)| shape.layout().clone()),
         _ => None,
     });
