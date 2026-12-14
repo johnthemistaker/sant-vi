@@ -15082,8 +15082,7 @@ impl Host {
             let drawn = !over.is_empty();
             let mut state = D3D12_RESOURCE_STATE_PRESENT;
             let to = |state: &mut D3D12_RESOURCE_STATES, next: D3D12_RESOURCE_STATES| {
-                list.ResourceBarrier(&[transition(&back, *state, next)]);
-                *state = next;
+                transition_present_buffer(list, &back, state, next);
             };
             to(&mut state, D3D12_RESOURCE_STATE_COPY_DEST);
             // Experimental native Frame Warp: runs strictly on the HUDless 3D
@@ -15165,9 +15164,7 @@ impl Host {
             #[cfg(feature = "diagnostics")]
             let rows = crate::passrec::rows(list, texture, frame);
             crate::barriers::record_textures(list, &unread);
-            if state != D3D12_RESOURCE_STATE_PRESENT {
-                list.ResourceBarrier(&[transition(&back, state, D3D12_RESOURCE_STATE_PRESENT)]);
-            }
+            to(&mut state, D3D12_RESOURCE_STATE_PRESENT);
             crate::cardzones::layer_close(list);
             copy.close();
             let flown = match slot {
@@ -16057,6 +16054,27 @@ fn in_flight(history: &[D3D12_AUTO_BREADCRUMB_OP], markers: &[(u32, String)], do
     }
     text
 }
+
+// The title UI and the overlay can draw consecutively into the same back
+// buffer. A capture between them can also transition it to COPY_SOURCE.
+fn transition_present_buffer(
+    list: &ID3D12GraphicsCommandList,
+    back: &ID3D12Resource,
+    state: &mut D3D12_RESOURCE_STATES,
+    next: D3D12_RESOURCE_STATES,
+) -> bool {
+    if *state != next {
+        // SAFETY: the presenter keeps the back buffer alive and tracks its state on this open list.
+        unsafe { list.ResourceBarrier(&[transition(back, *state, next)]) };
+        *state = next;
+        true
+    } else {
+        false
+    }
+}
+
+#[cfg(test)]
+mod present_barriers;
 
 pub(crate) fn transition(
     resource: &ID3D12Resource,
