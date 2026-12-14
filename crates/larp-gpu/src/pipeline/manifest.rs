@@ -526,8 +526,16 @@ fn video_identity(parts: &Parts) -> Option<([u8; 32], Option<[u8; 32]>)> {
     let known = blake3::Hash::from_hex("7678ad1a29104dcae46ad9e742fcae7cb776d4ebe6f8c4a1a27ea491a30f4094").ok()?;
     if candidate != *known.as_bytes() { return None; }
     // Write with THIS executable’s identity on the next normal save.
+    // Only reuse b25b87ed for this presentation change. All descriptor
+    // inputs above, per-blob checks and the new writer ID remain mandatory.
+    let parent = if option_env!("SANT_XEFG_BASE") == Some("b25b87edaec84346f5cc3566d2e61390d630cae5") {
+        prior.exe = *blake3::Hash::from_hex("616a7251b5f56b10cb781e71a746ba49f93b412ea7d1409764cff8101e6694fa").ok()?.as_bytes();
+        prior.identity()
+    } else {
+        candidate
+    };
     prior.exe = parts.exe;
-    Some((prior.identity(), Some(candidate)))
+    Some((prior.identity(), Some(parent)))
 }
 
 /// The settings a translation runs with, matching `crate::shader_cache::build`.
