@@ -20,11 +20,12 @@ pub const BUILT_IN: &str = "pass:29/28/28/28/34/28,albedo:0,specular:2f0sq,norma
 
 const FFX_HDR: u32 = 1 << 0;
 const FRESH_FRAMES: u64 = 4;
-const GIVE_UP_AFTER: u64 = 30;
+const FAILURES_BEFORE_PAUSE: u64 = 30;
+const RETRY_FRAMES: u64 = 180;
 
 /// Override from `settings.rs`: 0 = unset (use env), 1 = off, 2 = on.
 static ASKED_OVERRIDE: AtomicU8 = AtomicU8::new(0);
-static GIVEN_UP: AtomicBool = AtomicBool::new(false);
+static RETRY_AT: AtomicU64 = AtomicU64::new(0);
 static FAILED_IN_A_ROW: AtomicU64 = AtomicU64::new(0);
 static USED: AtomicU64 = AtomicU64::new(0);
 static FELL_BACK: AtomicU64 = AtomicU64::new(0);
@@ -53,6 +54,8 @@ pub fn ask(on: Option<bool>) {
     };
     ASKED_OVERRIDE.store(code, Relaxed);
     if !asked() {
+        RETRY_AT.store(0, Relaxed);
+        FAILED_IN_A_ROW.store(0, Relaxed);
         release_guides();
     }
 }
@@ -69,22 +72,39 @@ pub fn asked() -> bool {
 }
 
 pub(crate) fn ready() -> bool {
-    asked() && crate::dlss::rr_available() && !GIVEN_UP.load(Relaxed)
+    asked() && crate::dlss::rr_available() && !paused()
+}
+
+fn paused() -> bool {
+    let deadline = RETRY_AT.load(Relaxed);
+    deadline != 0 && crate::queue::presented() < deadline
+}
+
+fn retry_after(frame: u64, failures: u64, creation: bool) -> Option<u64> {
+    (creation || failures >= FAILURES_BEFORE_PAUSE).then(|| frame.saturating_add(RETRY_FRAMES))
+}
+
+fn pause_after_failure(creation: bool) {
+    let failures = FAILED_IN_A_ROW.fetch_add(1, Relaxed) + 1;
+    if let Some(until) = retry_after(crate::queue::presented(), failures, creation) {
+        RETRY_AT.fetch_max(until, Relaxed);
+        tracing::warn!(until, failures, "Ray Reconstruction: temporarily using SR after an NGX refusal");
+    }
 }
 
 pub fn status() -> String {
     if !crate::dlss::rr_available() {
         return "Unavailable (NGX SuperSamplingDenoising missing; check bin/dlss/nvngx_dlssd.dll).".to_owned();
     }
-    if GIVEN_UP.load(Relaxed) {
-        return "Fell back to DLSS SR after driver refusals.".to_owned();
+    if paused() {
+        return "DLSS SR active after an NGX refusal. RR will retry automatically.".to_owned();
     }
     if !asked() {
         return "Off (DLSS Super Resolution active).".to_owned();
     }
     let used = USED.load(Relaxed);
     let fell = FELL_BACK.load(Relaxed);
-    if used > 0 {
+    if used > 0 && LAST_TAKEN.load(Relaxed) == 2 {
         format!("Active ({used} upscalings, {fell} SR fallbacks).")
     } else {
         "On (waiting for G-buffer pass).".to_owned()
@@ -392,10 +412,14 @@ pub(crate) fn took(by_rr: bool) {
 
 pub(crate) fn eval_succeeded() {
     FAILED_IN_A_ROW.store(0, Relaxed);
-    USED.fetch_add(1, Relaxed);
+    let resumed = RETRY_AT.swap(0, Relaxed) != 0;
+    if USED.fetch_add(1, Relaxed) == 0 || resumed {
+        tracing::info!(resumed, "Ray Reconstruction: NGX evaluation succeeded");
+    }
 }
 
 pub(crate) fn creation_failed() {
+    pause_after_failure(true);
     let _ = fallback("NGX could not create the Ray Reconstruction feature");
 }
 
@@ -405,9 +429,7 @@ pub(crate) fn release_guides() {
 
 pub(crate) fn eval_failed(code: u32) {
     let _ = fallback(&format!("NGX EvaluateFeature refused Ray Reconstruction ({code:#x})"));
-    if FAILED_IN_A_ROW.fetch_add(1, Relaxed) + 1 >= GIVE_UP_AFTER && !GIVEN_UP.swap(true, Relaxed) {
-        tracing::warn!("Ray Reconstruction: {GIVE_UP_AFTER} consecutive NGX refusals; falling back to DLSS SR for this run");
-    }
+    pause_after_failure(false);
 }
 
 pub(crate) struct Guides {
@@ -613,6 +635,14 @@ pub(crate) fn gather(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn video_rr_refusals_allow_recovery_without_recreating_each_frame() {
+        assert_eq!(retry_after(100, 1, true), Some(280));
+        assert_eq!(retry_after(100, 29, false), None);
+        assert_eq!(retry_after(100, 30, false), Some(280));
+        assert_eq!(retry_after(u64::MAX - 3, 31, false), Some(u64::MAX));
+    }
 
     #[test]
     fn built_in_map_matches_default_gbuffer() {

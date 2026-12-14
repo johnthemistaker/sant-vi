@@ -15038,10 +15038,11 @@ impl Host {
                 }
                 let (sync_interval, flags) = present_params();
                 let present_t0 = std::time::Instant::now();
-                presented(p.swap_chain.Present(sync_interval, flags));
+                let hr = p.swap_chain.Present(sync_interval, flags);
+                presented(hr);
                 note_hitch_us(HITCH_PRESENT, present_t0.elapsed().as_micros() as u64);
                 if xefg {
-                    crate::xefg::after_present();
+                    crate::xefg::after_present(hr.0);
                 }
                 if flown != 0 {
                     present_ahead(flown, air, called.elapsed());

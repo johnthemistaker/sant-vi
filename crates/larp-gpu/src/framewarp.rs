@@ -115,7 +115,7 @@ pub fn init_from_env() {
     });
 }
 
-/// Selected only by the manual frame_warp entry in settings.ini.
+/// The settings loader resolves LARP_FRAME_WARP before the INI value.
 pub fn set_mode(mode: Mode) {
     init_from_env();
     let prev = MODE.swap(mode as u8, Ordering::AcqRel);
@@ -136,10 +136,72 @@ pub fn mode() -> Mode {
     Mode::from_u8(MODE.load(Ordering::Relaxed))
 }
 
-/// Fast-path check: true when Reflex 2 Frame Warp is enabled.
+// Capability discovery, feature creation and evaluation are three distinct
+// stages. Never infer support from a driver version, a file, or Reflex markers.
+static CAPS: OnceLock<Result<(), &'static str>> = OnceLock::new();
+static FAILURE: OnceLock<&'static str> = OnceLock::new();
+
+fn capability(
+    available: Option<i32>,
+    update: Option<i32>,
+    result: Option<u32>,
+) -> Result<(), &'static str> {
+    if update.is_some_and(|v| v != 0) {
+        Err("Atualize o driver NVIDIA")
+    } else if result.is_some_and(|r| !crate::dlss::succeeded(r)) {
+        Err("NGX recusou Latewarp")
+    } else if available != Some(1) {
+        Err("NGX sem suporte a Latewarp")
+    } else {
+        Ok(())
+    }
+}
+
+pub(crate) fn inspect_caps(map: &crate::dlss::Map) {
+    if mode() == Mode::Off {
+        return;
+    }
+    let dll = latewarp_dll_path();
+    let available = map.get_i32(c"Latewarp.Available");
+    let update = map.get_i32(c"Latewarp.NeedsUpdatedDriver");
+    let result = map.get_i32(c"Latewarp.FeatureInitResult").map(|r| r as u32);
+    let major = map.get_i32(c"Latewarp.MinDriverVersionMajor");
+    let minor = map.get_i32(c"Latewarp.MinDriverVersionMinor");
+    let support = if dll.is_none() {
+        Err("DLL latewarp ausente")
+    } else {
+        capability(available, update, result)
+    };
+    tracing::info!(
+        ?dll, ?available, ?update, ?major, ?minor, ?result, ?support,
+        "frame warp: NGX capability query (feature 15)"
+    );
+    let _ = CAPS.set(support);
+}
+
+fn blocked() -> Option<&'static str> {
+    if let Some(reason) = FAILURE.get() {
+        return Some(*reason);
+    }
+    match CAPS.get() {
+        Some(Ok(())) if crate::dlss::ngx().is_some() => {}
+        Some(Err(reason)) => return Some(*reason),
+        _ => return Some("NGX não inicializado"),
+    }
+    if crate::xefg::presents()
+        || (crate::dlssfg::generated_each() != 0
+            && !(WITH_FG.load(Ordering::Relaxed)
+                && crate::dlssfg::running() == Some(crate::dlssfg::Generator::Dlss)))
+    {
+        return Some("Pausado com geração de quadros");
+    }
+    None
+}
+
+/// Eligible for input capture. Only successful evaluation sets ACTIVE_BACKEND.
 #[inline]
 pub fn active() -> bool {
-    MODE.load(Ordering::Relaxed) != Mode::Off as u8
+    MODE.load(Ordering::Acquire) != Mode::Off as u8 && blocked().is_none()
 }
 
 /// Whether `dlssfg::dispatched` should capture depth + camera inputs for Frame Warp.
@@ -159,7 +221,7 @@ pub(crate) fn with_fg_active() -> bool {
 pub(crate) struct OverlayStats {
     /// `0` = armed/idle, `1` = NVIDIA Reflex 2 (NGX).
     pub(crate) backend: u8,
-    pub(crate) missing_dll: bool,
+    pub(crate) blocked: Option<&'static str>,
     pub(crate) trusted: bool,
     pub(crate) gpu_us: u64,
     pub(crate) age_ms: f32,
@@ -170,14 +232,12 @@ pub(crate) struct OverlayStats {
 /// Lock-free live snapshot for the expanded overlay (`None` when Frame Warp is Off).
 #[inline]
 pub(crate) fn overlay_stats() -> Option<OverlayStats> {
-    if !active() {
+    if mode() == Mode::Off {
         return None;
     }
-    let backend = ACTIVE_BACKEND.load(Ordering::Relaxed);
-    let missing_dll = backend == 0 && latewarp_dll_path().is_none();
     Some(OverlayStats {
-        backend,
-        missing_dll,
+        backend: ACTIVE_BACKEND.load(Ordering::Acquire),
+        blocked: blocked(),
         trusted: TRUSTED_NOW.load(Ordering::Relaxed),
         gpu_us: u64::from(LAST_GPU_US.load(Ordering::Relaxed)),
         age_ms: LAST_AGE_MS_X10.load(Ordering::Relaxed) as f32 / 10.0,
@@ -188,22 +248,25 @@ pub(crate) fn overlay_stats() -> Option<OverlayStats> {
 
 /// Live status string for the in-game F10 menu.
 pub fn status() -> String {
-    if !active() {
+    if mode() == Mode::Off {
         return String::new();
     }
-    if ACTIVE_BACKEND.load(Ordering::Relaxed) == 0 && latewarp_dll_path().is_none() {
-        return "nvngx_latewarp.dll not found (place in dlss/ or streamline/)".to_owned();
+    if let Some(reason) = blocked() {
+        return reason.to_owned();
     }
     if !TRUSTED_NOW.load(Ordering::Relaxed) {
-        return "NVIDIA Reflex 2 (calibrating camera...)".to_owned();
+        return "Aguardando câmera ou calibração".to_owned();
+    }
+    if ACTIVE_BACKEND.load(Ordering::Acquire) == 0 {
+        return "Aguardando avaliação NGX".to_owned();
     }
     let gpu_us = LAST_GPU_US.load(Ordering::Relaxed);
     let age = LAST_AGE_MS_X10.load(Ordering::Relaxed) as f32 / 10.0;
     let deg = LAST_WARP_DEG_X100.load(Ordering::Relaxed) as f32 / 100.0;
     if gpu_us > 0 {
-        format!("NVIDIA Reflex 2 (NGX) | {gpu_us} us GPU | input age {age:.1} ms | {deg:.2} deg")
+        format!("Último warp NGX | {gpu_us} us GPU | entrada {age:.1} ms | {deg:.2} graus")
     } else {
-        "NVIDIA Reflex 2 (NGX)".to_owned()
+        "Warp avaliado pelo NGX".to_owned()
     }
 }
 
@@ -982,10 +1045,7 @@ impl NgxLatewarpState {
             );
             return None;
         }
-        tracing::info!(
-            dll = %latewarp_dll_path().unwrap_or_default().display(),
-            "frame warp: NVIDIA Reflex 2 NGX backend initialized (feature 15, 4-matrix gather path)"
-        );
+        tracing::debug!("frame warp: parameter map allocated, feature 15 pending");
         Some(Self {
             params,
             handle: std::ptr::null_mut(),
@@ -1056,6 +1116,7 @@ impl NgxLatewarpState {
                     height = out_size[1],
                     "frame warp (Reflex 2): CreateFeature(15) failed"
                 );
+                let _ = FAILURE.set("Falha ao criar Latewarp");
                 self.failed = true;
                 return false;
             }
@@ -1148,6 +1209,7 @@ impl NgxLatewarpState {
                 result = format_args!("{r:#x}"),
                 "frame warp (Reflex 2): EvaluateFeature failed"
             );
+            let _ = FAILURE.set("Falha ao avaliar Latewarp");
             self.failed = true;
             return false;
         }
@@ -1370,17 +1432,21 @@ impl FrameWarpEngine {
     }
 }
 
+static ENGINE: OnceLock<Mutex<FrameWarpEngine>> = OnceLock::new();
+
 fn engine() -> &'static Mutex<FrameWarpEngine> {
-    static ENG: OnceLock<Mutex<FrameWarpEngine>> = OnceLock::new();
-    ENG.get_or_init(|| Mutex::new(FrameWarpEngine::new()))
+    ENGINE.get_or_init(|| Mutex::new(FrameWarpEngine::new()))
 }
 
 /// Releases resolution-dependent Frame Warp textures before swapchain resize.
 pub(crate) fn before_resize() {
-    if !active() {
-        return;
-    }
-    if let Ok(mut eng) = engine().lock() {
+    // A rejected evaluation can still leave a live handle and output texture.
+    if let Some(engine) = ENGINE.get()
+        && let Ok(mut eng) = engine.lock()
+    {
+        ACTIVE_BACKEND.store(0, Ordering::Relaxed);
+        TRUSTED_NOW.store(false, Ordering::Relaxed);
+        GENERATION.fetch_add(1, Ordering::AcqRel);
         eng.before_resize();
     }
 }
@@ -1427,10 +1493,13 @@ pub(crate) fn record_warp(
     inputs: &WarpFrameInputs,
     fg_active: bool,
 ) -> Option<ID3D12Resource> {
-    if mode() == Mode::Off {
+    if !active() {
         return None;
     }
-    if fg_active && !WITH_FG.load(Ordering::Relaxed) {
+    // Only Streamline's HUDless tag path can coordinate warp with DLSS FG.
+    if (fg_active && !WITH_FG.load(Ordering::Relaxed))
+        || (!fg_active && crate::dlssfg::generated_each() != 0)
+    {
         SKIPPED_FRAMES.fetch_add(1, Ordering::Relaxed);
         return None;
     }
@@ -1450,8 +1519,6 @@ pub(crate) fn record_warp(
     let [dyaw, dpitch] = pred.turn;
     let turn_deg = dyaw.hypot(dpitch).to_degrees();
     let age_ms = pred.age_ms;
-    LAST_AGE_MS_X10.store((age_ms * 10.0).round() as u32, Ordering::Relaxed);
-    LAST_WARP_DEG_X100.store((turn_deg * 100.0).round() as u32, Ordering::Relaxed);
     if TRACE.load(Ordering::Relaxed) {
         tracing::info!(frame_ns = c.frame_ns, mouse_ns = c.mouse_ts, pad_ns = c.stick_ts,
             first = c.first, vehicle = c.vehicle, observed = ?pred.observed, raw = ?pred.raw,
@@ -1459,7 +1526,7 @@ pub(crate) fn record_warp(
             newer = pred.newer, age_ms, "frame warp: camera trace (radians)");
     }
 
-    if turn_deg < 0.02 {
+    if !pred.trusted || !turn_deg.is_finite() || turn_deg < 0.02 {
         return None;
     }
 
@@ -1469,9 +1536,12 @@ pub(crate) fn record_warp(
         eng.ngx = NgxLatewarpState::new();
     }
     if eng.ngx.is_none() {
+        let _ = FAILURE.set("Falha nos parâmetros NGX");
         return None;
     }
     if !eng.ensure_output(&host.device, out_size, color_fmt) {
+        tracing::warn!(?out_size, ?color_fmt, "frame warp: output allocation failed");
+        let _ = FAILURE.set("Falha na textura de saída");
         return None;
     }
     let output = eng.output.as_ref()?.clone();
@@ -1548,11 +1618,14 @@ pub(crate) fn record_warp(
     }
 
     if !ok {
+        ACTIVE_BACKEND.store(0, Ordering::Relaxed);
         SKIPPED_FRAMES.fetch_add(1, Ordering::Relaxed);
         return None;
     }
 
-    ACTIVE_BACKEND.store(1, Ordering::Relaxed);
+    LAST_AGE_MS_X10.store((age_ms * 10.0).round() as u32, Ordering::Relaxed);
+    LAST_WARP_DEG_X100.store((turn_deg * 100.0).round() as u32, Ordering::Relaxed);
+    ACTIVE_BACKEND.store(1, Ordering::Release);
     let warped = WARPED_FRAMES.fetch_add(1, Ordering::Relaxed) + 1;
     let should_log = eng
         .last_log
@@ -1564,6 +1637,7 @@ pub(crate) fn record_warp(
             age_ms = format_args!("{age_ms:.1}"),
             warp_deg = format_args!("{turn_deg:.2}"),
             warped,
+            low_latency = crate::reflex::low_latency_enabled(),
             first_person = FIRST_PERSON.load(Ordering::Relaxed),
             "frame warp (Reflex 2): telemetry"
         );
@@ -1625,6 +1699,16 @@ mod tests {
         assert_eq!(Mode::parse("nvidia"), Some(Mode::On));
         assert_eq!(Mode::parse("reflex2"), Some(Mode::On));
         assert_eq!(Mode::parse("bogus"), None);
+    }
+
+    #[test]
+    fn latewarp_requires_positive_support_and_honors_driver_refusals() {
+        assert!(capability(None, None, None).is_err());
+        assert!(capability(Some(0), Some(0), Some(1)).is_err());
+        assert!(capability(Some(1), Some(1), Some(1)).is_err());
+        assert!(capability(Some(1), Some(0), Some(0xBAD0_0001)).is_err());
+        assert!(capability(Some(1), None, None).is_ok());
+        assert!(capability(Some(1), Some(0), Some(1)).is_ok());
     }
 
     #[test]

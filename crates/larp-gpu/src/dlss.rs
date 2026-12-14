@@ -714,6 +714,10 @@ pub fn prepare() -> Result<String, String> {
     let _zone = larp_tracy::zone!("upscaler: prepare");
     crate::streamline::load_dlss_int8();
     let host = crate::host::host().ok_or("no host D3D12 device")?;
+    prepare_device(&host.device)
+}
+
+fn prepare_device(device: &windows::Win32::Graphics::Direct3D12::ID3D12Device) -> Result<String, String> {
     let (module, core) = load_core()?;
     let init = export(module, c"NVSDK_NGX_D3D12_Init_ProjectID")?;
     let get_capability = export(module, c"NVSDK_NGX_D3D12_GetCapabilityParameters")?;
@@ -790,7 +794,7 @@ pub fn prepare() -> Result<String, String> {
             NGX_ENGINE_CUSTOM,
             c"1.0".as_ptr().cast(),
             data.as_ptr(),
-            host.device.as_raw(),
+            device.as_raw(),
             NGX_VERSION_API,
             info,
         )
@@ -809,6 +813,13 @@ pub fn prepare() -> Result<String, String> {
     let available = map.get_i32(c"SuperSampling.Available");
     let old_driver = map.get_i32(c"SuperSampling.NeedsUpdatedDriver");
     let init_result = map.get_i32(c"SuperSampling.FeatureInitResult");
+    // Borrow the live capability map before NGX destroys it. Latewarp is optional.
+    crate::framewarp::inspect_caps(&map);
+    #[cfg(test)]
+    println!("NGX caps: SR={available:?} RR={:?} Latewarp={:?} init={:?} needs_update={:?}",
+        map.get_i32(c"SuperSamplingDenoising.Available"), map.get_i32(c"Latewarp.Available"),
+        map.get_i32(c"Latewarp.FeatureInitResult").map(|x| format!("{x:#x}")),
+        map.get_i32(c"Latewarp.NeedsUpdatedDriver"));
     let rr_capable = map.get_i32(c"SuperSamplingDenoising.Available") == Some(1);
     let rr_available = rr_capable && rr_runtime_present(model.as_deref());
     // SAFETY: a map from `get_capability`, which the caller destroys.
@@ -1361,7 +1372,9 @@ fn ensure_feature(
     } else {
         None
     };
-    slot.refused = feature.is_none().then_some(request);
+    // RR schedules a bounded retry after a failed allocation. A permanent
+    // refusal here would keep the same request disabled after VRAM recovers.
+    slot.refused = (feature.is_none() && request.packed.is_none()).then_some(request);
     let old = std::mem::replace(&mut slot.feature, feature.clone());
     // Dropping the last share calls NGX and takes its lock.
     drop(slot);
@@ -1912,5 +1925,58 @@ mod tests {
                 assert_eq!(perf_quality(width as f32 / output as f32), expected, "{output} at {scale}");
             }
         }
+    }
+}
+
+#[test]
+#[ignore = "device capability query only; isolated process, no rendering or game"]
+fn video_ngx_caps() {
+    use windows::Win32::Graphics::{Direct3D::D3D_FEATURE_LEVEL_12_0, Direct3D12::*};
+    let mut device: Option<ID3D12Device> = None;
+    // SAFETY: a fresh device and no queue, swap chain or submitted lists.
+    unsafe { D3D12CreateDevice(None, D3D_FEATURE_LEVEL_12_0, &mut device).unwrap() };
+    let device = device.unwrap();
+    crate::framewarp::set_mode(crate::framewarp::Mode::On);
+    println!("{}", prepare_device(&device).unwrap());
+    println!("Frame Warp: {}", crate::framewarp::status());
+    assert!(rr_available());
+}
+
+#[test]
+#[ignore = "installed NVIDIA SDKs; only create/query, no queue or execution"]
+fn video_streamline_caps() {
+    use windows::Win32::Graphics::{Direct3D::D3D_FEATURE_LEVEL_12_0, Direct3D12::*};
+    let mut device: Option<ID3D12Device> = None;
+    // SAFETY: default hardware adapter and process-local device.
+    unsafe { D3D12CreateDevice(None, D3D_FEATURE_LEVEL_12_0, &mut device).unwrap() };
+    let device = device.unwrap();
+    crate::streamline::init(&device);
+    let state = crate::streamline::dlssg_state();
+    println!("Streamline: {:?}, DLSS-G state {:?}", crate::streamline::status(), state);
+    assert!(crate::streamline::active() && state.is_some_and(|s| s.2 >= 1));
+    crate::framewarp::set_mode(crate::framewarp::Mode::On);
+    println!("{}", prepare_device(&device).unwrap());
+    assert!(rr_available());
+    assert!(crate::framewarp::active(), "{}", crate::framewarp::status());
+    let api = ngx().unwrap();
+    let _guard = lock();
+    // SAFETY: the command list is never submitted. All referenced objects
+    // remain alive until it is closed and dropped. No evaluation or present.
+    unsafe {
+        let alloc: ID3D12CommandAllocator = device.CreateCommandAllocator(D3D12_COMMAND_LIST_TYPE_DIRECT).unwrap();
+        let list: ID3D12GraphicsCommandList = device.CreateCommandList(0, D3D12_COMMAND_LIST_TYPE_DIRECT, &alloc, None).unwrap();
+        let mut params = std::ptr::null_mut();
+        assert!(succeeded((api.allocate)(&mut params)) && !params.is_null());
+        let map = Map { params, layout: api.layout };
+        map.set_u32(c"Latewarp.Output.Width", 1920);
+        map.set_u32(c"Latewarp.Output.Height", 1080);
+        let mut handle = std::ptr::null_mut();
+        let result = (api.create)(list.as_raw(), 15, params, &mut handle);
+        let closed = list.Close();
+        drop(list);
+        println!("Latewarp CreateFeature(15)={result:#x}, handle={}, close={closed:?}", !handle.is_null());
+        if succeeded(result) && !handle.is_null() { (api.release)(handle); }
+        (api.destroy)(params);
+        assert!(succeeded(result) && !handle.is_null() && closed.is_ok());
     }
 }

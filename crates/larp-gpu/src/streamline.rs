@@ -927,8 +927,17 @@ pub(crate) fn tag(frame: u64, list: &ID3D12GraphicsCommandList, depth: Tag, vect
     result == 0
 }
 
-/// The DLSS-G options last given: 0 for none yet, else 1 + mode * 8 +
-/// frames generated.
+// A retained Off must not mask a later request to release SDK resources.
+const fn options_key(on: bool, count: u32, retain: bool) -> u32 {
+    1 + (on as u32) * 8 + count + (retain as u32) * 16
+}
+
+static VRAM_WARNING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+pub(crate) fn take_vram_warning() -> bool {
+    VRAM_WARNING.swap(false, Relaxed)
+}
+
 static GIVEN: AtomicU32 = AtomicU32::new(0);
 /// If Streamline rejected a higher requested `num_frames_to_generate` (e.g.
 /// 3x/4x on a card whose driver caps DLSS-G at 2x), remember the stepped-down
@@ -948,6 +957,15 @@ pub(crate) fn stepped_down_max() -> Option<u32> {
 /// Returns `Some(active_count)` on success (possibly stepped down to what the
 /// card supports), or `None` if Streamline refused even 1 generated frame.
 pub(crate) fn dlssg(on: bool, count: u32) -> Option<u32> {
+    dlssg_options(on, count, true)
+}
+
+/// Request SDK-managed reclamation only after the tag lists have drained.
+pub(crate) fn dlssg_release() -> bool {
+    dlssg_options(false, 1, false).is_some()
+}
+
+fn dlssg_options(on: bool, count: u32, retain: bool) -> Option<u32> {
     let api = api()?;
     let requested = count.max(1);
     let effective = if on {
@@ -956,7 +974,7 @@ pub(crate) fn dlssg(on: bool, count: u32) -> Option<u32> {
     } else {
         requested
     };
-    let key = 1 + u32::from(on) * 8 + effective;
+    let key = options_key(on, effective, retain);
     if GIVEN.load(Relaxed) == key {
         return Some(effective);
     }
@@ -967,7 +985,7 @@ pub(crate) fn dlssg(on: bool, count: u32) -> Option<u32> {
             base: Base::new(Guid(0xfac5f1cb, 0x2dfd, 0x4f36, [0xa1, 0xe6, 0x3a, 0x9e, 0x86, 0x52, 0x56, 0xc5]), 5),
             mode: u32::from(on),
             num_frames_to_generate: try_count,
-            flags: RETAIN_RESOURCES_WHEN_OFF,
+            flags: if retain { RETAIN_RESOURCES_WHEN_OFF } else { 0 },
             dynamic_res_width: 0,
             dynamic_res_height: 0,
             num_back_buffers: 0,
@@ -997,7 +1015,10 @@ pub(crate) fn dlssg(on: bool, count: u32) -> Option<u32> {
                     "Streamline: stepped DLSS-G generated frame count down to what this card supports"
                 );
             }
-            GIVEN.store(1 + u32::from(on) * 8 + try_count, Relaxed);
+            if on && result == RESULT_WARN_OUT_OF_VRAM {
+                VRAM_WARNING.store(true, Relaxed);
+            }
+            GIVEN.store(options_key(on, try_count, retain), Relaxed);
             tracing::debug!(on, count = try_count, result, "Streamline: DLSS-G options given");
             return Some(try_count);
         }
@@ -1005,6 +1026,7 @@ pub(crate) fn dlssg(on: bool, count: u32) -> Option<u32> {
             try_count -= 1;
             continue;
         }
+        GIVEN.store(0, Relaxed);
         said("slDLSSGSetOptions", result);
         return None;
     }
@@ -1022,7 +1044,7 @@ pub(crate) fn dlssg_rearm(count: u32) -> Option<u32> {
     let cap = STEPPED_DOWN_MAX.load(Relaxed);
     let effective = if cap > 0 { requested.min(cap) } else { requested };
     GIVEN.store(0, Relaxed);
-    let _ = dlssg(false, 1);
+    dlssg(false, 1)?;
     Some(effective)
 }
 
@@ -1073,6 +1095,7 @@ pub(crate) fn dlssg_state() -> Option<(u32, u32, u32)> {
     let result = unsafe { (api.dlssg_get_state)(&viewport, &mut state, std::ptr::null()) };
     if dlssg_result_ok(result) {
         if result == RESULT_WARN_OUT_OF_VRAM {
+            VRAM_WARNING.store(true, Relaxed);
             static WARNED_VRAM: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
             if !WARNED_VRAM.swap(true, Relaxed) {
                 tracing::info!(
@@ -1141,6 +1164,16 @@ mod tests {
     fn dlss_int8_ini_enables_the_package_frame_generation_when_asked() {
         let ini = dlss_int8_ini("Auto-INT8", "Mixed", true);
         assert!(ini.contains("[General]\nEnabled=1\n"), "{ini}");
+    }
+
+    #[test]
+    fn dlssg_release_is_distinct_from_retained_off() {
+        use super::options_key;
+        let release = options_key(false, 1, false);
+        for count in 1..=3 {
+            assert_ne!(release, options_key(false, count, true));
+            assert_ne!(release, options_key(true, count, true));
+        }
     }
 
     #[test]
