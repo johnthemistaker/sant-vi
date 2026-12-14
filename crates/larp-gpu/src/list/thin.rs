@@ -816,7 +816,7 @@ impl Recording {
         let mut chunk_us = 0u64;
         let mut back: This = std::ptr::null();
         loop {
-            let (chunk, wake_done) = {
+            let (chunk, wake_done, need_back) = {
                 let mut inner = held(&self.inner);
                 if let Some((done_chunk, closed)) = prev.take() {
                     if let Some(t) = &mut inner.trace {
@@ -854,7 +854,7 @@ impl Recording {
                         if !refs.is_empty() {
                             release_refs(refs);
                         }
-                        (next_chunk?, false)
+                        (next_chunk?, false, false)
                     } else {
                         completed += 1;
                         if worker
@@ -883,7 +883,7 @@ impl Recording {
                             }
                             return None;
                         }
-                        (next_chunk.unwrap(), wake)
+                        (next_chunk.unwrap(), wake, false)
                     }
                 } else {
                     let Some(chunk) = inner.next_chunk() else {
@@ -898,17 +898,20 @@ impl Recording {
                     if let Some(t) = &mut inner.trace {
                         t.resume(std::time::Instant::now());
                     }
-                    if inner.back == 0 {
-                        let b = back_list(self.kind) as usize;
-                        inner.back = b;
-                        self.back_ptr.store(b, Release);
-                    }
                     back = inner.back as This;
-                    (chunk, false)
+                    (chunk, false, inner.back == 0)
                 }
             };
             if wake_done {
                 self.moved.notify_all();
+            }
+            // Single runner owns this scheduled recording until the chunk
+            // completes. Keep BACKS and driver calls out of the producer lock.
+            if need_back {
+                let b = back_list(self.kind) as usize;
+                held(&self.inner).back = b;
+                self.back_ptr.store(b, Release);
+                back = b as This;
             }
             // (A global table is read under [`reading`], at each draw.)
             let at=crate::timeline::now();
@@ -935,7 +938,7 @@ impl Drop for Recording {
                 // Left in the middle.
                 super::close(inner.back as This);
             }
-            const BACKS_MOST: usize = 256;
+            const BACKS_MOST: usize = 48;
             let keep = {
                 let mut backs = held(&BACKS);
                 (backs.len() < BACKS_MOST).then(|| backs.push(inner.back)).is_some()
