@@ -179,6 +179,13 @@ pub(crate) fn inspect_caps(map: &crate::dlss::Map) {
     let _ = CAPS.set(support);
 }
 
+fn fg_compatible(intel: bool, intel_paused: bool, generated: u32, dlss: bool, combine: bool) -> bool {
+    if intel {
+        return combine && !intel_paused && generated == 0;
+    }
+    generated == 0 || (combine && dlss)
+}
+
 fn blocked() -> Option<&'static str> {
     if let Some(reason) = FAILURE.get() {
         return Some(*reason);
@@ -188,10 +195,11 @@ fn blocked() -> Option<&'static str> {
         Some(Err(reason)) => return Some(*reason),
         _ => return Some("NGX não inicializado"),
     }
-    if crate::xefg::presents()
-        || (crate::dlssfg::generated_each() != 0
-            && !(WITH_FG.load(Ordering::Relaxed)
-                && crate::dlssfg::running() == Some(crate::dlssfg::Generator::Dlss)))
+    if !fg_compatible(
+        crate::xefg::presents(), crate::xefg::paused(), crate::dlssfg::generated_each(),
+        crate::dlssfg::running() == Some(crate::dlssfg::Generator::Dlss),
+        WITH_FG.load(Ordering::Relaxed),
+    )
     {
         return Some("Pausado com geração de quadros");
     }
@@ -1493,10 +1501,26 @@ pub(crate) fn record_warp(
     inputs: &WarpFrameInputs,
     fg_active: bool,
 ) -> Option<ID3D12Resource> {
+    record_with_view(host, list, hudless_tex, hudless_state, out_size, color_fmt, inputs, fg_active)
+        .map(|(output, _)| output)
+}
+
+/// The same prediction must drive the color and the view tagged for interpolation.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn record_with_view(
+    host: &Host,
+    list: &ID3D12GraphicsCommandList,
+    hudless_tex: &ID3D12Resource,
+    hudless_state: D3D12_RESOURCE_STATES,
+    out_size: [u32; 2],
+    color_fmt: DXGI_FORMAT,
+    inputs: &WarpFrameInputs,
+    fg_active: bool,
+) -> Option<(ID3D12Resource, View)> {
     if !active() {
         return None;
     }
-    // Only Streamline's HUDless tag path can coordinate warp with DLSS FG.
+    // Both FG paths must use the warped HUD-less texture for tags and presentation.
     if (fg_active && !WITH_FG.load(Ordering::Relaxed))
         || (!fg_active && crate::dlssfg::generated_each() != 0)
     {
@@ -1546,7 +1570,10 @@ pub(crate) fn record_warp(
     }
     let output = eng.output.as_ref()?.clone();
 
-    let target_view = orbit_view(&inputs.view, dyaw, dpitch, pred.radius);
+    // XeFG consumes motion/depth from the real frame. Avoid inventing
+    // extra parallax from an estimated third-person pivot.
+    let radius = if crate::xefg::presents() { 0.0 } else { pred.radius };
+    let target_view = orbit_view(&inputs.view, dyaw, dpitch, radius);
 
     eng.frame_counter = eng.frame_counter.wrapping_add(1);
     if eng.timer.is_none() {
@@ -1643,7 +1670,18 @@ pub(crate) fn record_warp(
         );
     }
 
-    Some(output)
+    Some((output, target_view))
+}
+
+#[test]
+fn xefg_warp_requires_opt_in_and_a_single_healthy_generator() {
+    assert!(fg_compatible(true, false, 0, false, true));
+    assert!(!fg_compatible(true, false, 0, false, false));
+    assert!(!fg_compatible(true, true, 0, false, true));
+    assert!(!fg_compatible(true, false, 1, true, true));
+    assert!(fg_compatible(false, false, 0, false, false));
+    assert!(fg_compatible(false, false, 1, true, true));
+    assert!(!fg_compatible(false, false, 1, false, true));
 }
 
 #[cfg(test)]

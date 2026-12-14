@@ -14941,7 +14941,22 @@ impl Host {
             // scene before `planes::record` and `overlay::record` composite the
             // HUD/UI unwarped on top.
             let sl_warped = crate::dlssfg::take_streamline_warped();
-            let direct_warped = if sl_warped.is_none() && !xefg && crate::framewarp::active() {
+            // Consume SUBMITTED once. Both SDKs need this exact frame's inputs.
+            let mut intel = if xefg { crate::dlssfg::take_for_xefg() } else { None };
+            let direct_warped = if xefg {
+                intel.as_mut().and_then(|input| {
+                    let fw = input.warp.take()?;
+                    let result = crate::framewarp::record_with_view(
+                        self, list, texture, D3D12_RESOURCE_STATE_COPY_SOURCE, size, format, &fw, true,
+                    );
+                    // NGX can have recorded reads even if tagging subsequently fails.
+                    copy.hold(Box::new(fw.depth));
+                    let (output, camera) = result?;
+                    input.camera = Some((crate::dlssfg::single(&camera.from_world),
+                                         crate::dlssfg::single(&camera.to_clip)));
+                    Some(output)
+                })
+            } else if sl_warped.is_none() && crate::framewarp::active() {
                 crate::dlssfg::take_for_framewarp().and_then(|fw_in| {
                     let res = crate::framewarp::record_warp(
                         self,
@@ -14968,7 +14983,7 @@ impl Host {
                 copy.hold(Box::new(w.clone()));
             }
             if xefg {
-                if let Some(inputs) = crate::xefg::tag(list, texture, D3D12_RESOURCE_STATE_COPY_SOURCE, [width, height]) {
+                if let Some(inputs) = crate::xefg::tag(list, copy_src, D3D12_RESOURCE_STATE_COPY_SOURCE, [width, height], intel, direct_warped.is_some()) {
                     copy.hold(Box::new(inputs));
                 }
             }

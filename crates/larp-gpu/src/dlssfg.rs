@@ -764,6 +764,7 @@ pub(crate) fn discard_for_xefg() {
 
 /// What XeSS frame generation ([`crate::xefg`]) takes of the frame the title presents next.
 pub(crate) struct XefgInputs {
+    pub(crate) warp: Option<crate::framewarp::WarpFrameInputs>,
     pub(crate) depth: ID3D12Resource,
     pub(crate) vectors: ID3D12Resource,
     pub(crate) vectors_size: [u32; 2],
@@ -779,12 +780,20 @@ pub(crate) struct XefgInputs {
 /// The inputs of the last frame submitted, taken. Our copies rest in [`INPUT_REST`] between lists.
 pub(crate) fn take_for_xefg() -> Option<XefgInputs> {
     let i = held(&SUBMITTED).take()?;
-    let camera = i
-        .camera
-        .as_ref()
-        .and_then(|c| View::of(c, &i))
-        .map(|v| (single(&v.from_world), single(&v.to_clip)));
+    let view = i.camera.as_ref().and_then(|c| View::of(c, &i));
+    let camera = view.map(|v| (single(&v.from_world), single(&v.to_clip)));
+    let warp = view.filter(|_| !i.reset && crate::framewarp::with_fg_active()).map(|view| {
+        crate::framewarp::WarpFrameInputs {
+            depth: i.copies.depth.clone(),
+            depth_size: i.render,
+            depth_inverted: i.depth_inverted,
+            reset: i.reset,
+            view,
+            consumed: i.consumed,
+        }
+    });
     Some(XefgInputs {
+        warp,
         depth: i.copies.depth.clone(),
         vectors: i.copies.vectors.clone(),
         vectors_size: i.vectors_size,
@@ -837,7 +846,7 @@ fn mul(a: &M4, b: &M4) -> M4 {
     out
 }
 
-fn single(m: &M4) -> [[f32; 4]; 4] {
+pub(crate) fn single(m: &M4) -> [[f32; 4]; 4] {
     m.map(|row| row.map(|v| v as f32))
 }
 

@@ -366,6 +366,7 @@ struct Running {
     id: u32,
     flags: u32,
     enabled: bool,
+    warped_tag: bool,
     latency_ok: bool,
     pressure: Pressure,
     /// The frame id last given to `xellSleep`.
@@ -594,7 +595,7 @@ pub(crate) fn swap_chain(
         "XeSS frame generation: its swap chain presents"
     );
     *held() = Some(Running {
-        fg, xell, id: 1, flags, enabled: false, latency_ok: false,
+        fg, xell, id: 1, flags, enabled: false, warped_tag: false, latency_ok: false,
         pressure: Pressure::default(), slept: None, meter: Meter::new(),
     });
     // RUNNING now owns both handles.
@@ -629,10 +630,13 @@ pub(crate) fn tag(
     hudless: &ID3D12Resource,
     hudless_state: D3D12_RESOURCE_STATES,
     size: [u32; 2],
+    input: Option<crate::dlssfg::XefgInputs>,
+    warped: bool,
 ) -> Option<[ID3D12Resource; 2]> {
     let mut running = held();
     let r = running.as_mut()?;
     let api = api()?;
+    r.warped_tag = false;
     let id = r.id;
     sleep(api, r);
     marker(api, r, XELL_SIMULATION_END);
@@ -642,11 +646,10 @@ pub(crate) fn tag(
         update_pressure(r, oom);
     }
     if r.pressure.paused || !r.latency_ok {
-        let _ = crate::dlssfg::take_for_xefg();
         set_enabled(api, r, false);
         return None;
     }
-    let Some(input) = crate::dlssfg::take_for_xefg() else {
+    let Some(input) = input else {
         r.meter.untagged += 1;
         set_enabled(api, r, false);
         return None;
@@ -722,6 +725,7 @@ pub(crate) fn tag(
         // Some may have been tagged (recorded into the list) before the failure.
         return Some([input.depth, input.vectors]);
     }
+    r.warped_tag = warped;
     Some([input.depth, input.vectors])
 }
 
@@ -841,6 +845,13 @@ pub(crate) fn after_present(hr: i32) {
     // SAFETY: live context and room for the answer.
     let code = unsafe { (api.last_status)(r.fg, &mut status) };
     let shown = if r.enabled && r.latency_ok { pictures(hr, code, &status) } else { 0 };
+    if std::mem::take(&mut r.warped_tag) && shown > 1 {
+        static WARP_PRESENTS: AtomicU64 = AtomicU64::new(0);
+        let combined = WARP_PRESENTS.fetch_add(1, Relaxed) + 1;
+        if combined.is_power_of_two() {
+            tracing::info!(combined, shown, id=r.id, "XeFG + Reflex 2: warped frame tagged and interpolation confirmed");
+        }
+    }
     r.meter.presented(shown);
     crate::overlay::perf::presented_more(u64::from(shown.saturating_sub(1)));
     SHOWN_EACH.store(shown, Relaxed);
