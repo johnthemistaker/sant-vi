@@ -12,6 +12,12 @@ um caminho próprio. Alguns identificadores internos herdados (o executável
 vodka.exe, as crates larp-* e as variáveis LARP_*) foram mantidos por
 compatibilidade.
 
+A Onda 1 de 14/12/2026 incorpora adaptações da Vodka até a versão 0.7.3
+e do Clancy de ka1qux e colaboradores (https://github.com/ka1qux/clancy-larp,
+até a versão 1.9.0), incluindo a contagem por lista, a retenção de recursos
+de ray tracing e ajustes de memória e streaming. As adaptações da Sant-VI
+mantêm a licença GPL-3.0-or-later.
+
 A Vodka, por sua vez, deriva do larp e do VIctory e reúne contribuições de
 vários projetos. Os créditos da Vodka, reproduzidos sem alteração a partir do
 README dela, seguem abaixo. O README e o CHANGELOG originais da Vodka estão em

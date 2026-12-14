@@ -429,7 +429,12 @@ fn dlss(hash: &str, image: &larp_loader::LoadedImage) -> Result<bool> {
     Ok(hooked && dlss::rr_at_start() && larp_hle::rr::asked())
 }
 
-fn apply_denoiser_patches(hash: &str, base: usize, _rr_active: bool) {
+fn apply_denoiser_patches(hash: &str, base: usize, rr_active: bool) {
+    // A static opt-out cannot restore a denoiser on a later fallback.
+    // At minimum require a working DLSS hook and active RR at startup.
+    if !rr_active {
+        return;
+    }
     let Some(build) = larp_game::identify(hash) else {
         return;
     };

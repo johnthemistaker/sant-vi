@@ -2125,6 +2125,7 @@ pub(crate) struct HostList {
     /// Its timestamps of the card's clock, for the profiler's zones
     /// (`crate::cardzones`).
     pub(crate) zones: crate::cardzones::OnList,
+    pub(crate) draw_counts: crate::draw::ListDrawCounts,
     /// The texts of the markers `note_op` and `note_program` set, in order
     /// (for device-removed data without marker texts), with the host GPU
     /// range a copy reads.
@@ -7163,6 +7164,7 @@ impl Host {
                 _alive: Counted::new(),
                 queries: crate::query::OnList::default(),
                 zones: crate::cardzones::OnList::default(),
+                draw_counts: crate::draw::ListDrawCounts::new(),
                 notes: Mutex::default(),
                 #[cfg(feature = "diagnostics")]
                 stamps: OnceLock::new(),
@@ -11647,6 +11649,8 @@ impl HostList {
     }
 
     fn prepare_close(&self) {
+        // Both native close and the title's deferred close finish recording here.
+        self.draw_counts.flush();
         let _sant_close=crate::timeline::span("close",self.id(),0);
         if self.has_dirty(DIRTY_SCRATCH) && table_page::staged() {
             // SAFETY: all table recording has finished, the list still owns the
@@ -11763,6 +11767,8 @@ impl HostList {
     /// What the list kept for its last recording goes. Only after the
     /// list's last submission finished.
     fn clear(&self) {
+        // A list discarded without close still contributes its recorded counts.
+        self.draw_counts.flush();
         self._alive.used();
         self.id.store(fresh_id(), Ordering::Relaxed);
         self.gpu_work.store(GPU_EMPTY, Ordering::Relaxed);

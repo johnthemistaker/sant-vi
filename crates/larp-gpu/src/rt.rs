@@ -1053,8 +1053,33 @@ fn bottom(s: &Structure) -> Option<(u64, usize, usize, Option<(u64, u32, u32)>)>
     })
 }
 
-/// Maps `s` at `at`.
-fn put(m: &mut BTreeMap<u64, Structure>, at: u64, s: Structure) {
+/// A previously recorded list may still trace the old TLAS bytes even after
+/// the CPU map names the new generation. Retire from submission, not recording.
+fn previous<T>(old: &Option<Arc<T>>, new: &Option<Arc<T>>) -> Option<Arc<T>> {
+    old.as_ref().filter(|o| new.as_ref().is_none_or(|n| !Arc::ptr_eq(o, n))).cloned()
+}
+
+#[test]
+fn previous_generation_survives_replacement_but_is_not_pinned_when_shared() {
+    let old = Some(Arc::new(7));
+    let weak = Arc::downgrade(old.as_ref().unwrap());
+    assert!(previous(&old, &old.clone()).is_none());
+    assert!(previous(&None, &old).is_none());
+    assert!(previous(&old, &None).is_some());
+    let retained = previous(&old, &Some(Arc::new(7)));
+    drop(old);
+    assert!(weak.upgrade().is_some());
+    drop(retained);
+    assert!(weak.upgrade().is_none());
+}
+
+fn put(l: &HostList, m: &mut BTreeMap<u64, Structure>, at: u64, s: Structure) {
+    if s.top && let Some(old) = m.get(&at).filter(|o| o.top) {
+        let kept = (previous(&old.holds, &s.holds), previous(&old.span, &s.span));
+        if kept.0.is_some() || kept.1.is_some() {
+            l.defer_host(move || crate::host::retire(kept.clone()));
+        }
+    }
     let new = bottom(&s);
     #[cfg(feature = "diagnostics")]
     with(&ENDED, |e| e.remove(&at));
@@ -2007,27 +2032,30 @@ fn shown_built(
     span: &Option<Arc<Span>>,
     holds: &Option<Arc<Holds>>,
 ) {
-    {
-        let mut s = heap_slots();
-        if let Some(s) = s.as_mut()
-            && s.built.get(&dest).is_some_and(|b| b.gpu == gpu)
-        {
-            // Built in place: the slots show this buffer already, and keep what it holds now
-            // (the bottom levels of before go once the submissions running now have finished;
-            // a list that binds the slots keeps them too, `heap_structures`).
+    let replaced = {
+        let mut slots = heap_slots();
+        slots.as_mut().filter(|s| s.built.get(&dest).is_some_and(|b| b.gpu == gpu)).map(|s| {
             let shown = s.built.get_mut(&dest).into_iter().chain(
                 s.by_handle.values_mut().filter(|(t, _)| *t == dest).filter_map(|(_, now)| now.as_mut()),
             );
+            let mut kept = Vec::new();
             for now in shown.filter(|n| n.gpu == gpu) {
-                if let Some(old) = std::mem::replace(&mut now.holds, holds.clone()) {
-                    crate::host::retire(old);
+                let old = (previous(&now.holds, holds), previous(&now.span, span));
+                if old.0.is_some() || old.1.is_some() {
+                    kept.push(old);
                 }
-                if let Some(old) = std::mem::replace(&mut now.span, span.clone()) {
-                    crate::host::retire(old);
-                }
+                now.holds.clone_from(holds);
+                now.span.clone_from(span);
             }
-            return;
+            kept
+        })
+    };
+    if let Some(kept) = replaced {
+        // Take the list lock only after releasing the descriptor slots lock.
+        if !kept.is_empty() {
+            l.defer_host(move || crate::host::retire(kept.clone()));
         }
+        return;
     }
     let shown = Shown { resource: resource.clone(), gpu, span: span.clone(), holds: holds.clone() };
     l.defer_host(move || {
@@ -2679,6 +2707,7 @@ pub(crate) fn copied(list: usize, dest: u64, source: u64, mode: u32) {
         keep_span(l, &from_span);
         keep_span(l, &span);
         put(
+            l,
             m,
             dest,
             Structure {
@@ -3573,8 +3602,7 @@ fn record_jobs(ready: &Ready, l: &HostList, mut jobs: Vec<Job>, rehydrate: bool)
             l.list.SetComputeRootUnorderedAccessView(6, array_gpu);
             match synchronize {
                 InstanceWait::None => {}
-                // Scoped to this dispatch's writes: the pool instance array, the
-                // instances buffer, and (bound on the first dispatch) the counts.
+                // Order the title's writes globally unless the decoder already did.
                 InstanceWait::PriorWork => {
                     l.list.ResourceBarrier(&[uav_barrier()])
                 }
@@ -3803,6 +3831,7 @@ fn record_jobs(ready: &Ready, l: &HostList, mut jobs: Vec<Job>, rehydrate: bool)
             };
             let stored_compactable = compactable_after_build(flags, updating, prev_compactable);
             put(
+                l,
                 m,
                 job.dest,
                 Structure {
