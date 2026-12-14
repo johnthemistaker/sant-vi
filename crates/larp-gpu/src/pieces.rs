@@ -134,6 +134,36 @@ const OWN: u64 = LARGE / 2;
 /// then waits for: `Host::copies_behind_tiles`), small against what a
 /// buffer holds.
 const CHUNK: u64 = 4 << 20;
+
+// Physical backing only. GPU addresses, the reserved resource, offsets,
+// mapped-span lifetime and the copy-queue fence stay unchanged.
+fn geometry_chunk(dedicated: u64, setting: Option<&str>) -> u64 {
+    match setting {
+        Some("4") => CHUNK,
+        Some("1") => crate::heaps::GEOMETRY_CHUNK,
+        _ if dedicated > 0 && dedicated < 10 << 30 => crate::heaps::GEOMETRY_CHUNK,
+        _ => CHUNK,
+    }
+}
+
+#[test]
+fn geometry_mapping_preserves_every_touched_tile_and_never_expands_coverage() {
+    let small = geometry_chunk(8 << 30, None);
+    assert_eq!(small, 1 << 20);
+    assert_eq!(geometry_chunk(0, None), CHUNK);
+    assert_eq!(geometry_chunk(12 << 30, None), CHUNK);
+    assert_eq!(geometry_chunk(8 << 30, Some("4")), CHUNK);
+    assert!(LARGE.is_multiple_of(small) && CHUNK.is_multiple_of(small) && small.is_multiple_of(65536));
+    for offset in (0..LARGE-TAIL).step_by(65536) {
+        for len in [UNIT, small-UNIT, small+UNIT, CHUNK, OWN] {
+            let end = (offset + len).min(LARGE-TAIL);
+            let cover = |k: u64| (offset/k*k, end.next_multiple_of(k));
+            let (lo, hi) = cover(small);
+            let (old_lo, old_hi) = cover(CHUNK);
+            assert!(old_lo <= lo && lo <= offset && end <= hi && hi <= old_hi);
+        }
+    }
+}
 /// Upload memory is cut from buffers of this size; a request over
 /// [`OWN_UPLOAD`] gets a buffer of its own.
 const UPLOAD: u64 = 32 << 20;
@@ -397,7 +427,14 @@ impl State {
         let sparse = if large {
             let sparse = crate::sparse::Sparse::new(
                 size,
-                CHUNK,
+                {
+                    static BYTES: std::sync::OnceLock<u64> = std::sync::OnceLock::new();
+                    *BYTES.get_or_init(|| {
+                        let chunk = geometry_chunk(host.adapter_memory(), std::env::var("LARP_GEOMETRY_CHUNK_MB").ok().as_deref());
+                        tracing::info!(chunk, "geometry: physical bytes per sparse mapping");
+                        chunk
+                    })
+                },
                 windows::Win32::Graphics::Direct3D12::D3D12_RESOURCE_STATE_COMMON,
                 crate::sparse::Class::Geometry,
             );

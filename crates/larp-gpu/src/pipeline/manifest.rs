@@ -52,7 +52,8 @@ const RECORD: usize = 32;
 /// Variables of these names change nothing a blob's name follows from:
 /// runtime knobs, logging, UI/presentation toggles, stall and crash
 /// diagnostics, and this switch itself.
-const RUNTIME_ONLY: [&str; 55] = [
+const RUNTIME_ONLY: [&str; 56] = [
+    "LARP_GEOMETRY_CHUNK_MB",
     "LARP_UPLOAD_ARENA_SHARED",
     "LARP_UPLOAD_ARENA_AHEAD",
     "LARP_HEAP_GROW_ONE",
@@ -494,7 +495,7 @@ fn identity_now(dir: &Path) -> Option<([u8; IDENTITY], Option<[u8; IDENTITY]>)> 
     Some(video_identity(&parts).unwrap_or_else(|| (parts.identity(), None)))
 }
 
-/// Only the video-only release built against this exact parent may use
+/// Only a release built against the verified parent below may use
 /// its existing warm *index*. The native blob key and on-disk validation
 /// remain independent. Every descriptor input (including driver modules,
 /// shader options, replacements and sampler order) must match the parent.
@@ -521,14 +522,27 @@ fn video_identity(parts: &Parts) -> Option<([u8; 32], Option<[u8; 32]>)> {
             prior.env.push((name.as_bytes().to_vec(), default.as_bytes().to_vec()));
         }
     }
+    let vram = option_env!("SANT_VRAM_BASE") == Some("47863b3350f286f562f26d5939e26cf5e8749d3d");
+    // The verified 47863b33 profile used 64 MiB. Only its physical
+    // texture pool size changed. Never normalize an arbitrary profile.
+    if vram && !larp_shader::SWITCHES.contains(&"LARP_TEX_BLOCK_MB") {
+        for (key, value) in &mut prior.env {
+            if key == b"LARP_TEX_BLOCK_MB" && value == b"32" {
+                *value = b"64".to_vec();
+            }
+        }
+    }
     prior.env.sort();
     let candidate = prior.identity();
     let known = blake3::Hash::from_hex("7678ad1a29104dcae46ad9e742fcae7cb776d4ebe6f8c4a1a27ea491a30f4094").ok()?;
     if candidate != *known.as_bytes() { return None; }
     // Write with THIS executable’s identity on the next normal save.
-    // Only reuse b25b87ed for this presentation change. All descriptor
-    // inputs above, per-blob checks and the new writer ID remain mandatory.
-    let parent = if option_env!("SANT_XEFG_BASE") == Some("b25b87edaec84346f5cc3566d2e61390d630cae5") {
+    // Only the direct predecessor is readable. All descriptor inputs,
+    // per-blob checks and the new writer ID remain mandatory.
+    let parent = if vram {
+        prior.exe = *blake3::Hash::from_hex("820fa35719845737c8078cb38783e6560e898a32c420c9f728f298efe5ee6be6").ok()?.as_bytes();
+        prior.identity()
+    } else if option_env!("SANT_XEFG_BASE") == Some("b25b87edaec84346f5cc3566d2e61390d630cae5") {
         prior.exe = *blake3::Hash::from_hex("616a7251b5f56b10cb781e71a746ba49f93b412ea7d1409764cff8101e6694fa").ok()?.as_bytes();
         prior.identity()
     } else {
