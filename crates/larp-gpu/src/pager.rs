@@ -180,7 +180,7 @@ fn auto_category_target(asked: u64, process_budget: u64, physical: u64) -> u64 {
 }
 
 /// The target the launch asked for (`larp run --stream-budget`) lowers
-/// the category budgets in its ratio to the console pool. Where the
+/// large category budgets in its ratio to the console pool. Where the
 /// launch asked for none and the adapter's dedicated
 /// memory is under 10 GiB, a third of the smaller of that and the
 /// process's card budget is used instead ([`auto_category_target`]).
@@ -235,6 +235,15 @@ fn lower_categories() {
     );
 }
 
+/// Small categories can hold mission-critical pages. Do not shrink them
+/// or charge the extra space to other categories. The native total stays intact.
+fn category_target(native: u64, asked: u64, own: u64) -> u64 {
+    if native < 64 << 20 || asked == 0 || asked >= own {
+        return native;
+    }
+    ((u128::from(native) * u128::from(asked) / u128::from(own)) as u64) & !0xFFFF
+}
+
 /// Lowers category targets without restricting the admission of required loads.
 /// Returns each category's old and new budget, or None for no reduction.
 ///
@@ -255,7 +264,7 @@ unsafe fn scale_categories(t: &Title, asked: u64) -> Option<[[u64; 2]; CATEGORIE
         // them before a hand-out.
         unsafe {
             c[0] = at.read_volatile();
-            c[1] = ((u128::from(c[0]) * u128::from(asked) / u128::from(own)) as u64) & !0xFFFF;
+            c[1] = category_target(c[0], asked, own);
             at.write_volatile(c[1]);
         }
     }
@@ -747,13 +756,16 @@ impl State {
             ));
             return None;
         }
+        // The buffers whose memory lies in it have their pieces released, and the
+        // ray-tracing structures named in it end, before the block is given back
+        // (decommitted, or free to hand out): a read of a piece's copy made at a
+        // submission holds the pieces' lock and is waited for here (lock order:
+        // this one, then the pieces').
+        crate::pieces::released(address, PAGE << b.order);
+        crate::rt::released(address, PAGE << b.order);
         self.blocks.remove(&page);
         self.give(page, b.order as usize, b.committed);
         self.counted = self.counted.saturating_sub(round64k(bytes));
-        // The buffers whose memory lies in it have their pieces released, and the
-        // ray-tracing structures named in it end.
-        crate::pieces::released(address, PAGE << b.order);
-        crate::rt::released(address, PAGE << b.order);
         Some(b)
     }
 
@@ -1709,7 +1721,7 @@ mod tests {
             let changed = unsafe { scale_categories(&title, 2500 * MIB) }.unwrap();
             assert_eq!(categories, [
                 678232064, 63242240, 65863680, 52690944, 65863680,
-                10485760, 5242880, 10485760, 655360, 0,
+                16 * MIB, 8 * MIB, 16 * MIB, MIB, 0,
             ]);
             assert_eq!(changed[0], [1029 * MIB, categories[0]]);
             assert_eq!(t.budget(), 3977 * MIB);
@@ -1717,6 +1729,17 @@ mod tests {
             // reduced category targets. Its required loads must still fit.
             assert!(t.allows(3799 * MIB));
         });
+    }
+
+    #[test]
+    fn small_categories_keep_every_byte_below_the_cutoff() {
+        let cutoff = 64 << 20;
+        for n in [0, 1, 65535, 16 << 20, cutoff - 1] {
+            assert_eq!(category_target(n, 1, 2), n);
+        }
+        assert_eq!(category_target(cutoff, 1, 2), cutoff / 2);
+        assert_eq!(category_target(cutoff + 65535, 1, 2), cutoff / 2);
+        assert_eq!(category_target(cutoff, 1, 0), cutoff);
     }
 
     #[test]

@@ -52,7 +52,10 @@ const RECORD: usize = 32;
 /// Variables of these names change nothing a blob's name follows from:
 /// runtime knobs, logging, UI/presentation toggles, stall and crash
 /// diagnostics, and this switch itself.
-const RUNTIME_ONLY: [&str; 55] = [
+const RUNTIME_ONLY: [&str; 58] = [
+    "LARP_TRANSITION_RUNS",
+    "LARP_NEXT_ZLIB_CACHE",
+    "LARP_GEOMETRY_CHUNK_MB",
     "LARP_UPLOAD_ARENA_SHARED",
     "LARP_UPLOAD_ARENA_AHEAD",
     "LARP_HEAP_GROW_ONE",
@@ -215,10 +218,10 @@ pub(crate) fn load() {
         return;
     };
     let began = std::time::Instant::now();
-    let Some(identity) = identity_now(dir) else { return };
+    let Some((identity, parent)) = identity_now(dir) else { return };
     let path = dir.join(FILE);
     let (entries, found) = match std::fs::read(&path) {
-        Ok(bytes) => match decode(&bytes, &identity) {
+        Ok(bytes) => match decode(&bytes, &identity).or_else(|| parent.and_then(|prior| decode(&bytes, &prior))) {
             Some(entries) => (entries, "this build's"),
             None => (Entries::new(), "another build's, replaced at the next save"),
         },
@@ -471,7 +474,7 @@ impl Parts {
 }
 
 /// This run's identity, `None` (no manifest) if the executable cannot be read.
-fn identity_now(dir: &Path) -> Option<[u8; IDENTITY]> {
+fn identity_now(dir: &Path) -> Option<([u8; IDENTITY], Option<[u8; IDENTITY]>)> {
     let exe = match exe_hash() {
         Ok(exe) => exe,
         Err(e) => {
@@ -491,18 +494,80 @@ fn identity_now(dir: &Path) -> Option<[u8; IDENTITY]> {
         modules: [module("d3d12.dll"), module("D3D12Core.dll")],
         env: blob_env(std::env::vars_os()),
     };
-    Some(parts.identity())
+    Some(video_identity(&parts).unwrap_or_else(|| (parts.identity(), None)))
+}
+
+/// Only a release built against the verified parent below may use
+/// its existing warm *index*. The native blob key and on-disk validation
+/// remain independent. Every descriptor input (including driver modules,
+/// shader options, replacements and sampler order) must match the parent.
+fn video_identity(parts: &Parts) -> Option<([u8; 32], Option<[u8; 32]>)> {
+    if option_env!("SANT_VIDEO_BASE") != Some("bafb5076c14e0b80e7fe11c1689f869877a97956") || parts.diagnostics {
+        return None;
+    }
+    let mut prior = parts.clone();
+    prior.exe = *blake3::Hash::from_hex("06e2900c47a94f18268bed48b4992c11b66f2b19c42eabb8631b784aa8a78160").ok()?.as_bytes();
+    // Only these presentation options and the save directory differ
+    // between the original standalone boot and a Vereda boot.
+    let defaults = [
+        ("LARP_DATA_DIR",Some(r"C:\Sant-VI-dev\Sant-VI-Next\partida\data")),
+        ("LARP_XESS_PATH",None), ("LARP_FRAME_GENERATOR",None), ("LARP_REFLEX",None),
+        ("LARP_XESS_FG",Some("0")), ("LARP_FRAME_GENERATION",Some("off")),
+        ("LARP_RR",Some("off")), ("LARP_FRAME_RATE",Some("40")),
+        ("LARP_UPSCALER",Some("dlss")), ("LARP_RESOLUTION",Some("1920x1080")),
+        ("LARP_UPSCALER_SCALE",Some("0.6666666666666666")),
+    ];
+    for (name, val) in defaults {
+        if larp_shader::SWITCHES.contains(&name) { return None; }
+        prior.env.retain(|(key, _)| key != name.as_bytes());
+        if let Some(default) = val {
+            prior.env.push((name.as_bytes().to_vec(), default.as_bytes().to_vec()));
+        }
+    }
+    let vram = option_env!("SANT_VRAM_BASE") == Some("47863b3350f286f562f26d5939e26cf5e8749d3d");
+    // The verified 47863b33 profile used 64 MiB. Only its physical
+    // texture pool size changed. Never normalize an arbitrary profile.
+    if vram && !larp_shader::SWITCHES.contains(&"LARP_TEX_BLOCK_MB") {
+        for (key, value) in &mut prior.env {
+            if key == b"LARP_TEX_BLOCK_MB" && value == b"32" {
+                *value = b"64".to_vec();
+            }
+        }
+    }
+    prior.env.sort();
+    let candidate = prior.identity();
+    let known = blake3::Hash::from_hex("7678ad1a29104dcae46ad9e742fcae7cb776d4ebe6f8c4a1a27ea491a30f4094").ok()?;
+    if candidate != *known.as_bytes() { return None; }
+    // Write with THIS executable’s identity on the next normal save.
+    // Only the direct predecessor is readable. All descriptor inputs,
+    // per-blob checks and the new writer ID remain mandatory.
+    let parent = if vram && option_env!("SANT_WAVE1_BASE") == Some("bff2f56059ff8acf1b2131ad4d9c686aecc11186") {
+        // No shader, root, sampler or pipeline descriptor changes. Only
+        // accept the exact bff2f560 executable after all checks above.
+        prior.exe = *blake3::Hash::from_hex("10405336c61e06578c602040db3b4282d9c10df0d582b622dab8729ef1d08642").ok()?.as_bytes();
+        prior.identity()
+    } else if vram {
+        prior.exe = *blake3::Hash::from_hex("820fa35719845737c8078cb38783e6560e898a32c420c9f728f298efe5ee6be6").ok()?.as_bytes();
+        prior.identity()
+    } else if option_env!("SANT_XEFG_BASE") == Some("b25b87edaec84346f5cc3566d2e61390d630cae5") {
+        prior.exe = *blake3::Hash::from_hex("616a7251b5f56b10cb781e71a746ba49f93b412ea7d1409764cff8101e6694fa").ok()?.as_bytes();
+        prior.identity()
+    } else {
+        candidate
+    };
+    prior.exe = parts.exe;
+    Some((prior.identity(), Some(parent)))
 }
 
 /// The settings a translation runs with, matching `crate::shader_cache::build`.
 fn translation_settings() -> [u8; 32] {
+    crate::descriptor::host::probe_view_limit();
     translation_settings_for(larp_shader::emit::host_float_bits())
 }
 
 fn translation_settings_for(float_bits: u32) -> [u8; 32] {
     let mut hash = blake3::Hasher::new();
     hash.update(&larp_shader::emit::loop_limit().to_le_bytes());
-    crate::descriptor::host::probe_view_limit();
     hash.update(&larp_shader::emit::view_heap_limit().to_le_bytes());
     hash.update(&larp_shader::emit::view_title_limit().to_le_bytes());
     hash.update(&[u8::from(larp_shader::emit::host_uses_wave32())]);
@@ -798,4 +863,61 @@ mod tests {
         }
         assert!(affects_blobs(OsStr::new("LARP_SOME_TRANSLATION_FLAG")));
     }
+}
+
+#[test]
+#[ignore = "offline, private installed cache; run alone with the actual launch environment"]
+fn video_cache_contract() {
+    let root = PathBuf::from(std::env::var_os("LARP_CACHE_DIR").unwrap());
+    let dir = root.join("pipelines").join("blobs");
+    let raw = std::fs::read(dir.join(FILE)).unwrap();
+    let bin = PathBuf::from(std::env::var_os("LARP_DLSS_PATH").unwrap()).parent().unwrap().to_owned();
+    crate::shader_replace::open().unwrap();
+    crate::descriptor::translate_as_host(999999);
+    larp_shader::emit::set_host_max_wave(32);
+    larp_shader::emit::set_host_nvidia(true);
+    let file = |name: &str, path: &Path| {
+        let mut bytes = format!("{name}: {}", path.display()).into_bytes();
+        bytes.push(1);
+        bytes.extend_from_slice(&module_bytes(path).unwrap());
+        bytes
+    };
+    let mut parts = Parts {
+        dir: dir.as_os_str().as_encoded_bytes().to_vec(), exe: [9;32],
+        translation: translation_settings_for(larp_shader::emit::host_float_bits()), diagnostics:false,
+        replacements:crate::shader_replace::identity(), samplers:b"title places",
+        modules:[Vec::new(),Vec::new()], env:blob_env(std::env::vars_os()),
+    };
+    let system = std::env::var_os("SystemRoot").unwrap();
+    for driver in ["d3d12.dll","D3D12.dll","d3d12.DLL","D3D12.DLL"] {
+        for sysdir in ["System32","SYSTEM32","system32"] {
+            for core in ["D3D12Core.dll","d3d12core.dll","D3D12CORE.DLL"] {
+                for folder in [bin.join("D3D12"),bin.join(r".\D3D12"),PathBuf::from(&system).join(sysdir)] {
+                    let cp = folder.join(core);
+                    if !cp.is_file() { continue; }
+                    parts.modules = [file("d3d12.dll",&PathBuf::from(&system).join(sysdir).join(driver)),file("D3D12Core.dll",&cp)];
+                    if let Some((current,Some(id))) = video_identity(&parts) {
+                        let entries = decode(&raw,&id).expect("exact installed identity");
+                        assert!(decode(&raw,&current).is_none());
+                        assert_eq!(&encode(&current, entries.iter().map(|(k,v)| (*k,*v)).collect())[HEADER..], &raw[HEADER..]);
+                        println!("Matched {} entries, {driver}, {sysdir}, {}", entries.len(),cp.display());
+                        assert!(entries.len() > 74000);
+                        for (key,val) in [("LARP_XESS_FG","2"),("LARP_FRAME_GENERATION","4x"),("LARP_RR","on"),("LARP_REFLEX","boost")] {
+                            let mut next=parts.clone();
+                            next.env.retain(|(k,_)| k!=key.as_bytes());
+                            next.env.push((key.as_bytes().to_vec(),val.as_bytes().to_vec()));
+                            assert_eq!(video_identity(&next),Some((current, Some(id))));
+                        }
+                        parts.translation[1]^=1;
+                        assert!(video_identity(&parts).is_none());
+                        parts.translation[1]^=1;
+                        parts.replacements[0]^=1;
+                        assert!(video_identity(&parts).is_none());
+                        return;
+                    }
+                }
+            }
+        }
+    }
+    panic!("No match for the verified manifest");
 }

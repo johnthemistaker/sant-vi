@@ -308,6 +308,7 @@ pub fn run(
     for l in lines {
         println!("{l}");
     }
+    println!("wave32       {} mesh programs folded", emit::folded_mesh_count());
     let mut failed: Vec<_> = t.failed.into_iter().collect();
     failed.sort_by_key(|(_, (n, _))| std::cmp::Reverse(*n));
     for (reason, (n, example)) in failed {
@@ -834,7 +835,10 @@ fn open_host<H>(pipelines: bool, make: impl FnOnce() -> Result<H, String>) -> Re
 fn pool<H: Sync>(threads: usize, host: Option<&H>, work: impl Fn(Option<&H>) + Sync) {
     std::thread::scope(|s| {
         for _ in 0..threads {
-            s.spawn(|| work(host));
+            std::thread::Builder::new()
+                .stack_size(8 << 20)
+                .spawn_scoped(s, || work(host))
+                .expect("shader worker");
         }
     });
 }

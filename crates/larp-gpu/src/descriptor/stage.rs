@@ -145,7 +145,9 @@ const SWEEP_FRAMES: u64 = 4;
 const FRAMED_MOST: usize = 1 << 15;
 /// Changes of host copies kept for those that ask what was told since a
 /// count ([`met_since`], [`changes_in`]).
-const LOG: usize = 4096;
+const LOG: usize = super::STREAM_HISTORY;
+// A single stale view can be rebuilt instead of scanning a burst for it.
+const MET_LOOK: u64 = 4096;
 const BUFFER: u32 = 1;
 
 /// On lines of memory of its own (64 bytes each): what recording threads
@@ -819,10 +821,8 @@ pub(crate) fn changes_in(after: u64, upto: u64) -> Option<Vec<(u64, u64)>> {
         return Some(Vec::new());
     }
     let log = CHANGES.lock().unwrap_or_else(|e| e.into_inner());
-    if log.front().is_none_or(|c| c.0 > after + 1) {
-        return None;
-    }
-    Some(log.iter().rev().skip_while(|c| c.0 > upto).take_while(|c| c.0 > after).map(|c| (c.1, c.2)).collect())
+    let range = super::history_window(log.front()?.0, log.len(), after, upto)?;
+    Some(log.range(range).rev().map(|c| (c.1, c.2)).collect())
 }
 
 /// A buffer view's host copy as `super::host::buffer_copy` resolved it: the
@@ -839,7 +839,24 @@ pub(crate) type Answer<'a> = ((&'a Arc<crate::shadow::Shadow>, u64, u64), u64, (
 /// log no longer has them all.
 pub(crate) fn met_since(stamp: u64, (start, end): (u64, u64)) -> bool {
     let log = CHANGES.lock().unwrap_or_else(|e| e.into_inner());
-    log.front().is_some_and(|c| c.0 > stamp + 1) || log.iter().rev().take_while(|c| c.0 > stamp).any(|c| c.1 < end && start < c.2)
+    met_in(&log, stamp, (start, end))
+}
+
+fn met_in(log: &VecDeque<(u64, u64, u64)>, stamp: u64, (start, end): (u64, u64)) -> bool {
+    log.back().is_some_and(|c| c.0.saturating_sub(stamp) > MET_LOOK)
+        || log.front().is_some_and(|c| c.0 > stamp.saturating_add(1))
+        || log.iter().rev().take_while(|c| c.0 > stamp).any(|c| c.1 < end && start < c.2)
+}
+
+#[test]
+fn long_history_bounds_single_view_checks_without_missing_overlaps() {
+    let log = (10..=10 + MET_LOOK).map(|i| (i, 10, 20)).collect();
+    assert!(met_in(&log, 9, (20, 30)));
+    assert!(!met_in(&log, 10, (20, 30)));
+    assert!(met_in(&log, 10, (19, 21)));
+    assert!(!met_in(&log, 10 + MET_LOOK, (19, 21)));
+    let gap = VecDeque::from([(5, 10, 20)]);
+    assert!(met_in(&gap, 3, (20, 30)));
 }
 
 /// Hashes a record's two words; and the keys of the per-list maps
@@ -2222,18 +2239,57 @@ impl Mine {
     }
 }
 
+/// Entry `e` answers records of `generation` no more, if it did.
+fn stop_answering(e: &Entry, generation: u32) {
+    let key = e.key.load(Acquire);
+    if answers(key, generation) && e.key.compare_exchange(key, 0, AcqRel, Relaxed).is_ok() {
+        moved_now();
+        count(N::Cleared);
+    }
+}
+
 /// The title released a resource whose views were table entries
 /// (`super::forget`): entry `i`'s view of `generation` answers no more.
-/// Called with the view table locked.
-pub(crate) fn forgot(i: u32, generation: u32) {
+/// Called with the view table locked; true when the entry is made, its kept
+/// view then to be let go by [`let_go_released`] once that lock is let go.
+pub(crate) fn forgot(i: u32, generation: u32) -> bool {
     count(N::Releases);
-    if let Some(e) = entry_made(i) {
-        let key = e.key.load(Acquire);
-        if answers(key, generation) && e.key.compare_exchange(key, 0, AcqRel, Relaxed).is_ok() {
-            moved_now();
-            count(N::Cleared);
+    let Some(e) = entry_made(i) else {
+        return false;
+    };
+    stop_answering(e, generation);
+    true
+}
+
+/// The kept views of the entries a release ended ([`forgot`]), let go now
+/// rather than at a sweep [`IDLE_FRAMES`] later: each held its host copy (a
+/// texture's, on the card) all that time. Called with the view table's lock
+/// let go: a making ([`take_kept`]) locks it while it holds an entry's. An
+/// entry made again since, for a later generation, is left alone.
+pub(crate) fn let_go_released(entries: &[(u32, u32)]) {
+    let mut ended = Vec::new();
+    for &(i, generation) in entries {
+        let Some(e) = entry_made(i) else { continue };
+        let mut held = e.kept.lock().unwrap_or_else(|e| e.into_inner());
+        if held.as_ref().is_none_or(|kept| (kept.key >> 32) as u32 & !TEXTURE != generation) {
+            continue;
         }
+        // A key given since the table's lock was let go: cleared too.
+        stop_answering(e, generation);
+        e.used.store(0, Relaxed);
+        // Its key cleared, then its place: it answers no more, and ends.
+        e.view.store(std::ptr::null_mut(), Release);
+        let Some(kept) = held.take() else { continue };
+        // Under the entry's lock, as a making inserts its range.
+        if kept.range.is_some()
+            && let Some(ranged) = RANGED.lock().unwrap_or_else(|e| e.into_inner()).as_mut()
+        {
+            ranged.remove(i);
+        }
+        count(N::LetGo);
+        ended.push(Ended::Kept(kept));
     }
+    retire_all(ended);
 }
 
 /// Whether `view` is one the title made of no resource: a null view of its

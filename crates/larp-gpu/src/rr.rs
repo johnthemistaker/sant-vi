@@ -20,18 +20,19 @@ pub const BUILT_IN: &str = "pass:29/28/28/28/34/28,albedo:0,specular:2f0sq,norma
 
 const FFX_HDR: u32 = 1 << 0;
 const FRESH_FRAMES: u64 = 4;
-const GIVE_UP_AFTER: u64 = 30;
+const FAILURES_BEFORE_PAUSE: u64 = 30;
+const RETRY_FRAMES: u64 = 180;
 
 /// Override from `settings.rs`: 0 = unset (use env), 1 = off, 2 = on.
 static ASKED_OVERRIDE: AtomicU8 = AtomicU8::new(0);
-static GIVEN_UP: AtomicBool = AtomicBool::new(false);
+static RETRY_AT: AtomicU64 = AtomicU64::new(0);
 static FAILED_IN_A_ROW: AtomicU64 = AtomicU64::new(0);
 static USED: AtomicU64 = AtomicU64::new(0);
 static FELL_BACK: AtomicU64 = AtomicU64::new(0);
 static LAST_TAKEN: AtomicU8 = AtomicU8::new(0);
 static SWITCHES: AtomicU64 = AtomicU64::new(0);
 static HIT: Mutex<Option<(usize, u64)>> = Mutex::new(None);
-static VIEW: Mutex<Option<View>> = Mutex::new(None);
+static VIEW: Mutex<Option<(View, u64)>> = Mutex::new(None);
 
 fn env_flag(name: &str) -> Option<bool> {
     let v = std::env::var(name).ok()?;
@@ -53,6 +54,8 @@ pub fn ask(on: Option<bool>) {
     };
     ASKED_OVERRIDE.store(code, Relaxed);
     if !asked() {
+        RETRY_AT.store(0, Relaxed);
+        FAILED_IN_A_ROW.store(0, Relaxed);
         release_guides();
     }
 }
@@ -69,22 +72,39 @@ pub fn asked() -> bool {
 }
 
 pub(crate) fn ready() -> bool {
-    asked() && crate::dlss::rr_available() && !GIVEN_UP.load(Relaxed)
+    asked() && crate::dlss::rr_available() && !paused()
+}
+
+fn paused() -> bool {
+    let deadline = RETRY_AT.load(Relaxed);
+    deadline != 0 && crate::queue::presented() < deadline
+}
+
+fn retry_after(frame: u64, failures: u64, creation: bool) -> Option<u64> {
+    (creation || failures >= FAILURES_BEFORE_PAUSE).then(|| frame.saturating_add(RETRY_FRAMES))
+}
+
+fn pause_after_failure(creation: bool) {
+    let failures = FAILED_IN_A_ROW.fetch_add(1, Relaxed) + 1;
+    if let Some(until) = retry_after(crate::queue::presented(), failures, creation) {
+        RETRY_AT.fetch_max(until, Relaxed);
+        tracing::warn!(until, failures, "Ray Reconstruction: temporarily using SR after an NGX refusal");
+    }
 }
 
 pub fn status() -> String {
     if !crate::dlss::rr_available() {
         return "Unavailable (NGX SuperSamplingDenoising missing; check bin/dlss/nvngx_dlssd.dll).".to_owned();
     }
-    if GIVEN_UP.load(Relaxed) {
-        return "Fell back to DLSS SR after driver refusals.".to_owned();
+    if paused() {
+        return "DLSS SR active after an NGX refusal. RR will retry automatically.".to_owned();
     }
     if !asked() {
         return "Off (DLSS Super Resolution active).".to_owned();
     }
     let used = USED.load(Relaxed);
     let fell = FELL_BACK.load(Relaxed);
-    if used > 0 {
+    if used > 0 && LAST_TAKEN.load(Relaxed) == 2 {
         format!("Active ({used} upscalings, {fell} SR fallbacks).")
     } else {
         "On (waiting for G-buffer pass).".to_owned()
@@ -333,7 +353,7 @@ pub(crate) fn note_view(words: &[u32]) {
         if !SAID.swap(true, Relaxed) {
             tracing::info!(forward = ?view.view_to_world[2], position = ?view.position, "Ray Reconstruction: captured camera view");
         }
-        *VIEW.lock().unwrap_or_else(|e| e.into_inner()) = Some(view);
+        *VIEW.lock().unwrap_or_else(|e| e.into_inner()) = Some((view, crate::queue::presented() + 1));
     }
 }
 
@@ -362,11 +382,12 @@ fn hit_off() -> bool {
     turned_off(&OFF, "LARP_RR_HIT", Some("DARNER_RR_HIT"))
 }
 
-pub(crate) fn view() -> Option<View> {
+fn view(fresh: &std::ops::RangeInclusive<u64>) -> Option<View> {
     if camera_off() {
         return None;
     }
-    let mut v = (*VIEW.lock().unwrap_or_else(|e| e.into_inner()))?;
+    let (mut v, frame) = (*VIEW.lock().unwrap_or_else(|e| e.into_inner()))?;
+    if !fresh.contains(&frame) { return None; }
     if translation_off() {
         v.world_to_view[3] = [0.0, 0.0, 0.0, 1.0];
     }
@@ -392,22 +413,31 @@ pub(crate) fn took(by_rr: bool) {
 
 pub(crate) fn eval_succeeded() {
     FAILED_IN_A_ROW.store(0, Relaxed);
-    USED.fetch_add(1, Relaxed);
+    let resumed = RETRY_AT.swap(0, Relaxed) != 0;
+    if USED.fetch_add(1, Relaxed) == 0 || resumed {
+        tracing::info!(resumed, "Ray Reconstruction: NGX evaluation succeeded");
+    }
 }
 
 pub(crate) fn creation_failed() {
+    pause_after_failure(true);
     let _ = fallback("NGX could not create the Ray Reconstruction feature");
 }
 
+pub(crate) fn reset_guides(keep_frame: Option<u64>) {
+    gbuffer::reset(keep_frame);
+    let _ = HIT.lock().unwrap_or_else(|e| e.into_inner()).take_if(|(_, frame)| Some(*frame) != keep_frame);
+    let _ = VIEW.lock().unwrap_or_else(|e| e.into_inner()).take_if(|(_, frame)| Some(*frame) != keep_frame);
+}
+
 pub(crate) fn release_guides() {
+    reset_guides(None);
     convert::release_targets();
 }
 
 pub(crate) fn eval_failed(code: u32) {
     let _ = fallback(&format!("NGX EvaluateFeature refused Ray Reconstruction ({code:#x})"));
-    if FAILED_IN_A_ROW.fetch_add(1, Relaxed) + 1 >= GIVE_UP_AFTER && !GIVEN_UP.swap(true, Relaxed) {
-        tracing::warn!("Ray Reconstruction: {GIVE_UP_AFTER} consecutive NGX refusals; falling back to DLSS SR for this run");
-    }
+    pause_after_failure(false);
 }
 
 pub(crate) struct Guides {
@@ -491,7 +521,8 @@ pub(crate) fn gather(
     } else {
         return fallback(&format!("G-buffer {} not yet seen", gbuffer::pass_key(&map.pass)));
     };
-    if now.saturating_sub(bound.frame) > FRESH_FRAMES {
+    let fresh = now.saturating_sub(FRESH_FRAMES)..=now;
+    if !fresh.contains(&bound.frame) {
         return fallback(&format!("G-buffer {} not bound in the last {FRESH_FRAMES} frames", gbuffer::pass_key(&map.pass)));
     }
     let mut held = Vec::new();
@@ -499,7 +530,7 @@ pub(crate) fn gather(
     if !hit_off() {
         let noted = *HIT.lock().unwrap_or_else(|e| e.into_inner());
         if let Some((res, frame)) = noted
-            && now.saturating_sub(frame) <= FRESH_FRAMES
+            && fresh.contains(&frame)
             && let Ok(tex) = prepared_texture(list, res, "specular hit distance", &mut held, [1, 1])
             && matches!(unsafe { tex.GetDesc() }.Format.0 as u32, 41 | 54)
         {
@@ -510,7 +541,7 @@ pub(crate) fn gather(
         let &addr = bound.slots.get(slot).ok_or_else(|| format!("{name}: slot {slot} missing"))?;
         prepared_texture(list, addr, name, &mut held, render)
     };
-    let view = view();
+    let view = view(&fresh);
     if map.converts() {
         let mut cache: Vec<(usize, ID3D12Resource)> = Vec::new();
         let mut get_slot = |slot: usize, name: &str| -> Result<ID3D12Resource, String> {
@@ -613,6 +644,14 @@ pub(crate) fn gather(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn video_rr_refusals_allow_recovery_without_recreating_each_frame() {
+        assert_eq!(retry_after(100, 1, true), Some(280));
+        assert_eq!(retry_after(100, 29, false), None);
+        assert_eq!(retry_after(100, 30, false), Some(280));
+        assert_eq!(retry_after(u64::MAX - 3, 31, false), Some(u64::MAX));
+    }
 
     #[test]
     fn built_in_map_matches_default_gbuffer() {

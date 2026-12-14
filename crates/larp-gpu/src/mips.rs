@@ -228,7 +228,7 @@
 
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet, VecDeque};
 use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering::Relaxed};
-use std::sync::{Arc, Condvar, Mutex, OnceLock, mpsc};
+use std::sync::{Arc, Condvar, Mutex, OnceLock, Weak, mpsc};
 
 use windows::Win32::Graphics::Direct3D12::*;
 
@@ -631,11 +631,39 @@ pub(crate) struct Mips {
     store: Store,
 }
 
-static MIPS: Mutex<Option<Mips>> = Mutex::new(None);
+static MIPS: std::sync::RwLock<Option<Mips>> = std::sync::RwLock::new(None);
+static KEPT_BYTES: AtomicU64 = AtomicU64::new(0);
+
+// Read probes neither start an upload nor mutate slot ownership. A missing
+// registry is indistinguishable from a registry with no registered handles.
+fn read_mips<R>(f: impl FnOnce(&Mips) -> R) -> R {
+    let g = MIPS.read().unwrap_or_else(|e| e.into_inner());
+    if let Some(m) = g.as_ref() { return f(m); }
+    drop(g);
+    with_mips(|m| f(m))
+}
+
+fn record_ref(m: &Mips, handle: u64) -> Result<&Record, usize> {
+    let (index, generation) = parts(handle).ok_or(UNKNOWN)?;
+    let slot = m.slots.get(index as usize).ok_or(UNKNOWN)?;
+    if generation == 0 { return Err(UNKNOWN); }
+    if slot.generation != generation { return Err(STALE); }
+    slot.record.as_ref().ok_or(STALE)
+}
+
+fn mip_record_ref(m: &Mips, handle: u64) -> Result<&Record, usize> {
+    record_ref(m, handle).and_then(|r| if r.loaded.is_some() { Err(OTHER_KIND) } else { Ok(r) })
+}
 
 fn with_mips<R>(f: impl FnOnce(&mut Mips) -> R) -> R {
-    let mut g = MIPS.lock().unwrap_or_else(|e| e.into_inner());
-    f(g.get_or_insert_with(Mips::default))
+    // Before the lock: start the make-ahead thread on the run's first call
+    // into this module, never under `MIPS` or `OPS` (larpcity/larp#6457).
+    let _ = ahead_maker();
+    let mut g = MIPS.write().unwrap_or_else(|e| e.into_inner());
+    let m = g.get_or_insert_with(Mips::default);
+    let result = f(m);
+    KEPT_BYTES.store(m.store.kept_bytes, Relaxed);
+    result
 }
 
 /// Buffers registered and not landed: with none, a request's destination
@@ -664,7 +692,26 @@ unsafe impl Send for Op {}
 static OPS: Mutex<Vec<Op>> = Mutex::new(Vec::new());
 
 fn queue(ops: impl IntoIterator<Item = Op>) {
-    OPS.lock().unwrap_or_else(|e| e.into_inner()).extend(ops);
+    put(&mut OPS.lock().unwrap_or_else(|e| e.into_inner()), ops);
+}
+
+/// Appends `ops` to `queued` (under `OPS`) and gives each newly queued target
+/// texture a non-blocking chance to be made ahead of the drain (`made_ahead`).
+fn put(queued: &mut Vec<Op>, ops: impl IntoIterator<Item = Op>) {
+    let from = queued.len();
+    queued.extend(ops);
+    let mut last: Option<&Arc<Hosted>> = None;
+    for op in &queued[from..] {
+        let hosted = match op {
+            Op::Upload { into, .. } | Op::GpuUpload { into, .. } | Op::Copy { into, .. } => into,
+            Op::Shows { hosted, .. } => hosted,
+        };
+        // A change's uploads/copies and its showing typically share one texture.
+        if last.is_none_or(|l| !Arc::ptr_eq(l, hosted)) {
+            made_ahead(hosted);
+        }
+        last = Some(hosted);
+    }
 }
 
 /// What waits for the submission about to start, in order.
@@ -807,14 +854,16 @@ fn mip_record(m: &mut Mips, handle: u64) -> Result<&mut Record, usize> {
 /// names no record. Its registry entry leaves with it
 /// (`crate::texevents::handle_released`, under the handles' lock: a change
 /// that completes on a worker finds the record gone, and shows nothing at
-/// the handle again).
-fn free(m: &mut Mips, handle: u64) {
-    let Some((index, _)) = parts(handle) else { return };
-    let Some(slot) = m.slots.get_mut(index as usize) else { return };
-    slot.record = None;
+/// the handle again). Returns the removed record so callers drop its GPU
+/// resources (`Unsent`, `Arc<Hosted>`) and CPU buffers after releasing `MIPS`.
+fn free(m: &mut Mips, handle: u64) -> Option<Record> {
+    let (index, _) = parts(handle)?;
+    let slot = m.slots.get_mut(index as usize)?;
+    let gone = slot.record.take();
     slot.generation = slot.generation.wrapping_add(1).max(1);
     m.free.push_back(index);
     crate::texevents::handle_released(handle);
+    gone
 }
 
 /// The in-place handle's level set becomes the levels from `first` on
@@ -840,7 +889,7 @@ pub fn set_levels(handle: u64, first: u32) {
 /// [`kept_check`], which reads it to compare). A handle not known reads, as
 /// before ([`read_into`] counts it).
 pub fn wants_reads(handle: u64) -> bool {
-    with_mips(|m| match mip_record(m, handle) {
+    read_mips(|m| match mip_record_ref(m, handle) {
         Ok(r) => kept_check() || !r.changes.back().is_some_and(|c| !c.issued && c.found),
         Err(_) => true,
     })
@@ -949,7 +998,7 @@ pub fn issued(handle: u64) {
 /// before it releases or drops: `tex_mip_release_ready_q`,
 /// `tex_mip_drop_ready_q` are true when this is false).
 pub fn reads_pending(handle: u64) -> bool {
-    with_mips(|m| match mip_record(m, handle) {
+    read_mips(|m| match mip_record_ref(m, handle) {
         Ok(r) => r.changes.iter().any(|c| c.open > 0),
         Err(kind) => {
             premise(kind, || format!("reads_pending({handle:#x})"));
@@ -961,10 +1010,13 @@ pub fn reads_pending(handle: u64) -> bool {
 /// The handle is the title's no longer. Its texture is freed when no
 /// submission in flight can read it and no slot shows it.
 pub fn release(handle: u64) {
-    with_mips(|m| {
+    let gone = with_mips(|m| {
         let pending = match mip_record(m, handle) {
             Ok(r) => r.changes.iter().any(|c| c.open > 0),
-            Err(kind) => return premise(kind, || format!("release({handle:#x})")),
+            Err(kind) => {
+                premise(kind, || format!("release({handle:#x})"));
+                return None;
+            }
         };
         if pending {
             premise(UNLANDED, || format!("handle {handle:#x} released with reads still to land (dropped as they land)"));
@@ -973,8 +1025,10 @@ pub fn release(handle: u64) {
         if let Ok(r) = record_in(&mut m.slots, handle) {
             let_go(&mut m.store, r);
         }
-        free(m, handle);
+        free(m, handle)
     });
+    // Drop the removed record (and any Hosted/Unsent/CPU buffers) after `MIPS` unlocks.
+    drop(gone);
 }
 
 /// The store's textures `r` uses (its found changes', the one it shows) are
@@ -1017,7 +1071,7 @@ pub(crate) fn view_of(resource: &[u32; 14], desc: &[u32; 16], slot: u64, via_dev
     let handle = u64::from(desc[10]) | u64::from(desc[11]) << 32;
     add(if via_device { VIEWS_DEVICE } else { VIEWS }, 1);
     let first = crate::resource::first_mip(desc);
-    with_mips(|m| match record(m, handle) {
+    read_mips(|m| match record_ref(m, handle) {
         Err(kind) => premise(kind, || format!("a view of {handle:#x} at slot {slot:#x}")),
         Ok(r) => {
             if crate::resource::placed_desc_key(resource) != r.key {
@@ -1073,7 +1127,7 @@ pub fn destination(at: usize, len: usize) -> Destination {
         return Destination::Title;
     }
     let end = at.saturating_add(len);
-    let found = with_mips(|m| {
+    let found = read_mips(|m| {
         let before = m.buffers.range(..=at).next_back().filter(|&(&a, b)| a + b.memory.len > at);
         let after = m.buffers.range(at..end).next().filter(|&(&a, _)| a > at);
         match (before, after) {
@@ -1269,43 +1323,85 @@ pub fn landed(into: Destination, ok: bool) {
     });
 }
 
+/// The hand-over to `larp-mips-textures`, started once ahead of `MIPS`
+/// (larpcity/larp#6457) so no title call pays for thread spawn under a lock.
+fn ahead_maker() -> Option<&'static Ahead<Weak<Hosted>>> {
+    static MAKER: OnceLock<Option<Ahead<Weak<Hosted>>>> = OnceLock::new();
+    MAKER
+        .get_or_init(|| Ahead::start("larp-mips-textures", EARLY_MOST as usize, make_early))
+        .as_ref()
+}
+
 /// Has `hosted`'s host texture made ahead of the drain that records its
-/// upload (`Host::mips_send`), on one dedicated thread (`Ahead`).
+/// upload (`Host::mips_send`), on one dedicated thread (`Ahead`). Sent as a
+/// `Weak` (larpcity/larp#6457) so a texture let go before the worker reaches
+/// it is never kept alive or made.
 fn made_ahead(hosted: &Arc<Hosted>) {
     if hosted.made().is_some() || hosted.unmade() || !hosted.give_early() {
         return;
     }
-    static MAKER: OnceLock<Option<Ahead<Arc<Hosted>>>> = OnceLock::new();
-    let maker = MAKER.get_or_init(|| Ahead::start("larp-mips-textures", EARLY_MOST as usize, make_early));
-    let given = maker.as_ref().map_or(Given::Stopped, |maker| maker.give(hosted.clone()));
+    let given = ahead_maker().map_or(Given::Stopped, |maker| maker.give(Arc::downgrade(hosted)));
     if given != Given::Queued {
         add(if given == Given::Full { EARLY_FULL } else { EARLY_NO_THREAD }, 1);
         hosted.not_given_early();
     }
 }
 
-fn make_early(hosted: Arc<Hosted>) {
+/// Runs one make-ahead item if it still lives, is not settled yet, and the
+/// undrained backpressure limit allows it. Returns whether `on_make` ran.
+fn make_early_of<T>(
+    item: &Weak<T>,
+    is_settled: impl FnOnce(&T) -> bool,
+    at_limit: impl FnOnce() -> bool,
+    on_unheld: impl FnOnce(),
+    on_settled: impl FnOnce(&T),
+    on_held_back: impl FnOnce(&T),
+    on_make: impl FnOnce(&T),
+) -> bool {
+    let Some(item) = item.upgrade() else {
+        on_unheld();
+        return false;
+    };
+    if is_settled(&item) {
+        on_settled(&item);
+        return false;
+    }
+    if at_limit() {
+        on_held_back(&item);
+        return false;
+    }
+    on_make(&item);
+    true
+}
+
+fn make_early(weak: Weak<Hosted>) {
     use crate::texevents::MadeEarly;
-    if Arc::strong_count(&hosted) <= 1 {
-        add(EARLY_UNHELD, 1);
-        hosted.early_dealt_with();
-        return;
-    }
-    if crate::texevents::early_undrained().0 >= EARLY_MOST {
-        add(EARLY_HELD_BACK, 1);
-        hosted.not_given_early();
-        return;
-    }
-    let made = hosted.make_early();
-    add(
-        match made {
-            MadeEarly::Made => EARLY_MADE,
-            MadeEarly::NotMade => EARLY_NOT_MADE,
-            MadeEarly::Already => EARLY_ALREADY,
+    make_early_of(
+        &weak,
+        |h| h.made().is_some() || h.unmade(),
+        || crate::texevents::early_undrained().0 >= EARLY_MOST,
+        || add(EARLY_UNHELD, 1),
+        |h| {
+            add(EARLY_ALREADY, 1);
+            h.early_dealt_with();
         },
-        1,
+        |h| {
+            add(EARLY_HELD_BACK, 1);
+            h.not_given_early();
+        },
+        |h| {
+            let made = h.make_early();
+            add(
+                match made {
+                    MadeEarly::Made => EARLY_MADE,
+                    MadeEarly::NotMade => EARLY_NOT_MADE,
+                    MadeEarly::Already => EARLY_ALREADY,
+                },
+                1,
+            );
+            h.early_dealt_with();
+        },
     );
-    hosted.early_dealt_with();
 }
 
 const EARLY_MOST: u64 = 512;
@@ -1328,6 +1424,7 @@ impl<T: Send + 'static> Ahead<T> {
         let (to, from) = std::sync::mpsc::sync_channel::<T>(most);
         let run = move || {
             larp_tracy::thread_name(name);
+            let _ = std::panic::catch_unwind(crate::host::frame_thread);
             let mut panics = 0u64;
             while let Ok(thing) = from.recv() {
                 if std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| work(thing))).is_err() {
@@ -1801,7 +1898,7 @@ fn exchange(handle: u64, r: &Record, first: u32, shape: Arc<Shape>, hosted: Arc<
     add(EXCHANGED, 1);
     let mut queued = OPS.lock().unwrap_or_else(|e| e.into_inner());
     crate::texevents::handle_shows(handle, r.key, first, shape, hosted);
-    queued.extend(ops);
+    put(&mut queued, ops);
 }
 
 /// A plain image of a texture's level ([`cpu_image`]: level 0;
@@ -1823,7 +1920,7 @@ pub struct CpuImage {
 /// The plain image of level 0 kept for a handle handed out with
 /// [`Range::cpu_read`]; none while level 0 has not been detiled for it.
 pub fn cpu_image(handle: u64) -> Option<CpuImage> {
-    with_mips(|m| match mip_record(m, handle) {
+    read_mips(|m| match mip_record_ref(m, handle) {
         Ok(r) => r.cpu_image.clone(),
         Err(kind) => {
             premise(kind, || format!("cpu_image({handle:#x})"));
@@ -2056,10 +2153,9 @@ fn kept_cap() -> Option<u64> {
     })
 }
 
-/// The bytes of the kept textures (`crate::hostmem`'s line), under the
-/// handles' lock.
+/// Last committed count for memory telemetry. Never used for slot lifetime.
 pub(crate) fn kept_bytes() -> u64 {
-    with_mips(|m| m.store.kept_bytes)
+    KEPT_BYTES.load(Relaxed)
 }
 
 /// The store's look at the card's memory once per frame (`Host::mips_send`,
@@ -2171,7 +2267,16 @@ fn check_compaction() {
         std::env::var("LARP_COMPACT_TEXTURES")
             .is_ok_and(|v| v.trim().eq_ignore_ascii_case("always"))
     });
+    static PRESSURE: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    let bounded = *PRESSURE.get_or_init(|| std::env::var("LARP_COMPACT_TEXTURES").as_deref() == Ok("pressure"));
+    let frame = crate::frame::current();
+    if bounded && !frame.is_multiple_of(8) {
+        return;
+    }
     let figures = crate::cardmem::figures().map(|f| (f.used, f.target()));
+    if bounded && !figures.is_some_and(|(used, target)| used > target) {
+        return;
+    }
     let Some(card_over) = compaction_pressure(figures, always) else { return };
     let Some([_, pooled, all, taken_all]) = crate::texheap::block_usage() else { return };
     let taken = taken_all.saturating_sub(all.saturating_sub(pooled));
@@ -2182,12 +2287,21 @@ fn check_compaction() {
     if sparse.is_empty() || free == 0 {
         return;
     }
-    // Under pressure we can retry on the next frame if a worker is
+    // Scan just one sparse heap per tick. Rotate over the candidates rather
+    // than trying the same blocked texture every time the budget is tight.
+    let selected = if bounded {
+        let start = (frame / 8) as usize % sparse.len();
+        &sparse[start..=start]
+    } else {
+        &sparse[..]
+    };
+    // Under pressure we can retry on the next tick if a worker is
     // publishing a change. Never stall a submission for optional upkeep.
-    if let Ok(mut guard) = MIPS.try_lock()
+    if let Ok(mut guard) = MIPS.try_write()
         && let Some(m) = guard.as_mut()
     {
-        compact(m, &sparse);
+        compact(m, selected, bounded);
+        KEPT_BYTES.store(m.store.kept_bytes, Relaxed);
     }
 }
 
@@ -2199,7 +2313,26 @@ fn compaction_pressure(figures: Option<(u64, u64)>, always: bool) -> Option<bool
     }
 }
 
-fn compact(m: &mut Mips, sparse: &[u64]) {
+// Don't copy fragments of a heap pinned by unmovable resources. Both the
+// bytes and number of exchanges are bounded even for shared mip handles.
+fn evacuable(taken: u64, size: u64, tracked: Option<u64>, handles: usize) -> bool {
+    taken != 0 && taken <= size / 2 && taken <= 8 << 20
+        && tracked == Some(taken) && (1..=24).contains(&handles)
+}
+
+#[test]
+fn pressure_move_needs_complete_sparse_heap_and_bounded_work() {
+    let m = 1 << 20;
+    assert!(evacuable(8*m, 16*m, Some(8*m), 24));
+    assert!(!evacuable(8*m, 16*m, Some(7*m), 24));
+    assert!(!evacuable(8*m, 16*m, None, 1));
+    assert!(!evacuable(0, 16*m, Some(0), 1));
+    assert!(!evacuable(9*m, 32*m, Some(9*m), 1));
+    assert!(!evacuable(5*m, 8*m, Some(5*m), 1));
+    assert!(!evacuable(m, 16*m, Some(m), 25));
+}
+
+fn compact(m: &mut Mips, sparse: &[u64], bounded: bool) {
     let Some(host) = crate::host::host() else { return };
     let rank = |heap: u64| sparse.iter().position(|&h| h == heap);
     // Kept textures there go first: nothing shows them.
@@ -2222,7 +2355,9 @@ fn compact(m: &mut Mips, sparse: &[u64]) {
         let key = Arc::as_ptr(hosted);
         let movable = r.changes.is_empty()
             && hosted.settled()
-            && r.loaded.as_ref().is_none_or(|l| l.objects == 0 && l.unsent.is_none() && l.sent);
+            // level_image can still read a loaded handle. A queued migration
+            // is not a completed copy and cannot be published to that reader.
+            && r.loaded.is_none();
         if !movable {
             blocked.insert(key);
             continue;
@@ -2250,7 +2385,36 @@ fn compact(m: &mut Mips, sparse: &[u64]) {
         })
         .map(|(_, g)| g)
         .collect();
-    order.sort_by_key(|g| g.rank);
+    let mut reserved = Vec::new();
+    if bounded {
+        let Some(source) = order.first().and_then(|g| g.hosted.made()).cloned() else { return };
+        let Some((heap, taken, size)) = crate::texheap::occupancy(&source) else { return };
+        let tracked = order.iter().try_fold(0u64, |sum, g| sum.checked_add(g.hosted.bytes()?));
+        let handles = order.iter().map(|g| g.handles.len()).sum();
+        if sparse != [heap] || !evacuable(taken, size, tracked, handles) {
+            return;
+        }
+        // Find places for the largest first. No changes to the handle table
+        // or copy queue until the whole plan fits in existing denser heaps.
+        // A failure here drops every temporary reference with the plan.
+        order.sort_unstable_by_key(|g| std::cmp::Reverse(g.hosted.bytes()));
+        for g in &order {
+            let Some(old) = g.hosted.made() else { return };
+            if single_plane_subresources(g.hosted.desc()).is_none() { return; }
+            let Some(pair) = crate::texheap::relocate(host, old) else {
+                COMPACTED[3].fetch_add(1, Relaxed);
+                return;
+            };
+            if Some(pair.1) != g.hosted.bytes() { return; }
+            reserved.push(pair);
+        }
+        // Other producers can allocate concurrently. This last check avoids
+        // spending a copy on a heap that has already refilled.
+        if crate::texheap::occupancy(&source) != Some((heap, taken, size)) { return; }
+    } else {
+        order.sort_by_key(|g| g.rank);
+    }
+    let mut staged = reserved.into_iter();
     let (mut moved, mut bytes, mut refused) = (0usize, 0u64, 0u32);
     for g in order {
         if moved >= COMPACT_MOST_TEXTURES || bytes >= COMPACT_MOST_BYTES || refused >= COMPACT_MOST_REFUSED {
@@ -2258,7 +2422,8 @@ fn compact(m: &mut Mips, sparse: &[u64]) {
         }
         let Some(old) = g.hosted.made() else { continue };
         let Some(count) = single_plane_subresources(g.hosted.desc()) else { continue };
-        let Some((texture, size)) = crate::texheap::relocate(host, old) else {
+        let destination = if bounded { staged.next() } else { crate::texheap::relocate(host, old) };
+        let Some((texture, size)) = destination else {
             refused += 1;
             COMPACTED[3].fetch_add(1, Relaxed);
             continue;
@@ -2402,14 +2567,17 @@ impl Landing {
 /// A loaded handle's upload memory, kept until its upload is on the queue.
 struct Unsent {
     /// Keeps the memory mapped.
-    _buffer: ID3D12Resource,
+    buffer: ID3D12Resource,
     /// The mapping's start: the footprints' offsets are from there.
     base: *const u8,
     copies: Vec<(u32, D3D12_PLACED_SUBRESOURCE_FOOTPRINT)>,
 }
-// SAFETY: the mapping of a live upload buffer the card only reads; it is
-// read under the handles' lock.
+// SAFETY: detiling finishes before publication. The upload allocation is
+// dedicated or cut from an append-only arena, and the card only reads it.
 unsafe impl Send for Unsent {}
+// SAFETY: detile completes before publication. The retained buffer pins
+// immutable upload bytes. Only exclusive registry access can remove it.
+unsafe impl Sync for Unsent {}
 
 thread_local! {
     /// The loaded textures handed out on this thread since its last place
@@ -2504,7 +2672,7 @@ pub fn hand_out_loaded(l: &Loaded) -> u64 {
                 // The entry and the inline detile's ops publish together.
                 let mut queued = OPS.lock().unwrap_or_else(|e| e.into_inner());
                 crate::texevents::handle_shows(handle, key, 0, shape, hosted.clone());
-                queued.extend(upload.into_iter().chain([Op::Shows { handle, hosted }]));
+                put(&mut queued, upload.into_iter().chain([Op::Shows { handle, hosted }]));
             }
         }
         handle
@@ -2598,7 +2766,7 @@ fn send_loaded_detile(handle: u64, job: LoadedDetile) -> Result<(), LoadedDetile
 
 fn run_loaded_detile(handle: u64, job: LoadedDetile) {
     let finished = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        if with_mips(|m| record(m, handle).is_ok()) {
+        if read_mips(|m| record_ref(m, handle).is_ok()) {
             let (upload, unsent) = loaded_detile(job.texture, &job.shape, &job.hosted, &job.snapshot.0);
             publish_loaded_detile(handle, &job.hosted, upload, unsent);
         }
@@ -2643,7 +2811,7 @@ fn loaded_detile(texture: usize, shape: &Arc<Shape>, hosted: &Arc<Hosted>, bytes
     }
     let unsent = if let Some(Op::Upload { buffer, copies, .. }) = &d.upload {
         made_ahead(hosted);
-        Some(Unsent { _buffer: buffer.clone(), base: d.base, copies: copies.clone() })
+        Some(Unsent { buffer: buffer.clone(), base: d.base, copies: copies.clone() })
     } else {
         None
     };
@@ -2652,7 +2820,7 @@ fn loaded_detile(texture: usize, shape: &Arc<Shape>, hosted: &Arc<Hosted>, bytes
 
 /// Whether `handle` is a loaded handle that lives.
 pub fn is_loaded(handle: u64) -> bool {
-    with_mips(|m| record(m, handle).is_ok_and(|r| r.loaded.is_some()))
+    read_mips(|m| record_ref(m, handle).is_ok_and(|r| r.loaded.is_some()))
 }
 
 /// Whether the texture's memory field names loaded handle `handle`: true
@@ -2663,21 +2831,22 @@ pub fn is_loaded(handle: u64) -> bool {
 /// when the front end first says is counted. Idempotent; a handle of the
 /// other kind, or one not known, is left alone.
 pub fn field_names(handle: u64, names: bool) {
-    with_mips(|m| {
-        let Ok(r) = record(m, handle) else { return };
-        let Some(l) = r.loaded.as_mut() else { return };
+    let gone = with_mips(|m| {
+        let Ok(r) = record(m, handle) else { return None };
+        let Some(l) = r.loaded.as_mut() else { return None };
         let first = !l.told;
         l.told = true;
         l.field = names;
         if l.field || l.objects > 0 {
-            return;
+            return None;
         }
         if first {
             add(UNNAMED, 1);
         }
         add(LOADED_RELEASED, 1);
-        free(m, handle);
+        free(m, handle)
     });
+    drop(gone);
 }
 
 /// The answer to an object asked for at a handle (`crate::resource`
@@ -2777,16 +2946,17 @@ pub(crate) fn object_asked(handle: u64, words: &[u32; 14], layout: u32) -> AtHan
 /// Release landed, or the object was refused): it names the handle no
 /// more.
 pub(crate) fn object_gone(handle: u64) {
-    with_mips(|m| {
-        let Ok(r) = record(m, handle) else { return };
-        let Some(l) = r.loaded.as_mut() else { return };
+    let gone = with_mips(|m| {
+        let Ok(r) = record(m, handle) else { return None };
+        let Some(l) = r.loaded.as_mut() else { return None };
         l.objects = l.objects.saturating_sub(1);
         if !l.told || l.field || l.objects > 0 {
-            return;
+            return None;
         }
         add(LOADED_RELEASED, 1);
-        free(m, handle);
+        free(m, handle)
     });
+    drop(gone);
 }
 
 /// The title mapped the layer's object at loaded handle `handle`: it is
@@ -2867,19 +3037,29 @@ thread_local! {
         const { std::cell::RefCell::new(VecDeque::new()) };
 }
 
-/// The drain sent the uploads queued ahead of `handle`'s exchange
-/// (`Host::mips_send`, after its list is on the graphics queue): a loaded
-/// handle's levels are read on the card from here on ([`level_image`]),
-/// and its upload memory goes.
-pub(crate) fn sent(handle: u64) {
-    with_mips(|m| {
-        if let Ok(r) = record(m, handle)
-            && let Some(l) = r.loaded.as_mut()
-        {
-            l.unsent = None;
-            l.sent = true;
+/// Uploaded levels can be read on the card after their command list
+/// is submitted. Apply the exchanges in order under one lock per batch
+/// (larpcity/larp#5698), and drop the released upload buffers after `MIPS`
+/// unlocks (larpcity/larp#6276).
+pub(crate) fn sent(handles: &[u64]) {
+    if handles.is_empty() {
+        return;
+    }
+    let dropped = with_mips(|m| {
+        let mut dropped = Vec::new();
+        for &handle in handles {
+            if let Ok(r) = record(m, handle)
+                && let Some(l) = r.loaded.as_mut()
+            {
+                if let Some(unsent) = l.unsent.take() {
+                    dropped.push(unsent);
+                }
+                l.sent = true;
+            }
         }
+        dropped
     });
+    drop(dropped);
 }
 
 /// A reader's plain image of title level `level` of loaded handle
@@ -2894,7 +3074,7 @@ pub(crate) fn sent(handle: u64) {
 pub fn level_image(handle: u64, level: u32) -> Option<CpuImage> {
     let _zone = larp_tracy::zone!("mips: a loaded level's image");
     enum Got {
-        Image(CpuImage),
+        Upload(ID3D12Resource, *const u8, Plan),
         Card(Arc<Hosted>, Plan),
         Wait(Arc<Landing>),
     }
@@ -2924,28 +3104,19 @@ pub fn level_image(handle: u64, level: u32) -> Option<CpuImage> {
         if let Some(landing) = &l.landing {
             return Some(Got::Wait(landing.clone()));
         }
-        let Some(plan) = plan(&shape, &hosted, level) else {
+        let Some(mut plan) = plan(&shape, &hosted, level) else {
             premise(NOT_READ, || format!("level {level} of loaded handle {handle:#x} asked for: it does not hold it"));
             return None;
         };
         match &l.unsent {
             Some(u) => {
-                // Each piece where the detiling put it.
-                let mut at = Vec::with_capacity(plan.parts.len());
-                for &(sub, _) in &plan.parts {
-                    let Some(&(_, f)) = u.copies.iter().find(|c| c.0 == sub) else {
-                        premise(NOT_READ, || {
-                            format!("level {level} of loaded handle {handle:#x} asked for: subresource {sub} was not detiled")
-                        });
-                        return None;
-                    };
-                    at.push((sub, f));
+                if let Err(sub) = upload_footprints(&mut plan.parts, &u.copies) {
+                    premise(NOT_READ, || {
+                        format!("level {level} of loaded handle {handle:#x} asked for: subresource {sub} was not detiled")
+                    });
+                    return None;
                 }
-                // SAFETY: the upload memory's mapping holds each footprint
-                // (the buffer is kept under the lock held here).
-                let bytes = unsafe { tight(u.base, &at, plan.rows, plan.row_bytes) };
-                add(IMAGES_UPLOAD, 1);
-                Some(Got::Image(plan.image(bytes)))
+                Some(Got::Upload(u.buffer.clone(), u.base, plan))
             }
             None if l.sent => Some(Got::Card(hosted, plan)),
             None => {
@@ -2956,7 +3127,16 @@ pub fn level_image(handle: u64, level: u32) -> Option<CpuImage> {
     });
     let (hosted, plan) = loop {
         match look()? {
-            Got::Image(image) => return Some(image),
+            Got::Upload(buffer, base, plan) => {
+                // SAFETY: the cloned resource keeps the mapping alive even if
+                // the handle is sent or released. The footprints name an
+                // immutable upload cut; the drain can read it concurrently.
+                // (larpcity/larp#4448 + #6555)
+                let bytes = unsafe { tight_upload(base, &plan.parts, plan.rows, plan.row_bytes) };
+                drop(buffer);
+                add(IMAGES_UPLOAD, 1);
+                return Some(plan.image(bytes));
+            }
             Got::Card(hosted, plan) => break (hosted, plan),
             Got::Wait(landing) => {
                 let began = std::time::Instant::now();
@@ -2991,7 +3171,7 @@ pub fn level_image(handle: u64, level: u32) -> Option<CpuImage> {
 /// element.
 pub fn memory_start(handle: u64, len: usize) -> Option<Vec<u8>> {
     let _zone = larp_tracy::zone!("mips: a loaded texture's memory rebuilt");
-    let layout = with_mips(|m| match record(m, handle) {
+    let layout = read_mips(|m| match record_ref(m, handle) {
         Ok(r) if r.loaded.is_some() => r.shown.as_ref().map(|(_, shape, _)| shape.layout().clone()),
         _ => None,
     });
@@ -3089,6 +3269,92 @@ fn plan(shape: &Shape, hosted: &Hosted, level: u32) -> Option<Plan> {
         height: (d.Height >> host_level).max(1),
         depth,
     })
+}
+
+/// Replaces each planned subresource footprint with the upload buffer's
+/// detiled footprint in place, preserving slice order (larpcity/larp#4448).
+fn upload_footprints(
+    parts: &mut [(u32, D3D12_PLACED_SUBRESOURCE_FOOTPRINT)],
+    copies: &[(u32, D3D12_PLACED_SUBRESOURCE_FOOTPRINT)],
+) -> Result<(), u32> {
+    for (sub, footprint) in parts {
+        let Some(&(_, copy)) = copies.iter().find(|c| c.0 == *sub) else {
+            return Err(*sub);
+        };
+        *footprint = copy;
+    }
+    Ok(())
+}
+
+/// Packs unsent rows directly from the write-combined upload mapping using
+/// aligned streaming loads when AVX2 is available (larpcity/larp#6555).
+///
+/// # Safety
+/// `base` holds every footprint in `parts`, the rows are immutable for the
+/// duration of the read, and the upload producer's writes are ordered before
+/// this call.
+unsafe fn tight_upload(
+    base: *const u8,
+    parts: &[(u32, D3D12_PLACED_SUBRESOURCE_FOOTPRINT)],
+    rows: u32,
+    row_bytes: u32,
+) -> Vec<u8> {
+    #[cfg(target_arch = "x86_64")]
+    if row_bytes >= 32
+        && std::arch::is_x86_feature_detected!("avx2")
+        && parts.iter().all(|(_, f)| {
+            base.wrapping_add(f.Offset as usize).addr().is_multiple_of(32)
+                && f.Footprint.RowPitch.is_multiple_of(32)
+        })
+    {
+        // SAFETY: AVX2 is available and every row starts on a 32-byte boundary.
+        return unsafe { tight_upload_avx2(base, parts, rows, row_bytes) };
+    }
+    // SAFETY: the caller guarantees every footprint is mapped and immutable.
+    unsafe { tight(base, parts, rows, row_bytes) }
+}
+
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2")]
+unsafe fn tight_upload_avx2(
+    base: *const u8,
+    parts: &[(u32, D3D12_PLACED_SUBRESOURCE_FOOTPRINT)],
+    rows: u32,
+    row_bytes: u32,
+) -> Vec<u8> {
+    use std::arch::x86_64::{_mm_mfence, _mm256_storeu_si256, _mm256_stream_load_si256};
+
+    let (rows, row_bytes) = (rows as usize, row_bytes as usize);
+    let capacity = parts
+        .iter()
+        .map(|(_, f)| f.Footprint.Depth as usize * rows * row_bytes)
+        .sum();
+    let mut out = Vec::with_capacity(capacity);
+
+    // SAFETY: the MIPS lock hand-off orders the producer's writes; MFENCE
+    // drains pending write-combined stores before MOVNTDQA reads them.
+    // Each aligned vector stays within its row; the scalar tail completes it.
+    unsafe {
+        _mm_mfence();
+        for (_, f) in parts {
+            let pitch = f.Footprint.RowPitch as usize;
+            for row in 0..f.Footprint.Depth as usize * rows {
+                let src = base.add(f.Offset as usize + row * pitch);
+                let end = row_bytes - row_bytes % 32;
+                let dst = out.spare_capacity_mut().as_mut_ptr().cast::<u8>();
+                for at in (0..end).step_by(32) {
+                    _mm256_storeu_si256(
+                        dst.add(at).cast(),
+                        _mm256_stream_load_si256(src.add(at).cast()),
+                    );
+                }
+                std::ptr::copy_nonoverlapping(src.add(end), dst.add(end), row_bytes - end);
+                out.set_len(out.len() + row_bytes);
+            }
+        }
+        _mm_mfence();
+    }
+    out
 }
 
 /// The pieces `parts` (footprints from `base`) as one plain image: per
@@ -3529,5 +3795,182 @@ mod read_pool_tests {
         // SAFETY: as above.
         unsafe { std::ptr::write_bytes(next.at, 0, next.len) };
         assert!(next.cap >= next.len);
+    }
+}
+
+#[cfg(test)]
+mod upload_row_tests {
+    use super::*;
+
+    #[test]
+    fn upload_rows_match_tight_bit_for_bit_across_alignments_pitches_and_widths() {
+        #[repr(align(64))]
+        struct Mapped([u8; 16384]);
+        let mapped = Mapped(std::array::from_fn(|i| {
+            ((i.wrapping_mul(131) ^ (i >> 3) ^ (i >> 7)) & 0xFF) as u8
+        }));
+        for (offset, pitch) in [(0, 32), (32, 96), (33, 96), (32, 97), (64, 256), (512, 512)] {
+            let footprint = |at, depth| D3D12_PLACED_SUBRESOURCE_FOOTPRINT {
+                Offset: at as u64,
+                Footprint: D3D12_SUBRESOURCE_FOOTPRINT {
+                    RowPitch: pitch as u32,
+                    Depth: depth,
+                    ..Default::default()
+                },
+                ..Default::default()
+            };
+            let parts = [
+                (5, footprint(offset + 2048, 2)),
+                (1, footprint(offset, 1)),
+                (3, footprint(offset + 6144, 3)),
+            ];
+            for rows in [0u32, 1, 3] {
+                for width in [0u32, 1, 15, 16, 31, 32, 33, 49, 64, 81, 127, 128, 129, 255, 256, 300] {
+                    if width as usize > pitch {
+                        continue;
+                    }
+                    // SAFETY: all footprints lie inside `mapped.0`.
+                    let reference = unsafe { tight(mapped.0.as_ptr(), &parts, rows, width) };
+                    let got = unsafe { tight_upload(mapped.0.as_ptr(), &parts, rows, width) };
+                    assert_eq!(
+                        got, reference,
+                        "offset={offset}, pitch={pitch}, rows={rows}, width={width}"
+                    );
+
+                    #[cfg(target_arch = "x86_64")]
+                    if width >= 32
+                        && offset % 32 == 0
+                        && pitch % 32 == 0
+                        && std::arch::is_x86_feature_detected!("avx2")
+                    {
+                        // SAFETY: AVX2 is available and every row starts on a 32-byte boundary.
+                        let avx2 = unsafe { tight_upload_avx2(mapped.0.as_ptr(), &parts, rows, width) };
+                        assert_eq!(
+                            avx2, reference,
+                            "avx2 mismatch offset={offset}, pitch={pitch}, rows={rows}, width={width}"
+                        );
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn upload_footprints_preserves_slice_order_and_reports_missing() {
+        let fp = |offset, pitch| D3D12_PLACED_SUBRESOURCE_FOOTPRINT {
+            Offset: offset,
+            Footprint: D3D12_SUBRESOURCE_FOOTPRINT {
+                RowPitch: pitch,
+                Depth: 1,
+                ..Default::default()
+            },
+            ..Default::default()
+        };
+        let copies = [(7, fp(1024, 512)), (2, fp(512, 256)), (9, fp(2048, 512))];
+        let mut parts = [(2, fp(0, 0)), (9, fp(0, 0))];
+        assert_eq!(upload_footprints(&mut parts, &copies), Ok(()));
+        assert_eq!(parts[0].0, 2);
+        assert_eq!(parts[0].1.Offset, 512);
+        assert_eq!(parts[0].1.Footprint.RowPitch, 256);
+        assert_eq!(parts[1].0, 9);
+        assert_eq!(parts[1].1.Offset, 2048);
+        assert_eq!(parts[1].1.Footprint.RowPitch, 512);
+
+        let mut missing = [(2, fp(0, 0)), (4, fp(0, 0))];
+        assert_eq!(upload_footprints(&mut missing, &copies), Err(4));
+    }
+}
+
+#[cfg(test)]
+mod make_ahead_tests {
+    use std::cell::Cell;
+    use std::sync::{Arc, Weak};
+
+    use super::make_early_of;
+
+    #[test]
+    fn make_early_of_skips_dropped_settled_or_held_back_and_makes_live_once() {
+        let unheld = Cell::new(0);
+        let settled = Cell::new(0);
+        let held_back = Cell::new(0);
+        let made = Cell::new(0);
+
+        let gone = Arc::downgrade(&Arc::new(1u32));
+        assert!(!make_early_of(
+            &gone,
+            |_| false,
+            || false,
+            || unheld.set(unheld.get() + 1),
+            |_| settled.set(settled.get() + 1),
+            |_| held_back.set(held_back.get() + 1),
+            |_| made.set(made.get() + 1),
+        ));
+        assert_eq!(unheld.get(), 1);
+        assert_eq!((settled.get(), held_back.get(), made.get()), (0, 0, 0));
+
+        let never: Weak<u32> = Weak::new();
+        assert!(!make_early_of(
+            &never,
+            |_| false,
+            || false,
+            || unheld.set(unheld.get() + 1),
+            |_| settled.set(settled.get() + 1),
+            |_| held_back.set(held_back.get() + 1),
+            |_| made.set(made.get() + 1),
+        ));
+        assert_eq!(unheld.get(), 2);
+
+        let live = Arc::new(2u32);
+        assert!(!make_early_of(
+            &Arc::downgrade(&live),
+            |_| true,
+            || false,
+            || unheld.set(unheld.get() + 1),
+            |_| settled.set(settled.get() + 1),
+            |_| held_back.set(held_back.get() + 1),
+            |_| made.set(made.get() + 1),
+        ));
+        assert_eq!(settled.get(), 1);
+
+        assert!(!make_early_of(
+            &Arc::downgrade(&live),
+            |_| false,
+            || true,
+            || unheld.set(unheld.get() + 1),
+            |_| settled.set(settled.get() + 1),
+            |_| held_back.set(held_back.get() + 1),
+            |_| made.set(made.get() + 1),
+        ));
+        assert_eq!(held_back.get(), 1);
+
+        assert!(make_early_of(
+            &Arc::downgrade(&live),
+            |_| false,
+            || false,
+            || unheld.set(unheld.get() + 1),
+            |_| settled.set(settled.get() + 1),
+            |_| held_back.set(held_back.get() + 1),
+            |v| made.set(made.get() + *v),
+        ));
+        assert_eq!(made.get(), 2);
+    }
+
+    #[test]
+    fn a_weak_does_not_keep_the_texture_alive() {
+        let strong = Arc::new(4u32);
+        let weak = Arc::downgrade(&strong);
+        drop(strong);
+        assert_eq!(weak.strong_count(), 0);
+        let unheld = Cell::new(false);
+        assert!(!make_early_of(
+            &weak,
+            |_| false,
+            || false,
+            || unheld.set(true),
+            |_| panic!("settled should not run"),
+            |_| panic!("held_back should not run"),
+            |_| panic!("dropped item must never be made"),
+        ));
+        assert!(unheld.get());
     }
 }

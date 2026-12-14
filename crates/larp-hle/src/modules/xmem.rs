@@ -58,6 +58,86 @@ const MEM_WRITE_WATCH: u32 = 0x20_0000;
 /// windows-sys' memory module).
 const MEM_COALESCE_PLACEHOLDERS: u32 = 0x1;
 
+/// Uncommitted address space for a late 32-bit reservation. Only the
+/// executable game path takes this, before loading mods or the GPU stack.
+static LOW_RESERVE: Mutex<Option<usize>> = Mutex::new(None);
+
+pub fn reserve_low4g_cushion() {
+    let mut slot = LOW_RESERVE.lock().unwrap_or_else(|e| e.into_inner());
+    if slot.is_some() {
+        return;
+    }
+    let mut range = MEM_ADDRESS_REQUIREMENTS {
+        LowestStartingAddress: std::ptr::null_mut(),
+        HighestEndingAddress: u32::MAX as usize as *mut c_void,
+        Alignment: 2 * MIB,
+    };
+    let mut param = MEM_EXTENDED_PARAMETER::default();
+    param.Anonymous1._bitfield = MemExtendedParameterAddressRequirements as u64;
+    param.Anonymous2.Pointer = (&raw mut range).cast();
+    for mb in [512, 384, 256] {
+        // SAFETY: the requirements live through the call. No pages are committed.
+        let ptr = unsafe {
+            VirtualAlloc2(GetCurrentProcess(), std::ptr::null(), mb * MIB, MEM_RESERVE, PAGE_NOACCESS, &mut param, 1)
+        };
+        if !ptr.is_null() {
+            *slot = Some(ptr as usize);
+            tracing::info!(mb, "xmem: reserved low address space for 32-bit allocations");
+            return;
+        }
+    }
+    tracing::warn!(error = %std::io::Error::last_os_error(), "xmem: no low address reserve");
+}
+
+fn release_low_reserve() -> bool {
+    let mut slot = LOW_RESERVE.lock().unwrap_or_else(|e| e.into_inner());
+    let Some(base) = *slot else { return false };
+    // SAFETY: the sole owner releases the entire region allocated above.
+    if unsafe { VirtualFree(base as *mut c_void, 0, MEM_RELEASE) } == 0 {
+        return false;
+    }
+    *slot = None;
+    true
+}
+
+fn allocate_with_retry(
+    low: bool,
+    mut allocate: impl FnMut() -> *mut c_void,
+) -> *mut c_void {
+    let at = allocate();
+    if at.is_null() && low && release_low_reserve() {
+        tracing::info!("xmem: retrying 32-bit allocation after releasing low address reserve");
+        return allocate();
+    }
+    at
+}
+
+#[test]
+fn low_reserve_is_virtual_only_and_released_once_on_low_failure() {
+    use windows_sys::Win32::System::Memory::VirtualQuery;
+    reserve_low4g_cushion();
+    let base = LOW_RESERVE.lock().unwrap().expect("low address reserve");
+    reserve_low4g_cushion();
+    assert_eq!(*LOW_RESERVE.lock().unwrap(), Some(base));
+    // SAFETY: plain output record, querying our own reservation.
+    let mut info: MEMORY_BASIC_INFORMATION = unsafe { std::mem::zeroed() };
+    let len = unsafe { VirtualQuery(base as *const c_void, &mut info, size_of::<MEMORY_BASIC_INFORMATION>()) };
+    assert_ne!(len, 0);
+    assert_eq!(info.State, MEM_RESERVE);
+    assert!(info.RegionSize >= 256 * MIB && base + info.RegionSize <= 1usize << 32);
+    let null = std::ptr::null_mut();
+    assert_eq!(allocate_with_retry(false, || null), null);
+    let ok = std::ptr::dangling_mut::<u8>().cast::<c_void>();
+    assert_eq!(allocate_with_retry(true, || ok), ok);
+    let mut tries = 0;
+    assert_eq!(allocate_with_retry(true, || {
+        tries += 1;
+        if tries == 1 { null } else { ok }
+    }), ok);
+    assert_eq!(tries, 2);
+    assert!(!release_low_reserve());
+}
+
 /// The addresses XMem `flags` allow, first and last: the low 4 GiB for
 /// 32-bit memory; else from 4 GiB (kept for 32-bit requests, which the
 /// title's big pools would otherwise crowd out) up to 46 down to 40 bits
@@ -136,7 +216,7 @@ pub extern "system" fn XMemVirtualAlloc(
     }
     // SAFETY: the title's own arguments, cleaned of console bits; the
     // parameter points at `requirements`, which outlives the call.
-    let at = unsafe {
+    let at = allocate_with_retry(constrained && flags & ADDRESS_32BIT != 0, || unsafe {
         VirtualAlloc2(
             GetCurrentProcess(),
             base,
@@ -150,7 +230,7 @@ pub extern "system" fn XMemVirtualAlloc(
             },
             constrained.into(),
         )
-    };
+    });
     if base.is_null() {
         tracing::debug!(
             size,

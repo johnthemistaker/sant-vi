@@ -1825,7 +1825,8 @@ pub(crate) fn merged_stats() -> [u64; 3] {
 /// The runs of bytes where `now` differs from `was` (of one length), as
 /// (offset, bytes) in order: every differing byte is in a run and no equal
 /// byte is.
-fn changed_runs(now: &[u8], was: &[u8]) -> Vec<(usize, usize)> {
+// Clancy 12728795: exact byte ranges, including unaligned tails.
+fn changed_runs_scalar(now: &[u8], was: &[u8]) -> Vec<(usize, usize)> {
     let n = now.len().min(was.len());
     let mut runs = Vec::new();
     let mut i = 0;
@@ -1847,6 +1848,60 @@ fn changed_runs(now: &[u8], was: &[u8]) -> Vec<(usize, usize)> {
         runs.push((first, i - first));
     }
     runs
+}
+
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2")]
+unsafe fn changed_runs_avx2(now: &[u8], was: &[u8]) -> Vec<(usize, usize)> {
+    use std::arch::x86_64::{_mm256_cmpeq_epi8, _mm256_loadu_si256, _mm256_movemask_epi8};
+    let n = now.len().min(was.len());
+    let mut runs = Vec::new();
+    let mut first = 0;
+    let mut carry = 0u32;
+    let mut i = 0;
+    while i + 32 <= n {
+        // SAFETY: both unaligned loads lie in the common prefix.
+        let different = unsafe {
+            let a = _mm256_loadu_si256(now.as_ptr().add(i).cast());
+            let b = _mm256_loadu_si256(was.as_ptr().add(i).cast());
+            !(_mm256_movemask_epi8(_mm256_cmpeq_epi8(a, b)) as u32)
+        };
+        // Enumerate edges, including a run spanning two or more vectors.
+        // Each block is loaded just once, even for interleaved records.
+        let mut edges = different ^ ((different << 1) | carry);
+        while edges != 0 {
+            let bit = edges.trailing_zeros();
+            let at = i + bit as usize;
+            if different & (1u32 << bit) != 0 {
+                first = at;
+            } else {
+                runs.push((first, at - first));
+            }
+            edges &= edges - 1;
+        }
+        carry = different >> 31;
+        i += 32;
+    }
+    for j in i..n {
+        let diff = u32::from(now[j] != was[j]);
+        if diff != carry {
+            if diff != 0 { first = j; } else { runs.push((first, j - first)); }
+            carry = diff;
+        }
+    }
+    if carry != 0 { runs.push((first, n - first)); }
+    runs
+}
+
+fn changed_runs(now: &[u8], was: &[u8]) -> Vec<(usize, usize)> {
+    #[cfg(target_arch = "x86_64")]
+    {
+        if now.len().min(was.len()) >= 32 && std::arch::is_x86_feature_detected!("avx2") {
+            // SAFETY: runtime AVX2 feature check succeeded above.
+            return unsafe { changed_runs_avx2(now, was) };
+        }
+    }
+    changed_runs_scalar(now, was)
 }
 
 /// Host copies alive (also those only a list, a descriptor pass or a
@@ -4708,7 +4763,7 @@ pub(crate) fn find(address: u64, len: u64) -> Option<Arc<Shadow>> {
 #[track_caller]
 pub(crate) fn find_with_span(address: u64, len: u64) -> Option<(Arc<Shadow>, u64, u64, u64)> {
     let end = address.checked_add(len.max(1))?;
-    if crate::pieces::holds(address, len) {
+    if crate::pieces::meets(address, end) {
         return crate::pieces::answer(address)
             .map(|s| (s, address, address.saturating_add(1), end));
     }
@@ -4763,8 +4818,12 @@ pub(crate) fn find_with_span(address: u64, len: u64) -> Option<(Arc<Shadow>, u64
 #[track_caller]
 pub(crate) fn found(address: u64, len: u64) -> Option<Found> {
     let end = address.checked_add(len.max(1))?;
-    // A piece's address (`crate::pieces`): its buffer's host copy object.
-    if crate::pieces::holds(address, len) {
+    // A piece's address (`crate::pieces`): its buffer's host copy object. An
+    // ask that starts below the pieces' range and runs into it has no answer:
+    // the range is only reserved, and a window of title memory made over it
+    // would read pages that are not there. (An ask longer than its piece is
+    // answered; its askers cut views to `Shadow::left`.)
+    if crate::pieces::meets(address, end) {
         return crate::pieces::answer(address).map(Found::Shared);
     }
     // An address of the streaming allocator's arena reaching the card with
@@ -4821,22 +4880,54 @@ pub(crate) fn in_null_page(address: u64) -> bool {
     address < NULL_PAGE
 }
 
-/// A buffer of zeros of 64 KiB, made once, that nothing writes: what a
-/// root view at a null address reads ([`NULL_PAGE`]). Its GPU address,
-/// or `None` if it could not be made.
+// Retry an allocation failure on a later frame (Clancy 05231d08).
+struct ZeroBuffer {
+    made: std::sync::OnceLock<(ID3D12Resource, u64)>,
+    /// The frame a make last failed in, plus one (0: none failed).
+    failed_in: AtomicU64,
+}
+
+impl ZeroBuffer {
+    const fn new() -> Self {
+        Self { made: std::sync::OnceLock::new(), failed_in: AtomicU64::new(0) }
+    }
+
+    /// The buffer's GPU address, `make` called where there is none yet and
+    /// none failed this `frame`.
+    fn address(&self, frame: u64, make: impl FnOnce() -> Option<(ID3D12Resource, u64)>) -> Option<u64> {
+        if let Some(made) = self.made.get() {
+            return Some(made.1);
+        }
+        if self.failed_in.load(Ordering::Relaxed) == frame.wrapping_add(1) {
+            return None;
+        }
+        match make() {
+            // Two asks that race may both make one; the second is dropped.
+            Some(made) => Some(self.made.get_or_init(|| made).1),
+            None => {
+                self.failed_in.store(frame.wrapping_add(1), Ordering::Relaxed);
+                None
+            }
+        }
+    }
+}
+
+/// A committed buffer of `bytes` in `pool` (committed memory starts
+/// zeroed), named `name`, and its GPU address.
+fn zeroed_buffer(bytes: u64, pool: crate::hostmem::Pool, name: &'static str) -> Option<(ID3D12Resource, u64)> {
+    let (buffer, _) = host()?.shared_buffer(pool, bytes)?;
+    crate::host::name(&buffer, || name.into());
+    // SAFETY: a live buffer.
+    let gpu = unsafe { buffer.GetGPUVirtualAddress() };
+    Some((buffer, gpu))
+}
+
+/// A committed 64 KiB fallback for the pre-existing null-page reads.
 pub(crate) fn zeros() -> Option<u64> {
-    static ZEROS: std::sync::OnceLock<Option<(ID3D12Resource, u64)>> = std::sync::OnceLock::new();
-    ZEROS
-        .get_or_init(|| {
-            // A committed resource starts zeroed.
-            let (buffer, _) = host()?.shared_buffer(crate::hostmem::Pool::Copies, NULL_PAGE)?;
-            crate::host::name(&buffer, || "zeros for views at a null address".into());
-            // SAFETY: a live buffer.
-            let gpu = unsafe { buffer.GetGPUVirtualAddress() };
-            Some((buffer, gpu))
-        })
-        .as_ref()
-        .map(|z| z.1)
+    static ZEROS: ZeroBuffer = ZeroBuffer::new();
+    ZEROS.address(crate::frame::current(), || {
+        zeroed_buffer(NULL_PAGE, crate::hostmem::Pool::Copies, "zeros for views at a null address")
+    })
 }
 
 /// Diagnostics: asks in the first 64 KiB outside any buffer, by where in
@@ -5328,6 +5419,9 @@ fn lookup(address: u64, len: u64, end: u64) -> Option<Arc<Shadow>> {
             if old.is_some() {
                 crate::descriptor::stage::changed(key.0, entry.end);
             }
+            if copy.card.is_some() {
+                CARDED.lock().unwrap_or_else(|e| e.into_inner()).push(Arc::downgrade(&copy));
+            }
             entry.shadow = Some(copy.clone());
             drop(map);
             match sends {
@@ -5337,9 +5431,6 @@ fn lookup(address: u64, len: u64, end: u64) -> Option<Arc<Shadow>> {
             }
             if let Some(old) = old {
                 crate::host::retire(old);
-            }
-            if copy.card.is_some() {
-                CARDED.lock().unwrap_or_else(|e| e.into_inner()).push(Arc::downgrade(&copy));
             }
             crate::cardmem::placeline::note(&copy);
             note_small(&copy);
@@ -5811,10 +5902,10 @@ pub(crate) fn place_move(copy: &Arc<Shadow>, bytes: u64, frame: u64) -> bool {
         if !copy.place.recent(frame) {
             return false;
         }
+        CARDED.lock().unwrap_or_else(|e| e.into_inner()).push(Arc::downgrade(&replacement));
         let old = entry.shadow.replace(replacement.clone()).expect("matched the old shadow");
         crate::descriptor::stage::changed(start, entry.end);
         drop(map);
-        CARDED.lock().unwrap_or_else(|e| e.into_inner()).push(Arc::downgrade(&replacement));
         old
     };
     old.place.promoted();
@@ -6799,5 +6890,106 @@ mod wide_chunk_tests {
             .expect("worker pool hung on follow-up batch after panic");
         handle2.join().expect("follow-up wrapper thread failed");
         assert_eq!(after.load(Ordering::Relaxed), 16);
+    }
+}
+
+#[cfg(test)]
+mod next_shadow_diff {
+    use super::*;
+    #[test]
+    fn changed_runs_matches_scalar_across_edge_cases_and_fuzz() {
+        // Empty, short, and exact-boundary lengths.
+        for len in [0usize, 1, 7, 8, 15, 31, 32, 33, 63, 64, 65, 95, 96, 128, 257] {
+            let a = vec![0x5Au8; len];
+            let b = vec![0x5Au8; len];
+            assert_eq!(changed_runs(&a, &b), changed_runs_scalar(&a, &b));
+
+            let c = vec![0xA5u8; len];
+            assert_eq!(changed_runs(&a, &c), changed_runs_scalar(&a, &c));
+        }
+
+        // Single-byte diff at every offset 0..72 and unaligned sub-slice offsets 0..32.
+        let base = [0x11u8; 104];
+        for start in 0..32 {
+            let a = &base[start..start + 72];
+            for pos in 0..72 {
+                let mut b = a.to_vec();
+                b[pos] ^= 0xFF;
+                assert_eq!(changed_runs(a, &b), changed_runs_scalar(a, &b));
+                assert_eq!(changed_runs(a, &b), vec![(pos, 1)]);
+            }
+        }
+
+        // Unequal slice lengths: must stop at min(now.len(), was.len()).
+        let short = vec![1u8; 40];
+        let long = vec![2u8; 96];
+        assert_eq!(changed_runs(&short, &long), changed_runs_scalar(&short, &long));
+        assert_eq!(changed_runs(&long, &short), changed_runs_scalar(&long, &short));
+
+        // Deterministic fuzz across 4 KiB buffers with sparse, dense, and alternating runs.
+        let mut seed: u64 = 0x9E37_79B9_7F4A_7C15;
+        let mut next = || {
+            seed ^= seed << 13;
+            seed ^= seed >> 7;
+            seed ^= seed << 17;
+            seed
+        };
+        for case in 0..64 {
+            let len = 4096 - (case % 33);
+            let mut a = vec![0u8; len];
+            for byte in &mut a {
+                *byte = (next() & 0xFF) as u8;
+            }
+            let mut b = a.clone();
+            match case % 4 {
+                0 => {
+                    // Sparse 1..64 byte runs.
+                    for _ in 0..12 {
+                        let off = (next() as usize) % len;
+                        let run = 1 + ((next() as usize) % 64).min(len - off);
+                        for j in off..off + run {
+                            b[j] ^= 1;
+                        }
+                    }
+                }
+                1 => {
+                    // Alternating equal/diff every few bytes (float-like pattern).
+                    for j in (0..len).step_by(4) {
+                        b[j] ^= 0x0F;
+                        if j + 1 < len {
+                            b[j + 1] ^= 0xF0;
+                        }
+                    }
+                }
+                2 => {
+                    // Long contiguous diff crossing multiple 32-byte boundaries.
+                    let off = 17 + (case % 31);
+                    let end = (len - 19).max(off);
+                    for j in off..end {
+                        b[j] = b[j].wrapping_add(1);
+                    }
+                }
+                _ => {
+                    // Identical buffer (hot unchanged-page fast path).
+                }
+            }
+            assert_eq!(changed_runs(&a, &b), changed_runs_scalar(&a, &b));
+        }
+    }
+}
+
+#[cfg(test)]
+mod next_zero_tests {
+    use super::*;
+    #[test]
+    fn a_buffer_of_zeros_that_failed_is_made_again_the_next_frame() {
+        let zeros = ZeroBuffer::new();
+        let mut makes = 0;
+        assert_eq!(zeros.address(7, || { makes += 1; None }), None);
+        assert_eq!(zeros.address(7, || { makes += 1; None }), None);
+        assert_eq!(makes, 1);
+        assert_eq!(zeros.address(8, || { makes += 1; None }), None);
+        assert_eq!(makes, 2);
+
     }
 }

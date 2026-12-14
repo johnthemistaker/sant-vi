@@ -119,6 +119,13 @@ pub use postfx::{Strips, postfx_strips_for, with_postfx_strips};
 mod rect;
 mod sampler;
 mod shader;
+
+static FOLDED_MESH: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+
+/// Translations that actually passed the Wave32 independence checks.
+pub fn folded_mesh_count() -> usize {
+    FOLDED_MESH.load(std::sync::atomic::Ordering::Relaxed)
+}
 mod threading;
 pub mod validator;
 mod wave;

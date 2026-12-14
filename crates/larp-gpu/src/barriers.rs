@@ -879,7 +879,7 @@ fn sync_covers(a: u32, b: u32) -> bool {
 fn access_covers(a: u32, b: u32) -> bool {
     a == b
         || (a == ACCESS_COMMON && b != ACCESS_NO_ACCESS)
-        || (a != ACCESS_NO_ACCESS && b != ACCESS_NO_ACCESS && a & b == b)
+        || (b != ACCESS_COMMON && a != ACCESS_NO_ACCESS && b != ACCESS_NO_ACCESS && a & b == b)
 }
 
 /// The union of two access masks for a merged barrier, or `None` when
@@ -927,27 +927,36 @@ fn dedup_globals(kept: &mut Vec<Global>) {
 /// either step. When it is off, only the exact-duplicate removal and
 /// `FULL` collapse below run.
 fn dedup_globals_with(kept: &mut Vec<Global>, merge_enabled: bool) {
-    if merge_enabled && kept.len() > 1 {
-        if kept.contains(&FULL) {
-            // `FULL` covers every non-split entry; split halves keep
-            // their pairing beside it.
-            let splits: Vec<Global> = kept.iter().copied().filter(|&g| has_split(g)).collect();
-            kept.clear();
-            kept.push(FULL);
-            kept.extend(splits);
-            return;
-        }
+    if kept.len() < 2 {
+        return;
+    }
+    if kept.contains(&FULL) {
+        // Even with merging disabled, never orphan a split half or discard
+        // a NO_ACCESS side. Compact in order, without allocating at a draw.
+        let mut seen_full = false;
+        kept.retain(|&g| {
+            if g == FULL {
+                !std::mem::replace(&mut seen_full, true)
+            } else {
+                has_split(g) || g.access.contains(&ACCESS_NO_ACCESS)
+            }
+        });
+        return;
+    }
+    if merge_enabled {
         // 1. Merge entries with identical sync masks when neither uses
         //    `NO_ACCESS` and the combined access pair still satisfies
         //    `Global::global_takes()`.
-        let mut merged: Vec<Global> = Vec::with_capacity(kept.len());
-        for &g in kept.iter() {
+        let mut count = 0;
+        for read in 0..kept.len() {
+            let g = kept[read];
             if has_split(g) {
-                merged.push(g);
+                kept[count] = g;
+                count += 1;
                 continue;
             }
             let mut combined = false;
-            for prev in &mut merged {
+            for prev in &mut kept[..count] {
                 if has_split(*prev) {
                     continue;
                 }
@@ -964,42 +973,40 @@ fn dedup_globals_with(kept: &mut Vec<Global>, merge_enabled: bool) {
                 }
             }
             if !combined {
-                merged.push(g);
+                kept[count] = g;
+                count += 1;
             }
         }
         // 2. Drop entries covered on both sync and both access slots by
         //    another entry in the same call (exact duplicates keep the
         //    first). Split entries are neither dropped nor coverers.
-        kept.clear();
-        for (i, &g) in merged.iter().enumerate() {
-            let covered = !has_split(g)
-                && merged.iter().enumerate().any(|(j, &other)| {
-                    i != j
-                        && !(g == other && i < j)
-                        && !has_split(other)
-                        && sync_covers(other.sync[0], g.sync[0])
-                        && sync_covers(other.sync[1], g.sync[1])
-                        && access_covers(other.access[0], g.access[0])
-                        && access_covers(other.access[1], g.access[1])
-                });
+        kept.truncate(count);
+        // Only strict supersets or *earlier* equivalent masks can win.
+        // DRAW and DRAW|PIXEL, for example, describe the same scope.
+        // A removed coverer can itself be replaced transitively.
+        let covers = |a: Global, b: Global| {
+            sync_covers(a.sync[0], b.sync[0]) && sync_covers(a.sync[1], b.sync[1])
+                && access_covers(a.access[0], b.access[0]) && access_covers(a.access[1], b.access[1])
+        };
+        let mut write = 0;
+        for i in 0..count {
+            let g = kept[i];
+            let covered = !has_split(g) && (0..write).chain(i + 1..count).any(|j| {
+                let other = kept[j];
+                !has_split(other) && covers(other, g) && (j < i || !covers(g, other))
+            });
             if !covered {
-                kept.push(g);
+                kept[write] = g;
+                write += 1;
             }
         }
-        return;
-    }
-    if kept.len() <= 1 {
-        return;
-    }
-    if kept.contains(&FULL) {
-        kept.clear();
-        kept.push(FULL);
+        kept.truncate(write);
         return;
     }
     let mut write = 0;
     for read in 0..kept.len() {
         let g = kept[read];
-        if !kept[..write].contains(&g) {
+        if has_split(kept[read]) || !kept[..write].contains(&g) {
             kept[write] = g;
             write += 1;
         }
@@ -1429,9 +1436,68 @@ fn sanitize_compute_texture(b: &Texture) -> Texture {
     Texture { sync: [sb, sa], access: [ab, aa], layout: [lb, la], ..*b }
 }
 
+// Adapted from Whiskey v0.1.1. Join consecutive rectangles along just
+// one axis. Flat indices (including WHOLE) need the resource shape and
+// must never be interpreted as mip ranges.
+fn adjacent_transition(a: &Texture, b: &Texture) -> Option<Texture> {
+    if a.resource != b.resource || a.sync != b.sync || a.layout != b.layout || a.access != b.access
+        || a.flags != 0 || a.layout.contains(&LAYOUT_UNDEFINED)
+        || a.access.contains(&ACCESS_NO_ACCESS) || a.sync.iter().any(|s| s & SYNC_SPLIT != 0) || b.flags != 0
+        || a.sub[4..] != b.sub[4..] || a.sub[5] == 0
+    {
+        return None;
+    }
+    let mut joined = *a;
+    let mut extended = false;
+    for i in [0, 2] {
+        let (x, n, y, m) = (a.sub[i], a.sub[i + 1], b.sub[i], b.sub[i + 1]);
+        if n == 0 || m == 0 {
+            return None;
+        }
+        if (x, n) == (y, m) {
+            continue;
+        }
+        if extended || x.checked_add(n)? != y {
+            return None;
+        }
+        y.checked_add(m)?;
+        joined.sub[i + 1] = n.checked_add(m)?;
+        extended = true;
+    }
+    extended.then_some(joined)
+}
+
+fn transition_runs(textures: &[Texture], enabled: bool) -> std::borrow::Cow<'_, [Texture]> {
+    use std::borrow::Cow;
+    if !enabled {
+        return Cow::Borrowed(textures);
+    }
+    let Some(start) = textures.windows(2).position(|w| adjacent_transition(&w[0], &w[1]).is_some()) else {
+        return Cow::Borrowed(textures);
+    };
+    let mut runs = Vec::with_capacity(textures.len());
+    runs.extend_from_slice(&textures[..=start]);
+    for &texture in &textures[start + 1..] {
+        let mut next = texture;
+        // Two complete mip runs can themselves form one slice run.
+        while let Some(joined) = runs.last().and_then(|tail| adjacent_transition(tail, &next)) {
+            runs.pop();
+            next = joined;
+        }
+        runs.push(next);
+    }
+    Cow::Owned(runs)
+}
+
 /// One `Barrier` call of the global barriers `globals` and the texture
 /// barriers `textures` (not both empty), a group of each kind there is.
+/// Only compact the ranges of identical finalized tuples. The original
+/// per-entry layouts and write intent have already been published by Read.
 fn record(list7: &ID3D12GraphicsCommandList7, globals: &[Global], textures: &[Texture]) {
+    static RUNS: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    let enabled = textures.len() > 1 && *RUNS.get_or_init(|| crate::enabled_by_default("LARP_TRANSITION_RUNS"));
+    let runs = transition_runs(textures, enabled);
+    let textures = runs.as_ref();
     let on_compute = crate::queues::async_compute()
         && unsafe { list7.GetType() }
             == windows::Win32::Graphics::Direct3D12::D3D12_COMMAND_LIST_TYPE_COMPUTE;
@@ -2327,6 +2393,41 @@ mod tests {
     }
 
     #[test]
+    fn next_barriers_keep_a_representative_for_every_input() {
+        assert!(!access_covers(ACCESS_SHADER_RESOURCE, ACCESS_COMMON));
+        let syncs = [SYNC_DRAW, SYNC_DRAW | SYNC_PIXEL_SHADING, SYNC_PIXEL_SHADING,
+                     SYNC_ALL, SYNC_ALL | SYNC_DRAW, SYNC_ALL_SHADING, SYNC_ALL_SHADING | SYNC_VERTEX_SHADING];
+        let accesses = [ACCESS_SHADER_RESOURCE, ACCESS_COMMON, ACCESS_UNORDERED_ACCESS];
+        let mut cases = vec![];
+        for sync in syncs {
+            for a in accesses {
+                cases.push(Global { sync: [sync; 2], access: [a; 2] });
+            }
+        }
+        for &a in &cases {
+            for &b in &cases {
+                for &c in &cases {
+                    let mut got = vec![a,b,c];
+                    dedup_globals_with(&mut got, true);
+                    for input in [a,b,c] {
+                        assert!(got.iter().any(|output| (0..2).all(|i|
+                            sync_covers(output.sync[i], input.sync[i]) &&
+                            (output.access[i] == 0 || (input.access[i] != 0 &&
+                             output.access[i] & input.access[i] == input.access[i]))
+                        )), "{input:?} lost in {got:?}");
+                    }
+                }
+            }
+        }
+        let split = Global { sync: [SYNC_SPLIT, SYNC_PIXEL_SHADING], access: [ACCESS_SHADER_RESOURCE; 2] };
+        for on in [true, false] {
+            let mut halves = vec![split, FULL, split, FULL];
+            dedup_globals_with(&mut halves, on);
+            assert_eq!(halves, [split, FULL, split]);
+        }
+    }
+
+    #[test]
     fn barrier_merge_kill_switch_disables_merge_and_subsumption() {
         assert!(barrier_merge_setting(None));
         assert!(barrier_merge_setting(Some("1")));
@@ -2470,5 +2571,61 @@ mod copy_source_layout_tests {
         assert_eq!(d.sync, [SYNC_COMPUTE_SHADING, SYNC_COPY]);
         assert_eq!(d.access, [ACCESS_SHADER_RESOURCE, ACCESS_COPY_DEST]);
         assert_eq!(d.layout, [27, LAYOUT_COPY_DEST]);
+    }
+}
+
+#[cfg(test)]
+mod next_transition_tests {
+    use super::*;
+    fn transition(mip: u32, slice: u32) -> Texture {
+        Texture {
+            sync: [SYNC_COMPUTE_SHADING; 2],
+            access: [ACCESS_UNORDERED_ACCESS, ACCESS_SHADER_RESOURCE],
+            layout: [20, 21],
+            resource: std::ptr::null_mut(),
+            sub: [mip, 1, slice, 1, 0, 1],
+            flags: 0,
+        }
+    }
+
+    #[test]
+    fn transition_runs_join_only_complete_mip_and_slice_rectangles() {
+        let input = [transition(1, 2), transition(2, 2), transition(1, 3), transition(2, 3), transition(1, 4)];
+        let off = transition_runs(&input, false);
+        assert_eq!(off.as_ptr(), input.as_ptr());
+        let runs = transition_runs(&input, true);
+        assert_eq!(runs.len(), 2);
+        assert_eq!(runs[0].sub, [1, 2, 2, 2, 0, 1]);
+        assert_eq!(runs[1].sub, input[4].sub);
+        for sub in 0..60 {
+            let count = |entries: &[Texture]| entries.iter().filter(|t| subresource_in_range([6, 5, 2], t.sub, sub)).count();
+            assert_eq!(count(&runs), count(&input));
+        }
+        let slices = [transition(2, 3), transition(2, 4), transition(2, 5)];
+        assert_eq!(transition_runs(&slices, true)[0].sub, [2, 1, 3, 3, 0, 1]);
+    }
+
+    #[test]
+    fn transition_runs_never_bridge_gaps_scopes_or_ambiguous_ranges() {
+        let first = transition(0, 0);
+        let next = transition(1, 0);
+        for other in [
+            first, transition(2, 0), transition(1, 1),
+            Texture { layout: [20, 22], ..next },
+            Texture { access: [ACCESS_COMMON; 2], ..next },
+            Texture { sync: [SYNC_ALL; 2], ..next },
+            Texture { resource: std::ptr::dangling_mut(), ..next },
+            Texture { flags: BARRIER_FLAG_DISCARD, ..next },
+            Texture { sub: WHOLE, ..next },
+            Texture { sub: [1, 0, 0, 0, 0, 0], ..next },
+            Texture { sub: [1, 1, 0, 1, 1, 1], ..next },
+            Texture { sub: [1, u32::MAX, 0, 1, 0, 1], ..next },
+        ] {
+            let input = [first, other];
+            let unchanged = transition_runs(&input, true);
+            assert_eq!(unchanged.as_ptr(), input.as_ptr());
+        }
+        let split = [first, next].map(|t| Texture { sync: [SYNC_COMPUTE_SHADING, SYNC_SPLIT], ..t });
+        assert_eq!(transition_runs(&split, true).len(), 2);
     }
 }

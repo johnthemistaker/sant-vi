@@ -148,6 +148,12 @@ pub fn set(mode: Mode) {
     WANTED.store(mode as u8, Relaxed);
 }
 
+/// Low latency is independent of NGX Latewarp. Streamline can accept Off
+/// and still emit markers, so ACTIVE alone is insufficient for diagnostics.
+pub(crate) fn low_latency_enabled() -> bool {
+    matches!(GIVEN.load(Relaxed), 1 | 2) && ACTIVE.load(Relaxed)
+}
+
 /// For the settings menu: how the mode stands now.
 pub fn status() -> String {
     let wanted = WANTED.load(Relaxed);

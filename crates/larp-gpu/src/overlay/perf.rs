@@ -682,10 +682,8 @@ mod sampler {
             let shown = match (self.presents.front(), self.presents.back()) {
                 (Some(&(t0, c0)), Some(&(t1, c1))) if (each > 0 || xess.is_some()) && t1 > t0 => {
                     let rate = (c1 - c0) as f64 / t1.duration_since(t0).as_secs_f64();
-                    Some(match xess {
-                        Some(shown_each) => rate * f64::from(shown_each),
-                        None => rate,
-                    })
+                    // Both SDKs now contribute measured extras to PRESENTS.
+                    Some(rate)
                 }
                 _ => None,
             };
@@ -815,19 +813,19 @@ mod sampler {
     /// Formats the Reflex 2 Frame Warp rows for the complete view.
     fn framewarp_rows(fw: crate::framewarp::OverlayStats) -> Vec<(&'static str, String, Tone)> {
         let mut out = Vec::with_capacity(2);
-        if fw.missing_dll {
-            out.push(("Estado", "DLL latewarp ausente".into(), Tone::Fixed));
+        if let Some(reason) = fw.blocked {
+            out.push(("Estado", reason.into(), Tone::Fixed));
             return out;
         }
         if !fw.trusted {
-            out.push(("Estado", "Calibrando".into(), Tone::Dim));
+            out.push(("Estado", "Aguardando câmera ou calibração".into(), Tone::Dim));
             return out;
         }
-        if fw.backend == 0 && fw.warped_frames == 0 {
-            out.push(("Estado", "Reflex 2 pronto".into(), Tone::Dim));
+        if fw.backend == 0 || fw.warped_frames == 0 {
+            out.push(("Estado", "Aguardando avaliação NGX".into(), Tone::Dim));
             return out;
         }
-        out.push(("Estado", "Reflex 2".into(), Tone::Now));
+        out.push(("Warps NGX", fw.warped_frames.to_string(), Tone::Now));
         out.push(("Idade da entrada", format!("{:.1} ms", fw.age_ms), Tone::Value));
         let gpu_ms = fw.gpu_us as f64 / 1000.0;
         out.push(("GPU warp", format!("{gpu_ms:.2} ms · {:.1} graus", fw.warp_deg), Tone::Value));
@@ -840,11 +838,32 @@ mod sampler {
         use crate::framewarp::OverlayStats;
 
         #[test]
+        fn framewarp_failure_overrides_earlier_success() {
+            let mut stats = OverlayStats {
+                backend: 1,
+                blocked: Some("Falha ao avaliar Latewarp"),
+                trusted: true,
+                gpu_us: 120,
+                age_ms: 21.6,
+                warp_deg: 1.4,
+                warped_frames: 100,
+            };
+            let rows = framewarp_rows(stats);
+            assert_eq!(rows.len(), 1);
+            assert_eq!(rows[0].1, "Falha ao avaliar Latewarp");
+            stats.blocked = None;
+            stats.backend = 0;
+            assert_eq!(framewarp_rows(stats)[0].1, "Aguardando avaliação NGX");
+            stats.backend = 1;
+            assert_eq!(framewarp_rows(stats)[0].1, "100");
+        }
+
+        #[test]
         fn framewarp_overlay_rows_fit_columns() {
             let cases = [
                 OverlayStats {
                     backend: 0,
-                    missing_dll: true,
+                    blocked: Some("Pausado com geração de quadros"),
                     trusted: false,
                     gpu_us: 0,
                     age_ms: 0.0,
@@ -853,7 +872,7 @@ mod sampler {
                 },
                 OverlayStats {
                     backend: 0,
-                    missing_dll: false,
+                    blocked: None,
                     trusted: false,
                     gpu_us: 0,
                     age_ms: 0.0,
@@ -862,7 +881,7 @@ mod sampler {
                 },
                 OverlayStats {
                     backend: 1,
-                    missing_dll: false,
+                    blocked: None,
                     trusted: true,
                     gpu_us: 120,
                     age_ms: 21.6,

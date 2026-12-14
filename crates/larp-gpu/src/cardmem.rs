@@ -540,7 +540,11 @@ fn placement_cap(budget: u64, upscaler: bool) -> u64 {
 /// Whether Ray Reconstruction or frame generation is on, so takes card
 /// memory of its own ([`placement_cap`]).
 fn upscaler_on() -> bool {
-    crate::rr::ready() || crate::dlssfg::generated_each() > 0
+    // Reserve room before a first allocation and across temporary FG
+    // suspensions. XeFG presents through its own swap chain and never
+    // increments the DLSS-G generated count.
+    crate::rr::asked() || crate::dlssfg::generation_requested() || crate::xefg::presents()
+        || crate::dlssfg::generated_each() > 0
 }
 
 fn placement_room() -> u64 {

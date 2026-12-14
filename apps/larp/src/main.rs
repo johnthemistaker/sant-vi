@@ -269,6 +269,7 @@ fn main() -> Result<()> {
         } => {
             // Mods load before the title is mapped and started, as LarpCity's do.
             if execute {
+                larp_hle::modules::xmem::reserve_low4g_cushion();
                 mods::start_ultrawide(exe.parent());
                 mods::load_mods();
             }

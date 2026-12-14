@@ -219,3 +219,22 @@ impl Drop for Validator {
         unsafe { release(self.object) };
     }
 }
+
+#[test]
+#[ignore = "Windows SDK validator and a complete replacement directory required"]
+fn validate_packaged_replacements() {
+    let root = PathBuf::from(std::env::var_os("SANT_VALIDATE_REPLACEMENTS").unwrap());
+    let path = Validator::default_path().unwrap();
+    let mut validator = Validator::load(Some(&path)).unwrap();
+    let mut validated = 0;
+    for entry in std::fs::read_dir(root).unwrap() {
+        let file = entry.unwrap().path();
+        if file.extension().is_some_and(|x| x == "dxil") {
+            let mut bytes = std::fs::read(&file).unwrap();
+            validator.validate(&mut bytes).unwrap_or_else(|err| panic!("{}: {err}", file.display()));
+            validated += 1;
+        }
+    }
+    assert_ne!(validated, 0);
+    println!("{validated} replacements accepted by {}", path.display());
+}

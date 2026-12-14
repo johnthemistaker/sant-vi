@@ -457,6 +457,7 @@ pub(crate) fn send(host: &crate::host::Host) {
     let (mut maps, mut unmaps) = (Vec::new(), Vec::new());
     // Whether a chunk of the pieces' buffers is among those mapped (module comment).
     let mut geometry = false;
+    let mut ended_geometry = false;
     let mut back: Vec<crate::heaps::Tiles> = Vec::new();
     let mut ended: Vec<ID3D12Resource> = Vec::new();
     {
@@ -490,6 +491,9 @@ pub(crate) fn send(host: &crate::host::Host) {
                 continue;
             }
             let Some(k) = e.chunks.remove(&c) else { continue };
+            // Copy writes to another part of the live buffer must not
+            // overlap an idle unmap either (Clancy 0149d095).
+            geometry |= e.class == Class::Geometry;
             let tiles = (e.chunk / TILE) as u32;
             unmaps.push(Op { resource: e.resource.clone(), tile: c * tiles, tiles, heap: None });
             back.push(k.tiles);
@@ -501,6 +505,7 @@ pub(crate) fn send(host: &crate::host::Host) {
         for id in std::mem::take(dead) {
             let Some(e) = buffers.remove(&id) else { continue };
             let (tiles, class) = ((e.chunk / TILE) as u32, e.class as usize);
+            ended_geometry |= e.class == Class::Geometry && !e.chunks.is_empty();
             for (c, k) in e.chunks {
                 unmaps.push(Op { resource: e.resource.clone(), tile: c * tiles, tiles, heap: None });
                 back.push(k.tiles);
@@ -517,6 +522,11 @@ pub(crate) fn send(host: &crate::host::Host) {
             idle.front().map_or(u64::MAX, |&(at, _, _)| at.saturating_add(IDLE_US)),
             Ordering::Release,
         );
+    }
+    // Drain only previously signalled copies. Future copy submissions
+    // wait on the tile fence signalled below, never the other way round.
+    if geometry || ended_geometry {
+        host.tiles_behind_copies();
     }
     if !unmaps.is_empty() {
         host.tiles_send(true, |queue| update(queue, &mut unmaps));

@@ -2955,10 +2955,10 @@ impl Module {
                     // Ubfe(width, offset, value): constant-fold or collapse Ubfe(w, off, x << off) -> x & mask.
                     if opcode == 52
                         && let (Some(w), Some(off)) = (self.int_value(a), self.int_value(b))
-                        && w < 32
-                        && off < 32
                     {
-                        let (w, off) = (w as u32, off as u32);
+                        // Controls may become signed constants only after
+                        // propagation. DXIL consumes the low five bits of both.
+                        let (w, off) = ((w as u32) & 31, (off as u32) & 31);
                         if w == 0 {
                             return Some(self.i32(0));
                         }
@@ -8192,12 +8192,16 @@ mod tests {
     // Evaluate the small integer graphs emitted by the classification and
     // lane-count tests. A load represents the varying input value.
     fn eval_integer(m: &Module, v: V, input: u32) -> u32 {
+        eval_integer_with(m, v, &|_| input)
+    }
+
+    fn eval_integer_with(m: &Module, v: V, load: &impl Fn(V) -> u32) -> u32 {
         if let Some((_, k)) = m.int_k(v) {
             return k as u32;
         }
-        let eval = |v| eval_integer(m, v, input);
+        let eval = |v| eval_integer_with(m, v, load);
         match instruction(m, v) {
-            Op::Load(_) => input,
+            &Op::Load(ptr) => load(ptr),
             &Op::Cast(Cast::Bitcast, x) => eval(x),
             &Op::Bin(op, a, b) => {
                 let (a, b) = (eval(a), eval(b));
@@ -8256,6 +8260,216 @@ mod tests {
                 code => panic!("unexpected DXIL opcode {code}"),
             },
             op => panic!("unexpected instruction {op:?}"),
+        }
+    }
+
+    // Original shift/mask lowering, independent of the DXIL opcode interpreter.
+    fn bfe_reference(x: u32, off: u32, width: u32, signed: bool) -> u32 {
+        let x = if signed {
+            ((x as i32) >> (off & 31)) as u32
+        } else {
+            x >> (off & 31)
+        };
+        match width {
+            0 => 0,
+            32.. => x,
+            w if signed => (((x << (32 - w)) as i32) >> (32 - w)) as u32,
+            w => x & ((1 << w) - 1),
+        }
+    }
+
+    #[test]
+    fn alu_ubfe_propagated_signed_controls_wrap_before_simplification() {
+        use crate::emit::lower::emit_v_bfe;
+        for width in [0u32, 1, 2, 31, 32, 33, 0xffff_ffe0, 0xffff_ffff, 0x8000_0001] {
+            for offset in [0u32, 1, 30, 31, 32, 0xffff_ffe0, 0xffff_ffff, 0x8000_0001] {
+                for value in [u32::MAX, 0x8000_0001, 0x5a5a_9669] {
+                    let mut s = Shader::new(false);
+                    let b = s.entry;
+                    let ptr = s.m.global("out", s.t.i32, 3);
+                    let x = s.m.i32(value);
+                    let zero = s.m.i32(0);
+                    let w = s.m.i32(width.wrapping_neg());
+                    let off = s.m.i32(offset.wrapping_neg());
+                    let w = s.m.bin(b, Bin::Sub, zero, w);
+                    let off = s.m.bin(b, Bin::Sub, zero, off);
+                    let y = emit_v_bfe(&mut s, b, x, off, w, false);
+                    s.m.store(b, ptr, y);
+                    s.m.terminate(b, Term::Ret);
+                    s.m.optimise(MODULE);
+                    let got = s.m.blocks[b].body.iter().find_map(|&i| match s.m.insts[i as usize].op {
+                        Op::Store(_, v) => Some(eval_integer(&s.m, v, 0)),
+                        _ => None,
+                    }).unwrap();
+                    assert_eq!(got, bfe_reference(value, offset, width & 31, false));
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn alu_bfe_dynamic_matches_original_before_and_after_optimisation() {
+        use crate::emit::lower::{emit_s_bfe, emit_v_bfe};
+
+        for signed in [false, true] {
+            let mut s = Shader::new(false);
+            let b = s.entry;
+            let [px, po, pw] = ["x", "offset", "width"].map(|n| s.m.global(n, s.t.i32, 3));
+            let [x, off, width] = [px, po, pw].map(|p| s.m.load(b, p));
+            let start = s.m.inst_count();
+            let v = emit_v_bfe(&mut s, b, x, off, width, signed);
+            assert_eq!(s.m.inst_count() - start, 1);
+            let scalar = emit_s_bfe(&mut s, b, x, off, signed);
+            assert_eq!(s.m.inst_count() - start, 8);
+            s.m.store(b, px, v);
+            s.m.store(b, po, scalar);
+            s.m.terminate(b, Term::Ret);
+            for passes in [0, MODULE] {
+                if passes != 0 {
+                    s.m.optimise(passes);
+                }
+                let results: Vec<_> = s.m.blocks[b]
+                    .body
+                    .iter()
+                    .filter_map(|&i| match s.m.insts[i as usize].op {
+                        Op::Store(_, v) => Some(v),
+                        _ => None,
+                    })
+                    .collect();
+                assert_eq!(results.len(), 2);
+                for w in 0..128u32 {
+                    for o in 0..32u32 {
+                        for a in [
+                            0,
+                            1,
+                            u32::MAX,
+                            0x8000_0000,
+                            0x7fff_ffff,
+                            0x96a5_37ce,
+                            1 << o,
+                        ] {
+                            let noise = a.rotate_left(w) & 0xff80_ffe0;
+                            let ctrl = noise | (w << 16) | o;
+                            let load = |p| match p {
+                                p if p == px => a,
+                                p if p == po => ctrl,
+                                p if p == pw => (noise << 5) | w,
+                                _ => panic!("unexpected load"),
+                            };
+                            for (&v, size) in results.iter().zip([w & 31, w]) {
+                                assert_eq!(
+                                    eval_integer_with(&s.m, v, &load),
+                                    bfe_reference(a, o, size, signed),
+                                    "signed={signed} a={a:x} ctrl={ctrl:x} size={size} passes={passes}"
+                                );
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn alu_bfe_constant_controls_preserve_zero_full_and_crossing_fields() {
+        use crate::emit::lower::{emit_s_bfe, emit_v_bfe};
+
+        for signed in [false, true] {
+            for w in 0..128u32 {
+                let mut s = Shader::new(false);
+                let b = s.entry;
+                let ptr = s.m.global("x", s.t.i32, 3);
+                let x = s.m.load(b, ptr);
+                let width = s.m.i32(0xffff_ff80 | w);
+                for o in 0..32u32 {
+                    let ctrl = s.m.i32(0xff80_ffe0 | w << 16 | o);
+                    let v = emit_v_bfe(&mut s, b, x, ctrl, width, signed);
+                    let scalar = emit_s_bfe(&mut s, b, x, ctrl, signed);
+                    for a in [0, u32::MAX, 0x8000_0000, 0x7fff_ffff, 0x1234_5678, 1 << o] {
+                        assert_eq!(
+                            eval_integer(&s.m, v, a),
+                            bfe_reference(a, o, w & 31, signed)
+                        );
+                        assert_eq!(
+                            eval_integer(&s.m, scalar, a),
+                            bfe_reference(a, o, w, signed)
+                        );
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn alu_table_shares_only_registered_entry_values() {
+        use crate::emit::lower::table_byte_base;
+
+        let mut s = Shader::new(false);
+        let (entry, left, right) = (s.entry, s.m.new_block(), s.m.new_block());
+        let ptr = s.m.global("input", s.t.i32, 3);
+        let addr = s.m.load(entry, ptr);
+        let other = s.m.load(entry, ptr);
+        let local = s.m.load(left, ptr);
+        let mut bases = HashMap::from([(addr, None), (other, None)]);
+        let base = table_byte_base(&mut s, left, &mut bases, addr);
+        assert_eq!(table_byte_base(&mut s, right, &mut bases, addr), base);
+        assert_ne!(table_byte_base(&mut s, right, &mut bases, other), base);
+        let branch = table_byte_base(&mut s, left, &mut bases, local);
+        assert!(!bases.contains_key(&local));
+        assert!(matches!(base, V::Inst(i) if s.m.blocks[entry].body.contains(&i)));
+        assert!(matches!(branch, V::Inst(i) if s.m.blocks[left].body.contains(&i)));
+        assert!(s.m.blocks[right].body.is_empty());
+        for a in [0, 1, 31, 32, 33, 0x0fff_ffff, 0x8000_0000, u32::MAX] {
+            for v in [base, branch] {
+                assert_eq!(eval_integer(&s.m, v, a), (a >> 5) << 2);
+            }
+        }
+    }
+
+    #[test]
+    #[ignore = "requires the offline Windows SDK dxil.dll validator"]
+    fn alu_validate_dxil() {
+        use crate::emit::lower::{emit_s_bfe, emit_v_bfe, table_byte_base};
+        use crate::emit::validator::Validator;
+
+        let path = Validator::default_path();
+        let mut validator = Validator::load(path.as_deref()).expect("load dxil.dll");
+        for signed in [false, true] {
+            for fixed in [None, Some(0), Some(1), Some(31), Some(32), Some(127)] {
+                let mut s = Shader::new(false);
+                s.threads = Some([64, 1, 1]);
+                let b = s.entry;
+                let [a, ctrl, w] = [0, 1, 2].map(|axis| {
+                    let axis = s.m.i32(axis);
+                    s.op(b, "threadId.i32", Attr::ReadNone, s.t.i32, 93, &[axis])
+                });
+                let mut bases = HashMap::from([(a, None)]);
+                let body = s.m.new_block();
+                s.m.terminate(b, Term::Br(body));
+                let base = table_byte_base(&mut s, body, &mut bases, a);
+                let width = fixed.map_or(w, |k| s.m.i32(k));
+                let packed = fixed.map_or(ctrl, |k| s.m.i32((k << 16) | 17));
+                let v = emit_v_bfe(&mut s, body, a, ctrl, width, signed);
+                let scalar = emit_s_bfe(&mut s, body, a, packed, signed);
+                let h = s.root_uav_handle(0);
+                let at = s.m.i32(0);
+                let undef = s.m.undef(s.t.i32);
+                let mask = s.m.i8(15);
+                let align = s.m.i32(4);
+                s.op(
+                    body,
+                    "rawBufferStore.i32",
+                    Attr::NoUnwind,
+                    s.t.void,
+                    140,
+                    &[h, at, undef, v, scalar, base, a, mask, align],
+                );
+                s.m.terminate(body, Term::Ret);
+                let mut dxil = s.finish();
+                validator
+                    .validate(&mut dxil)
+                    .unwrap_or_else(|e| panic!("signed={signed} width={fixed:?}: {e}"));
+            }
         }
     }
 

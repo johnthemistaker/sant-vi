@@ -37,6 +37,89 @@ use super::meshexact::MeshExact;
 
 type Why = &'static str;
 
+/// DXIL Ibfe/Ubfe consume just the low five bits of both controls, like
+/// v_bfe. A field crossing bit 31 extends from bit 31 (larp #5516 via
+/// MiniXS #660, GPL-3.0-or-later). Keep cheap constant masks and shifts.
+pub(super) fn emit_v_bfe(s: &mut Shader, c: usize, a: V, off: V, width: V, signed: bool) -> V {
+    let width = if let Some(k) = s.m.int_value(width) {
+        let w = k as u32 & 31;
+        if w == 0 {
+            return s.m.i32(0);
+        }
+        if let Some(o) = s.m.int_value(off) {
+            let o = o as u32 & 31;
+            if o == 0 && !signed {
+                let mask = s.m.i32((1 << w) - 1);
+                return s.m.bin(c, Bin::And, a, mask);
+            }
+            if o + w >= 32 {
+                let shift = s.m.i32(o);
+                return s
+                    .m
+                    .bin(c, if signed { Bin::AShr } else { Bin::LShr }, a, shift);
+            }
+        }
+        s.m.i32(w)
+    } else {
+        width
+    };
+    let op = if signed { 51 } else { 52 };
+    s.op(
+        c,
+        "tertiary.i32",
+        Attr::ReadNone,
+        s.t.i32,
+        op,
+        &[width, off, a],
+    )
+}
+
+/// s_bfe uses bits 16..=22 for width. Either high width bit means take
+/// the whole shifted word. Never use an unmasked LLVM shift count.
+pub(super) fn emit_s_bfe(s: &mut Shader, c: usize, a: V, control: V, signed: bool) -> V {
+    let shift = if signed { Bin::AShr } else { Bin::LShr };
+    if let Some(k) = s.m.int_value(control) {
+        let off = s.m.i32(k as u32 & 31);
+        let width = (k as u32 >> 16) & 127;
+        if width >= 32 {
+            return s.m.bin(c, shift, a, off);
+        }
+        let width = s.m.i32(width);
+        return emit_v_bfe(s, c, a, off, width, signed);
+    }
+    let (k16, k31, high, zero) = (s.m.i32(16), s.m.i32(31), s.m.i32(3 << 21), s.m.i32(0));
+    let bits = s.m.bin(c, Bin::And, control, high);
+    let full = s.m.cmp(c, pred::NE, bits, zero);
+    let off = s.m.bin(c, Bin::And, control, k31);
+    let all = s.m.bin(c, shift, a, off);
+    let width = s.m.bin(c, Bin::LShr, control, k16);
+    let part = emit_v_bfe(s, c, a, control, width, signed);
+    s.m.select(c, full, all, part)
+}
+
+/// Share only the existing pure shifts, never a descriptor read or an
+/// offset addition. Unlike a parameter-based lookup, this also preserves
+/// the original path for addresses computed inside a branch (larp #2805
+/// via MiniXS #660, GPL-3.0-or-later).
+pub(super) fn table_byte_base(
+    s: &mut Shader,
+    block: usize,
+    bases: &mut HashMap<V, Option<V>>,
+    addr: V,
+) -> V {
+    let entry = s.entry;
+    let mut emit = |b| {
+        let five = s.m.i32(5);
+        let two = s.m.i32(2);
+        let index = s.m.bin(b, Bin::LShr, addr, five);
+        s.m.bin(b, Bin::Shl, index, two)
+    };
+    match bases.get_mut(&addr) {
+        Some(slot) => *slot.get_or_insert_with(|| emit(entry)),
+        None => emit(block),
+    }
+}
+
 fn legacy_product(m: &mut Module, block: usize, a: V, b: V, fast: bool) -> V {
     let product = m.bin(block, Bin::Mul, a, b);
     if fast {
@@ -323,6 +406,8 @@ pub(crate) struct Parts<'a> {
 }
 
 enum Stop {
+    /// Interpolation modes can be assigned late by vertex_input.
+    LegacySignature,
     /// A phi whose incoming value has no DXIL form was read: redo with it missing.
     Retry(Value, Why),
     /// Branches a stripped form left out (by block) with a meeting of the group behind
@@ -784,12 +869,16 @@ impl UniformJoins {
 pub(crate) fn lower(parts: &Parts) -> Result<Lowered, ShaderError> {
     let _zone = larp_tracy::zone!("shader: lower");
     let shared = Shared::of(parts);
+    let mut legacy = false;
     let mut bad = HashMap::new();
     let (mut ask, mut together, mut wavewise) = (HashSet::new(), HashSet::new(), HashSet::new());
     loop {
         // The kills are counted for the attempt that stands, not for each one tried.
         LIVE_QUADS.set([0; 2]);
-        match Lower::new(parts, &shared, &bad, &ask, &together, &wavewise).run() {
+        let mut lower = Lower::new(parts, &shared, &bad, &ask, &together, &wavewise);
+        lower.legacy_signature |= legacy;
+        match lower.run() {
+            Err(Stop::LegacySignature) => legacy = true,
             Ok(l) if l.mesh_class.is_some() && !super::meshexact::forced() => {
                 meshcounts::settled(parts, &l);
                 return Ok(l);
@@ -1027,6 +1116,10 @@ struct Lower<'a> {
     read_phis: HashSet<Value>,
     params: HashMap<Value, (usize, u32)>,
     user_data: Option<V>,
+    /// Only table dwords loaded by user_at in the entry block qualify.
+    /// Key by the actual DXIL value so computed addresses cannot alias one.
+    table_bases: HashMap<V, Option<V>>,
+    legacy_signature: bool,
     user_reads: BTreeMap<u32, UserData>,
     /// Table places the code moves halves through
     /// ([`super::HostShader::half_views`]), as lowered so far, and the
@@ -3623,6 +3716,7 @@ impl<'a> Lower<'a> {
             )
         });
         Lower {
+            legacy_signature: s.legacy_signature(),
             s,
             x,
             shared,
@@ -3644,6 +3738,7 @@ impl<'a> Lower<'a> {
             stale: HashSet::new(),
             params: x.res.params.iter().map(|&(v, p, d)| (v, (p, d))).collect(),
             user_data: None,
+            table_bases: HashMap::new(),
             user_reads: BTreeMap::new(),
             half_views: Default::default(),
             half_accesses: 0,
@@ -4494,6 +4589,12 @@ impl<'a> Lower<'a> {
         {
             return Err(unsupported(0, "a join made after the joins were filled"));
         }
+        // Some water pixel inputs get their final interpolation from
+        // attributeAtVertex. Retry once, before serializing anything, so
+        // the complete program uses the original lowering in that case.
+        if !self.legacy_signature && self.s.pixel && self.s.legacy_signature() {
+            return Err(Stop::LegacySignature);
+        }
         let mesh_shape = self.mesh_shape_now();
         if LANE_PAIRS.get() {
             self.s.pair_lanes(MEETING_MODE).map_err(|w| unsupported(0, w))?;
@@ -4883,7 +4984,11 @@ impl<'a> Lower<'a> {
                 dword,
             },
         );
-        Val::I32(self.user_at(index))
+        let value = self.user_at(index);
+        if !self.legacy_signature && rp.root == RootType::Table && dword == 0 {
+            self.table_bases.insert(value, None);
+        }
+        Val::I32(value)
     }
 
     /// The user-data index that is dword 0 of the host's user data: 0, or
@@ -8898,19 +9003,23 @@ impl<'a> Lower<'a> {
                 (r, None)
             }
             "s_bfe_u32" | "s_bfe_i32" => {
-                // src1: offset in bits 0-4, width in bits 16-22.
                 let (a, b) = (src32(self, 0)?, src32(self, 1)?);
-                let signed = name == "s_bfe_i32";
-                let r = if let Some(k) = self.s.m.int_value(b) {
-                    let k = k as u32;
-                    let off = self.s.m.i32(k & 31);
-                    let w = self.s.m.i32((k >> 16) & 0x7F);
-                    self.bfe(a, off, w, signed)
+                let r = if self.legacy_signature {
+                    let signed = name == "s_bfe_i32";
+                    let r = if let Some(k) = self.s.m.int_value(b) {
+                        let k = k as u32;
+                        let off = self.s.m.i32(k & 31);
+                        let w = self.s.m.i32((k >> 16) & 0x7F);
+                        self.bfe(a, off, w, signed)
+                    } else {
+                        let (k16, k127) = (self.s.m.i32(16), self.s.m.i32(0x7F));
+                        let w = self.s.m.bin(c, Bin::LShr, b, k16);
+                        let w = self.s.m.bin(c, Bin::And, w, k127);
+                        self.bfe(a, b, w, signed)
+                    };
+                    r
                 } else {
-                    let (k16, k127) = (self.s.m.i32(16), self.s.m.i32(0x7F));
-                    let w = self.s.m.bin(c, Bin::LShr, b, k16);
-                    let w = self.s.m.bin(c, Bin::And, w, k127);
-                    self.bfe(a, b, w, signed)
+                    emit_s_bfe(&mut self.s, c, a, b, name == "s_bfe_i32")
                 };
                 (r, None)
             }
@@ -10800,10 +10909,7 @@ impl<'a> Lower<'a> {
             && k_val & 31 == 0
             && k_val < 0x1000_0000
         {
-            let five = self.s.m.i32(5);
-            let two = self.s.m.i32(2);
-            let base_idx = self.s.m.bin(c, Bin::LShr, addr, five);
-            let base_byte = self.s.m.bin(c, Bin::Shl, base_idx, two);
+            let base_byte = table_byte_base(&mut self.s, c, &mut self.table_bases, addr);
             let byte = if k_val == 0 {
                 base_byte
             } else {
@@ -12892,11 +12998,15 @@ impl<'a> Lower<'a> {
             }
             "v_bfe_u32" | "v_bfe_i32" => {
                 let (a, off, w) = (s(self, 0)?, s(self, 1)?, s(self, 2)?);
-                let w = match self.s.m.int_value(w) {
-                    Some(k) => self.s.m.i32((k as u32) & 31),
-                    None => m31(self, w),
-                };
-                self.bfe(a, off, w, name == "v_bfe_i32")
+                if self.legacy_signature {
+                    let w = match self.s.m.int_value(w) {
+                        Some(k) => self.s.m.i32((k as u32) & 31),
+                        None => m31(self, w),
+                    };
+                    self.bfe(a, off, w, name == "v_bfe_i32")
+                } else {
+                    emit_v_bfe(&mut self.s, c, a, off, w, name == "v_bfe_i32")
+                }
             }
             "v_bfi_b32" => {
                 let (m, a, b) = (s(self, 0)?, s(self, 1)?, s(self, 2)?);
@@ -12964,8 +13074,8 @@ impl<'a> Lower<'a> {
                 let (a, b, d) = (s(self, 0)?, s(self, 1)?, s(self, 2)?);
                 let signed = name == "v_mad_i32_i24";
                 let (off, width) = (k(self, 0), k(self, 24));
-                let a = self.bfe(a, off, width, signed);
-                let b = self.bfe(b, off, width, signed);
+                let a = if self.legacy_signature { self.bfe(a, off, width, signed) } else { emit_v_bfe(&mut self.s, c, a, off, width, signed) };
+                let b = if self.legacy_signature { self.bfe(b, off, width, signed) } else { emit_v_bfe(&mut self.s, c, b, off, width, signed) };
                 let opcode = if signed { 48 } else { 49 };
                 self.s.op(
                     c,

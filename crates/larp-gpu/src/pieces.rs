@@ -134,6 +134,36 @@ const OWN: u64 = LARGE / 2;
 /// then waits for: `Host::copies_behind_tiles`), small against what a
 /// buffer holds.
 const CHUNK: u64 = 4 << 20;
+
+// Physical backing only. GPU addresses, the reserved resource, offsets,
+// mapped-span lifetime and the copy-queue fence stay unchanged.
+fn geometry_chunk(dedicated: u64, setting: Option<&str>) -> u64 {
+    match setting {
+        Some("4") => CHUNK,
+        Some("1") => crate::heaps::GEOMETRY_CHUNK,
+        _ if dedicated > 0 && dedicated < 10 << 30 => crate::heaps::GEOMETRY_CHUNK,
+        _ => CHUNK,
+    }
+}
+
+#[test]
+fn geometry_mapping_preserves_every_touched_tile_and_never_expands_coverage() {
+    let small = geometry_chunk(8 << 30, None);
+    assert_eq!(small, 1 << 20);
+    assert_eq!(geometry_chunk(0, None), CHUNK);
+    assert_eq!(geometry_chunk(12 << 30, None), CHUNK);
+    assert_eq!(geometry_chunk(8 << 30, Some("4")), CHUNK);
+    assert!(LARGE.is_multiple_of(small) && CHUNK.is_multiple_of(small) && small.is_multiple_of(65536));
+    for offset in (0..LARGE-TAIL).step_by(65536) {
+        for len in [UNIT, small-UNIT, small+UNIT, CHUNK, OWN] {
+            let end = (offset + len).min(LARGE-TAIL);
+            let cover = |k: u64| (offset/k*k, end.next_multiple_of(k));
+            let (lo, hi) = cover(small);
+            let (old_lo, old_hi) = cover(CHUNK);
+            assert!(old_lo <= lo && lo <= offset && end <= hi && hi <= old_hi);
+        }
+    }
+}
 /// Upload memory is cut from buffers of this size; a request over
 /// [`OWN_UPLOAD`] gets a buffer of its own.
 const UPLOAD: u64 = 32 << 20;
@@ -175,6 +205,37 @@ pub fn holds(at: u64, len: u64) -> bool {
     let _ = len;
     let (base, size) = (RANGE[0].load(Relaxed), RANGE[1].load(Relaxed));
     at.wrapping_sub(base) < size
+}
+
+/// Whether `[start, end)` has a byte in the range of pieces' addresses: it
+/// starts there, or starts below it and runs into it.
+#[inline]
+pub(crate) fn meets(start: u64, end: u64) -> bool {
+    meets_range(start, end, RANGE[0].load(Relaxed), RANGE[1].load(Relaxed))
+}
+
+/// [`meets`] for the range `[base, base + size)`.
+fn meets_range(start: u64, end: u64, base: u64, size: u64) -> bool {
+    size != 0 && start < end && end > base && start < base.saturating_add(size)
+}
+
+#[cfg(test)]
+mod meets_tests {
+    use super::meets_range;
+
+    #[test]
+    fn an_ask_meets_the_pieces_range_when_any_of_its_bytes_is_in_it() {
+        let (base, size) = (0x7000_0000, 0x1_0000);
+        assert!(meets_range(base, base + 1, base, size));
+        assert!(meets_range(base + size - 1, base + size + 8, base, size));
+        // Below it, running into it: met; ending at its first byte: not.
+        assert!(meets_range(base - 0x40, base + 1, base, size));
+        assert!(!meets_range(base - 0x40, base, base, size));
+        // Past it, empty, or no range at all: not.
+        assert!(!meets_range(base + size, base + size + 1, base, size));
+        assert!(!meets_range(base + 2, base + 2, base, size));
+        assert!(!meets_range(base, base + 1, base, 0));
+    }
 }
 
 /// The classes of buffer objects a piece is counted by: the vtables of a
@@ -397,7 +458,14 @@ impl State {
         let sparse = if large {
             let sparse = crate::sparse::Sparse::new(
                 size,
-                CHUNK,
+                {
+                    static BYTES: std::sync::OnceLock<u64> = std::sync::OnceLock::new();
+                    *BYTES.get_or_init(|| {
+                        let chunk = geometry_chunk(host.adapter_memory(), std::env::var("LARP_GEOMETRY_CHUNK_MB").ok().as_deref());
+                        tracing::info!(chunk, "geometry: physical bytes per sparse mapping");
+                        chunk
+                    })
+                },
                 windows::Win32::Graphics::Direct3D12::D3D12_RESOURCE_STATE_COMMON,
                 crate::sparse::Class::Geometry,
             );
@@ -963,19 +1031,52 @@ const READERS: [&str; 6] = ["fills", "constant views", "rectangles", "vertex hea
 /// where a program was declared to write the piece: its bytes on the card
 /// are not the system copy's), else `at`.
 pub(crate) fn readable(at: u64, len: u64, reader: Reader) -> u64 {
+    readable_live(at, len, reader).0
+}
+
+/// A piece whose system copy is read later than it was looked up (at a
+/// submission): its address and which making of it it was.
+#[derive(Clone, Copy)]
+pub(crate) struct LivePiece {
+    address: u64,
+    id: u64,
+}
+
+impl LivePiece {
+    /// Runs `read` over `[from, from + len)` of the piece's system copy if
+    /// it is still the piece looked up (not released, not made again) and
+    /// the bytes lie in what its copy uses; None otherwise. The pieces'
+    /// lock is held through `read`, and the streaming allocator releases a
+    /// block's pieces ([`released`]) before it decommits the block or hands
+    /// it out again, so the bytes read are this piece's, not the next
+    /// owner's. `read` must not take the allocator's lock.
+    pub(crate) fn read<T>(self, from: usize, len: usize, read: impl FnOnce() -> T) -> Option<T> {
+        let g = state();
+        let p = g.as_ref()?.pieces.get(&self.address)?;
+        let end = from.checked_sub(p.system)?.checked_add(len)?;
+        if p.id != self.id || end > p.used {
+            return None;
+        }
+        Some(read())
+    }
+}
+
+/// [`readable`], with the piece `at` lies in where it is a piece's address
+/// (for a read made later: [`LivePiece::read`]).
+pub(crate) fn readable_live(at: u64, len: u64, reader: Reader) -> (u64, Option<LivePiece>) {
     if !holds(at, len) {
-        return at;
+        return (at, None);
     }
     let g = state();
     let Some((a, p)) = g.as_ref().and_then(|s| s.at(at)) else {
         add(READ_NO_PIECE, 1);
-        return at;
+        return (at, None);
     };
     add(READS + reader as usize, 1);
     if p.written {
         add(READS_WRITTEN + reader as usize, 1);
     }
-    p.system as u64 + (at - a)
+    (p.system as u64 + (at - a), Some(LivePiece { address: *a, id: p.id }))
 }
 
 /// [`readable`] for a piece no program was declared to write: None for
