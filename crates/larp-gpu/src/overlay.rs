@@ -6,14 +6,8 @@
 //! Drawn on the host side, at the output size, after the title's frame is
 //! copied into the swap chain's buffer.
 //!
-//! A panel is opaque. It is drawn into pixels on the processor once per
-//! change of its content, into an upload buffer of its own, and each
-//! present while it shows copies that buffer into the back buffer
-//! (`CopyTextureRegion`), on either path a picture reaches the swap chain
-//! by (`Host::present`, and frame generation's own presents). With none
-//! shown, the present reads one flag and nothing else is done; nothing runs
-//! on the recording threads. The performance panel is rasterized and
-//! uploaded by its own worker, so a present only records the copy.
+//! Rasterize once per version in straight RGBA, then premultiply for the
+//! existing display plane blend pass. Hidden panels only cost a flag check.
 
 mod font;
 mod sant;
@@ -543,11 +537,11 @@ fn corner_look(panel: &Panel, width: u32, height: u32, scale: f32) -> Option<Loo
     }
 }
 
-/// A panel drawn: `width` x `height` pixels, RGB, rows top to bottom.
+/// A panel drawn: `width` x `height` pixels, straight RGBA, rows top to bottom.
 pub(crate) struct Picture {
     pub(crate) width: u32,
     pub(crate) height: u32,
-    pub(crate) pixels: Vec<[u8; 3]>,
+    pub(crate) pixels: Vec<[u8; 4]>,
 }
 
 /// Draws `panel` as `look` has it. An edge is its place before scaling
@@ -714,22 +708,16 @@ fn raster(panel: &Panel, look: Look) -> Picture {
     Picture {
         width,
         height,
-        pixels,
+        pixels: pixels.into_iter().map(|[r,g,b]| [r,g,b,255]).collect(),
     }
 }
 
-/// How a back buffer's texel is laid out.
+/// Keep eight alpha bits even on HDR10. The display plane shader maps SDR to PQ.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) enum Texel {
-    Rgba8,
-    Bgra8,
-    Rgb10a2,
-    /// Four half floats; the colours are made linear.
-    Rgba16f,
-}
+enum Texel { Rgba8, Rgba16f }
 
 impl Texel {
-    pub(crate) fn bytes(self) -> usize {
+    fn bytes(self) -> usize {
         if self == Texel::Rgba16f { 8 } else { 4 }
     }
 }
@@ -747,59 +735,49 @@ fn half(v: f32) -> u16 {
     ((exp as u16) << 10) | ((bits >> 13) & 0x3FF) as u16
 }
 
-/// Writes `picture` into `to`, rows `pitch` bytes apart, as `texel`s.
-/// The colours are display values: stored as they are in the eight- and
-/// ten-bit formats (which the title's frame fills with display values),
-/// made linear for the float one.
-///
-/// # Safety
-/// `to` must be writable for `pitch * picture.height` bytes, and `pitch`
-/// at least `picture.width * texel.bytes()`.
-pub(crate) unsafe fn encode(picture: &Picture, texel: Texel, to: *mut u8, pitch: usize) {
-    let pq = (texel == Texel::Rgb10a2 && crate::hdr::hdr_active()).then(crate::hdr::paper_white);
-    let mut pq_cache: std::collections::HashMap<[u8; 3], u32> = std::collections::HashMap::new();
-    let linear = |v: u8| {
-        let c = f32::from(v) / 255.0;
-        if c <= 0.04045 {
-            c / 12.92
-        } else {
-            ((c + 0.055) / 1.055).powf(2.4)
-        }
-    };
-    for y in 0..picture.height as usize {
-        let row = &picture.pixels[y * picture.width as usize..(y + 1) * picture.width as usize];
-        // SAFETY: inside the caller's rows.
-        let out = unsafe { to.add(y * pitch) };
-        for (x, &[r, g, b]) in row.iter().enumerate() {
-            // SAFETY: as above; `x` is below the width.
-            unsafe {
-                match texel {
-                    Texel::Rgba8 => out
-                        .add(4 * x)
-                        .cast::<[u8; 4]>()
-                        .write_unaligned([r, g, b, 255]),
-                    Texel::Bgra8 => out
-                        .add(4 * x)
-                        .cast::<[u8; 4]>()
-                        .write_unaligned([b, g, r, 255]),
-                    Texel::Rgb10a2 => {
-                        let ten = |v: u8| u32::from(v) * 1023 / 255;
-                        let v = match pq {
-                            Some(white) => *pq_cache
-                                .entry([r, g, b])
-                                .or_insert_with(|| crate::hdr::pq_word([r, g, b], white)),
-                            None => ten(r) | ten(g) << 10 | ten(b) << 20 | 3 << 30,
-                        };
-                        out.add(4 * x).cast::<u32>().write_unaligned(v);
-                    }
-                    Texel::Rgba16f => {
-                        let v = [half(linear(r)), half(linear(g)), half(linear(b)), half(1.0)];
-                        out.add(8 * x).cast::<[u16; 4]>().write_unaligned(v);
+fn encode(picture: &Picture, texel: Texel, to: &mut [u8], pitch: usize) {
+    let width = picture.width as usize;
+    assert_eq!(picture.pixels.len(), width * picture.height as usize);
+    assert!(pitch >= width * texel.bytes() && to.len() >= pitch * picture.height as usize);
+    for (row, out) in picture.pixels.chunks_exact(width).zip(to.chunks_exact_mut(pitch)) {
+        match texel {
+            Texel::Rgba8 => {
+                for (&[r,g,b,a], dest) in row.iter().zip(out.chunks_exact_mut(4)) {
+                    let mul = |v: u8| ((u16::from(v) * u16::from(a) + 127) / 255) as u8;
+                    dest.copy_from_slice(&[mul(r), mul(g), mul(b), a]);
+                }
+            }
+            Texel::Rgba16f => {
+                static LINEAR: OnceLock<[f32; 256]> = OnceLock::new();
+                let lut = LINEAR.get_or_init(|| std::array::from_fn(|i| {
+                    let v = i as f32 / 255.0;
+                    if v <= 0.04045 { v / 12.92 } else { ((v + 0.055) / 1.055).powf(2.4) }
+                }));
+                for (&[r,g,b,a], dest) in row.iter().zip(out.chunks_exact_mut(8)) {
+                    let alpha = f32::from(a) / 255.0;
+                    let mul = |v:u8| half(lut[v as usize] * alpha);
+                    for (d,v) in dest.chunks_exact_mut(2).zip([mul(r),mul(g),mul(b),half(alpha)]) {
+                        d.copy_from_slice(&v.to_le_bytes());
                     }
                 }
             }
         }
     }
+}
+
+#[test]
+fn hud_alpha_survives_upload_and_preserves_pitch() {
+    let image = Picture {width:2,height:2,pixels:vec![[255,128,1,128],[20,15,42,0],[255,255,255,255],[12,34,56,255]]};
+    let mut out = [17;512];
+    encode(&image, Texel::Rgba8, &mut out, 256);
+    assert_eq!(&out[..8], &[128,64,1,128,0,0,0,0]);
+    assert_eq!(&out[256..264], &[255,255,255,255,12,34,56,255]);
+    assert!(out[8..256].iter().all(|&x|x==17));
+    encode(&image, Texel::Rgba16f, &mut out, 256);
+    assert_eq!(&out[0..2], &half(128.0/255.0).to_le_bytes());
+    assert_eq!(&out[6..8], &out[0..2]);
+    assert_eq!(&out[8..16], &[0;8]);
+    assert_eq!(&out[256..258], &half(1.0).to_le_bytes());
 }
 
 /// The panel to draw at `place`: its number, its picture and the look it
@@ -820,6 +798,12 @@ fn picture(place: Place, drawn: u64, look_of: impl FnOnce(&Panel) -> Option<Look
 }
 
 pub(crate) use copy::record;
+
+/// Publish only after submission. A discarded recording never exposes an
+/// uninitialized texture to a later frame.
+pub(crate) fn submitted(panels: &[Prepared]) {
+    for p in panels { p.uploaded.store(true, Ordering::Release); }
+}
 use copy::{CornerOutput, Prepared, prepare_corner};
 
 /// The copy of the drawn panel into the back buffer (D3D12).
@@ -844,8 +828,10 @@ mod copy {
     pub(super) type CornerOutput = (u32, u32, DXGI_FORMAT);
 
     #[derive(Clone)]
-    pub(super) struct Prepared {
+    pub(crate) struct Prepared {
         buffer: ID3D12Resource,
+        texture: ID3D12Resource,
+        pub(super) uploaded: std::sync::Arc<std::sync::atomic::AtomicBool>,
         footprint: D3D12_PLACED_SUBRESOURCE_FOOTPRINT,
         inset: u32,
     }
@@ -867,9 +853,7 @@ mod copy {
 
     fn texel(format: DXGI_FORMAT) -> Option<Texel> {
         Some(match format {
-            DXGI_FORMAT_R8G8B8A8_UNORM => Texel::Rgba8,
-            DXGI_FORMAT_B8G8R8A8_UNORM => Texel::Bgra8,
-            DXGI_FORMAT_R10G10B10A2_UNORM => Texel::Rgb10a2,
+            DXGI_FORMAT_R8G8B8A8_UNORM | DXGI_FORMAT_B8G8R8A8_UNORM | DXGI_FORMAT_R10G10B10A2_UNORM => Texel::Rgba8,
             DXGI_FORMAT_R16G16B16A16_FLOAT => Texel::Rgba16f,
             _ => return None,
         })
@@ -878,10 +862,27 @@ mod copy {
     fn prepare(
         host: &crate::host::Host,
         picture: &Picture,
-        format: DXGI_FORMAT,
         texel: Texel,
         inset: u32,
     ) -> Option<Prepared> {
+        let format = match texel {
+            Texel::Rgba8 => DXGI_FORMAT_R8G8B8A8_UNORM,
+            Texel::Rgba16f => DXGI_FORMAT_R16G16B16A16_FLOAT,
+        };
+        let desc = D3D12_RESOURCE_DESC {
+            Dimension: D3D12_RESOURCE_DIMENSION_TEXTURE2D,
+            Width: picture.width.into(), Height: picture.height,
+            DepthOrArraySize: 1, MipLevels: 1, Format: format,
+            SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
+            ..Default::default()
+        };
+        let heap = D3D12_HEAP_PROPERTIES { Type: D3D12_HEAP_TYPE_DEFAULT, ..Default::default() };
+        let mut texture: Option<ID3D12Resource> = None;
+        // SAFETY: one single-sampled panel, fully initialized before sampling.
+        unsafe { host.device.CreateCommittedResource(&heap, D3D12_HEAP_FLAG_NONE,
+            &desc, D3D12_RESOURCE_STATE_COPY_DEST, None, &mut texture) }.ok()?;
+        let texture = texture?;
+        crate::hostmem::committed(crate::hostmem::Pool::Diagnostics, &heap, &texture);
         let pitch = (u64::from(picture.width) * texel.bytes() as u64)
             .next_multiple_of(u64::from(D3D12_TEXTURE_DATA_PITCH_ALIGNMENT));
         let (buffer, data) = host.upload_buffer(crate::hostmem::Pool::Upload, pitch * u64::from(picture.height))?;
@@ -896,22 +897,20 @@ mod copy {
             },
         };
         // SAFETY: the new mapped buffer holds pitch bytes for each row.
-        unsafe { encode(picture, texel, data, pitch as usize) };
-        Some(Prepared { buffer, footprint, inset })
+        let mapped = unsafe { std::slice::from_raw_parts_mut(data, pitch as usize * picture.height as usize) };
+        encode(picture, texel, mapped, pitch as usize);
+        Some(Prepared { buffer, footprint, texture, uploaded: Default::default(), inset })
     }
 
     pub(super) fn prepare_corner(panel: &Panel, (width, height, format): CornerOutput) -> Option<Prepared> {
         let host = crate::host::host()?;
         let look = corner_look(panel, width, height, corner_scale(height))?;
         let picture = raster(panel, look);
-        prepare(host, &picture, format, texel(format)?, look.px(CORNER_INSET))
+        prepare(host, &picture, texel(format)?, look.px(CORNER_INSET))
     }
 
-    /// Records into `list` the copies of the panels shown into `back` (in
-    /// the copy-destination state, `width` x `height` of `format`), drawing
-    /// a panel first if it changed. Returns the buffers copied from, which
-    /// the caller keeps until the list has run; `None` if nothing was
-    /// recorded.
+    /// Back buffer enters and leaves in RENDER_TARGET. The presenter retains
+    /// every returned panel, including its upload, through completion.
     pub(crate) fn record(
         host: &crate::host::Host,
         list: &ID3D12GraphicsCommandList,
@@ -919,9 +918,9 @@ mod copy {
         format: DXGI_FORMAT,
         width: u32,
         height: u32,
-    ) -> Option<Vec<ID3D12Resource>> {
+    ) -> Option<Vec<Prepared>> {
         let texel = texel(format)?;
-        let buffers: Vec<ID3D12Resource> = PLACES
+        let buffers: Vec<Prepared> = PLACES
             .iter()
             .filter(|&&place| SLOTS[place as usize].shown.load(std::sync::atomic::Ordering::Acquire))
             .filter_map(|&place| record_one(host, list, back, format, texel, width, height, place))
@@ -940,10 +939,10 @@ mod copy {
         width: u32,
         height: u32,
         place: Place,
-    ) -> Option<ID3D12Resource> {
+    ) -> Option<Prepared> {
         if place == Place::Corner && perf::off_present() {
             let ready = perf::drawn((width, height, format))?;
-            return record_prepared(list, back, width, height, place, &ready);
+            return record_prepared(host, list, back, format, width, height, place, &ready);
         }
         let mut drawn = DRAWN[place as usize].lock().unwrap_or_else(|e| e.into_inner());
         let output = (width, height, format.0);
@@ -957,21 +956,24 @@ mod copy {
         };
         if let Some((number, picture, look)) = picture(place, d.number, look_of) {
             let inset = if place == Place::Middle { 0 } else { look.px(CORNER_INSET) };
-            d.panel = Some(prepare(host, &picture, format, texel, inset)?);
+            d.panel = Some(prepare(host, &picture, texel, inset)?);
             d.number = number;
         }
-        record_prepared(list, back, width, height, place, d.panel.as_ref()?)
+        record_prepared(host, list, back, format, width, height, place, d.panel.as_ref()?)
     }
 
+    #[allow(clippy::too_many_arguments)]
     fn record_prepared(
+        host: &crate::host::Host,
         list: &ID3D12GraphicsCommandList,
         back: &ID3D12Resource,
+        format: DXGI_FORMAT,
         width: u32,
         height: u32,
         place: Place,
         panel: &Prepared,
-    ) -> Option<ID3D12Resource> {
-        let Prepared { buffer, footprint, inset } = panel;
+    ) -> Option<Prepared> {
+        let Prepared { buffer, footprint, inset, texture, uploaded } = panel;
         let inset = *inset;
         let f = footprint.Footprint;
         if f.Width + inset > width || f.Height + inset > height {
@@ -982,23 +984,28 @@ mod copy {
             Place::Corner => (inset, inset),
             Place::Top => ((width - f.Width) / 2, inset),
         };
-        let from = D3D12_TEXTURE_COPY_LOCATION {
-            // SAFETY: a borrowed pointer the location never releases.
-            pResource: unsafe { std::mem::transmute_copy(buffer) },
-            Type: D3D12_TEXTURE_COPY_TYPE_PLACED_FOOTPRINT,
-            Anonymous: D3D12_TEXTURE_COPY_LOCATION_0 { PlacedFootprint: *footprint },
-        };
-        let to = D3D12_TEXTURE_COPY_LOCATION {
-            // SAFETY: as above.
-            pResource: unsafe { std::mem::transmute_copy(back) },
-            Type: D3D12_TEXTURE_COPY_TYPE_SUBRESOURCE_INDEX,
-            Anonymous: D3D12_TEXTURE_COPY_LOCATION_0 { SubresourceIndex: 0 },
-        };
-        // SAFETY: an open list; the back buffer is a copy destination and
-        // holds the footprint at (x, y); the caller keeps the buffer until
-        // the list has run.
-        unsafe { list.CopyTextureRegion(&to, x, y, 0, &from, None) };
-        Some(buffer.clone())
+        // Both presenters submit on the same DIRECT queue.
+        if !uploaded.load(std::sync::atomic::Ordering::Acquire) {
+            // SAFETY: both resources are retained through the presentation fence.
+            unsafe {
+                let from = D3D12_TEXTURE_COPY_LOCATION {
+                    pResource: std::mem::transmute_copy(buffer),
+                    Type: D3D12_TEXTURE_COPY_TYPE_PLACED_FOOTPRINT,
+                    Anonymous: D3D12_TEXTURE_COPY_LOCATION_0 { PlacedFootprint: *footprint },
+                };
+                let to = D3D12_TEXTURE_COPY_LOCATION {
+                    pResource: std::mem::transmute_copy(texture),
+                    Type: D3D12_TEXTURE_COPY_TYPE_SUBRESOURCE_INDEX,
+                    Anonymous: D3D12_TEXTURE_COPY_LOCATION_0 { SubresourceIndex: 0 },
+                };
+                list.CopyTextureRegion(&to, 0, 0, 0, &from, None);
+                list.ResourceBarrier(&[crate::host::transition(texture, D3D12_RESOURCE_STATE_COPY_DEST,
+                    D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE)]);
+            }
+        }
+        // If plane creation fails, the upload still needs its reference.
+        crate::planes::record_region(host, list, back, [x,y], [f.Width,f.Height], format, texture, f.Format, true);
+        Some(panel.clone())
     }
 }
 

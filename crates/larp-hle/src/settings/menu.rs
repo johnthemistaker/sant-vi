@@ -124,12 +124,20 @@ pub(super) struct Menu {
 /// The options of settings page `page`, by index into the state's: not one given
 /// at the launch alone.
 fn on_page(s: &State, page: usize) -> Vec<usize> {
-    let mut list:Vec<_>=(0..s.opts.len())
-        .filter(|&i| s.opts[i].def.page == PAGES[page] && !s.opts[i].def.at_launch() && !s.opts[i].def.ini_only())
+    let next = super::next_ini();
+    let mut list: Vec<_> = (0..s.opts.len())
+        .filter(|&i| {
+            let def = s.opts[i].def;
+            def.page == PAGES[page]
+                && (next || def.target != Target::PerformanceHud)
+                && (next || !def.at_launch())
+                && (!def.ini_only() || next && def.target == Target::FrameWarp)
+        })
         .collect();
     if page==0 {
-        const MAIN:[&str;10]=["display_mode","hdr","frame_rate","upscaler","upscaler_mode",
-            "upscaler_sharpening","ray_reconstruction","frame_generation","reflex","texture_detail"];
+        const MAIN: [&str; 14] = ["resolution","display_mode","hdr","frame_rate","upscaler","upscaler_mode",
+            "upscaler_sharpening","ray_reconstruction","frame_generator","frame_generation","reflex","frame_warp",
+            "performance_hud","texture_detail"];
         list.sort_by_key(|&i| MAIN.iter().position(|&k|k==s.opts[i].def.key).unwrap_or(MAIN.len()));
     }
     list
@@ -147,6 +155,10 @@ fn pick(index: usize) -> Pick {
 /// `def`: Native / DLAA on a Series S, where the title asserts at a native
 /// render size (`larp_gpu::dlss` answers it as Quality there anyway).
 fn hidden(def: &larp_game::settings::Setting, index: usize) -> bool {
+    if super::next_ini() && matches!(def.target, Target::Upscaler | Target::FrameGenerator)
+        && pick(index).is_some_and(|i| def.choices[i].text == "fsr") {
+        return true;
+    }
     matches!(def.target, Target::UpscalerScale)
         && pick(index).is_some_and(|i| def.choices[i].value >= 0.98)
         && larp_gpu::console::current() == larp_gpu::console::Console::SeriesS
@@ -581,23 +593,37 @@ fn act_on(s: &mut State, act: u32) {
 
 /// The file's value of option `o` becomes `to`: written to the file at
 /// once, and given to the title at once or at the next start.
-fn change(s: &mut State, o: usize, to: Pick) {
+pub(super) fn change(s: &mut State, o: usize, to: Pick) {
     let opt = &mut s.opts[o];
     if opt.wanted == to {
         return;
     }
     let (was, def) = (opt.text(opt.wanted), opt.def);
-    opt.wanted = to;
     let text = to.map_or("default", |i| def.choices[i].text);
-    s.file.set(def.key, text, def.page);
-    let saved = match save(&s.path, &s.file.text()) {
-        Ok(()) => format!("written to {}", s.path.display()),
+    // Merge with the latest contents. A failed read or replace must not
+    // apply an unsaved value or overwrite an unreadable file.
+    let current = match std::fs::read_to_string(&s.path) {
+        Ok(current) => current,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => s.file.text(),
         Err(e) => {
-            tracing::warn!("settings: failed to write {} ({e})", s.path.display());
-            format!("not written to {} ({e})", s.path.display())
+            s.menu.note = Some(format!("Falha ao ler settings.ini: {e}"));
+            return;
         }
     };
+    let mut latest = super::file::File::parse(current.trim_start_matches('\u{feff}'));
+    latest.set(def.key, text, def.page);
+    let mut updated = latest.text();
+    if current.contains("\r\n") { updated = updated.replace('\n', "\r\n"); }
+    if current.starts_with('\u{feff}') { updated.insert(0, '\u{feff}'); }
+    if let Err(e) = save(&s.path, &updated) {
+        tracing::warn!("settings: failed to write {} ({e})", s.path.display());
+        s.menu.note = Some(format!("Falha ao salvar settings.ini: {e}"));
+        return;
+    }
+    s.file = latest;
+    let saved = format!("written to {}", s.path.display());
     let opt = &mut s.opts[o];
+    opt.wanted = to;
     let when = match opt.when(s.live) {
         w @ (When::Now | When::Reset) if !def.target.in_block() => {
             opt.running = to;
@@ -643,6 +669,7 @@ fn when_help(when: When) -> String {
                 "the title's code is patched for it once, before it runs" => "o código do jogo recebe a alteração antes de iniciar",
                 "no hook of the condition of the settings manager's update" => "a atualização do gerenciador de configurações não foi interceptada",
                 "none of DLSS, FSR and XeSS is there, or no hook of the title's frame reset" => "nenhum de DLSS, FSR e XeSS está disponível ou a reinicialização de quadros não foi interceptada",
+                "requires renderer initialization at startup" => "a configuração do renderizador ocorre na inicialização",
                 _ => why,
             };
             format!("Entra em vigor na próxima inicialização ({why}).")
@@ -652,6 +679,8 @@ fn when_help(when: When) -> String {
 
 fn display_value(value: &str) -> String {
     match value {
+        "compact" => "Compacto",
+        "detailed" => "Detalhado",
         "on" => "Ligado",
         "off" => "Desligado",
         "title" => "Padrão do jogo",
@@ -706,6 +735,7 @@ fn display_value(value: &str) -> String {
 
 fn setting_label(def: &Setting) -> &'static str {
     match def.key {
+        "performance_hud" => "HUD de desempenho",
         "resolution" => "Resolução",
         "display_mode" => "Modo de janela",
         "frame_rate" => "Limite de FPS",
@@ -737,6 +767,7 @@ fn setting_label(def: &Setting) -> &'static str {
 
 fn setting_help(def: &Setting) -> &'static str {
     match def.key {
+        "performance_hud" => "Exibe o HUD de desempenho. F9 alterna entre desligado, compacto e detalhado.",
         "resolution" => "Resolução de saída da janela, dos buffers de apresentação e dos alvos que usam esse tamanho. A resolução interna é uma fração da saída.",
         "display_mode" => "Alterna entre janela e tela inteira sem bordas com Alt+Enter.",
         "hdr" => "Saída HDR10 (BT.2020 PQ). Requer HDR ativado no Windows para a tela em uso. Usa SDR se o HDR estiver indisponível.",
@@ -746,7 +777,7 @@ fn setting_help(def: &Setting) -> &'static str {
         "upscaler_sharpening" => "Nitidez da imagem reconstruída (desligada a 1,0). DLSS usa AMD RCAS ou CAS, FSR usa o próprio RCAS e a reconstrução do jogo não aplica esse filtro.",
         "upscaler_sharpener" => "Filtro de nitidez do DLSS. AMD RCAS reduz halos e ruído (padrão). AMD CAS ajusta o microcontraste. Muda durante o jogo.",
         "ray_reconstruction" => "Usa DLSS para reduzir ruído em reflexos e sombras com ray tracing. Requer nvngx_dlssd.dll. Os filtros espaciais do jogo são definidos na inicialização.",
-        "frame_generation" => "Insere de um a três quadros entre os quadros do jogo (2x a 4x). FSR suporta 2x. XeSS suporta 2x em NVIDIA/AMD e até 4x em Intel Arc. Requer reconstrução com DLSS, FSR ou XeSS.",
+        "frame_generation" => "Insere de um a três quadros entre os quadros do jogo (2x a 4x). XeFG suporta 2x nesta configuração. Requer um reconstrutor ativo.",
         "frame_generator" => "Escolhe DLSS, FSR ou XeSS para gerar quadros. XeSS precisa de libxess_fg.dll e libxell.dll na pasta xess.",
         "reflex" => "Em placas NVIDIA, o driver adia o início de cada quadro até a GPU poder processá-lo, reduzindo o atraso dos comandos. Boost também mantém a GPU no clock mais alto.",
         "frame_warp" => "Experimental. Reflex 2 Frame Warp requer nvngx_latewarp.dll em dlss/ ou streamline/. Ajusta o quadro 3D à mira mais recente antes de exibi-lo e preserva o HUD. Funciona melhor com FPS alto e sem geração de quadros. Desligado por padrão.",
@@ -952,6 +983,30 @@ fn controls_panel(s: &State) -> overlay::Panel {
     })
 }
 
+fn incompatibility(s: &State) -> Option<&'static str> {
+    if !super::next_ini() { return None; }
+    let value = |target| s.opts.iter().find(|o| o.def.target == target)
+        .and_then(|o| o.wanted.map(|i| o.def.choices[i].value));
+    let up = value(Target::Upscaler);
+    let fg = value(Target::FrameGeneration).unwrap_or(0.0);
+    let generator = value(Target::FrameGenerator);
+    if value(Target::FrameWarp) == Some(1.0)
+        && (up.is_some_and(|v|v!=1.0) || value(Target::Reflex)==Some(0.0)) {
+        return Some("Frame Warp requer DLSS e Reflex ligado ou Boost.");
+    }
+    combination_warning(up, generator, fg, value(Target::RayReconstruction) == Some(1.0))
+}
+
+fn combination_warning(up: Option<f64>, generator: Option<f64>, fg: f64, rr: bool) -> Option<&'static str> {
+    if rr && up.is_some_and(|v| v != 1.0) {
+        Some("Ray Reconstruction requer DLSS. Escolha DLSS ou desligue RR.")
+    } else if fg > 0.0 && up == Some(0.0) {
+        Some("Geração de quadros requer um reconstrutor ativo.")
+    } else if fg > 1.0 && generator == Some(3.0) {
+        Some("XeFG suporta apenas 2x nesta configuração. Escolha 2x ou outro gerador.")
+    } else { None }
+}
+
 fn settings_panel(s: &State, page: usize) -> overlay::Panel {
     let list = on_page(s, page);
     let at = s.menu.cursor[page].min(list.len().saturating_sub(1));
@@ -966,7 +1021,7 @@ fn settings_panel(s: &State, page: usize) -> overlay::Panel {
             let (value, timing, tone) = if let Some((text, _)) = &opt.env {
                 (display_value(text), "Ambiente", Tone::Fixed)
             } else {
-                let (timing, tone) = if opt.def.key=="frame_generator" {("XeSS ao iniciar",Tone::Later)} else {timing(opt.when(s.live))};
+                let (timing, tone) = timing(opt.when(s.live));
                 let value = match s.menu.edit.filter(|_| i == at) {
                     Some(edit) => format!("< {} >", display_value(&opt.text(pick(edit)))),
                     None => display_value(&opt.text(opt.wanted)),
@@ -990,9 +1045,7 @@ fn settings_panel(s: &State, page: usize) -> overlay::Panel {
                 } else {
                     super::ours_status(o.def.target)
                 };
-                let hint=if o.def.key=="frame_generator" {
-                    "Para usar XeSS, reinicie o jogo após aplicar.".to_owned()
-                } else {when_help(when)};
+                let hint = when_help(when);
                 (hint, running)
             }
         },
@@ -1001,7 +1054,7 @@ fn settings_panel(s: &State, page: usize) -> overlay::Panel {
     let status = if s.manager.is_none() && selected.is_some_and(|o| o.def.target.in_block()) {
         "Esta versão não tem hooks para aplicar as configurações do jogo.".to_owned()
     } else {
-        s.menu.note.clone().unwrap_or(state_line)
+        s.menu.note.clone().or_else(|| incompatibility(s).map(str::to_owned)).unwrap_or(state_line)
     };
     view::panel(View {
         page,
@@ -1019,8 +1072,12 @@ fn settings_panel(s: &State, page: usize) -> overlay::Panel {
     })
 }
 
+pub(super) fn show_if_open(s: &State) {
+    if s.menu.open { show(s); }
+}
+
 /// Publishes a fresh panel from the current selection and edit state.
-fn show(s: &State) {
+pub(super) fn show(s: &State) {
     overlay::show(if s.menu.page == CONTROLS_PAGE {
         controls_panel(s)
     } else {
@@ -1031,6 +1088,52 @@ fn show(s: &State) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    #[ignore = "run separately with LARP_NEXT_INI=1 and a disposable profile"]
+    fn next_ini_round_trip() {
+        assert!(super::super::next_ini());
+        let path = std::env::temp_dir().join(format!("sant-ini-{}.ini", std::process::id()));
+        let txt = "\u{feff}[picture]\r\nresolution = 1920x1080\r\nframe_rate = 60\r\nupscaler = dlss\r\nupscaler_mode = ultra quality\r\nframe_generator = xess\r\nframe_generation = 2x\r\nray_reconstruction = on\r\nframe_warp = on\r\nreflex = boost\r\nperformance_hud = compact ; manter\r\n[other]\r\nperformance_hud = foreign\r\n";
+        std::fs::write(&path, txt).unwrap();
+        super::super::load(path.clone());
+        assert_eq!(super::super::output_size(),Some((1920,1080)));
+        assert_eq!(larp_gpu::overlay::perf::size(),larp_gpu::overlay::perf::Size::Simple);
+        std::fs::write(&path,format!("{txt}unknown = keep\r\n")).unwrap();
+        super::super::toggle_performance_hud();
+        {
+            let mut guard=state();
+            let s=guard.as_mut().unwrap();
+            for (key,value) in [("resolution","2560x1440"),("upscaler","xess"),("frame_rate","40"),
+                ("upscaler_mode","quality"),("ray_reconstruction","off"),("frame_warp","off"),
+                ("frame_generator","dlss"),("frame_generation","3x"),("reflex","on"),("performance_hud","off")] {
+                let i=on_page(s,0).into_iter().find(|&i|s.opts[i].def.key==key).expect(key);
+                assert!(s.opts[i].env.is_none(),"{key}");
+                let pick=super::super::parse(s.opts[i].def,value).unwrap();
+                change(s,i,pick);
+                assert_eq!(s.opts[i].wanted,pick,"{key}");
+                assert!(std::fs::read_to_string(&path).unwrap().contains(&format!("{key} = {value}")));
+            }
+        }
+        let final_text=std::fs::read_to_string(&path).unwrap();
+        assert!(final_text.starts_with("\u{feff}[picture]\r\n"));
+        assert!(final_text.contains("performance_hud = off ; manter"));
+        assert!(final_text.contains("performance_hud = foreign\r\nunknown = keep"));
+        super::super::load(path.clone());
+        assert_eq!(super::super::output_size(),Some((2560,1440)));
+        assert_eq!(larp_gpu::overlay::perf::size(),larp_gpu::overlay::perf::Size::Off);
+        println!("F9/F10 round-trip: {}",path.display());
+    }
+
+    #[test]
+    fn next_combination_warnings_allow_recovery() {
+        assert!(combination_warning(Some(3.0), Some(3.0), 1.0, true).is_some());
+        assert!(combination_warning(Some(1.0), Some(3.0), 1.0, true).is_none());
+        assert!(combination_warning(Some(0.0), Some(1.0), 1.0, false).is_some());
+        assert!(combination_warning(Some(3.0), Some(3.0), 2.0, false).is_some());
+        assert!(combination_warning(Some(3.0), Some(3.0), 1.0, false).is_none());
+        assert!(combination_warning(Some(1.0), Some(1.0), 3.0, false).is_none());
+    }
 
     #[test]
     fn the_screen_effects_keep_their_experimental_warning() {
@@ -1061,7 +1164,7 @@ mod tests {
             let list = on_page(s, 0);
             assert_eq!(list.len(), 27);
             assert!(list.iter().all(|&i| s.opts[i].def.target != Target::FirstPerson));
-            assert_eq!(on_page(s, 1).len() + list.len(), s.opts.len() - 3);
+            assert_eq!(on_page(s, 1).len() + list.len(), s.opts.len() - 4);
             act_on(s, UP);
             assert_eq!(s.menu.cursor[0], list.len() - 1);
             act_on(s, DOWN);

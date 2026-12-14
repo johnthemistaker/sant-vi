@@ -494,10 +494,10 @@ fn identity_now(dir: &Path) -> Option<([u8; IDENTITY], Parents)> {
         modules: [module("d3d12.dll"), module("D3D12Core.dll")],
         env: blob_env(std::env::vars_os()),
     };
-    Some(video_identity(&parts).unwrap_or_else(|| (parts.identity(), [None; 2])))
+    Some(video_identity(&parts).unwrap_or_else(|| (parts.identity(), [None; 3])))
 }
 
-type Parents = [Option<[u8; IDENTITY]>; 2];
+type Parents = [Option<[u8; IDENTITY]>; 3];
 
 fn decode_parent(bytes: &[u8], parents: &Parents) -> Option<Entries> {
     parents.iter().flatten().find_map(|id| decode(bytes, id))
@@ -517,7 +517,7 @@ fn video_identity(parts: &Parts) -> Option<([u8; 32], Parents)> {
     // between the original standalone boot and a Vereda boot.
     let defaults = [
         ("LARP_DATA_DIR",Some(r"C:\Sant-VI-dev\Sant-VI-Next\partida\data")),
-        ("LARP_XESS_PATH",None), ("LARP_FRAME_GENERATOR",None), ("LARP_REFLEX",None),
+        ("LARP_NEXT_INI",None), ("LARP_XESS_PATH",None), ("LARP_FRAME_GENERATOR",None), ("LARP_REFLEX",None),
         ("LARP_XESS_FG",Some("0")), ("LARP_FRAME_GENERATION",Some("off")),
         ("LARP_RR",Some("off")), ("LARP_FRAME_RATE",Some("40")),
         ("LARP_UPSCALER",Some("dlss")), ("LARP_RESOLUTION",Some("1920x1080")),
@@ -571,8 +571,14 @@ fn video_identity(parts: &Parts) -> Option<([u8; 32], Parents)> {
     } else {
         None
     };
+    let wave1c = if wave1b.is_some()
+        && option_env!("SANT_HUD_BASE") == Some("ea02f1b65628728b73da058d0586321804bf81a0") {
+        // Only the verified predecessor. The complete translation, driver and descriptor check above still applies.
+        prior.exe = *blake3::Hash::from_hex("ad571e8bf0e6a844bc2ff92495dd4cbf8b144e01cd14de94d0094f3f0fee33d5").ok()?.as_bytes();
+        Some(prior.identity())
+    } else { None };
     prior.exe = parts.exe;
-    Some((prior.identity(), [Some(parent), wave1b]))
+    Some((prior.identity(), [Some(parent), wave1b, wave1c]))
 }
 
 /// The settings a translation runs with, matching `crate::shader_cache::build`.
@@ -915,10 +921,10 @@ fn video_cache_contract() {
                     if let Some((current, parents)) = video_identity(&parts) {
                         let entries = decode_parent(&raw, &parents).expect("exact installed identity");
                         if option_env!("SANT_WAVE1C_BASE").is_some() {
-                            let [Some(old), Some(updated)] = parents else { panic!("missing predecessor") };
+                            let [Some(old), Some(updated), one_c] = parents else { panic!("missing predecessor") };
                             assert_ne!(old, updated);
                             let mut copy = raw.clone();
-                            for id in [old, updated] {
+                            for id in [Some(old), Some(updated), one_c].into_iter().flatten() {
                                 copy[MAGIC.len()..HEADER].copy_from_slice(&id);
                                 assert_eq!(decode_parent(&copy, &parents).as_ref(), Some(&entries));
                             }
@@ -927,6 +933,11 @@ fn video_cache_contract() {
                             let mut previous = parts.clone();
                             previous.exe = *blake3::Hash::from_hex("0969d831095befc03b9b5d943260a7ea6c41948b836ba6f5cbecd66783cd14ba").unwrap().as_bytes();
                             assert_eq!(video_identity(&previous).unwrap().0, updated);
+                            if option_env!("SANT_HUD_BASE").is_some() {
+                                previous.exe = *blake3::Hash::from_hex("ad571e8bf0e6a844bc2ff92495dd4cbf8b144e01cd14de94d0094f3f0fee33d5").unwrap().as_bytes();
+                                assert_eq!(Some(video_identity(&previous).unwrap().0), one_c);
+                                println!("Verified ea02f1b6 identity and rejected mutation");
+                            }
                             println!("Verified exact bff2f560 and 04982b54 identities, rejected mutation");
                         }
                         assert!(decode(&raw,&current).is_none());

@@ -155,6 +155,14 @@ pub(crate) fn low_latency_enabled() -> bool {
 }
 
 /// For the settings menu: how the mode stands now.
+pub(crate) fn hud_mode() -> &'static str {
+    if crate::xefg::presents() && !reflex_with_xefg() { return "XeLL"; }
+    if GIVEN.load(Relaxed) != WANTED.load(Relaxed) { return "pendente"; }
+    if WANTED.load(Relaxed) == Mode::Off as u8 { return "desligado"; }
+    if !low_latency_enabled() { return "indisponível"; }
+    if GIVEN.load(Relaxed) == Mode::Boost as u8 { "Boost" } else { "ativo" }
+}
+
 pub fn status() -> String {
     let wanted = WANTED.load(Relaxed);
     if crate::xefg::on() && !reflex_with_xefg() {

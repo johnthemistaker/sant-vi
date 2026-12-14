@@ -72,6 +72,9 @@ impl Opt {
     /// When a change takes effect in this run. One of the layer's own
     /// options does not go through the title's settings manager.
     fn when(&self, live: bool) -> When {
+        if next_ini() && matches!(self.def.target, Target::FrameGenerator | Target::FrameGeneration | Target::Upscaler | Target::RayReconstruction | Target::FrameWarp) {
+            return When::Start("requires renderer initialization at startup");
+        }
         match self.def.when {
             When::Now | When::Reset if !live && self.def.target.in_block() => {
                 When::Start("no hook of the condition of the settings manager's update")
@@ -125,6 +128,11 @@ static STATE: Mutex<Option<State>> = Mutex::new(None);
 /// A change waits for the manager's update: the one thing the update's
 /// hook reads while none does.
 static QUEUED: AtomicBool = AtomicBool::new(false);
+
+fn next_ini() -> bool {
+    static ENABLED: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *ENABLED.get_or_init(|| std::env::var("LARP_NEXT_INI").as_deref() == Ok("1"))
+}
 
 fn state() -> std::sync::MutexGuard<'static, Option<State>> {
     STATE.lock().unwrap_or_else(|e| e.into_inner())
@@ -233,6 +241,7 @@ fn env(s: &Setting) -> Option<(String, f64)> {
             }
             _ => None,
         },
+        Target::PerformanceHud => None,
         Target::DrawScale => parse_scale_env(&text, 0.20, 1.50),
         Target::CrowdDensity | Target::TrafficDensity => parse_scale_env(&text, 0.0, 1.50),
     };
@@ -268,6 +277,11 @@ fn ours(target: Target, value: Option<f64>) {
         Target::RayReconstruction => larp_gpu::rr::ask(value.map(|v| v != 0.0)),
         Target::FrameGenerator => larp_gpu::dlssfg::ask_generator(value.map(|v| v as u32)),
         Target::TextureDetail => larp_gpu::cardmem::ask_texture_drop(value.unwrap_or(0.0) as u32),
+        Target::PerformanceHud => larp_gpu::overlay::perf::set_size(match value.unwrap_or(0.0) as u32 {
+            1 => larp_gpu::overlay::perf::Size::Simple,
+            2 => larp_gpu::overlay::perf::Size::Full,
+            _ => larp_gpu::overlay::perf::Size::Off,
+        }),
         Target::FirstPerson => crate::firstperson::set(value == Some(1.0)),
         // Read once, at the first translation; the aim vignette by `apps/larp` through
         // [`screen_effect_kept`].
@@ -306,7 +320,7 @@ fn ours_status(target: Target) -> String {
         Target::Hdr => larp_gpu::hdr::status(),
         Target::CrowdDensity => crate::population::crowd_status(),
         Target::TrafficDensity => crate::population::traffic_status(),
-        Target::FirstPerson
+        Target::PerformanceHud | Target::FirstPerson
         | Target::ScreenEffect(_)
         | Target::DrawScale
         | Target::Field { .. }
@@ -316,9 +330,19 @@ fn ours_status(target: Target) -> String {
 
 /// Writes the file's text, through a new file put in its place.
 fn save(path: &Path, text: &str) -> std::io::Result<()> {
-    let new = path.with_extension("ini.new");
-    std::fs::write(&new, text)?;
-    std::fs::rename(&new, path)
+    use std::io::Write;
+    static SEQUENCE: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    let n = SEQUENCE.fetch_add(1, Ordering::Relaxed);
+    let new = path.with_extension(format!("ini.{}.{}.tmp", std::process::id(), n));
+    let mut file = std::fs::OpenOptions::new().write(true).create_new(true).open(&new)?;
+    let result = (|| {
+        file.write_all(text.as_bytes())?;
+        file.sync_all()?;
+        drop(file);
+        std::fs::rename(&new, path)
+    })();
+    if result.is_err() { let _ = std::fs::remove_file(&new); }
+    result
 }
 
 /// Reads the settings file at `path`, writing it with its defaults first
@@ -349,7 +373,7 @@ pub fn load(path: PathBuf) {
             String::new()
         }
     };
-    let file = file::File::parse(&text);
+    let file = file::File::parse(text.trim_start_matches('\u{feff}'));
     let mut opts: Vec<Opt> = SETTINGS
         .iter()
         .map(|def| Opt {
@@ -368,7 +392,7 @@ pub fn load(path: PathBuf) {
         );
     }
     for e in file.entries() {
-        let Some(o) = opts.iter_mut().find(|o| o.def.key == e.key) else {
+        let Some(o) = opts.iter_mut().find(|o| o.def.key.eq_ignore_ascii_case(e.key)) else {
             tracing::warn!(
                 "settings: {} line {}: unknown key `{}`, ignored",
                 path.display(),
@@ -377,7 +401,10 @@ pub fn load(path: PathBuf) {
             );
             continue;
         };
-        if o.def.at_launch() {
+        if next_ini() && !e.section.eq_ignore_ascii_case(file::section(o.def.page)) {
+            continue;
+        }
+        if o.def.at_launch() && !next_ini() {
             // Not read from the file; `default` there asks for nothing.
             if !e.value.eq_ignore_ascii_case("default") {
                 tracing::warn!(
@@ -402,9 +429,25 @@ pub fn load(path: PathBuf) {
             ),
         }
     }
+    if next_ini() {
+        // Resolve the same default selections as the launcher, without locking F10.
+        for o in &mut opts {
+            if o.wanted.is_none() {
+                let text = match o.def.target {
+                    Target::FrameGenerator | Target::Upscaler => "dlss",
+                    Target::FrameGeneration | Target::RayReconstruction | Target::FrameWarp | Target::PerformanceHud => "off",
+                    Target::Reflex => "boost",
+                    _ => continue,
+                };
+                o.wanted = parse(o.def, text).flatten();
+            }
+        }
+    }
     for o in &mut opts {
         o.running = o.wanted;
-        ours(o.def.target, o.written());
+        if o.def.target != Target::PerformanceHud || next_ini() {
+            ours(o.def.target, o.written());
+        }
     }
     let set: Vec<String> = opts
         .iter()
@@ -442,6 +485,7 @@ pub fn load(path: PathBuf) {
     for o in opts.iter().filter(|o| matches!(o.def.target, Target::OutputSize { .. })) {
         let given = match &o.env {
             Some((_, v)) => format!("{} from {}", o.number(*v), o.def.env.unwrap_or_default()),
+            None if next_ini() && o.written().is_some() => format!("{} from settings.ini", o.number(o.written().unwrap())),
             None => "the title's own, its saved setting".to_owned(),
         };
         println!("resolution     the title's output size this run: {given}");
@@ -457,13 +501,34 @@ pub fn load(path: PathBuf) {
     });
 }
 
+/// F9 shares the persisted setting with the F10 menu in Next mode.
+pub fn toggle_performance_hud() {
+    if !next_ini() {
+        larp_gpu::overlay::perf::toggle();
+        return;
+    }
+    let mut guard = state();
+    let Some(s) = guard.as_mut() else {
+        larp_gpu::overlay::perf::toggle();
+        return;
+    };
+    let Some(i) = s.opts.iter().position(|o| o.def.target == Target::PerformanceHud) else { return };
+    let next = match larp_gpu::overlay::perf::size() {
+        larp_gpu::overlay::perf::Size::Off => 1,
+        larp_gpu::overlay::perf::Size::Simple => 2,
+        larp_gpu::overlay::perf::Size::Full => 0,
+    };
+    menu::change(s, i, Some(next));
+    menu::show_if_open(s);
+}
+
 /// The output size this run asks for (the environment's); `None` where the
 /// title keeps its own saved one. Known from [`load`] on.
 pub fn output_size() -> Option<(u32, u32)> {
     let guard = state();
     let s = guard.as_ref()?;
     let o = s.opts.iter().find(|o| matches!(o.def.target, Target::OutputSize { .. }))?;
-    o.env.as_ref().map(|(_, v)| size_of(*v))
+    o.written().map(size_of)
 }
 
 /// Whether this run keeps one of the title's screen effects (the variable's value, else the
@@ -635,6 +700,7 @@ unsafe fn get(block: *const u8, target: Target) -> Option<f64> {
             | Target::FrameGenerator
             | Target::TextureDetail
             | Target::FirstPerson
+            | Target::PerformanceHud
             | Target::ScreenEffect(_)
             | Target::DisplayMode
             | Target::Hdr
@@ -671,6 +737,7 @@ unsafe fn put(block: *mut u8, target: Target, v: f64) {
             | Target::FrameGenerator
             | Target::TextureDetail
             | Target::FirstPerson
+            | Target::PerformanceHud
             | Target::ScreenEffect(_)
             | Target::DisplayMode
             | Target::Hdr

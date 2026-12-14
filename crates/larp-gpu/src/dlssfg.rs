@@ -1174,7 +1174,7 @@ impl Presenting {
                     }
                 }
                 if crate::overlay::shown() {
-                    to(&mut state, D3D12_RESOURCE_STATE_COPY_DEST);
+                    to(&mut state, D3D12_RESOURCE_STATE_RENDER_TARGET);
                     panel = crate::overlay::record(host, list, &back, format, size[0], size[1]);
                 }
                 to(&mut state, D3D12_RESOURCE_STATE_PRESENT);
@@ -1182,6 +1182,7 @@ impl Presenting {
         });
         if let Some(panel) = panel {
             // Until that list has run (or at once, if it did not).
+            if ran { crate::overlay::submitted(&panel); }
             self.retire(Box::new(panel));
         }
         if ran {

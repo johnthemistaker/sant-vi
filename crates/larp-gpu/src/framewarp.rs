@@ -96,6 +96,11 @@ static SKIPPED_FRAMES: AtomicU64 = AtomicU64::new(0);
 pub fn init_from_env() {
     ENV_INIT.get_or_init(|| {
         TRACE.store(std::env::var("LARP_FRAME_WARP_TRACE").as_deref() == Ok("1"), Ordering::Relaxed);
+        // The launcher's INI route validates Warp + FG together before boot.
+        // Allow the combination without forcing either option through the environment.
+        if std::env::var("LARP_NEXT_INI").as_deref() == Ok("1") {
+            WITH_FG.store(true, Ordering::Relaxed);
+        }
         if let Ok(v) = std::env::var("LARP_FRAME_WARP_WITH_FG") {
             let on = matches!(v.trim().to_ascii_lowercase().as_str(), "1" | "on" | "true" | "yes");
             WITH_FG.store(on, Ordering::Relaxed);

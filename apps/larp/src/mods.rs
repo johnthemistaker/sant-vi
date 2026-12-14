@@ -1,5 +1,5 @@
 //! Native mods: every `.dll` and `.asi` in the `mods` folder beside
-//! `vodka.exe` (and in `LARP_MODS_DIR`, when set) is loaded before the title
+//! `SantVi.exe` (and in `LARP_MODS_DIR`, when set) is loaded before the title
 //! starts. Ported from LarpCity's `apps/larp/src/mods.rs` (the `mods\`
 //! loader; its MFG Unlocker, `winmm.dll` and host-name parts are not part of
 //! this port). `LARP_NO_MODS=1` turns it off.
@@ -178,9 +178,40 @@ pub fn start_ultrawide(game_dir: Option<&Path>) {
 /// [`larp_ultrawide`]'s any-resolution patches, which this then starts
 /// with that size whatever the Ultrawide toggle says.
 fn unlisted_resolution() -> Option<(u32, u32)> {
-    let text = std::env::var("LARP_RESOLUTION").ok()?;
-    let (w, h) = larp_game::settings::output_choice(&text)?;
+    // The any-resolution hook starts before title mapping and settings::load.
+    let ini;
+    let text = if std::env::var("LARP_NEXT_INI").as_deref() == Ok("1") {
+        let data = PathBuf::from(std::env::var_os("LARP_DATA_DIR")?);
+        ini = std::fs::read_to_string(data.join("7952987A/settings.ini")).ok()?;
+        picture_resolution(&ini)?
+    } else {
+        ini = std::env::var("LARP_RESOLUTION").ok()?;
+        &ini
+    };
+    let (w, h) = larp_game::settings::output_choice(text)?;
     (!larp_game::settings::title_lists(w, h)).then_some((w, h))
+}
+
+fn picture_resolution(text: &str) -> Option<&str> {
+    let mut picture = false;
+    let mut value = None;
+    for line in text.trim_start_matches('\u{feff}').lines() {
+        let line = line.split(['#', ';']).next()?.trim();
+        if line.starts_with('[') && line.ends_with(']') {
+            picture = line[1..line.len()-1].trim().eq_ignore_ascii_case("picture");
+        } else if picture && let Some((key, raw)) = line.split_once('=')
+            && key.trim().eq_ignore_ascii_case("resolution") {
+            value = Some(raw.trim());
+        }
+    }
+    value
+}
+
+#[test]
+fn preboot_resolution_uses_the_last_picture_entry() {
+    let ini = "\u{feff}[picture]\r\nresolution=1920x1080\nresolution = 2560x1600 ; 16:10\n[other]\nresolution=1280x720";
+    assert_eq!(picture_resolution(ini), Some("2560x1600"));
+    assert_eq!(picture_resolution("[other]\nresolution=1280x720"), None);
 }
 
 /// Loads the `.dll` and `.asi` mods ([`mod_dirs`], [`load_folders`]), unless

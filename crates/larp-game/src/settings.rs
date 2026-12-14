@@ -55,6 +55,8 @@ pub enum Target {
     /// The levels below the title's choice every streamed texture is asked
     /// for (`larp_gpu::cardmem` `ask_texture_drop`): 0 to 2.
     TextureDetail,
+    /// Performance overlay: off, compact or detailed.
+    PerformanceHud,
     /// The title's first-person camera: 0 off, 1 on.
     FirstPerson,
     /// One of the title's screen effects ([`ScreenEffect`]): 0 left out, 1 kept (the
@@ -95,7 +97,7 @@ impl Target {
             Target::FrameGeneration => Some("off"),
             Target::FrameGenerator => Some("DLSS where the card has it, else FSR"),
             Target::TextureDetail => Some("full"),
-            Target::FirstPerson => Some("off"),
+            Target::FirstPerson | Target::PerformanceHud => Some("off"),
             Target::ScreenEffect(_) => Some("on"),
             Target::DisplayMode => Some("borderless"),
             Target::Hdr => Some("off"),
@@ -119,6 +121,7 @@ impl Target {
             | Target::FrameGenerator
             | Target::TextureDetail
             | Target::FirstPerson
+            | Target::PerformanceHud
             | Target::ScreenEffect(_)
             | Target::DisplayMode
             | Target::Hdr
@@ -499,7 +502,7 @@ pub const SETTINGS: &[Setting] = &[
         key: "frame_generator",
         page: Page::Picture,
         label: "Frame generator",
-        about: "What generates the pictures between the title's frames: NVIDIA DLSS frame generation (Streamline; RTX 40/50 or MFG-Unlocker), AMD FSR (2x on any card), or Intel XeSS (2x on NVIDIA/AMD, 2x-4x on Intel Arc; libxess_fg.dll + libxell.dll in xess\\ beside vodka.exe; takes effect on restart).",
+        about: "What generates the pictures between the title's frames: NVIDIA DLSS frame generation (Streamline; RTX 40/50 or MFG-Unlocker), AMD FSR (2x on any card), or Intel XeSS (2x on NVIDIA/AMD, 2x-4x on Intel Arc; libxess_fg.dll + libxell.dll in xess\\ beside SantVi.exe; takes effect on restart).",
         target: Target::FrameGenerator,
         choices: &[c("dlss", 1.0), c("fsr", 2.0), c("xess", 3.0)],
         when: When::Now,
@@ -524,6 +527,16 @@ pub const SETTINGS: &[Setting] = &[
         choices: &[c("off", 0.0), c("on", 1.0)],
         when: When::Now,
         env: Some("LARP_FRAME_WARP"),
+    },
+    Setting {
+        key: "performance_hud",
+        page: Page::Picture,
+        label: "Performance HUD",
+        about: "Performance overlay shown with F9.",
+        target: Target::PerformanceHud,
+        choices: &[c("off", 0.0), c("compact", 1.0), c("detailed", 2.0)],
+        when: When::Now,
+        env: None,
     },
     Setting {
         key: "texture_detail",

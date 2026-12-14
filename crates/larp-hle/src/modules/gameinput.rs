@@ -387,7 +387,7 @@ fn perf_key(mut keys: Vec<KeyState>) -> Vec<KeyState> {
     static HELD: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
     let held = keys.iter().any(|k| k.virtual_key == F9);
     if HELD.swap(held, Ordering::Relaxed) != held && held {
-        larp_gpu::overlay::perf::toggle();
+        crate::settings::toggle_performance_hud();
     }
     keys.retain(|k| k.virtual_key != F9);
     keys

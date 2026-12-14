@@ -15152,13 +15152,9 @@ impl Host {
                     }
                 })
                 .flatten();
-            // The layer's panel over the frame, if one shows (expects and leaves `back` in COPY_DEST).
-            // When the overlay is hidden, skip the redundant `state -> COPY_DEST` barrier and
-            // transition directly `state -> PRESENT` below.
+            // Alpha blend the layer panels using the same pass as the title UI.
             let overlay = if crate::overlay::shown() {
-                if state != D3D12_RESOURCE_STATE_COPY_DEST {
-                    to(&mut state, D3D12_RESOURCE_STATE_COPY_DEST);
-                }
+                to(&mut state, D3D12_RESOURCE_STATE_RENDER_TARGET);
                 crate::overlay::record(self, list, &back, format, width, height)
             } else {
                 None
@@ -15189,6 +15185,7 @@ impl Host {
             crate::passrec::rows_sent(rows, flown);
             if let Some(panel) = overlay {
                 // Until the list that copies from it has run.
+                crate::overlay::submitted(&panel);
                 retire(panel);
             }
             if let Some((buffer, footprint)) = capture {

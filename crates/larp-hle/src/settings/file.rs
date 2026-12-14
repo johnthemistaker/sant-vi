@@ -14,6 +14,7 @@ pub(super) struct Entry<'a> {
     pub(super) line: usize,
     pub(super) key: &'a str,
     pub(super) value: &'a str,
+    pub(super) section: &'a str,
 }
 
 /// A line's key and value, if it is a `key = value` line.
@@ -54,12 +55,14 @@ impl File {
     }
 
     pub(super) fn entries(&self) -> impl Iterator<Item = Entry<'_>> {
-        self.lines.iter().enumerate().filter_map(|(i, l)| {
-            entry(l).map(|(key, value)| Entry {
-                line: i + 1,
-                key,
-                value,
-            })
+        let mut section = "";
+        self.lines.iter().enumerate().filter_map(move |(i, l)| {
+            let t = l.trim();
+            if t.starts_with('[') && t.ends_with(']') {
+                section = t[1..t.len() - 1].trim();
+                return None;
+            }
+            entry(l).map(|(key, value)| Entry { line: i + 1, key, value, section })
         })
     }
 
@@ -68,16 +71,28 @@ impl File {
     /// at the end of the file.
     pub(super) fn set(&mut self, key: &str, value: &str, page: Page) {
         let line = format!("{key} = {value}");
-        if let Some(i) = self
-            .lines
-            .iter()
-            .rposition(|l| entry(l).is_some_and(|(k, _)| k == key))
-        {
-            self.lines[i] = line;
+        let mut current_section = "";
+        let mut found = None;
+        for (i, old) in self.lines.iter().enumerate() {
+            let t = old.trim();
+            if t.starts_with('[') && t.ends_with(']') {
+                current_section = t[1..t.len() - 1].trim();
+            } else if current_section.eq_ignore_ascii_case(section(page))
+                && entry(old).is_some_and(|(k, _)| k.eq_ignore_ascii_case(key)) {
+                found = Some(i);
+            }
+        }
+        if let Some(i) = found {
+            let old = &self.lines[i];
+            let comment = old.find([';', '#']).map(|at| &old[at..]);
+            self.lines[i] = match comment {
+                Some(comment) => format!("{line} {comment}"),
+                None => line,
+            };
             return;
         }
         let header = format!("[{}]", section(page));
-        match self.lines.iter().position(|l| l.trim() == header) {
+        match self.lines.iter().position(|l| l.trim().eq_ignore_ascii_case(&header)) {
             Some(start) => {
                 // After the section's last entry, or its header.
                 let end = self.lines[start + 1..]
@@ -177,4 +192,24 @@ pub(super) fn default_text() -> String {
         }
     }
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn edits_only_the_correct_section_and_preserves_comments() {
+        let mut ini = File::parse("; topo\n[other]\nresolution = leave ; other\n[picture]\nresolution = 1920x1080 ; monitor\ncustom = keep # extra\n");
+        ini.set("resolution", "2560x1440", Page::Picture);
+        let text = ini.text();
+        assert!(text.contains("resolution = leave ; other"));
+        assert!(text.contains("resolution = 2560x1440 ; monitor"));
+        assert!(text.contains("custom = keep # extra"));
+        let mut reloaded = File::parse(&text);
+        reloaded.set("performance_hud", "compact", Page::Picture);
+        let text = reloaded.text();
+        let entries: Vec<_> = File::parse(&text).entries().map(|e| (e.section.to_owned(), e.key.to_owned(), e.value.to_owned())).collect();
+        assert!(entries.contains(&("picture".into(), "performance_hud".into(), "compact".into())));
+    }
 }

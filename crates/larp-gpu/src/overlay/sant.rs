@@ -4,7 +4,7 @@ mod hud;
 mod menu;
 mod typeface;
 
-use super::{Band, Look, OverlayPalette, Panel, Picture, Row, TableFill, Tone, blend, palette};
+use super::{Band, Look, OverlayPalette, Panel, Picture, Row, TableFill, Tone, palette};
 
 type Color = [u8; 3];
 const MENU: (u32, u32) = (608, 562);
@@ -49,7 +49,17 @@ pub(super) fn fit(panel: &Panel, w: u32, h: u32, preferred: f32, inset: u32) -> 
 }
 
 pub(super) fn raster(panel: &Panel, look: Look) -> Picture {
-    let p = palette(true);
+    const HUD: OverlayPalette = OverlayPalette {
+        bg: [18; 3],
+        surface_hover: [53; 3],
+        border_strong: [66; 3],
+        fg: [234; 3],
+        fg_muted: [191; 3],
+        ..OverlayPalette::OBSIDIAN
+    };
+    let p = if matches!(panel.rows[0].band, Band::Masthead { .. }) {
+        &HUD
+    } else { palette(true) };
     let (w, h) = size(panel, &look);
     let (width, height) = (look.px(w), look.px(h));
     typeface::draw(|face| {
@@ -58,7 +68,10 @@ pub(super) fn raster(panel: &Panel, look: Look) -> Picture {
             pic: Picture {
                 width,
                 height,
-                pixels: vec![p.bg; (width * height) as usize],
+                pixels: vec![
+                    [p.bg[0], p.bg[1], p.bg[2], if face.mono { 170 } else { 255 }];
+                    (width * height) as usize
+                ],
             },
             scale: look.scale,
             p,
@@ -100,7 +113,8 @@ impl Canvas<'_, '_> {
         let bottom = self.px(y + h).max(top + 1).min(self.pic.height as i32);
         for row in top.max(0)..bottom {
             let at = row * pitch;
-            self.pic.pixels[(at + left) as usize..(at + right) as usize].fill(color);
+            self.pic.pixels[(at + left) as usize..(at + right) as usize]
+                .fill([color[0], color[1], color[2], 255]);
         }
     }
 
@@ -109,11 +123,18 @@ impl Canvas<'_, '_> {
             return;
         }
         let pixel = &mut self.pic.pixels[y as usize * self.pic.width as usize + x as usize];
-        *pixel = if alpha >= 1.0 {
-            color
-        } else {
-            blend(*pixel, color, alpha)
-        };
+        // Source-over with unassociated RGB; glyph edges remain crisp over
+        // the translucent panel and the compositor receives straight alpha.
+        let a = alpha.clamp(0.0, 1.0);
+        let old = f32::from(pixel[3]) / 255.0;
+        let out = a + old * (1.0 - a);
+        if out > 0.0 {
+            for i in 0..3 {
+                pixel[i] = ((f32::from(color[i]) * a + f32::from(pixel[i]) * old * (1.0 - a)) / out)
+                    .round() as u8;
+            }
+        }
+        pixel[3] = (out * 255.0).round() as u8;
     }
 
     // Distance to a line segment, with a one-device-pixel antialiased edge.
@@ -201,10 +222,11 @@ impl Canvas<'_, '_> {
                 ch = '…';
             }
             let g = self.face.get(size, bold, ch);
-            let origin = left + g.x;
+            let (gx, gy, stride, advance, mask) = (g.x, g.y, g.stride, g.advance, g.mask.clone());
+            let origin = left + gx;
             let pitch = self.pic.width as i32;
-            for (dy, row) in g.mask.chunks(g.stride).enumerate() {
-                let y = top + g.y + dy as i32;
+            for (dy, row) in mask.chunks(stride).enumerate() {
+                let y = top + gy + dy as i32;
                 if y < 0 || y >= self.pic.height as i32 {
                     continue;
                 }
@@ -213,14 +235,10 @@ impl Canvas<'_, '_> {
                     if coverage == 0 || x < 0 || x >= end.min(pitch) {
                         continue;
                     }
-                    let dst = &mut self.pic.pixels[(y * pitch + x) as usize];
-                    let a = u32::from(coverage.min(64));
-                    *dst = std::array::from_fn(|i| {
-                        ((u32::from(dst[i]) * (64 - a) + u32::from(color[i]) * a + 32) >> 6) as u8
-                    });
+                    self.dot(x, y, color, f32::from(coverage.min(64)) / 64.0);
                 }
             }
-            left += g.advance;
+            left += advance;
             if last {
                 break;
             }
@@ -283,18 +301,136 @@ impl Canvas<'_, '_> {
                 let a = (radius - x) as f32 - 0.5;
                 let b = (radius - y) as f32 - 0.5;
                 let d = (a * a + b * b).sqrt() - radius as f32;
-                let value = if d > 0. {
-                    blend(border, [5, 7, 9], d.min(1.))
-                } else {
-                    blend(border, p.bg, (-d - 0.45).clamp(0., 1.))
-                };
+                let coverage = (0.5 - d).clamp(0.0, 1.0);
                 for (u, v) in [
                     (x, y),
                     (width - 1 - x, y),
                     (x, height - 1 - y),
                     (width - 1 - x, height - 1 - y),
                 ] {
-                    self.dot(u, v, value, 1.);
+                    let pixel = &mut self.pic.pixels[(v * width + u) as usize];
+                    pixel[3] = (f32::from(pixel[3]) * coverage).round() as u8;
+                    if coverage > 0.0 && d > -1.0 {
+                        self.dot(
+                            u,
+                            v,
+                            border,
+                            (1.0 - (d + 0.5).abs()).clamp(0.0, 1.0) * coverage,
+                        );
+                    }
+                }
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::overlay::{Span, Tone};
+
+    fn sample(compact: bool) -> Panel {
+        let span = |s: &str| Span {
+            column: 0,
+            text: s.to_owned(),
+            tone: Tone::Text,
+        };
+        let pair = |label: &str, value: &str| Row {
+            band: Band::Plain,
+            spans: vec![span(label), span(value)],
+        };
+        Panel {
+            columns: 40,
+            rows: vec![
+                Row {
+                    band: Band::Masthead { compact },
+                    spans: vec![span("SANT-VI")],
+                },
+                Row {
+                    band: Band::Head,
+                    spans: vec![span("30"), span("FPS"), span("33.3 ms")],
+                },
+                pair("FPS apresentados", "60"),
+                Row {
+                    band: Band::Bars((0..120).map(|i| (if i == 86 {245} else {100 + (i*13%24) as u8}, Tone::Value)).collect()),
+                    spans: vec![],
+                },
+                pair("Nome CPU","Ryzen 5 8400F"),
+                pair("Nome GPU","RTX 5060 Ti"),
+                pair("1% mais lentos", "18 fps  ·  55.6 ms"),
+                pair("0,1% mais lentos", "12 fps  ·  83.3 ms"),
+                pair("Quadro mais longo", "8 fps  ·  125 ms"),
+                pair("Pipelines","94511 / 2"),
+                pair("Reflex","XeLL"),
+                pair("Warp","calibrando"),
+                pair("GPU clock","2.94 GHz"),
+                pair("Temperatura","65 °C"),
+                pair("Clock VRAM","14.00 GHz"),
+                pair("Ventoinha","1350 rpm"),
+                pair("Potência","123 W / 65 %"),
+                pair("Clock CPU","4.20 GHz"),
+                pair("Núcleo mais ocupado","97%"),
+                pair("Thread mais ocupada","85%"),
+                pair("CPU do jogo","76%"),
+                pair("Cópias","8.2 MB/quadro"),
+                pair("Render","1472 × 832  77%"),
+                pair("Saída","1920 × 1080 SDR"),
+                pair("Upscaler","DLSS"),
+                pair("RR","ativo"),
+                pair("FG","XeFG 2×"),
+                pair("RAM","8.2 GB"),
+                pair("RAM PC","16.7 / 32.0 GB"),
+                pair("Commit","21.5 / 42.0 GB"),
+                pair("VRAM total","6.4 / 6.6 / 6.8 GB"),
+                pair("Memória compartilhada","0.1 / 16.0 GB"),
+                pair("GPU", "80%"),
+                pair("CPU", "55%"),
+                Row {
+                    band: Band::Meter {
+                        parts: vec![(30000, [80, 160, 250])],
+                        mark: Some(40000),
+                        thick: 6,
+                    },
+                    spans: vec![],
+                },
+                Row {
+                    band: Band::Pool {
+                        share: 30000,
+                        colour: [80, 160, 250],
+                    },
+                    spans: vec![span("Streaming"), span("2 GB")],
+                },
+                pair("F9", "Ocultar"),
+            ],
+        }
+    }
+    #[test]
+    fn hud_raster_has_straight_alpha_and_can_export_preview() {
+        for compact in [false, true] {
+            let panel = sample(compact);
+            let pic = raster(&panel, Look::perf(1.0));
+            assert!(pic.pixels.iter().filter(|p|p[3]==170).count() > pic.pixels.len()/2);
+            for (w,h) in [(1280,720),(1920,1080),(2560,1440),(3840,2160)] {
+                let fit=fit(&panel,w,h,1.0,12).unwrap();
+                let (width,height)=size(&panel,&fit);
+                assert!(fit.px(width+24)<=w && fit.px(height+24)<=h);
+            }
+            assert!(pic.pixels.iter().any(|p| p[3] == 255));
+            // Header and FG badge are deliberately neutral even with the default accent.
+            assert!(pic.pixels[..pic.width as usize * pic.height.min(77) as usize].iter().all(|p|p[0]==p[1] && p[1]==p[2]));
+            assert!(pic.pixels.iter().any(|p| p[3] == 0));
+            assert!(pic.pixels.iter().any(|p| p[3] > 170 && p[3] < 255));
+            if !compact {
+                if let Some(path) = std::env::var_os("LARP_HUD_PREVIEW_PAM") {
+                    let started=std::time::Instant::now();
+                    for _ in 0..20 {std::hint::black_box(raster(&panel, Look::perf(1.0)));}
+                    println!("20 detailed HUD rasters: {:?}",started.elapsed());
+                    use std::io::Write;
+                    let mut f = std::fs::File::create(path).unwrap();
+                    write!(f, "P7\nWIDTH {}\nHEIGHT {}\nDEPTH 4\nMAXVAL 255\nTUPLTYPE RGB_ALPHA\nENDHDR\n", pic.width, pic.height).unwrap();
+                    for pixel in &pic.pixels {
+                        f.write_all(pixel).unwrap();
+                    }
                 }
             }
         }

@@ -80,6 +80,13 @@ static ASKED_SCALE: AtomicU32 = AtomicU32::new(0x3F00_0000);
 static TAKEN: AtomicU64 = AtomicU64::new(NOT_TAKEN);
 const NOT_TAKEN: u64 = u64::MAX;
 const UPSCALER_SHIFT: u32 = 32;
+// Last internal size actually returned to the title. An overlay read must never
+// take a pending upscaler choice or change the sampler's mip bias.
+static RENDER_EXTENT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+pub(crate) fn render_extent() -> Option<(u32, u32)> {
+    let v = RENDER_EXTENT.load(Relaxed);
+    (v != 0 && on()).then_some(((v >> 32) as u32, v as u32))
+}
 static RENDER_RATIO: AtomicU32 = AtomicU32::new(0);
 
 /// Why DLSS, FSR and XeSS, by their number less one, cannot answer in this run.
@@ -301,6 +308,7 @@ pub fn resetting() {
     let was = TAKEN.swap(asked, Relaxed);
     if was != asked {
         RENDER_RATIO.store(0, Relaxed);
+        RENDER_EXTENT.store(0, Relaxed);
         tracing::info!(
             upscaler = name(upscaler_of(asked)),
             scale = f32::from_bits(asked as u32),
@@ -328,7 +336,11 @@ pub fn render_size(width: i32, height: i32) -> (i32, i32) {
     if width > 0 {
         RENDER_RATIO.store((render_width as f32 / width as f32).to_bits(), Relaxed);
     }
-    (render_width, side(height))
+    let render_height = side(height);
+    if render_width > 0 && render_height > 0 {
+        RENDER_EXTENT.store(((render_width as u64) << 32) | render_height as u64, Relaxed);
+    }
+    (render_width, render_height)
 }
 
 // FidelityFX API constants (`ffx_api.h`, `ffx_upscale.h`).
