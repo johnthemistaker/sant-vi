@@ -294,6 +294,7 @@ pub(crate) fn render_ratio() -> Option<f32> {
 /// first thing it makes again: what is asked is taken from here on.
 pub fn resetting() {
     crate::slotfree::frame_reset();
+    crate::rr::reset_guides(None);
     let asked = asked_for();
     let active = wanted() && NOT_USED.get().is_none() && upscaler_of(asked) != OWN;
     crate::mip_bias::set_scale(active.then(|| f32::from_bits(asked as u32)));
@@ -1665,6 +1666,9 @@ pub extern "system" fn dispatch(context: *mut *mut c_void, desc: *const u8) -> u
     let mut ran = false;
     let (title_color, title_depth, title_vectors) = (color, depth, vectors);
     let dispatch = ctx.dispatches.fetch_add(1, Relaxed) + 1;
+    if reset {
+        crate::rr::reset_guides(Some(crate::queue::presented() + 1));
+    }
     crate::list::with_state(title_list, |list, state| {
         ran = true;
         // The colour's host copy once, for the upscaler and Ray Reconstruction both.

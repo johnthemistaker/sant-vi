@@ -52,7 +52,9 @@ const RECORD: usize = 32;
 /// Variables of these names change nothing a blob's name follows from:
 /// runtime knobs, logging, UI/presentation toggles, stall and crash
 /// diagnostics, and this switch itself.
-const RUNTIME_ONLY: [&str; 56] = [
+const RUNTIME_ONLY: [&str; 58] = [
+    "LARP_TRANSITION_RUNS",
+    "LARP_NEXT_ZLIB_CACHE",
     "LARP_GEOMETRY_CHUNK_MB",
     "LARP_UPLOAD_ARENA_SHARED",
     "LARP_UPLOAD_ARENA_AHEAD",
@@ -539,7 +541,12 @@ fn video_identity(parts: &Parts) -> Option<([u8; 32], Option<[u8; 32]>)> {
     // Write with THIS executable’s identity on the next normal save.
     // Only the direct predecessor is readable. All descriptor inputs,
     // per-blob checks and the new writer ID remain mandatory.
-    let parent = if vram {
+    let parent = if vram && option_env!("SANT_WAVE1_BASE") == Some("bff2f56059ff8acf1b2131ad4d9c686aecc11186") {
+        // No shader, root, sampler or pipeline descriptor changes. Only
+        // accept the exact bff2f560 executable after all checks above.
+        prior.exe = *blake3::Hash::from_hex("10405336c61e06578c602040db3b4282d9c10df0d582b622dab8729ef1d08642").ok()?.as_bytes();
+        prior.identity()
+    } else if vram {
         prior.exe = *blake3::Hash::from_hex("820fa35719845737c8078cb38783e6560e898a32c420c9f728f298efe5ee6be6").ok()?.as_bytes();
         prior.identity()
     } else if option_env!("SANT_XEFG_BASE") == Some("b25b87edaec84346f5cc3566d2e61390d630cae5") {

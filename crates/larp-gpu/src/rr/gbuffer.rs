@@ -49,6 +49,10 @@ impl SizeCache {
         self.entries.push(bound);
     }
 
+    fn reset(&mut self, keep_frame: Option<u64>) {
+        self.entries.retain(|bound| Some(bound.frame) == keep_frame);
+    }
+
     fn latest_for(&self, render: [u32; 2]) -> Option<Bound> {
         self.entries.iter().find(|b| b.size == render).cloned()
     }
@@ -59,6 +63,10 @@ impl SizeCache {
 }
 
 static LATEST: Mutex<SizeCache> = Mutex::new(SizeCache { entries: Vec::new() });
+
+pub(super) fn reset(keep_frame: Option<u64>) {
+    LATEST.lock().unwrap_or_else(|e| e.into_inner()).reset(keep_frame);
+}
 
 pub(crate) fn latest() -> Option<Bound> {
     LATEST.lock().unwrap_or_else(|e| e.into_inner()).latest()
@@ -322,4 +330,17 @@ mod tests {
         assert!(should_format_pass_key(true, true), "a probe records every key");
         assert!(!should_format_pass_key(true, false), "logged and no probe: no key to format");
     }
+}
+
+#[test]
+fn next_reset_discards_previous_scene_but_preserves_current_bindings() {
+    let mut cache = SizeCache::default();
+    for frame in [7, 8, 9] {
+        cache.record(Bound { frame, slots: vec![1], size: [frame as u32, 720] });
+    }
+    cache.reset(Some(8));
+    assert_eq!(cache.entries.len(), 1);
+    assert_eq!(cache.latest().unwrap().frame, 8);
+    cache.reset(None);
+    assert!(cache.latest().is_none());
 }
