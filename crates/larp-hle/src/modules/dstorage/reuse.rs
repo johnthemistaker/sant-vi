@@ -104,7 +104,8 @@ pub(super) fn inflate(source: &[u8], out: &mut [u8]) -> Result<usize, super::HRE
     static ON: OnceLock<bool> = OnceLock::new();
     if !(32 * 1024..=MAX_OUTPUT).contains(&out.len())
         || source.is_empty()
-        || source.len() > MAX_OUTPUT
+        // Stored or nearly incompressible streams cost less to decode than to hash.
+        || source.len() > out.len() * 7 / 8
         || !*ON.get_or_init(|| std::env::var("LARP_NEXT_ZLIB_CACHE").as_deref() != Ok("0"))
     {
         return super::inflate(source, out);
