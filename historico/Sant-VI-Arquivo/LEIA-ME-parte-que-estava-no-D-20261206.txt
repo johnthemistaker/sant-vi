@@ -1,0 +1,44 @@
+Sant-VI-Arquivo (D:) - arquivo da Sant-VI. Atualizado em 06/12/2026, depois do lote F.
+Relatório: C:\ReC-relatorios\_work\organizacao-disco-20261205\INTEGRIDADE-20261205.md (§14 = lote F)
+Registro de cada movimentação: C:\ReC-relatorios\_work\organizacao-disco-20261205\MOVIMENTACOES.tsv
+
+Desde o lote F (06/12), o C: guarda só o que está sendo testado: a Sant-VI NG C1/C2, a CNF (larp) e o jogo. Todo o
+resto está aqui, temporariamente, porque o D: é mais rápido. O combinado com o João é mover tudo para o S: depois
+(S:\gta 6\Sant-VI-Arquivo). Até essa mudança, o que está abaixo existe SÓ neste disco. Não apague nada daqui antes de
+uma cópia conferida no S:.
+
+Os caminhos espelham a origem, C:\Users\joaop\Projetos\Sant-VI\<x>:
+  VIctory-NVIDIA\<item>.zip      1ª geração: worktrees src-*, 3.7 e 3.8 (exp-sant-vi-3-7/-3-8), local-int-*,
+                                  upstream-*, pub-fork, nvidia-sdk, terceiros, targets 3.5/3.6
+  referencias\<repo>.zip         forks consultados (Darner, ReVIctory, ICONIC, VItoriaBr, WelcomeToVice, ...)
+  referencias\Leonida-mandy-ref\ REPOSITÓRIO VIVO da 1ª geração (branches local/* e exp/*, tags local-sant-vi-*).
+                                  É a base dos worktrees de D:\sant-vi-exp, religados com git worktree repair.
+                                  Manifesto: Leonida-mandy-ref.manifesto.tsv
+  versoes\sant-vi-3*.zip         kits 3.0-3.8; versoes\lancadores-raiz-20261206.zip = os jogar-*.cmd/.ps1 antigos
+  mandy-data\mandy-data-20261206.zip   cache-2, medições, ab e saves das versões 1.0-3.8 (7,4 GiB)
+  NG\pacotes\, NG\dados\cache\   baseline 5302f7e, frente-B, C2 antiga 7b0cc8f2e (pacotes e caches)
+  NG\frentes\A..E.zip            worktrees da C1 (as branches local/ng-c1-A..E continuam no NG\repo)
+  NG\target.zip, NG\lancadores-20261206.zip
+  relatorios\_work-AAAAMMDD.zip  rodadas de 28/11 a 05/12, agrupadas por data
+  relatorios\ReC-relatorios-raiz-20261206.zip, relatorios\local-privado-20261130.zip
+  CNF-referencia\                medições da CNF de 05/12 e o cache do larp
+  forks\darner-data-*.zip, terceiros\Z-ROX Mod Menu.zip
+  git\                           bundles de 05/12 (Leonida-mandy-ref completo; pub-fork + branches da sessão)
+  preservado\, saves\20261205\   fontes não rastreados e cópias de saves de 05/12
+  _incidentes\                   NÃO usar:
+                                  - 20261205-darner-bit-trocado: zip com 1 bit errado (atribuído à RAM antiga);
+                                  - 20261206-...-ab-seed: o mesmo caso, refeito no S:;
+                                  - 20261206-101700-baseline...: zip interrompido quando o processo foi
+                                    encerrado. Foi refeito e conferido em NG\dados\cache\.
+
+Cada zip tem <zip>.manifesto.tsv ao lado, com o SHA-256 de cada arquivo. Antes de sair do C:, tudo passou pela
+conferência tripla: zip conferido, zip relido sem cache e origem relida sem cache. Os 85 zips gravados antes de o D:
+ser desconectado (~10:18 de 06/12) foram relidos sem cache depois da reconexão, sem divergência.
+
+Para trazer de volta (recria worktrees git, extrai e confere pelo manifesto):
+  python -I -X utf8 C:\Users\joaop\Projetos\Sant-VI\ferramentas\restaurar-versao-arquivada.py listar
+  python -I -X utf8 C:\Users\joaop\Projetos\Sant-VI\ferramentas\restaurar-versao-arquivada.py <nome> [--simular]
+Para extrair à mão:
+  python -I -c "import zipfile; zipfile.ZipFile(r'<zip>').extractall(r'<destino>')"
+  Depois confira pelo manifesto.
+HEAD, status e patch dos worktrees: C:\ReC-relatorios\_work\organizacao-disco-20261205\preservado\lote-f\

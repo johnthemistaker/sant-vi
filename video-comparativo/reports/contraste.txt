@@ -1,0 +1,8 @@
+3 builds, painel 1, contraste aproximado no MP4 a 5,5 s | Nome 5.26 | FPS 16.84
+3 builds, painel 2, contraste aproximado no MP4 a 5,5 s | Nome 9.11 | FPS 16.86
+3 builds, painel 3, contraste aproximado no MP4 a 5,5 s | Nome 7.08 | FPS 16.86
+4 builds, painel 1, contraste aproximado no MP4 a 5,5 s | Nome 5.26 | FPS 16.86
+4 builds, painel 2, contraste aproximado no MP4 a 5,5 s | Nome 9.11 | FPS 16.89
+4 builds, painel 3, contraste aproximado no MP4 a 5,5 s | Nome 7.07 | FPS 16.86
+4 builds, painel 4, contraste aproximado no MP4 a 5,5 s | Nome 7.72 | FPS 16.90
+Estimativa visual no interior das regiões de texto. Razão de luminância relativa dos percentis 90 e 5 após decodificação SDR.

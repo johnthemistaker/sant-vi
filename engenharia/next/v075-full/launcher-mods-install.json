@@ -1,0 +1,14 @@
+{
+  "hora": "2026-12-15T23:23:00.8473116-03:00",
+  "aberto": false,
+  "destino": "C:\\Users\\joaop\\Projetos\\Lancador\\Sant Launcher.exe",
+  "sha256": "0AFB70FAAF8B739ED0600ACEBC881981E33F51774823EDC1D3D9D5E5D5A37C92",
+  "anterior": "84BBF34F01DCA338A5FA5B0401B6497D904A62487C746C6C804080C78095A958",
+  "icone": {
+    "icoImages": 7,
+    "identicalToBackup": true,
+    "pngEmbedded": true,
+    "icoSHA256": "5778ba6dba0b9bf40cff6e885ade1abe90c7a328331739a3119c64c5c427a1cf"
+  },
+  "backup": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods"
+}

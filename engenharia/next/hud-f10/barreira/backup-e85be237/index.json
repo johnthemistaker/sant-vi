@@ -1,0 +1,8 @@
+{
+  "bin/SantVi.exe": "dc72763f0966df9dab1850e12dcf133310b94ba4c74413b0e76fe3532f82b344",
+  "suporte/build.json": "35f2866da53a6d067ee8f1af510f6c739b6c1ee3e487ebeb97b37d2afe9a9ea9",
+  "launcher/versoes.json": "bdd4b313428a545bf2bd507a080ba1ca365462dfe89b5476308454412274ddea",
+  "launcher/capacidades-builds.json": "05b245c3f10cf427620baeea3df28002263d8ee587ca4085fe5d69ca18033b4b",
+  "warm-manifest-v1.bin": "416d9f77f916f2dd3c0c15736736c8a32aeac64e8e9065c13c49ed159432b4d6",
+  "settings.ini": "c0a6a51cb57bcaf44b9e03543574f2c87f31db19e0442beb3996cf80a8479226"
+}

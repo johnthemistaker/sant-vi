@@ -1,0 +1,317 @@
+[
+  {
+    "Algorithm": "SHA256",
+    "Hash": "F75E511C834D1246D638B3226021BB71A09A98507B061AEECFFFA1091414C3E8",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\abrir-partida-isolada.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "4ACBD7670C428FB392D7DF41C30ED4DD2747BD8A6EAC35A5E822D63D327DB170",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\adicionar-fork.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "5DCC457B746B04BBE0C2A3EBB0E12C89C01FFD7F55AFB818C773CB59DE453E39",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\anr-local.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "D9C7FC8C85B57829507CB054153D1579D00E9FBE23F3C85BD5E2055590FEDEDA",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\Cargo.lock"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "961365461E37B05198422CC06AB27FF16986CB144F190E3079C2EF8977A769F6",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\Cargo.toml"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "9F95BAE12FF73A8A232779BC085B222D1391011B64FD97A6D7E88D34EB60193D",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\configuracao.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "CA2E22B6F4AEA28F78E618B9E5975E723A0A152770B98852FB7890F5795A896B",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\consulta-forks.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "62BAE29D5D97A062D0A9E50B8A5917EAF8FC9B1AEB099A7681D92317953FB076",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\detalhes-forks.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "1444061514CDD8D0B815FB667F81C6233742D1625D53569E7720331D767E6361",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\executar-procedimento.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "99DCAC5685DC8C4A5DA1C33A302A3904C594584C369407AE4782F15BCA9F051F",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\fork-compatibilidade.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "ACE0C22D7A2C25448E1B857E786BBEBD8C1A639D15F01733DA17798B82BD9770",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\galeria.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "A8DB8F9626E95D8DB3131223D1694B3C8D1354E940ED795D6A2B23259A4D03C0",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\gerenciar-lancador.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "A266FD3FA597CED91D0D8C92A5D5F972133DC284C3AEB6E65FA0F0C3206FE5BB",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\GUIA-DO-LANCADOR.md"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "9CC32478336D7E82AF153C4203962AD68631B186A4CE8C06E7B1534F2E2A71BA",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\instalar-larpcity.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "0319ABF9E4F852589A87C9F368F8E244BE7D62812270E1C5FBB277DA635F7861",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\intel-xefg.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "93003043AD01790A4F3F086099A2C7B6C3E7199EF2C5E4114438E416D5B7105F",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\jogar-fork.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "7E84131447080F769732B7CA74C04B36DAB2A9B114366B8F99052B6A7C192EEC",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\jogar-sant-vi-next.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "E6F3AA9F999521707676E7C1C36F5181FA5B9434B82269A0288F8C1A2B0627D8",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\jogar-versao.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "8322A33BDA333038052605940F0E63E6BDE8BF93D463AB6820601C367DB4192E",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\Lancador-wpf.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "8322A33BDA333038052605940F0E63E6BDE8BF93D463AB6820601C367DB4192E",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\Lancador.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "C2E1191953913D29EC2E0BF2AFCD1E3ABA4D5A7E3F26749CCAC41F2769409122",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\mods-next.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "08B18FD1169AC8C536ECB86B5B1DA11052226ED54FFFD519C630A7E807AE03C4",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\procedimento.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "D3F03425A916E8489779F6A1A3007D128DD054AF3ABB0EC225597C26B8058A9B",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\protected.json"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "0AFB70FAAF8B739ED0600ACEBC881981E33F51774823EDC1D3D9D5E5D5A37C92",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\Sant Launcher.exe"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "845C4452809CEA63B35BC33798D861D98C7865BDF2700C086CA69220B0595A22",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\save-isolado.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "26E6778D5954B38C52117953FE67FA092CC9F1E506C27AEF4C08DA550F8A15FC",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\save-next.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "C3D68A190A214ACDA5AAFC25032E0E117F406F159DE8DC4C81809C4846C3A57B",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\video-next.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "BE716489FBB3F181D6B3E1C25DEF2143C28A42BE5F878567199791EF9ABD3F35",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\main.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "9DB7235C10A6093C57682DED43FE3BF8C52EFD3D6FFD62A992E4F2B7D8B44841",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\window.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "8E5B8AA7AC850F633E0244A6BA83E16F439D9534A35E63B403F3CA41C0D8B475",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\core\\capabilities.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "3614CB08DD5C3D4D88609FBA729987DDDD90832837E5C5F269E06EF7D44E476E",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\core\\fixture.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "FF32DA6A190E4B7126B760F22AE248859B3DDD8F52EFBBB6EB158214AC704DE7",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\core\\launcher.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "73EAB0834D3E4F950284D3914F025BFEE00966274628F87916CA6B885180244B",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\core\\manifest.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "EDD0C6ED34D7626CD1EC1953BAFC263DA1542B49865DFAFB26FE18CBCAF8315C",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\core\\mod.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "DB3E259B9B9BAA54D2D35832AFE6E82248B8F0F625EF47AC577F6A88036D47CC",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\core\\model.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "A936312F0854DAFB77F2E6969307B277BC5F9DC977C6AAED643265ACCCAF0FB2",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\core\\next.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "66242C68E23C2A9452BDB208666D2AF4FE928120F4DF2CD279E6577CAE3948D2",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\core\\output.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "E760D375EA93A64DE961ECEDF5FF560E4544DF0FFFDBF278528654164FE8206B",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\core\\sessions.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "188C2FCE6788654575D7487C485FF17416B1CD99008EFA38D11A8A7F5AC54EFA",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\core\\settings_schema.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "B99623B29AE50F2495C4B05D527937ADB00152C38721CF67CE1CF47657906DF7",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\core\\tools.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "5753B3B4E6EA4898970B5B4073C3E522A740892B1B97FDA1D3C4FA0FE2A58B11",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\input\\gamepad.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "4DF0290BFF800A47A4D49CF7CDB4D9E4D2C389804EA4C2439F33A770E5854BE3",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\input\\mod.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "D7631EF05F53A4F150B210D923DBC0283C58E3A5849BEFDF0308134315FA8921",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\ui\\anim.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "F37E6C7CEF2FA9F3E6D1831AE226152B276C24FEDB1B739D2DD2502ACB385EAD",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\ui\\cache_measure.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "8CF0684D6249E6EE28B85703438A87916E3120D1F763127671E14F8ACD536756",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\ui\\components.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "07ED8A711C297820DFA780333EF13492B5241BF708E2CC5E62A88C7061C01DC6",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\ui\\help.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "D3986F418AEA3152F919FF0540D7DDEEB015AC6023E12218DB2DB353E041FE31",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\ui\\icons.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "8B3024A0000A2E6CD839A11511CE51C6DCD6AD2BE5E19CAFE29678F37A5744BE",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\ui\\maintenance.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "E7C7A56A76F8816AFF5C2D81F832D8DFA9CF712BA1C9023F37D615BCAD499FDE",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\ui\\management.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "99B9F56E32EED44171C02C7301CB859556B8D545494FB730931430D97E873B14",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\ui\\mod.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "72A341FF07904E9C70C927B1CBE876D045048E56B537CCE2976A02F7E2635912",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\ui\\portable.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "D760FFB56F04BC6891D6A904D6A4AD63F4487FDD0820B28853C71F87F54A67FF",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\ui\\theme.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "06A9FC7669B240651D16A2DFFC25EFFC7A7EDE7F3D18208E63D5F519D5A4BF51",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\ui\\screens\\cache_saves.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "E58146DD9278E06F10A6A81B48964B07E1EC67B59E7E31C6D370A9DFF1BFF296",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\ui\\screens\\mod.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "A42D1EB4455D7331C95BF6FFBD31F5445C838B8D0F3888C8BCE351572E0D15A5",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\ui\\screens\\pause_home.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "3EBB84C80AC2101D46990ED1182A79CB04C65F957AFE061A6B1E9886BB2FBFFB",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\ui\\screens\\profiles.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "158E53BF85EE53069CCC3B09AE7017AB4D0AF56B7C3919E9A60200CE5E94998B",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\ui\\screens\\progress.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "D2C7F735D9BEA69EFBCBFC24E07062CC7B8C07E1F66A0FBC1225FD43F4F4802F",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\ui\\screens\\sessions.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "2309610F02469BDFB6DB79B6774047C64B8E558C0CD950902A0B978C55508F43",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\ui\\screens\\settings.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "E4E05EAF74C0564428D31EF4DE8F07FE83BA223112C75D6C80416DFC7780C9E0",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\src\\ui\\screens\\versions.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "096E85662DD426253C352DA890741E4AB8A27B619DEA901558C69502459FFE42",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\tests\\mods-next.tests.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "EE8FAC126CCBB8F2BE355AB52FE4D13AB219A74C8072CB282F23DE6BD07BFA89",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\tests\\save-next.tests.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "2BBAE5166EDC694057F12D47AED3BCAE1E36EE0AC04F5E05E6125FAF0413774C",
+    "Path": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-sant-launcher-pre-mods-tab\\tests\\video-next.tests.ps1"
+  }
+]

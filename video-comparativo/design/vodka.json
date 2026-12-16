@@ -1,0 +1,15 @@
+{
+  "id": "vodka",
+  "name": "Vodka",
+  "exe": "vodka.exe",
+  "run": "r01",
+  "architecture": "confirmar",
+  "color": "#10B981",
+  "low_color": "#065F46",
+  "version": "0.7.0+",
+  "commit": "pendente",
+  "tag": "Perfil a confirmar",
+  "pool": "Pool a confirmar",
+  "detail": "Texturas a confirmar",
+  "note": "perfil a confirmar"
+}

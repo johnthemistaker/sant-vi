@@ -1,0 +1,61 @@
+diff --git a/apps/clancy/src/run.rs b/apps/clancy/src/run.rs
+index aac53b70..157f9071 100644
+--- a/apps/clancy/src/run.rs
++++ b/apps/clancy/src/run.rs
+@@ -518,6 +518,16 @@ fn apply_denoiser_patches(hash: &str, base: usize) {
+     if mode == 0 {
+         return;
+     }
++    // The game's denoisers are only to be turned off for DLSS Ray Reconstruction, which needs an
++    // NVIDIA RTX card; on any other card nothing takes their place, and the ray-traced lighting,
++    // shadows and reflections flicker as raw noise (indoors most, where they are most of the light).
++    if let Some(vendor) = clancy_gpu::amdgen::first_card_vendor()
++        && vendor != 0x10de
++    {
++        println!("dlss           title RT denoisers: kept on (turning them off is for DLSS Ray Reconstruction, NVIDIA cards)");
++        tracing::warn!(mode, vendor = format_args!("{vendor:#x}"), "dlss: title_denoisers asks the game's RT denoisers off, but this card is not NVIDIA's (no DLSS Ray Reconstruction takes their place); they are kept on");
++        return;
++    }
+     let Some(build) = clancy_game::identify(hash) else {
+         tracing::warn!(mode, "dlss: title_denoisers requested, but this build has no denoiser patches");
+         return;
+diff --git a/crates/clancy-gpu/src/amdgen.rs b/crates/clancy-gpu/src/amdgen.rs
+index 4e1488bc..d6a09c38 100644
+--- a/crates/clancy-gpu/src/amdgen.rs
++++ b/crates/clancy-gpu/src/amdgen.rs
+@@ -79,10 +79,21 @@ pub(crate) fn driver_version(umd: i64) -> String {
+ /// software, as `crate::host` enumerates them) is an RX 9000 card (RDNA 4), read from DXGI alone,
+ /// before the host's device is made: the title's recording threads are set before that.
+ pub fn first_card_is_rdna4() -> bool {
++    first_card().is_some_and(|(vendor, device)| vendor == 0x1002 && generation(device) == Some(AmdGen::Rdna4))
++}
++
++/// The PCI vendor id of the card the host will pick (as [`first_card_is_rdna4`] finds it), read
++/// before the host's device is made; `None` if DXGI lists none.
++pub fn first_card_vendor() -> Option<u32> {
++    first_card().map(|(vendor, _)| vendor)
++}
++
++/// The vendor and device ids of the first high-performance adapter that is not software.
++fn first_card() -> Option<(u32, u32)> {
+     use windows::Win32::Graphics::Dxgi::{CreateDXGIFactory2, DXGI_ADAPTER_FLAG_SOFTWARE, DXGI_CREATE_FACTORY_FLAGS, DXGI_GPU_PREFERENCE_HIGH_PERFORMANCE, IDXGIAdapter1, IDXGIFactory6};
+     // SAFETY: plain DXGI enumeration; nothing is kept.
+     unsafe {
+-        let Ok(factory) = CreateDXGIFactory2::<IDXGIFactory6>(DXGI_CREATE_FACTORY_FLAGS(0)) else { return false };
++        let factory = CreateDXGIFactory2::<IDXGIFactory6>(DXGI_CREATE_FACTORY_FLAGS(0)).ok()?;
+         let mut n = 0;
+         while let Ok(adapter) = factory.EnumAdapterByGpuPreference::<IDXGIAdapter1>(n, DXGI_GPU_PREFERENCE_HIGH_PERFORMANCE) {
+             n += 1;
+@@ -90,10 +101,10 @@ pub fn first_card_is_rdna4() -> bool {
+             if d.Flags & (DXGI_ADAPTER_FLAG_SOFTWARE.0 as u32) != 0 {
+                 continue;
+             }
+-            return d.VendorId == 0x1002 && generation(d.DeviceId) == Some(AmdGen::Rdna4);
++            return Some((d.VendorId, d.DeviceId));
+         }
+     }
+-    false
++    None
+ }
+ 
+ #[cfg(test)]

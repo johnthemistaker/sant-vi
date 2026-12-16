@@ -1,0 +1,159 @@
+# Guia do Sant Launcher
+
+Abra **Sant Launcher** pelo atalho da Área de Trabalho ou execute `C:\Users\joaop\Projetos\Lancador\Sant Launcher.exe`. Use `LANCADOR.cmd` como reserva.
+
+Feche o Sant Launcher antes de atualizar o executável. O script de build publica o novo `Sant Launcher.exe` depois de conferir o SHA-256.
+
+## Onde eu mudo isso?
+
+| Quero mudar | Onde fica |
+| --- | --- |
+| Console Series X ou S | Configurações / Tela / Perfil de console |
+| Resolução e DLSS Qualidade | Configurações / Tela / Resolução e Configurações / Upscaling / Upscaler e Modo do upscaler. Também no F10 quando a versão oferecer a opção. |
+| ANR, Streamline ou cadência uniforme | Configurações / Quadros / Gerador de quadros. ANR usa a variante local do Clancy ou a build FG nativo. A entrada FG Streamline usa DLSS-G. |
+| FG ligado, desligado ou 2× e 3× | Configurações / Quadros / Geração de quadros. Também no F10. |
+| Usar Clancy ou Vodka | Versões / Forks de terceiros |
+| Conferir a resolução de partida do Vodka | Configurações / Tela / Resolução. Abra F1 para ver o valor salvo que vai ao boot. |
+| Salvar ajustes para repetir depois | Perfis / Guardar perfil atual |
+| Ver logs, conferir sem abrir ou localizar binários | Avançado / Diagnóstico. Você normalmente não precisa disto. |
+| Trocar ícones do rodapé, reduzir animações ou ver o controle | Configurações / Controles |
+| Atualizar um fork | Versões / selecione o fork / Atualizar para a nova versão. O aviso do Início abre a entrada. |
+| Ver espaço, tempo de jogo ou consultar atualizações | Versões / Armazenamento |
+| Alterar o orçamento de streaming | Avançado / Diagnóstico / Ajustes técnicos / Pool de streaming |
+
+Na interface, use **F1** no teclado, **Options** no controle ou **Ajuda** com o mouse. A ajuda abre na opção em foco quando houver uma. Passe o mouse sobre ações para ler a mesma explicação.
+
+## Opções do lançador
+
+| Opção | Preciso disso? | O que muda? | O que esperar? | Qual o peso? |
+| --- | --- | --- | --- | --- |
+| Jogar | Sim, para abrir o jogo. | Inicia a versão e o perfil indicados no início. | Abre o jogo e acompanha a sessão até fechar. | Impacto no FPS: depende da versão e dos ajustes. O jogo pode gravar saves normalmente. |
+| Início | Sim, é o atalho para jogar. | Mostra a versão ativa, o console, a imagem, a geração de quadros e o cache. | A tela também compara a próxima partida com a última registrada. | Impacto no jogo: nenhum. Não inicia nada ao entrar. |
+| Configurações | Às vezes, quando quiser mudar uma opção. | Abre ajustes de imagem, geração de quadros, console e controle. | As edições ficam pendentes até Salvar. | Impacto: depende da opção. O efeito e a necessidade de reabrir aparecem no ajuste. |
+| Versões | Às vezes, para testar outro runtime ou voltar ao Ciclo 1. | Mostra qual executável será usado. Series S e X ficam no perfil. | Há grupos para versões nossas e oficiais, forks de terceiros e testes. | Entrar na lista não abre o jogo. A versão escolhida pode mudar estabilidade, imagem e FPS. |
+| Usar versão | Às vezes, quando quiser trocar o runtime. | Seleciona o executável e as configurações daquela entrada. | A seleção aparece no Início. O cache pode pedir aquecimento. | Impacto variável. Feche e reabra o jogo para trocar de versão. |
+| Jogar mesmo assim | Às vezes, para iniciar o fork com cache ainda sem aquecimento registrado. | Abre o jogo e deixa a preparação para a partida. | No Vodka, a primeira entrada pode levar cerca de 30 min, a depender do cache e da máquina. | Pode usar bastante CPU, GPU e disco durante a compilação. |
+| Armazenamento | Às vezes, para conferir espaço ou uso por versão. | Mostra bytes dos arquivos do executável, cache, dados e logs. Caminhos compartilhados podem aparecer em mais de uma versão. | O tempo registrado soma sessões reais com horário no log, incluindo carregamento e menus. | Consultar só lê arquivos. Saves, INI, manifesto mestre e a versão em uso ficam protegidos. |
+| Atualizar inventário | Às vezes, após jogar ou alterar arquivos. | Recalcula espaço e tempo a partir do disco. | A leitura pode levar alguns segundos. | Usa disco por pouco tempo e não altera o jogo. |
+| Consultar atualizações | Às vezes, para saber se saiu uma release estável de um fork. | Consulta anonimamente as tags dos forks na abertura, com intervalo mínimo de seis horas. | Os selos aparecem em Versões. Armazenamento mostra o próximo horário e o F1 traz detalhes se a rede falhar. | Usa rede. A consulta não altera a instalação. |
+| Compatibilidade do cache | Sim, antes de confirmar uma atualização. | Compara tradutor, replacements, blobs, manifesto ou históricos e as notas da release. | A confirmação informa se o cache aquecido vale para a nova tag e o F1 mostra o motivo. Se as opções mudaram, a migração fica bloqueada até revisão. | Consultar usa rede. O reaquecimento só é indicado para cache incompatível ou sem evidência de compatibilidade. |
+| Outras versões | Use para voltar a uma tag ou escolher uma versão intermediária. | Abre as tags do fork escolhido, inclusive as anteriores e de teste. | Escolha uma tag e veja o resumo. As versões instaladas aparecem identificadas. | A lista usa a consulta local de seis em seis horas. Os detalhes usam rede na primeira leitura. |
+| Resumo da versão | Leia antes de decidir se vale trocar. | Mostra em português as notas do autor, o changelog, a leitura do diff e o efeito no cache. | As quatro respostas e o resumo da tag selecionada também aparecem no F1. | Consultar tem impacto mínimo. As evidências variam conforme as notas e o código disponíveis. |
+| Instalar versão | Use quando escolher uma tag para testar. | Cria uma instância nova após Confirmar. A versão anterior continua no catálogo. | A confirmação explica a cópia dos dados e se o cache pode ser reaproveitado. Se o cache compatível for movido, a versão anterior volta a aquecê-lo se necessário. | O ZIP oficial precisa de pelo menos 2 GiB livres. Um build de fork precisa de pelo menos 6 GiB na unidade de trabalho e 2 GiB na instalação. |
+| LarpCity oficial | Use para testar a stable oficial ou uma pré-release marcada. | Lista releases de larpcity/larp com instalação pelo ZIP oficial Windows NVIDIA verificado por SHA-256. | Escolha uma tag, veja o resumo e confirme se quiser instalar. O jogo é lido no caminho atual. A instância tem dados e cache próprios. | Usa rede e disco na confirmação. A preparação inicial usa o cache privado. |
+| Espaço livre | Consulte se a instalação ou o aquecimento estiver bloqueado. | Mostra se a unidade tem espaço antes da operação. | Libere espaço até a ação estar disponível. Aquecer pede pelo menos 3 GiB. | É uma margem inicial. O tamanho final do cache varia com a versão e os ajustes. |
+| Abrir pasta de logs da última sessão | Use para investigar a sessão mais recente exibida em Sessões. | Abre a pasta da última partida indexada no Explorador. | Você encontra os logs na pasta. O atalho fica na tela Sessões e logs. | Só abre o Explorador. |
+| Atualizar fork | Só quando quiser testar uma nova tag. | Compila e verifica em outra pasta, migra os dados do fork com hashes e registra o resultado. | A versão antiga continua disponível. Pode ser preciso aquecer a nova. | Usa CPU, disco e rede durante o build. A operação precisa da fila livre. |
+| Limpar cache próprio | Às vezes, para recuperar espaço de uma versão fora de uso. | Remove o cache regenerável exclusivo daquela versão após confirmar o tamanho. | O cache é reconstruído no próximo aquecimento ou durante a partida. | Libera os bytes indicados. A preparação seguinte pode demorar. |
+| Limpar arquivos de build | Às vezes, para liberar espaço da compilação isolada. | Apaga o diretório de build registrado, depois de verificar o executável instalado. | A instalação continua disponível. A próxima compilação recria os arquivos. | Libera até o tamanho indicado. O próximo build pode demorar mais. |
+| Limpar logs técnicos | Às vezes, para remover relatórios antigos de verificações e backups. | Apaga os logs técnicos substituíveis da versão selecionada. | Os logs de partidas e os registros de aquecimento ficam disponíveis. | Libera o tamanho indicado e não altera o jogo. |
+| Remover versão | Em Versões, clique na linha desejada ou destaque-a com as setas. Clique em Remover versão ou pressione Del. | A confirmação identifica a versão, a substituta verificada e os binários a apagar. Confirme com Enter ou cancele com Esc. | Dados, saves, configurações, cache, manifestos e logs ficam no disco. | Se a versão estiver ativa, destaque outra e escolha Usar versão antes de voltar à que deseja remover. A remoção pode ser feita com a fila pausada. |
+| Resolução dos forks | Sim, para ajustar o tamanho da imagem da próxima partida. | O lançador passa o valor salvo do Vodka pelo ambiente no boot. O Clancy lê o INI do fork. | Salve, feche o jogo e reabra. O padrão do Vodka no lançador é 1920×1080. | Resoluções maiores exigem mais GPU e VRAM. O cache de shaders traduzidos pelo preparo offline do Vodka pode ser reaproveitado em 1080p. |
+| Fork de terceiros | Às vezes, para testar uma versão externa, como Clancy ou Vodka. | Usa executável e cache próprios e a pasta de saves comum a todas as versões. | A primeira partida pode ser demorada. A release descreve as mudanças do autor. | Impacto variável de desempenho e estabilidade. Reabra o jogo. O progresso salvo fica disponível na próxima versão aberta. O Sant Launcher sincroniza a galeria do celular ao abrir e encerrar partidas, incluindo as exclusões. |
+| Abrir release do fork | Não. Serve para consultar a origem. | Abre a página da release no navegador. | Você pode conferir as notas e a procedência do fork. | Impacto no jogo: nenhum. Não instala nada. |
+| Aquecer cache | Use quando a entrada pedir. Nos forks pode ser opcional. | Cada instalação usa a mesma pasta de shaders e pipelines para seus geradores de quadros. O runtime confirma a identidade do manifesto. No FG nativo, ANR e cadência uniforme usam o mesmo manifesto sob a mesma configuração. | A duração depende da versão e do cache. No Vodka, a preparação registrada levou cerca de 25 minutos. | Pode usar bastante CPU, GPU e disco nessa etapa. Aguarde acabar. Depois, use Jogar. |
+| Recarregar | Não. Use se mudou algo fora do lançador ou quer consultar dados recentes. | Relê o catálogo, o cache e as sessões do disco. | A lista é atualizada. Nenhum jogo abre. | Impacto no jogo: nenhum. Não altera arquivos de configuração. |
+| Conferir sem abrir | Não. É diagnóstico, também chamado modo seco. | Confere o executável e mostra o comando, os arquivos e o cache previstos. | Mostra um relatório curto. O jogo não abre. | Impacto no jogo: nenhum. Não altera saves, INI ou cache do jogo. |
+| Binários em disco | Não. É diagnóstico. | Mostra os executáveis encontrados na instalação principal e quais estão no catálogo. | Selecionar uma linha exibe o caminho. Não executa nem remove nada. | Impacto no jogo: nenhum. Não precisa reabrir. |
+| Avançado / Diagnóstico | Não. Você normalmente não precisa disto. | Reúne conferências, logs, pastas de manutenção e ajustes técnicos. | A área só aparece quando você a abre. | Impacto ao entrar: nenhum. Cada ferramenta explica seu próprio efeito. |
+| Perfis | Às vezes, para guardar ou repetir combinações de ajustes. | Lista os conjuntos de opções salvos. A versão e o console fazem parte do perfil de lançamento. | Abra um perfil para consultar os valores antes de aplicar. | Impacto ao consultar: nenhum. Aplicar pode mudar imagem, FPS e console. |
+| Nome do perfil | Às vezes, ao guardar um perfil. | Dá um nome ao conjunto de ajustes. | O nome aparece na lista de perfis. | Impacto no jogo: nenhum. Não precisa reabrir. |
+| Guardar perfil | Às vezes, para repetir a configuração atual depois. | Registra uma combinação de opções e a entrada escolhida. | O perfil aparece na lista. Guardar sozinho não aplica alterações ao jogo. | Impacto no jogo: nenhum. Não precisa reabrir. |
+| Aplicar com backup | Às vezes, para usar um perfil salvo. | Seleciona a entrada do perfil e grava os ajustes após guardar uma cópia. | A aba mostra o perfil aplicado. Leia o aviso se a versão estiver ausente. | Impacto variável. Reabra para aplicar versão, console e ajustes de início. |
+| Remover perfil | Às vezes, quando não quiser mais o preset. | Retira o preset da lista e guarda uma cópia do arquivo de perfis. | O perfil some da lista. | Impacto no jogo: nenhum. Não apaga saves nem muda a configuração ativa. |
+| Perfil de console | Às vezes, quando quiser escolher Series X ou Series S. | Muda o console que o jogo enxerga e pode alterar as metas de imagem e memória. | A escolha vale na próxima abertura do jogo usando a versão selecionada. | Impacto de FPS e qualidade pode ser grande. Reabra. |
+| Intel XeSS | Use para conferir se a build tem o upscaler Intel. | A lista marca XeSS-SR indisponível nas fontes sem esse backend. | Em Configurações → Upscaling → Upscaler, a linha explica o que falta. | O SDK só serve quando o runtime implementa a integração. |
+| Intel XeFG | Às vezes, nas builds Clancy que aceitam geração Intel. | Em Configurações → Gerador de quadros, escolha Intel XeFG. Em Geração de quadros, ajuste 2×, 3× ou 4×. A Clancy usa DLLs Intel verificadas em uma pasta compartilhada. | Escolha antes de abrir o jogo. Para trocar, feche a partida e volte ao Sant Launcher. O mesmo painel oferece o SDK se ele estiver ausente. | O ZIP do SDK tem cerca de 73 MB. |
+| Capacidades da build | Use para saber o que a tag aceita. | Mostra os upscalers, geradores e modos encontrados na fonte do commit. | Em Versões, abra os detalhes da instalada ou o resumo da tag listada. | Consultar tem impacto mínimo. |
+| Perfil do João | Use para levar ajustes compatíveis a outras versões. | Escolha o gerador e o upscaler preferidos no rodapé de Configurações. Salvar ajustes compatíveis também atualiza o perfil geral. | Ao guardar, nenhuma instância é editada. A próxima partida mostra como o perfil é traduzido. | O perfil usa um pequeno JSON local. |
+| Prévia da próxima partida | Leia para conferir o que a build vai usar. | Mostra as preferências aplicáveis, as indisponíveis, as desconhecidas e as substituídas pelo boot. | Confirmar aplica ao INI isolado da versão. O Ciclo 1 mantém a própria configuração. | O impacto depende dos ajustes. |
+| Importar ajustes da partida | Use se quiser levar a outras versões uma mudança persistida pelo menu ou F10. | Propõe ao fechar a partida as mudanças compatíveis gravadas no INI. | Escolha guardar no perfil ou manter só na build da partida. | A importação só grava o perfil. |
+| Gerador de quadros | Às vezes, para escolher de onde vêm os quadros adicionais. | Seleciona DLSS-G, ANR ou Intel XeFG entre os disponíveis para a versão atual. | Configure o multiplicador em Geração de quadros. Se trocar de versão, feche e reabra. | Impacto variável na fluidez, latência e artefatos. Não aumenta os FPS renderizados pelo jogo. |
+| Ver todos os geradores | Às vezes, para comparar as opções de geração de quadros. | Expande a lista de geradores disponíveis para a versão atual. | Escolher uma opção guarda a preferência no perfil geral. | Impacto ao expandir: nenhum. Se trocar de versão, feche e reabra o jogo. |
+| DLSS-G nativo | Às vezes, para usar a geração de quadros NVIDIA da versão padrão. | Seleciona o gerador DLSS-G integrado à versão atual. | Ajuste o multiplicador em Geração de quadros. Se a versão mudar, reabra. | Pode melhorar a fluidez exibida, com custo de GPU, latência e artefatos. |
+| DLSS-G · cadência uniforme | Às vezes, para testar a cadência de exibição. | Usa NGX e espaça os quadros na build FG nativo. | Reabra o jogo. Aproveita o manifesto compatível já aquecido no modo ANR. | O efeito na regularidade e na latência depende da cena. |
+| ANR da Apex | Às vezes, para experimentar esse gerador. | Usa a biblioteca Apex na build FG nativo ou na variante local do Clancy com hashes conferidos. | Reabra o jogo. Aproveita o manifesto compatível já aquecido em cadência uniforme. | O multiplicador continua em Geração de quadros. |
+| DLSS-G via Streamline | Às vezes, para testar outra forma de apresentar os quadros. | Seleciona a versão que usa a integração NVIDIA Streamline. | Reabra o jogo. Se o cache pedir, aqueça primeiro. | Pode mudar fluidez, uso de GPU e latência. |
+| DLSS-G do Vodka | Às vezes, para gerar quadros ao jogar pelo Vodka. | Usa o Streamline instalado no próprio Vodka. | Ajuste o multiplicador em Geração de quadros. | Pode mudar fluidez e latência; a escolha do fork vale na próxima abertura. |
+| AMD FSR | Às vezes, para gerar quadros com o FidelityFX. | Usa o gerador AMD FSR. Ao sair de uma variante de FG do Sant-VI, volta ao Ciclo 1. | Precisa dos arquivos FidelityFX. Reabra se a versão mudar. | Pode custar GPU e afetar fluidez, latência e artefatos. |
+| MVFG | Às vezes, para experimentar o gerador da camada. | Usa a geração de quadros do runtime onde ela estiver disponível. | Reabra se a escolha voltar de uma versão de teste para o Ciclo 1. | Pode mudar fluidez, latência e qualidade. Não aumenta os quadros renderizados. |
+| DittoSR | Às vezes, para experimentar o pacote DittoSR. | Usa o gerador DittoSR onde o runtime e os arquivos o suportam. | A escolha fica desativada quando o pacote está ausente. Reabra se a versão mudar. | Impacto variável. Pode aumentar uso de GPU e introduzir artefatos. |
+| Tela, Controles, HUD e estatísticas | Saída, calibração, câmera e interface. | Escolha uma aba e depois o ajuste. | O painel lateral indica de onde vem o valor. | Ajustes do lançador e do jogo têm descrições próprias. |
+| Memória, Upscaling e Quadros | Pool, reconstrução, geração de quadros e latência. | Use as setas da linha ou o direcional. | O gerador e o multiplicador continuam associados ao Perfil do João. | As escolhas oferecidas dependem da versão e dos arquivos instalados. |
+| Qualidade, Sombras, Texturas, Água e volumétricos | Opções de renderização e ajustes experimentais. | Busque por rótulo ou chave do INI. | A descrição marca efeito desconhecido e campos somente para consulta. | As opções experimentais requerem medição em jogo. |
+| Sessões e logs | Não. É diagnóstico de partidas e testes. | Mostra o que o runtime registrou, incluindo ajustes, FPS, carregamento e falhas. | Você pode alternar entre partidas individuais e pastas de sessão. | Impacto no jogo: nenhum. Não precisa reabrir. |
+| Partidas individuais | Não. É diagnóstico de uma inicialização. | Mostra leitura de cada vez em que o runtime iniciou. | Selecione para ler as fases e os ajustes registrados. | Impacto no jogo: nenhum. Não precisa reabrir. |
+| Pastas de sessão | Não. É diagnóstico de rodadas e arquivos. | Agrupa as inicializações que compartilham uma pasta de logs. | Você vê o caminho e o resultado da rodada. | Impacto no jogo: nenhum. Não precisa reabrir. |
+| Abrir pasta de logs | Não. É diagnóstico. | Abre a pasta selecionada no Explorador de Arquivos. | Nenhum arquivo é editado pelo lançador. | Impacto no jogo: nenhum. Não precisa reabrir. |
+| Saves e Cache | Às vezes, para fazer uma cópia dos saves ou consultar o cache. | Mostra atalhos para backups e diagnóstico do cache. | Entrar na tela não apaga nem aquece nada. | Impacto ao entrar: nenhum. Cada ação mostra o seu efeito. |
+| Cache e manifesto | Não. É diagnóstico e manutenção. | Mostra se a versão tem a preparação de cache esperada. | Pode indicar Aquecer, abrir o local dos arquivos ou conferir sem abrir. | Consultar não muda a partida. Aquecer é uma ação separada. |
+| Fazer backup | Às vezes, antes de um teste ou se quiser uma cópia extra dos saves. | Copia os arquivos de progresso para uma pasta separada. | Aguarde a confirmação. O jogo não abre. | Usa um pouco de espaço e disco. Não substitui o save em uso. |
+| Abrir pasta de saves | Não. Use para localizar o progresso ou as cópias. | Abre uma pasta no Explorador de Arquivos. | A abertura da pasta não copia nem restaura nada. | Impacto ao abrir: nenhum. Alterar arquivos manualmente pode afetar os saves. |
+| Abrir pasta de cache | Não. É diagnóstico. | Abre a pasta dos arquivos preparados pelo runtime. | A pasta abre para consulta. | Impacto ao abrir: nenhum. Apagar arquivos manualmente obriga o runtime a preparar de novo. |
+| Abrir armazém de manifestos | Não. É diagnóstico. | Abre as listas que identificam o cache preparado para cada configuração. | Você verá arquivos técnicos. A ação não os modifica. | Impacto ao abrir: nenhum. Alterar listas pode invalidar o aquecimento. |
+| Fila e sistema | Não. Serve para entender por que uma operação ficou bloqueada. | Mostra pausa, trava de trabalho, processos e espaço livre. | O estado pode mudar quando outro teste ou partida acaba. | Consultar não libera a fila nem encerra processos. Impacto no jogo: nenhum. |
+| Abrir pasta da fila | Não. É diagnóstico. | Abre a pasta de avisos e travas das tarefas. | A ação não pausa nem libera a fila. | Impacto ao abrir: nenhum. Não edite os arquivos da fila se uma tarefa estiver ativa. |
+| Ajustes técnicos | Não para o uso diário. | Abre orçamento de streaming, limites do runtime e variáveis de diagnóstico. | Mude um item apenas quando estiver comparando um ajuste específico. | Impacto variável. Ajustes podem invalidar cache ou impedir a partida. |
+| Pool de streaming | Às vezes, para testar limites de memória durante o carregamento do mundo. | Limita a memória que o jogo pode usar para texturas e geometria que chegam durante a partida. | Um limite menor pode reduzir detalhes visíveis e picos de memória. | Pode ter impacto grande na qualidade e na fluidez. Reabra após mudar. |
+| Limite de FPS do runtime | Às vezes, para limitar o ritmo de quadros renderizados. | Pede ao runtime um teto de quadros do jogo. | O jogo pode ficar abaixo do teto. Quadros gerados são contados à parte. | Pode reduzir uso de GPU e mudar fluidez e latência. Reabra. |
+| Ler pool do options.ini oficial | Não. É um ajuste para reproduzir configurações históricas. | Usa o orçamento do arquivo oficial quando a entrada aceita esse modo. | O valor efetivo aparece após recarregar. | Mesmo impacto do pool personalizado. Reabra para mudar. |
+| Ler limite de FPS do options.ini oficial | Não. É um ajuste para reproduzir configurações históricas. | Usa o limite de FPS declarado no arquivo oficial. | O limite efetivo depende da versão. | Mesmo impacto do limite manual. Reabra para mudar. |
+| Restaurar ambiente do Ciclo 1 | Não. Use para voltar ao procedimento padrão do Ciclo 1. | Recoloca as variáveis conhecidas do Ciclo 1 no rascunho. | Revise as alterações e use Salvar. | Pode mudar desempenho, qualidade e identidade do cache. Pode pedir aquecimento e reinício. |
+| Pasta de cache personalizada | Não. Serve a testes isolados. | Escolhe onde o runtime grava arquivos que pode regenerar. | Um caminho novo começa vazio. A identidade do cache pode mudar. | Pode ocupar muito disco e alongar a primeira abertura. Reabra. Não aponte para a pasta de saves. |
+| Variáveis do runtime | Não. É um ajuste de diagnóstico. | Permite configurar opções que o runtime lê na abertura. | Revise o texto e salve. Algumas chaves são reservadas pelo lançador. | Impacto pode ser grande ou invalidar o cache. Reabra. Use os valores do teste que você quer repetir. |
+| Salvar alterações | Às vezes, depois de editar uma opção. | Grava os ajustes e guarda a versão anterior dos arquivos alterados. | O lançador mostra se precisa reabrir ou aquecer. | Depende das alterações. Salvar não abre o jogo. |
+| Restaurar padrão | Às vezes, para recuperar o valor padrão da opção selecionada. | Muda somente a opção em foco no rascunho. | Confira o valor e use Salvar para gravar. | Depende da opção. O lançador indica quando é preciso reabrir. |
+| Ícones do rodapé | Às vezes, se quiser ver os botões do seu aparelho. | Troca os símbolos do rodapé por teclado ou controle. | A mudança aparece no lançador imediatamente. | Impacto no jogo: nenhum. Não muda os comandos do jogo. |
+| Reduzir animações | Às vezes, se preferir transições mais discretas. | Reduz movimento na interface do lançador. | A mudança é imediata. | Impacto no jogo: nenhum. Não precisa reabrir. |
+| Controle | Às vezes, quando quiser conferir os comandos do lançador. | Mostra um diagrama de navegação e as opções de aparência do rodapé. | Use o controle para navegar sem mudar o mapeamento do jogo. | Impacto no jogo: nenhum. Não precisa reabrir. |
+| Buscar opção | Às vezes, para encontrar um ajuste na lista. | Filtra os itens pelo nome. | Apague a busca para voltar a ver a lista inteira. | Impacto no jogo: nenhum. Não precisa reabrir. |
+| Selecionar ou executar | Sim, para usar o item em foco. | Abre uma tela, aplica uma escolha ou aciona o comando indicado. | Leia a descrição da opção em foco antes de confirmar. | O impacto é o da ação escolhida. Selecionar uma lista não abre o jogo. |
+| Voltar ou fechar | Às vezes, para sair de uma tela ou encerrar o lançador. | Volta ao menu anterior ou fecha a janela quando estiver no Início. | Se houver uma operação ativa, aguarde a conclusão. | Impacto no jogo: nenhum. Não encerra o runtime à força. |
+| Progresso | Não. Serve para acompanhar uma operação. | Mostra as etapas e o comando usados pelo lançador. | Aguarde a conclusão antes de sair. O modo seco só mostra um plano. | Consultar a tela não tem impacto. O trabalho em curso pode usar disco, CPU ou GPU. |
+| Ajuda | Às vezes, para entender a opção em foco. | Abre este guia dentro do lançador. | F1, Options ou um clique em Ajuda. Use as setas para ler outros itens. | Impacto no jogo: nenhum. Não modifica nenhum arquivo. |
+| Consultar perfil salvo | Às vezes, para conferir uma combinação de ajustes. | Seleciona o perfil para exibir os valores guardados. | Use Aplicar com backup para carregá-lo. | Impacto ao consultar: nenhum. |
+| Mais ajustes deste perfil | Às vezes, para conferir pool, Reflex ou limite de FPS. | Expande o resumo do perfil. | Você vê os valores guardados. | Impacto ao consultar: nenhum. |
+| Trocar aba | Às vezes, para encontrar outro grupo de opções. | Muda a aba da tela atual. | A nova lista aparece. | Impacto no jogo: nenhum. |
+| Detalhes técnicos da versão | Não. Use para conferir a origem do executável. | Mostra commit, caminho e estado do hash. | Os dados aparecem na própria tela. | Impacto ao consultar: nenhum. |
+| Pastas do fork | Não para jogar. Use para localizar os dados do fork. | Exibe os caminhos de cache, dados e backups da versão externa. | Você vê quais pastas pertencem ao fork ativo. | Impacto ao consultar: nenhum. |
+| Detalhes de cache e fila | Não. É diagnóstico. | Expande os dados técnicos da aba atual. | Você pode conferir o cache, os backups ou os bloqueios da fila. | Impacto ao consultar: nenhum. |
+| Gráfico da sessão | Não. Serve para investigar variações registradas. | Mostra amostras da sessão selecionada. | O gráfico aparece quando o log tem amostras. | Impacto no jogo: nenhum. |
+| Configuração e medições | Não. Serve para conferir uma sessão. | Abre a configuração efetiva e as medições do log. | Carregamento, jogo estável e mudanças do F10 aparecem em grupos próprios quando registrados. | Impacto no jogo: nenhum. |
+| Etapas dos forks | Às vezes, para entender as etapas da partida. | Os geradores usam o cache da instalação do fork. No LarpCity e no Clancy, o Sant Launcher arquiva o manifesto da variante e restaura o anterior ao encerrar. | O runtime valida o manifesto e decide o que pode reaproveitar. Para copiar os dados do fork, use Avançado / Diagnóstico / Saves e Cache. | Consultar as etapas não afeta o jogo. Aquecer pode usar CPU, GPU e disco. |
+| Comando e saída técnica | Não no uso diário. Serve para investigar um resultado. | Mostra o comando e a saída do script. | Durante o trabalho, a saída é atualizada. | Impacto ao consultar: nenhum. |
+| Diagrama dos botões | Às vezes, para identificar os botões do controle. | Expande o desenho do controle do lançador. | Os botões respondem ao controle conectado. | Impacto no jogo: nenhum. |
+| Fechar aviso de resolução | Às vezes, para continuar no lançador depois de salvar a resolução. | Fecha a orientação de reinício. | Você volta à tela anterior com a resolução já salva. | Impacto imediato no jogo: nenhum. A resolução nova vale na próxima abertura. |
+
+## Configurações do jogo
+
+Os nomes técnicos são mantidos quando aparecem no F10, como Upscaler, Modo do upscaler, Geração de quadros e NVIDIA Reflex. O painel de Configurações descreve o efeito de cada item e informa quando não há uma estimativa segura de impacto. Como orientação, resolução maior e modos de ampliação mais próximos do nativo tendem a aumentar a nitidez e custar mais GPU. Geração de quadros pode suavizar a apresentação, com custo de GPU, latência e possíveis artefatos. Ganhos variam por versão, placa e cena.
+
+
+## Próximas funções
+
+| Prioridade | Função | Valor para o João | Esforço |
+| --- | --- | --- | --- |
+| 1 | Aviso de espaço antes de instalar ou aquecer | Evita começar um trabalho demorado com a unidade cheia | Baixo · incluído |
+| 2 | Abrir pasta de logs da última sessão | Encontra o registro da última partida indexada com um clique | Baixo · incluído |
+| 3 | Nota pessoal por versão | Guarda observações de uso junto à tag que as motivou | Baixo a médio · inclui persistência e interface de edição |
+| 4 | Aviso de saída de áudio | Pode evitar quedas se o dispositivo padrão sumiu | Médio · detectar o endpoint e testar com fone, HDMI e Bluetooth |
+| 5 | Comparar FPS e travadas | Ajuda a escolher a versão com sessões e ajustes equivalentes | Médio · ligar as métricas ao executável e à configuração de cada sessão |
+| 6 | Restaurar saves em um clique | Facilita voltar após testar um fork | Alto · restaurar com jogo fechado, backup prévio, confirmação e verificação depois da cópia |
+
+O botão de backup já fica em Saves e Cache. Para a rota oficial, use Versões → LarpCity oficial → Ver releases → Ver resumo. Os forks usam Versões → nome do fork → Outras versões. Use F1 sobre o resumo para rever as evidências.
+
+
+## XeSS nos nossos builds
+
+A matriz [capacidades-builds.json](capacidades-builds.json) identifica cada commit e as fontes verificadas. O Sant Launcher atualiza a matriz ao consultar novas tags e ao instalar uma versão. As chaves e valores saem de `settings.rs`. A CLI sai da declaração do binário. A GPU, as DLLs e o backend podem limitar os modos em execução.
+
+| Build | XeSS-SR | Notas |
+| --- | --- | --- |
+| Ciclo 1 R2C, FG nativo e Streamline | Indisponível | DLSS, FSR, DittoSR e upscaler do título. |
+| Vodka instalada | Indisponível | DLSS, FSR e upscaler do título. A resolução é aplicada via `LARP_RESOLUTION` quando o catálogo exige. |
+| Clancy | Indisponível | DLSS, FSR, DittoSR e upscaler do título. As tags v1.5.0–v1.6.2 da consulta expõem XeFG. O Sant Launcher verifica o código do backend e sua integração na apresentação para aplicar a receita do SDK Intel. |
+| LarpCity oficial | Indisponível nas tags consultadas | Algumas releases reconhecem o OptiScaler externo com rota para XeFG. |
+
+A integração de XeSS-SR no Ciclo 1 entraria no seletor de upscaler e no backend gráfico, ao lado de `dlss.rs` e `ffx.rs`. Ela precisa receber cor de baixa resolução, vetores de movimento, profundidade, jitter, exposição e reset temporal. Precisa tratar dimensões, formatos e estados D3D12, cadastrar a opção em `settings.rs` e no F10 e validar o carregamento do SDK Intel e a disponibilidade na GPU. [SDK Intel XeSS](https://github.com/intel/xess)
+
+Estimativa inicial de 3 a 5 dias de engenharia para o protótipo D3D12 e mais 2 a 4 dias para validar resolução dinâmica, cortes de câmera, HUD, modo janela e convivência com FG e Reflex. O risco é médio a alto por sincronização de filas e erros nos vetores ou no jitter. A estimativa pressupõe reaproveitar as entradas capturadas pelos backends existentes.

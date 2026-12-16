@@ -1,0 +1,443 @@
+use super::*;
+use crate::core::{
+    model::SessionFolderReport,
+    sessions::scan_sessions,
+    tools::{self, Admin, Diagnosis, Environment},
+};
+use std::sync::mpsc::TryRecvError;
+
+#[derive(Clone, Copy, PartialEq)]
+enum Operation {
+    Stop,
+    Prepare,
+    Admin,
+}
+
+#[derive(Default)]
+pub(super) struct Maintenance {
+    pub env: Environment,
+    checked: Option<Instant>,
+    scan: Option<Receiver<(SystemState, Environment)>>,
+    history: Option<Receiver<Vec<SessionFolderReport>>>,
+    refresh_history: bool,
+    preflight: Option<(LaunchMode, Receiver<SystemState>)>,
+    task: Option<(Operation, Instant, Receiver<Res<String>>)>,
+    pub confirm: Option<Vec<(u32, String)>>,
+    pub prepared: Option<Res<String>>,
+    pub generation: u64,
+}
+
+fn worker<T: Send + 'static>(f: impl FnOnce() -> T + Send + 'static) -> Receiver<T> {
+    let (tx, rx) = mpsc::channel();
+    std::thread::spawn(move || {
+        let _ = tx.send(f());
+    });
+    rx
+}
+
+impl Maintenance {
+    pub fn busy(&self) -> bool {
+        self.task.is_some() || self.preflight.is_some()
+    }
+    pub fn preparing(&self) -> Option<u64> {
+        self.task
+            .as_ref()
+            .filter(|t| t.0 == Operation::Prepare)
+            .map(|t| t.1.elapsed().as_secs())
+    }
+    pub fn invalidate(&mut self) {
+        self.checked = None;
+        self.refresh_history = true;
+    }
+    pub fn check_launch(&mut self, paths: WorkspacePaths, mode: LaunchMode) {
+        self.preflight = Some((mode, worker(move || paths.system_state())));
+    }
+    fn run(&mut self, kind: Operation, task: impl FnOnce() -> Res<String> + Send + 'static) {
+        self.task = Some((kind, Instant::now(), worker(task)));
+    }
+}
+
+impl LauncherApp {
+    pub(super) fn poll_tools(&mut self) {
+        let tools = &mut self.tools;
+        if let Some(rx) = &tools.scan {
+            match rx.try_recv() {
+                Ok((system, env)) => {
+                    self.system = system;
+                    tools.env = env;
+                    tools.checked = Some(Instant::now());
+                    tools.scan = None;
+                }
+                Err(TryRecvError::Disconnected) => tools.scan = None,
+                _ => {}
+            }
+        }
+        if tools.scan.is_none()
+            && tools
+                .checked
+                .is_none_or(|at| at.elapsed() >= Duration::from_secs(2))
+        {
+            let paths = self.paths.clone();
+            let preparing = tools.preparing().is_some();
+            tools.scan = Some(worker(move || {
+                (
+                    paths.system_state(),
+                    Environment::read(&paths.launcher_root, preparing),
+                )
+            }));
+        }
+        if let Some(rx) = &tools.history {
+            match rx.try_recv() {
+                Ok(sessions) => {
+                    if self.snap.sessions.is_empty() {
+                        self.sessions_row = first_gameplay_boot_row(&sessions);
+                    }
+                    self.snap.sessions = sessions;
+                    tools.history = None;
+                }
+                Err(TryRecvError::Disconnected) => tools.history = None,
+                _ => {}
+            }
+        }
+        if tools.history.is_none() && std::mem::take(&mut tools.refresh_history) {
+            let paths = self.paths.clone();
+            tools.history = Some(worker(move || {
+                scan_sessions(&paths.medicoes_dir, &paths.launcher_sessions_dir)
+            }));
+        }
+        if let Some((kind, _, rx)) = &tools.task {
+            let result = match rx.try_recv() {
+                Ok(result) => result,
+                Err(TryRecvError::Disconnected) => Err("Operação interrompida.".into()),
+                Err(TryRecvError::Empty) => return,
+            };
+            if *kind == Operation::Stop && result.is_ok() {
+                self.system.games.clear();
+            }
+            if *kind == Operation::Prepare {
+                tools.generation += 1;
+                tools.prepared = Some(result.clone());
+            }
+            tools.task = None;
+            tools.checked = None;
+            tools.scan = None;
+            self.set_notice(result);
+        }
+        if let Some((mode, rx)) = &self.tools.preflight {
+            let mode = *mode;
+            match rx.try_recv() {
+                Ok(state) => {
+                    self.tools.preflight = None;
+                    self.tools.scan = None;
+                    self.tools.checked = None;
+                    self.system = state;
+                    self.dispatch_job(mode);
+                }
+                Err(TryRecvError::Disconnected) => {
+                    self.tools.preflight = None;
+                    self.set_notice(Err("Não foi possível conferir o estado do sistema.".into()));
+                }
+                _ => {}
+            }
+        }
+    }
+
+    pub fn can_stop(&self) -> bool {
+        self.capture.is_none()
+            && !self.system.games.is_empty()
+            && !self.tools.busy()
+            && self
+                .job
+                .as_ref()
+                .is_none_or(|job| job.done.is_some() || job.mode == LaunchMode::Play)
+    }
+    pub fn request_stop(&mut self) {
+        if self.can_stop() {
+            self.tools.confirm = Some(self.system.games.clone());
+        }
+    }
+    pub(super) fn stop_modal(&mut self, ctx: &Context, actions: &[NavAction]) {
+        let Some(games) = self.tools.confirm.as_ref() else {
+            return;
+        };
+        let mut cancel = actions.contains(&NavAction::Back);
+        let mut confirm = actions.contains(&NavAction::Confirm);
+        egui::Modal::new(egui::Id::new("stop_game")).show(ctx, |ui| {
+            ui.set_max_width(460.);
+            gta_description_header(ui, "Encerrar jogo", None);
+            ui.label("Progresso desde o último save será perdido. Encerrar agora?");
+            ui.colored_label(
+                TEXT_MUTED,
+                games
+                    .iter()
+                    .map(|(pid, name)| format!("{name} · PID {pid}"))
+                    .collect::<Vec<_>>()
+                    .join("\n"),
+            );
+            ui.add_space(8.);
+            ui.horizontal(|ui| {
+                cancel |= ui.button("Cancelar").clicked();
+                confirm |= ui.button("Encerrar jogo").clicked();
+            });
+        });
+        if cancel || !self.can_stop() {
+            self.tools.confirm = None;
+        } else if confirm {
+            let games = self.tools.confirm.take().unwrap();
+            if games != self.system.games {
+                self.set_notice(Err("O jogo aberto mudou. Confirme novamente.".into()));
+                return;
+            }
+            self.notice = None;
+            self.tools.run(Operation::Stop, move || tools::stop(games));
+        }
+    }
+    pub fn environment_warning(&self) -> Option<&'static str> {
+        tools::warning(
+            self.system.rtss,
+            self.frame_multiplier(),
+            self.tools.env.saver,
+        )
+    }
+    pub fn can_admin(&self, admin: Admin) -> bool {
+        self.capture.is_none()
+            && !self.is_busy()
+            && !self.system.runtime_running
+            && admin.available(self.tools.env.tdr)
+    }
+    pub fn admin(&mut self, admin: Admin) {
+        if !self.can_admin(admin) {
+            return;
+        }
+        self.notice = None;
+        self.tools.run(Operation::Admin, move || admin.run());
+    }
+    pub fn diagnostics(&self, ui: &mut egui::Ui) {
+        let env = &self.tools.env;
+        let color = match env.diagnosis {
+            Diagnosis::Clean => STATE_OK,
+            Diagnosis::Unknown | Diagnosis::NoSession => TEXT_SECONDARY,
+            _ => STATE_WARN,
+        };
+        gta_notice_strip(
+            ui,
+            color,
+            "Diagnóstico da última sessão",
+            env.diagnosis.message(),
+        );
+        ui.label(
+            egui::RichText::new(format!(
+                "Sant-VI Next · {}",
+                if env.session.is_empty() {
+                    "sem registro"
+                } else {
+                    &env.session
+                }
+            ))
+            .font(font_body(13.))
+            .color(TEXT_MUTED),
+        );
+        ui.add_space(8.);
+        ui.label(
+            egui::RichText::new("Tempo-limite da GPU no Windows")
+                .font(font_cond_semi(15.))
+                .color(TEXT_SECONDARY),
+        );
+        ui.label(format!("TdrDelay · {}", env.tdr.label()));
+        ui.label(
+            "Alterar o tempo de espera afeta todo o sistema. Reinicie o Windows para aplicar.",
+        );
+        ui.add_space(6.);
+        ui.label("Shader Heap NVIDIA configura o perfil de SantVi.exe para 2048 MiB. Autorize no UAC e confira a janela da ferramenta.");
+        if self.system.runtime_running {
+            ui.colored_label(
+                STATE_WARN,
+                "Feche o jogo para usar as ferramentas de administrador.",
+            );
+        }
+        if self.tools.task.is_some() {
+            ui.colored_label(TEXT_SECONDARY, "Aguardando o Windows…");
+        }
+        if let Some((error, msg)) = &self.notice {
+            ui.colored_label(if *error { STATE_ERR } else { STATE_INFO }, msg);
+        }
+        if let Some(message) = self.environment_warning() {
+            gta_notice_strip(ui, STATE_WARN, "AMBIENTE", message);
+        }
+        ui.add_space(10.);
+    }
+    pub fn prepare_reason(&self) -> Option<String> {
+        if !self.active_version().entry.is_sant_vi_next() {
+            return Some("Selecione a Next.".into());
+        }
+        if !self.active_version().sha_ok {
+            return Some("Executável da Next ausente ou divergente.".into());
+        }
+        if self.system.queue_paused || self.system.archive_locked {
+            return Some("Fila pausada ou em arquivamento.".into());
+        }
+        self.save_block_reason()
+    }
+    pub fn prepare_shaders(&mut self) {
+        if let Some(error) = self.prepare_reason() {
+            self.set_notice(Err(error));
+            return;
+        }
+        let paths = self.paths.clone();
+        let entry = self.active_version().entry.clone();
+        self.notice = None;
+        self.tools.prepared = None;
+        self.tools.run(Operation::Prepare, move || {
+            let state = paths.system_state();
+            if state.heavy_locked
+                || state.archive_locked
+                || state.queue_paused
+                || !state.heavy_processes.is_empty()
+            {
+                return Err("Fila ou processo pesado em andamento.".into());
+            }
+            tools::prepare(paths.launcher_root, entry)
+        });
+    }
+    pub fn open_prepare_log(&mut self) {
+        if self.capture.is_some() {
+            return;
+        }
+        let log = self.paths.launcher_root.join(tools::PREPARE_LOG);
+        if let Err(e) = std::process::Command::new("notepad.exe").arg(&log).spawn() {
+            self.set_notice(Err(format!("Não foi possível abrir prepare.log · {e}")));
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::core::{launcher::fixture::Workspace, tools::Tdr};
+    use egui::{Pos2, RawInput, Rect, Shape, vec2};
+
+    fn draw(app: &mut LauncherApp, size: [f32; 2], actions: &[NavAction]) -> Vec<String> {
+        let ctx = Context::default();
+        install_theme(&ctx);
+        let output = ctx.run(
+            RawInput {
+                screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(size[0], size[1]))),
+                ..Default::default()
+            },
+            |ctx| {
+                egui::CentralPanel::default()
+                    .frame(egui::Frame::NONE)
+                    .show(ctx, |ui| match app.screen {
+                        Screen::Pause => screens::pause_home::render(app, ui, actions),
+                        Screen::Diagnostics => help::render(app, ui, actions),
+                        Screen::CacheSaves => screens::cache_saves::render(app, ui, actions),
+                        Screen::Progress => screens::progress::render(app, ui, actions),
+                        _ => unreachable!(),
+                    });
+            },
+        );
+        output
+            .shapes
+            .into_iter()
+            .filter_map(|shape| match shape.shape {
+                Shape::Text(t)
+                    if shape
+                        .clip_rect
+                        .expand(1.)
+                        .contains_rect(Rect::from_min_size(t.pos, t.galley.size())) =>
+                {
+                    Some(t.galley.job.text.clone())
+                }
+                _ => None,
+            })
+            .collect()
+    }
+
+    #[test]
+    fn home_and_progress_ask_before_stopping_and_cancel_is_safe() {
+        let f = Workspace::new();
+        let mut app = LauncherApp::from_paths(f.paths.clone(), None, true).unwrap();
+        app.system.runtime_running = true;
+        app.system.games = vec![(0, "santvi.exe".into())];
+        let labels = draw(&mut app, [920., 580.], &[NavAction::Confirm]);
+        assert!(labels.iter().any(|s| s == "Encerrar jogo"));
+        assert!(app.tools.confirm.is_some() && !app.tools.busy());
+        let ctx = Context::default();
+        install_theme(&ctx);
+        let _ = ctx.run(Default::default(), |ctx| {
+            app.stop_modal(ctx, &[NavAction::Back])
+        });
+        assert!(app.tools.confirm.is_none() && !app.tools.busy());
+        app.job = Some(simulated_fork_job());
+        app.screen = Screen::Progress;
+        let labels = draw(&mut app, [1280., 720.], &[NavAction::SquareAction]);
+        assert!(labels.iter().any(|s| s == "ENCERRAR JOGO"));
+        assert!(app.tools.confirm.is_some() && !app.tools.busy());
+        app.system.games[0].0 = 1;
+        let _ = ctx.run(Default::default(), |ctx| {
+            app.stop_modal(ctx, &[NavAction::Confirm])
+        });
+        assert!(app.tools.confirm.is_none() && !app.tools.busy());
+        assert!(app.notice.unwrap().0);
+    }
+
+    #[test]
+    fn diagnostics_and_cache_fit_existing_rows() {
+        let f = Workspace::new();
+        let mut app = LauncherApp::from_paths(f.paths.clone(), None, true).unwrap();
+        app.tools.env.tdr = Tdr::Default;
+        app.tools.env.diagnosis = Diagnosis::Clean;
+        app.tools.env.has_log = true;
+        for size in [[920., 580.], [1280., 720.], [1440., 810.]] {
+            app.screen = Screen::Diagnostics;
+            let labels = draw(&mut app, size, &[]);
+            for name in [
+                "Diagnóstico da última sessão",
+                "TdrDelay · 2 s (padrão do Windows)",
+                "OK · A sessão terminou sem erros.",
+            ] {
+                assert!(
+                    labels.iter().any(|s| s == name),
+                    "{size:?} {name} {labels:?}"
+                );
+            }
+            if size[0] >= 1280. {
+                for name in [
+                    "Shader Heap NVIDIA 2048 MiB (Admin)",
+                    "Aumentar para 10 s (Admin)",
+                    "Restaurar padrão do Windows (Admin)",
+                ] {
+                    assert!(
+                        labels.iter().any(|s| s == name),
+                        "{size:?} {name} {labels:?}"
+                    );
+                }
+            }
+            app.screen = Screen::CacheSaves;
+            let labels = draw(&mut app, size, &[]);
+            for name in ["Preparar shaders (VSH5)", "Abrir prepare.log"] {
+                assert!(
+                    labels.iter().any(|s| s == name),
+                    "{size:?} {name} {labels:?}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn maintenance_cannot_dispatch_during_capture_or_other_operations() {
+        let f = Workspace::new();
+        let mut app = LauncherApp::from_paths(f.paths.clone(), Some(f.root.clone()), true).unwrap();
+        app.system.games.push((0, "vodka.exe".into()));
+        assert!(!app.can_stop());
+        assert!(!app.can_admin(Admin::Heap));
+        assert!(app.prepare_reason().is_some());
+        app.capture = None;
+        let (_tx, rx) = mpsc::channel();
+        app.tools.task = Some((Operation::Prepare, Instant::now(), rx));
+        assert!(!app.can_stop());
+        assert!(!app.can_admin(Admin::Heap));
+        assert!(app.launch_block_reason(LaunchMode::Play).is_some());
+        assert!(app.save_block_reason().is_some());
+    }
+}

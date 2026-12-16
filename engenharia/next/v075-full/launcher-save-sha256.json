@@ -1,0 +1,112 @@
+[
+  {
+    "Algorithm": "SHA256",
+    "Hash": "8E5B8AA7AC850F633E0244A6BA83E16F439D9534A35E63B403F3CA41C0D8B475",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\app\\src\\core\\capabilities.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "3614CB08DD5C3D4D88609FBA729987DDDD90832837E5C5F269E06EF7D44E476E",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\app\\src\\core\\fixture.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "A4A50DA9E3632C3AF289E4A047096C2779E884DC4A6DC1D9A26A980DCC3C0737",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\app\\src\\core\\launcher.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "EDD0C6ED34D7626CD1EC1953BAFC263DA1542B49865DFAFB26FE18CBCAF8315C",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\app\\src\\core\\mod.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "C818EAC46F38522B5C4820669A0D706C55E7B5058F3289DE51E42645E97EB682",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\app\\src\\core\\model.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "A936312F0854DAFB77F2E6969307B277BC5F9DC977C6AAED643265ACCCAF0FB2",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\app\\src\\core\\next.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "60ACC1DE1688E3E9EF675B485258A5922E40DE242B540511EF4F334679656A01",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\app\\src\\ui\\components.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "8C7F049186826BD768DB3E26C3051DB4353903E22CB815CF625546FEEF764ADB",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\app\\src\\ui\\maintenance.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "5A24BFF863DC8B8AB9AE008FF7C3839CBCE58E4C4541D5D73BCCD3EDD9312036",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\app\\src\\ui\\mod.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "BC8664F36C25F058367B5ADFEEF8750D8A2C8A4D50E20D0E2BA030403AEC8CC6",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\app\\src\\ui\\portable.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "0E125BA372DCD221961BE8153BBEF19A07E73D51EE58900D5D152045A0DB47F5",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\app\\src\\ui\\screens\\cache_saves.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "E1713FEA9453FF413C2921245649134BEEB106AD5AF16558816844AC19F702FC",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\app\\src\\ui\\screens\\pause_home.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "0B25FCDF9235687E4284DBDCE1E5FE694820F50581A3E5937E061C60077695D1",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\app\\src\\ui\\screens\\progress.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "E6563130CE74F915438768A459B9BABB1D1E1F3F346B0E80E898C3F2653C48F9",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\jogar-sant-vi-next.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "08B18FD1169AC8C536ECB86B5B1DA11052226ED54FFFD519C630A7E807AE03C4",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\procedimento.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "3CC7889B47E232863F8AB4F0ECE8AA91A70C3B2763D526BB9DED9CB7F6A4F97D",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\executar-procedimento.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "26E6778D5954B38C52117953FE67FA092CC9F1E506C27AEF4C08DA550F8A15FC",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\save-next.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "EE8FAC126CCBB8F2BE355AB52FE4D13AB219A74C8072CB282F23DE6BD07BFA89",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\tests\\save-next.tests.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "84BBF34F01DCA338A5FA5B0401B6497D904A62487C746C6C804080C78095A958",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\Sant Launcher.exe"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "A5C7054B220735D72B9D81E893C087C241DAEB17B699F6F58ACF283EB50AF44F",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\app\\build.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "5778BA6DBA0B9BF40CFF6E885ADE1ABE90C7A328331739A3119C64C5C427A1CF",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\app\\assets\\sant-launcher.ico"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "65B444DA185EE00E2BE03F55367662496EC145FBFA94F129FD51E93368EA87EA",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\app\\assets\\sant-launcher.png"
+  }
+]

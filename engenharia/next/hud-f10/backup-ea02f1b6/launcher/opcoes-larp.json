@@ -1,0 +1,3802 @@
+{
+  "fonte": "v1.2.4",
+  "commit": "00af3db58c7dd218888584cac1f94c7232286f49",
+  "aliases": {
+    "lod_scale": "object_detail_distance",
+    "tex_lod_scale_global": "texture_distance_all",
+    "tex_lod_scale_mat_high": "texture_distance_high_mat",
+    "tex_lod_scale_mat_med": "texture_distance_medium_mat",
+    "tex_lod_scale_mat_low": "texture_distance_low_mat",
+    "tex_lod_scale_buildings": "texture_distance_buildings",
+    "tex_lod_scale_objects": "texture_distance_objects",
+    "tex_lod_scale_hd": "texture_distance_hd_models",
+    "tex_lod_scale_orphan_hd": "texture_distance_lone_hd",
+    "tex_lod_scale_lod": "texture_distance_distant",
+    "tex_lod_scale_slod1": "texture_distance_far_1",
+    "tex_lod_scale_slod2": "texture_distance_far_2",
+    "tex_lod_scale_slod3": "texture_distance_far_3",
+    "tex_lod_scale_slod4": "texture_distance_far_4",
+    "max_tex_upgrades_per_frame": "texture_upgrades_a_frame",
+    "decoration_resolution_shift": "decoration_texture_shift",
+    "manual_mip_bias": "texture_level_bias",
+    "ped_max_texture_quality": "people_texture_limit",
+    "ped_prop_max_texture_quality": "people_props_texture_limit",
+    "vehicle_max_texture_quality": "vehicle_texture_limit",
+    "weapon_max_texture_quality": "weapon_texture_limit"
+  },
+  "opcoes": [
+    {
+      "chave": "language",
+      "pagina": "picture",
+      "rotulo": "Idioma",
+      "ajuda": "Idioma de exibição do menu, da sobreposição de desempenho e do advisor. Entra em vigor imediatamente.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Automático",
+      "valores": [
+        {
+          "rotulo": "en",
+          "numero": 0.0,
+          "valor": "en"
+        },
+        {
+          "rotulo": "de",
+          "numero": 1.0,
+          "valor": "de"
+        },
+        {
+          "rotulo": "fr",
+          "numero": 2.0,
+          "valor": "fr"
+        },
+        {
+          "rotulo": "pl",
+          "numero": 3.0,
+          "valor": "pl"
+        },
+        {
+          "rotulo": "tr",
+          "numero": 4.0,
+          "valor": "tr"
+        },
+        {
+          "rotulo": "zh-CN",
+          "numero": 5.0,
+          "valor": "zh-CN"
+        },
+        {
+          "rotulo": "zh-TW",
+          "numero": 6.0,
+          "valor": "zh-TW"
+        },
+        {
+          "rotulo": "es",
+          "numero": 7.0,
+          "valor": "es"
+        },
+        {
+          "rotulo": "pt-BR",
+          "numero": 8.0,
+          "valor": "pt-BR"
+        },
+        {
+          "rotulo": "ru",
+          "numero": 9.0,
+          "valor": "ru"
+        },
+        {
+          "rotulo": "it",
+          "numero": 10.0,
+          "valor": "it"
+        }
+      ],
+      "ambiente": "LARP_LANGUAGE"
+    },
+    {
+      "chave": "resolution",
+      "pagina": "picture",
+      "rotulo": "Resolução",
+      "ajuda": "Tamanho de saída do jogo: janela, back buffers e alvos dimensionados a partir dela.",
+      "efeito": "Start",
+      "quando": "Na próxima abertura · o jogo cria a janela e os back buffers neste tamanho uma vez, na inicialização",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "3840 × 2160",
+          "numero": 251660400.0,
+          "valor": "3840x2160"
+        },
+        {
+          "rotulo": "5120 × 1440",
+          "numero": 335545760.0,
+          "valor": "5120x1440"
+        },
+        {
+          "rotulo": "3440 × 1440",
+          "numero": 225445280.0,
+          "valor": "3440x1440"
+        },
+        {
+          "rotulo": "2560 × 1440",
+          "numero": 167773600.0,
+          "valor": "2560x1440"
+        },
+        {
+          "rotulo": "1920 × 1080",
+          "numero": 125830200.0,
+          "valor": "1920x1080"
+        },
+        {
+          "rotulo": "1664 × 936",
+          "numero": 109052840.0,
+          "valor": "1664x936"
+        },
+        {
+          "rotulo": "1280 × 720",
+          "numero": 83886800.0,
+          "valor": "1280x720"
+        }
+      ],
+      "ambiente": "LARP_RESOLUTION"
+    },
+    {
+      "chave": "frame_rate",
+      "pagina": "picture",
+      "rotulo": "Limite de taxa de quadros",
+      "ajuda": "Quadros por segundo que o jogo pretende atingir: o intervalo de quadros solicitado e o menor incremento do relógio do jogo.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "30",
+          "numero": 30.0,
+          "valor": "30"
+        },
+        {
+          "rotulo": "40",
+          "numero": 40.0,
+          "valor": "40"
+        },
+        {
+          "rotulo": "60",
+          "numero": 60.0,
+          "valor": "60"
+        }
+      ],
+      "ambiente": "LARP_FRAME_RATE"
+    },
+    {
+      "chave": "upscaler",
+      "pagina": "picture",
+      "rotulo": "Upscaler",
+      "ajuda": "Upscaling da imagem: NVIDIA DLSS ou AMD FSR (FSR 4 quando disponível, senão FSR 3.1), em vez do upscaler do jogo.",
+      "efeito": "Reset",
+      "quando": "Reconstrói os recursos gráficos pelo F10",
+      "padrao": "DLSS se disponível, senão FSR",
+      "valores": [
+        {
+          "rotulo": "desativado",
+          "numero": 0.0,
+          "valor": "off"
+        },
+        {
+          "rotulo": "dlss",
+          "numero": 1.0,
+          "valor": "dlss"
+        },
+        {
+          "rotulo": "fsr",
+          "numero": 2.0,
+          "valor": "fsr"
+        },
+        {
+          "rotulo": "dittosr",
+          "numero": 3.0,
+          "valor": "dittosr"
+        }
+      ],
+      "ambiente": "LARP_UPSCALER"
+    },
+    {
+      "chave": "upscaler_mode",
+      "pagina": "picture",
+      "rotulo": "Modo do upscaler",
+      "ajuda": "Escala de renderização com DLSS/FSR: qualidade 0,667; balanceado 0,58; desempenho 0,5; ultra desempenho 0,333.",
+      "efeito": "Reset",
+      "quando": "Reconstrói os recursos gráficos pelo F10",
+      "padrao": "desempenho",
+      "valores": [
+        {
+          "rotulo": "nativo",
+          "numero": 1.0,
+          "valor": "native"
+        },
+        {
+          "rotulo": "ultra qualidade",
+          "numero": 0.77,
+          "valor": "ultra quality"
+        },
+        {
+          "rotulo": "qualidade",
+          "numero": 0.6666666666666666,
+          "valor": "quality"
+        },
+        {
+          "rotulo": "balanceado",
+          "numero": 0.58,
+          "valor": "balanced"
+        },
+        {
+          "rotulo": "desempenho",
+          "numero": 0.5,
+          "valor": "performance"
+        },
+        {
+          "rotulo": "ultra desempenho",
+          "numero": 0.3333333333333333,
+          "valor": "ultra performance"
+        }
+      ],
+      "ambiente": "LARP_UPSCALER_SCALE"
+    },
+    {
+      "chave": "upscaler_sharpening",
+      "pagina": "picture",
+      "rotulo": "Nitidez do upscaler",
+      "ajuda": "Nitidez após upscaling: RCAS no FSR, NVIDIA Image Scaling no DLSS e nenhuma no upscaler do jogo.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "desativado",
+      "valores": [
+        {
+          "rotulo": "desativado",
+          "numero": 0.0,
+          "valor": "off"
+        },
+        {
+          "rotulo": "0.1",
+          "numero": 0.1,
+          "valor": "0.1"
+        },
+        {
+          "rotulo": "0.2",
+          "numero": 0.2,
+          "valor": "0.2"
+        },
+        {
+          "rotulo": "0.3",
+          "numero": 0.3,
+          "valor": "0.3"
+        },
+        {
+          "rotulo": "0.4",
+          "numero": 0.4,
+          "valor": "0.4"
+        },
+        {
+          "rotulo": "0.5",
+          "numero": 0.5,
+          "valor": "0.5"
+        },
+        {
+          "rotulo": "0.6",
+          "numero": 0.6,
+          "valor": "0.6"
+        },
+        {
+          "rotulo": "0.7",
+          "numero": 0.7,
+          "valor": "0.7"
+        },
+        {
+          "rotulo": "0.8",
+          "numero": 0.8,
+          "valor": "0.8"
+        },
+        {
+          "rotulo": "0.9",
+          "numero": 0.9,
+          "valor": "0.9"
+        },
+        {
+          "rotulo": "1",
+          "numero": 1.0,
+          "valor": "1"
+        }
+      ],
+      "ambiente": "LARP_SHARPENING"
+    },
+    {
+      "chave": "hud_placement",
+      "pagina": "picture",
+      "rotulo": "Posição do HUD",
+      "ajuda": "Posicionamento experimental do radar na saída ultrawide nativa.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "centralizado",
+      "valores": [
+        {
+          "rotulo": "centralizado",
+          "numero": 0.0,
+          "valor": "centered"
+        },
+        {
+          "rotulo": "bordas da tela",
+          "numero": 1.0,
+          "valor": "screen edges"
+        }
+      ],
+      "ambiente": "LARP_HUD_PLACEMENT"
+    },
+    {
+      "chave": "hud_scale",
+      "pagina": "picture",
+      "rotulo": "Escala do HUD",
+      "ajuda": "Tamanho experimental do radar, ancorado no canto inferior esquerdo.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "100%",
+      "valores": [
+        {
+          "rotulo": "50%",
+          "numero": 0.5,
+          "valor": "50%"
+        },
+        {
+          "rotulo": "75%",
+          "numero": 0.75,
+          "valor": "75%"
+        },
+        {
+          "rotulo": "100%",
+          "numero": 1.0,
+          "valor": "100%"
+        },
+        {
+          "rotulo": "125%",
+          "numero": 1.25,
+          "valor": "125%"
+        },
+        {
+          "rotulo": "150%",
+          "numero": 1.5,
+          "valor": "150%"
+        }
+      ],
+      "ambiente": "LARP_HUD_SCALE"
+    },
+    {
+      "chave": "exposure",
+      "pagina": "picture",
+      "rotulo": "Exposição (EV)",
+      "ajuda": "Deslocamento de brilho em tempo real em EV para a imagem final (-2,0 a +2,0 EV). Funciona imediatamente sem reiniciar.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "0,0 EV",
+      "valores": [
+        {
+          "rotulo": "-2.0",
+          "numero": -2.0,
+          "valor": "-2.0"
+        },
+        {
+          "rotulo": "-1.5",
+          "numero": -1.5,
+          "valor": "-1.5"
+        },
+        {
+          "rotulo": "-1.0",
+          "numero": -1.0,
+          "valor": "-1.0"
+        },
+        {
+          "rotulo": "-0.75",
+          "numero": -0.75,
+          "valor": "-0.75"
+        },
+        {
+          "rotulo": "-0.5",
+          "numero": -0.5,
+          "valor": "-0.5"
+        },
+        {
+          "rotulo": "-0.25",
+          "numero": -0.25,
+          "valor": "-0.25"
+        },
+        {
+          "rotulo": "0.0",
+          "numero": 0.0,
+          "valor": "0.0"
+        },
+        {
+          "rotulo": "+0.25",
+          "numero": 0.25,
+          "valor": "+0.25"
+        },
+        {
+          "rotulo": "+0.5",
+          "numero": 0.5,
+          "valor": "+0.5"
+        },
+        {
+          "rotulo": "+0.75",
+          "numero": 0.75,
+          "valor": "+0.75"
+        },
+        {
+          "rotulo": "+1.0",
+          "numero": 1.0,
+          "valor": "+1.0"
+        },
+        {
+          "rotulo": "+1.5",
+          "numero": 1.5,
+          "valor": "+1.5"
+        },
+        {
+          "rotulo": "+2.0",
+          "numero": 2.0,
+          "valor": "+2.0"
+        }
+      ],
+      "ambiente": "LARP_EXPOSURE"
+    },
+    {
+      "chave": "frame_generation",
+      "pagina": "picture",
+      "rotulo": "Geração de quadros",
+      "ajuda": "Quadros gerados entre os quadros do jogo: um, dois ou três para cada quadro (2x a 4x; o FSR cria um). Requer upscaling DLSS ou FSR.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "desativado",
+      "valores": [
+        {
+          "rotulo": "desativado",
+          "numero": 0.0,
+          "valor": "off"
+        },
+        {
+          "rotulo": "2×",
+          "numero": 1.0,
+          "valor": "2x"
+        },
+        {
+          "rotulo": "3×",
+          "numero": 2.0,
+          "valor": "3x"
+        },
+        {
+          "rotulo": "4×",
+          "numero": 3.0,
+          "valor": "4x"
+        },
+        {
+          "rotulo": "5×",
+          "numero": 4.0,
+          "valor": "5x"
+        },
+        {
+          "rotulo": "6×",
+          "numero": 5.0,
+          "valor": "6x"
+        }
+      ],
+      "ambiente": "LARP_FRAME_GENERATION"
+    },
+    {
+      "chave": "frame_generator",
+      "pagina": "picture",
+      "rotulo": "Gerador de quadros",
+      "ajuda": "O que gera os quadros entre os quadros do jogo: geração de quadros NVIDIA DLSS ou AMD FSR. Ambas funcionam com qualquer upscaler.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "DLSS se disponível, senão FSR",
+      "valores": [
+        {
+          "rotulo": "dlss",
+          "numero": 1.0,
+          "valor": "dlss"
+        },
+        {
+          "rotulo": "fsr",
+          "numero": 2.0,
+          "valor": "fsr"
+        },
+        {
+          "rotulo": "mvfg",
+          "numero": 3.0,
+          "valor": "mvfg"
+        },
+        {
+          "rotulo": "ditto",
+          "numero": 4.0,
+          "valor": "ditto"
+        }
+      ],
+      "ambiente": "LARP_FRAME_GENERATOR"
+    },
+    {
+      "chave": "reflex",
+      "pagina": "picture",
+      "rotulo": "NVIDIA Reflex",
+      "ajuda": "Inicia a lógica de cada quadro o mais tarde possível para reduzir a latência de entrada. O Boost mantém o clock máximo (NVIDIA).",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "ativado",
+      "valores": [
+        {
+          "rotulo": "desativado",
+          "numero": 0.0,
+          "valor": "off"
+        },
+        {
+          "rotulo": "ativado",
+          "numero": 1.0,
+          "valor": "on"
+        },
+        {
+          "rotulo": "boost",
+          "numero": 2.0,
+          "valor": "boost"
+        }
+      ],
+      "ambiente": "LARP_REFLEX"
+    },
+    {
+      "chave": "texture_detail",
+      "pagina": "picture",
+      "rotulo": "Detalhe de textura",
+      "ajuda": "Texturas em streaming 1–2 níveis menos detalhadas; cada nível reduz cerca de 75% da VRAM das texturas próximas (veja F9).",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "completo",
+      "valores": [
+        {
+          "rotulo": "completo",
+          "numero": 0.0,
+          "valor": "full"
+        },
+        {
+          "rotulo": "1 nível abaixo",
+          "numero": 1.0,
+          "valor": "1 level down"
+        },
+        {
+          "rotulo": "2 níveis abaixo",
+          "numero": 2.0,
+          "valor": "2 levels down"
+        }
+      ],
+      "ambiente": "LARP_TEXTURE_DETAIL"
+    },
+    {
+      "chave": "nvapi_cvv",
+      "pagina": "picture",
+      "rotulo": "NVAPI CPU-Visible VRAM (CVV)",
+      "ajuda": "VRAM visível pela CPU via NVIDIA NVAPI (opcional) para GPUs NVIDIA com Resizable BAR / BAR1 expandido (> 256 MiB) quando o D3D12 GPU_UPLOAD não está disponível (ex.: RTX 20 Turing ou RTX 30/40/50 no Windows 10 / pré-24H2). Desativado por padrão; aplicado na próxima inicialização.",
+      "efeito": "Start",
+      "quando": "Na próxima abertura · o dispositivo escolhe os buffers de upload na inicialização",
+      "padrao": "desativado",
+      "valores": [
+        {
+          "rotulo": "desativado",
+          "numero": 0.0,
+          "valor": "off"
+        },
+        {
+          "rotulo": "ativado",
+          "numero": 1.0,
+          "valor": "on"
+        }
+      ],
+      "ambiente": "LARP_CVV"
+    },
+    {
+      "chave": "first_person",
+      "pagina": "picture",
+      "rotulo": "Visão em primeira pessoa",
+      "ajuda": "A visão dos olhos do personagem, a pé e dirigindo (o jogo tem essa vista, mas nenhum controle a alcança). F7 também alterna. Somente na build 1.0.2.1.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "desativado",
+      "valores": [
+        {
+          "rotulo": "desativado",
+          "numero": 0.0,
+          "valor": "off"
+        },
+        {
+          "rotulo": "ativado",
+          "numero": 1.0,
+          "valor": "on"
+        }
+      ],
+      "ambiente": "LARP_FIRST_PERSON"
+    },
+    {
+      "chave": "scaling_mode",
+      "pagina": "picture",
+      "rotulo": "Escala de renderização",
+      "ajuda": "O tamanho de renderização próprio do jogo como parte do tamanho de saída; a imagem é depois ampliada até a saída. Menor é mais rápido e mais suave. Com DLSS ou FSR ativado, o modo do upscaler define o tamanho no lugar dela.",
+      "efeito": "Reset",
+      "quando": "Reconstrói os recursos gráficos pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "1/1",
+          "numero": 0.0,
+          "valor": "1/1"
+        },
+        {
+          "rotulo": "1/2",
+          "numero": 1.0,
+          "valor": "1/2"
+        },
+        {
+          "rotulo": "2/3",
+          "numero": 2.0,
+          "valor": "2/3"
+        },
+        {
+          "rotulo": "3/4",
+          "numero": 3.0,
+          "valor": "3/4"
+        },
+        {
+          "rotulo": "4/5",
+          "numero": 4.0,
+          "valor": "4/5"
+        },
+        {
+          "rotulo": "5/6",
+          "numero": 5.0,
+          "valor": "5/6"
+        },
+        {
+          "rotulo": "7/8",
+          "numero": 6.0,
+          "valor": "7/8"
+        },
+        {
+          "rotulo": "9/10",
+          "numero": 7.0,
+          "valor": "9/10"
+        },
+        {
+          "rotulo": "11/12",
+          "numero": 8.0,
+          "valor": "11/12"
+        },
+        {
+          "rotulo": "14/15",
+          "numero": 9.0,
+          "valor": "14/15"
+        },
+        {
+          "rotulo": "29/30",
+          "numero": 10.0,
+          "valor": "29/30"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "taa",
+      "pagina": "picture",
+      "rotulo": "Anti-aliasing temporal",
+      "ajuda": "O anti-aliasing temporal do jogo: 0 desativa, acima de 0 ativa (1 é o padrão do jogo).",
+      "efeito": "Reset",
+      "quando": "Reconstrói os recursos gráficos pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "0",
+          "numero": 0.0,
+          "valor": "0"
+        },
+        {
+          "rotulo": "1",
+          "numero": 1.0,
+          "valor": "1"
+        },
+        {
+          "rotulo": "2",
+          "numero": 2.0,
+          "valor": "2"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "motion_blur",
+      "pagina": "picture",
+      "rotulo": "Desfoque de movimento",
+      "ajuda": "O desfoque de movimento do jogo.",
+      "efeito": "Reset",
+      "quando": "Reconstrói os recursos gráficos pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "desativado",
+          "numero": 0.0,
+          "valor": "off"
+        },
+        {
+          "rotulo": "ativado",
+          "numero": 1.0,
+          "valor": "on"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "motion_blur_limit",
+      "pagina": "picture",
+      "rotulo": "Limite do desfoque de movimento",
+      "ajuda": "Comprimento máximo do desfoque de movimento (o padrão do jogo é 16).",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "16",
+      "valores": [
+        {
+          "rotulo": "4",
+          "numero": 4.0,
+          "valor": "4"
+        },
+        {
+          "rotulo": "8",
+          "numero": 8.0,
+          "valor": "8"
+        },
+        {
+          "rotulo": "12",
+          "numero": 12.0,
+          "valor": "12"
+        },
+        {
+          "rotulo": "16",
+          "numero": 16.0,
+          "valor": "16"
+        },
+        {
+          "rotulo": "24",
+          "numero": 24.0,
+          "valor": "24"
+        },
+        {
+          "rotulo": "32",
+          "numero": 32.0,
+          "valor": "32"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "motion_blur_scale",
+      "pagina": "picture",
+      "rotulo": "Escala do desfoque de movimento",
+      "ajuda": "Intensidade do desfoque de movimento, um fator sobre o comprimento dele (o padrão do jogo é 1).",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "1",
+      "valores": [
+        {
+          "rotulo": "0.25",
+          "numero": 0.25,
+          "valor": "0.25"
+        },
+        {
+          "rotulo": "0.5",
+          "numero": 0.5,
+          "valor": "0.5"
+        },
+        {
+          "rotulo": "0.75",
+          "numero": 0.75,
+          "valor": "0.75"
+        },
+        {
+          "rotulo": "1",
+          "numero": 1.0,
+          "valor": "1"
+        },
+        {
+          "rotulo": "1.5",
+          "numero": 1.5,
+          "valor": "1.5"
+        },
+        {
+          "rotulo": "2",
+          "numero": 2.0,
+          "valor": "2"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "gamma",
+      "pagina": "picture",
+      "rotulo": "Gama",
+      "ajuda": "O gama da imagem, 2,4 no padrão 15 do jogo (gama x 0,0533 + 1,6).",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "15",
+      "valores": [
+        {
+          "rotulo": "0",
+          "numero": 0.0,
+          "valor": "0"
+        },
+        {
+          "rotulo": "1",
+          "numero": 1.0,
+          "valor": "1"
+        },
+        {
+          "rotulo": "2",
+          "numero": 2.0,
+          "valor": "2"
+        },
+        {
+          "rotulo": "3",
+          "numero": 3.0,
+          "valor": "3"
+        },
+        {
+          "rotulo": "4",
+          "numero": 4.0,
+          "valor": "4"
+        },
+        {
+          "rotulo": "5",
+          "numero": 5.0,
+          "valor": "5"
+        },
+        {
+          "rotulo": "6",
+          "numero": 6.0,
+          "valor": "6"
+        },
+        {
+          "rotulo": "7",
+          "numero": 7.0,
+          "valor": "7"
+        },
+        {
+          "rotulo": "8",
+          "numero": 8.0,
+          "valor": "8"
+        },
+        {
+          "rotulo": "9",
+          "numero": 9.0,
+          "valor": "9"
+        },
+        {
+          "rotulo": "10",
+          "numero": 10.0,
+          "valor": "10"
+        },
+        {
+          "rotulo": "11",
+          "numero": 11.0,
+          "valor": "11"
+        },
+        {
+          "rotulo": "12",
+          "numero": 12.0,
+          "valor": "12"
+        },
+        {
+          "rotulo": "13",
+          "numero": 13.0,
+          "valor": "13"
+        },
+        {
+          "rotulo": "14",
+          "numero": 14.0,
+          "valor": "14"
+        },
+        {
+          "rotulo": "15",
+          "numero": 15.0,
+          "valor": "15"
+        },
+        {
+          "rotulo": "16",
+          "numero": 16.0,
+          "valor": "16"
+        },
+        {
+          "rotulo": "17",
+          "numero": 17.0,
+          "valor": "17"
+        },
+        {
+          "rotulo": "18",
+          "numero": 18.0,
+          "valor": "18"
+        },
+        {
+          "rotulo": "19",
+          "numero": 19.0,
+          "valor": "19"
+        },
+        {
+          "rotulo": "20",
+          "numero": 20.0,
+          "valor": "20"
+        },
+        {
+          "rotulo": "21",
+          "numero": 21.0,
+          "valor": "21"
+        },
+        {
+          "rotulo": "22",
+          "numero": 22.0,
+          "valor": "22"
+        },
+        {
+          "rotulo": "23",
+          "numero": 23.0,
+          "valor": "23"
+        },
+        {
+          "rotulo": "24",
+          "numero": 24.0,
+          "valor": "24"
+        },
+        {
+          "rotulo": "25",
+          "numero": 25.0,
+          "valor": "25"
+        },
+        {
+          "rotulo": "26",
+          "numero": 26.0,
+          "valor": "26"
+        },
+        {
+          "rotulo": "27",
+          "numero": 27.0,
+          "valor": "27"
+        },
+        {
+          "rotulo": "28",
+          "numero": 28.0,
+          "valor": "28"
+        },
+        {
+          "rotulo": "29",
+          "numero": 29.0,
+          "valor": "29"
+        },
+        {
+          "rotulo": "30",
+          "numero": 30.0,
+          "valor": "30"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "sync_interval",
+      "pagina": "picture",
+      "rotulo": "Intervalo de sincronização",
+      "ajuda": "Atualizações de tela por quadro; define a taxa de quadros somente enquanto o limite de taxa de quadros é 0.",
+      "efeito": "Reset",
+      "quando": "Reconstrói os recursos gráficos pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "1",
+          "numero": 1.0,
+          "valor": "1"
+        },
+        {
+          "rotulo": "2",
+          "numero": 2.0,
+          "valor": "2"
+        },
+        {
+          "rotulo": "3",
+          "numero": 3.0,
+          "valor": "3"
+        },
+        {
+          "rotulo": "4",
+          "numero": 4.0,
+          "valor": "4"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "desired_fps",
+      "pagina": "untested",
+      "rotulo": "Taxa de quadros desejada",
+      "ajuda": "Uma taxa de quadros que o jogo mantém junto ao limite; não foi encontrado nenhum código que leia esse valor.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "30",
+          "numero": 30.0,
+          "valor": "30"
+        },
+        {
+          "rotulo": "40",
+          "numero": 40.0,
+          "valor": "40"
+        },
+        {
+          "rotulo": "60",
+          "numero": 60.0,
+          "valor": "60"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "directional_shadow_quality",
+      "pagina": "untested",
+      "rotulo": "Qualidade de sombra do sol",
+      "ajuda": "Qualidade das sombras do sol.",
+      "efeito": "Reset",
+      "quando": "Reconstrói os recursos gráficos pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "global_illumination_quality",
+      "pagina": "untested",
+      "rotulo": "Qualidade da iluminação global",
+      "ajuda": "Qualidade da iluminação global.",
+      "efeito": "Reset",
+      "quando": "Reconstrói os recursos gráficos pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "graphics_quality_preset",
+      "pagina": "untested",
+      "rotulo": "Predefinição gráfica",
+      "ajuda": "O número da predefinição gráfica do jogo; não foi encontrado nenhum código que leia esse valor.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "0",
+          "numero": 0.0,
+          "valor": "0"
+        },
+        {
+          "rotulo": "1",
+          "numero": 1.0,
+          "valor": "1"
+        },
+        {
+          "rotulo": "2",
+          "numero": 2.0,
+          "valor": "2"
+        },
+        {
+          "rotulo": "3",
+          "numero": 3.0,
+          "valor": "3"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "lighting_quality",
+      "pagina": "untested",
+      "rotulo": "Qualidade da iluminação",
+      "ajuda": "Qualidade da iluminação.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "local_shadow_quality",
+      "pagina": "untested",
+      "rotulo": "Qualidade de sombra local",
+      "ajuda": "Qualidade das sombras de luzes locais.",
+      "efeito": "Reset",
+      "quando": "Reconstrói os recursos gráficos pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "mirror_quality",
+      "pagina": "untested",
+      "rotulo": "Qualidade de espelhos",
+      "ajuda": "Qualidade dos reflexos de espelhos.",
+      "efeito": "Reset",
+      "quando": "Reconstrói os recursos gráficos pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "particle_quality",
+      "pagina": "untested",
+      "rotulo": "Qualidade de partículas",
+      "ajuda": "Qualidade das partículas.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "reflection_quality",
+      "pagina": "untested",
+      "rotulo": "Qualidade de reflexos",
+      "ajuda": "Qualidade dos reflexos.",
+      "efeito": "Reset",
+      "quando": "Reconstrói os recursos gráficos pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "subsurface_scatter_quality",
+      "pagina": "untested",
+      "rotulo": "Espalhamento subsuperficial",
+      "ajuda": "Qualidade do espalhamento subsuperficial (pele e semelhantes).",
+      "efeito": "Reset",
+      "quando": "Reconstrói os recursos gráficos pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "tessellation",
+      "pagina": "untested",
+      "rotulo": "Tesselação",
+      "ajuda": "Nível de tesselação.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "texture_quality",
+      "pagina": "untested",
+      "rotulo": "Qualidade de textura",
+      "ajuda": "Qualidade de textura; não foi encontrado nenhum código que leia esse valor.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "volumetrics_quality",
+      "pagina": "untested",
+      "rotulo": "Qualidade dos volumétricos",
+      "ajuda": "Qualidade de efeitos volumétricos, como neblina e feixes de luz.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "water_quality",
+      "pagina": "untested",
+      "rotulo": "Qualidade da água",
+      "ajuda": "Qualidade da água.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "async_compute_enabled",
+      "pagina": "untested",
+      "rotulo": "Computação assíncrona",
+      "ajuda": "Permite que o jogo execute trabalho na fila de computação assíncrona.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "desativado",
+          "numero": 0.0,
+          "valor": "off"
+        },
+        {
+          "rotulo": "ativado",
+          "numero": 1.0,
+          "valor": "on"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "alpha_transmission",
+      "pagina": "untested",
+      "rotulo": "Luz em superfícies finas",
+      "ajuda": "Qualidade da luz através de superfícies finas (folhas, tecido).",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "bvh_quality",
+      "pagina": "untested",
+      "rotulo": "Qualidade de estruturas RT",
+      "ajuda": "Qualidade das estruturas de ray tracing.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "damage_models_enabled",
+      "pagina": "untested",
+      "rotulo": "Modelos de dano",
+      "ajuda": "Modelos de dano de veículos e objetos.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "desativado",
+          "numero": 0.0,
+          "valor": "off"
+        },
+        {
+          "rotulo": "ativado",
+          "numero": 1.0,
+          "valor": "on"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "decal_quality",
+      "pagina": "untested",
+      "rotulo": "Qualidade de decalques",
+      "ajuda": "Qualidade dos decalques.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "decoration_texture_shift",
+      "pagina": "untested",
+      "rotulo": "Redução textura decorativa",
+      "ajuda": "Resolução das texturas de decoração, como redução em potência de dois.",
+      "efeito": "Reset",
+      "quando": "Reconstrói os recursos gráficos pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "0",
+          "numero": 0.0,
+          "valor": "0"
+        },
+        {
+          "rotulo": "1",
+          "numero": 1.0,
+          "valor": "1"
+        },
+        {
+          "rotulo": "2",
+          "numero": 2.0,
+          "valor": "2"
+        },
+        {
+          "rotulo": "3",
+          "numero": 3.0,
+          "valor": "3"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "deepsurface_quality",
+      "pagina": "untested",
+      "rotulo": "Qualidade superfície profunda",
+      "ajuda": "Qualidade de superfícies profundas (neve, lama, areia que se deforma).",
+      "efeito": "Reset",
+      "quando": "Reconstrói os recursos gráficos pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "directional_screen_space_shadow_quality",
+      "pagina": "untested",
+      "rotulo": "Sombras do sol em tela",
+      "ajuda": "Qualidade das sombras do sol em espaço de tela.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "0",
+          "numero": 0.0,
+          "valor": "0"
+        },
+        {
+          "rotulo": "1",
+          "numero": 1.0,
+          "valor": "1"
+        },
+        {
+          "rotulo": "2",
+          "numero": 2.0,
+          "valor": "2"
+        },
+        {
+          "rotulo": "3",
+          "numero": 3.0,
+          "valor": "3"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "fur_display_quality",
+      "pagina": "untested",
+      "rotulo": "Qualidade de pelagem",
+      "ajuda": "Qualidade da pelagem.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "grass_lod",
+      "pagina": "untested",
+      "rotulo": "Distância de detalhe da grama",
+      "ajuda": "Escala de distância do detalhe da grama.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "0.25",
+          "numero": 0.25,
+          "valor": "0.25"
+        },
+        {
+          "rotulo": "0.5",
+          "numero": 0.5,
+          "valor": "0.5"
+        },
+        {
+          "rotulo": "0.75",
+          "numero": 0.75,
+          "valor": "0.75"
+        },
+        {
+          "rotulo": "1",
+          "numero": 1.0,
+          "valor": "1"
+        },
+        {
+          "rotulo": "1.5",
+          "numero": 1.5,
+          "valor": "1.5"
+        },
+        {
+          "rotulo": "2",
+          "numero": 2.0,
+          "valor": "2"
+        },
+        {
+          "rotulo": "4",
+          "numero": 4.0,
+          "valor": "4"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "hair_gpu_memory_budget",
+      "pagina": "untested",
+      "rotulo": "Orçamento de memória de cabelo",
+      "ajuda": "Orçamento de memória de cabelo na placa.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "hair_simulation_quality",
+      "pagina": "untested",
+      "rotulo": "Qualidade de cabelo simulado",
+      "ajuda": "Qualidade da simulação de cabelo.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "object_detail_distance",
+      "pagina": "untested",
+      "rotulo": "Distância de detalhe de objetos",
+      "ajuda": "Escala de distância do detalhe de objetos.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "0.25",
+          "numero": 0.25,
+          "valor": "0.25"
+        },
+        {
+          "rotulo": "0.5",
+          "numero": 0.5,
+          "valor": "0.5"
+        },
+        {
+          "rotulo": "0.75",
+          "numero": 0.75,
+          "valor": "0.75"
+        },
+        {
+          "rotulo": "1",
+          "numero": 1.0,
+          "valor": "1"
+        },
+        {
+          "rotulo": "1.5",
+          "numero": 1.5,
+          "valor": "1.5"
+        },
+        {
+          "rotulo": "2",
+          "numero": 2.0,
+          "valor": "2"
+        },
+        {
+          "rotulo": "4",
+          "numero": 4.0,
+          "valor": "4"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "texture_distance_all",
+      "pagina": "untested",
+      "rotulo": "Distância de textura, todas",
+      "ajuda": "Escala de distância de detalhe de textura, todas as texturas.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "0.25",
+          "numero": 0.25,
+          "valor": "0.25"
+        },
+        {
+          "rotulo": "0.5",
+          "numero": 0.5,
+          "valor": "0.5"
+        },
+        {
+          "rotulo": "0.75",
+          "numero": 0.75,
+          "valor": "0.75"
+        },
+        {
+          "rotulo": "1",
+          "numero": 1.0,
+          "valor": "1"
+        },
+        {
+          "rotulo": "1.5",
+          "numero": 1.5,
+          "valor": "1.5"
+        },
+        {
+          "rotulo": "2",
+          "numero": 2.0,
+          "valor": "2"
+        },
+        {
+          "rotulo": "4",
+          "numero": 4.0,
+          "valor": "4"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "texture_distance_high_mat",
+      "pagina": "untested",
+      "rotulo": "Distância de textura, mat. alta",
+      "ajuda": "Escala de distância de detalhe de textura, materiais em alta definição.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "0.0625",
+          "numero": 0.0625,
+          "valor": "0.0625"
+        },
+        {
+          "rotulo": "0.125",
+          "numero": 0.125,
+          "valor": "0.125"
+        },
+        {
+          "rotulo": "0.1875",
+          "numero": 0.1875,
+          "valor": "0.1875"
+        },
+        {
+          "rotulo": "0.25",
+          "numero": 0.25,
+          "valor": "0.25"
+        },
+        {
+          "rotulo": "0.375",
+          "numero": 0.375,
+          "valor": "0.375"
+        },
+        {
+          "rotulo": "0.5",
+          "numero": 0.5,
+          "valor": "0.5"
+        },
+        {
+          "rotulo": "1",
+          "numero": 1.0,
+          "valor": "1"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "texture_distance_medium_mat",
+      "pagina": "untested",
+      "rotulo": "Dist. de textura, mat. média",
+      "ajuda": "Escala de distância de detalhe de textura, materiais em definição média.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "0.125",
+          "numero": 0.125,
+          "valor": "0.125"
+        },
+        {
+          "rotulo": "0.25",
+          "numero": 0.25,
+          "valor": "0.25"
+        },
+        {
+          "rotulo": "0.375",
+          "numero": 0.375,
+          "valor": "0.375"
+        },
+        {
+          "rotulo": "0.5",
+          "numero": 0.5,
+          "valor": "0.5"
+        },
+        {
+          "rotulo": "0.75",
+          "numero": 0.75,
+          "valor": "0.75"
+        },
+        {
+          "rotulo": "1",
+          "numero": 1.0,
+          "valor": "1"
+        },
+        {
+          "rotulo": "2",
+          "numero": 2.0,
+          "valor": "2"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "texture_distance_low_mat",
+      "pagina": "untested",
+      "rotulo": "Dist. de textura, mat. baixa",
+      "ajuda": "Escala de distância de detalhe de textura, materiais em baixa definição.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "0.25",
+          "numero": 0.25,
+          "valor": "0.25"
+        },
+        {
+          "rotulo": "0.5",
+          "numero": 0.5,
+          "valor": "0.5"
+        },
+        {
+          "rotulo": "0.75",
+          "numero": 0.75,
+          "valor": "0.75"
+        },
+        {
+          "rotulo": "1",
+          "numero": 1.0,
+          "valor": "1"
+        },
+        {
+          "rotulo": "1.5",
+          "numero": 1.5,
+          "valor": "1.5"
+        },
+        {
+          "rotulo": "2",
+          "numero": 2.0,
+          "valor": "2"
+        },
+        {
+          "rotulo": "4",
+          "numero": 4.0,
+          "valor": "4"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "texture_distance_buildings",
+      "pagina": "untested",
+      "rotulo": "Distância de textura, edifícios",
+      "ajuda": "Escala de distância de detalhe de textura, edifícios.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "0.25",
+          "numero": 0.25,
+          "valor": "0.25"
+        },
+        {
+          "rotulo": "0.5",
+          "numero": 0.5,
+          "valor": "0.5"
+        },
+        {
+          "rotulo": "0.75",
+          "numero": 0.75,
+          "valor": "0.75"
+        },
+        {
+          "rotulo": "1",
+          "numero": 1.0,
+          "valor": "1"
+        },
+        {
+          "rotulo": "1.5",
+          "numero": 1.5,
+          "valor": "1.5"
+        },
+        {
+          "rotulo": "2",
+          "numero": 2.0,
+          "valor": "2"
+        },
+        {
+          "rotulo": "4",
+          "numero": 4.0,
+          "valor": "4"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "texture_distance_objects",
+      "pagina": "untested",
+      "rotulo": "Distância de textura, objetos",
+      "ajuda": "Escala de distância de detalhe de textura, objetos.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "0.25",
+          "numero": 0.25,
+          "valor": "0.25"
+        },
+        {
+          "rotulo": "0.5",
+          "numero": 0.5,
+          "valor": "0.5"
+        },
+        {
+          "rotulo": "0.75",
+          "numero": 0.75,
+          "valor": "0.75"
+        },
+        {
+          "rotulo": "1",
+          "numero": 1.0,
+          "valor": "1"
+        },
+        {
+          "rotulo": "1.5",
+          "numero": 1.5,
+          "valor": "1.5"
+        },
+        {
+          "rotulo": "2",
+          "numero": 2.0,
+          "valor": "2"
+        },
+        {
+          "rotulo": "4",
+          "numero": 4.0,
+          "valor": "4"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "texture_distance_hd_models",
+      "pagina": "untested",
+      "rotulo": "Dist. de textura, modelos HD",
+      "ajuda": "Escala de distância de detalhe de textura, modelos em alta definição.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "0.25",
+          "numero": 0.25,
+          "valor": "0.25"
+        },
+        {
+          "rotulo": "0.5",
+          "numero": 0.5,
+          "valor": "0.5"
+        },
+        {
+          "rotulo": "0.75",
+          "numero": 0.75,
+          "valor": "0.75"
+        },
+        {
+          "rotulo": "1",
+          "numero": 1.0,
+          "valor": "1"
+        },
+        {
+          "rotulo": "1.5",
+          "numero": 1.5,
+          "valor": "1.5"
+        },
+        {
+          "rotulo": "2",
+          "numero": 2.0,
+          "valor": "2"
+        },
+        {
+          "rotulo": "4",
+          "numero": 4.0,
+          "valor": "4"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "texture_distance_lone_hd",
+      "pagina": "untested",
+      "rotulo": "Dist. de textura, HD sem pai",
+      "ajuda": "Escala de distância de detalhe de textura, modelos em alta definição sem pai.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "0.25",
+          "numero": 0.25,
+          "valor": "0.25"
+        },
+        {
+          "rotulo": "0.5",
+          "numero": 0.5,
+          "valor": "0.5"
+        },
+        {
+          "rotulo": "0.75",
+          "numero": 0.75,
+          "valor": "0.75"
+        },
+        {
+          "rotulo": "1",
+          "numero": 1.0,
+          "valor": "1"
+        },
+        {
+          "rotulo": "1.5",
+          "numero": 1.5,
+          "valor": "1.5"
+        },
+        {
+          "rotulo": "2",
+          "numero": 2.0,
+          "valor": "2"
+        },
+        {
+          "rotulo": "4",
+          "numero": 4.0,
+          "valor": "4"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "texture_distance_distant",
+      "pagina": "untested",
+      "rotulo": "Distância de textura, distantes",
+      "ajuda": "Escala de distância de detalhe de textura, modelos distantes.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "0.5",
+          "numero": 0.5,
+          "valor": "0.5"
+        },
+        {
+          "rotulo": "1",
+          "numero": 1.0,
+          "valor": "1"
+        },
+        {
+          "rotulo": "1.5",
+          "numero": 1.5,
+          "valor": "1.5"
+        },
+        {
+          "rotulo": "2",
+          "numero": 2.0,
+          "valor": "2"
+        },
+        {
+          "rotulo": "3",
+          "numero": 3.0,
+          "valor": "3"
+        },
+        {
+          "rotulo": "4",
+          "numero": 4.0,
+          "valor": "4"
+        },
+        {
+          "rotulo": "8",
+          "numero": 8.0,
+          "valor": "8"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "texture_distance_far_1",
+      "pagina": "untested",
+      "rotulo": "Dist. de textura, distante 1",
+      "ajuda": "Escala de distância de detalhe de textura, modelos distantes, nível 1.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "1",
+          "numero": 1.0,
+          "valor": "1"
+        },
+        {
+          "rotulo": "2",
+          "numero": 2.0,
+          "valor": "2"
+        },
+        {
+          "rotulo": "3",
+          "numero": 3.0,
+          "valor": "3"
+        },
+        {
+          "rotulo": "4",
+          "numero": 4.0,
+          "valor": "4"
+        },
+        {
+          "rotulo": "6",
+          "numero": 6.0,
+          "valor": "6"
+        },
+        {
+          "rotulo": "8",
+          "numero": 8.0,
+          "valor": "8"
+        },
+        {
+          "rotulo": "16",
+          "numero": 16.0,
+          "valor": "16"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "texture_distance_far_2",
+      "pagina": "untested",
+      "rotulo": "Dist. de textura, distante 2",
+      "ajuda": "Escala de distância de detalhe de textura, modelos distantes, nível 2.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "2",
+          "numero": 2.0,
+          "valor": "2"
+        },
+        {
+          "rotulo": "4",
+          "numero": 4.0,
+          "valor": "4"
+        },
+        {
+          "rotulo": "6",
+          "numero": 6.0,
+          "valor": "6"
+        },
+        {
+          "rotulo": "8",
+          "numero": 8.0,
+          "valor": "8"
+        },
+        {
+          "rotulo": "12",
+          "numero": 12.0,
+          "valor": "12"
+        },
+        {
+          "rotulo": "16",
+          "numero": 16.0,
+          "valor": "16"
+        },
+        {
+          "rotulo": "32",
+          "numero": 32.0,
+          "valor": "32"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "texture_distance_far_3",
+      "pagina": "untested",
+      "rotulo": "Dist. de textura, distante 3",
+      "ajuda": "Escala de distância de detalhe de textura, modelos distantes, nível 3.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "4",
+          "numero": 4.0,
+          "valor": "4"
+        },
+        {
+          "rotulo": "8",
+          "numero": 8.0,
+          "valor": "8"
+        },
+        {
+          "rotulo": "12",
+          "numero": 12.0,
+          "valor": "12"
+        },
+        {
+          "rotulo": "16",
+          "numero": 16.0,
+          "valor": "16"
+        },
+        {
+          "rotulo": "24",
+          "numero": 24.0,
+          "valor": "24"
+        },
+        {
+          "rotulo": "32",
+          "numero": 32.0,
+          "valor": "32"
+        },
+        {
+          "rotulo": "64",
+          "numero": 64.0,
+          "valor": "64"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "texture_distance_far_4",
+      "pagina": "untested",
+      "rotulo": "Dist. de textura, distante 4",
+      "ajuda": "Escala de distância de detalhe de textura, modelos distantes, nível 4.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "8",
+          "numero": 8.0,
+          "valor": "8"
+        },
+        {
+          "rotulo": "16",
+          "numero": 16.0,
+          "valor": "16"
+        },
+        {
+          "rotulo": "24",
+          "numero": 24.0,
+          "valor": "24"
+        },
+        {
+          "rotulo": "32",
+          "numero": 32.0,
+          "valor": "32"
+        },
+        {
+          "rotulo": "48",
+          "numero": 48.0,
+          "valor": "48"
+        },
+        {
+          "rotulo": "64",
+          "numero": 64.0,
+          "valor": "64"
+        },
+        {
+          "rotulo": "128",
+          "numero": 128.0,
+          "valor": "128"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "small_cull_threshold",
+      "pagina": "untested",
+      "rotulo": "Descarte de objetos pequenos",
+      "ajuda": "Tamanho abaixo do qual objetos pequenos não são desenhados.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "0",
+          "numero": 0.0,
+          "valor": "0"
+        },
+        {
+          "rotulo": "0.5",
+          "numero": 0.5,
+          "valor": "0.5"
+        },
+        {
+          "rotulo": "1",
+          "numero": 1.0,
+          "valor": "1"
+        },
+        {
+          "rotulo": "2",
+          "numero": 2.0,
+          "valor": "2"
+        },
+        {
+          "rotulo": "4",
+          "numero": 4.0,
+          "valor": "4"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "texture_upgrades_a_frame",
+      "pagina": "untested",
+      "rotulo": "Atualiz. de textura/quadro",
+      "ajuda": "O sistema de streaming faz no máximo esta quantidade de atualizações de detalhe de textura por quadro.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "1",
+          "numero": 1.0,
+          "valor": "1"
+        },
+        {
+          "rotulo": "2",
+          "numero": 2.0,
+          "valor": "2"
+        },
+        {
+          "rotulo": "5",
+          "numero": 5.0,
+          "valor": "5"
+        },
+        {
+          "rotulo": "10",
+          "numero": 10.0,
+          "valor": "10"
+        },
+        {
+          "rotulo": "20",
+          "numero": 20.0,
+          "valor": "20"
+        },
+        {
+          "rotulo": "40",
+          "numero": 40.0,
+          "valor": "40"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "texture_streaming_quality",
+      "pagina": "untested",
+      "rotulo": "Streaming de texturas",
+      "ajuda": "Qualidade do streaming de texturas.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "lens_flares_screen_res_div_exponent",
+      "pagina": "untested",
+      "rotulo": "Resol. de reflexos de lente",
+      "ajuda": "Resolução dos reflexos de lente, reduzida em potência de dois em relação à tela.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "0",
+          "numero": 0.0,
+          "valor": "0"
+        },
+        {
+          "rotulo": "1",
+          "numero": 1.0,
+          "valor": "1"
+        },
+        {
+          "rotulo": "2",
+          "numero": 2.0,
+          "valor": "2"
+        },
+        {
+          "rotulo": "3",
+          "numero": 3.0,
+          "valor": "3"
+        },
+        {
+          "rotulo": "4",
+          "numero": 4.0,
+          "valor": "4"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "people_texture_limit",
+      "pagina": "untested",
+      "rotulo": "Limite de textura de pedestres",
+      "ajuda": "Qualidade máxima de textura de pedestres.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "people_props_texture_limit",
+      "pagina": "untested",
+      "rotulo": "Limite textura props pedestres",
+      "ajuda": "Qualidade máxima de textura de adereços de pedestres.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "pom_quality",
+      "pagina": "untested",
+      "rotulo": "Qualidade oclusão paralaxe",
+      "ajuda": "Qualidade do mapeamento de oclusão por paralaxe.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "rt_directional_shadows",
+      "pagina": "untested",
+      "rotulo": "Sombras do sol por ray tracing",
+      "ajuda": "Sombras do sol por ray tracing.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "rt_local_shadows",
+      "pagina": "untested",
+      "rotulo": "Sombras locais por ray tracing",
+      "ajuda": "Sombras de luzes locais por ray tracing.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "rt_lod_light_shadows",
+      "pagina": "untested",
+      "rotulo": "Sombras de luzes distantes RT",
+      "ajuda": "Sombras de luzes distantes por ray tracing.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "desativado",
+          "numero": 0.0,
+          "valor": "off"
+        },
+        {
+          "rotulo": "ativado",
+          "numero": 1.0,
+          "valor": "on"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "rt_dynamic_shadows",
+      "pagina": "untested",
+      "rotulo": "Sombras móveis por RT",
+      "ajuda": "Sombras de objetos em movimento por ray tracing.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "desativado",
+          "numero": 0.0,
+          "valor": "off"
+        },
+        {
+          "rotulo": "ativado",
+          "numero": 1.0,
+          "valor": "on"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "shadow_alpha_shadow_quality",
+      "pagina": "untested",
+      "rotulo": "Qualidade sombras translúcidas",
+      "ajuda": "Qualidade das sombras de superfícies translúcidas.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "shadow_alpha_tinted_shadows",
+      "pagina": "untested",
+      "rotulo": "Sombras translúcidas coloridas",
+      "ajuda": "Sombras coloridas de superfícies translúcidas.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "desativado",
+          "numero": 0.0,
+          "valor": "off"
+        },
+        {
+          "rotulo": "ativado",
+          "numero": 1.0,
+          "valor": "on"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "shadow_grass_shadows",
+      "pagina": "untested",
+      "rotulo": "Sombras da grama",
+      "ajuda": "Qualidade das sombras da grama.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "shadow_long_shadows",
+      "pagina": "untested",
+      "rotulo": "Sombras longas",
+      "ajuda": "Sombras longas.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "desativado",
+          "numero": 0.0,
+          "valor": "off"
+        },
+        {
+          "rotulo": "ativado",
+          "numero": 1.0,
+          "valor": "on"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "shadow_particle_shadows",
+      "pagina": "untested",
+      "rotulo": "Sombras de partículas",
+      "ajuda": "Sombras de partículas.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "desativado",
+          "numero": 0.0,
+          "valor": "off"
+        },
+        {
+          "rotulo": "ativado",
+          "numero": 1.0,
+          "valor": "on"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "shadow_soft_shadows",
+      "pagina": "untested",
+      "rotulo": "Sombras suaves",
+      "ajuda": "Sombras suaves.",
+      "efeito": "Reset",
+      "quando": "Reconstrói os recursos gráficos pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "sharpen_intensity",
+      "pagina": "untested",
+      "rotulo": "Intensidade de nitidez (av.)",
+      "ajuda": "Uma segunda intensidade de nitidez, da parte avançada; não foi encontrado nenhum código que leia esse valor.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "0",
+          "numero": 0.0,
+          "valor": "0"
+        },
+        {
+          "rotulo": "0.25",
+          "numero": 0.25,
+          "valor": "0.25"
+        },
+        {
+          "rotulo": "0.5",
+          "numero": 0.5,
+          "valor": "0.5"
+        },
+        {
+          "rotulo": "0.75",
+          "numero": 0.75,
+          "valor": "0.75"
+        },
+        {
+          "rotulo": "1",
+          "numero": 1.0,
+          "valor": "1"
+        },
+        {
+          "rotulo": "1.25",
+          "numero": 1.25,
+          "valor": "1.25"
+        },
+        {
+          "rotulo": "1.5",
+          "numero": 1.5,
+          "valor": "1.5"
+        },
+        {
+          "rotulo": "2",
+          "numero": 2.0,
+          "valor": "2"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "ssro_sample_count",
+      "pagina": "untested",
+      "rotulo": "Amostras em espaço de tela",
+      "ajuda": "Amostras do reflexo e da oclusão em espaço de tela.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "1",
+          "numero": 1.0,
+          "valor": "1"
+        },
+        {
+          "rotulo": "2",
+          "numero": 2.0,
+          "valor": "2"
+        },
+        {
+          "rotulo": "4",
+          "numero": 4.0,
+          "valor": "4"
+        },
+        {
+          "rotulo": "8",
+          "numero": 8.0,
+          "valor": "8"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "transfer_queues_enabled",
+      "pagina": "untested",
+      "rotulo": "Filas de transferência",
+      "ajuda": "Permite que o jogo use suas filas de transferência.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "desativado",
+          "numero": 0.0,
+          "valor": "off"
+        },
+        {
+          "rotulo": "ativado",
+          "numero": 1.0,
+          "valor": "on"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "tree_quality",
+      "pagina": "untested",
+      "rotulo": "Qualidade de árvores",
+      "ajuda": "Qualidade das árvores.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "tree_tessellation_enabled",
+      "pagina": "untested",
+      "rotulo": "Tesselação de árvores",
+      "ajuda": "Tesselação de árvores.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "desativado",
+          "numero": 0.0,
+          "valor": "off"
+        },
+        {
+          "rotulo": "ativado",
+          "numero": 1.0,
+          "valor": "on"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "imposter_quality",
+      "pagina": "untested",
+      "rotulo": "Qualidade de impostores",
+      "ajuda": "Qualidade dos impostores (substitutos planos para objetos distantes).",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "vehicle_lod_bias",
+      "pagina": "untested",
+      "rotulo": "Viés de detalhe de veículos",
+      "ajuda": "Viés de detalhe de veículos.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "-1",
+          "numero": -1.0,
+          "valor": "-1"
+        },
+        {
+          "rotulo": "-0.5",
+          "numero": -0.5,
+          "valor": "-0.5"
+        },
+        {
+          "rotulo": "0",
+          "numero": 0.0,
+          "valor": "0"
+        },
+        {
+          "rotulo": "0.5",
+          "numero": 0.5,
+          "valor": "0.5"
+        },
+        {
+          "rotulo": "1",
+          "numero": 1.0,
+          "valor": "1"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "vehicle_texture_limit",
+      "pagina": "untested",
+      "rotulo": "Limite de textura de veículos",
+      "ajuda": "Qualidade máxima de textura de veículos.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "vehicle_hd_count",
+      "pagina": "untested",
+      "rotulo": "Veículos em alta definição",
+      "ajuda": "Veículos em alta definição ao mesmo tempo.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "0",
+          "numero": 0.0,
+          "valor": "0"
+        },
+        {
+          "rotulo": "1",
+          "numero": 1.0,
+          "valor": "1"
+        },
+        {
+          "rotulo": "2",
+          "numero": 2.0,
+          "valor": "2"
+        },
+        {
+          "rotulo": "3",
+          "numero": 3.0,
+          "valor": "3"
+        },
+        {
+          "rotulo": "4",
+          "numero": 4.0,
+          "valor": "4"
+        },
+        {
+          "rotulo": "6",
+          "numero": 6.0,
+          "valor": "6"
+        },
+        {
+          "rotulo": "8",
+          "numero": 8.0,
+          "valor": "8"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "volumetrics_lighting_quality",
+      "pagina": "untested",
+      "rotulo": "Qualidade de luz volumétrica",
+      "ajuda": "Qualidade da iluminação de efeitos volumétricos.",
+      "efeito": "Reset",
+      "quando": "Reconstrói os recursos gráficos pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "volumetrics_raymarch_resolution_unclamped",
+      "pagina": "untested",
+      "rotulo": "Volumetria em resolução total",
+      "ajuda": "Ray marching de efeitos volumétricos sem limitação de resolução.",
+      "efeito": "Reset",
+      "quando": "Reconstrói os recursos gráficos pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "desativado",
+          "numero": 0.0,
+          "valor": "off"
+        },
+        {
+          "rotulo": "ativado",
+          "numero": 1.0,
+          "valor": "on"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "water_lighting_quality",
+      "pagina": "untested",
+      "rotulo": "Qualidade de iluminação da água",
+      "ajuda": "Qualidade da iluminação da água.",
+      "efeito": "Reset",
+      "quando": "Reconstrói os recursos gráficos pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "water_reflection_res_x",
+      "pagina": "untested",
+      "rotulo": "Largura do reflexo da água",
+      "ajuda": "Largura do reflexo da água.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "256",
+          "numero": 256.0,
+          "valor": "256"
+        },
+        {
+          "rotulo": "512",
+          "numero": 512.0,
+          "valor": "512"
+        },
+        {
+          "rotulo": "1024",
+          "numero": 1024.0,
+          "valor": "1024"
+        },
+        {
+          "rotulo": "2048",
+          "numero": 2048.0,
+          "valor": "2048"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "water_reflection_res_y",
+      "pagina": "untested",
+      "rotulo": "Altura do reflexo da água",
+      "ajuda": "Altura do reflexo da água.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "128",
+          "numero": 128.0,
+          "valor": "128"
+        },
+        {
+          "rotulo": "256",
+          "numero": 256.0,
+          "valor": "256"
+        },
+        {
+          "rotulo": "512",
+          "numero": 512.0,
+          "valor": "512"
+        },
+        {
+          "rotulo": "1024",
+          "numero": 1024.0,
+          "valor": "1024"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "water_reflection_ssr",
+      "pagina": "untested",
+      "rotulo": "Reflexo da água em tela",
+      "ajuda": "Reflexos em espaço de tela na água.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "desativado",
+          "numero": 0.0,
+          "valor": "off"
+        },
+        {
+          "rotulo": "ativado",
+          "numero": 1.0,
+          "valor": "on"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "water_simulation_quality",
+      "pagina": "untested",
+      "rotulo": "Qualidade da simulação da água",
+      "ajuda": "Qualidade da simulação da água.",
+      "efeito": "Reset",
+      "quando": "Reconstrói os recursos gráficos pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "water_surface_wave_sim_quality",
+      "pagina": "untested",
+      "rotulo": "Simulação de ondas da água",
+      "ajuda": "Qualidade da simulação de ondas da superfície da água.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "water_tessellation_quality",
+      "pagina": "untested",
+      "rotulo": "Tesselação da água",
+      "ajuda": "Tesselação da água.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "weapon_texture_limit",
+      "pagina": "untested",
+      "rotulo": "Limite de textura de armas",
+      "ajuda": "Qualidade máxima de textura de armas.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "world_height_shadow_quality",
+      "pagina": "untested",
+      "rotulo": "Qualidade sombra do relevo",
+      "ajuda": "Qualidade das sombras do mapa de altura do mundo.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "0",
+          "numero": 0.0,
+          "valor": "0"
+        },
+        {
+          "rotulo": "1",
+          "numero": 1.0,
+          "valor": "1"
+        },
+        {
+          "rotulo": "2",
+          "numero": 2.0,
+          "valor": "2"
+        },
+        {
+          "rotulo": "3",
+          "numero": 3.0,
+          "valor": "3"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "map_msaa",
+      "pagina": "untested",
+      "rotulo": "Multiamostragem do mapa",
+      "ajuda": "Multiamostragem do mapa.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "desativado",
+          "numero": 0.0,
+          "valor": "off"
+        },
+        {
+          "rotulo": "ativado",
+          "numero": 1.0,
+          "valor": "on"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "vrs_enabled",
+      "pagina": "untested",
+      "rotulo": "Sombreamento de taxa variável",
+      "ajuda": "Sombreamento de taxa variável.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "desativado",
+          "numero": 0.0,
+          "valor": "off"
+        },
+        {
+          "rotulo": "ativado",
+          "numero": 1.0,
+          "valor": "on"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "timecycle_quality",
+      "pagina": "untested",
+      "rotulo": "Qualidade do ciclo de horário",
+      "ajuda": "Qualidade dos efeitos de hora do dia.",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "baixo",
+          "numero": 0.0,
+          "valor": "low"
+        },
+        {
+          "rotulo": "médio",
+          "numero": 1.0,
+          "valor": "medium"
+        },
+        {
+          "rotulo": "alto",
+          "numero": 2.0,
+          "valor": "high"
+        },
+        {
+          "rotulo": "ultra",
+          "numero": 3.0,
+          "valor": "ultra"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "texture_level_bias",
+      "pagina": "untested",
+      "rotulo": "Viés de nível de textura",
+      "ajuda": "Viés de nível de textura adicionado manualmente (abaixo de 0 mais nítido, acima de 0 mais desfocado).",
+      "efeito": "Now",
+      "quando": "Imediato pelo F10",
+      "padrao": "Definido pelo jogo",
+      "valores": [
+        {
+          "rotulo": "-2",
+          "numero": -2.0,
+          "valor": "-2"
+        },
+        {
+          "rotulo": "-1",
+          "numero": -1.0,
+          "valor": "-1"
+        },
+        {
+          "rotulo": "-0.5",
+          "numero": -0.5,
+          "valor": "-0.5"
+        },
+        {
+          "rotulo": "0",
+          "numero": 0.0,
+          "valor": "0"
+        },
+        {
+          "rotulo": "0.5",
+          "numero": 0.5,
+          "valor": "0.5"
+        },
+        {
+          "rotulo": "1",
+          "numero": 1.0,
+          "valor": "1"
+        }
+      ],
+      "ambiente": ""
+    },
+    {
+      "chave": "pipeline_cache_dir",
+      "pagina": "layer",
+      "rotulo": "Pasta de pipelines",
+      "ajuda": "Caminho da pasta de pipelines. Uma pasta personalizada impede Jogar e Aquecer pelo procedimento validado deste lançador.",
+      "efeito": "Start",
+      "quando": "Na próxima abertura",
+      "padrao": "Pasta pipelines do cache da versão",
+      "tipo": "caminho",
+      "valores": [],
+      "ambiente": "LARP_PIPELINE_CACHE_DIR"
+    },
+    {
+      "chave": "keep_graphics_pipelines",
+      "pagina": "layer",
+      "rotulo": "Manter pipelines gráficos na memória",
+      "ajuda": "Mantém pipelines gráficos aquecidos residentes. Ativar impede Jogar e Aquecer pelo procedimento validado deste lançador.",
+      "efeito": "Start",
+      "quando": "Na próxima abertura",
+      "padrao": "desligado",
+      "valores": [
+        {
+          "rotulo": "Desligado",
+          "valor": "off"
+        },
+        {
+          "rotulo": "Ligado",
+          "valor": "on"
+        }
+      ],
+      "ambiente": "LARP_KEEP_GRAPHICS_PIPELINES"
+    }
+  ]
+}

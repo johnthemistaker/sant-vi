@@ -1,0 +1,9 @@
+
+running 4 tests
+test core::next::tests::next_limits_are_independent_of_legacy_xefg ... ok
+test core::next::tests::next_native_sdk_and_combination_checks ... ok
+test core::settings_schema::tests::next_native_options_roundtrip_without_legacy_aliases ... ok
+test ui::screens::settings::fg_tests::next_preview_uses_private_drafts_and_never_dispatches_legacy_intel ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 31 filtered out; finished in 2.97s
+

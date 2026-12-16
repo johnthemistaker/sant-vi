@@ -1,0 +1,456 @@
+diff --git a/crates/clancy-shader/tests/shadow_tile_count.rs b/crates/clancy-shader/tests/shadow_tile_count.rs
+new file mode 100644
+index 00000000..e72ae5d3
+--- /dev/null
++++ b/crates/clancy-shader/tests/shadow_tile_count.rs
+@@ -0,0 +1,248 @@
++//! The replacements of the two programs that sort the screen's tiles into the sun
++//! shadow lists: `eae3498e6553afa8` counts the tiles of each class, `b8f3f7979d6bbc50`
++//! writes them into the room that was counted. A tile classified differently by the two
++//! lands outside its list.
++
++const COUNT: &str = include_str!("../../../shaders/replace/eae3498e6553afa8.compute.hlsl");
++const WRITE: &str = include_str!("../../../shaders/replace/b8f3f7979d6bbc50.compute.hlsl");
++
++/// The code from `uint mask` to the end of the class selection, without comments and
++/// indentation.
++fn classes(source: &str) -> Vec<&str> {
++    let lines = code(source);
++    let start = lines
++        .iter()
++        .position(|l| l.starts_with("uint mask = 0u;"))
++        .expect("the class selection");
++    let mut depth = 0i32;
++    let mut end = start;
++    for (i, l) in lines.iter().enumerate().skip(start + 1) {
++        depth += l.matches('{').count() as i32 - l.matches('}').count() as i32;
++        if depth == 0 && *l == "}" {
++            end = i;
++            break;
++        }
++    }
++    assert!(end > start, "the class selection does not close");
++    lines[start..=end].to_vec()
++}
++
++#[test]
++fn the_count_and_the_writer_classify_alike() {
++    assert_eq!(classes(COUNT), classes(WRITE));
++}
++
++#[test]
++fn the_count_depends_on_no_wave_size() {
++    let code: String = COUNT
++        .lines()
++        .map(|l| l.split("//").next().unwrap_or(""))
++        .collect::<Vec<_>>()
++        .join("\n");
++    assert!(
++        !code.contains("Wave"),
++        "a wave operation or WaveSize in the count"
++    );
++}
++
++/// The lines of `source` without comments and indentation, empty ones left out.
++fn code(source: &str) -> Vec<&str> {
++    source
++        .lines()
++        .map(|l| l.split("//").next().unwrap_or("").trim())
++        .filter(|l| !l.is_empty())
++        .collect()
++}
++
++/// Where `block` begins in `lines` as consecutive lines, if it does.
++fn find(lines: &[&str], block: &[&str]) -> Option<usize> {
++    lines.windows(block.len()).position(|w| w == block)
++}
++
++/// The one line of `lines` that `is` takes; `what` names it in the failure.
++fn only<'a>(lines: &[&'a str], what: &str, is: impl Fn(&str) -> bool) -> &'a str {
++    let found: Vec<&str> = lines.iter().copied().filter(|l| is(l)).collect();
++    assert_eq!(found.len(), 1, "one line {what}: {found:?}");
++    found[0]
++}
++
++/// The one line of `lines` that begins with `start`.
++fn line<'a>(lines: &[&'a str], start: &str) -> &'a str {
++    only(lines, &format!("begins with {start:?}"), |l| {
++        l.starts_with(start)
++    })
++}
++
++/// The tile, its liveness and its word, right before the class selection.
++const TILE: &[&str] = &[
++    "uint gid = (group << 10u) + t;",
++    "bool live = edge_x > float((gid % width) << 4u) && edge_y > float((gid / width) << 4u) \
++     && gid < count;",
++    "uint word = live ? words[min((count << 1u) + gid, MAX_ELEMENT)] : 0u;",
++];
++
++/// The 25 counters cleared, and every thread past the clearing before any thread adds.
++const CLEARED: &[&str] = &[
++    "if (t < 25u)",
++    "counts[t] = 0u;",
++    "GroupMemoryBarrierWithGroupSync();",
++];
++
++/// Right after the class selection: one added to the counter of each class in the tile's
++/// mask (empty for a tile that is not live), then every thread past all the adds.
++const ADDED: &[&str] = &[
++    "[unroll]",
++    "for (uint c = 0u; c < 25u; c += 1u)",
++    "{",
++    "if ((mask & (1u << c)) != 0u)",
++    "InterlockedAdd(counts[c], 1u);",
++    "}",
++    "GroupMemoryBarrierWithGroupSync();",
++];
++
++/// Right after the adds: threads 0-24 store the group's totals, class c at byte
++/// `group * 100 + 4 c` of table 1 +0x40, only when thread 0 is live; then the program ends.
++const STORED: &[&str] = &[
++    "uint gid0 = group << 10u;",
++    "bool live0 = edge_x > float((gid0 % width) << 4u) && edge_y > float((gid0 / width) << 4u) \
++     && gid0 < count;",
++    "if (live0 && t < 25u)",
++    "{",
++    "uint be = list_word(table1, 64u);",
++    "uint bs = view_shift(be);",
++    "RWByteAddressBuffer bv = ResourceDescriptorHeap[min(be, NULL_SLOT)];",
++    "uint off = group * 100u + (t << 2u);",
++    "uint off_s = off + bs;",
++    "bv.Store(min(off_s < bs ? off : off_s, MAX_BYTE), counts[t]);",
++    "}",
++    "}",
++];
++
++/// The writer fills each class's list from the totals stored here, so they must be exactly
++/// the live tiles of each class in the group: each such tile adds one to its classes'
++/// group-shared counters, between a barrier after the clearing and one before the store.
++#[test]
++fn the_count_adds_each_live_tile_to_its_classes_and_stores_the_totals() {
++    let lines = code(COUNT);
++    let class = classes(COUNT);
++    let class_at = find(&lines, &class).expect("the class selection in the count");
++    let class_end = class_at + class.len();
++    let tile_at = class_at
++        .checked_sub(TILE.len())
++        .expect("the tile before the classes");
++
++    assert_eq!(find(&lines, TILE), Some(tile_at), "the tile");
++    let cleared = find(&lines, CLEARED).expect("the counters cleared");
++    assert!(
++        cleared < tile_at,
++        "the counters cleared before the tile is read"
++    );
++    assert_eq!(find(&lines, ADDED), Some(class_end), "the adds");
++    assert_eq!(
++        find(&lines, STORED),
++        Some(class_end + ADDED.len()),
++        "the store"
++    );
++    assert_eq!(
++        class_end + ADDED.len() + STORED.len(),
++        lines.len(),
++        "the store ends the program"
++    );
++
++    let counters: Vec<&str> = lines
++        .iter()
++        .copied()
++        .filter(|l| l.contains("counts"))
++        .collect();
++    assert_eq!(
++        counters,
++        [
++            "groupshared uint counts[25];",
++            "counts[t] = 0u;",
++            "InterlockedAdd(counts[c], 1u);",
++            "bv.Store(min(off_s < bs ? off : off_s, MAX_BYTE), counts[t]);",
++        ],
++        "the counters are used only to clear, add and store"
++    );
++
++    // The blocks can fail to match: the writer counts by waves, not with these adds.
++    assert_eq!(find(&code(WRITE), ADDED), None);
++}
++
++/// The count and the writer must run on the same groups of the same tiles and read the same
++/// word through the same constants, tiles in a row included, or a tile is counted in one
++/// class or group and listed in another: the same interface, helpers and bounds, the same
++/// group, tables, constants, picture edges and word.
++#[test]
++fn the_count_and_the_writer_read_the_tile_alike() {
++    let count = code(COUNT);
++    let write = code(WRITE);
++    for start in [
++        "cbuffer UserData",
++        "ByteAddressBuffer table_lists",
++        "ByteAddressBuffer view_shifts",
++        "static const uint MAX_BYTE",
++        "static const uint MAX_ELEMENT",
++        "uint list_word(",
++        "uint view_shift(",
++        "[numthreads(",
++        "uint4 u =",
++        "uint table0 =",
++        "uint table1 =",
++        "uint group =",
++        "uint ce =",
++        "bool ce_heap =",
++        "ByteAddressBuffer cv =",
++        "uint4 k =",
++        "uint count =",
++        "uint width =",
++        "uint se =",
++        "uint ss =",
++        "ByteAddressBuffer sv =",
++        "float edge_x =",
++        "float edge_y =",
++    ] {
++        assert_eq!(line(&count, start), line(&write, start), "{start}");
++    }
++
++    // The words are an R32_UINT view: both programs declare it RWBuffer<uint> and read the word
++    // as it stands, with no asuint and no float4 view (README "Descriptors").
++    for (name, lines) in [("count", &count), ("writer", &write)] {
++        assert_eq!(
++            line(lines, "RWBuffer<"),
++            "RWBuffer<uint> words = ResourceDescriptorHeap[min(list_word(table0, 1920u), NULL_SLOT)];",
++            "the {name}'s view of the tile words"
++        );
++        assert_eq!(
++            word_read(lines),
++            "words[min((count << 1u) + gid, MAX_ELEMENT)]",
++            "the {name}'s read of the tile word"
++        );
++        let code = lines.join("\n");
++        assert!(
++            !code.contains("asuint("),
++            "the {name} reads the words through asuint"
++        );
++        assert!(!code.contains("float4"), "the {name} has a float4 view");
++    }
++    // The writer also stores the packed word through the same view, as it is.
++    assert_eq!(
++        line(&write, "words[min(at, MAX_ELEMENT)]"),
++        "words[min(at, MAX_ELEMENT)] = value;",
++        "the writer's store of the tile word"
++    );
++}
++
++/// The expression that reads the tile's word (element 2 count + gid), from `words[` to the
++/// end of the expression.
++fn word_read<'a>(lines: &[&'a str]) -> &'a str {
++    let l = only(lines, "reads the tile's word", |l| {
++        l.contains("words[min((count << 1u) + gid,")
++    });
++    let from = l.find("words[").expect("the read");
++    let end = l
++        .strip_suffix(" : 0u;")
++        .or_else(|| l.strip_suffix(';'))
++        .expect("the read's end");
++    &l[from..end.len()]
++}
+diff --git a/shaders/replace/README.md b/shaders/replace/README.md
+index dd38cf5d..89afd87a 100644
+--- a/shaders/replace/README.md
++++ b/shaders/replace/README.md
+@@ -111,7 +111,11 @@ that computes an index has no such clamp unless it writes one).
+ A buffer in the view heap is viewed as the translation reads it, and must be read the same way:
+ `ByteAddressBuffer` / `RWByteAddressBuffer` (raw) for every untyped access (dword loads, stores, atomics,
+ typed-format loads, and indexed ones at index x the console descriptor's stride); `Buffer<float4>` /
+-`RWBuffer<float4>` for `buffer_load_format` / `buffer_store_format`. A raw view begins on the 16 bytes at or
++`RWBuffer<float4>` for `buffer_load_format` / `buffer_store_format`, except a view the title makes
++`R32_UINT` and fills with packed words, read and written as `Buffer<uint>` / `RWBuffer<uint>` so the
++bits pass unconverted: the tile list at table 0 +0x780 in `b8f3f7979d6bbc50` and `eae3498e6553afa8`. The
++translations of the shadow and raster classifiers that share this list read it as uint too (`uint_buffer`
++in `crates/clancy-shader/src/emit/by_hash.rs`). A raw view begins on the 16 bytes at or
+ below the console view's start: add the slot's shift from `t253` to every byte offset through it, unless the
+ sum passes 2^32, and take it from a size (`shifted(slot, offset)` in the files here). Texture atomics: `R32_UINT`
+ (`RWTexture*<uint>`) for 32-bit, `R32G32_UINT` (`RWTexture*<uint2>`) for 64-bit operations.
+diff --git a/shaders/replace/b8f3f7979d6bbc50.compute.hlsl b/shaders/replace/b8f3f7979d6bbc50.compute.hlsl
+index 0c222f0e..d61b8682 100644
+--- a/shaders/replace/b8f3f7979d6bbc50.compute.hlsl
++++ b/shaders/replace/b8f3f7979d6bbc50.compute.hlsl
+@@ -19,13 +19,13 @@
+ // 0xf7c); a barrier (0xfbc); thread 0, if live, makes the counts of each class exclusive sums over the 16
+ // waves (0xfe8-0x1024) and puts the group's first element of class c, the dword at element s6, byte 4 c of
+ // table 1 +0x40, into dword 800 + c (0x1028-0x1048); a barrier (0x105c); then each live thread, per class c
+-// of its mask, stores (y << 8) | x | (word << 16) in the four components of table 0 +0x780's typed buffer at
++// of its mask, stores (y << 8) | x | (word << 16) in table 0 +0x780's typed buffer (the tile list) at
+ // element (dword c of table 1 +0x20) + dword 800 + c + dword c * 32 + w + its count below (0x1060-0x110c).
+ // The program writes memory there alone.
+ //
+ // The interface is the translation's: user data b0 space0, 8 dwords (4: table 0, root parameter 0; 5: table 1,
+ // root parameter 1; 6: Other(260)); t252, t253 space1; views from the heap typed as the translation's handles
+-// (table 0 +0x780 RWBuffer<float4>, read .x and written whole; table 1 +0x0 a raw SRV; +0x20 and +0x40 raw
++// (table 0 +0x780 RWBuffer<uint>, the R32_UINT tile list; table 1 +0x0 a raw SRV; +0x20 and +0x40 raw
+ // UAVs, read only, their strides 8 and 100 the translation's, from the container's resource entries; +0x60 a
+ // constant view read as raw bytes, README "Descriptors"). [numthreads(1024, 1, 1)] and
+ // [WaveSize(32)] as the translation: the code takes host waves of 32.
+@@ -97,8 +97,8 @@
+ // - The console's v_rcp_iflag_f32 (0x58) is an approximation; here, as in the translation, a division. The
+ //   corrections (0x98-0xc4) make the quotient exact for s10 != 0; for s10 == 0 the result is the host's
+ //   conversion of +inf.
+-// - The typed buffer is read and written as the translation types it, RWBuffer<float4>, the word as the bits
+-//   of x: that the bits reach the texel unchanged rests on the format of the host's view.
++// - The typed buffer is the tile list, an R32_UINT view of packed words: read and written as
++//   RWBuffer<uint>, so the bits reach the texel unchanged (a float view of it would convert them).
+ // - The strides of table 1 +0x40 and +0x20 (100, 8) are the translation's, not read in the listing (they are
+ //   the console descriptors').
+ // - The bounds kept above, for want of a bound in the listing.
+@@ -169,7 +169,7 @@ void main(uint3 group_id : SV_GroupID)
+     uint count = k.y;
+     uint width = k.z;
+     // 0x38: table 0 +0x780, the typed buffer read at 0x124 and written at 0x10f4.
+-    RWBuffer<float4> words = ResourceDescriptorHeap[min(list_word(table0, 1920u), NULL_SLOT)];
++    RWBuffer<uint> words = ResourceDescriptorHeap[min(list_word(table0, 1920u), NULL_SLOT)];
+ 
+     uint x, y;
+     divide(gid, width, y, x);                   // v1 = x, v2 = y
+@@ -189,7 +189,7 @@ void main(uint3 group_id : SV_GroupID)
+     uint word = 0u;
+     if (in_x && in_y && gid < count)
+     {
+-        word = asuint(words[min((count << 1u) + gid, MAX_ELEMENT)].x);
++        word = words[min((count << 1u) + gid, MAX_ELEMENT)];
+         live = true;
+     }
+ 
+@@ -285,7 +285,7 @@ void main(uint3 group_id : SV_GroupID)
+ 
+     // 0x1060-0x110c: per class of the thread, its element: the class's first, dword 2 c of table 1 +0x20
+     // (stride 8; descriptor 0x1060, load 0x10b8), plus the group's, the wave's and the lane's; there the word
+-    // (y << 8) | x | (word << 16), in the four components of table 0 +0x780's typed buffer.
++    // (y << 8) | x | (word << 16), in table 0 +0x780's typed buffer (the tile list).
+     if (live)
+     {
+         uint fe = list_word(table1, 32u);
+@@ -300,7 +300,7 @@ void main(uint3 group_id : SV_GroupID)
+                 uint first_c = fv.Load((c << 3u) + fs);
+                 uint in_wave = below[c] + (upper ? xch[lower_wave + c] : 0u);
+                 uint at = first_c + lds[800u + c] + lds[w + (c << 5u)] + in_wave;
+-                words[min(at, MAX_ELEMENT)] = asfloat(uint4(value, value, value, value));
++                words[min(at, MAX_ELEMENT)] = value;
+             }
+         }
+     }
+diff --git a/shaders/replace/eae3498e6553afa8.compute.hlsl b/shaders/replace/eae3498e6553afa8.compute.hlsl
+new file mode 100644
+index 00000000..cf0a5883
+--- /dev/null
++++ b/shaders/replace/eae3498e6553afa8.compute.hlsl
+@@ -0,0 +1,112 @@
++// eae3498e6553afa8, compute: the count pass of CS_WriteRasterClassificationResults (the sibling of
++// b8f3f7979d6bbc50, which writes the lists). For each group of 1024 tiles, how many fall in each of the 25
++// classes: 25 dwords at element s6 (stride 100) of table 1 +0x40. A later pass turns them into the list
++// offsets b8f3 writes at and the indirect group counts of the CS_ShadowRenderTiled* programs.
++//
++// The console counts per wave of 64 and sums over the 16 waves in group-shared memory. Only the totals leave
++// the program, so here each thread adds its own tile to a group-shared counter: no wave operation, no
++// numbering of threads, any host wave size.
++//
++// Why replaced: on an NVIDIA 32-lane host under vkd3d-proton the translation's counts came out far too low
++// (120 tiles in the 18 shadow lists where 1386 had their bit set), so the writer's ranges overlapped and the
++// sun showed in a few 16 x 16 tiles only. Why the translation miscounts there is not established.
++//
++// Tile and liveness as in b8f3 (the tiles in a row, k.z, is used as it stands, as on the console); the classes
++// are b8f3's block, kept identical (crates/clancy-shader/tests/shadow_tile_count.rs): the writer fills exactly
++// the room counted here. The tile words are an R32_UINT view, read as RWBuffer<uint> (README "Descriptors"),
++// as b8f3 reads and writes them. As on the console, a group whose thread 0 is not live writes nothing.
++
++#include "view_heap_layout.hlsli"
++
++cbuffer UserData : register(b0, space0) { uint4 ud[2]; };   // ud[1].x table 0, .y table 1, .z Other(260)
++
++ByteAddressBuffer table_lists : register(t252, space1);
++ByteAddressBuffer view_shifts : register(t253, space1);
++
++static const uint MAX_BYTE = 2147483584u;
++static const uint MAX_ELEMENT = 134217727u;
++
++groupshared uint counts[25];
++
++uint list_word(uint table, uint b) { return table_lists.Load(((table + b) >> 5u) << 2u); }
++uint view_shift(uint e) { return view_shifts.Load(min(e, 2097151u) << 2u); }
++
++[numthreads(1024, 1, 1)]
++void main(uint3 group_id : SV_GroupID, uint t : SV_GroupIndex)
++{
++    uint4 u = ud[1u];
++    uint table0 = u.x;
++    uint table1 = u.y;
++    uint group = group_id.x + u.z;
++
++    if (t < 25u)
++        counts[t] = 0u;
++    GroupMemoryBarrierWithGroupSync();
++
++    // Table 1 +0x60, constants: .x flags, .y the tile count, .z tiles in a row.
++    uint ce = list_word(table1, 96u);
++    bool ce_heap = (ce >> 31u) != 0u;
++    ByteAddressBuffer cv = ResourceDescriptorHeap[min(ce_heap ? HEAP_VIEW_SLOT : ce, NULL_SLOT)];
++    uint4 k = cv.Load4(min(ce_heap ? (ce << 4u) : 0u, MAX_BYTE));
++    uint count = k.y;
++    uint width = k.z;                           // as the console and b8f3: no clamp
++    RWBuffer<uint> words = ResourceDescriptorHeap[min(list_word(table0, 1920u), NULL_SLOT)];
++
++    // Table 1 +0x0: the floats at bytes 68 and 72, the picture's size.
++    uint se = list_word(table1, 0u);
++    uint ss = view_shift(se);
++    ByteAddressBuffer sv = ResourceDescriptorHeap[min(se, NULL_SLOT)];
++    float edge_x = asfloat(sv.Load(68u + ss));
++    float edge_y = asfloat(sv.Load(72u + ss));
++
++    uint gid = (group << 10u) + t;
++    bool live = edge_x > float((gid % width) << 4u) && edge_y > float((gid / width) << 4u) && gid < count;
++
++    uint word = live ? words[min((count << 1u) + gid, MAX_ELEMENT)] : 0u;
++
++    // 0x138-0x280: its classes, at most two, as a mask.
++    uint mask = 0u;
++    if (live && (word & 1u) != 0u)
++    {
++        bool b10 = ((word >> 10u) & 1u) != 0u;
++        bool b11 = ((word >> 11u) & 1u) != 0u;
++        bool b13 = ((word >> 13u) & 1u) != 0u;
++        bool a = (word & 0x200u) == 0u && ((word & 16u) | ((k.x >> 8u) & 1u)) != 0u;   // 0x154, 0x168, 0x1c4
++        uint c0;
++        if ((word & 2u) == 0u)                  // 0x1cc
++        {
++            if (b11) c0 = b10 ? 15u : (a ? 12u : 10u);                                    // 0x1d8, 0x1e0
++            else c0 = b10 ? 6u : (a ? 3u : 1u);                                           // 0x1ec, 0x1f4
++        }
++        else
++        {
++            if (b11) c0 = a ? (b10 ? 14u : 11u) : (b10 ? 13u : 9u);                       // 0x208-0x21c
++            else c0 = a ? (b10 ? 5u : 2u) : (b10 ? 4u : 0u);                              // 0x228, 0x230
++        }
++        mask = 1u << c0;                        // 0x25c, 0x270
++        if ((word & 0x2004u) != 0u)             // 0x190, 0x1b0, 0x240
++        {
++            uint c1 = (((word >> 6u) & 1u) | 18u) + (b13 ? 2u : 0u);                      // 0x244-0x254
++            mask |= 1u << c1;                   // 0x278, 0x280
++        }
++    }
++    [unroll]
++    for (uint c = 0u; c < 25u; c += 1u)
++    {
++        if ((mask & (1u << c)) != 0u)
++            InterlockedAdd(counts[c], 1u);
++    }
++    GroupMemoryBarrierWithGroupSync();
++
++    uint gid0 = group << 10u;
++    bool live0 = edge_x > float((gid0 % width) << 4u) && edge_y > float((gid0 / width) << 4u) && gid0 < count;
++    if (live0 && t < 25u)
++    {
++        uint be = list_word(table1, 64u);
++        uint bs = view_shift(be);
++        RWByteAddressBuffer bv = ResourceDescriptorHeap[min(be, NULL_SLOT)];
++        uint off = group * 100u + (t << 2u);
++        uint off_s = off + bs;
++        bv.Store(min(off_s < bs ? off : off_s, MAX_BYTE), counts[t]);
++    }
++}

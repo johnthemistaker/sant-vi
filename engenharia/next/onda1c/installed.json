@@ -1,0 +1,33 @@
+{
+  "commit": "ea02f1b65628728b73da058d0586321804bf81a0",
+  "previous": "04982b546388b15bc5ca16c11e41bfb490541210",
+  "hashes": {
+    "suporte/NOTICE": "d39b38781d2e03df67ea319e0497f58713909ba5716d9e5a883b09264074f2d3",
+    "bin/vodka.exe": "5c8b0973f3c324e55ea83081198f562cda05e9b65e0b98949a8acb38445edf01",
+    "suporte/build.json": "08319073f02529e325a2da3edec1bf2d60e71e1402ec0ffa6535f1be79f12c28",
+    "launcher/capacidades-builds.json": "afaf9e98f96bc84e16fc987e093eee9dba18bf59c0b813cc8d74f0d2459125cc",
+    "launcher/versoes.json": "35c9c9191296b222d04e39749f1b302b5c4a60d432081042b59805118b759464"
+  },
+  "backup": "fechamento-192817-684943",
+  "pre_game": {
+    "added": 5,
+    "removed": 0,
+    "modified": [
+      "pipelines\\blobs\\warm-manifest-v1.bin",
+      "pipelines\\created-pipelines.bin",
+      "pipelines\\drawn-pipelines.txt",
+      "pipelines\\quad-pipelines.txt",
+      "pipelines\\s3-cost-fc5428efd7f7525f76cfb4c1fe28811e431af65a51c1b4912315d07bfccc2f5c.txt"
+    ]
+  },
+  "settings_same_since_initial": true,
+  "profile": "series-s",
+  "budget": "2800",
+  "records": 94511,
+  "preserved_original": 94505,
+  "files": 105875,
+  "manifest": "416d9f77f916f2dd3c0c15736736c8a32aeac64e8e9065c13c49ed159432b4d6",
+  "tree": "45f202e0f9e7c2434edc4d56e3ab0228c72af0e6398e8845ffdbdd8cc8950639",
+  "initial_tree": "202a2f6d1126695726de85615278a2f35a70c8b5d4f7ef6792a9c8bd2d2df12d",
+  "dry_equal": true
+}

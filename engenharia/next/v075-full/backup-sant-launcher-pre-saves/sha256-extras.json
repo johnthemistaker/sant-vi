@@ -1,0 +1,17 @@
+[
+  {
+    "Algorithm": "SHA256",
+    "Hash": "DDE64573AFA87D9071D41551D8EC3DDC34C39CF455C732D77BACE921C5DECBE3",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\executar-procedimento.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "C041860F4BF96EF4EB1EDFB41E699E28C5C652954AB2C1B9DA6DCCD54EFB19C8",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\procedimento.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "BC9524430E82FAAC0EADA0139CB33317814442E65E23610163D0C3AC8CAF55D1",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\Atualizar Sant Launcher.cmd"
+  }
+]

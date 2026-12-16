@@ -1,0 +1,50 @@
+{
+  "4e816e1ef600ddcf.compute.dxil": {
+    "before": {
+      "barriers": 5,
+      "threads": [
+        "NumThreads=(64,1,1)"
+      ],
+      "stores": 4,
+      "wave": [
+        "WaveSize=32"
+      ],
+      "exponent_tests": 0
+    },
+    "after": {
+      "barriers": 5,
+      "threads": [
+        "NumThreads=(64,1,1)"
+      ],
+      "stores": 4,
+      "wave": [
+        "WaveSize=32"
+      ],
+      "exponent_tests": 0
+    },
+    "old": "c232d4ad6225e4bcb44b192019a98d8cc4bd3d850b1badd0279170d49dfd0cbb",
+    "new": "4dfe2d8c92c4eafed18509c5e3e14eb4bdd9561f06d265d8c848bb5450b321c2"
+  },
+  "6871d6e4b3ac9a10.compute.dxil": {
+    "before": {
+      "barriers": 19,
+      "threads": [
+        "NumThreads=(64,1,1)"
+      ],
+      "stores": 26,
+      "wave": [],
+      "exponent_tests": 0
+    },
+    "after": {
+      "barriers": 19,
+      "threads": [
+        "NumThreads=(64,1,1)"
+      ],
+      "stores": 26,
+      "wave": [],
+      "exponent_tests": 100
+    },
+    "old": "f8413fd5efafc3055aba1c6f06e315f3e8ec3d240523239729d18e6cb66129f8",
+    "new": "0177e87a6ca3e471e8e9bd4c1e9420679aa339d35990508eb0926d94157f5c4d"
+  }
+}

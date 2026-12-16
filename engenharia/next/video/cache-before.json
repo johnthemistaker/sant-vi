@@ -1,0 +1,20 @@
+{
+  "id": "7678ad1a29104dcae46ad9e742fcae7cb776d4ebe6f8c4a1a27ea491a30f4094",
+  "records": 88838,
+  "blobs": {
+    "files": 76943,
+    "bytes": 2330972926,
+    "index": "5e1f860207b4ff35db557e9110a65dd737bec0c0ec9d9692891e57831d963aea"
+  },
+  "shaders": {
+    "files": 25906,
+    "bytes": 843542386,
+    "index": "da6e880436863e00b391d58f9d64cff10f97046e54c056c9385c62894786016c"
+  },
+  "metadata": {
+    "warm-manifest-v1.bin": "eee4a0c0667d361d7b6816bf868b97dd9e7b5194f47fd41772ea37c3112c48d4",
+    "created-pipelines.bin": "06f4afd2ff3c215cdf63cbb80163f0d1ba31d63541a6faceb3cc1f9d2e14698f",
+    "created-shaders.bin": "caf6861cefbf6cd018039304e8b6a62e4b1bcd93bc5490e484289511c49ff4d9",
+    "preparado-fc5428efd7f7525f76cfb4c1fe28811e431af65a51c1b4912315d07bfccc2f5c": "ce2611ac4c7a360e56779dae1325ab8719bb2a23dd5858dd0a59a2513b5b217d"
+  }
+}

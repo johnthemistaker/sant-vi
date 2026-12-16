@@ -1,0 +1,27 @@
+{
+  "commit": "91540b50d14db9d06dbc6c141ff567473ac9bfca",
+  "sha256": "1220a7128530f262832578a24eb5e5dc7561042cf05bfbbe45761d7b55347921",
+  "marker": "VODKA-BUILD-ID:sant-next-91540b50d14db9d06dbc6c141ff567473ac9bfca;",
+  "backup": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-d0f1dc52",
+  "original": {
+    "bin/SantVi.exe": "ae10b832e6111207a0014231d4685a720a5637db465aa26798e3bee6419e9ef6",
+    "bin/shader-replace/4e816e1ef600ddcf.compute.dxil": "c232d4ad6225e4bcb44b192019a98d8cc4bd3d850b1badd0279170d49dfd0cbb",
+    "bin/shader-replace/6871d6e4b3ac9a10.compute.dxil": "f8413fd5efafc3055aba1c6f06e315f3e8ec3d240523239729d18e6cb66129f8",
+    "suporte/build.json": "a04d254566ac59b9636259b897f315cd1375423b7fd54831a302e9d024081641",
+    "launcher/versoes.json": "a66dda831210a6502b17dfa3261385e0789db149a82b520b0e104655e2817dc7",
+    "launcher/capacidades-builds.json": "7bec7b9c8abe730d25944eed10248325e212afcc28343df828aa4ad0894de725"
+  },
+  "new": {
+    "4e816e1ef600ddcf.compute.dxil": "4dfe2d8c92c4eafed18509c5e3e14eb4bdd9561f06d265d8c848bb5450b321c2",
+    "6871d6e4b3ac9a10.compute.dxil": "0177e87a6ca3e471e8e9bd4c1e9420679aa339d35990508eb0926d94157f5c4d"
+  },
+  "files": 196,
+  "env": 29,
+  "epoch": "a018883b3991082352b04d5beb92725f7c089198646656e80aa538b79aa22ead",
+  "shaderCacheCommit": "05cb7953e258c3d22bae8370c31145a79117e7b8",
+  "metadata": {
+    "build.json": "896d58d57a6a8c668118fdf4d9af56b28ac06e26135d4fac3db539b60d2d5df1",
+    "versoes.json": "d908e5dc7971ff9aeb0e16c7dd0e75d970b92e2c332ba6a676cb609bdd54e2b1",
+    "capacidades-builds.json": "ece0b727138bbbe586185ed80bf0208065ed3e1f7d1b2ec0409ae48a36b1ad02"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "commit": "05cb7953e258c3d22bae8370c31145a79117e7b8",
+  "previous": "dacc6c0547bde89cf63e8272e2cabfffef78cfa2",
+  "sha256": "54969afcb40a0d3bca6579e7b2700d25f226ea614391418f5611e335d1f11d47",
+  "previous_sha256": "079d34bf4339f8bf5a1e168ee7e0bff18a8554e2fc19887d6e81cd116953e01f",
+  "perfil_sha256": "6d6810fc8d9fede77a3986c1b6f60906b9b8b8ed714e9aa26876d20c76a5a2ad",
+  "epoch": "a018883b3991082352b04d5beb92725f7c089198646656e80aa538b79aa22ead",
+  "shader_files_unchanged": 196,
+  "dry_runs": {
+    "launcher": "ok",
+    "direct": "ok"
+  },
+  "settings_sha256": "453f67a1ff00046b6664fad02b7a02d41dd8334cb26f83f186f6caeb23afe6c9",
+  "backup": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-dacc6c05",
+  "backup_index": {
+    "bin/SantVi.exe": "079d34bf4339f8bf5a1e168ee7e0bff18a8554e2fc19887d6e81cd116953e01f",
+    "suporte/build.json": "d5a22527d918c8f2041665c14ab8d84545bbfb7d616d8b41b93627aa4ae8aee9",
+    "suporte/perfil.json": "b14fa0a647346d4ad5316ffbc17dffb0568713d5eafcff87abd05bf86d276278",
+    "launcher/versoes.json": "9e7cbc09143ad574c532589a836fe51a0d34cf43070edbcbb818f088ca762328",
+    "launcher/capacidades-builds.json": "43aab3ec547178db7506f0194b20b93274d50e3133da49dfee908f9bf7413f17"
+  }
+}

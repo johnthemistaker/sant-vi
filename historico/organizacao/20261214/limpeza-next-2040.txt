@@ -1,0 +1,26 @@
+Inicio 2026-12-14T20:42:35.8648204-03:00 C livre bytes 10798694400
+Cargo C:\Sant-VI-dev\Next-build\target\debug liberado 7.93 GiB
+Cargo C:\Sant-VI-dev\Next-build\target\release liberado 1.3 GiB
+Cargo C:\Users\joaop\Projetos\Lancador\app\target\release liberado 0.46 GiB
+SHA256 OK 25700 arquivos C:\Sant-VI-dev\Next-build\corpus-base -> S:\Sant-VI-dev\historico\bancadas-C\Next-build\testes-20261214\corpus-base.zip 255B38C5025DB40DF0C43F59C3FA57C26D4B329AC1721CD2980F15FF581DB7EE
+Removido C:\Sant-VI-dev\Next-build\corpus-base
+SHA256 OK 25700 arquivos C:\Sant-VI-dev\Next-build\corpus-final -> S:\Sant-VI-dev\historico\bancadas-C\Next-build\testes-20261214\corpus-final.zip 867784FCBCACAD2FD1123157BDAB240AB482AF28420C0C454BA41F3FDC4B09BB
+Removido C:\Sant-VI-dev\Next-build\corpus-final
+SHA256 OK 25700 arquivos C:\Sant-VI-dev\Next-build\corpus-next -> S:\Sant-VI-dev\historico\bancadas-C\Next-build\testes-20261214\corpus-next.zip E7617706B0A19CFC0E0B001FB9841FBE276F7FBBC99305E5CC9EDF94AC4C714F
+Removido C:\Sant-VI-dev\Next-build\corpus-next
+SHA256 OK 190 arquivos C:\Sant-VI-dev\Next-build\validar-b -> S:\Sant-VI-dev\historico\bancadas-C\Next-build\testes-20261214\validar-b.zip 021D47E1637F5BF12C7A12D08BE7AF9D002869049315C77482A8DFA8C45E7FA1
+Removido C:\Sant-VI-dev\Next-build\validar-b
+SHA256 OK 178 arquivos C:\Sant-VI-dev\Next-build\validar-next -> S:\Sant-VI-dev\historico\bancadas-C\Next-build\testes-20261214\validar-next.zip 45842A82AC1BC538FB0BDCA4A53B9E151EC47DB2D84814C16EEBFAD313E4283D
+Removido C:\Sant-VI-dev\Next-build\validar-next
+SHA256 OK 178 arquivos C:\Sant-VI-dev\Next-build\validar-final -> S:\Sant-VI-dev\historico\bancadas-C\Next-build\testes-20261214\validar-final.zip F71CFF73B2B6AD29D60D1475C5B435357687D363D3C398B318B91D1FE01E08FF
+Removido C:\Sant-VI-dev\Next-build\validar-final
+Fim 2026-12-14T20:50:55.7581828-03:00 C livre bytes 24145489920
+Cache C:\Users\joaop\.t3\caches\npm\%40openai%2Fcodex\_cacache 1771 MiB
+Cache C:\Users\joaop\AppData\Local\npm-cache\_cacache 629 MiB
+Cache C:\Users\joaop\AppData\Local\pip\cache\http-v2 197 MiB
+Cache C:\Users\joaop\AppData\Local\BraveSoftware\Brave-Browser\User Data\Default\Cache\Cache_Data 228 MiB
+Cache C:\Users\joaop\AppData\Roaming\fluxer\Cache\Cache_Data 261 MiB
+Cache C:\Users\joaop\AppData\Local\BraveSoftware\Brave-Browser\User Data\Default\Code Cache\js 189 MiB
+Cache C:\Users\joaop\AppData\Roaming\fluxer\Code Cache\js 139 MiB
+Cache C:\Users\joaop\AppData\Local\BraveSoftware\Brave-Browser\User Data\Default\Code Cache\wasm 181 MiB
+Cache C:\Users\joaop\AppData\Roaming\fluxer\Code Cache\wasm 0 MiB

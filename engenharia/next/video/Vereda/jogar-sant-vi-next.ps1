@@ -1,0 +1,134 @@
+#Requires -Version 7.5
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory)][string]$Config,
+    [ValidateSet('seco','partida','preload','backup')][string]$Modo = 'seco',
+    [ValidateSet('','series-s','series-x')][string]$Console = '',
+    [ValidateRange(2,4)][int]$IntelXeFG,
+    [switch]$IntelXeSS,
+    [switch]$Seco
+)
+$ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'procedimento.ps1')
+
+. (Join-Path $PSScriptRoot 'video-next.ps1')
+try {
+    $item = Ler-Catalogo | Where-Object id -CEQ 'sant-vi-next'
+    if (!$item -or ($Console -and $Console -ne 'series-x')) { throw 'Sant-VI Next usa Series X.' }
+    $raizNext = 'C:\Sant-VI-dev\Sant-VI-Next'
+    $configEsperado = Join-Path $raizNext 'suporte\build.json'
+    $perfil = Join-Path $raizNext 'suporte\perfil.json'
+    $bin = Join-Path $raizNext 'bin'
+    $exe = Join-Path $bin 'vodka.exe'
+    $diretorioPartida = Join-Path $raizNext 'partida'
+    $cache = Join-Path $diretorioPartida 'cache'
+    $instanciaVereda = Join-Path (Split-Path $PSScriptRoot) 'Sant-VI\forks\sant-vi-next'
+    $dados = Join-Path $instanciaVereda 'data'
+    $pastaTitulo = Join-Path $dados '7952987A'
+    $settings = Join-Path $pastaTitulo 'settings.ini'
+    $storage = Join-Path $pastaTitulo 'storage'
+    $slots = Join-Path $pastaTitulo 'saves'
+    $temporarios = Join-Path $raizNext 'temporarios'
+    if ([IO.Path]::GetFullPath($Config) -ine $configEsperado -or $item.configCandidata -ine $configEsperado -or
+        $item.exe -ine $exe -or $item.console -cne 'series-x' -or $item.streamBudget -ne 2800 -or
+        $item.LARP_CACHE_DIR -ine $cache -or $item.ambiente.LARP_DATA_DIR -ine $dados -or !$item.galeriaCompartilhada) {
+        throw 'O catálogo diverge da instalação Sant-VI Next do Vereda.'
+    }
+    foreach ($path in $configEsperado,$perfil,$exe,$dados,$settings,$storage,$saveComum,$cache,$temporarios) {
+        Confirmar-Caminho $path
+    }
+    if (!(Test-Path -LiteralPath $storage -PathType Container)) { throw "Galeria ausente: $storage" }
+    $vinculo = Get-Item -LiteralPath $slots -Force
+    if ($vinculo.LinkType -ne 'Junction' -or $vinculo.LinkTarget -ine $saveComum -or
+        !(Test-Path -LiteralPath $saveComum -PathType Container)) {
+        throw 'A junção de saves precisa apontar para o save pessoal do Vereda.'
+    }
+    $iniTexto = Get-Content -LiteralPath $settings -Raw
+    $video = Ler-OpcoesVideoNext $iniTexto $IntelXeFG $IntelXeSS.IsPresent
+    $build = Get-Content -LiteralPath $configEsperado -Raw | ConvertFrom-Json -AsHashtable
+    if ($item.commit -cne $build.commit -or $item.sha256 -ine $build.files['bin/vodka.exe'] -or
+        (Hash-Arquivo $exe) -ine $item.sha256 -or (Hash-Arquivo $perfil) -ine $build.files['suporte/perfil.json']) {
+        throw 'A identidade do executável ou do perfil do pacote diverge.'
+    }
+    $titulo = [IO.Path]::GetFullPath($build.title)
+    $jogo = Split-Path $titulo
+    $gameDir = (Get-Content -LiteralPath (Join-Path $instancia 'game-dir.txt') -TotalCount 1).Trim()
+    Confirmar-Caminho $titulo
+    if ($jogo -ine $gameDir -or [IO.Path]::GetFileName($titulo) -ine 'game_scarlett_master.exe' -or
+        !(Test-Path -LiteralPath $titulo -PathType Leaf)) { throw 'Instalação do jogo divergente.' }
+
+    $ambiente = Get-Content -LiteralPath $perfil -Raw | ConvertFrom-Json -AsHashtable
+    # The standalone profile also contains its own picture settings.
+    foreach ($option in 'RESOLUTION','UPSCALER','UPSCALER_SCALE','FRAME_RATE','FRAME_GENERATION','FRAME_GENERATOR','XESS_FG','RR','REFLEX','FRAME_WARP') {
+        $ambiente.Remove("LARP_$option")
+    }
+    $ambiente.LARP_XESS_PATH = Join-Path $bin 'xess'
+    $ambiente.LARP_GAME_DIR = $jogo
+    $ambiente.LARP_DATA_DIR = $dados
+    $ambiente.LARP_CACHE_DIR = $cache
+    $ambiente.LARP_SHADER_REPLACE = Join-Path $bin 'shader-replace'
+    $ambiente.LARP_DLSS_PATH = Join-Path $bin 'dlss'
+    $ambiente.LARP_STREAMLINE_DIR = Join-Path $bin 'streamline'
+    $ambiente.LARP_S3_PLAN = Join-Path $raizNext 'resident.s3'
+    $ambiente.LARP_S3_COST_EPOCH = $build.epoch
+    $catalogado = $item.ambiente.Clone()
+    $catalogado.LARP_CACHE_DIR = $item.LARP_CACHE_DIR
+    if ((Hash-Ambiente $catalogado) -cne (Hash-Ambiente $ambiente)) { throw 'O ambiente de lançamento diverge do catálogo.' }
+    Confirmar-BibliotecasVideoNext $video $build $raizNext
+    foreach ($pair in $video.GetEnumerator()) { $ambiente[$pair.Key] = $pair.Value }
+    $argumentos = @('run',$titulo,'--execute','--console','series-x','--stream-budget','2800')
+    $indice = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'galeria-compartilhada.json') -Raw | ConvertFrom-Json
+    if ($storage -notin $indice.pastas) { throw 'A galeria da Next está fora do índice compartilhado.' }
+
+    if ($Seco -or $Modo -eq 'seco') {
+        $manifesto = Ler-Manifesto (Join-Path $cache 'pipelines\blobs\warm-manifest-v1.bin')
+        $stamp = Join-Path $cache "preparado-$($build.epoch)"
+        $cachePreparado = (Test-Path -LiteralPath $stamp -PathType Leaf) -and
+            (Get-Content -LiteralPath $stamp -Raw).Trim() -ceq ($build.shaderCacheCommit ?? $build.commit) -and
+            (Test-Path -LiteralPath (Join-Path $cache 'shaders') -PathType Container)
+        Escrever-Etapa exe ok 'Executável e SHA-256 conferidos.'
+        Escrever-Etapa abrir plano 'Ambiente, save pessoal e argumentos conferidos em modo seco.'
+        [ordered]@{
+            modoXeLL=[bool]$video.LARP_XESS_FG; frameWarpExperimental=($video.LARP_FRAME_WARP -eq 'on')
+            build=$item.commit; options=$ambiente; play=@($exe) + $argumentos
+            settings=$settings; save=$vinculo.LinkTarget; galeria=$storage
+            cacheShadersPreparado=[bool]$cachePreparado; manifestoAnteriorEncontrado=[bool]$manifesto
+        } | ConvertTo-Json -Depth 8
+        exit 0
+    }
+    if ($Modo -eq 'preload') { throw 'Sant-VI Next reutiliza os shaders preparados e atualiza o manifesto ao jogar.' }
+    if ($Modo -eq 'partida' -and $item.partidaLiberada -eq $false) { throw 'Partida retida no catálogo.' }
+    if (Test-Path -LiteralPath $pausa) { throw 'A fila está pausada.' }
+
+    $dono = "owner=lancador-sant-vi-next pid=$PID"
+    Entrar-Trava $dono $false
+    try {
+        $pesados += 'MiniXS'
+        Confirmar-PCDisponivel
+        if ($Modo -eq 'backup') {
+            $backups = Join-Path $instanciaVereda 'backups'
+            Fazer-Backup -Prefixo 'sant-vi-next'
+            exit 0
+        }
+        if ((Test-Path -LiteralPath $alerta) -or !(Test-Path -LiteralPath (Join-Path $evidencias 'validacao-liberada.json') -PathType Leaf)) {
+            throw 'A vigia ou a validação do ambiente bloqueou a execução.'
+        }
+        if ((Hash-Arquivo $exe) -ine $item.sha256) { throw 'O executável mudou antes de jogar.' }
+        if ((Get-Content -LiteralPath $settings -Raw) -cne $iniTexto) { throw 'O INI mudou durante o despacho. Tente novamente.' }
+        $run = Join-Path $sessoes "sant-vi-next\$(Get-Date -Format yyyyMMdd-HHmmss-fff)-$PID"
+        Confirmar-Caminho $run
+        $null = [IO.Directory]::CreateDirectory($run)
+        $plano = [pscustomobject]@{
+            Exe=$exe; Argumentos=@('run', ('"' + $titulo + '"')) + $argumentos[2..6]
+            Ambiente=$ambiente; DiretorioTrabalho=$diretorioPartida; Temporarios=$temporarios
+        }
+        Write-Host "Sessão: $run"
+        $null = Executar-Passagem $plano $run $false ''
+    } finally {
+        Remover-MarcadorProprio $trava $dono
+    }
+    exit 0
+} catch {
+    [Console]::Error.WriteLine("Erro: $($_.Exception.Message)")
+    exit 1
+}

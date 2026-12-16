@@ -1,0 +1,28 @@
+{
+  "commit": "102ef1b742eafd389e34928dca80779383a068da",
+  "sha256": "e4e01a274974b0ecc3a51ad03c89890570f7067049afd4392b6fbc009419a34d",
+  "marker": "VODKA-BUILD-ID:sant-next-102ef1b742eafd389e34928dca80779383a068da;",
+  "backup": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-130a8771",
+  "original": {
+    "bin/SantVi.exe": "8a137a5f639e5df81dc4ee7500744ce8fb58cbd4cce0580dccbe0db1c351f5c6",
+    "bin/shader-replace/002e93a6cc2aa355.compute.dxil": "29a9b3b7e9771f6f13161212b82cc83ec6afad7132f9e17a9f675b0e4d6799e3",
+    "bin/shader-replace/07c93bfb77fecebb.compute.dxil": "7cc196a3f7decc337f35036853e84d75bc9d219c416569f6efc86e17f7ddb150",
+    "bin/shader-replace/0e64f14fae060d04.compute.dxil": "a036d1497769df4aa1af18259cc45afaea24ea9f6331abd96c7150272bc164e7",
+    "bin/shader-replace/96ccb14ef981fd85.compute.dxil": "d7c036663398cc2d890d7d87cb618006ae2762d3f50148b7dd0c4cc923721ba0",
+    "bin/shader-replace/dbdbf36298727135.compute.dxil": "0d7b22c15933e3129e7c94c99827ac9f7b6239e4e39bbfa8a007d493a5178862",
+    "suporte/build.json": "4d3db9c214c279d7f2fcf51703293d94c117c1c918e7eebe1f97b7d8c532ab58",
+    "suporte/perfil.json": "6d6810fc8d9fede77a3986c1b6f60906b9b8b8ed714e9aa26876d20c76a5a2ad",
+    "launcher/versoes.json": "3592f6a09cc35fdfbdf9ee3d33ecba06d04cfc9dac02d513cdbdeeea737cc3b1"
+  },
+  "new": {
+    "002e93a6cc2aa355.compute.dxil": "4acb8c74c1ef58f8ac8c932005b8ff78b2d35c4418c2f721c3e4a527318206ff",
+    "07c93bfb77fecebb.compute.dxil": "892295ba195c17b764f8d2c6fbe281fdd094bd9204feaa1b4ead236ee704a9c8",
+    "0e64f14fae060d04.compute.dxil": "11a4b4eaf90f26e33d3834c4238827ab0f687c7b9e156a7c32878fdd6797abee",
+    "96ccb14ef981fd85.compute.dxil": "05c6552e8122994dd100fdb4096ab1f2b83803082714a51203714f00a01ab2cf",
+    "dbdbf36298727135.compute.dxil": "8d8bf3bafef3137e2828fbe93189c31f4daf16491ce48d1b25976f169ba18ee7"
+  },
+  "files": 196,
+  "env": 29,
+  "epoch": "a018883b3991082352b04d5beb92725f7c089198646656e80aa538b79aa22ead",
+  "shaderCacheCommit": "05cb7953e258c3d22bae8370c31145a79117e7b8"
+}

@@ -1,0 +1,170 @@
+[
+  {
+    "path": "Sant Launcher.exe",
+    "sha256": "0AFB70FAAF8B739ED0600ACEBC881981E33F51774823EDC1D3D9D5E5D5A37C92"
+  },
+  {
+    "path": "jogar-sant-vi-next.ps1",
+    "sha256": "7E84131447080F769732B7CA74C04B36DAB2A9B114366B8F99052B6A7C192EEC"
+  },
+  {
+    "path": "executar-procedimento.ps1",
+    "sha256": "1444061514CDD8D0B815FB667F81C6233742D1625D53569E7720331D767E6361"
+  },
+  {
+    "path": "procedimento.ps1",
+    "sha256": "08B18FD1169AC8C536ECB86B5B1DA11052226ED54FFFD519C630A7E807AE03C4"
+  },
+  {
+    "path": "app\\build.rs",
+    "sha256": "A5C7054B220735D72B9D81E893C087C241DAEB17B699F6F58ACF283EB50AF44F"
+  },
+  {
+    "path": "app\\assets\\sant-launcher.ico",
+    "sha256": "5778BA6DBA0B9BF40CFF6E885ADE1ABE90C7A328331739A3119C64C5C427A1CF"
+  },
+  {
+    "path": "app\\assets\\sant-launcher.png",
+    "sha256": "65B444DA185EE00E2BE03F55367662496EC145FBFA94F129FD51E93368EA87EA"
+  },
+  {
+    "path": "app\\src\\main.rs",
+    "sha256": "BE716489FBB3F181D6B3E1C25DEF2143C28A42BE5F878567199791EF9ABD3F35"
+  },
+  {
+    "path": "app\\src\\window.rs",
+    "sha256": "9DB7235C10A6093C57682DED43FE3BF8C52EFD3D6FFD62A992E4F2B7D8B44841"
+  },
+  {
+    "path": "app\\src\\core\\capabilities.rs",
+    "sha256": "8E5B8AA7AC850F633E0244A6BA83E16F439D9534A35E63B403F3CA41C0D8B475"
+  },
+  {
+    "path": "app\\src\\core\\fixture.rs",
+    "sha256": "3614CB08DD5C3D4D88609FBA729987DDDD90832837E5C5F269E06EF7D44E476E"
+  },
+  {
+    "path": "app\\src\\core\\launcher.rs",
+    "sha256": "FF32DA6A190E4B7126B760F22AE248859B3DDD8F52EFBBB6EB158214AC704DE7"
+  },
+  {
+    "path": "app\\src\\core\\manifest.rs",
+    "sha256": "73EAB0834D3E4F950284D3914F025BFEE00966274628F87916CA6B885180244B"
+  },
+  {
+    "path": "app\\src\\core\\mod.rs",
+    "sha256": "EDD0C6ED34D7626CD1EC1953BAFC263DA1542B49865DFAFB26FE18CBCAF8315C"
+  },
+  {
+    "path": "app\\src\\core\\model.rs",
+    "sha256": "DB3E259B9B9BAA54D2D35832AFE6E82248B8F0F625EF47AC577F6A88036D47CC"
+  },
+  {
+    "path": "app\\src\\core\\next.rs",
+    "sha256": "A936312F0854DAFB77F2E6969307B277BC5F9DC977C6AAED643265ACCCAF0FB2"
+  },
+  {
+    "path": "app\\src\\core\\output.rs",
+    "sha256": "66242C68E23C2A9452BDB208666D2AF4FE928120F4DF2CD279E6577CAE3948D2"
+  },
+  {
+    "path": "app\\src\\core\\sessions.rs",
+    "sha256": "E760D375EA93A64DE961ECEDF5FF560E4544DF0FFFDBF278528654164FE8206B"
+  },
+  {
+    "path": "app\\src\\core\\settings_schema.rs",
+    "sha256": "188C2FCE6788654575D7487C485FF17416B1CD99008EFA38D11A8A7F5AC54EFA"
+  },
+  {
+    "path": "app\\src\\core\\tools.rs",
+    "sha256": "B99623B29AE50F2495C4B05D527937ADB00152C38721CF67CE1CF47657906DF7"
+  },
+  {
+    "path": "app\\src\\input\\gamepad.rs",
+    "sha256": "5753B3B4E6EA4898970B5B4073C3E522A740892B1B97FDA1D3C4FA0FE2A58B11"
+  },
+  {
+    "path": "app\\src\\input\\mod.rs",
+    "sha256": "4DF0290BFF800A47A4D49CF7CDB4D9E4D2C389804EA4C2439F33A770E5854BE3"
+  },
+  {
+    "path": "app\\src\\ui\\anim.rs",
+    "sha256": "D7631EF05F53A4F150B210D923DBC0283C58E3A5849BEFDF0308134315FA8921"
+  },
+  {
+    "path": "app\\src\\ui\\cache_measure.rs",
+    "sha256": "F37E6C7CEF2FA9F3E6D1831AE226152B276C24FEDB1B739D2DD2502ACB385EAD"
+  },
+  {
+    "path": "app\\src\\ui\\components.rs",
+    "sha256": "8CF0684D6249E6EE28B85703438A87916E3120D1F763127671E14F8ACD536756"
+  },
+  {
+    "path": "app\\src\\ui\\help.rs",
+    "sha256": "07ED8A711C297820DFA780333EF13492B5241BF708E2CC5E62A88C7061C01DC6"
+  },
+  {
+    "path": "app\\src\\ui\\icons.rs",
+    "sha256": "D3986F418AEA3152F919FF0540D7DDEEB015AC6023E12218DB2DB353E041FE31"
+  },
+  {
+    "path": "app\\src\\ui\\maintenance.rs",
+    "sha256": "8B3024A0000A2E6CD839A11511CE51C6DCD6AD2BE5E19CAFE29678F37A5744BE"
+  },
+  {
+    "path": "app\\src\\ui\\management.rs",
+    "sha256": "E7C7A56A76F8816AFF5C2D81F832D8DFA9CF712BA1C9023F37D615BCAD499FDE"
+  },
+  {
+    "path": "app\\src\\ui\\mod.rs",
+    "sha256": "99B9F56E32EED44171C02C7301CB859556B8D545494FB730931430D97E873B14"
+  },
+  {
+    "path": "app\\src\\ui\\portable.rs",
+    "sha256": "72A341FF07904E9C70C927B1CBE876D045048E56B537CCE2976A02F7E2635912"
+  },
+  {
+    "path": "app\\src\\ui\\theme.rs",
+    "sha256": "D760FFB56F04BC6891D6A904D6A4AD63F4487FDD0820B28853C71F87F54A67FF"
+  },
+  {
+    "path": "app\\src\\ui\\screens\\cache_saves.rs",
+    "sha256": "06A9FC7669B240651D16A2DFFC25EFFC7A7EDE7F3D18208E63D5F519D5A4BF51"
+  },
+  {
+    "path": "app\\src\\ui\\screens\\mod.rs",
+    "sha256": "E58146DD9278E06F10A6A81B48964B07E1EC67B59E7E31C6D370A9DFF1BFF296"
+  },
+  {
+    "path": "app\\src\\ui\\screens\\pause_home.rs",
+    "sha256": "A42D1EB4455D7331C95BF6FFBD31F5445C838B8D0F3888C8BCE351572E0D15A5"
+  },
+  {
+    "path": "app\\src\\ui\\screens\\profiles.rs",
+    "sha256": "3EBB84C80AC2101D46990ED1182A79CB04C65F957AFE061A6B1E9886BB2FBFFB"
+  },
+  {
+    "path": "app\\src\\ui\\screens\\progress.rs",
+    "sha256": "158E53BF85EE53069CCC3B09AE7017AB4D0AF56B7C3919E9A60200CE5E94998B"
+  },
+  {
+    "path": "app\\src\\ui\\screens\\sessions.rs",
+    "sha256": "D2C7F735D9BEA69EFBCBFC24E07062CC7B8C07E1F66A0FBC1225FD43F4F4802F"
+  },
+  {
+    "path": "app\\src\\ui\\screens\\settings.rs",
+    "sha256": "2309610F02469BDFB6DB79B6774047C64B8E558C0CD950902A0B978C55508F43"
+  },
+  {
+    "path": "app\\src\\ui\\screens\\versions.rs",
+    "sha256": "E4E05EAF74C0564428D31EF4DE8F07FE83BA223112C75D6C80416DFC7780C9E0"
+  },
+  {
+    "path": "mods-next.ps1",
+    "sha256": "C2E1191953913D29EC2E0BF2AFCD1E3ABA4D5A7E3F26749CCAC41F2769409122"
+  },
+  {
+    "path": "tests\\mods-next.tests.ps1",
+    "sha256": "096E85662DD426253C352DA890741E4AB8A27B619DEA901558C69502459FFE42"
+  }
+]

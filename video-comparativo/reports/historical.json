@@ -1,0 +1,129 @@
+[
+  {
+    "source": "C:\\Sant-VI-dev\\Sant-VI-Next\\logs\\20261213-203711-384756\\play.err",
+    "windows": 31,
+    "last_window": [
+      [
+        1797205198.827704,
+        22.5,
+        44.4,
+        10918.0,
+        0.0
+      ]
+    ],
+    "memory_samples": 15,
+    "memory_period_s": 10.233,
+    "minimum_headroom_MB": 72,
+    "raw_intervals": 4351,
+    "pressure": [],
+    "features": [
+      "2026-12-13T23:37:17.123022Z  INFO larp_gpu::pager: streamed memory: the native total pool stays 6236 MB; category target 2800 MB (--stream-budget), category budgets from 1855.0, 246.0, 200.0, 80.0, 100.0, 64.0, 8.0, 64.0, 1.0, 0.0 MB to 832.9, 110.4, 89.8, 35.9, 44.9, 28.7, 3.6, 28.7, 0.4, 0.0 MB"
+    ]
+  },
+  {
+    "source": "C:\\Sant-VI-dev\\MiniXS-2.2.0-rc.8\\logs\\20261213-210811-840852-series-x\\play.err",
+    "windows": 525,
+    "last_window": [
+      [
+        1797209554.646816,
+        16.7,
+        59.7,
+        11591.0,
+        2.0
+      ]
+    ],
+    "memory_samples": 525,
+    "memory_period_s": 5.05,
+    "minimum_headroom_MB": 745,
+    "raw_intervals": 0,
+    "pressure": [
+      [
+        1797209378.302227,
+        1
+      ],
+      [
+        1797209378.702225,
+        2
+      ],
+      [
+        1797209378.902228,
+        3
+      ],
+      [
+        1797209382.059937,
+        4
+      ]
+    ],
+    "features": [
+      "2026-12-14T00:08:16.716875Z  INFO larp_gpu::pager: streamed memory: the title's pool budget lowered from 6236 MB to 2800 MB (--stream-budget), its category budgets from 1855.0, 246.0, 200.0, 80.0, 100.0, 64.0, 8.0, 64.0, 1.0, 0.0 MB to 529.1, 208.4, 169.4, 67.8, 84.7, 54.2, 6.7, 54.2, 0.8, 0.0 MB",
+      "2026-12-14T00:49:55.678782Z  INFO larp_gpu::pager: streamed memory: the title holds the game for the streaming around a point and its pool is full at 2800 MB: hand-outs past the budget are lent in this pause, up to 3457 MB (so that it does not take the pool for deadlocked) used_mb=2800 own_mb=6236 card_room_mb=657",
+      "2026-12-14T00:49:56.994812Z  INFO larp_gpu::pager: streamed memory: the title's streaming pause is over with the budget at 2928 MB (in use 2867 MB); it steps back to 2800 MB as the use falls loans=2",
+      "2026-12-14T00:49:57.062259Z  INFO larp_gpu::pager: streamed memory: the budget lent is back at 2800 MB"
+    ]
+  },
+  {
+    "source": "C:\\Sant-VI-dev\\MiniXS-2.2.0-rc.8\\logs\\20261213-215257-335462-series-x\\play.err",
+    "windows": 29,
+    "last_window": [
+      [
+        1797209731.216765,
+        19.3,
+        51.8,
+        10533.0,
+        0.0
+      ]
+    ],
+    "memory_samples": 29,
+    "memory_period_s": 5.136,
+    "minimum_headroom_MB": 852,
+    "raw_intervals": 0,
+    "pressure": [
+      [
+        1797209645.227194,
+        1
+      ],
+      [
+        1797209645.427209,
+        2
+      ],
+      [
+        1797209645.637038,
+        3
+      ],
+      [
+        1797209647.002189,
+        4
+      ]
+    ],
+    "features": [
+      "2026-12-14T00:53:01.172704Z  INFO larp_gpu::pager: streamed memory: the title's pool budget lowered from 6236 MB to 2800 MB (--stream-budget), its category budgets from 1855.0, 246.0, 200.0, 80.0, 100.0, 64.0, 8.0, 64.0, 1.0, 0.0 MB to 529.1, 208.4, 169.4, 67.8, 84.7, 54.2, 6.7, 54.2, 0.8, 0.0 MB",
+      "2026-12-14T00:54:20.717578Z  INFO larp_gpu::pager: streamed memory: the title holds the game for the streaming around a point and its pool is full at 2800 MB: hand-outs past the budget are lent in this pause, up to 3513 MB (so that it does not take the pool for deadlocked) used_mb=2799 own_mb=6236 card_room_mb=713",
+      "2026-12-14T00:54:21.185152Z  INFO larp_gpu::pager: streamed memory: the title's streaming pause is over with the budget at 2933 MB (in use 2933 MB); it steps back to 2800 MB as the use falls loans=2",
+      "2026-12-14T00:54:21.481554Z  INFO larp_gpu::pager: streamed memory: the budget lent is back at 2800 MB"
+    ]
+  },
+  {
+    "source": "C:\\Sant-VI-dev\\Clancy-1.8.4\\logs\\20261213-220730-211411-series-x\\play.err",
+    "windows": 401,
+    "last_window": [
+      [
+        1797212488.237115,
+        21.4,
+        46.8,
+        9461.0,
+        0.0
+      ]
+    ],
+    "memory_samples": 401,
+    "memory_period_s": 5.064,
+    "minimum_headroom_MB": 343,
+    "raw_intervals": 0,
+    "pressure": [],
+    "features": [
+      "2026-12-14T01:07:31.738858Z  INFO clancy_gpu::rt_hw: opacity micromaps: on (ray tracing tier 1.2; CLANCY_RT_OMM=0 turns them off): baked and linked, the software alpha walks kept (CLANCY_RT_OMM_REPLACE=1 skips them)",
+      "2026-12-14T01:07:34.518967Z  INFO clancy_gpu::pager: streamed memory: the title's pool budget lowered from 6236 MB to 2800 MB (--stream-budget), its category budgets from 1855.0, 246.0, 200.0, 80.0, 100.0, 64.0, 8.0, 64.0, 1.0, 0.0 MB to 832.9, 110.4, 89.8, 35.9, 44.9, 28.7, 3.6, 28.7, 0.4, 0.0 MB",
+      "2026-12-14T01:40:35.648541Z  INFO clancy_gpu::pager: streamed memory: the title's streaming pause is over with the budget at 2800 MB (in use 1013 MB); it goes back to 2800 MB loans=0",
+      "2026-12-14T01:40:40.614369Z  WARN clancy_gpu::pager: streamed memory: the title's budget of 2800 MB was asked for at launch, and 71132 streamed loads were refused for it since the start; the title asks for them again, so streamed models and textures stay lower-detail or missing. If the card has the memory, raise the Streaming budget (stream_budget in the settings menu, or --stream-budget) or leave it at default"
+    ]
+  }
+]

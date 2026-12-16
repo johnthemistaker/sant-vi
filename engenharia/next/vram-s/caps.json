@@ -1,0 +1,334 @@
+{
+  "revision": 6,
+  "repo": null,
+  "fields": {
+    "resolution": {
+      "key": "resolution",
+      "values": [
+        "3840x2400",
+        "3840x2160",
+        "2560x1600",
+        "2560x1440",
+        "1920x1200",
+        "1920x1080",
+        "1680x1050",
+        "1664x936",
+        "1280x800",
+        "1280x720"
+      ],
+      "env": "LARP_RESOLUTION"
+    },
+    "upscaler": {
+      "key": "upscaler",
+      "values": [
+        "off",
+        "dlss",
+        "xess"
+      ],
+      "env": "LARP_UPSCALER"
+    },
+    "upscaler_mode": {
+      "key": "upscaler_mode",
+      "values": [
+        "native",
+        "ultra quality",
+        "quality",
+        "balanced",
+        "performance",
+        "ultra performance"
+      ],
+      "env": "LARP_UPSCALER_SCALE"
+    },
+    "frame_generator": {
+      "key": "frame_generator",
+      "values": [
+        "dlss",
+        "xess"
+      ],
+      "env": "LARP_FRAME_GENERATOR"
+    },
+    "frame_generation": {
+      "key": "frame_generation",
+      "values": [
+        "off",
+        "2x",
+        "3x",
+        "4x"
+      ],
+      "env": "LARP_FRAME_GENERATION"
+    },
+    "reflex": {
+      "key": "reflex",
+      "values": [
+        "off",
+        "on",
+        "boost"
+      ],
+      "env": "LARP_REFLEX"
+    },
+    "frame_warp": {
+      "key": "frame_warp",
+      "values": [
+        "off",
+        "on"
+      ],
+      "env": "LARP_FRAME_WARP"
+    },
+    "ray_reconstruction": {
+      "key": "ray_reconstruction",
+      "values": [
+        "off",
+        "on"
+      ],
+      "env": "LARP_RR"
+    },
+    "frame_rate": {
+      "key": "frame_rate",
+      "values": [
+        "20",
+        "30",
+        "40",
+        "60"
+      ],
+      "env": "LARP_FRAME_RATE"
+    },
+    "motion_blur": {
+      "key": "motion_blur",
+      "values": [
+        "off",
+        "on"
+      ],
+      "env": null
+    },
+    "texture_detail": {
+      "key": "texture_detail",
+      "values": [
+        "full",
+        "1 level down",
+        "2 levels down"
+      ],
+      "env": "LARP_TEXTURE_DETAIL"
+    },
+    "texture_streaming_quality": {
+      "key": "texture_streaming_quality",
+      "values": [
+        "low",
+        "medium",
+        "high",
+        "ultra"
+      ],
+      "env": null
+    },
+    "texture_distance_all": {
+      "key": "tex_lod_scale_global",
+      "values": [
+        "0.25",
+        "0.5",
+        "0.75",
+        "1",
+        "1.5",
+        "2",
+        "4"
+      ],
+      "env": null
+    },
+    "bvh_quality": {
+      "key": "bvh_quality",
+      "values": [
+        "low",
+        "medium",
+        "high",
+        "ultra"
+      ],
+      "env": null
+    },
+    "rt_directional_shadows": {
+      "key": "rt_directional_shadows",
+      "values": [
+        "low",
+        "medium",
+        "high",
+        "ultra"
+      ],
+      "env": null
+    },
+    "rt_local_shadows": {
+      "key": "rt_local_shadows",
+      "values": [
+        "low",
+        "medium",
+        "high",
+        "ultra"
+      ],
+      "env": null
+    },
+    "rt_dynamic_shadows": {
+      "key": "rt_dynamic_shadows",
+      "values": [
+        "off",
+        "on"
+      ],
+      "env": null
+    },
+    "rt_lod_light_shadows": {
+      "key": "rt_lod_light_shadows",
+      "values": [
+        "off",
+        "on"
+      ],
+      "env": null
+    },
+    "lighting_quality": {
+      "key": "lighting_quality",
+      "values": [
+        "low",
+        "medium",
+        "high",
+        "ultra"
+      ],
+      "env": null
+    },
+    "global_illumination_quality": {
+      "key": "global_illumination_quality",
+      "values": [
+        "low",
+        "medium",
+        "high",
+        "ultra"
+      ],
+      "env": null
+    },
+    "directional_shadow_quality": {
+      "key": "directional_shadow_quality",
+      "values": [
+        "low",
+        "medium",
+        "high",
+        "ultra"
+      ],
+      "env": null
+    },
+    "local_shadow_quality": {
+      "key": "local_shadow_quality",
+      "values": [
+        "low",
+        "medium",
+        "high",
+        "ultra"
+      ],
+      "env": null
+    },
+    "reflection_quality": {
+      "key": "reflection_quality",
+      "values": [
+        "low",
+        "medium",
+        "high",
+        "ultra"
+      ],
+      "env": null
+    },
+    "mirror_quality": {
+      "key": "mirror_quality",
+      "values": [
+        "low",
+        "medium",
+        "high",
+        "ultra"
+      ],
+      "env": null
+    },
+    "water_reflection_ssr": {
+      "key": "water_reflection_ssr",
+      "values": [
+        "off",
+        "on"
+      ],
+      "env": null
+    }
+  },
+  "sources": {
+    "crates/larp-game/src/settings.rs": "ac5d5fb3557ca5551ae5849a936975ffcff0d776a19247c7ba7b7ec577330cc3",
+    "apps/larp/src/main.rs": "1719adc776a492cf8970ed7a08881a9038dce4ad855a7f0c07bd55e6b1bcae29",
+    "crates/larp-gpu/src/dlssfg.rs": "0c6dd684fad2874c1753d81b9206cc58309f559ea24e43dd14d17fbe23cd2d11",
+    "crates/larp-gpu/src/streamline.rs": "b30dea29ab8d01fd11269d9a196963a18addfe53bf61c65eceabe32330705830",
+    "crates/larp-hle/src/settings.rs": "eecb096712f0b19067767d6fe717510e99db18a8aa0bcaa51b87915d96b9dd74",
+    "crates/larp-gpu/src/host.rs": "6857bf2be0c1ab7eb99e7f15fe23fe08a4ff1df6ad91e5df051caf28e0faf98a",
+    "apps/larp/src/hooks.rs": "3ae32fe1e4e23f1727a4f37956a0b222495251f5ccbe14895b815f379e435d74",
+    "crates/larp-gpu/src/framewarp.rs": "9d057fd40c3011d7e5a89b44a08478ebe37d60198d270ba4a2f95ffef78ff005",
+    "crates/larp-gpu/src/rr.rs": "e4c2620de2f4e396e2b1c50ee9e39ea9e1f4c0e2ec442234fec18cc8ba6133b8",
+    "crates/larp-gpu/src/dlss.rs": "af83474c035491f9667365b0b72adb5ebae07fde78c512bcc0d3178dc6e65c0e",
+    "crates/larp-gpu/src/xefg.rs": "afa325b999090df75c3ed6bfe84f8a2499d5abdc190543a225943d6aafc5f9a1"
+  },
+  "backends": {
+    "streamline": [
+      "streamline/sl.interposer.dll",
+      "streamline/sl.dlss_g.dll",
+      "streamline/sl.common.dll",
+      "streamline/sl.reflex.dll",
+      "streamline/sl.pcl.dll",
+      "streamline/nvngx_dlssg.dll"
+    ],
+    "frame_warp": [
+      "dlss/nvngx_latewarp.dll",
+      "LARP_FRAME_WARP=on"
+    ],
+    "frame_warp_dlssg": [
+      "LARP_FRAME_WARP_WITH_FG=1",
+      "LARP_FRAME_GENERATOR=dlss"
+    ],
+    "frame_warp_xefg": [
+      "LARP_FRAME_WARP_WITH_FG=1",
+      "LARP_FRAME_GENERATOR=xess",
+      "LARP_XESS_FG=2"
+    ],
+    "ray_reconstruction": [
+      "dlss/nvngx_dlssd.dll",
+      "LARP_RR=on"
+    ],
+    "xefg": [
+      "LARP_XESS_FG=2",
+      "LARP_XESS_PATH",
+      "xess/libxess_fg.dll",
+      "xess/libxell.dll"
+    ],
+    "xefg-sdk-3.0.2": [
+      "LARP_XESS_FG=2",
+      "LARP_XESS_PATH",
+      "xess/libxess_fg.dll",
+      "xess/libxell.dll"
+    ],
+    "xess": [
+      "xess/libxess.dll"
+    ]
+  },
+  "fg_limits": {
+    "dlss": 4,
+    "xess": 2
+  },
+  "runtime_options": [
+    "--card-budget",
+    "--console",
+    "--disasm",
+    "--execute",
+    "--exports",
+    "--imports",
+    "--jobs",
+    "--list",
+    "--missing",
+    "--pipelines",
+    "--stream-budget",
+    "--strict",
+    "--unimplemented",
+    "--validate",
+    "--verbose"
+  ],
+  "sdk": {
+    "dlss": [
+      "nvngx_dlss.dll"
+    ],
+    "xess": [
+      "libxess.dll"
+    ]
+  }
+}

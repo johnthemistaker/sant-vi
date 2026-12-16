@@ -1,0 +1,12 @@
+[
+  {
+    "Algorithm": "SHA256",
+    "Hash": "FE618C7BA94485F863BED826EFFAC6D3DE7C37A967F0C6FF0345B4D5EE0D5225",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\Sant Launcher.exe"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "632A275CC4031348EEDF0D79C443D400992375A29CA504A5E7CF2FB89956D19E",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\jogar-sant-vi-next.ps1"
+  }
+]

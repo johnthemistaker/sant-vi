@@ -1,0 +1,67 @@
+[
+  {
+    "Algorithm": "SHA256",
+    "Hash": "2309610F02469BDFB6DB79B6774047C64B8E558C0CD950902A0B978C55508F43",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\app\\src\\ui\\screens\\settings.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "65B444DA185EE00E2BE03F55367662496EC145FBFA94F129FD51E93368EA87EA",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\app\\assets\\sant-launcher.png"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "5778BA6DBA0B9BF40CFF6E885ADE1ABE90C7A328331739A3119C64C5C427A1CF",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\app\\assets\\sant-launcher.ico"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "BE716489FBB3F181D6B3E1C25DEF2143C28A42BE5F878567199791EF9ABD3F35",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\app\\src\\main.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "A5C7054B220735D72B9D81E893C087C241DAEB17B699F6F58ACF283EB50AF44F",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\app\\build.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "EBCE0865015E700F8DDD7EFEB8A62E183F7BD11C18232188BBD13374735711B6",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\app\\src\\core\\mods.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "D28B8220E1F7E98BF0F1CF5D72244B8E82863FD1DC7300D586C53148A6012230",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\app\\src\\ui\\screens\\mods.rs"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "F878D41B33A24EB7ECE265042BC89CDC7C8F1CA89BD89E52B38702A8818EC0EA",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\mods-next.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "3069F8E7C7A3612441406C043A00C7659C7B7B94C88246BE11BDB95F2D7C401D",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\procedimento.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "126920C1182CED4C658EC189CB21F9AD439DF3C6B22E443F8866213F733EC7CE",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\jogar-sant-vi-next.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "F7481D1E894C1B07DF376F6B3D0F929C7C55914AD9935E3B73D2853496CF0676",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\executar-procedimento.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "153086DF2FBB5C471BDAC109EED22322ECF7C855A557CBD368FFAD52461A5A1B",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\tests\\mods-perfis.tests.ps1"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "66AE3B93825A07F23EF5197113D1406616077C604812481FAE960C037A7BE662",
+    "Path": "C:\\Users\\joaop\\Projetos\\Lancador\\Sant Launcher.exe"
+  }
+]

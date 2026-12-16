@@ -1,0 +1,91 @@
+{
+  "project": "Company Cars",
+  "duration": 60,
+  "fps": 60,
+  "width": 3840,
+  "settings": {
+    "platform": "Series X",
+    "seed": "70% • SARC0015/v33 • Player/v25 • 0adab480ef5a29bf",
+    "output": "1920x1080",
+    "internal": "1280x720",
+    "scaling_mode": "1/1",
+    "dlss": "Quality K",
+    "rt": true,
+    "rr": false,
+    "fg": false,
+    "reflex": "Boost",
+    "cap": 40,
+    "motion_blur": false,
+    "first_person": false,
+    "texture_detail": "full",
+    "lighting_quality": "high",
+    "reflection_quality": "medium",
+    "heap_mib": 1024,
+    "stream_mb": 2800,
+    "seed_label": "Save 70% (seed v33)"
+  },
+  "builds": [
+    {
+      "id": "sant",
+      "name": "Sant-VI Next",
+      "exe": "vodka.exe",
+      "run": "r01",
+      "architecture": "Async compute  ·  RT indexado FP32  ·  sendprep  ·  4 thin threads  ·  S3 / S31 / S32",
+      "color": "#EF4444",
+      "low_color": "#7F1D1D",
+      "version": "",
+      "commit": "bafb5076",
+      "tag": "Texturas Full",
+      "pool": "Pool nativo 6.236 MB · alvo 2.800 MB",
+      "detail": "Texturas 832,9 MB · RT indexado FP32",
+      "note": "Texturas Full · Async compute · RT indexado"
+    },
+    {
+      "id": "minixs",
+      "name": "MiniXS",
+      "exe": "MiniXS.exe",
+      "run": "r01",
+      "architecture": "FP16 nativo  ·  Root SRV  ·  SetResidencyPriority  ·  RT_DEFER_UNMAP Never  ·  async off",
+      "pressure": true,
+      "color": "#F59E0B",
+      "low_color": "#78350F",
+      "version": "2.2.0-rc.8",
+      "commit": "2b6a2ae",
+      "tag": "Mips adaptativos",
+      "pool": "Pool 2.800 MB · texturas 529,1 MB",
+      "detail": "Redução automática de mips distantes",
+      "note": "Mips adaptativos · FP16 nativo · Root SRV"
+    },
+    {
+      "id": "clancy",
+      "name": "Clancy",
+      "exe": "clancy.exe",
+      "run": "r01",
+      "architecture": "DXR 1.2 OMM  ·  FED / BUFOBJ mapped  ·  OPT_COPY_BATCH  ·  TEXHEAP_SIZED  ·  RESIDENCY_PRIORITY  ·  async off",
+      "color": "#0EA5E9",
+      "low_color": "#0C4A6E",
+      "version": "1.8.4",
+      "commit": "895eea64",
+      "tag": "Texturas Full · OMM",
+      "pool": "Pool 2.800 MB · texturas 832,9 MB",
+      "detail": "DXR 1.2 · Opacity Micromaps ativos",
+      "note": "Texturas Full · DXR 1.2 OMM"
+    }
+  ],
+  "hardware": {
+    "cpu": "Ryzen 5 8400F",
+    "gpu": "RTX 5060 Ti 8 GB",
+    "ram": "32 GB DDR5"
+  },
+  "zoom": {
+    "at_s": 30,
+    "seconds": 10,
+    "center": [
+      1158,
+      354
+    ],
+    "subject": "Sinalização",
+    "description": "Placas e folhagem à distância"
+  },
+  "summary_seconds": 12
+}

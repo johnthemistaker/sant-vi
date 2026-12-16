@@ -1,0 +1,66 @@
+
+/// A discrepant second pixel must vote even when its pair is unequal.
+/// Only local comparisons may be short-circuited by HLSL 2021.
+#[test]
+fn local_shadow_pairs_vote_on_both_pixels_in_every_lane() {
+    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../shaders/replace");
+    if !dir.is_dir() {
+        return;
+    }
+    for (hash, a, b, ca, cb, vis, class) in [
+        ("002e93a6cc2aa355", 17485, 17487, 17483, 17480, 17513, 17539),
+        ("dbdbf36298727135", 33228, 33229, 33231, 33227, 33258, 33284),
+    ] {
+        let text = std::fs::read_to_string(dir.join(format!("{hash}.compute.hlsl"))).unwrap();
+        let code = text.split_whitespace().collect::<Vec<_>>().join(" ");
+        let votes = format!(
+            "uint refV = WaveReadLaneFirst(_{a}); uint refC = WaveReadLaneFirst(_{ca}); \
+             uint _{vis} = WaveActiveAllTrue((_{a} == refV) && (_{b} == refV)) ? 0xffffffffu : 0u; \
+             uint _{class} = WaveActiveAllTrue((_{ca} == refC) && (_{cb} == refC)) ? 0xffffffffu : 0u;"
+        );
+        assert!(code.contains(&votes), "{hash}");
+    }
+}
+
+#[test]
+fn local_shadow_reductions_cover_only_their_own_tile() {
+    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../shaders/replace");
+    if !dir.is_dir() {
+        return;
+    }
+    let helper = std::fs::read_to_string(dir.join("trace_shadow_rays.hlsli")).unwrap();
+    assert!(helper.contains("uint peer = WaveGetLaneIndex() ^ delta;"));
+    assert!(helper.contains("WaveReadLaneAt(ranges, peer)"));
+    assert!(helper.contains("WaveReadLaneAt(sums, peer)"));
+    for (hash, lds, tile_bits, expected) in [
+        ("0e64f14fae060d04", "_91[", 8, &[1, 2, 4, 16][..]),
+        ("96ccb14ef981fd85", "_92[", 24, &[1, 2, 4][..]),
+    ] {
+        let text = std::fs::read_to_string(dir.join(format!("{hash}.compute.hlsl"))).unwrap();
+        assert!(!text.contains(lds), "{hash}");
+        let deltas: Vec<usize> = text
+            .split("shadow_rays_tile_reduce_step(")
+            .skip(1)
+            .map(|call| {
+                let args = call.strip_prefix("ranges, sums, ").unwrap();
+                args.split_once("u);").unwrap().0.parse().unwrap()
+            })
+            .collect();
+        assert_eq!(deltas, expected, "{hash}");
+        // Track one bit per contributing lane. No lane may contribute twice.
+        let mut masks: [u32; 32] = std::array::from_fn(|i| 1 << i);
+        for delta in deltas {
+            masks = std::array::from_fn(|i| {
+                let peer = masks[i ^ delta];
+                assert_eq!(masks[i] & peer, 0);
+                masks[i] | peer
+            });
+        }
+        for (lane, mask) in masks.iter().enumerate() {
+            for peer in 0..32 {
+                assert_eq!(mask & (1 << peer) != 0, (lane ^ peer) & tile_bits == 0);
+            }
+        }
+    }
+}
+

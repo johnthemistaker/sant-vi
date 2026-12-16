@@ -1,0 +1,65 @@
+{
+  "002e93a6cc2aa355.compute.dxil": {
+    "start": 7954,
+    "end": 7963,
+    "votes": [
+      7959,
+      7963
+    ],
+    "branches": 0
+  },
+  "0e64f14fae060d04.compute.dxil": {
+    "steps": [
+      {
+        "delta": 1,
+        "line": 9758,
+        "reads": 6
+      },
+      {
+        "delta": 2,
+        "line": 9772,
+        "reads": 6
+      },
+      {
+        "delta": 4,
+        "line": 9786,
+        "reads": 6
+      },
+      {
+        "delta": 16,
+        "line": 9800,
+        "reads": 6
+      }
+    ],
+    "atomicrmw_lds": 0
+  },
+  "96ccb14ef981fd85.compute.dxil": {
+    "steps": [
+      {
+        "delta": 1,
+        "line": 12843,
+        "reads": 6
+      },
+      {
+        "delta": 2,
+        "line": 12857,
+        "reads": 6
+      },
+      {
+        "delta": 4,
+        "line": 12871,
+        "reads": 6
+      }
+    ],
+    "atomicrmw_lds": 0
+  },
+  "dbdbf36298727135.compute.dxil": {
+    "start": 14646,
+    "end": 14655,
+    "votes": [
+      14651,
+      14655
+    ],
+    "branches": 0
+  }
+}

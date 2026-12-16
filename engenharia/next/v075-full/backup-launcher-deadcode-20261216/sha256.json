@@ -1,0 +1,20 @@
+[
+  {
+    "origem": "C:\\Users\\joaop\\Projetos\\Lancador\\Lancador.ps1",
+    "backup": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-launcher-deadcode-20261216\\Lancador.ps1",
+    "sha256": "8322A33BDA333038052605940F0E63E6BDE8BF93D463AB6820601C367DB4192E",
+    "bytes": 22984
+  },
+  {
+    "origem": "C:\\Users\\joaop\\Projetos\\Lancador\\Lancador-wpf.ps1",
+    "backup": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-launcher-deadcode-20261216\\Lancador-wpf.ps1",
+    "sha256": "8322A33BDA333038052605940F0E63E6BDE8BF93D463AB6820601C367DB4192E",
+    "bytes": 22984
+  },
+  {
+    "origem": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\__pycache__\\install-v075.cpython-312.pyc",
+    "backup": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-launcher-deadcode-20261216\\V-__pycache__\\install-v075.cpython-312.pyc",
+    "sha256": "748CD159E4810FDB3708EF00BED993C59EF9706A56A14D7173B1B71BC2880C6B",
+    "bytes": 16682
+  }
+]

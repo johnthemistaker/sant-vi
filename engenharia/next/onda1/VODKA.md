@@ -1,0 +1,44 @@
+# Auditoria Vodka → Sant-VI Next — Onda 1
+
+Data: 2026-12-14. Escopo: inspeção estática de Git e código; nenhum build, teste, jogo, medição de GPU ou conteúdo de terceiros executado. Projeto Next apenas lido. Clone sem checkout em `onda1/vodka`.
+
+## Identidade e limites
+
+- Vodka base `a3afc7a9efc494d1eb05b530003071f0ca55211d` (v0.6.1); destino `8ae22b02f19c15bf0da60a8f0d4fb076004e88f7` (v0.7.3): https://github.com/skuza-oss/vodka/compare/a3afc7a9efc494d1eb05b530003071f0ca55211d...8ae22b02f19c15bf0da60a8f0d4fb076004e88f7
+- Next `bff2f56059ff8acf1b2131ad4d9c686aecc11186`, árvore limpa no início; a base é ancestral. O intervalo Vodka altera 509 arquivos; commits de release agregam diversas mudanças. Esta é uma triagem de código relevante, não revisão linha a linha de todo o intervalo. Ausência de um símbolo não prova ausência de funcionalidade equivalente.
+- Changelog é orientação de intenção, não prova de equivalência nem de ganho local. Sem FPS ou estabilidade verificados no Next; qualquer portagem requer revisão e testes posteriores, sem alterar qualidade, simulação ou trabalho do título.
+
+## Prioridade imediata: mudanças pequenas para preparar e validar
+
+1. **RT, tamanho de índices compactados:** em Vodka `crates/larp-gpu/src/bvh.rs:60–99`, `packed_indices` lê todos os registros (17 bits, até 131071 × 16 bytes) e `packed_indices_len` calcula o maior deslocamento; em falha de leitura usa o limite conservador. Next `bvh.rs:60–82` ainda limita a leitura a 4096: o deslocamento máximo depois desse limite pode ficar de fora e subdimensionar a cópia. Portar a lógica aritmética e os três testes upstream (`bvh.rs:361`), preservando `pieces::readable`/`host::read_into` do Next; verificar especialmente ponteiro, leitura integral e falha. Benefício é correção potencial, não FPS; custo possível até ~2 MiB temporários por chamada. Alternativa conservadora sem varredura deve ser avaliada quanto a leitura excessiva. **Candidato mais independente.**
+2. **Fila e fences: não duplicar.** Vodka `queue.rs:395` centraliza `mark_waiting` para publicar `WAITING_LEN` também no primeiro wait; seu teste no final de `queue.rs` cobre retenção. Next já possui correções próprias `29dcb9ec` e `3580a1f7`, `queue.rs:49–59, 911–988` com `FenceRef`, e `host.rs` retém fence na publicação tardia. Comparar cenários dos testes de Vodka aos existentes, incluindo destruição da fila com wait/signal pendente; portar apenas cobertura faltante, sem substituir protocolo 03A.
+3. **Mapeamento compute das barreiras: não duplicar.** `barriers.rs` upstream `sanitize_compute_texture` em 1600 e Next em 1433 já possuem o caminho e testes de layouts. Conferir por diff semântico os valores e testes antes de complementar casos; não assumir que toda a implementação de barreiras é igual.
+4. **Varredura de descritores:** investigar a ordem de publicação de timestamps no `descriptor/stage.rs` upstream, sobretudo `Sweep::claim` linhas 2440–2451 e `sweep` 2489; comparar com a implementação Next e sua proteção de recursos em voo. Um ajuste isolado só é elegível se reproduzir a corrida em teste CPU e não mudar vida útil. `LARP_STRIPED_SWEEP` é experimento separado, não ativar por padrão.
+
+## Pools Bind e dependências
+
+Vodka `host.rs:3463–3580`: `CardConstPool` global com slabs de 256 KiB e 1 MiB, teto de 32 MiB para reservas; `return_card_constants` destaca recursos e descarta excedente fora do lock. Retorno deve ocorrer somente quando reset/drop for seguro depois do uso GPU. O `Scratch` comum tem limite próprio de 64 MiB; não confundir os dois pools. Changelog relata cerca de 600 MiB evitados em configuração de desenvolvimento com bindings promovidos, não redução comprovada no Next.
+
+Next `host.rs:2064–2067` usa `Mutex<Option<(ID3D12Resource,u64,bool)>>` por lista; `card_constants_at` em 12298 e `Spare` 2953, limite 128 MiB em 2908. O `Spare` é scratch, não prova que as constantes no device sejam compartilhadas. O pool upstream acompanha a reestruturação para múltiplos slabs e bindings promovidos: **não copiar isoladamente**. Primeiro levantar usos efetivos, alocação, reset, `Drop`, lista/fence e contabilidade Bind no Next; desenhar pool compatível e testes para listas em voo, limites, falha e liberação fora do lock. O benefício local permanece desconhecido; não rebaixar limites cegamente. Cache de até 48 listas por tipo também depende do ciclo de vida e deve ser examinado separadamente.
+
+## CPU, streaming e pacing
+
+- `list/thin.rs` upstream: `PriorityMode::Demand`/`priority_mode` 577–613, `WORKER_QUANTUM=1` 491, `early_priority`, `largest_first` 1454 e `back_list` 1265. Next usa `WORKER_QUANTUM=4` em 508 e possui scheduler e instrumentação próprios. Proposta: comparar primeiro `back_list` fora do lock e portá-lo se os mesmos invariantes de propriedade/ordem forem demonstrados; instrumentar espera, ocupação e justiça antes de experimentar quantum, prioridade por demanda ou largest-first sob chave reversível. Não presumir que um valor isolado reproduz o conjunto Vodka. Upstream relata +4,4% em cena pesada e -14,3% p99 numa máquina/cenário específico; não transferir resultado ao Next.
+- `mips.rs` upstream e `mips/maintenance.rs`: `RwLock`, contador atômico de bytes mantidos, compactação em fatias de worker com cursor e limitações de destino; Next `mips.rs:2133–2259` tem política própria de compactação e `bff2f560` limita evacuação a heaps inteiros. Nenhum cherry-pick amplo: comparar política e posse em cada fase, especialmente publicação de uploads, fences, prazo e movimentação de heaps. Só experimentar se preservar a qualidade e os invariantes Next.
+- `detile_gpu.rs` upstream usa arenas de 16 MiB com limites por VRAM, antirrepin e trim; batching `VODKA_BATCH_DETILE` é opt-in. Revisar como pacote com vida útil em voo e pressão, sem mexer em qualidade. `heaps.rs:447` libera em worker com teto de 256 MiB e bypass sob pressão; examinar ciclo de vida e ordem antes de adaptar.
+- `larp-formats/src/bcpack.rs`, dependência fixada `fast-bcpack 0.2.0`, e `larp-hle/src/modules/dstorage/store.rs`: decoder novo e lotes limitados a 16 MiB. É dependência externa e substituição extensa; avaliar lockfile, licença, paridade byte a byte, chaves de cache e tratamento de erro antes de integrar. Nenhum download adicional ou execução efetuado. Overflow workers até dois em CPUs ≤12 threads também exigem avaliação de concorrência e pressão.
+- `LARP_ADAPTIVE_MIP_LIMITS` pode mudar quando detalhes de textura chegam; excluir da Onda 1 por potencial impacto visual/qualidade. Pressão nível 4 que reduz detalhe também excluída. Não modificar simulação nem trabalho do título para buscar FPS.
+
+## RT e barreiras: pacotes de risco elevado
+
+Vodka `rt.rs:1230` publica gerações por ordem de submissão; `keep_generation` 2052 mantém referências e o fluxo aguarda conclusão do fence para tornar TLAS reconstruída disponível; barreiras UAV protegem decode, build e cópia. Next `rt.rs:1520, 1991–2039` já usa aposentadoria por submissão e `rt.rs:2633,3462,3888–3968` possui barreiras UAV, inclusive algumas escopadas. Há sobreposição substancial mas não foi provada equivalência de gerações. Comparar `Generation`, publicação, TLAS/BLAS, buffers temporários e os testes upstream de submissões atrasadas/em voo antes de adaptar em conjunto. Risco de corrupção ou sombra incorreta se misturar modelos.
+
+Vodka `barriers.rs` introduz `transition_runs`, `coalesce_list_barriers`, regras de overlap/ordenação e sanitização compute; `VODKA_SCOPED_BARRIERS=1` reduz escopo de waits e é opt-in. Next tem mudanças próprias em submissão e barreiras RT. Não ativar ou importar `scoped` em bloco: requer validar acesso/layout por recurso, barreiras globais, aliasing e ordem entre filas, incluindo casos de fallback e D3D12 debug layer posteriormente. Ganho ainda hipotético.
+
+## Onda 2 isolada
+
+DXIL e compilador (`larp-shader`), VSH5, promoted bindings/root signatures, PSO/cache, shader-replace e seus sidecars `.cbvs/.srvs/.tsrvs/.tuavs`, assinaturas de shaders, partículas e sombras formam conjunto com identidade e interfaces de cache; não mesclar parcialmente com Onda 1. As correções de sun-tile NVIDIA no v0.7.3 são específicas de hashes e do caminho promovido; não presumir aplicabilidade. Visual, assinatura e cache exigem comparação própria e validação em jogo. DLSS 5 NR e alterações de qualidade ficam fora desta triagem de portagens imediatas.
+
+## Sequência recomendada após a auditoria
+
+Preparar patch mínimo para `packed_indices` e seus casos de limite/falha; testar offline quando autorizado a compilar. Em paralelo lógico, revisar por código os testes de fences e a publicação do sweep, sem substituir a implementação Next. Para Bind e scheduler, primeiro inventário e desenho com métricas; para RT/streaming/barreiras, revisão por invariantes e testes de concorrência antes de integração. Nenhuma dessas sugestões constitui patch aplicado ou resultado validado em jogo.

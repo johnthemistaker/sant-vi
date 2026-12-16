@@ -47,3 +47,7 @@ Registro por arquivo: C:\ReC-relatorios\_work\disco-20261207\ACOES.tsv
 Para restaurar e verificar tamanho, SHA-256 e mtime:
   python -I -X utf8 "C:\ReC-relatorios\_work\disco-20261207\restaurar.py" "<zip>" --destino "<pasta de destino>"
 Use --na-origem no lugar de --destino para recompor o caminho do manifesto. Os saves protegidos continuam no local original.
+
+13/12/2026: esta pasta agora reúne também o que estava em D:\Sant-VI-Arquivo (cópia conferida por SHA-256, arquivo por arquivo).
+O LEIA-ME daquela parte está em LEIA-ME-parte-que-estava-no-D-20261206.txt. Os zips corrompidos de _incidentes não foram trazidos.
+Mapa geral do S:: S:\Sant-VI-dev\LEIA-ME.md

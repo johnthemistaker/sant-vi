@@ -1,0 +1,16 @@
+from pathlib import Path as P
+p=P(__file__).with_name('publish.py')
+t=p.read_text(encoding="utf8")
+t=t.replace("targets={","targets={'suporte/NOTICE':n/'suporte/NOTICE',")
+t=t.replace("assert k in {'crates/", "assert k == 'apps/larp/src/main.rs' or k in {'crates/")
+t=t.replace("updates={'bin/vodka.exe':payload", """notice=(src/'NOTICE').read_bytes()
+meta['files']['suporte/NOTICE']=sha(notice)
+updates={'suporte/NOTICE':notice,'bin/vodka.exe':payload""")
+t=t.replace("assert 'Finished ' in", """assert (here/'build-id.txt').read_text().strip()=='sant-next-'+new
+assert 'test result: ok.' in (here/'app-suite.log').read_text('utf-8-sig')
+assert 'Matched 94505 entries' in (here/'proof.log').read_text('utf-8-sig')
+assert (here/'content-before.json').exists()
+assert 'Finished ' in""")
+t=t.replace(" (here/'installed.json').write_bytes", """ sp.run([sys.executable,'-I','-B',str(here/'verify-content.py'),'after'],check=True)
+ (here/'installed.json').write_bytes""")
+p.write_text(t,encoding="utf8")

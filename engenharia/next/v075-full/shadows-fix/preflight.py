@@ -1,0 +1,11 @@
+from install import *
+print(launch, old, oldsha)
+print('build/catalog match',read(build)['commit']==entry(read(catalog))['commit']==old)
+print('commit occurrences',catalog.read_bytes().count(old.encode()),build.read_bytes().count(old.encode()))
+print('hash occurrences',[build.read_bytes().count(read(build)['files']['bin/shader-replace/'+n].encode()) for n in names])
+print('files',len(read(build)['files']))
+for f in [build,catalog,profile,exe]: print(f,f.resolve()==f,sha(f))
+print('sha256 release metadata current',entry(read(catalog))['sha256'])
+print('settings',sha(ini))
+print('bind',sha(bindings))
+print('asm',('VODKA-BUILD-ID:sant-next-'+old+';').encode() in exe.read_bytes())

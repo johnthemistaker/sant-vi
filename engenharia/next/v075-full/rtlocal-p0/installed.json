@@ -1,0 +1,31 @@
+{
+  "commit": "d0f1dc52393466bcf4bf04b8b89a4ac9e7e46415",
+  "sha256": "ae10b832e6111207a0014231d4685a720a5637db465aa26798e3bee6419e9ef6",
+  "marker": "VODKA-BUILD-ID:sant-next-d0f1dc52393466bcf4bf04b8b89a4ac9e7e46415;",
+  "backup": "S:\\Sant-VI-dev\\engenharia\\next\\v075-full\\backup-102ef1b7",
+  "original": {
+    "bin/SantVi.exe": "e4e01a274974b0ecc3a51ad03c89890570f7067049afd4392b6fbc009419a34d",
+    "bin/shader-replace/002e93a6cc2aa355.compute.dxil": "4acb8c74c1ef58f8ac8c932005b8ff78b2d35c4418c2f721c3e4a527318206ff",
+    "bin/shader-replace/0e64f14fae060d04.compute.dxil": "11a4b4eaf90f26e33d3834c4238827ab0f687c7b9e156a7c32878fdd6797abee",
+    "bin/shader-replace/96ccb14ef981fd85.compute.dxil": "05c6552e8122994dd100fdb4096ab1f2b83803082714a51203714f00a01ab2cf",
+    "bin/shader-replace/dbdbf36298727135.compute.dxil": "8d8bf3bafef3137e2828fbe93189c31f4daf16491ce48d1b25976f169ba18ee7",
+    "suporte/build.json": "fc792ec43c16a0e6f0297a93a084a3513608248647e3bfbc77d05a988dddbcbe",
+    "launcher/versoes.json": "65040c06760358683b5c9f55adbf3953e15be303017d4601bf853e45851e3c0c",
+    "launcher/capacidades-builds.json": "2d9d8e950adeb1d2fc10042d09e07db2026abc5a15381a23afeb6324f76f049b"
+  },
+  "new": {
+    "002e93a6cc2aa355.compute.dxil": "0fa53036a60460cbb03952dc61020177f601e16490b59bdeea9fb5cc96bbc6bc",
+    "0e64f14fae060d04.compute.dxil": "52fb7dc0720346d5f83230e47fc9ee2e230772f93c373e5274e88edbb14f8b40",
+    "96ccb14ef981fd85.compute.dxil": "03c71d9b1c7806409be52d1ca1b344eeea5bc66338c4640f652748a0b5d5c4ac",
+    "dbdbf36298727135.compute.dxil": "599776a481d678f90631c663115e190b77bb4cf02db59f871d1f8e21ff744eea"
+  },
+  "files": 196,
+  "env": 29,
+  "epoch": "a018883b3991082352b04d5beb92725f7c089198646656e80aa538b79aa22ead",
+  "shaderCacheCommit": "05cb7953e258c3d22bae8370c31145a79117e7b8",
+  "metadata": {
+    "build.json": "69ef7a3750c4e08ef18cd339cc4d6e3bb5af738c540abd6f5f35a202a3769f38",
+    "versoes.json": "a66dda831210a6502b17dfa3261385e0789db149a82b520b0e104655e2817dc7",
+    "capacidades-builds.json": "7a64c28e16a9659b6e25afad251fb6b73619b3b983857f5643e16a8ae467b8f3"
+  }
+}

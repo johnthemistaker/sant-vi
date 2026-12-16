@@ -1,0 +1,11 @@
+. "$PSScriptRoot\env.ps1"
+Set-Location $v
+$d="$env:CARGO_TARGET_DIR\debug"
+rustc --edition=2024 -O "$v\wide.rs" -L "dependency=$d\deps" --extern "windows=$d\deps\libwindows-ea9ae58d00c6e82f.rlib" -L "native=$d\build\larp-gpu-8dc9d5b5e7a362d4\out" -l static=larp_d3d12ma -l dxguid -l d3d12 -l dxgi -o "$v\wide.exe" *> "$v\wide-build.log"
+if($LASTEXITCODE){Get-Content "$v\wide-build.log" -Tail 20;throw 'build'}
+foreach($b in 32) {
+    & "$v\wide.exe" $b > "$v\wide-$b.log"
+    if($LASTEXITCODE){throw "warp $b"}
+    Get-Content "$v\wide-$b.log" -Tail 1
+}
+

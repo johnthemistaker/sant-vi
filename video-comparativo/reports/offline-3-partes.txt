@@ -1,0 +1,11 @@
+S:\Sant-VI-dev\video-comparativo\tests\tmpay8jle6e\frames-640 9 quadros
+Erro máximo em ms 0.0 deslocamento em ms 0.0
+OK cortes exatos de gameplay para zoom e resumo
+OK demo3.mp4 1920 px 12 fps 132 quadros decodificados
+OK 3 builds, zoom 2× pixel a pixel, pressão, CPU Prep e resumo
+OK cortes exatos de gameplay para zoom e resumo
+OK demo4.mp4 1920 px 12 fps 132 quadros decodificados
+OK 4 builds, zoom 2× pixel a pixel, pressão, CPU Prep e resumo
+OK master3.mp4 3840 px 60 fps 180 quadros decodificados
+OK master4.mp4 3840 px 60 fps 180 quadros decodificados
+OK bloqueio do sincronismo inválido

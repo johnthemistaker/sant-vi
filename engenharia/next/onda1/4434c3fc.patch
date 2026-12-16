@@ -1,0 +1,120 @@
+diff --git a/crates/larp-gpu/src/descriptor.rs b/crates/larp-gpu/src/descriptor.rs
+index ed9d1f55..9c9d387e 100644
+--- a/crates/larp-gpu/src/descriptor.rs
++++ b/crates/larp-gpu/src/descriptor.rs
+@@ -1503,6 +1503,7 @@ pub(crate) fn forget(resource: usize) {
+     // Under the views' lock, after the generation is changed: a record read
+     // after a count names no view this release ended at or before it.
+     let mut ended = ENDED.lock().unwrap_or_else(|e| e.into_inner());
++    let mut kept = Vec::new();
+     for i in entries {
+         let (view, generation) = views.list[i as usize].clone();
+         // Entries freed through a view's other resource may hold another
+@@ -1523,8 +1524,15 @@ pub(crate) fn forget(resource: usize) {
+         ended.push_back((ENDED_COUNT.fetch_add(1, std::sync::atomic::Ordering::SeqCst) + 1, i));
+         // Under the lock: a staged view made of the entry after this asks
+         // for its generation and finds the new one.
+-        stage::forgot(i, generation);
++        if stage::forgot(i, generation) {
++            kept.push((i, generation));
++        }
+     }
++    // Their kept views go now, with the locks let go (a making holds an
++    // entry's lock and then takes the views').
++    drop(ended);
++    drop(views);
++    stage::let_go_released(&kept);
+ }
+ 
+ /// The view the record words `i` and `generation` name: the one they hold
+diff --git a/crates/larp-gpu/src/descriptor/stage.rs b/crates/larp-gpu/src/descriptor/stage.rs
+index aaad5634..7a485e96 100644
+--- a/crates/larp-gpu/src/descriptor/stage.rs
++++ b/crates/larp-gpu/src/descriptor/stage.rs
+@@ -2080,18 +2080,57 @@ impl Mine {
+     }
+ }
+ 
++/// Entry `e` answers records of `generation` no more, if it did.
++fn stop_answering(e: &Entry, generation: u32) {
++    let key = e.key.load(Acquire);
++    if answers(key, generation) && e.key.compare_exchange(key, 0, AcqRel, Relaxed).is_ok() {
++        moved_now();
++        count(N::Cleared);
++    }
++}
++
+ /// The title released a resource whose views were table entries
+ /// (`super::forget`): entry `i`'s view of `generation` answers no more.
+-/// Called with the view table locked.
+-pub(crate) fn forgot(i: u32, generation: u32) {
++/// Called with the view table locked; true when the entry is made, its kept
++/// view then to be let go by [`let_go_released`] once that lock is let go.
++pub(crate) fn forgot(i: u32, generation: u32) -> bool {
+     count(N::Releases);
+-    if let Some(e) = entry_made(i) {
+-        let key = e.key.load(Acquire);
+-        if answers(key, generation) && e.key.compare_exchange(key, 0, AcqRel, Relaxed).is_ok() {
+-            moved_now();
+-            count(N::Cleared);
++    let Some(e) = entry_made(i) else {
++        return false;
++    };
++    stop_answering(e, generation);
++    true
++}
++
++/// The kept views of the entries a release ended ([`forgot`]), let go now
++/// rather than at a sweep [`IDLE_FRAMES`] later: each held its host copy (a
++/// texture's, on the card) all that time. Called with the view table's lock
++/// let go: a making ([`take_kept`]) locks it while it holds an entry's. An
++/// entry made again since, for a later generation, is left alone.
++pub(crate) fn let_go_released(entries: &[(u32, u32)]) {
++    let mut ended = Vec::new();
++    for &(i, generation) in entries {
++        let Some(e) = entry_made(i) else { continue };
++        let mut held = e.kept.lock().unwrap_or_else(|e| e.into_inner());
++        if held.as_ref().is_none_or(|kept| (kept.key >> 32) as u32 & !TEXTURE != generation) {
++            continue;
++        }
++        // A key given since the table's lock was let go: cleared too.
++        stop_answering(e, generation);
++        e.used.store(0, Relaxed);
++        // Its key cleared, then its place: it answers no more, and ends.
++        e.view.store(std::ptr::null_mut(), Release);
++        let Some(kept) = held.take() else { continue };
++        // Under the entry's lock, as a making inserts its range.
++        if kept.range.is_some()
++            && let Some(ranged) = RANGED.lock().unwrap_or_else(|e| e.into_inner()).as_mut()
++        {
++            ranged.remove(i);
+         }
++        count(N::LetGo);
++        ended.push(Ended::Kept(kept));
+     }
++    retire_all(ended);
+ }
+ 
+ /// Whether `view` is one the title made of no resource: a null view of its
+diff --git a/crates/larp-gpu/src/resource.rs b/crates/larp-gpu/src/resource.rs
+index 3bd09dfe..a9cb94cb 100644
+--- a/crates/larp-gpu/src/resource.rs
++++ b/crates/larp-gpu/src/resource.rs
+@@ -2761,6 +2761,9 @@ impl Drop for Resource {
+                 }
+             }
+         }
++        // The views of it first: their kept views hold its host copy, which
++        // then goes with the lists that hold it alone.
++        crate::descriptor::forget(std::ptr::from_ref::<Resource>(self) as usize);
+         let made = self
+             .host
+             .made
+@@ -2808,7 +2811,6 @@ impl Drop for Resource {
+             crate::poolheap::gone(std::ptr::from_ref::<Resource>(self) as usize, at as usize);
+         }
+         crate::texture::forget(std::ptr::from_ref::<Resource>(self) as usize);
+-        crate::descriptor::forget(std::ptr::from_ref::<Resource>(self) as usize);
+         crate::copyback::buffers::forget(std::ptr::from_ref::<Resource>(self) as usize);
+         if self.desc.dimension == BUFFER {
+             crate::shadow::unregister(

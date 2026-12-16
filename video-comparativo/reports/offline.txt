@@ -1,0 +1,6 @@
+S:\Sant-VI-dev\video-comparativo\tests\tmp_snyhmuz\frames-640 9 quadros
+Erro máximo em ms 0.0 deslocamento em ms 0.0
+OK 3 builds, 48 frames, 2 telas finais
+OK 4 builds, 48 frames, 2 telas finais
+OK master 3840x2160 a 60 fps, 240 quadros sintéticos
+OK rejeição de erro de sincronismo

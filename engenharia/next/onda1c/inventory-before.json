@@ -1,0 +1,14 @@
+{
+  "pipelines": {
+    "files": 79770,
+    "bytes": 2726142288,
+    "sha256_inventory": "fd1bda5c79fbe872ed03b320f45baae9b30dd9d8bbe8d402f825926a21af6fd8"
+  },
+  "shaders": {
+    "files": 26100,
+    "bytes": 851703229,
+    "sha256_inventory": "a470316e4701bfd5899486d752ae2c844a9148c771f7326150678a25940ac89c"
+  },
+  "resident.s3": "453470afe322002ccd965cedf6b7790facfa58688ada591c1076ec6814b78e42",
+  "warm-manifest-v1.bin": "52fc098f568fa8c378d8d1b88eb750d4162c2210a81c0adf84461f9e2f60befa"
+}

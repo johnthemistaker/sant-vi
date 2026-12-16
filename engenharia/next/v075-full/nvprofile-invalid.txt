@@ -1,0 +1,2 @@
+2026-12-15T21:58:59.525805Z  INFO SantVi: SantVi build build="VODKA-BUILD-ID:sant-next-dacc6c0547bde89cf63e8272e2cabfffef78cfa2;"
+--mb 512: use 1024 ou 2048
