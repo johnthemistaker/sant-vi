@@ -1,0 +1,4 @@
+Instalação completa do Sant-VI Next 91540b50 (base VODKA 0.7.5), salva em 16/12/2026 a pedido do João
+antes de voltar para a build própria f72e1d67. bin + suporte de C:\Sant-VI-dev\Sant-VI-Next e
+versoes.json + capacidades-builds.json do Lancador como estavam. Código: tag salvo-v075-full-20261216
+(branch sant/v075-full) no repositório S:\Sant-VI-dev\engenharia\next\src e no bare S:\Sant-VI-dev\github\sant-vi.git.
