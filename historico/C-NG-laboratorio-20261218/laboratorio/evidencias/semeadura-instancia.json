@@ -1,0 +1,20 @@
+{
+  "inicio": "2026-12-07T13:38:56.7350988-03:00",
+  "origem": "C:\\Users\\joaop\\Projetos\\CNF-v1.2.2\\Larp-teste",
+  "destino": "C:\\Users\\joaop\\Projetos\\CNF-v1.2.3-agua\\Larp-agua",
+  "cache_robocopy": 1,
+  "cache_s": 1302.0,
+  "data_robocopy": 1,
+  "data_s": 0.2,
+  "blobs_codigo": 0,
+  "blobs": {
+    "alvo": "C:\\Users\\joaop\\Projetos\\CNF-v1.2.3-agua\\Larp-agua\\cache\\pipelines\\blobs-windows-v1-4404171a5422a08aa1a5a10f2dfa570c76bf7f83021a4e047bf93ef0b58752ec-002000000010085c-plain",
+    "inteiros": 91479,
+    "danificados": 0,
+    "ausentes": 0,
+    "outros": 0,
+    "bytes": 4650688810
+  },
+  "ok": true,
+  "fim": "2026-12-07T14:00:45.5549393-03:00"
+}

@@ -1,0 +1,5 @@
+
+Algorithm : SHA256
+Hash      : 7A83BCE6CF5CECA9D43E9445F6B196D4495C904BBA38CB4A3F5000F18A2314A3
+Path      : C:\Sant-VI-dev\p30\release-target\release\SantVi.exe
+

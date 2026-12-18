@@ -1,0 +1,59 @@
+COMPARAÇÃO INVÁLIDA
+Fonte: frames.txt
+Denominador: intervalos entre retornos DXGI aceitos consecutivos; QPC pós-DXGI
+FPS = contagem de intervalos / soma das durações. O primeiro carimbo ancora o primeiro intervalo.
+Recortes usam intervalos inteiros entre as bordas. 1%/0,1% low = inverso da média dos piores 1%/0,1%,
+com pelo menos 100/1000 intervalos. Percentis por quadro ficam indisponíveis para lotes.
+Gameplay pelos marcos quando presentes. Menu por draws < 2000 é aproximação. Carregamento/encerramento requerem eventos observáveis.
+Sem evidência da criação NGX/DLSS.
+Runtime saiu com código -2147483645.
+Artefato de coleta ausente ou vazio: nvidia-smi.csv
+Sem intervalo inteiro entre marcos de início e fim.
+Sem quadros utilizáveis de PresentMon.
+
+Sessão inteira
+  980 intervalos, 18.099 s, 54.148 FPS
+  Milissegundos   Média=18.47   P50=16.59   P95=17.17   P99=25.41   Máx=879.89
+  FPS   1% low=4.41   0,1% low=indisponível
+  Travadas/min   >200 ms=13.26   >300 ms=6.63
+  Fração do tempo   <10 FPS=12.2%   <15 FPS=12.2%   <20 FPS=12.2%   <25 FPS=12.2%   <30 FPS=12.4%
+
+Trecho marcado
+  Sem amostras ou marcos para este recorte.
+
+Fase startup
+  duracao_s_ate_primeiro_intervalo=5.12
+
+Fase menu
+  853 intervalos, 15.732 s, 54.222 FPS
+  Milissegundos   Média=18.44   P50=16.59   P95=17.18   P99=24.10   Máx=879.89
+  FPS   1% low=4.60   0,1% low=indisponível
+  Travadas/min   >200 ms=11.44   >300 ms=7.63
+  Fração do tempo   <10 FPS=11.9%   <15 FPS=11.9%   <20 FPS=11.9%   <25 FPS=11.9%   <30 FPS=12.1%
+
+Fase carregamento
+  Sem amostras ou marcos para este recorte.
+
+Fase gameplay
+  Sem amostras ou marcos para este recorte.
+
+Fase encerramento
+  Sem amostras ou marcos para este recorte.
+
+Distribuição temporal · Sessão inteira
+  +0.00 s   10.00 s   50.90 FPS
+  +10.00 s   8.10 s   58.16 FPS
+
+pedido
+{
+  "render": "1280x720",
+  "output": "1920x1080",
+  "upscaler": "dlss",
+  "mode": "quality",
+  "fg": 0,
+  "reflex": "off",
+  "rt": "hardware"
+}
+
+efetivo
+[]

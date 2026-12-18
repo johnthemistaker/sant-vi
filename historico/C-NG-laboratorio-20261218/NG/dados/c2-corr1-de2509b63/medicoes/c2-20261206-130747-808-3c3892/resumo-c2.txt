@@ -1,0 +1,32 @@
+COMPARAÇÃO VÁLIDA
+Aviso: PresentMon confirmou parada cooperativa da sessão ETW.
+titulo_submissoes_observadas: sem intervalos no trecho marcado.
+dxgi_aceitos: 22.162 FPS, 45.122 ms, P99 100.11016607284553, 17238 intervalos
+  gameplay (draws >= 2000): 20.048 FPS, 14555 intervalos
+  draws [6000,8000): 19.384 FPS, 6544 intervalos
+  cidade densa (draws >= 8000): 15.412 FPS, 3012 intervalos
+  draws [8000,10000): 15.547 FPS, 2288 intervalos
+  draws [10000,14000): 14.999 FPS, 724 intervalos
+  draws [4000,6000): 24.838 FPS, 4035 intervalos
+etw_cadencia_aplicacao: 22.162 FPS, 45.122 ms, P99 100.11040449142463, 17238 intervalos
+  gameplay (draws >= 2000): 20.048 FPS, 14555 intervalos
+  draws [6000,8000): 19.384 FPS, 6544 intervalos
+  cidade densa (draws >= 8000): 15.412 FPS, 3012 intervalos
+  draws [8000,10000): 15.547 FPS, 2288 intervalos
+  draws [10000,14000): 14.999 FPS, 724 intervalos
+  draws [4000,6000): 24.838 FPS, 4035 intervalos
+exibicao_observada_etw: 22.162 FPS, 45.122 ms, P99 100.0941252708435, 17238 intervalos
+  gameplay (draws >= 2000): 20.049 FPS, 14554 intervalos
+  draws [6000,8000): 20.112 FPS, 6543 intervalos
+  cidade densa (draws >= 8000): 14.658 FPS, 3012 intervalos
+  draws [8000,10000): 14.678 FPS, 2288 intervalos
+  draws [10000,14000): 14.594 FPS, 724 intervalos
+  draws [4000,6000): 24.513 FPS, 4035 intervalos
+gerados: sem intervalos no trecho marcado.
+lotes_playlog: 22.151 FPS, 45.144 ms, P99 None, 17186 intervalos
+  gameplay (draws >= 2000): 20.043 FPS, 14534 intervalos
+  cidade densa (draws >= 8000): 15.412 FPS, 3012 intervalos
+  draws [8000,10000): 15.547 FPS, 2288 intervalos
+  draws [10000,14000): 14.999 FPS, 724 intervalos
+  draws [6000,8000): 19.372 FPS, 6523 intervalos
+  draws [4000,6000): 24.838 FPS, 4035 intervalos

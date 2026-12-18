@@ -1,0 +1,112 @@
+[
+  {
+    "OriginInfo": {
+      "PSComputerName": "localhost",
+      "RunspaceID": "da116bc0-3ab3-4409-86cb-75758681726b",
+      "InstanceID": "00000000-0000-0000-0000-000000000000"
+    },
+    "Exception": {
+      "SerializedRemoteException": {
+        "TargetSite": "Void ThrowTerminatingError(System.Management.Automation.ErrorRecord)",
+        "Message": "Este comando não pode ser executado devido ao erro: An error occurred trying to start process 'C:\\Program Files\\NVIDIA Corporation\\FrameView\\bin\\PresentMon_x64.exe' with working directory 'C:\\Users\\joaop\\Projetos\\Sant-VI\\NG'. A operação foi cancelada pelo usuário.",
+        "Data": {},
+        "InnerException": null,
+        "HelpLink": null,
+        "Source": "System.Management.Automation",
+        "HResult": -2146233079,
+        "StackTrace": "   at System.Management.Automation.MshCommandRuntime.ThrowTerminatingError(ErrorRecord errorRecord)"
+      },
+      "SerializedRemoteInvocationInfo": {
+        "MyCommand": "Start-Process",
+        "BoundParameters": {},
+        "UnboundArguments": [],
+        "ScriptLineNumber": 13,
+        "OffsetInLine": 20,
+        "HistoryId": 2,
+        "ScriptName": "",
+        "Line": "        $process = Start-Process @launch\n",
+        "Statement": "Start-Process @launch",
+        "PositionMessage": "At line:13 char:20\r\n+         $process = Start-Process @launch\r\n+                    ~~~~~~~~~~~~~~~~~~~~~",
+        "PSScriptRoot": "",
+        "PSCommandPath": null,
+        "InvocationName": "Start-Process",
+        "PipelineLength": 0,
+        "PipelinePosition": 0,
+        "ExpectingInput": false,
+        "CommandOrigin": "Internal",
+        "DisplayScriptPosition": null
+      },
+      "ErrorRecord": {
+        "Exception": {
+          "SerializedRemoteException": "System.InvalidOperationException: Este comando não pode ser executado devido ao erro: An error occurred trying to start process 'C:\\Program Files\\NVIDIA Corporation\\FrameView\\bin\\PresentMon_x64.exe' with working directory 'C:\\Users\\joaop\\Projetos\\Sant-VI\\NG'. A operação foi cancelada pelo usuário.\r\n   at System.Management.Automation.MshCommandRuntime.ThrowTerminatingError(ErrorRecord errorRecord)",
+          "SerializedRemoteInvocationInfo": "System.Management.Automation.InvocationInfo",
+          "ErrorRecord": "Este comando não pode ser executado devido ao erro: An error occurred trying to start process 'C:\\Program Files\\NVIDIA Corporation\\FrameView\\bin\\PresentMon_x64.exe' with working directory 'C:\\Users\\joaop\\Projetos\\Sant-VI\\NG'. A operação foi cancelada pelo usuário.",
+          "WasThrownFromThrowStatement": false,
+          "TargetSite": null,
+          "Message": "Este comando não pode ser executado devido ao erro: An error occurred trying to start process 'C:\\Program Files\\NVIDIA Corporation\\FrameView\\bin\\PresentMon_x64.exe' with working directory 'C:\\Users\\joaop\\Projetos\\Sant-VI\\NG'. A operação foi cancelada pelo usuário.",
+          "Data": "System.Collections.ListDictionaryInternal",
+          "InnerException": null,
+          "HelpLink": null,
+          "Source": null,
+          "HResult": -2146233087,
+          "StackTrace": null
+        },
+        "TargetObject": null,
+        "CategoryInfo": {
+          "Category": 7,
+          "Activity": "Start-Process",
+          "Reason": "InvalidOperationException",
+          "TargetName": "",
+          "TargetType": ""
+        },
+        "FullyQualifiedErrorId": "InvalidOperationException,Microsoft.PowerShell.Commands.StartProcessCommand",
+        "ErrorDetails": null,
+        "InvocationInfo": null,
+        "ScriptStackTrace": "at <ScriptBlock>, <No file>: line 13",
+        "PipelineIterationInfo": []
+      },
+      "WasThrownFromThrowStatement": false,
+      "TargetSite": null,
+      "Message": "Este comando não pode ser executado devido ao erro: An error occurred trying to start process 'C:\\Program Files\\NVIDIA Corporation\\FrameView\\bin\\PresentMon_x64.exe' with working directory 'C:\\Users\\joaop\\Projetos\\Sant-VI\\NG'. A operação foi cancelada pelo usuário.",
+      "Data": {},
+      "InnerException": null,
+      "HelpLink": null,
+      "Source": null,
+      "HResult": -2146233087,
+      "StackTrace": null
+    },
+    "TargetObject": null,
+    "CategoryInfo": {
+      "Category": 7,
+      "Activity": "Start-Process",
+      "Reason": "InvalidOperationException",
+      "TargetName": "",
+      "TargetType": ""
+    },
+    "FullyQualifiedErrorId": "InvalidOperationException,Microsoft.PowerShell.Commands.StartProcessCommand",
+    "ErrorDetails": null,
+    "InvocationInfo": {
+      "MyCommand": null,
+      "BoundParameters": {},
+      "UnboundArguments": [],
+      "ScriptLineNumber": 68,
+      "OffsetInLine": 13,
+      "HistoryId": 1,
+      "ScriptName": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\ferramentas\\coleta-ng.ps1",
+      "Line": "            Receive-Job $Job -Keep -ErrorAction Stop | Out-Null\n",
+      "Statement": "Receive-Job $Job -Keep -ErrorAction Stop | Out-Null",
+      "PositionMessage": "At C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\ferramentas\\coleta-ng.ps1:68 char:13\r\n+             Receive-Job $Job -Keep -ErrorAction Stop | Out-Null\r\n+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+      "PSScriptRoot": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\ferramentas",
+      "PSCommandPath": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\ferramentas\\coleta-ng.ps1",
+      "InvocationName": "",
+      "PipelineLength": 0,
+      "PipelinePosition": 0,
+      "ExpectingInput": false,
+      "CommandOrigin": 1,
+      "DisplayScriptPosition": null
+    },
+    "ScriptStackTrace": "at <ScriptBlock>, <No file>: line 13",
+    "PipelineIterationInfo": [],
+    "PSMessageDetails": null
+  }
+]

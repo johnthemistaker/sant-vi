@@ -1,0 +1,90 @@
+COMPARAÇÃO INVÁLIDA
+Fonte: frames.txt
+Denominador: intervalos entre retornos DXGI aceitos consecutivos; QPC pós-DXGI
+FPS = contagem de intervalos / soma das durações. O primeiro carimbo ancora o primeiro intervalo.
+Recortes usam intervalos inteiros entre as bordas. 1%/0,1% low = inverso da média dos piores 1%/0,1%,
+com pelo menos 100/1000 intervalos. Percentis por quadro ficam indisponíveis para lotes.
+Gameplay pelos marcos quando presentes. Menu por draws < 2000 é aproximação. Carregamento/encerramento requerem eventos observáveis.
+Sem evidência da criação NGX/DLSS.
+Sem intervalo inteiro entre marcos de início e fim.
+Sem quadros utilizáveis de PresentMon.
+
+Sessão inteira
+  17640 intervalos, 295.950 s, 59.605 FPS
+  Milissegundos   Média=16.78   P50=16.62   P95=17.09   P99=17.22   Máx=811.96
+  FPS   1% low=34.55   0,1% low=7.61
+  Travadas/min   >200 ms=0.81   >300 ms=0.61
+  Fração do tempo   <10 FPS=0.7%   <15 FPS=0.7%   <20 FPS=0.7%   <25 FPS=0.7%   <30 FPS=0.7%
+
+Trecho marcado
+  Sem amostras ou marcos para este recorte.
+
+Fase startup
+  duracao_s_ate_primeiro_intervalo=5.37
+
+Fase menu
+  17452 intervalos, 292.816 s, 59.601 FPS
+  Milissegundos   Média=16.78   P50=16.62   P95=17.09   P99=17.21   Máx=811.96
+  FPS   1% low=34.40   0,1% low=7.61
+  Travadas/min   >200 ms=0.82   >300 ms=0.61
+  Fração do tempo   <10 FPS=0.7%   <15 FPS=0.7%   <20 FPS=0.7%   <25 FPS=0.7%   <30 FPS=0.7%
+
+Fase carregamento
+  Sem amostras ou marcos para este recorte.
+
+Fase gameplay
+  Sem amostras ou marcos para este recorte.
+
+Fase encerramento
+  59 intervalos, 0.984 s, 59.984 FPS
+  Janela de parede 1.597 s
+  Milissegundos   Média=16.67   P50=16.58   P95=17.05   P99=17.11   Máx=17.14
+  FPS   1% low=indisponível   0,1% low=indisponível
+  Travadas/min   >200 ms=0.00   >300 ms=0.00
+  Fração do tempo   <10 FPS=0.0%   <15 FPS=0.0%   <20 FPS=0.0%   <25 FPS=0.0%   <30 FPS=0.0%
+
+Distribuição temporal · Sessão inteira
+  +0.00 s   10.00 s   48.10 FPS
+  +10.00 s   10.00 s   60.10 FPS
+  +20.00 s   10.00 s   60.10 FPS
+  +30.00 s   10.00 s   60.00 FPS
+  +40.00 s   10.00 s   60.00 FPS
+  +50.00 s   10.00 s   60.00 FPS
+  +60.00 s   10.00 s   60.00 FPS
+  +70.00 s   10.00 s   60.00 FPS
+  +80.00 s   10.00 s   60.00 FPS
+  +90.00 s   10.00 s   60.00 FPS
+  +100.00 s   10.00 s   60.00 FPS
+  +110.00 s   10.00 s   60.00 FPS
+  +120.00 s   10.00 s   60.00 FPS
+  +130.00 s   10.00 s   60.00 FPS
+  +140.00 s   10.00 s   60.00 FPS
+  +150.00 s   10.00 s   60.00 FPS
+  +160.00 s   10.00 s   60.00 FPS
+  +170.00 s   10.00 s   60.00 FPS
+  +180.00 s   10.00 s   60.00 FPS
+  +190.00 s   10.00 s   60.00 FPS
+  +200.00 s   10.00 s   60.00 FPS
+  +210.00 s   10.00 s   60.00 FPS
+  +220.00 s   10.00 s   60.00 FPS
+  +230.00 s   10.00 s   60.00 FPS
+  +240.00 s   10.00 s   60.00 FPS
+  +250.00 s   10.00 s   60.00 FPS
+  +260.00 s   10.00 s   60.00 FPS
+  +270.00 s   10.00 s   60.00 FPS
+  +280.00 s   10.00 s   60.00 FPS
+  +290.00 s   5.95 s   60.00 FPS
+
+pedido
+{
+  "render": "1280x720",
+  "output": "1920x1080",
+  "upscaler": "dlss",
+  "mode": "quality",
+  "fg": 0,
+  "reflex": "off",
+  "rt": "hardware"
+}
+
+efetivo
+[]

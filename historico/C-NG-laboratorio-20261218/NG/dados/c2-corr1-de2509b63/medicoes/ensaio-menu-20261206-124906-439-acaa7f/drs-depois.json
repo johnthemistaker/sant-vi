@@ -1,0 +1,1040 @@
+{
+  "quando": "2026-12-06T12:50:43-03:00",
+  "driver": "621.40",
+  "ramo": "r621_20",
+  "opcao": "0x001ABC0F",
+  "nome_no_driver": "(sem nome: -160 NVAPI_SETTING_NOT_FOUND)",
+  "valores_conhecidos": "(o driver não lista: -160 NVAPI_SETTING_NOT_FOUND)",
+  "perfil_base": null,
+  "perfil_global": {
+    "nome": "Base Profile",
+    "opcao": null
+  },
+  "perfis_no_banco": 8057,
+  "perfis_que_definem_a_opcao": {
+    "quantos": 70,
+    "por_valor": {
+      "0x40000000": 58,
+      "0x80000000": 11,
+      "0x20000000": 1
+    },
+    "lista": [
+      {
+        "perfil": "Apex Legends",
+        "predefinido": true,
+        "valor": "0x80000000",
+        "apps": [
+          "r5apex.exe",
+          "r5apex_dx12.exe",
+          "easyanticheat_launcher.exe",
+          "r2_static_128_dx12.exe",
+          "r2_x64_profile_static_128_dx12.exe"
+        ]
+      },
+      {
+        "perfil": "Arc Raiders",
+        "predefinido": true,
+        "valor": "0x80000000",
+        "apps": [
+          "pioneergame-e.exe",
+          "arc raiders - test server/pioneergame.exe",
+          "arc raiders - test server/pioneergame/binaries/win64/pioneergame.exe",
+          "pioneergame.exe",
+          "arcraiders/pioneergame/binaries/win64/pioneergame.exe",
+          "pioneergame-d.exe"
+        ]
+      },
+      {
+        "perfil": "Arena Breakout: Infinite",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "abinfinite/binaries/win64/uagame.exe",
+          "uagame/binaries/win64/uagame.exe",
+          "launcher/arena_breakout_infinite_launcher.exe",
+          "abinfinite/binaries/win64/gameloader.exe"
+        ]
+      },
+      {
+        "perfil": "Assassin's Creed Shadows",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "scimitar_engine_win64_vs2022_llvm_fusion_dx12_mx.exe",
+          "scimitar_engine_win64_vs2022_llvm_fusion_dx12_qx.exe",
+          "scimitar_engine_win64_vs2022_llvm_fusion_dx12_fx.exe",
+          "acshadows.exe",
+          "acshadows_plus.exe",
+          "scimitar_engine_win64_vs2022_llvm_fusion_dx12_rx.exe"
+        ]
+      },
+      {
+        "perfil": "Avatar: Frontiers of Pandora",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "afop_plus.exe",
+          "bl/rogue_x64_release.exe",
+          "afop.exe"
+        ]
+      },
+      {
+        "perfil": "Avowed",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "avowed-win64-test.exe",
+          "avoweddev.exe",
+          "avowed-win64-shipping.exe",
+          "avowed-uwp64-shipping.exe",
+          "avowedtest.exe",
+          "microsoft.avowed_8wekyb3d8bbwe"
+        ]
+      },
+      {
+        "perfil": "Battlefield 6",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "bf6event.exe",
+          "battlefieldgame.main_win64_performance.exe",
+          "bflabs.exe",
+          "bf6.exe"
+        ]
+      },
+      {
+        "perfil": "Black Myth: Wukong",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "b1-win64-test.exe",
+          "b1-win64-shipping.exe",
+          "b1.exe",
+          "b1.exe"
+        ]
+      },
+      {
+        "perfil": "Borderlands 2",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "launcher.exe",
+          "borderlands2.exe",
+          "shippingpc-willowgame-pcconsole-lowgore.exe",
+          "willowgame.exe"
+        ]
+      },
+      {
+        "perfil": "Borderlands 3",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "borderlands3.exe"
+        ]
+      },
+      {
+        "perfil": "Borderlands 4",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "oakgame-win64-test.exe",
+          "oakgame-win64-shipping.exe",
+          "borderlands4.exe",
+          "oakgame-win64-test-nostats.exe",
+          "oakgame.exe"
+        ]
+      },
+      {
+        "perfil": "Call of Duty: Modern Warfare 2 Remastered",
+        "predefinido": true,
+        "valor": "0x20000000",
+        "apps": [
+          "h2_sp64_profile.exe",
+          "h2_sp64_bnet_ship.exe",
+          "h2_sp64_bnet_profile.exe",
+          "mw2cr.exe",
+          "h2_sp64_bnet_ship_unprotected.exe",
+          "h2_sp64_ship.exe"
+        ]
+      },
+      {
+        "perfil": "Clair Obscur: Expedition 33",
+        "predefinido": true,
+        "valor": "0x80000000",
+        "apps": [
+          "sandfalleos-win64-shipping.exe",
+          "sandfall-win64-shipping.exe",
+          "sandfall-wingdk-shipping.exe",
+          "keplerinteractive.expedition33_ymj30pw7xe604",
+          "sandfall-win64-test.exe",
+          "expedition33_egs.exe"
+        ]
+      },
+      {
+        "perfil": "CNF teste - shader heap 1 GiB",
+        "predefinido": false,
+        "valor": "0x40000000",
+        "apps": [
+          "larp.exe"
+        ]
+      },
+      {
+        "perfil": "Delta Force",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "deltaforceclient-win64-shipping.exe"
+        ]
+      },
+      {
+        "perfil": "Diablo 4",
+        "predefinido": true,
+        "valor": "0x80000000",
+        "apps": [
+          "fenris.exe",
+          "fenris.noaegis.exe",
+          "fenris_p.exe",
+          "fenris_china_p.exe",
+          "diablo iv.exe",
+          "fenris_china.exe"
+        ]
+      },
+      {
+        "perfil": "Dune: Awakening",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "dunesandbox-win64-test.exe",
+          "dunesandbox-win64-shipping.exe",
+          "dunesandbox.exe"
+        ]
+      },
+      {
+        "perfil": "Dying Light: The Beast",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "dyinglightgame_thebeast_x64_rwm.exe",
+          "dyinglightgame_thebeast_x64_rwdi.exe",
+          "dyinglightgame_thebeast_x64_rd.exe",
+          "dyinglightgame_thebeast_x64_rwp.exe"
+        ]
+      },
+      {
+        "perfil": "Exoborne",
+        "predefinido": true,
+        "valor": "0x80000000",
+        "apps": [
+          "exoborne-win64-shipping.exe",
+          "exoborne-win64-test.exe",
+          "exoborne.exe"
+        ]
+      },
+      {
+        "perfil": "F1 25",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "f1_25.exe",
+          "f1_2025_beta_vs2022_win64_steam_debugopt_dx12_clang_unity.exe",
+          "f1_2025_beta_vs2022_win64_steam_profile_dx12_clang_unity.exe",
+          "f1_2025_vs2022_win64_steam_profile_dx12_clang_unity.exe",
+          "f1_2025_beta_vs2022_win64_steam_release_dx12_clang_unity.exe"
+        ]
+      },
+      {
+        "perfil": "Fate Trigger",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "s1game-win64-shipping.exe"
+        ]
+      },
+      {
+        "perfil": "FINAL FANTASY VII REBIRTH",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "end/binaries/win64/ff7rebirth_.exe"
+        ]
+      },
+      {
+        "perfil": "Fortnite",
+        "predefinido": true,
+        "valor": "0x80000000",
+        "apps": [
+          "fortnitelauncher.exe",
+          "436609b6.fortniteclient_9ncxwbgmmv7m8",
+          "fortniteclient-win64-shipping_be.exe",
+          "fortniteclient-win64-shipping_eac_eos.exe",
+          "fortniteclient.exe",
+          "fortniteclient-win64-shipping.exe"
+        ]
+      },
+      {
+        "perfil": "Forza Horizon 5",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "forza_gaming.desktop.x64_release.exe",
+          "microsoft.624f8b84b80_8wekyb3d8bbwe",
+          "forzahorizon5.exe",
+          "forza_gaming.desktop.x64_profile.exe",
+          "forza_gaming.desktop.x64_release_noagility.exe"
+        ]
+      },
+      {
+        "perfil": "FragPunk",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "crimson-win64-test.exe",
+          "fragpunk.exe"
+        ]
+      },
+      {
+        "perfil": "Frostpunk 2",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "frostpunk2-win64-shipping.exe",
+          "frostpunk2.exe",
+          "frostpunk2-win64-test.exe",
+          "4063811bitstudios.frostpunk2consoleedition_gwy9gn5q9j1y6",
+          "frostpunk2-wingdk-shipping.exe"
+        ]
+      },
+      {
+        "perfil": "Gears of War: E-Day",
+        "predefinido": true,
+        "valor": "0x80000000",
+        "apps": [
+          "goweday-steam.exe",
+          "fairlightconcept-wingdk-profile.exe",
+          "fairlightconcept.exe",
+          "fairlightconcept-wingdk-shipping_protected.exe",
+          "goweday.exe",
+          "fairlightconceptsteam-win64-shipping_protected.exe"
+        ]
+      },
+      {
+        "perfil": "Ghost of Tsushima: Directors Cut",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "ghostoftsushima.exe"
+        ]
+      },
+      {
+        "perfil": "Ghostrunner 2",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "ghostrunner2-win64-shipping.exe",
+          "ghostrunner2.exe"
+        ]
+      },
+      {
+        "perfil": "Gray Zone Warfare",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "gzwclientsteam-win64-test.exe",
+          "gzwclienteac.exe",
+          "gzwclient.exe",
+          "gzwclientsteam-win64-shipping.exe",
+          "ftwclientsteam-win64-test.exe"
+        ]
+      },
+      {
+        "perfil": "Highguard",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "highguardclient.exe",
+          "highguardclient-win64-test.exe",
+          "highguardclient-win64-shipping.exe"
+        ]
+      },
+      {
+        "perfil": "Hogwarts Legacy",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "hogwarts legacy/phoenix/binaries/win64/phoenix-win64-test.exe",
+          "hogwartslegacy.exe"
+        ]
+      },
+      {
+        "perfil": "Honor of Kings: World",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "ngr.exe",
+          "ngr-win64-shipping.exe"
+        ]
+      },
+      {
+        "perfil": "inZOI",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "inzoi-win64-shipping.exe",
+          "inzoi.exe"
+        ]
+      },
+      {
+        "perfil": "Jurassic World Evolution 2",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "galileo.release.exe",
+          "galileo.profile.exe",
+          "jwe2.exe",
+          "galileo.exe",
+          "galileo.final.exe",
+          "jwe2.profile.exe"
+        ]
+      },
+      {
+        "perfil": "Killing Floor 3",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "nightfallclient.exe",
+          "nightfallclient-win64-shipping.exe",
+          "nightfallclient-win64-test.exe"
+        ]
+      },
+      {
+        "perfil": "Lord of Mysteries",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "c7-win64-shipping.exe",
+          "lord of mysteries.exe",
+          "c7.exe"
+        ]
+      },
+      {
+        "perfil": "Lords of the Fallen",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "lordsofthefallen.exe"
+        ]
+      },
+      {
+        "perfil": "Mafia: The Old Country",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "nero-win64-test.exe",
+          "mafiatheoldcountry.exe"
+        ]
+      },
+      {
+        "perfil": "Marvel Rivals",
+        "predefinido": true,
+        "valor": "0x80000000",
+        "apps": [
+          "marvel-win64-shipping.exe",
+          "marvel-win64-test.exe",
+          "marvel.exe"
+        ]
+      },
+      {
+        "perfil": "Marvels Spider-Man 2",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "i30_steam_finaldm.exe",
+          "i30_steam_release.exe",
+          "spider-man2.exe"
+        ]
+      },
+      {
+        "perfil": "Mechwarrior 5: Clans",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "piranhagamesinc.mechwarrior5clans_skpx0jhaqqap2",
+          "mw5clans/binaries/win64/mechwarrior-win64-test.exe",
+          "mw5clans/binaries/win64/mechwarrior-win64-shipping.exe",
+          "mechwarrior-wingdk-shipping.exe",
+          "mechwarrior 5 clans/mechwarrior.exe"
+        ]
+      },
+      {
+        "perfil": "MindsEye",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "mindseye-win64-test.exe",
+          "mindseye.exe",
+          "mindseye-win64-shipping.exe"
+        ]
+      },
+      {
+        "perfil": "Monster Hunter Wilds",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "monsterhunterwildsbeta.exe",
+          "monsterhunterwilds.exe"
+        ]
+      },
+      {
+        "perfil": "No More Room in Hell 2",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "nmrih2.exe",
+          "nmrih2-win64-shipping.exe",
+          "nmrih2-win64-test.exe"
+        ]
+      },
+      {
+        "perfil": "Overwatch 2",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "overwatch launcher.exe",
+          "overwatch.exe"
+        ]
+      },
+      {
+        "perfil": "Path of Exile 2",
+        "predefinido": true,
+        "valor": "0x80000000",
+        "apps": [
+          "pathofexile_kg.exe",
+          "pathofexileegs.exe",
+          "pathofexile.exe",
+          "pathofexile_x64.exe",
+          "pathofexilesteam.exe"
+        ]
+      },
+      {
+        "perfil": "PAYDAY 3",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "deepsilver.39921928c90d0_hmv7qcest37me",
+          "payday3client.exe",
+          "payday3client-win64-shipping.exe",
+          "payday3-win64-shipping.exe",
+          "payday3.exe",
+          "payday3client-wingdk-shipping.exe"
+        ]
+      },
+      {
+        "perfil": "Phantom Blade Zero",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "projectpbz.exe",
+          "pbz.exe"
+        ]
+      },
+      {
+        "perfil": "PLAYERUNKNOWN'S BATTLEGROUNDS",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "tslgame_be.exe",
+          "tslgame.exe"
+        ]
+      },
+      {
+        "perfil": "Rematch",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "rematch/runtimeclient.exe",
+          "rematch/runtime/binaries/win64/runtimeclient.exe",
+          "runtimeclient-wingdk-shipping.exe",
+          "sloclap.projectruntime_cse8z5zpmcvkt",
+          "rematch/runtimeclient-win64-test.exe",
+          "rematch/runtime/binaries/win64/runtimeclient-win64-test.exe"
+        ]
+      },
+      {
+        "perfil": "Remnant 2",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "rperfectworldentertainment.gfremp2_jrajkyc4tsa6w",
+          "remnant2-win64-shipping.exe",
+          "remnant2.exe",
+          "remnant2-wingdk-shipping.exe",
+          "remnant2-win64-test.exe"
+        ]
+      },
+      {
+        "perfil": "Rocket League",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "rocketleague.exe"
+        ]
+      },
+      {
+        "perfil": "S Seven",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "s7-development.exe",
+          "s7-test.exe",
+          "s7.exe",
+          "s7-win64-test.exe",
+          "s7-win64-shipping.exe"
+        ]
+      },
+      {
+        "perfil": "S.T.A.L.K.E.R. 2: Heart of Chornobyl",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "stalker2.exe",
+          "stalker2-win64-test.exe",
+          "stalker2-wingdk-shipping.exe",
+          "gscgameworld.s.t.a.l.k.e.r.2heartofchernobyl_6fr1t1rwfarwt",
+          "stalker2-win64-shipping.exe"
+        ]
+      },
+      {
+        "perfil": "Senua's Saga: Hellblade II",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "hellblade2-win64-shipping.exe",
+          "hellblade2-wingdk-shipping.exe",
+          "hellblade2.exe",
+          "microsoft.superb_8wekyb3d8bbwe"
+        ]
+      },
+      {
+        "perfil": "SILENT HILL f",
+        "predefinido": true,
+        "valor": "0x80000000",
+        "apps": [
+          "shf-wingdk-shipping.exe",
+          "shf-win64-shipping.exe",
+          "konamidigitalentertainmen.silenthillf_168atcksx2mfc",
+          "shf.exe"
+        ]
+      },
+      {
+        "perfil": "STAR WARS Jedi: Survivor",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "swgame-win64-test.exe",
+          "jedisurvivor.exe",
+          "swgame.exe",
+          "swgame-win64-shipping.exe"
+        ]
+      },
+      {
+        "perfil": "Starminer",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "illspace.exe",
+          "illspace-win64-shipping.exe"
+        ]
+      },
+      {
+        "perfil": "State of Decay 3",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "garnet-wingdk-test.exe",
+          "garnet-wingdk-debug.exe",
+          "garnet-win64-shipping.exe",
+          "garnet-win64-debuggame.exe",
+          "garnet.exe",
+          "garnet-win64-development.exe"
+        ]
+      },
+      {
+        "perfil": "Still Wakes the Deep",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "habitat-wingdk-shipping.exe",
+          "secretmode.projecthabitat_w0mtarpevwbkm",
+          "stillwakesthedeep.exe"
+        ]
+      },
+      {
+        "perfil": "Subnautica 2",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "subnautica2.exe",
+          "unknownworldsentertainmen.subnautica2_bh1f6rvenfkm2",
+          "subnautica2-win64-shipping.exe",
+          "subnautica2eos-win64-shipping.exe",
+          "subnautica2-wingdk-shipping.exe",
+          "subnautica2-win64-test.exe"
+        ]
+      },
+      {
+        "perfil": "Tekken 8",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "polaris-win64-test.exe",
+          "polaris-win64-shipping.exe",
+          "tekken 8.exe"
+        ]
+      },
+      {
+        "perfil": "The Finals",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "discovery-e.exe",
+          "discovery-d.exe",
+          "discovery-win64-shipping.exe",
+          "discovery.exe",
+          "thefinals.exe"
+        ]
+      },
+      {
+        "perfil": "The Talos Principle 2",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "talos2.exe",
+          "talos2-win64-shipping.exe"
+        ]
+      },
+      {
+        "perfil": "Unreal Engine 5",
+        "predefinido": true,
+        "valor": "0x80000000",
+        "apps": [
+          "epicwebhelper.exe",
+          "livecodingconsole.exe",
+          "unrealeditor.exe",
+          "crashreportclienteditor.exe"
+        ]
+      },
+      {
+        "perfil": "Valorant",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "valorant-win64-shipping.exe",
+          "valorant.exe"
+        ]
+      },
+      {
+        "perfil": "Wayne-Phoenix-Salad",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "hopper-win64-shipping.exe",
+          "hopper-win64-test.exe",
+          "hopper.exe"
+        ]
+      },
+      {
+        "perfil": "World Of Warcraft",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "_retail_/wow.exe",
+          "wow.exe",
+          "_ptr_/wowt.exe",
+          "_vendor_/wowt.exe",
+          "wowclassicb.exe",
+          "_retail_/wow-arm64.exe"
+        ]
+      },
+      {
+        "perfil": "Wuthering Waves",
+        "predefinido": true,
+        "valor": "0x40000000",
+        "apps": [
+          "client.exe",
+          "wuthering waves.exe",
+          "client-test.exe",
+          "client-win64-shipping.exe"
+        ]
+      }
+    ]
+  },
+  "executaveis": {
+    "larp.exe": {
+      "perfil": "CNF teste - shader heap 1 GiB",
+      "perfil_predefinido": false,
+      "exe_no_perfil": "larp.exe",
+      "app_predefinido": false,
+      "opcao_0x001ABC0F": {
+        "tipo": 0,
+        "onde": "perfil",
+        "nome": "",
+        "valor": "0x40000000"
+      }
+    },
+    "game_scarlett_master.exe": "em nenhum perfil (usa o global)",
+    "victory.exe": {
+      "perfil": "The Culling",
+      "perfil_predefinido": true,
+      "exe_no_perfil": "victory.exe",
+      "app_predefinido": true,
+      "opcao_0x001ABC0F": null
+    },
+    "leonida.exe": "em nenhum perfil (usa o global)",
+    "leonida_sm.exe": "em nenhum perfil (usa o global)",
+    "darner.exe": "em nenhum perfil (usa o global)"
+  },
+  "perfis_do_usuario": [
+    {
+      "perfil": "Vale dos Cedros",
+      "apps": [
+        "vale dos cedros.exe",
+        "vale dos cedros 1.1.exe",
+        "godot_v4.7.2-stable_win64.exe"
+      ],
+      "opcoes": 2
+    },
+    {
+      "perfil": "Mii Chan",
+      "apps": [
+        "miichan_pt.exe"
+      ],
+      "opcoes": 2
+    },
+    {
+      "perfil": "Steam Web Helper Service",
+      "apps": [],
+      "opcoes": 0
+    },
+    {
+      "perfil": "CNF teste - shader heap 1 GiB",
+      "apps": [
+        "larp.exe"
+      ],
+      "opcoes": 1
+    }
+  ],
+  "perfis_com_nomes_parecidos": [
+    {
+      "perfil": "grand theft auto_sa",
+      "predefinido": true,
+      "apps": [
+        {
+          "exe": "grand theft auto_sa.exe",
+          "predefinido": true
+        }
+      ]
+    },
+    {
+      "perfil": "Sheng Tang OL",
+      "predefinido": true,
+      "apps": [
+        {
+          "exe": "圣堂ol/shengtang.exe",
+          "predefinido": true
+        }
+      ]
+    },
+    {
+      "perfil": "Grand Theft Auto IV: Expansion - Episodes from Liberty City",
+      "predefinido": true,
+      "apps": [
+        {
+          "exe": "eflc.exe",
+          "predefinido": true
+        }
+      ]
+    },
+    {
+      "perfil": "Grand Theft Auto: San Andreas",
+      "predefinido": true,
+      "apps": [
+        {
+          "exe": "gta_sa.exe",
+          "predefinido": true
+        },
+        {
+          "exe": "gta-sa.exe",
+          "predefinido": true
+        }
+      ]
+    },
+    {
+      "perfil": "Grand Theft Auto V Enhanced",
+      "predefinido": true,
+      "apps": [
+        {
+          "exe": "gta5_enhanced.exe",
+          "predefinido": true
+        }
+      ]
+    },
+    {
+      "perfil": "Grand Theft Auto San Andreas: Definitive Edition",
+      "predefinido": true,
+      "apps": [
+        {
+          "exe": "sanandreas.exe",
+          "predefinido": true
+        }
+      ]
+    },
+    {
+      "perfil": "Rockstar Launcher",
+      "predefinido": true,
+      "apps": [
+        {
+          "exe": "socialclubhelper.exe",
+          "predefinido": true
+        },
+        {
+          "exe": "launcher.exe",
+          "predefinido": true,
+          "arquivo_na_pasta": "rockstarsteamhelper.exe"
+        }
+      ]
+    },
+    {
+      "perfil": "Grand Theft Auto Vice City: Definitive Edition",
+      "predefinido": true,
+      "apps": [
+        {
+          "exe": "vicecity.exe",
+          "predefinido": true
+        }
+      ]
+    },
+    {
+      "perfil": "Grand Theft Auto 3: Definitive Edition",
+      "predefinido": true,
+      "apps": [
+        {
+          "exe": "libertycity.exe",
+          "predefinido": true
+        }
+      ]
+    },
+    {
+      "perfil": "Grand Theft Auto 3",
+      "predefinido": true,
+      "apps": [
+        {
+          "exe": "gta3.exe",
+          "predefinido": true
+        }
+      ]
+    },
+    {
+      "perfil": "Grand Theft Auto 2",
+      "predefinido": true,
+      "apps": [
+        {
+          "exe": "gta2.exe",
+          "predefinido": true
+        }
+      ]
+    },
+    {
+      "perfil": "Grand Theft Auto 4",
+      "predefinido": true,
+      "apps": [
+        {
+          "exe": "launchgtaiv.exe",
+          "predefinido": true
+        },
+        {
+          "exe": "gtaiv.exe",
+          "predefinido": true
+        }
+      ]
+    },
+    {
+      "perfil": "Grand Theft Auto V",
+      "predefinido": true,
+      "apps": [
+        {
+          "exe": "gta5.exe",
+          "predefinido": true
+        }
+      ]
+    },
+    {
+      "perfil": "CNF teste - shader heap 1 GiB",
+      "predefinido": false,
+      "apps": [
+        {
+          "exe": "larp.exe",
+          "predefinido": false,
+          "nome": "CNF (larp) - teste"
+        }
+      ]
+    },
+    {
+      "perfil": "DingTalk",
+      "predefinido": true,
+      "apps": [
+        {
+          "exe": "dingtalk.exe",
+          "predefinido": true
+        }
+      ]
+    },
+    {
+      "perfil": "Grand Theft Auto V Launcher",
+      "predefinido": true,
+      "apps": [
+        {
+          "exe": "gtavlauncher.exe",
+          "predefinido": true
+        }
+      ]
+    },
+    {
+      "perfil": "Hour of Victory",
+      "predefinido": true,
+      "apps": [
+        {
+          "exe": "ltcg-hovgame.exe",
+          "predefinido": true
+        },
+        {
+          "exe": "hovlaunch.exe",
+          "predefinido": true
+        }
+      ]
+    },
+    {
+      "perfil": "Grand Theft Auto Vice City",
+      "predefinido": true,
+      "apps": [
+        {
+          "exe": "gta-vc.exe",
+          "predefinido": true
+        }
+      ]
+    },
+    {
+      "perfil": "The Culling",
+      "predefinido": true,
+      "apps": [
+        {
+          "exe": "theculling_launcher.exe",
+          "predefinido": true
+        },
+        {
+          "exe": "victory.exe",
+          "predefinido": true
+        }
+      ]
+    }
+  ]
+}

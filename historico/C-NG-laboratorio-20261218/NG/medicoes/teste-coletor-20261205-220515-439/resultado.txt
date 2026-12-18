@@ -1,0 +1,1 @@
+REPROVADO - PresentMon saiu com código 1 antes de abrir ETW.

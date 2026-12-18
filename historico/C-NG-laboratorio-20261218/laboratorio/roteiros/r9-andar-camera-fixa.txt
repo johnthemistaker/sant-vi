@@ -1,0 +1,36 @@
+# Save "70%": como o r8, mas com a câmera mantida viva: a cada 10 s, de 150 s a 220 s, um toque no stick
+# direito para a direita e outro igual para a esquerda (0,2 s cada), para a câmera de ociosidade do título não
+# girar o enquadramento. O stick esquerdo segue a câmera, então o trajeto andando passa a se repetir.
+# Anda para a frente de 230 s a 320 s. Medir de 235 a 320 s.
+70s press A
+85s press A
+100s press A
+115s press A
+130s press A
+145s press A
+150s stick r 0.3 0
+150.2s stick r -0.3 0
+150.4s stick r 0 0
+160s stick r 0.3 0
+160.2s stick r -0.3 0
+160.4s stick r 0 0
+170s stick r 0.3 0
+170.2s stick r -0.3 0
+170.4s stick r 0 0
+180s stick r 0.3 0
+180.2s stick r -0.3 0
+180.4s stick r 0 0
+190s stick r 0.3 0
+190.2s stick r -0.3 0
+190.4s stick r 0 0
+200s stick r 0.3 0
+200.2s stick r -0.3 0
+200.4s stick r 0 0
+210s stick r 0.3 0
+210.2s stick r -0.3 0
+210.4s stick r 0 0
+220s stick r 0.3 0
+220.2s stick r -0.3 0
+220.4s stick r 0 0
+230s stick l 0 1
+320s stick l 0 0

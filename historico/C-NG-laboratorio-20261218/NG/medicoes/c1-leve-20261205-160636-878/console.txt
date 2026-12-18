@@ -1,0 +1,23 @@
+build          unknown (b99f876b74d4a77f03af5f878223b27bd647b5c35a79d5decd9f716504239e93)
+mapped at      0x7ff8147b0000 (preferred 0x140000000)
+title          7952987A, storage C:\Users\joaop\Projetos\Sant-VI\NG\dados\partidas\c1-leve-20261205-160636-878\data\7952987A/storage (2048 MB)
+console        Xbox Series S
+title dll      xboxbvhbuilder.dll at 0x7ff87b470000
+title dll      amd_fidelityfx_loader_xbox.dll at 0x7ff8d9920000
+title dll      libhttpclient.gdk.dll at 0x7ff87b370000
+title dll      bink2scarlett.dll at 0x7ff8be0d0000
+bound          xboxbvhbuilder.dll: 9 hle, 48 host, 0 title, 0 missing
+bound          amd_fidelityfx_loader_xbox.dll: 4 hle, 18 host, 0 title, 0 missing
+bound          libhttpclient.gdk.dll: 27 hle, 171 host, 0 title, 0 missing
+bound          bink2scarlett.dll: 9 hle, 51 host, 0 title, 0 missing
+bound          game_scarlett_master.exe: 94 hle, 421 host, 72 title, 0 missing
+settings       C:\Users\joaop\Projetos\Sant-VI\NG\dados\partidas\c1-leve-20261205-160636-878\data\7952987A\settings.ini written with its defaults
+settings       C:\Users\joaop\Projetos\Sant-VI\NG\dados\partidas\c1-leve-20261205-160636-878\data\7952987A\settings.ini: every option at default (the title's own values); fixed by the environment: resolution=1920x1080 (LARP_RESOLUTION), frame_rate=60 (LARP_FRAME_RATE), upscaler=dlss (LARP_UPSCALER), upscaler_mode=quality (LARP_UPSCALER_SCALE), frame_generation=off (LARP_FRAME_GENERATION), reflex=off (LARP_REFLEX), texture_detail=full (LARP_TEXTURE_DETAIL)
+resolution     the title's output size this run: 1920x1080 from LARP_RESOLUTION
+dlss           DLSS: NGX core C:\WINDOWS\System32\DriverStore\FileRepository\nv_dispi.inf_amd64_a627cd0923d8a1e4\_nvngx.dll, model folder C:\Users\joaop\Projetos\Sant-VI\NG\frentes\A\target\smoke-2f2a678c3282\bin\dlss, preset M, parameter maps with overloads in reverse order
+dlss           FSR: FidelityFX loader C:\Users\joaop\Projetos\Sant-VI\NG\frentes\A\target\smoke-2f2a678c3282\bin\fsr\amd_fidelityfx_loader_dx12.dll; upscaler versions 3.1.6, 2.3.4; frame generation versions 3.1.6
+dlss           frame generation by DLSS available: at most 3 generated to each frame of the title (4x)
+dlss           frame generation by FSR available: at most 1 generated to each frame of the title (2x); versions 3.1.6
+dlss           frame generation off at the start; changed in the layer's menu, made at the first present it is on for
+frame rate     the title's settings held a cap of 30 frames a second: made 60 (LARP_FRAME_RATE)
+settings       the title's first settings apply: ours put in: resolution 1920x1080 (the title's 1920x1080), frame_rate 60 (the title's 30)

@@ -1,0 +1,18 @@
+[
+  {
+    "etapa": "inicio",
+    "pid": 17412,
+    "utc": "2026-12-05T18:46:38.0863553Z",
+    "PSComputerName": "localhost",
+    "RunspaceId": "6e04a956-52e4-46af-8d4c-8050a031a443",
+    "PSShowComputerName": false
+  },
+  {
+    "etapa": "fim",
+    "codigo": 1,
+    "utc": "2026-12-05T18:46:38.0948567Z",
+    "PSComputerName": "localhost",
+    "RunspaceId": "6e04a956-52e4-46af-8d4c-8050a031a443",
+    "PSShowComputerName": false
+  }
+]

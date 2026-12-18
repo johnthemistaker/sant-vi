@@ -1,0 +1,9 @@
+# R1: confirma na tela inicial (carrega o save), espera o mundo e gira a câmera devagar
+# para varrer a paisagem ao redor (procurar a margem da água), depois para.
+25s press A
+33s press A
+42s press A
+52s press A
+64s press A
+105s stick r 0.30 0
+135s stick r 0 0

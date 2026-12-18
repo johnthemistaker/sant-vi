@@ -1,0 +1,76 @@
+# r11 — save de 70%, rua das casas, busca de uma janela com sol direto.
+# Reutiliza a pose e o enquadramento estável do r10. Jason no terço esquerdo, casa branca
+# recuada atrás dele e SUV escuro à esquerda; mantenha a janela e o beiral da fachada visíveis.
+# No controle 1440p a fachada de referência ocupa os tiles x=9–10, y=8–9 (grade 32×18, base zero).
+# A fachada maior cortada à esquerda é um segundo recorte. Confira qual casa João marcou.
+# Captura do ANALISTA: rodada de 340 s, série 215,315, prints cheios 215,228,245,275,300,315.
+# Em 07/12 havia sol direto aos 228 s. Use o contorno da sombra do beiral/poste na fachada/calçada
+# como referência. Valide pelo menos 45 s sob sol direto, com a borda na mesma região e RT em hardware.
+# O clima segue o título. Se a janela ficar encoberta, classifique a rodada como inconclusiva.
+# Os pares curtos de stick seguram a câmera de ociosidade; o personagem fica parado.
+# Exclua do detector os frames com os ajustes de câmera, conferindo no vídeo/prints.
+70s press A
+85s press A
+100s press A
+115s press A
+130s press A
+145s press A
+150s stick r 0.3 0
+150.2s stick r -0.3 0
+150.4s stick r 0 0
+160s stick r 0.3 0
+160.2s stick r -0.3 0
+160.4s stick r 0 0
+170s stick r 0.3 0
+170.2s stick r -0.3 0
+170.4s stick r 0 0
+180s stick r 0.3 0
+180.2s stick r -0.3 0
+180.4s stick r 0 0
+190s stick r 0.3 0
+190.2s stick r -0.3 0
+190.4s stick r 0 0
+200s stick r 0.3 0
+200.2s stick r -0.3 0
+200.4s stick r 0 0
+210s stick r 0.3 0
+210.2s stick r -0.3 0
+210.4s stick r 0 0
+220s stick r 0.3 0
+220.2s stick r -0.3 0
+220.4s stick r 0 0
+230s stick r 0.3 0
+230.2s stick r -0.3 0
+230.4s stick r 0 0
+# 08/12 11:11: o titulo pode abrir o modal COULDN'T AUTOSAVE por volta de 218-229 s (Enter/A = RETRY, Backspace/B = GOT IT). B fecha o modal; sem modal, vira no maximo um golpe parado. Analise a partir de 235 s.
+232s press B
+240s stick r 0.3 0
+240.2s stick r -0.3 0
+240.4s stick r 0 0
+250s stick r 0.3 0
+250.2s stick r -0.3 0
+250.4s stick r 0 0
+260s stick r 0.3 0
+260.2s stick r -0.3 0
+260.4s stick r 0 0
+270s stick r 0.3 0
+270.2s stick r -0.3 0
+270.4s stick r 0 0
+280s stick r 0.3 0
+280.2s stick r -0.3 0
+280.4s stick r 0 0
+290s stick r 0.3 0
+290.2s stick r -0.3 0
+290.4s stick r 0 0
+300s stick r 0.3 0
+300.2s stick r -0.3 0
+300.4s stick r 0 0
+310s stick r 0.3 0
+310.2s stick r -0.3 0
+310.4s stick r 0 0
+320s stick r 0.3 0
+320.2s stick r -0.3 0
+320.4s stick r 0 0
+330s stick r 0.3 0
+330.2s stick r -0.3 0
+330.4s stick r 0 0

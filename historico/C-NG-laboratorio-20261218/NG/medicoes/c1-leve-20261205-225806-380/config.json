@@ -1,0 +1,95 @@
+{
+  "braco": "c1",
+  "modo": "leve",
+  "pacote": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\pacotes\\ng-c1-8edb28cf8",
+  "commit": "8edb28cf862f86190e8927e5ea6cb6569592b930",
+  "executavel_sha256": "64BC4D06724338C340B1CC78C09E49DF368790C8D2C618AE707CE5ED3CE48B0D",
+  "build_flags_declaradas": "cargo build --locked --release -p larp",
+  "build_flags_esperadas": "cargo build --release -p larp",
+  "driver_adaptadores_nvidia_smi": [
+    "0, NVIDIA GeForce RTX 5060 Ti, 621.40, 00000000:01:00.0"
+  ],
+  "save_base": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\dados\\saves-base",
+  "dados": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\dados\\partidas\\c1-leve-20261205-225806-380\\data",
+  "cache": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\dados\\cache\\8edb28cf862f-7C1283884EDB-series-s-leve",
+  "cache_identidade": "8edb28cf862f-7C1283884EDB-series-s-leve",
+  "cache_bytes_antes": 1650310393.0,
+  "argumentos": [
+    "run",
+    "\"C:\\Users\\joaop\\Projetos\\Sant-VI\\gta-6\\GTA6.Xbox.v1.0.2.1\\game_scarlett_master.exe\"",
+    "--execute",
+    "--console",
+    "series-s",
+    "--",
+    "-skipToIIS"
+  ],
+  "ambiente": {
+    "LARP_DATA_DIR": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\dados\\partidas\\c1-leve-20261205-225806-380\\data",
+    "LARP_CACHE_DIR": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\dados\\cache\\8edb28cf862f-7C1283884EDB-series-s-leve",
+    "LARP_RESOLUTION": "1920x1080",
+    "LARP_UPSCALER": "dlss",
+    "LARP_UPSCALER_SCALE": "quality",
+    "LARP_FRAME_GENERATION": "off",
+    "LARP_REFLEX": "off",
+    "LARP_TEXTURE_DETAIL": "full",
+    "LARP_FRAME_RATE": "60",
+    "LARP_DSTORAGE_CACHE_GB": "4",
+    "LARP_DLSS_PATH": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\pacotes\\ng-c1-8edb28cf8\\bin\\dlss",
+    "LARP_FSR_PATH": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\pacotes\\ng-c1-8edb28cf8\\bin\\fsr",
+    "LARP_SHADER_REPLACE": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\pacotes\\ng-c1-8edb28cf8\\bin\\shader-replace",
+    "LARP_LOG": "info",
+    "LARP_MEASUREMENT_DIR": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\medicoes\\c1-leve-20261205-225806-380"
+  },
+  "qpc_frequencia": 10000000,
+  "pedido": {
+    "render": "1280x720",
+    "output": "1920x1080",
+    "upscaler": "dlss",
+    "mode": "quality",
+    "fg": 0,
+    "reflex": "off",
+    "rt": "hardware"
+  },
+  "console_pedido": "Xbox Series S",
+  "frame_rate_pedido": 60,
+  "dstorage_cache_gib_pedido": 4,
+  "efetivo": [
+    {
+      "upscaler": "dlss",
+      "render": "1280x720",
+      "output": "1920x1080",
+      "mode": "quality",
+      "fg": 0,
+      "reflex": "off",
+      "origem": "NG",
+      "log_utc_unix_s": 1796523664.249789,
+      "rt": "hardware",
+      "tier": "1.2",
+      "origem_rt": "NG_RT"
+    }
+  ],
+  "falhas": [
+    "PresentMon falhou ao iniciar.",
+    "PresentMon não gravou CSV."
+  ],
+  "presentmon": "ausente",
+  "presentmon_versao": "2.0.12728.0",
+  "qpc_inicio": 486621011821,
+  "inicio_utc": "2026-12-06T01:58:09.2191107Z",
+  "pid": 18656,
+  "codigo_de_saida": 0,
+  "qpc_fim": 506834110348,
+  "fim_utc": "2026-12-06T02:31:50.5287582Z",
+  "intocados": true,
+  "cache_bytes_depois": 5031216293.0,
+  "configuracao_valida": false,
+  "comparacao_valida": false,
+  "divergencias": [
+    "Há início de trecho sem fim correspondente."
+  ],
+  "falhas_de_coleta": [
+    "PresentMon falhou ao iniciar.",
+    "PresentMon não gravou CSV.",
+    "Sem quadros utilizáveis de PresentMon."
+  ]
+}

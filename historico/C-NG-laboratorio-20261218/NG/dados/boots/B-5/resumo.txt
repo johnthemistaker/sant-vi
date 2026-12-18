@@ -1,0 +1,12 @@
+exe=C:\Users\joaop\Projetos\Sant-VI\NG\pacotes\frente-B-c1\bin\larp.exe
+sha256=3A2AF3AE543DA252BA816A4A68B4345F46DBC8C3D732CAD3D5C329B002C6367B
+cache=C:\Users\joaop\Projetos\Sant-VI\NG\dados\cache\frente-B-0047a07-rtx5060ti-62140-series-s-frio
+data=C:\Users\joaop\Projetos\Sant-VI\NG\dados\boots\B-5\data
+inicio=2026-12-05T18:55:42.0032812+00:00
+politica=uso
+limite_segundos=210
+input_segundos=7.5083498 2026-12-05T18:55:49.511631Z  INFO larp_gpu::pipeline::make: pipelines: the title gets its input made=55 waiting=56226
+fechamento_janela=True
+janela_observacao_concluida=True
+exit_code=0
+fim=2026-12-05T18:57:56.4023832+00:00

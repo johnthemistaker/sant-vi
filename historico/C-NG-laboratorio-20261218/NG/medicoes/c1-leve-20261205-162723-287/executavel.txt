@@ -1,0 +1,9 @@
+executavel=C:\Users\joaop\Projetos\Sant-VI\NG\pacotes\ng-c1-8edb28cf8\bin\larp.exe
+sha256=64BC4D06724338C340B1CC78C09E49DF368790C8D2C618AE707CE5ED3CE48B0D
+commit=8edb28cf862f86190e8927e5ea6cb6569592b930
+flags_declaradas_no_build=cargo build --locked --release -p larp
+flags_esperadas=cargo build --release -p larp
+adaptador_driver=0, NVIDIA GeForce RTX 5060 Ti, 621.40, 00000000:01:00.0
+shaders=C:\Users\joaop\Projetos\Sant-VI\NG\pacotes\ng-c1-8edb28cf8\bin\shader-replace
+shaders_manifesto_sha256=ADFF6BB3873B1BB68145A4EDA7176EF960B768A3B939D56652332341D30AE399
+argumentos=run "C:\Users\joaop\Projetos\Sant-VI\gta-6\GTA6.Xbox.v1.0.2.1\game_scarlett_master.exe" --execute --console series-s -- -skipToIIS

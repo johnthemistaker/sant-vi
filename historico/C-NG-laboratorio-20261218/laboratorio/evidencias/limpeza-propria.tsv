@@ -1,0 +1,71 @@
+quando	caminho	bytes	motivo
+2026-12-07T17:12:12.1400602-03:00	C:\Users\joaop\Projetos\CNF-v1.2.3-agua\Larp-agua\data-sarc0000	2662713	cópia de teste de slot único, substituída por data-modelo-*
+2026-12-07T17:12:12.1975032-03:00	C:\Users\joaop\Projetos\CNF-v1.2.3-agua\Larp-agua\data-sarc0001	2401347	cópia de teste de slot único, substituída por data-modelo-*
+2026-12-07T17:12:12.2153866-03:00	C:\Users\joaop\Projetos\CNF-v1.2.3-agua\Larp-agua\data-sarc0002	2435635	cópia de teste de slot único, substituída por data-modelo-*
+2026-12-07T17:12:12.2361814-03:00	C:\Users\joaop\Projetos\CNF-v1.2.3-agua\Larp-agua\data-sarc0003	2445555	cópia de teste de slot único, substituída por data-modelo-*
+2026-12-07T17:14:07.1269668-03:00	C:\Users\joaop\Projetos\CNF-v1.2.3-agua\Larp-agua\cache (traduções e blobs do patch descartado; lista em limpeza-cache-patch1.tsv)	2431590220	patch 5f743e1 revertido; entradas só servem ao tradutor do patch
+2026-12-07T18:16:50-03:00	C:\Users\joaop\Projetos\CNF-v1.2.3-agua\Larp-agua,v124 (1,8 MB)	pasta criada por erro de parsing do lote-andar (cópia do save de teste 70%)
+2026-12-08T02:48:59.0926098-03:00	C:\Users\joaop\Projetos\CNF-v1.2.4\Larp-teste\bin-otim	235 MB	binário/target de teste meu, obsoleto (substituído por bin-r1c/r2c/r1d/tracy3; v1.2.6 vem aí)
+2026-12-08T02:48:59.2241568-03:00	C:\Users\joaop\Projetos\CNF-v1.2.4\Larp-teste\bin-otim4	235 MB	binário/target de teste meu, obsoleto (substituído por bin-r1c/r2c/r1d/tracy3; v1.2.6 vem aí)
+2026-12-08T02:48:59.3379946-03:00	C:\Users\joaop\Projetos\CNF-v1.2.4\Larp-teste\bin-p5a	235 MB	binário/target de teste meu, obsoleto (substituído por bin-r1c/r2c/r1d/tracy3; v1.2.6 vem aí)
+2026-12-08T02:48:59.4622850-03:00	C:\Users\joaop\Projetos\CNF-v1.2.4\Larp-teste\bin-r1b	235 MB	binário/target de teste meu, obsoleto (substituído por bin-r1c/r2c/r1d/tracy3; v1.2.6 vem aí)
+2026-12-08T02:48:59.5936638-03:00	C:\Users\joaop\Projetos\CNF-v1.2.4\Larp-teste\bin-r1q	235 MB	binário/target de teste meu, obsoleto (substituído por bin-r1c/r2c/r1d/tracy3; v1.2.6 vem aí)
+2026-12-08T02:48:59.7377456-03:00	C:\Users\joaop\Projetos\CNF-v1.2.4\Larp-teste\bin-tracy	235 MB	binário/target de teste meu, obsoleto (substituído por bin-r1c/r2c/r1d/tracy3; v1.2.6 vem aí)
+2026-12-08T02:48:59.9501590-03:00	C:\Users\joaop\Projetos\CNF-v1.2.4\Larp-teste\bin-tracyb	235 MB	binário/target de teste meu, obsoleto (substituído por bin-r1c/r2c/r1d/tracy3; v1.2.6 vem aí)
+2026-12-08T02:49:06.5275663-03:00	C:\Users\joaop\Projetos\CNF-v1.2.3-agua\build\target-diag	765 MB	binário/target de teste meu, obsoleto (substituído por bin-r1c/r2c/r1d/tracy3; v1.2.6 vem aí)
+2026-12-08T02:49:07.1820286-03:00	C:\Users\joaop\Projetos\CNF-v1.2.3-agua\build\target-otim	712 MB	binário/target de teste meu, obsoleto (substituído por bin-r1c/r2c/r1d/tracy3; v1.2.6 vem aí)
+2026-12-08T05:02:07.5961769-03:00	C:\Users\joaop\Projetos\CNF-v1.2.3-agua\build\target-v126	6306723617	Saída regenerável do Cargo
+2026-12-08T05:02:08.0713533-03:00	C:\Users\joaop\Projetos\CNF-v1.2.3-agua\build\target-otim4	1587398469	Saída regenerável do Cargo
+2026-12-08T05:02:08.1202281-03:00	C:\Users\joaop\Projetos\Sant-VI\NG\frentes-c2\U\target	45076341	Saída regenerável do Cargo
+2026-12-08T05:02:08.1940915-03:00	C:\Users\joaop\Projetos\CNF-v1.2.3-agua\fonte\wt-agua\target	14510665	Shaders de substituição compilados a partir da fonte Larp
+2026-12-08T05:02:08.5454034-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\otimizacao-20261207\P4-vram\wt\target	14510665	Shaders de substituição compilados a partir da fonte Larp
+2026-12-08T05:02:10.1398280-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\otimizacao-20261207\v124-rebase\wt\target	14510665	Shaders de substituição compilados a partir da fonte Larp
+2026-12-08T05:02:13.1706023-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\R1\wt-r1b\target	14510665	Shaders de substituição compilados a partir da fonte Larp
+2026-12-08T05:02:15.5286207-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\R1\wt-r1c\target	14510665	Shaders de substituição compilados a partir da fonte Larp
+2026-12-08T05:02:15.7763297-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\R1\wt-r1d\target	14510665	Shaders de substituição compilados a partir da fonte Larp
+2026-12-08T05:02:15.8487082-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\R2\wt-async\target	14510665	Shaders de substituição compilados a partir da fonte Larp
+2026-12-08T05:02:15.9368281-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\R2\wt-r2d\target	14510665	Shaders de substituição compilados a partir da fonte Larp
+2026-12-08T05:02:16.0660169-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\R3\wt-r3a\target	14510665	Shaders de substituição compilados a partir da fonte Larp
+2026-12-08T05:02:16.1405898-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\SHADER\wt\target	14510665	Shaders de substituição compilados a partir da fonte Larp
+2026-12-08T05:02:16.2146076-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\V126\wt-bench\target	14510665	Shaders de substituição compilados a partir da fonte Larp
+2026-12-08T05:02:16.3333310-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\V126\wt-pr2253\target	14510665	Shaders de substituição compilados a partir da fonte Larp
+2026-12-08T05:02:16.4087606-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\V126\wt-pr2335\target	14510665	Shaders de substituição compilados a partir da fonte Larp
+2026-12-08T05:02:16.4813959-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\V126\wt-pr2346\target	14510665	Shaders de substituição compilados a partir da fonte Larp
+2026-12-08T05:02:16.5491245-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\V126\wt-pr3326\target	14510665	Shaders de substituição compilados a partir da fonte Larp
+2026-12-08T05:02:16.6381468-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\V126\wt-prs\target	14510665	Shaders de substituição compilados a partir da fonte Larp
+2026-12-08T05:02:16.7103685-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\V126\wt-tr\target	14510665	Shaders de substituição compilados a partir da fonte Larp
+2026-12-08T05:02:16.7927662-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\V126\wt\target	14510665	Shaders de substituição compilados a partir da fonte Larp
+2026-12-08T05:02:16.8774681-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\wt-r1q\target	14510665	Shaders de substituição compilados a partir da fonte Larp
+2026-12-08T05:02:16.9569860-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\sombras-20261207\wt\target	14510665	Shaders de substituição compilados a partir da fonte Larp
+2026-12-08T05:02:17.0063949-03:00	C:\Users\joaop\Projetos\Sant-VI\NG\frentes-c2\S\target	6776780	Saída regenerável do Cargo
+2026-12-08T05:02:17.0542348-03:00	C:\Users\joaop\Projetos\Sant-VI\NG\repo\target	6771906	Shaders de substituição compilados a partir da fonte Larp
+2026-12-08T05:02:17.0659279-03:00	C:\Users\joaop\Projetos\Sant-VI\NG\frentes-c2\M\target	1965334	Saída regenerável do Cargo
+2026-12-08T05:02:17.0767037-03:00	C:\Users\joaop\Projetos\Sant-VI\NG\frentes-c2\W\target	1566	Saída regenerável do Cargo
+2026-12-08T05:02:17.5934394-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\V126\wt-prs	60042927	Worktree limpo com branch e tag no bundle do Ciclo 1 após retirar a saída ignorada da classe A
+2026-12-08T05:02:17.9746217-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\SHADER\wt	60038710	Worktree limpo com branch e tag no bundle do Ciclo 1 após retirar a saída ignorada da classe A
+2026-12-08T05:02:18.3214654-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\V126\wt-tr	60033383	Worktree limpo com branch e tag no bundle do Ciclo 1 após retirar a saída ignorada da classe A
+2026-12-08T05:02:18.7026645-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\V126\wt-pr2346	60028583	Worktree limpo com branch e tag no bundle do Ciclo 1 após retirar a saída ignorada da classe A
+2026-12-08T05:02:19.0650424-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\R2\wt-async	60015787	Worktree limpo com branch e tag no bundle do Ciclo 1 após retirar a saída ignorada da classe A
+2026-12-08T05:02:19.4148985-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\V126\wt-pr2335	60008751	Worktree limpo com branch e tag no bundle do Ciclo 1 após retirar a saída ignorada da classe A
+2026-12-08T05:02:20.3232958-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\V126\wt-pr3326	59997619	Worktree limpo com branch e tag no bundle do Ciclo 1 após retirar a saída ignorada da classe A
+2026-12-08T05:02:20.9528117-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\V126\wt-bench	59990577	Worktree limpo com branch e tag no bundle do Ciclo 1 após retirar a saída ignorada da classe A
+2026-12-08T05:02:21.5353418-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\V126\wt-pr2253	59983896	Worktree limpo com branch e tag no bundle do Ciclo 1 após retirar a saída ignorada da classe A
+2026-12-08T05:02:22.1830679-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\V126\wt	59982648	Worktree limpo com branch e tag no bundle do Ciclo 1 após retirar a saída ignorada da classe A
+2026-12-08T05:02:23.0972460-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\R1\wt-r1d	59648805	Worktree limpo com branch e tag no bundle do Ciclo 1 após retirar a saída ignorada da classe A
+2026-12-08T05:02:23.4560129-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\R3\wt-r3a	59631173	Worktree limpo com branch e tag no bundle do Ciclo 1 após retirar a saída ignorada da classe A
+2026-12-08T05:02:23.8295934-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\R2\wt-r2d	59622565	Worktree limpo com branch e tag no bundle do Ciclo 1 após retirar a saída ignorada da classe A
+2026-12-08T05:02:24.2257297-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\R2\wt-r2c	59616186	Worktree limpo com branch e tag no bundle do Ciclo 1
+2026-12-08T05:02:24.5911711-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\R1\wt-r1c	59611604	Worktree limpo com branch e tag no bundle do Ciclo 1 após retirar a saída ignorada da classe A
+2026-12-08T05:02:24.9357728-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\R1\wt-r1b	59603779	Worktree limpo com branch e tag no bundle do Ciclo 1 após retirar a saída ignorada da classe A
+2026-12-08T05:02:25.9355924-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\R2\wt	59575633	Worktree limpo com branch e tag no bundle do Ciclo 1
+2026-12-08T05:02:26.9109305-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\runtime-30fps-20261207\R1\wt	59573843	Worktree limpo com branch e tag no bundle do Ciclo 1
+2026-12-08T05:02:27.9684958-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\otimizacao-20261207\P5-fps\wt	59544135	Worktree limpo com branch e tag no bundle do Ciclo 1
+2026-12-08T05:02:28.4800618-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\otimizacao-20261207\P4-vram\wt	59526906	Worktree limpo com branch e tag no bundle do Ciclo 1 após retirar a saída ignorada da classe A
+2026-12-08T05:02:28.8177002-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\sombras-20261207\wt	59520617	Worktree limpo com branch e tag no bundle do Ciclo 1 após retirar a saída ignorada da classe A
+2026-12-08T05:02:29.1483702-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\otimizacao-20261207\P1-upstream\wt	58405941	Worktree limpo com branch e tag no bundle do Ciclo 1
+2026-12-08T05:02:29.4751460-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\otimizacao-20261207\P2-cpu\wt	58351195	Worktree limpo com branch e tag no bundle do Ciclo 1
+2026-12-08T05:02:29.8158970-03:00	C:\Users\joaop\Projetos\Sant-VI\ReC-relatorios\_work\otimizacao-20261207\P3-gpu-vram\wt	58336624	Worktree limpo com branch e tag no bundle do Ciclo 1
+2026-12-08T05:02:30.1752488-03:00	C:\Users\joaop\Projetos\CNF-v1.2.3-agua\fonte\wt-agua	58333778	Worktree limpo com branch e tag no bundle do Ciclo 1 após retirar a saída ignorada da classe A
+2026-12-08T05:18:57.7966982-03:00	C:\Users\joaop\Projetos\CNF-v1.1.10	1545831	arquivado em S:\Acervo-Runtime\CNF\v1.1.10, espelho D: OK, hash ok
+2026-12-08T05:19:05.7597537-03:00	C:\Users\joaop\Projetos\CNF-v1.1.11	3091662	arquivado em S:\Acervo-Runtime\CNF\v1.1.11, espelho D: OK, hash ok
+2026-12-08T05:19:11.5122532-03:00	C:\Users\joaop\Projetos\CNF-v1.2.1	1524199	arquivado em S:\Acervo-Runtime\CNF\v1.2.1, espelho D: OK, hash ok

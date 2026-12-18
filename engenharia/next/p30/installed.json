@@ -1,0 +1,9 @@
+{
+  "commit": "166027bb60b11cc2441156e8aa6205a27d3e4c92",
+  "sha256": "7a83bce6cf5ceca9d43e9445f6b196d4495c904bba38cb4a3f5000f18a2314a3",
+  "dry": 0,
+  "backup": "C:\\Sant-VI-dev\\p30\\backup-f72e1d67",
+  "epoch": "fc5428efd7f7525f76cfb4c1fe28811e431af65a51c1b4912315d07bfccc2f5c",
+  "warm_entries": 94623,
+  "warm_manifest_sha256": "8953f7886c3851ba7a8aaf933bf025fa59c9f7ec4837d1b5e6eea90852519878"
+}

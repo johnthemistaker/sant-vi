@@ -1,0 +1,65 @@
+# Save "70%": parado depois da ligação do Pete, com a câmera mantida viva (toque direita/esquerda no stick
+# direito a cada 10 s, de 150 s a 330 s), para o enquadramento não mudar entre aberturas. Medir de 235 a 335 s.
+70s press A
+85s press A
+100s press A
+115s press A
+130s press A
+145s press A
+150s stick r 0.3 0
+150.2s stick r -0.3 0
+150.4s stick r 0 0
+160s stick r 0.3 0
+160.2s stick r -0.3 0
+160.4s stick r 0 0
+170s stick r 0.3 0
+170.2s stick r -0.3 0
+170.4s stick r 0 0
+180s stick r 0.3 0
+180.2s stick r -0.3 0
+180.4s stick r 0 0
+190s stick r 0.3 0
+190.2s stick r -0.3 0
+190.4s stick r 0 0
+200s stick r 0.3 0
+200.2s stick r -0.3 0
+200.4s stick r 0 0
+210s stick r 0.3 0
+210.2s stick r -0.3 0
+210.4s stick r 0 0
+220s stick r 0.3 0
+220.2s stick r -0.3 0
+220.4s stick r 0 0
+230s stick r 0.3 0
+230.2s stick r -0.3 0
+230.4s stick r 0 0
+240s stick r 0.3 0
+240.2s stick r -0.3 0
+240.4s stick r 0 0
+250s stick r 0.3 0
+250.2s stick r -0.3 0
+250.4s stick r 0 0
+260s stick r 0.3 0
+260.2s stick r -0.3 0
+260.4s stick r 0 0
+270s stick r 0.3 0
+270.2s stick r -0.3 0
+270.4s stick r 0 0
+280s stick r 0.3 0
+280.2s stick r -0.3 0
+280.4s stick r 0 0
+290s stick r 0.3 0
+290.2s stick r -0.3 0
+290.4s stick r 0 0
+300s stick r 0.3 0
+300.2s stick r -0.3 0
+300.4s stick r 0 0
+310s stick r 0.3 0
+310.2s stick r -0.3 0
+310.4s stick r 0 0
+320s stick r 0.3 0
+320.2s stick r -0.3 0
+320.4s stick r 0 0
+330s stick r 0.3 0
+330.2s stick r -0.3 0
+330.4s stick r 0 0

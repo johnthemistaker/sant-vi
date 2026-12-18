@@ -1,0 +1,82 @@
+{
+  "braco": "c1",
+  "modo": "leve",
+  "pacote": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\frentes\\A\\target\\smoke-8e98bb66b58c",
+  "commit": "8e98bb66b58c66914588313585a99915aa410e50",
+  "executavel_sha256": "C1CEBC65A12BDDA4173BC758E52CE30439FF76D09A8343BD2D346264C0F8FDC3",
+  "build_flags_declaradas": "cargo build --locked --release -p larp",
+  "build_flags_esperadas": "cargo build --release -p larp",
+  "driver_adaptadores_nvidia_smi": [
+    "0, NVIDIA GeForce RTX 5060 Ti, 621.40, 00000000:01:00.0"
+  ],
+  "save_base": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\dados\\saves-base",
+  "dados": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\dados\\partidas\\c1-leve-20261205-155819-677\\data",
+  "cache": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\dados\\cache\\baseline-5302f7e",
+  "cache_identidade": "baseline-5302f7e",
+  "cache_bytes_antes": 1650310393.0,
+  "argumentos": [
+    "run",
+    "\"C:\\Users\\joaop\\Projetos\\Sant-VI\\gta-6\\GTA6.Xbox.v1.0.2.1\\game_scarlett_master.exe\"",
+    "--execute",
+    "--console",
+    "series-s",
+    "--",
+    "-skipToIIS"
+  ],
+  "ambiente": {
+    "LARP_DATA_DIR": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\dados\\partidas\\c1-leve-20261205-155819-677\\data",
+    "LARP_CACHE_DIR": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\dados\\cache\\baseline-5302f7e",
+    "LARP_RESOLUTION": "1920x1080",
+    "LARP_UPSCALER": "dlss",
+    "LARP_UPSCALER_SCALE": "quality",
+    "LARP_FRAME_GENERATION": "off",
+    "LARP_REFLEX": "off",
+    "LARP_TEXTURE_DETAIL": "full",
+    "LARP_FRAME_RATE": "60",
+    "LARP_DSTORAGE_CACHE_GB": "4",
+    "LARP_DLSS_PATH": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\frentes\\A\\target\\smoke-8e98bb66b58c\\bin\\dlss",
+    "LARP_FSR_PATH": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\frentes\\A\\target\\smoke-8e98bb66b58c\\bin\\fsr",
+    "LARP_SHADER_REPLACE": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\frentes\\A\\target\\smoke-8e98bb66b58c\\bin\\shader-replace",
+    "LARP_LOG": "info",
+    "LARP_MEASUREMENT_DIR": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\medicoes\\c1-leve-20261205-155819-677"
+  },
+  "qpc_frequencia": 10000000,
+  "pedido": {
+    "render": "1280x720",
+    "output": "1920x1080",
+    "upscaler": "dlss",
+    "mode": "quality",
+    "fg": 0,
+    "reflex": "off",
+    "rt": "hardware"
+  },
+  "console_pedido": "Xbox Series S",
+  "frame_rate_pedido": 60,
+  "dstorage_cache_gib_pedido": 4,
+  "efetivo": [],
+  "falhas": [
+    "Fechamento forçado após 15 s.",
+    "Runtime saiu com código -1."
+  ],
+  "presentmon": "desligado por parâmetro",
+  "presentmon_versao": null,
+  "qpc_inicio": 234744737505,
+  "inicio_utc": "2026-12-05T18:58:21.5913948Z",
+  "pid": 22304,
+  "codigo_de_saida": -1,
+  "qpc_fim": 237905645929,
+  "fim_utc": "2026-12-05T19:03:37.6821760Z",
+  "intocados": true,
+  "cache_bytes_depois": 1650310393.0,
+  "configuracao_valida": false,
+  "comparacao_valida": false,
+  "divergencias": [
+    "Sem evidência da criação NGX/DLSS."
+  ],
+  "falhas_de_coleta": [
+    "Fechamento forçado após 15 s.",
+    "Runtime saiu com código -1.",
+    "Sem intervalo inteiro entre marcos de início e fim.",
+    "Sem quadros utilizáveis de PresentMon."
+  ]
+}

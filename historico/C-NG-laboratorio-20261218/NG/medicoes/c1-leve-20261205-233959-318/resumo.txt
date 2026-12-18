@@ -1,0 +1,348 @@
+COMPARAÇÃO INVÁLIDA
+Fonte: frames.txt
+Denominador: intervalos entre retornos DXGI aceitos consecutivos; QPC pós-DXGI
+FPS = contagem de intervalos / soma das durações. O primeiro carimbo ancora o primeiro intervalo.
+Recortes usam intervalos inteiros entre as bordas. 1%/0,1% low = inverso da média dos piores 1%/0,1%,
+com pelo menos 100/1000 intervalos. Percentis por quadro ficam indisponíveis para lotes.
+Gameplay pelos marcos quando presentes. Menu por draws < 2000 é aproximação. Carregamento/encerramento requerem eventos observáveis.
+PresentMon falhou ao iniciar.
+PresentMon não gravou CSV.
+Sem quadros utilizáveis de PresentMon.
+
+Sessão inteira
+  90986 intervalos, 1755.666 s, 51.824 FPS
+  Milissegundos   Média=19.30   P50=16.63   P95=38.85   P99=63.82   Máx=8925.44
+  FPS   1% low=7.61   0,1% low=1.66
+  Travadas/min   >200 ms=1.98   >300 ms=1.44
+  Fração do tempo   <10 FPS=3.7%   <15 FPS=6.3%   <20 FPS=11.1%   <25 FPS=16.4%   <30 FPS=18.5%
+
+Trecho marcado
+  6806 intervalos, 328.457 s, 20.721 FPS
+  Milissegundos   Média=48.26   P50=43.79   P95=80.84   P99=136.99   Máx=2778.25
+  FPS   1% low=1.95   0,1% low=0.62
+  Travadas/min   >200 ms=8.77   >300 ms=6.21
+  Fração do tempo   <10 FPS=13.8%   <15 FPS=27.9%   <20 FPS=53.2%   <25 FPS=79.7%   <30 FPS=90.2%
+  Janela 1   tempo de parede 328.509 s
+
+Fase startup
+  duracao_s_ate_primeiro_intervalo=6.45
+
+Fase menu
+  2400 intervalos, 63.937 s, 37.537 FPS
+  Milissegundos   Média=26.64   P50=16.80   P95=40.33   P99=57.46   Máx=8925.44
+  FPS   1% low=1.39   0,1% low=0.23
+  Travadas/min   >200 ms=6.57   >300 ms=4.69
+  Fração do tempo   <10 FPS=25.7%   <15 FPS=26.0%   <20 FPS=29.3%   <25 FPS=34.5%   <30 FPS=38.0%
+
+Fase carregamento
+  82767 intervalos, 1378.009 s, 60.063 FPS
+  Janela de parede 1378.056 s
+  Milissegundos   Média=16.65   P50=16.62   P95=17.12   P99=17.28   Máx=909.32
+  FPS   1% low=48.47   0,1% low=20.40
+  Travadas/min   >200 ms=0.09   >300 ms=0.09
+  Fração do tempo   <10 FPS=0.1%   <15 FPS=0.1%   <20 FPS=0.2%   <25 FPS=0.2%   <30 FPS=0.2%
+
+Fase gameplay (marcos)
+  6806 intervalos, 328.457 s, 20.721 FPS
+  Milissegundos   Média=48.26   P50=43.79   P95=80.84   P99=136.99   Máx=2778.25
+  FPS   1% low=1.95   0,1% low=0.62
+  Travadas/min   >200 ms=8.77   >300 ms=6.21
+  Fração do tempo   <10 FPS=13.8%   <15 FPS=27.9%   <20 FPS=53.2%   <25 FPS=79.7%   <30 FPS=90.2%
+
+Fase encerramento
+  21 intervalos, 0.997 s, 21.060 FPS
+  Janela de parede 4.298 s
+  Milissegundos   Média=47.48   P50=46.89   P95=52.38   P99=53.25   Máx=53.47
+  FPS   1% low=indisponível   0,1% low=indisponível
+  Travadas/min   >200 ms=0.00   >300 ms=0.00
+  Fração do tempo   <10 FPS=0.0%   <15 FPS=0.0%   <20 FPS=26.2%   <25 FPS=100.0%   <30 FPS=100.0%
+
+Trecho estimado · gameplay estimado (draws >= 2000)
+  5581 intervalos, 303.179 s, 18.408 FPS
+  Milissegundos   Média=54.32   P50=46.51   P95=84.51   P99=164.52   Máx=2778.25
+  FPS   1% low=1.67   0,1% low=0.60
+  Travadas/min   >200 ms=9.50   >300 ms=6.73
+  Fração do tempo   <10 FPS=14.9%   <15 FPS=30.0%   <20 FPS=56.8%   <25 FPS=84.5%   <30 FPS=95.3%
+
+Trecho estimado · draws [4000,6000)
+  556 intervalos, 26.825 s, 20.727 FPS
+  Milissegundos   Média=48.25   P50=38.01   P95=51.56   P99=170.76   Máx=1592.73
+  FPS   1% low=1.16   0,1% low=indisponível
+  Travadas/min   >200 ms=13.42   >300 ms=8.95
+  Fração do tempo   <10 FPS=20.6%   <15 FPS=21.6%   <20 FPS=27.3%   <25 FPS=55.8%   <30 FPS=90.1%
+
+Trecho estimado · draws [6000,8000)
+  1232 intervalos, 64.298 s, 19.161 FPS
+  Milissegundos   Média=52.19   P50=43.26   P95=64.22   P99=291.88   Máx=1185.14
+  FPS   1% low=1.53   0,1% low=0.87
+  Travadas/min   >200 ms=14.93   >300 ms=10.26
+  Fração do tempo   <10 FPS=17.3%   <15 FPS=20.5%   <20 FPS=37.0%   <25 FPS=79.0%   <30 FPS=96.8%
+
+Trecho estimado · cidade densa (draws >= 8000)
+  3508 intervalos, 206.982 s, 16.948 FPS
+  Milissegundos   Média=59.00   P50=51.05   P95=90.27   P99=145.04   Máx=2778.25
+  FPS   1% low=1.87   0,1% low=0.56
+  Travadas/min   >200 ms=7.54   >300 ms=5.51
+  Fração do tempo   <10 FPS=13.8%   <15 FPS=34.8%   <20 FPS=68.2%   <25 FPS=91.9%   <30 FPS=97.6%
+
+Trecho estimado · draws [8000,10000)
+  3044 intervalos, 174.796 s, 17.415 FPS
+  Milissegundos   Média=57.42   P50=50.15   P95=87.25   P99=137.44   Máx=2778.25
+  FPS   1% low=1.96   0,1% low=0.57
+  Travadas/min   >200 ms=6.52   >300 ms=4.81
+  Fração do tempo   <10 FPS=13.1%   <15 FPS=32.2%   <20 FPS=65.0%   <25 FPS=90.9%   <30 FPS=97.3%
+
+Trecho estimado · baixa atividade (menu possível)
+  1225 intervalos, 25.277 s, 48.463 FPS
+  Milissegundos   Média=20.63   P50=16.74   P95=47.10   P99=59.15   Máx=125.51
+  FPS   1% low=13.72   0,1% low=8.38
+  Travadas/min   >200 ms=0.00   >300 ms=0.00
+  Fração do tempo   <10 FPS=0.9%   <15 FPS=1.8%   <20 FPS=9.8%   <25 FPS=22.1%   <30 FPS=29.0%
+
+Trecho estimado · draws [10000,14000)
+  464 intervalos, 32.186 s, 14.416 FPS
+  Milissegundos   Média=69.37   P50=58.69   P95=100.10   P99=278.66   Máx=1328.27
+  FPS   1% low=1.58   0,1% low=indisponível
+  Travadas/min   >200 ms=13.05   >300 ms=9.32
+  Fração do tempo   <10 FPS=17.5%   <15 FPS=48.8%   <20 FPS=85.4%   <25 FPS=97.4%   <30 FPS=99.2%
+
+Distribuição temporal · Sessão inteira
+  +0.00 s   10.00 s   50.80 FPS
+  +10.00 s   10.00 s   61.30 FPS
+  +20.00 s   10.00 s   60.70 FPS
+  +30.00 s   10.00 s   61.40 FPS
+  +40.00 s   10.00 s   60.00 FPS
+  +50.00 s   10.00 s   60.00 FPS
+  +60.00 s   10.00 s   60.20 FPS
+  +70.00 s   10.00 s   60.10 FPS
+  +80.00 s   10.00 s   60.10 FPS
+  +90.00 s   10.00 s   60.20 FPS
+  +100.00 s   10.00 s   60.00 FPS
+  +110.00 s   10.00 s   60.00 FPS
+  +120.00 s   10.00 s   60.30 FPS
+  +130.00 s   10.00 s   60.00 FPS
+  +140.00 s   10.00 s   59.80 FPS
+  +150.00 s   10.00 s   60.10 FPS
+  +160.00 s   10.00 s   60.10 FPS
+  +170.00 s   10.00 s   60.10 FPS
+  +180.00 s   10.00 s   59.40 FPS
+  +190.00 s   10.00 s   59.90 FPS
+  +200.00 s   10.00 s   60.30 FPS
+  +210.00 s   10.00 s   60.20 FPS
+  +220.00 s   10.00 s   60.30 FPS
+  +230.00 s   10.00 s   60.20 FPS
+  +240.00 s   10.00 s   60.10 FPS
+  +250.00 s   10.00 s   60.40 FPS
+  +260.00 s   10.00 s   60.30 FPS
+  +270.00 s   10.00 s   60.20 FPS
+  +280.00 s   10.00 s   60.30 FPS
+  +290.00 s   10.00 s   60.10 FPS
+  +300.00 s   10.00 s   60.10 FPS
+  +310.00 s   10.00 s   60.40 FPS
+  +320.00 s   10.00 s   60.10 FPS
+  +330.00 s   10.00 s   60.60 FPS
+  +340.00 s   10.00 s   60.30 FPS
+  +350.00 s   10.00 s   60.10 FPS
+  +360.00 s   10.00 s   60.20 FPS
+  +370.00 s   10.00 s   60.00 FPS
+  +380.00 s   10.00 s   60.10 FPS
+  +390.00 s   10.00 s   60.10 FPS
+  +400.00 s   10.00 s   60.20 FPS
+  +410.00 s   10.00 s   60.20 FPS
+  +420.00 s   10.00 s   60.20 FPS
+  +430.00 s   10.00 s   60.10 FPS
+  +440.00 s   10.00 s   60.30 FPS
+  +450.00 s   10.00 s   60.00 FPS
+  +460.00 s   10.00 s   60.00 FPS
+  +470.00 s   10.00 s   60.00 FPS
+  +480.00 s   10.00 s   60.00 FPS
+  +490.00 s   10.00 s   60.00 FPS
+  +500.00 s   10.00 s   60.00 FPS
+  +510.00 s   10.00 s   60.00 FPS
+  +520.00 s   10.00 s   60.00 FPS
+  +530.00 s   10.00 s   60.00 FPS
+  +540.00 s   10.00 s   60.00 FPS
+  +550.00 s   10.00 s   60.00 FPS
+  +560.00 s   10.00 s   60.00 FPS
+  +570.00 s   10.00 s   60.00 FPS
+  +580.00 s   10.00 s   60.00 FPS
+  +590.00 s   10.00 s   60.00 FPS
+  +600.00 s   10.00 s   60.00 FPS
+  +610.00 s   10.00 s   60.00 FPS
+  +620.00 s   10.00 s   61.50 FPS
+  +630.00 s   10.00 s   60.00 FPS
+  +640.00 s   10.00 s   60.00 FPS
+  +650.00 s   10.00 s   60.00 FPS
+  +660.00 s   10.00 s   60.00 FPS
+  +670.00 s   10.00 s   60.10 FPS
+  +680.00 s   10.00 s   60.00 FPS
+  +690.00 s   10.00 s   60.50 FPS
+  +700.00 s   10.00 s   60.10 FPS
+  +710.00 s   10.00 s   60.00 FPS
+  +720.00 s   10.00 s   60.00 FPS
+  +730.00 s   10.00 s   60.40 FPS
+  +740.00 s   10.00 s   60.00 FPS
+  +750.00 s   10.00 s   59.90 FPS
+  +760.00 s   10.00 s   60.10 FPS
+  +770.00 s   10.00 s   60.00 FPS
+  +780.00 s   10.00 s   60.10 FPS
+  +790.00 s   10.00 s   60.20 FPS
+  +800.00 s   10.00 s   60.00 FPS
+  +810.00 s   10.00 s   60.90 FPS
+  +820.00 s   10.00 s   60.10 FPS
+  +830.00 s   10.00 s   60.20 FPS
+  +840.00 s   10.00 s   60.00 FPS
+  +850.00 s   10.00 s   60.00 FPS
+  +860.00 s   10.00 s   60.10 FPS
+  +870.00 s   10.00 s   58.80 FPS
+  +880.00 s   10.00 s   60.20 FPS
+  +890.00 s   10.00 s   60.40 FPS
+  +900.00 s   10.00 s   60.50 FPS
+  +910.00 s   10.00 s   63.20 FPS
+  +920.00 s   10.00 s   60.20 FPS
+  +930.00 s   10.00 s   60.10 FPS
+  +940.00 s   10.00 s   60.70 FPS
+  +950.00 s   10.00 s   60.20 FPS
+  +960.00 s   10.00 s   60.10 FPS
+  +970.00 s   10.00 s   60.00 FPS
+  +980.00 s   10.00 s   60.00 FPS
+  +990.00 s   10.00 s   60.00 FPS
+  +1000.00 s   10.00 s   60.00 FPS
+  +1010.00 s   10.00 s   60.10 FPS
+  +1020.00 s   10.00 s   60.00 FPS
+  +1030.00 s   10.00 s   60.20 FPS
+  +1040.00 s   10.00 s   60.10 FPS
+  +1050.00 s   10.00 s   60.10 FPS
+  +1060.00 s   10.00 s   60.20 FPS
+  +1070.00 s   10.00 s   60.00 FPS
+  +1080.00 s   10.00 s   60.00 FPS
+  +1090.00 s   10.00 s   60.00 FPS
+  +1100.00 s   10.00 s   60.00 FPS
+  +1110.00 s   10.00 s   60.00 FPS
+  +1120.00 s   10.00 s   60.00 FPS
+  +1130.00 s   10.00 s   60.00 FPS
+  +1140.00 s   10.00 s   60.00 FPS
+  +1150.00 s   10.00 s   60.00 FPS
+  +1160.00 s   10.00 s   60.00 FPS
+  +1170.00 s   10.00 s   60.00 FPS
+  +1180.00 s   10.00 s   60.00 FPS
+  +1190.00 s   10.00 s   60.00 FPS
+  +1200.00 s   10.00 s   60.00 FPS
+  +1210.00 s   10.00 s   60.00 FPS
+  +1220.00 s   10.00 s   60.00 FPS
+  +1230.00 s   10.00 s   60.00 FPS
+  +1240.00 s   10.00 s   60.00 FPS
+  +1250.00 s   10.00 s   60.00 FPS
+  +1260.00 s   10.00 s   60.00 FPS
+  +1270.00 s   10.00 s   60.00 FPS
+  +1280.00 s   10.00 s   60.00 FPS
+  +1290.00 s   10.00 s   59.90 FPS
+  +1300.00 s   10.00 s   60.00 FPS
+  +1310.00 s   10.00 s   60.00 FPS
+  +1320.00 s   10.00 s   60.00 FPS
+  +1330.00 s   10.00 s   60.00 FPS
+  +1340.00 s   10.00 s   60.00 FPS
+  +1350.00 s   10.00 s   59.50 FPS
+  +1360.00 s   10.00 s   57.50 FPS
+  +1370.00 s   10.00 s   59.00 FPS
+  +1380.00 s   10.00 s   57.30 FPS
+  +1390.00 s   10.00 s   11.80 FPS
+  +1400.00 s   10.00 s   19.90 FPS
+  +1410.00 s   10.00 s   27.30 FPS
+  +1420.00 s   10.00 s   21.00 FPS
+  +1430.00 s   10.00 s   19.20 FPS
+  +1440.00 s   10.00 s   19.40 FPS
+  +1450.00 s   10.00 s   17.00 FPS
+  +1460.00 s   10.00 s   16.00 FPS
+  +1470.00 s   10.00 s   13.70 FPS
+  +1480.00 s   10.00 s   36.10 FPS
+  +1490.00 s   10.00 s   59.30 FPS
+  +1500.00 s   10.00 s   31.70 FPS
+  +1510.00 s   10.00 s   20.60 FPS
+  +1520.00 s   10.00 s   27.90 FPS
+  +1530.00 s   10.00 s   47.90 FPS
+  +1540.00 s   10.00 s   22.20 FPS
+  +1550.00 s   10.00 s   22.10 FPS
+  +1560.00 s   10.00 s   15.70 FPS
+  +1570.00 s   10.00 s   17.60 FPS
+  +1580.00 s   10.00 s   20.40 FPS
+  +1590.00 s   10.00 s   19.20 FPS
+  +1600.00 s   10.00 s   17.50 FPS
+  +1610.00 s   10.00 s   14.20 FPS
+  +1620.00 s   10.00 s   19.60 FPS
+  +1630.00 s   10.00 s   19.30 FPS
+  +1640.00 s   10.00 s   14.60 FPS
+  +1650.00 s   10.00 s   14.40 FPS
+  +1660.00 s   10.00 s   17.20 FPS
+  +1670.00 s   10.00 s   17.80 FPS
+  +1680.00 s   10.00 s   17.20 FPS
+  +1690.00 s   10.00 s   15.70 FPS
+  +1700.00 s   10.00 s   11.40 FPS
+  +1710.00 s   10.00 s   14.30 FPS
+  +1720.00 s   10.00 s   15.70 FPS
+  +1730.00 s   10.00 s   11.70 FPS
+  +1740.00 s   10.00 s   17.70 FPS
+  +1750.00 s   5.67 s   21.00 FPS
+
+Distribuição temporal · Trecho marcado
+  +0.00 s   10.00 s   19.80 FPS
+  +10.00 s   10.00 s   17.60 FPS
+  +20.00 s   10.00 s   19.30 FPS
+  +30.00 s   10.00 s   15.30 FPS
+  +40.00 s   10.00 s   16.50 FPS
+  +50.00 s   10.00 s   15.80 FPS
+  +60.00 s   10.00 s   45.60 FPS
+  +70.00 s   10.00 s   59.90 FPS
+  +80.00 s   10.00 s   21.10 FPS
+  +90.00 s   10.00 s   23.20 FPS
+  +100.00 s   10.00 s   35.90 FPS
+  +110.00 s   10.00 s   39.00 FPS
+  +120.00 s   10.00 s   22.00 FPS
+  +130.00 s   10.00 s   19.50 FPS
+  +140.00 s   10.00 s   16.50 FPS
+  +150.00 s   10.00 s   19.20 FPS
+  +160.00 s   10.00 s   19.40 FPS
+  +170.00 s   10.00 s   20.80 FPS
+  +180.00 s   10.00 s   14.50 FPS
+  +190.00 s   10.00 s   15.70 FPS
+  +200.00 s   10.00 s   19.90 FPS
+  +210.00 s   10.00 s   17.10 FPS
+  +220.00 s   10.00 s   16.90 FPS
+  +230.00 s   10.00 s   13.10 FPS
+  +240.00 s   10.00 s   18.00 FPS
+  +250.00 s   10.00 s   16.80 FPS
+  +260.00 s   10.00 s   17.10 FPS
+  +270.00 s   10.00 s   16.10 FPS
+  +280.00 s   10.00 s   10.50 FPS
+  +290.00 s   10.00 s   15.10 FPS
+  +300.00 s   10.00 s   15.30 FPS
+  +310.00 s   10.00 s   11.70 FPS
+  +320.00 s   8.46 s   19.39 FPS
+
+pedido
+{
+  "render": "1280x720",
+  "output": "1920x1080",
+  "upscaler": "dlss",
+  "mode": "quality",
+  "fg": 0,
+  "reflex": "off",
+  "rt": "hardware"
+}
+
+efetivo
+[
+  {
+    "upscaler": "dlss",
+    "render": "1280x720",
+    "output": "1920x1080",
+    "mode": "quality",
+    "fg": 0,
+    "reflex": "off",
+    "origem": "NG",
+    "log_utc_unix_s": 1796526203.868471,
+    "rt": "hardware",
+    "tier": "1.2",
+    "origem_rt": "NG_RT"
+  }
+]

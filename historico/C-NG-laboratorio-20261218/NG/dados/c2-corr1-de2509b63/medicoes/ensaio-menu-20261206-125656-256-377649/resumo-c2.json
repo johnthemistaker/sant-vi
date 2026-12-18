@@ -1,0 +1,655 @@
+{
+  "identidade": {
+    "modo": "ensaio-menu",
+    "controle": "sdl",
+    "sdl_sha256": "6CFFCF8ABEA2D0368AC7685E1E9BDF02A4F8D02BC33F623801F5898DE70C9AA1",
+    "presentmon_coleta": false,
+    "cache_semente": {
+      "origem": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\dados\\c2-b68233be6\\cache\\series-s-release-c2-pso",
+      "destino": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\dados\\c2-corr1-de2509b63\\cache\\series-s-release-c2-pso",
+      "estado": "cache_existente"
+    },
+    "braco": "c2-pso",
+    "chaves_braco": {
+      "LARP_PSO_POLICY": "manifesto",
+      "LARP_PSO_SEED_DIR": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\dados\\cache\\8edb28cf862f-7C1283884EDB-series-s-leve\\pipelines",
+      "LARP_SHADER_SEED_DIR": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\dados\\cache\\8edb28cf862f-7C1283884EDB-series-s-leve\\shaders",
+      "LARP_SUBMIT_OPT": "0",
+      "LARP_SWAPCHAIN_MATCH_OUTPUT": "0",
+      "LARP_DXGI_MATCH_OUTPUT": "0",
+      "LARP_VRAM_HEADROOM_MIB": "0",
+      "LARP_WATER_WAVE32_FIX": "0",
+      "LARP_XMA_SPLIT_REFILLS": "0",
+      "LARP_DSP_REVERB": "0",
+      "LARP_FG_EAGER_PROBE": "0",
+      "LARP_PAD_MERGE": "0",
+      "LARP_SDL": "on",
+      "LARP_SDL_PATH": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\pacotes\\ng-c2corr1-de2509b63\\bin",
+      "LARP_BACKBUFFER_BUDGET_PATCH": "off",
+      "LARP_MNK": "off",
+      "LARP_PROMPTS": "off",
+      "LARP_FULLSCREEN": "off",
+      "LARP_OWNED": "",
+      "LARP_PERF_BREAKDOWN": "0",
+      "LARP_PERF_PSO_EVENTS": "0",
+      "LARP_SUBRENDER_PARITY": "0",
+      "LARP_SUBRENDER_NATIVE_ASYNC": "title",
+      "LARP_SUBRENDER_WORKERS": "8",
+      "LARP_GPU_TIMING": null,
+      "LARP_RT_WHOLE": null,
+      "LARP_CONFIG_FILE": null,
+      "LARP_RT_BATCH_ORDER": "ordered",
+      "LARP_PSO_GUARDA_VRAM": "off",
+      "LARP_PSO_SAIR_APOS_MATERIALIZAR": "1"
+    },
+    "perfil": "bin",
+    "exe": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\pacotes\\ng-c2corr1-de2509b63\\bin\\larp.exe",
+    "commit": "de2509b6378f113b02f91c968ebffa91d4be70f2",
+    "executavel_sha256": "33452D4EC0189D627321A8A9EDF0611392CB940803E98AA589754EEA1B13C781",
+    "pacote": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\pacotes\\ng-c2corr1-de2509b63",
+    "build": "Sant-VI NG / Candidata 2 corr1\r\ncommit: de2509b6378f113b02f91c968ebffa91d4be70f2\r\nfrentes: M 03185f0e1513e7e02037f286a103ed26b2cf8e03, P 83ed13a35b834400839dabfb8988d8ea6ebed4fa, T d4b172808c47d6f584ce5711a3107f5f48389073, U2 a0cfa7ea73c975e43231dd471ed3031c24a0167d\r\nempacotado: 2026-12-06T12:33:21.0858139-03:00\r\nartefatos: C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\frentes-c2\\I2\\saida\\de2509b (release e diag do worktree integrado)\r\nbin\\larp.exe SHA-256: 33452D4EC0189D627321A8A9EDF0611392CB940803E98AA589754EEA1B13C781\r\nbin-diag\\larp.exe SHA-256: 5BC20156AC395AA2D4DC8D2A7CB53B30505093C596BD19A90EFA14B0E4681A44\r\ncontrole: sdl\r\nSDL3.dll SHA-256: 6CFFCF8ABEA2D0368AC7685E1E9BDF02A4F8D02BC33F623801F5898DE70C9AA1\r\nPresentMon 2.6.1 SHA-256: 809C339627136CB618B1C702A330045614D90BED42A9A4C74F0D817D8142845A\r\n",
+    "argumentos": [
+      "run",
+      "C:\\Users\\joaop\\Projetos\\Sant-VI\\gta-6\\GTA6.Xbox.v1.0.2.1\\game_scarlett_master.exe",
+      "--execute",
+      "--console",
+      "series-s",
+      "--",
+      "-skipToIIS"
+    ],
+    "ambiente": {
+      "LARP_RESOLUTION": "1920x1080",
+      "LARP_UPSCALER": "dlss",
+      "LARP_UPSCALER_SCALE": "quality",
+      "LARP_FRAME_GENERATION": "off",
+      "LARP_REFLEX": "off",
+      "LARP_TEXTURE_DETAIL": "full",
+      "LARP_FRAME_RATE": "60",
+      "LARP_DSTORAGE_CACHE_GB": "4",
+      "LARP_DLSS_PATH": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\pacotes\\ng-c2corr1-de2509b63\\bin\\dlss",
+      "LARP_FSR_PATH": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\pacotes\\ng-c2corr1-de2509b63\\bin\\fsr",
+      "LARP_SHADER_REPLACE": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\pacotes\\ng-c2corr1-de2509b63\\bin\\shader-replace",
+      "LARP_LOG": "info",
+      "LARP_MEASUREMENT_MARKERS": "confirmado",
+      "LARP_DLSS_PRESET": "M",
+      "LARP_PSO_POLICY": "manifesto",
+      "LARP_PSO_SEED_DIR": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\dados\\cache\\8edb28cf862f-7C1283884EDB-series-s-leve\\pipelines",
+      "LARP_SHADER_SEED_DIR": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\dados\\cache\\8edb28cf862f-7C1283884EDB-series-s-leve\\shaders",
+      "LARP_SUBMIT_OPT": "0",
+      "LARP_SWAPCHAIN_MATCH_OUTPUT": "0",
+      "LARP_DXGI_MATCH_OUTPUT": "0",
+      "LARP_VRAM_HEADROOM_MIB": "0",
+      "LARP_WATER_WAVE32_FIX": "0",
+      "LARP_XMA_SPLIT_REFILLS": "0",
+      "LARP_DSP_REVERB": "0",
+      "LARP_FG_EAGER_PROBE": "0",
+      "LARP_PAD_MERGE": "0",
+      "LARP_SDL": "on",
+      "LARP_SDL_PATH": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\pacotes\\ng-c2corr1-de2509b63\\bin",
+      "LARP_BACKBUFFER_BUDGET_PATCH": "off",
+      "LARP_MNK": "off",
+      "LARP_PROMPTS": "off",
+      "LARP_FULLSCREEN": "off",
+      "LARP_OWNED": "",
+      "LARP_PERF_BREAKDOWN": "0",
+      "LARP_PERF_PSO_EVENTS": "0",
+      "LARP_SUBRENDER_PARITY": "0",
+      "LARP_SUBRENDER_NATIVE_ASYNC": "title",
+      "LARP_SUBRENDER_WORKERS": "8",
+      "LARP_GPU_TIMING": null,
+      "LARP_RT_WHOLE": null,
+      "LARP_CONFIG_FILE": null,
+      "LARP_RT_BATCH_ORDER": "ordered",
+      "LARP_PSO_GUARDA_VRAM": "off",
+      "LARP_PSO_SAIR_APOS_MATERIALIZAR": "1",
+      "LARP_DATA_DIR": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\dados\\c2-corr1-de2509b63\\partidas\\ensaio-menu-20261206-125656-256-377649\\data",
+      "LARP_CACHE_DIR": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\dados\\c2-corr1-de2509b63\\cache\\series-s-release-c2-pso",
+      "LARP_MEASUREMENT_DIR": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\dados\\c2-corr1-de2509b63\\medicoes\\ensaio-menu-20261206-125656-256-377649"
+    },
+    "wasapi_saidas_ativas": 2,
+    "cpu_logicos": 12,
+    "seed": null,
+    "dados": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\dados\\c2-corr1-de2509b63\\partidas\\ensaio-menu-20261206-125656-256-377649\\data",
+    "cache": "C:\\Users\\joaop\\Projetos\\Sant-VI\\NG\\dados\\c2-corr1-de2509b63\\cache\\series-s-release-c2-pso",
+    "qpc_frequencia": 10000000,
+    "gpu_selector": "",
+    "presentmon": "2.6.1",
+    "presentmon_sessao": "SantVI_C2_8a9357f584904843b589002819ffee23",
+    "presentmon_elevacao_solicitada": false,
+    "presentmon_elevado": false,
+    "pedido": {
+      "render": "1280x720",
+      "output": "1920x1080",
+      "upscaler": "dlss",
+      "mode": "quality",
+      "fg": 0,
+      "reflex": "off",
+      "rt": "hardware"
+    },
+    "falhas": [],
+    "qpc_inicio": 172132837694,
+    "inicio_utc": "2026-12-06T15:57:01.4006518Z",
+    "pid": 27668,
+    "processo_inicio_utc": "2026-12-06T15:57:01.4212904Z",
+    "codigo_de_saida": 0,
+    "fim_utc": "2026-12-06T15:57:19.8298263Z",
+    "duracao_processo_s": 18.4085359
+  },
+  "efetivo": [],
+  "startup": {
+    "processo": "2026-12-06T15:57:01.4212904Z",
+    "input_liberado": "2026-12-06T15:57:09.064140Z",
+    "start_pressionado": null,
+    "preparo_render": null,
+    "fases_render_criadas": null,
+    "mundo_interativo": null,
+    "primeiro_trecho": null
+  },
+  "eventos_pso": [
+    {
+      "utc": "2026-12-06T15:57:09.067667Z",
+      "contadores": {
+        "since_list_ms": 3521,
+        "finished": 416,
+        "waiting": 4620,
+        "startup_waiting": 4620,
+        "variant_recipes": 356,
+        "variant_first_requests": 0,
+        "shader_hits": 499,
+        "shader_translations": 0,
+        "pso_blob": 414,
+        "pso_no_blob": 0,
+        "pso_warm_skips": 0,
+        "pso_unavailable": 0,
+        "absent": 0,
+        "damaged": 0,
+        "rejected": 0,
+        "written": 0,
+        "writes_pending": 0,
+        "workers_busy": 5,
+        "demand_on_worker": 2,
+        "demand_on_worker_us": 12816,
+        "demand_on_title": 0,
+        "demand_on_title_us": 0,
+        "demand_max_us": 10649,
+        "gate_menu": 0,
+        "gate_world": 4620,
+        "retained_ahead": 414,
+        "kept_for_draws": 156,
+        "kept_compute": 260,
+        "released_unasked": 0,
+        "flight_waits": 2,
+        "flight_failed": 0,
+        "flight_overlaps": 0,
+        "seed_taken": 0,
+        "seed_refused": 0,
+        "shader_seeded": 0,
+        "quota_left_out": 0,
+        "quota_removed": 0,
+        "namespace_mb": 586,
+        "background_lanes": 5,
+        "frame_us": 16889
+      },
+      "linha": "2026-12-06T15:57:09.067667Z  INFO larp_gpu::pipeline::make: PSO startup counters at=\"input\" policy=Manifesto since_list_ms=3521 finished=416 waiting=4620 startup_waiting=4620 variant_recipes=356 variant_first_requests=0 shader_hits=499 shader_translations=0 pso_blob=414 pso_no_blob=0 pso_warm_skips=0 pso_unavailable=0 absent=0 damaged=0 rejected=0 written=0 writes_pending=0 workers_busy=5 demand_on_worker=2 demand_on_worker_us=12816 demand_on_title=0 demand_on_title_us=0 demand_max_us=10649 gate_menu=0 gate_world=4620 retained_ahead=414 kept_for_draws=156 kept_compute=260 released_unasked=0 asks_ready=[0, 0, 0, 0] asks_waited=[2, 0, 0, 0] flight_waits=2 flight_failed=0 flight_overlaps=0 seed_taken=0 seed_refused=0 shader_seeded=0 quota_left_out=0 quota_removed=0 namespace_mb=586 background_lanes=5 frame_us=16889 ahead_by_phase=[0, 0, 0, 0, 0]"
+    },
+    {
+      "utc": "2026-12-06T15:57:10.822266Z",
+      "contadores": {
+        "since_list_ms": 5276,
+        "finished": 1558,
+        "waiting": 3478,
+        "startup_waiting": 3478,
+        "variant_recipes": 356,
+        "variant_first_requests": 0,
+        "shader_hits": 1762,
+        "shader_translations": 0,
+        "pso_blob": 1549,
+        "pso_no_blob": 0,
+        "pso_warm_skips": 0,
+        "pso_unavailable": 0,
+        "absent": 0,
+        "damaged": 0,
+        "rejected": 0,
+        "written": 0,
+        "writes_pending": 0,
+        "workers_busy": 5,
+        "demand_on_worker": 2,
+        "demand_on_worker_us": 12816,
+        "demand_on_title": 0,
+        "demand_on_title_us": 0,
+        "demand_max_us": 10649,
+        "gate_menu": 0,
+        "gate_world": 3478,
+        "retained_ahead": 1556,
+        "kept_for_draws": 702,
+        "kept_compute": 856,
+        "released_unasked": 0,
+        "flight_waits": 9,
+        "flight_failed": 0,
+        "flight_overlaps": 0,
+        "seed_taken": 0,
+        "seed_refused": 0,
+        "shader_seeded": 0,
+        "quota_left_out": 0,
+        "quota_removed": 0,
+        "namespace_mb": 586,
+        "background_lanes": 5,
+        "frame_us": 15997
+      },
+      "linha": "2026-12-06T15:57:10.822266Z  INFO larp_gpu::pipeline::make: PSO startup counters at=\"periodic\" policy=Manifesto since_list_ms=5276 finished=1558 waiting=3478 startup_waiting=3478 variant_recipes=356 variant_first_requests=0 shader_hits=1762 shader_translations=0 pso_blob=1549 pso_no_blob=0 pso_warm_skips=0 pso_unavailable=0 absent=0 damaged=0 rejected=0 written=0 writes_pending=0 workers_busy=5 demand_on_worker=2 demand_on_worker_us=12816 demand_on_title=0 demand_on_title_us=0 demand_max_us=10649 gate_menu=0 gate_world=3478 retained_ahead=1556 kept_for_draws=702 kept_compute=856 released_unasked=0 asks_ready=[0, 0, 0, 0] asks_waited=[2, 0, 0, 0] flight_waits=9 flight_failed=0 flight_overlaps=0 seed_taken=0 seed_refused=0 shader_seeded=0 quota_left_out=0 quota_removed=0 namespace_mb=586 background_lanes=5 frame_us=15997 ahead_by_phase=[0, 0, 0, 0, 0]"
+    },
+    {
+      "utc": "2026-12-06T15:57:15.830513Z",
+      "contadores": {
+        "since_list_ms": 10284,
+        "finished": 4393,
+        "waiting": 643,
+        "startup_waiting": 643,
+        "variant_recipes": 356,
+        "variant_first_requests": 0,
+        "shader_hits": 4458,
+        "shader_translations": 0,
+        "pso_blob": 4361,
+        "pso_no_blob": 0,
+        "pso_warm_skips": 0,
+        "pso_unavailable": 0,
+        "absent": 0,
+        "damaged": 0,
+        "rejected": 0,
+        "written": 0,
+        "writes_pending": 0,
+        "workers_busy": 5,
+        "demand_on_worker": 2,
+        "demand_on_worker_us": 12816,
+        "demand_on_title": 0,
+        "demand_on_title_us": 0,
+        "demand_max_us": 10649,
+        "gate_menu": 0,
+        "gate_world": 643,
+        "retained_ahead": 4391,
+        "kept_for_draws": 2351,
+        "kept_compute": 2042,
+        "released_unasked": 0,
+        "flight_waits": 32,
+        "flight_failed": 0,
+        "flight_overlaps": 0,
+        "seed_taken": 0,
+        "seed_refused": 0,
+        "shader_seeded": 0,
+        "quota_left_out": 0,
+        "quota_removed": 0,
+        "namespace_mb": 586,
+        "background_lanes": 5,
+        "frame_us": 16003
+      },
+      "linha": "2026-12-06T15:57:15.830513Z  INFO larp_gpu::pipeline::make: PSO startup counters at=\"periodic\" policy=Manifesto since_list_ms=10284 finished=4393 waiting=643 startup_waiting=643 variant_recipes=356 variant_first_requests=0 shader_hits=4458 shader_translations=0 pso_blob=4361 pso_no_blob=0 pso_warm_skips=0 pso_unavailable=0 absent=0 damaged=0 rejected=0 written=0 writes_pending=0 workers_busy=5 demand_on_worker=2 demand_on_worker_us=12816 demand_on_title=0 demand_on_title_us=0 demand_max_us=10649 gate_menu=0 gate_world=643 retained_ahead=4391 kept_for_draws=2351 kept_compute=2042 released_unasked=0 asks_ready=[0, 2, 0, 0] asks_waited=[2, 0, 0, 0] flight_waits=32 flight_failed=0 flight_overlaps=0 seed_taken=0 seed_refused=0 shader_seeded=0 quota_left_out=0 quota_removed=0 namespace_mb=586 background_lanes=5 frame_us=16003 ahead_by_phase=[0, 0, 0, 0, 0]"
+    },
+    {
+      "utc": "2026-12-06T15:57:19.626455Z",
+      "contadores": {
+        "code": 0,
+        "live": 5036,
+        "total": 5036,
+        "unavailable": 0,
+        "elapsed": 12
+      },
+      "linha": "2026-12-06T15:57:19.626455Z  INFO larp_gpu::pipeline::make: PSO menu materialization finished code=0 live=5036 total=5036 unavailable=0 guard_stopped=false timed_out=false elapsed=12.788039s"
+    }
+  ],
+  "presentmon": null,
+  "nvml": {
+    "geral": {
+      "gpu_pct": {
+        "n": 20,
+        "p50": 5.0,
+        "p95": 6.050000000000001,
+        "max": 7.0
+      },
+      "memory_util_pct": {
+        "n": 20,
+        "p50": 5.0,
+        "p95": 21.250000000000032,
+        "max": 64.0
+      },
+      "vram_used_bytes": {
+        "n": 20,
+        "p50": 2274791424.0,
+        "p95": 2899346227.2,
+        "max": 2900840448.0
+      },
+      "vram_total_bytes": {
+        "n": 20,
+        "p50": 8546942976.0,
+        "p95": 8546942976.0,
+        "max": 8546942976.0
+      },
+      "graphics_mhz": {
+        "n": 20,
+        "p50": 840.0,
+        "p95": 2692.4,
+        "max": 2700.0
+      },
+      "sm_mhz": {
+        "n": 20,
+        "p50": 840.0,
+        "p95": 2692.4,
+        "max": 2700.0
+      },
+      "memory_mhz": {
+        "n": 20,
+        "p50": 7001.0,
+        "p95": 14001.0,
+        "max": 14001.0
+      },
+      "power_mw": {
+        "n": 20,
+        "p50": 16190.5,
+        "p95": 23812.05,
+        "max": 24307.0
+      },
+      "temperature_c": {
+        "n": 20,
+        "p50": 45.0,
+        "p95": 46.0,
+        "max": 46.0
+      },
+      "pstate": {
+        "n": 20,
+        "p50": 3.0,
+        "p95": 3.1000000000000014,
+        "max": 5.0
+      },
+      "pcie_tx_kb_s": {
+        "n": 20,
+        "p50": 1048.0,
+        "p95": 8399.8,
+        "max": 8643.0
+      },
+      "pcie_rx_kb_s": {
+        "n": 20,
+        "p50": 12558.5,
+        "p95": 64942.95000000045,
+        "max": 670719.0
+      },
+      "pcie_gen": {
+        "n": 20,
+        "p50": 4.0,
+        "p95": 4.0,
+        "max": 4.0
+      },
+      "pcie_width": {
+        "n": 20,
+        "p50": 8.0,
+        "p95": 8.0,
+        "max": 8.0
+      }
+    },
+    "marcado": {},
+    "pdh_indisponivel": {},
+    "coletor": {
+      "rows": 20,
+      "usable": 20,
+      "terminal": "pid_exit",
+      "last_qpc": 172320819009,
+      "gpu_uuid": "GPU-ccb0c4e3-6c9f-a7c7-4f01-eb1fb99542d2",
+      "driver_version": "621.40",
+      "wall_s": 18.71360750000167,
+      "cpu_s": 0.046875,
+      "cpu_pct_one_core": 0.25048617697039877,
+      "poll_mean_ms": 41.34964,
+      "poll_max_ms": 42.1086
+    }
+  },
+  "pdh": {
+    "geral": {
+      "pages_input_sec": {
+        "n": 17,
+        "p50": 42.39001861499863,
+        "p95": 25994.095532283976,
+        "max": 35193.39028510762
+      },
+      "page_reads_sec": {
+        "n": 17,
+        "p50": 10.025649621992907,
+        "p95": 2509.1597649807636,
+        "max": 3344.4618937625887
+      },
+      "available_mib": {
+        "n": 17,
+        "p50": 17349.0,
+        "p95": 20865.0,
+        "max": 21045.0
+      },
+      "committed_bytes": {
+        "n": 17,
+        "p50": 22104453120.0,
+        "p95": 24407378329.6,
+        "max": 24660144128.0
+      },
+      "commit_limit_bytes": {
+        "n": 17,
+        "p50": 50777690112.0,
+        "p95": 50777690112.0,
+        "max": 50777690112.0
+      },
+      "committed_in_use_pct": {
+        "n": 17,
+        "p50": 43.531820886659396,
+        "p95": 48.06713001059069,
+        "max": 48.56491909561793
+      },
+      "pagefile_usage_pct": {
+        "n": 17,
+        "p50": 0.40708007812499997,
+        "p95": 0.40708007812499997,
+        "max": 0.40708007812499997
+      },
+      "disk_c_read_sec": {
+        "n": 17,
+        "p50": 0.0001001341485275288,
+        "p95": 0.002268399087736789,
+        "max": 0.002995407203389831
+      },
+      "disk_c_read_bytes_sec": {
+        "n": 17,
+        "p50": 1730365.7930179094,
+        "p95": 237000804.82793224,
+        "max": 387027619.4813507
+      },
+      "proc_page_faults_sec": {
+        "n": 17,
+        "p50": 117724.06769770753,
+        "p95": 302063.5711551448,
+        "max": 330490.8136674526
+      },
+      "proc_working_set_bytes": {
+        "n": 17,
+        "p50": 4109492224.0,
+        "p95": 5932969164.8,
+        "max": 6209019904.0
+      },
+      "proc_working_set_priv_bytes": {
+        "n": 17,
+        "p50": 3706855424.0,
+        "p95": 5528141824.0,
+        "max": 5804212224.0
+      },
+      "proc_private_bytes": {
+        "n": 17,
+        "p50": 6891429888.0,
+        "p95": 9315253452.8,
+        "max": 9599283200.0
+      },
+      "proc_io_read_bytes_sec": {
+        "n": 17,
+        "p50": 164804501.9099939,
+        "p95": 433263463.28274983,
+        "max": 613329078.6704586
+      },
+      "proc_io_write_bytes_sec": {
+        "n": 17,
+        "p50": 723163.9105143211,
+        "p95": 3610327.1066281833,
+        "max": 5289452.007387158
+      },
+      "proc_cpu_pct": {
+        "n": 17,
+        "p50": 884.3056296727714,
+        "p95": 976.1352241004664,
+        "max": 1011.7013912930004
+      },
+      "proc_threads": {
+        "n": 17,
+        "p50": 131.0,
+        "p95": 133.0,
+        "max": 133.0
+      },
+      "gpu_dedicated_bytes:pid_27668_luid_0x00000000_0x0000CB15_phys_0": {
+        "n": 17,
+        "p50": 1086308352.0,
+        "p95": 1569755136.0,
+        "max": 1569755136.0
+      },
+      "gpu_shared_bytes:pid_27668_luid_0x00000000_0x0000CB15_phys_0": {
+        "n": 17,
+        "p50": 343912448.0,
+        "p95": 350104780.79999995,
+        "max": 370614272.0
+      },
+      "gpu_engine_3d_pct:pid_27668_luid_0x00000000_0x0000CB15_phys_0_eng_0_engtype_3D": {
+        "n": 17,
+        "p50": 2.317743363202863,
+        "p95": 3.5802445605703466,
+        "max": 3.6613953859265274
+      },
+      "gpu_engine_copy_pct:pid_27668_luid_0x00000000_0x0000CB15_phys_0_eng_10_engtype_Copy": {
+        "n": 17,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "gpu_engine_copy_pct:pid_27668_luid_0x00000000_0x0000CB15_phys_0_eng_11_engtype_Copy": {
+        "n": 17,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "gpu_engine_copy_pct:pid_27668_luid_0x00000000_0x0000CB15_phys_0_eng_12_engtype_Copy": {
+        "n": 17,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "gpu_engine_copy_pct:pid_27668_luid_0x00000000_0x0000CB15_phys_0_eng_2_engtype_Copy": {
+        "n": 17,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "gpu_engine_copy_pct:pid_27668_luid_0x00000000_0x0000CB15_phys_0_eng_3_engtype_Copy": {
+        "n": 17,
+        "p50": 0.1932872469050409,
+        "p95": 0.55454372633176,
+        "max": 1.4892990755613034
+      },
+      "gpu_engine_copy_pct:pid_27668_luid_0x00000000_0x0000CB15_phys_0_eng_9_engtype_Copy": {
+        "n": 17,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      }
+    },
+    "marcado": {},
+    "pdh_indisponivel": {
+      "gpu_engine_compute_pct": 17
+    }
+  },
+  "marcos": [],
+  "marcadores_ignorados": {},
+  "falhas": [
+    "Sem registro efetivo de configuração do runtime."
+  ],
+  "avisos": [],
+  "comparacao_valida": false,
+  "automacao_valida": false,
+  "frame_generation_off_confirmado": false,
+  "series": {
+    "titulo_submissoes_observadas": null,
+    "dxgi_aceitos": {
+      "geral": {
+        "intervalos": 664,
+        "duracao_s": 12.109501838684082,
+        "fps": 54.832974043476895,
+        "media_ms": 18.237201564283257,
+        "max_ms": 851.5830039978027,
+        "p50_ms": 16.629695892333984,
+        "p95_ms": 17.19520092010498,
+        "p99_ms": 23.759982585906986,
+        "low_1pct": 4.601233112560778,
+        "low_0_1pct": null,
+        "busy_ms": {},
+        "travadas_por_minuto": {
+          "200": 9.9095736223151,
+          "300": 4.95478681115755
+        },
+        "fracao_tempo_abaixo_fps": {
+          "10": 0.11739497121257787,
+          "15": 0.11739497121257787,
+          "20": 0.11739497121257787,
+          "25": 0.12148715837701107,
+          "30": 0.12148715837701107
+        },
+        "distribuicao_temporal": [
+          {
+            "inicio_rel_s": 0,
+            "duracao_s": 10,
+            "fps": 53.7
+          },
+          {
+            "inicio_rel_s": 10,
+            "duracao_s": 2.109501838684082,
+            "fps": 60.203787297584554
+          }
+        ],
+        "travadas_acima_200ms": 2,
+        "congelamentos_acima_1s": 0
+      },
+      "marcado": null,
+      "estratos_marcados_estimados": {},
+      "contrafactual_marcado": {}
+    },
+    "etw_cadencia_aplicacao": null,
+    "exibicao_observada_etw": null,
+    "gerados": null,
+    "lotes_playlog": {
+      "geral": {
+        "intervalos": 276,
+        "duracao_s": 5.233190059661865,
+        "fps": 52.74029738140894,
+        "media_ms": 18.96083354949951,
+        "max_ms": 851.6,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "low_1pct": null,
+        "low_0_1pct": null,
+        "busy_ms": {},
+        "lotes": 1,
+        "lotes_max_acima": {
+          "200": 1,
+          "300": 1
+        },
+        "distribuicao_temporal": [
+          {
+            "inicio_rel_s": 0.0,
+            "duracao_s": 5.233190059661865,
+            "fps": 52.74029738140894
+          }
+        ]
+      },
+      "marcado": null,
+      "estratos_marcados_estimados": {},
+      "contrafactual_marcado": {}
+    }
+  }
+}

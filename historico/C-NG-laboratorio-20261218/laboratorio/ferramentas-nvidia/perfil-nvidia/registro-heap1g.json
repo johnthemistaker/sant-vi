@@ -1,0 +1,29 @@
+{
+  "acao": "aplicado",
+  "quando": "2026-12-06T11:10:30-03:00",
+  "driver": "621.40",
+  "perfil": "CNF teste - shader heap 1 GiB",
+  "executaveis": [
+    "larp.exe"
+  ],
+  "opcao": "0x001ABC0F",
+  "valor": "0x40000000",
+  "perfis_antes": 8056,
+  "perfil_base_antes": null,
+  "perfil_global_antes": [
+    "Base Profile",
+    null
+  ],
+  "relido": {
+    "perfil": {
+      "nome": "CNF teste - shader heap 1 GiB",
+      "predefinido": false,
+      "apps": 1,
+      "opcoes": 1
+    },
+    "executaveis": {
+      "larp.exe": "CNF teste - shader heap 1 GiB"
+    }
+  },
+  "problemas_ao_reler": []
+}

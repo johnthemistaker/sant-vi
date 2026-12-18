@@ -1,0 +1,271 @@
+{
+  "fonte": "frames.txt",
+  "denominador": "intervalos entre retornos DXGI aceitos consecutivos; QPC pós-DXGI",
+  "presentmon": null,
+  "efetivo": [],
+  "pedido": {
+    "render": "1280x720",
+    "output": "1920x1080",
+    "upscaler": "dlss",
+    "mode": "quality",
+    "fg": 0,
+    "reflex": "off",
+    "rt": "hardware"
+  },
+  "comparacao_valida": false,
+  "configuracao_valida": false,
+  "divergencias": [
+    "Sem evidência da criação NGX/DLSS."
+  ],
+  "falhas_de_coleta": [
+    "Fechamento forçado após 15 s.",
+    "Runtime saiu com código -1.",
+    "Sem intervalo inteiro entre marcos de início e fim.",
+    "Sem quadros utilizáveis de PresentMon."
+  ],
+  "avisos": [],
+  "geral": {
+    "intervalos": 18370,
+    "duracao_s": 309.44602966308594,
+    "fps": 59.3641483136837,
+    "media_ms": 16.845183977304625,
+    "max_ms": 833.2865238189697,
+    "p50_ms": 16.614198684692383,
+    "p95_ms": 17.100942134857178,
+    "p99_ms": 17.237794399261475,
+    "low_1pct": 27.815611736482744,
+    "low_0_1pct": 5.075289920032689,
+    "busy_ms": {},
+    "travadas_por_minuto": {
+      "200": 1.3572641421745866,
+      "300": 0.9694743872675619
+    },
+    "fracao_tempo_abaixo_fps": {
+      "10": 0.0110541324444874,
+      "15": 0.011307960381126985,
+      "20": 0.011478281803543468,
+      "25": 0.011633672306828624,
+      "30": 0.011748235656763818
+    },
+    "distribuicao_temporal": [
+      {
+        "inicio_rel_s": 0,
+        "duracao_s": 10,
+        "fps": 46.4
+      },
+      {
+        "inicio_rel_s": 10,
+        "duracao_s": 10,
+        "fps": 55.3
+      },
+      {
+        "inicio_rel_s": 20,
+        "duracao_s": 10,
+        "fps": 58.5
+      },
+      {
+        "inicio_rel_s": 30,
+        "duracao_s": 10,
+        "fps": 59.9
+      },
+      {
+        "inicio_rel_s": 40,
+        "duracao_s": 10,
+        "fps": 60.1
+      },
+      {
+        "inicio_rel_s": 50,
+        "duracao_s": 10,
+        "fps": 60.1
+      },
+      {
+        "inicio_rel_s": 60,
+        "duracao_s": 10,
+        "fps": 60.0
+      },
+      {
+        "inicio_rel_s": 70,
+        "duracao_s": 10,
+        "fps": 60.0
+      },
+      {
+        "inicio_rel_s": 80,
+        "duracao_s": 10,
+        "fps": 60.0
+      },
+      {
+        "inicio_rel_s": 90,
+        "duracao_s": 10,
+        "fps": 60.0
+      },
+      {
+        "inicio_rel_s": 100,
+        "duracao_s": 10,
+        "fps": 60.0
+      },
+      {
+        "inicio_rel_s": 110,
+        "duracao_s": 10,
+        "fps": 60.0
+      },
+      {
+        "inicio_rel_s": 120,
+        "duracao_s": 10,
+        "fps": 60.0
+      },
+      {
+        "inicio_rel_s": 130,
+        "duracao_s": 10,
+        "fps": 60.0
+      },
+      {
+        "inicio_rel_s": 140,
+        "duracao_s": 10,
+        "fps": 60.0
+      },
+      {
+        "inicio_rel_s": 150,
+        "duracao_s": 10,
+        "fps": 60.0
+      },
+      {
+        "inicio_rel_s": 160,
+        "duracao_s": 10,
+        "fps": 60.0
+      },
+      {
+        "inicio_rel_s": 170,
+        "duracao_s": 10,
+        "fps": 60.0
+      },
+      {
+        "inicio_rel_s": 180,
+        "duracao_s": 10,
+        "fps": 60.0
+      },
+      {
+        "inicio_rel_s": 190,
+        "duracao_s": 10,
+        "fps": 60.0
+      },
+      {
+        "inicio_rel_s": 200,
+        "duracao_s": 10,
+        "fps": 60.0
+      },
+      {
+        "inicio_rel_s": 210,
+        "duracao_s": 10,
+        "fps": 60.0
+      },
+      {
+        "inicio_rel_s": 220,
+        "duracao_s": 10,
+        "fps": 60.0
+      },
+      {
+        "inicio_rel_s": 230,
+        "duracao_s": 10,
+        "fps": 60.0
+      },
+      {
+        "inicio_rel_s": 240,
+        "duracao_s": 10,
+        "fps": 60.0
+      },
+      {
+        "inicio_rel_s": 250,
+        "duracao_s": 10,
+        "fps": 60.0
+      },
+      {
+        "inicio_rel_s": 260,
+        "duracao_s": 10,
+        "fps": 60.0
+      },
+      {
+        "inicio_rel_s": 270,
+        "duracao_s": 10,
+        "fps": 60.0
+      },
+      {
+        "inicio_rel_s": 280,
+        "duracao_s": 10,
+        "fps": 60.0
+      },
+      {
+        "inicio_rel_s": 290,
+        "duracao_s": 10,
+        "fps": 60.0
+      },
+      {
+        "inicio_rel_s": 300,
+        "duracao_s": 9.446029663085938,
+        "fps": 60.02521908392631
+      }
+    ]
+  },
+  "marcado": null,
+  "marcos": [],
+  "gameplay_origem": null,
+  "acuracia_fases": "Gameplay pelos marcos quando presentes. Menu por draws < 2000 é aproximação. Carregamento/encerramento requerem eventos observáveis.",
+  "fases": {
+    "startup": {
+      "duracao_s_ate_primeiro_intervalo": 5.137050151824951
+    },
+    "menu": {
+      "intervalos": 18276,
+      "duracao_s": 307.87905263900757,
+      "fps": 59.360972574606635,
+      "media_ms": 16.846085173944385,
+      "max_ms": 833.2865238189697,
+      "p50_ms": 16.614198684692383,
+      "p95_ms": 17.101049423217773,
+      "p99_ms": 17.238736152648926,
+      "low_1pct": 27.736721630517803,
+      "low_0_1pct": 5.075289920032689,
+      "busy_ms": {},
+      "travadas_por_minuto": {
+        "200": 1.3641720552273355,
+        "300": 0.9744086108766683
+      },
+      "fracao_tempo_abaixo_fps": {
+        "10": 0.011110393406099298,
+        "15": 0.011365513221940715,
+        "20": 0.011536701509944014,
+        "25": 0.01169288288661377,
+        "30": 0.011808029316611122
+      }
+    },
+    "carregamento": null,
+    "gameplay": null,
+    "encerramento": null
+  },
+  "estratos": {
+    "baixa atividade (menu possível)": {
+      "intervalos": 18276,
+      "duracao_s": 307.87905263900757,
+      "fps": 59.360972574606635,
+      "media_ms": 16.846085173944385,
+      "max_ms": 833.2865238189697,
+      "p50_ms": 16.614198684692383,
+      "p95_ms": 17.101049423217773,
+      "p99_ms": 17.238736152648926,
+      "low_1pct": 27.736721630517803,
+      "low_0_1pct": 5.075289920032689,
+      "busy_ms": {},
+      "travadas_por_minuto": {
+        "200": 1.3641720552273355,
+        "300": 0.9744086108766683
+      },
+      "fracao_tempo_abaixo_fps": {
+        "10": 0.011110393406099298,
+        "15": 0.011365513221940715,
+        "20": 0.011536701509944014,
+        "25": 0.01169288288661377,
+        "30": 0.011808029316611122
+      }
+    }
+  },
+  "estratos_marcados": {}
+}

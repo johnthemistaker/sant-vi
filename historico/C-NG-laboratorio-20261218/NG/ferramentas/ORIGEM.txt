@@ -1,0 +1,3 @@
+Cópia de ng/ferramentas do repositório Sant-VI NG no commit 8edb28cf862f86190e8927e5ea6cb6569592b930 (local/ng-c1), feita em 2026-12-05 16:19 pelo coordenador.
+teste-present\present-smoke.exe: compilado pela frente A (fila, target frentes\A\target, 05/12 16:05) a partir de teste-present\present-smoke.cpp do mesmo commit; SHA-256 1DA00EB6D1435AF14015D3CA76D633BA62F0428F3F0D2CE8ACE456BFD410F0B0.
+Não edite aqui: altere no repositório e copie de novo.

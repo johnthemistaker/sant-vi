@@ -1,0 +1,1 @@
+REPROVADO - Este comando não pode ser executado devido ao erro: An error occurred trying to start process 'C:\Program Files\NVIDIA Corporation\FrameView\bin\PresentMon_x64.exe' with working directory 'C:\Users\joaop\Projetos\Sant-VI\NG'. A operação foi cancelada pelo usuário.

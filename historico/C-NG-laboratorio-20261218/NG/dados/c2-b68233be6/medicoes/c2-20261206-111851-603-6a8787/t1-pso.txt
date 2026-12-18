@@ -1,0 +1,41 @@
+Partida c2-20261206-111851-603-6a8787 | rodada c2-pso | política original (C1) | commit b68233be6
+cache C:\Users\joaop\Projetos\Sant-VI\NG\dados\c2-b68233be6\cache\series-s-release-c2-pso (novo: None) | semente None | semente intacta: None
+saída 0 | falhas: PresentMon exigiu pedido de parada da sessão ETW.
+
+Linha do tempo [M] (desde o lançador):
+  input 21.8 s
+  fases: início 84.9 s, fim 184.7 s, espera do runtime 99.8 s
+  menu humano (input até início das fases) 63.1 s [I]
+  trabalho do runtime até o mundo (input + espera das fases) 121.6 s [I]
+Histórico v2: fonte V1Seed, 3521 entradas, sessão publicada na abertura 0, dano None
+Plano: 5012 enfileirados (crítico 525, histórico 2996, persistente 1491, quad 354, extras de ensaio 0); sem receita 0; portões menu 3 mundo 487; 2076 ms
+politica_log: s=1.2, policy=Manifesto
+workers: s=7.5, workers=6, background=1, policy=Manifesto
+quota: s=7.5, mb=0, freed_mb=0, protected=0, soft_mb=1024, hard_mb=1536
+
+Contadores (cumulativos) no input / nas fases / no fim:
+  finished                            163            570           2094
+  waiting                            4863           4456           2942
+  startup_waiting                     402              0              0
+  pso_blob                              2             12            130
+  pso_no_blob                         160            555           1961
+  shader_hits                         171            669           2288
+  absent                              165            559           1962
+  written                             160            555           1961
+  demand_on_worker                      2              2           1578
+  demand_on_worker_us              400646         400646     1708693052
+  demand_max_us                    367184         367184       17645243
+  gate_world                          402              0              0
+  retained_ahead                      161            568            629
+  kept_for_draws                       37            211           1114
+  kept_compute                        126            359            980
+  flight_waits                          1              3              3
+  shader_seeded                       171            669           2288
+  namespace_mb                          4             59            237
+  variant_recipes                     354            354            354
+  variant_first_requests                0              0             67
+  asks_ready                 [2, 0, 0, 0]   [2, 7, 0, 0] [2, 7, 493, 68]
+  asks_waited                [2, 0, 0, 0]   [2, 0, 0, 0] [2, 0, 61, 1403]
+  ahead_by_phase           [0, 40, 0, 0, 0] [0, 40, 10, 0, 0] [0, 40, 10, 17, 39]
+Residual depois das fases (entrada no mundo + jogo): finished=1524, pso_blob=118, pso_no_blob=1406, shader_hits=1619, absent=1403, written=1406, demand_on_worker=1576, demand_on_worker_us=1708292406, retained_ahead=61, kept_for_draws=903, kept_compute=621, shader_seeded=1619, variant_first_requests=67, demand_total=1576
+Avisos: stall: thread 32716 "": PipelineWait at 0x2d08 for 502 ms x2 | host DLL: outside the host policy, refused x1 | host view heap: title slots past 606782 read a null slot x1 | unordered buffer view: the host would refuse it, left null x1 | stall: no frame begun for 20 s (frame 11528); the submitting thread is between submissions (of 0 lists) for 16712.9 ms;  x1 | stall: thread 7620 "": PipelineWait at 0x2d08 for 2909 ms x1 | stall: no frame begun for 60 s (frame 11528); the submitting thread is between submissions (of 0 lists) for 56652.4 ms;  x1 | stall: thread 7620 "": PipelineWait at 0x2d08 for 4725 ms x1 | stall: still no frame; every thread's stack follows (said once) x1 | stall: no frame begun for 20 s (frame 11553); the submitting thread is between submissions (of 0 lists) for 20118.6 ms;  x1 | stall: thread 34496 "": PipelineWait at 0x2d21 for 1605 ms x1 | stall: thread 8904 "": PipelineWait at 0x2d21 for 1605 ms x1 | stall: no frame begun for 20 s (frame 11582); the submitting thread is between submissions (of 0 lists) for 20135.5 ms;  x1 | stall: thread 23600 "": PipelineWait at 0x2d3e for 100 ms x1 | stall: no frame begun for 20 s (frame 11775); the submitting thread is between submissions (of 0 lists) for 17940.9 ms;  x1

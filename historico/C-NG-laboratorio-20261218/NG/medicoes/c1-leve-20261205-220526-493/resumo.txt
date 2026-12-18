@@ -1,0 +1,61 @@
+COMPARAÇÃO INVÁLIDA
+Fonte: frames.txt
+Denominador: intervalos entre retornos DXGI aceitos consecutivos; QPC pós-DXGI
+FPS = contagem de intervalos / soma das durações. O primeiro carimbo ancora o primeiro intervalo.
+Recortes usam intervalos inteiros entre as bordas. 1%/0,1% low = inverso da média dos piores 1%/0,1%,
+com pelo menos 100/1000 intervalos. Percentis por quadro ficam indisponíveis para lotes.
+Gameplay pelos marcos quando presentes. Menu por draws < 2000 é aproximação. Carregamento/encerramento requerem eventos observáveis.
+Sem evidência da criação NGX/DLSS.
+PresentMon falhou ao iniciar.
+Runtime saiu com código -2147483645.
+PresentMon não gravou CSV.
+Artefato de coleta ausente ou vazio: nvidia-smi.csv
+Sem intervalo inteiro entre marcos de início e fim.
+Sem quadros utilizáveis de PresentMon.
+
+Sessão inteira
+  928 intervalos, 17.618 s, 52.674 FPS
+  Milissegundos   Média=18.98   P50=16.60   P95=17.26   P99=21.87   Máx=898.28
+  FPS   1% low=4.08   0,1% low=indisponível
+  Travadas/min   >200 ms=13.62   >300 ms=10.22
+  Fração do tempo   <10 FPS=13.1%   <15 FPS=13.1%   <20 FPS=13.1%   <25 FPS=13.3%   <30 FPS=13.3%
+
+Trecho marcado
+  Sem amostras ou marcos para este recorte.
+
+Fase startup
+  duracao_s_ate_primeiro_intervalo=4.60
+
+Fase menu
+  857 intervalos, 15.851 s, 54.066 FPS
+  Milissegundos   Média=18.50   P50=16.60   P95=17.26   P99=21.36   Máx=898.28
+  FPS   1% low=4.93   0,1% low=indisponível
+  Travadas/min   >200 ms=11.36   >300 ms=7.57
+  Fração do tempo   <10 FPS=10.6%   <15 FPS=10.6%   <20 FPS=10.6%   <25 FPS=10.9%   <30 FPS=10.9%
+
+Fase carregamento
+  Sem amostras ou marcos para este recorte.
+
+Fase gameplay
+  Sem amostras ou marcos para este recorte.
+
+Fase encerramento
+  Sem amostras ou marcos para este recorte.
+
+Distribuição temporal · Sessão inteira
+  +0.00 s   10.00 s   50.50 FPS
+  +10.00 s   7.62 s   55.53 FPS
+
+pedido
+{
+  "render": "1280x720",
+  "output": "1920x1080",
+  "upscaler": "dlss",
+  "mode": "quality",
+  "fg": 0,
+  "reflex": "off",
+  "rt": "hardware"
+}
+
+efetivo
+[]

@@ -1,0 +1,19 @@
+running 1 test
+
+thread 'pipeline::manifest::video_cache_contract' (25240) panicked at crates\larp-gpu\src\pipeline\manifest.rs:1005:5:
+No match for the verified manifest
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test pipeline::manifest::video_cache_contract ... FAILED
+
+failures:
+
+failures:
+    pipeline::manifest::video_cache_contract
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 699 filtered out; finished in 0.37s
+
+Exception: C:\Sant-VI-dev\p30\proof.ps1:16
+Line |
+  16 |  . -SimpleMatch 'Verified f72e1d67 identity')) {throw 'failed contract'}
+     |                                                 ~~~~~~~~~~~~~~~~~~~~~~~
+     | failed contract

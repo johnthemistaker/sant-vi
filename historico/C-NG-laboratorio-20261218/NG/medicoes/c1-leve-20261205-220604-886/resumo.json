@@ -1,0 +1,128 @@
+{
+  "fonte": "frames.txt",
+  "denominador": "intervalos entre retornos DXGI aceitos consecutivos; QPC pós-DXGI",
+  "presentmon": null,
+  "efetivo": [],
+  "pedido": {
+    "render": "1280x720",
+    "output": "1920x1080",
+    "upscaler": "dlss",
+    "mode": "quality",
+    "fg": 0,
+    "reflex": "off",
+    "rt": "hardware"
+  },
+  "comparacao_valida": false,
+  "configuracao_valida": false,
+  "divergencias": [
+    "Sem evidência da criação NGX/DLSS."
+  ],
+  "falhas_de_coleta": [
+    "PresentMon falhou ao iniciar.",
+    "Runtime saiu com código -2147483645.",
+    "PresentMon não gravou CSV.",
+    "Artefato de coleta ausente ou vazio: nvidia-smi.csv",
+    "Sem intervalo inteiro entre marcos de início e fim.",
+    "Sem quadros utilizáveis de PresentMon."
+  ],
+  "avisos": [],
+  "geral": {
+    "intervalos": 1026,
+    "duracao_s": 19.433292865753174,
+    "fps": 52.79599330322939,
+    "media_ms": 18.940831253170735,
+    "max_ms": 817.5384998321533,
+    "p50_ms": 16.581177711486816,
+    "p95_ms": 17.200767993927002,
+    "p99_ms": 26.15410089492798,
+    "low_1pct": 3.961129926273582,
+    "low_0_1pct": 1.2838301769439098,
+    "busy_ms": {},
+    "travadas_por_minuto": {
+      "200": 12.349939953971786,
+      "300": 12.349939953971786
+    },
+    "fracao_tempo_abaixo_fps": {
+      "10": 0.13167474547455035,
+      "15": 0.13569384085499714,
+      "20": 0.13569384085499714,
+      "25": 0.13815162663111466,
+      "30": 0.1398871498309797
+    },
+    "distribuicao_temporal": [
+      {
+        "inicio_rel_s": 0,
+        "duracao_s": 10,
+        "fps": 45.8
+      },
+      {
+        "inicio_rel_s": 10,
+        "duracao_s": 9.433292865753174,
+        "fps": 60.21227243586163
+      }
+    ]
+  },
+  "marcado": null,
+  "marcos": [],
+  "gameplay_origem": null,
+  "acuracia_fases": "Gameplay pelos marcos quando presentes. Menu por draws < 2000 é aproximação. Carregamento/encerramento requerem eventos observáveis.",
+  "fases": {
+    "startup": {
+      "duracao_s_ate_primeiro_intervalo": 3.7404110431671143
+    },
+    "menu": {
+      "intervalos": 796,
+      "duracao_s": 15.599862337112427,
+      "fps": 51.026091307632754,
+      "media_ms": 19.59781700642265,
+      "max_ms": 817.5384998321533,
+      "p50_ms": 16.583800315856934,
+      "p95_ms": 17.245948314666748,
+      "p99_ms": 34.4287276267999,
+      "low_1pct": 2.979803243515899,
+      "low_0_1pct": null,
+      "busy_ms": {},
+      "travadas_por_minuto": {
+        "200": 15.384751148029977,
+        "300": 15.384751148029977
+      },
+      "fracao_tempo_abaixo_fps": {
+        "10": 0.16403182518750983,
+        "15": 0.16903855254803318,
+        "20": 0.16903855254803318,
+        "25": 0.17210030205302368,
+        "30": 0.17426230386364538
+      }
+    },
+    "carregamento": null,
+    "gameplay": null,
+    "encerramento": null
+  },
+  "estratos": {
+    "baixa atividade (menu possível)": {
+      "intervalos": 796,
+      "duracao_s": 15.599862337112427,
+      "fps": 51.026091307632754,
+      "media_ms": 19.59781700642265,
+      "max_ms": 817.5384998321533,
+      "p50_ms": 16.583800315856934,
+      "p95_ms": 17.245948314666748,
+      "p99_ms": 34.4287276267999,
+      "low_1pct": 2.979803243515899,
+      "low_0_1pct": null,
+      "busy_ms": {},
+      "travadas_por_minuto": {
+        "200": 15.384751148029977,
+        "300": 15.384751148029977
+      },
+      "fracao_tempo_abaixo_fps": {
+        "10": 0.16403182518750983,
+        "15": 0.16903855254803318,
+        "20": 0.16903855254803318,
+        "25": 0.17210030205302368,
+        "30": 0.17426230386364538
+      }
+    }
+  },
+  "estratos_marcados": {}
+}

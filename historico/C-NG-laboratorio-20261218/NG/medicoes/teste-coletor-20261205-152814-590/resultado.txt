@@ -1,0 +1,1 @@
+REPROVADO - Could not find file 'C:\Users\joaop\Projetos\Sant-VI\NG\medicoes\teste-coletor-20261205-152814-590\presentmon.csv'.

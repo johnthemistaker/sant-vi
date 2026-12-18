@@ -1,0 +1,13 @@
+{
+  "rows": 1134,
+  "usable": 1134,
+  "terminal": "pid_exit",
+  "last_qpc": 189927303666,
+  "gpu_uuid": "GPU-ccb0c4e3-6c9f-a7c7-4f01-eb1fb99542d2",
+  "driver_version": "621.40",
+  "wall_s": 1132.6855030000006,
+  "cpu_s": 3.78125,
+  "cpu_pct_one_core": 0.3338305284198555,
+  "poll_mean_ms": 42.671107054673726,
+  "poll_max_ms": 70.6132
+}

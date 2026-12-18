@@ -1,0 +1,41 @@
+# Save 70% (cópia). r12 é candidato a ensaio curto de streaming por pose.
+# Mesma abertura do r11, sem stick de câmera nas duas estações de medição.
+# Conferir o modal antes/depois de B. Sem modal, B pode agachar o personagem.
+# Estação 1: 235–244 s; caminhada curta: 245–247 s; estação 2: 250–259 s.
+# Igualdade de pose e geometria entre os braços é critério de validade.
+70s press A
+85s press A
+100s press A
+115s press A
+130s press A
+145s press A
+150s stick r 0.3 0
+150.2s stick r -0.3 0
+150.4s stick r 0 0
+160s stick r 0.3 0
+160.2s stick r -0.3 0
+160.4s stick r 0 0
+170s stick r 0.3 0
+170.2s stick r -0.3 0
+170.4s stick r 0 0
+180s stick r 0.3 0
+180.2s stick r -0.3 0
+180.4s stick r 0 0
+190s stick r 0.3 0
+190.2s stick r -0.3 0
+190.4s stick r 0 0
+200s stick r 0.3 0
+200.2s stick r -0.3 0
+200.4s stick r 0 0
+210s stick r 0.3 0
+210.2s stick r -0.3 0
+210.4s stick r 0 0
+220s stick r 0.3 0
+220.2s stick r -0.3 0
+220.4s stick r 0 0
+230s stick r 0.3 0
+230.2s stick r -0.3 0
+230.4s stick r 0 0
+232s press B
+245s stick l 0 0.75
+247s stick l 0 0

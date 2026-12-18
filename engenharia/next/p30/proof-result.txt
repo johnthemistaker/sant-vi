@@ -1,0 +1,11 @@
+
+running 1 test
+test pipeline::manifest::video_cache_contract ... Verified ea02f1b6 identity and rejected mutation
+Verified f72e1d67 identity
+Verified 7cb5b2d9 identity; the installed index was written by: f72e1d67
+Verified exact bff2f560 and 04982b54 identities, rejected mutation
+Matched 94623 entries, d3d12.dll, SYSTEM32, C:\Sant-VI-dev\Sant-VI-Next\bin\D3D12\D3D12Core.dll
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 699 filtered out; finished in 0.94s
+

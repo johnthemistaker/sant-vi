@@ -1,0 +1,20 @@
+{
+  "semente_intacta": true,
+  "perfil_adotado": true,
+  "semente_c1": {
+    "blobs\\": {
+      "arquivos": 85746,
+      "bytes": 4185025820,
+      "mais_novo": "2026-12-06T00:08:34.951679"
+    },
+    "created-pipelines.bin": "EA5A95959DAEB4B0D3453C14A06AF6260A976DB6B84D26DDE68B074E873D7152",
+    "created-shaders.bin": "197205996@1796524041934047500",
+    "quad-pipelines.txt": "3551A9C5964B190EC5706BCA135B6129A8A843FA3E34B4883235C28F07FEACBC",
+    "used-pipelines-v1.txt": "3BC93ADD2E6D3ACEF0600D626F6A66CC2B1FF51108E7F5FCFC1BABB8E7EDB935",
+    "..\\shaders\\": {
+      "arquivos": 23708,
+      "bytes": 1170814619,
+      "mais_novo": "2026-12-05T23:58:28.542187"
+    }
+  }
+}

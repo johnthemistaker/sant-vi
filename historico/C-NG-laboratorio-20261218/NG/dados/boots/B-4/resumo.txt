@@ -1,0 +1,12 @@
+exe=C:\Users\joaop\Projetos\Sant-VI\NG\pacotes\frente-B-c1\bin\larp.exe
+sha256=3A2AF3AE543DA252BA816A4A68B4345F46DBC8C3D732CAD3D5C329B002C6367B
+cache=C:\Users\joaop\Projetos\Sant-VI\NG\dados\cache\baseline-5302f7e
+data=C:\Users\joaop\Projetos\Sant-VI\NG\dados\boots\B-4\data
+inicio=2026-12-05T18:53:10.8519142+00:00
+politica=uso
+limite_segundos=1440
+input_segundos=8.9059158 2026-12-05T18:53:19.757830Z  INFO larp_gpu::pipeline::make: pipelines: the title gets its input made=2868 waiting=54501
+fechamento_janela=True
+janela_observacao_concluida=True
+exit_code=0
+fim=2026-12-05T18:55:27.2489669+00:00

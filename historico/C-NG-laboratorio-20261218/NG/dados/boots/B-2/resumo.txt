@@ -1,0 +1,12 @@
+exe=C:\Users\joaop\Projetos\Sant-VI\NG\pacotes\baseline-local-5302f7e\bin\larp.exe
+sha256=24A7A595E3126F4F6148E34A816263471695ECA1EF6CCE8C570161D7342B6BE2
+cache=C:\Users\joaop\Projetos\Sant-VI\NG\dados\cache\baseline-5302f7e
+data=C:\Users\joaop\Projetos\Sant-VI\NG\dados\boots\B-2\data
+inicio=2026-12-05T18:33:11.1006158+00:00
+politica=original
+limite_segundos=1440
+input_segundos=75.8343882 2026-12-05T18:34:26.935004Z  INFO larp_gpu::pipeline::make: pipelines: every queued one is made, the title gets its input made=60621
+fechamento_janela=True
+janela_observacao_concluida=True
+exit_code=0
+fim=2026-12-05T18:36:34.8562260+00:00

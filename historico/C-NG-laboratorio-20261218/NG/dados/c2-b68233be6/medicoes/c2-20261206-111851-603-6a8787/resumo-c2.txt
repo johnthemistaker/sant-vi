@@ -1,0 +1,10 @@
+COMPARAÇÃO INVÁLIDA
+PresentMon exigiu pedido de parada da sessão ETW.
+Trecho marcado sem cobertura de intervalos DXGI, ETW e/ou exibição.
+Trecho marcado sem telemetria utilizável NVML ou PDH.
+titulo_submissoes_observadas: sem intervalos no trecho marcado.
+dxgi_aceitos: sem intervalos no trecho marcado.
+etw_cadencia_aplicacao: sem intervalos no trecho marcado.
+exibicao_observada_etw: sem intervalos no trecho marcado.
+gerados: sem intervalos no trecho marcado.
+lotes_playlog: sem intervalos no trecho marcado.

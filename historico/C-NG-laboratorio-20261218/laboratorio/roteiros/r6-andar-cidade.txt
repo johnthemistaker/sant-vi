@@ -1,0 +1,10 @@
+# Save "70%" (rua densa): passa a tela inicial e, depois da ligação do Pete (~155–170 s), anda para a frente
+# (stick esquerdo para cima, relativo à câmera) por 40 s; depois solta. Para medir com movimento sem o João.
+70s press A
+85s press A
+100s press A
+115s press A
+130s press A
+145s press A
+175s stick l 0 1
+215s stick l 0 0
